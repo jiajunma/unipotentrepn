@@ -1,0 +1,59 @@
+{
+  "id": "ACI4",
+  "kind": "statement",
+  "source": "AC companion insertion.md#i4-a-single-exceptional-deformation, I4",
+  "statement": "On the exceptional pair of length q+1 with split signs in an ordinary group the two orders of the isotropic lines give polynomial paths with one s and one −s eigenvalue. Their zero-primary parts are a split pair of length q, empty if q=0.",
+  "stmt_deps": [
+    "ACDiagonalStabilizer"
+  ],
+  "proof_deps": [
+    "ACD3o",
+    "ACI1",
+    "ACG1",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 377,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/insertion.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/insertion.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Ordinary chains of length $\\ge q+2$ use D3. They give both limiting eigenspaces at the bottom and preserve bottom signs on shortening by two. Leave chains of length $\\le q$ unchanged. If $e=1$, put $n=q+1$. On the exceptional pair choose $\\beta_n$-isotropic generators $u,v$ paired to $1$. Use the two free modules over $\\mathbf C[s]$\n$$\n \\mathbf C[s,T]u/(T^q(T-s)u),\\qquad\n \\mathbf C[s,T]v/(T^q(T+s)v).\n$$\nWrite $X_s$ for multiplication by $T$ in the fixed bases of degrees $0,\\ldots,q$. Set each summand isotropic and define the cross pairing by\n$$\n B_s(fu,gv)=[T^q]\\big(f(-T)g(T)\\bmod T^q(T+s)\\big)\n$$\nwith reverse pairing determined by symmetry $\\epsilon$. Substitution $T\\mapsto -T$ takes the first relation into the second up to sign, so this is well defined and $X_s$ is skew. On reduction the reverse pairing agrees with (G1) since $\\epsilon=(-1)^q$. The anti-diagonal is unchanged and entries before it vanish. For clarity, for $i+j\\ge q$ the entry in order $T^iu,T^jv$ is $(-1)^i(-s)^{i+j-q}$, and in order $T^iv,T^ju$ it is $(-1)^i s^{i+j-q}$.\n\nWrite $B_s=B(C_s-,-)$. The operator $C_s-1$ strictly lowers the chain index and preserves the two individual chains. A term lowering it by $l>0$ is proportional to $s^l$. Conjugation by $C_s^{1/2}$, a finite binomial sum, carries $X_s$ to a skew operator for the original form. The $s,-s$ eigenspaces limit to the bottoms on $u,v$ respectively. Before transfer these lines are already $T^qu,T^qv$.",
+      "uses": [
+        "ACD3o",
+        "ACI1",
+        "ACG1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the ordinary exception $\\eta=\\epsilon=(-1)^q$. The sign involution on the primitive symmetric plane is orthogonal. When its signs are split, its two eigenlines are nonisotropic and orthogonal, so it exchanges the two isotropic lines. In the split case $S_nu=a v$ and $S_nv=a^{-1}u$ for a nonzero $a$. On degree $i$ include the factor $(-1)^{q-i}$. This operator anticommutes with $X_s$ including its last step. The two entries just displayed show directly that the multiplier on $B_s$ is $(-1)^q=\\eta$. Hence $L=\\alpha S$ is an isometry and commutes with $C_s$ and its square root. The transferred path lies in $\\mathfrak p$. For $q>0$ the zero-primary chains have generators $(T-s)u,(T+s)v$ and length $q$. Their bottoms are exchanged up to scalars, hence give a split pair. For $q=0$ there is no such chain. Swapping the two isotropic lines gives the other flag with the same residual signs. This proves exactly the subtraction of $(e,e)$ in the inverse formula for the split plane. Exclusion is proved by Y4.",
+      "uses": [
+        "ACD3o",
+        "ACI1",
+        "ACG1",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

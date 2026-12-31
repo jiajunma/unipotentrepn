@@ -1,0 +1,47 @@
+{
+  "id": "ACG2",
+  "kind": "statement",
+  "source": "AC companion eigenflags.md#g2-the-family-before-any-rank-cutoff, G2",
+  "statement": "For a closed full stable nilpotent middle set the skew family with plane eigenvalue s is the closure of the nonzero semisimple translates. As a set its central image is the full saturation of the upper block construction.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "ACG2a",
+    "ACG1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 337,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/eigenflags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/eigenflags.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $s\\ne0$ the three diagonal spectra are disjoint. The generalized eigenspace decomposition, obtained by the coprime polynomials $T-s,T^N,T+s$ for $N\\ge\\dim V$, gives an orthogonal middle summand and a dual pair of opposite eigenspaces. The flag is recovered as $\\ker(x-s)$, regularly on the constant-rank charts by minors. Thus projection is an isomorphism there onto\n$$\n Z_{s\\ne0}=\\{(\\operatorname{Ad}(g)(sa+y),s):g\\in G,\\ y\\in Y,\\ s\\ne0\\}.\n$$\nFor fixed flag, middle and strictly upper term, varying $s$ shows that every central triple is in the closure of that open part. Hence $Z$ is its closure. Its central image as a set is exactly\n$$\n G\\cdot (Y+\\mathfrak n).\n$$\nThis proof makes no assertion that the scheme fibre of the image is reduced.",
+      "uses": [
+        "ACG2a",
+        "ACG1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

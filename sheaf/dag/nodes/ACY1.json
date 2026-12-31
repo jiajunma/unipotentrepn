@@ -1,0 +1,62 @@
+{
+  "id": "ACY1",
+  "kind": "statement",
+  "source": "AC companion minors.md#y1-three-rank-tests-and-one-possible-gap, Y1",
+  "statement": "Over the reduced punctured family the three rank tests hold as minor equations. On the special set they imply the inserted orbit bound. Only the exceptional power q+1 needs a stronger identity over rings.",
+  "stmt_deps": [
+    "ACPlaneFamily"
+  ],
+  "proof_deps": [
+    "ACI1",
+    "ACNC2",
+    "ACG1",
+    "ACD1",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 415,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/minors.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/minors.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use $V,B,\\epsilon,\\eta,L,S,K,H,a$ of C1 and D1. Write $c'_j$ for the columns of the given complex source orbit and $r'_j=\\sum_{i>j}c'_i$ for its ranks. As in I1 put\n$$\n q=\\#\\{j:c'_j>\\kappa\\},\\qquad b=\\kappa-c'_{q+1},\\qquad\n e=[\\,\\epsilon=(-1)^q\\text{ and }b\\text{ odd}\\,].\n$$\nUse any positive $\\kappa$ allowed in C1. The target bound has columns\n$$\n c=(c'_1,\\ldots,c'_q,\\kappa+e,\\kappa-e,c'_{q+1},\\ldots)\n$$\nwith trailing zeros removed, and write $r_i=\\sum_{j>i}c_j$. In particular for $e=1$ there are exactly two chains of length $q+1$. The verification of the partition condition is in I1. For an empty source slice all source modules in the bound vanish. We may assume there is a point in the reduced source bound $Y'=\\overline{\\mathcal O'}\\cap\\mathfrak p'$. For quaternionic types a **top** signed source requires all column heights even. The case where the slice contains only boundary points is addressed in Y5.",
+      "uses": [
+        "ACI1",
+        "ACNC2",
+        "ACG1",
+        "ACD1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $Z$ be the reduced closure of\n$$\n Z^\\times=\\{(X,s): X=\\operatorname{Ad}(k)(sa+y),\\\n       k\\in K,\\ y\\in Y',\\ s\\ne0\\}\n \\subset \\mathfrak p\\times\\mathbf A^1 .\n$$\nIn its affine coordinate ring $A$ the element $s$ is regular, by density. Every polynomial identity on $Z^\\times$ holds in $A$. On this family the middle block is nilpotent and the two outside blocks have eigenvalues $s,-s$ each of multiplicity $\\kappa$. Thus for each $j\\ge0$ we have\n$$\n \\begin{array}{rl}\n \\operatorname{rank}X^j&\\le r'_j+2\\kappa,\\\\\n \\operatorname{rank}X^j(X\\pm s)&\\le r'_j+\\kappa,\\\\\n \\operatorname{rank}X^j(X^2-s^2)&\\le r'_j.\n \\end{array}\n \\tag{1}\n$$\nA scalar in a matrix expression multiplies the identity. Ranks over rings in this chapter always mean vanishing of the next minors.\n\nAt $s=0$ use the first bound up to $i=q$, the second at $i=q+1$ and the third above $q+1$. These give exactly $r_i$ except that at $i=q+1$ the middle bound gives $r_{q+1}+e$. For $e=1$, $B X^{q+1}$ is alternating and $r'_q+\\kappa$ is odd, as $r'_{q+1}$ is even by the same symmetry and $b$ is odd. Hence the rank at a **complex point** is at most $r_{q+1}$. The full closure order of the classical rank test gives the support bound. Over a nonreduced ring the argument about parity of a numerical rank is insufficient. The missing minors in exactly this index are the subject of Y3.",
+      "uses": [
+        "ACI1",
+        "ACNC2",
+        "ACG1",
+        "ACD1",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

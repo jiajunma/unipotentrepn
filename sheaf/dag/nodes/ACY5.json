@@ -1,0 +1,55 @@
+{
+  "id": "ACY5",
+  "kind": "statement",
+  "source": "AC companion minors.md#y5-the-reduced-algebra-over-the-top-orbit, Y5",
+  "statement": "After restricting to the surviving signed top the entire special algebra is the reduced orbit algebra in the ordinary case, and the stated quadratic algebra with unit discriminant in the exceptional case.",
+  "stmt_deps": [
+    "ACPlaneFamily"
+  ],
+  "proof_deps": [
+    "ACY1",
+    "ACY2",
+    "ACY3",
+    "ACY4",
+    "ACD1",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 415,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/minors.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/minors.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Restrict locally to the target top, inverting the lower minors chosen for the powers of $x$. In this paragraph let $B_0$ denote the local ring of the reduced compact-complex orbit at $x$. By Y1–Y3 every required upper minor vanishes in the special algebra $A^+/sA^+$, so Y2 gives a surjection onto that algebra from\n$$\n B_0\\quad (e=0),\\qquad\n B_0[u]/(u^2+\\det J_{00}|_{s=0})\\quad(e=1)\n \\tag{4}\n$$\nafter localization in the old base at $x$. In the two-root case the determinant is a unit. The right-hand algebra is free with basis $1,u$. We claim these surjections are isomorphisms at the surviving points.\n\nHere are details ensuring that a test on the closed fibre at **one** point is not used to infer injectivity on a local ring. Use the corresponding open orbit chart, shrinking around $x$ to impose the upper equations and signed ranks uniformly. This is possible by finite generation and Y2. Every closed orbit point in the chart is a compact-complex translate of $x$. The algebra $A^+$ is equivariant, since its generating minors form a stable span and $s$ is fixed. Y4 gives one point, or two distinct points, over $x$. Translation gives the same number over every closed point of this chart. In the two-point case the two points yield different values of the single generator $u$. Thus if $f+u g$ maps to zero, subtraction at the two values shows that $f$ and $g$ vanish everywhere on the chart, hence are zero by reducedness. The one-point case is the same test on $f$. This proves the claim on the chart and on localization.",
+      "uses": [
+        "ACY1",
+        "ACY2",
+        "ACY3",
+        "ACY4",
+        "ACD1",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

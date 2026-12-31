@@ -1,0 +1,97 @@
+{
+  "id": "ParabolicPlaneCycle",
+  "kind": "statement",
+  "source": "AC companion formula (R) on the actual pair, U5",
+  "statement": "For any admissible finitely generated smaller pair with Levi extension under the smaller symbol bound, the normalized induced symbol has the inserted bound and every top stabilizer class is the inflation of ∑ᵢ Ind_{Rᵢ}^R hᵢ* C_{yᵢ}^H, one term for each R-orbit of roots over the tested point. The input in this formula is the joint class at the linear zero section. Weak rank is (1+e) times the inverse rank on allowed diagrams and zero elsewhere.",
+  "stmt_deps": [
+    "ACDiagonalStabilizer"
+  ],
+  "proof_deps": [
+    "EquivariantPlanePaths",
+    "LeviPuncturedFibres",
+    "PlaneReducedLayers",
+    "PlaneFreeFibre",
+    "ACI1",
+    "ACY1",
+    "ACY4",
+    "ACY5",
+    "ACY6",
+    "ACR2",
+    "ACCFM1",
+    "ACS1",
+    "ACS2",
+    "NormalizedInductionSpecialization",
+    "SmallerLeviFiltration",
+    "ACB4"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 347,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/blueprint/papers/ac/stabilizer.md",
+      "lean/blueprint/papers/ac/minors.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/one-plane.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $x_i(1)=\\operatorname{Ad}(k_i)(a+y_i)$ using its semisimple\nand zero-primary spaces. By the path construction $y_i$ has exactly\nthe inverse diagram in U1. N5 after scalar extension identifies the\ngeneric fibre along this path with the fibre at $s y_i$, acted\non through $h_i(r)=k_i^{-1} r k_i\\in H_{y_i}$. Multiplication by\n$s^{-j}$ on degree $j$ carries the fibre at $y_i$ to this fibre.\nFor a linear coordinate $f$ the relation\n$(f-f(y_i))v_j$ maps to $s^{-j-1}(f-sf(y_i))v_j$, so this\nis an equivariant isomorphism with inverse given by the reverse\nscalings. A free module over $\\mathbf C[s]_{(s)}$ has the same\nrank in both fibres. For each $r\\in R_i$ its trace has this\nconstant value of the generic character in the fraction field\nand hence at zero. The compact character test of R2 identifies\nthe class on $R_i$.",
+      "uses": [
+        "EquivariantPlanePaths",
+        "LeviPuncturedFibres",
+        "PlaneReducedLayers",
+        "PlaneFreeFibre",
+        "ACI1",
+        "ACY1",
+        "ACY4",
+        "ACY5",
+        "ACY6",
+        "ACR2",
+        "ACCFM1",
+        "ACS1",
+        "ACS2",
+        "NormalizedInductionSpecialization",
+        "SmallerLeviFiltration",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a two-point orbit of roots the sum of the transported spaces\nis induction from one point. Send a vector in a coset copy to its\ntranslate in the corresponding summand. The stabilizer relation\nmakes this map independent of representatives and it is invertible\nby projection to the two summands. In the one-point case the\nstabilizer is $R$ itself. Inflating along the diagonal projection\n$\\pi_x:K_x\\to R$ recovers the full class by R2. Exact compact\naveraging, S2 and N6 now sum the answer over every source layer.\nFor $\\mathcal B_x$ the resulting set of roots we obtain\n$$\n  C_x^K(I)=\\pi_x^*\\sum_{i\\in R\\backslash\\mathcal B_x}\n        \\operatorname{Ind}_{R_i}^{R}h_i^* C_{y_i}^{H}(X).        \\tag{U5}\n$$\nDifferent transporters give isomorphic pullbacks, since they\ndiffer by transport of the original equivariant module. In\nparticular no compact character of the linear group has been\ndiscarded. Taking dimension gives $1+e$ times the unique inverse\ncoefficient, or zero when there is no inverse. If the support\nmisses a source top point then all its layer fibres there are\nzero. This proves the assertion for a strict source bound and an\nempty signed top as well.",
+      "uses": [
+        "EquivariantPlanePaths",
+        "LeviPuncturedFibres",
+        "PlaneReducedLayers",
+        "PlaneFreeFibre",
+        "ACI1",
+        "ACY1",
+        "ACY4",
+        "ACY5",
+        "ACY6",
+        "ACR2",
+        "ACCFM1",
+        "ACS1",
+        "ACS2",
+        "NormalizedInductionSpecialization",
+        "SmallerLeviFiltration",
+        "ACB4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "JAMSProposition95",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, Proposition 9.5, (9.33)–(9.38), U4",
+  "statement": "For every smaller orbit-bounded representation of JAMS 9.5 with the specified continuous Levi extension and trivial radical action, κ>0, κ≥c′₂ and even κ for quaternionic groups, the actual normalized induction is bounded by the full induced orbit (9.33) with the corrected columns. Its integral weak associated cycle equals the corrected signed induction of the smaller weak cycle in (9.38), for arbitrary inducing parameters, both metaplectic signs and any good filtration. This includes empty tops, proper bounds and zero input.",
+  "stmt_deps": [
+    "JAMSSignedInduction",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "ParabolicPlaneBound",
+    "JAMSInducedPairSymbol",
+    "ParabolicPlaneWeak",
+    "ACI1",
+    "ACI2",
+    "ACD1",
+    "SmallerLeviFiltration",
+    "ACB6"
+  ],
+  "bmsz": {
+    "scope": "JAMS Proposition 9.5 pp. 67–69 and (9.38), A06. Use an arbitrary continuous extension with trivial radical on the given representation or the corresponding pair action. Use κ≥c′₂ and κ>0, even in quaternionic types. Both central parts in type M.",
+    "issue": 689,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/blueprint/papers/ac/signed.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/one-plane.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In JAMS 9.5 put $u=c'_1$, $\\delta=\\kappa-u$ and assume\n$\\kappa\\ge c'_2$. Use $e_j=(j,j)$ in this paragraph and write\n$[P,Q\\mid R]_{A'}=(P,Q,A'_1-R,A'_2,\\ldots)$.\nDrop any negative-coordinate term. U2 gives the orbit bound\nrequired to read the left hand side. Use the actual compact-finite\ncomparison in N6, then U3 and the following case division.\n\n* If $\\delta\\ge0$, $q=0$ and $b=\\delta$. Then $P=(e,e)$,\n  $Q=W$, $R=0$. For $B,D,C^*$ the two-chain counts are equal.\n  With even $\\delta$ this gives $Q=e_{\\delta/2},P=0$ once.\n  Odd $\\delta$ here requires $B,D$ on a signed input and gives\n  $Q=e_{(\\delta-1)/2},P=e_1$ twice. For $C,M,D^*$ the output\n  has $P=0$ and any $Q$ of total $\\delta$, once each, with both\n  entries even for $D^*$.\n* If $\\delta<0$, then $q=1$ and $b=\\kappa-c'_2$. The total\n  in $A'_1$ is $b-\\delta$. We have\n  $P=A'_1-W-(e,e)$ of total $-\\delta-e$, $Q=(e,e)$ and\n  $R=P+(e,e)$. For $B,D,C^*$ use any $P\\le A'_1$ of total\n  $-\\delta$, both entries even for $C^*$, with $Q=0$ and $R=P$,\n  once each. For $C,M,D^*$ the pair $A'_1$ is split equally,\n  so $b$ and $\\delta$ have the same parity. Even $\\delta$ gives\n  $P=R=e_{-\\delta/2},Q=0$ once. Odd $\\delta$ here requires $C,M$,\n  and $t=(1-\\delta)/2$ gives $P=e_{t-1},Q=e_1,R=e_t$ twice.\n  Indeed $b$ is then odd and positive, so $b-\\delta\\ge2t$.\n  The split pair of two-chains has already used one of each\n  sign when reconstructing the input.",
+      "uses": [
+        "ParabolicPlaneBound",
+        "JAMSInducedPairSymbol",
+        "ParabolicPlaneWeak",
+        "ACI1",
+        "ACI2",
+        "ACD1",
+        "SmallerLeviFiltration",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These cases exhaust the allowed diagrams by U1. There is no\nrestriction on a splitting into two coordinates beyond D1 and\nthe nonnegativity tests. The exceptional degrees are those of\nthe quadratic algebra in U3. The complex insertion uses\n$\\epsilon$, so $D^*$ is on the orthogonal side and $C^*$ on the\nsymplectic side of (9.35), including bounds without signed points.\nThe signed lists retain their indicated types. Both metaplectic\nsummands of N3 give the same rule, since the central involution\nacts on sections by the inducing involution and acts trivially\non all matrices. Thus (9.38) is an equality of integral weak\ncycles and extends by linearity over $\\mathbf C$.",
+      "uses": [
+        "ParabolicPlaneBound",
+        "JAMSInducedPairSymbol",
+        "ParabolicPlaneWeak",
+        "ACI1",
+        "ACI2",
+        "ACD1",
+        "SmallerLeviFiltration",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

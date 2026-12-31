@@ -1,0 +1,89 @@
+{
+  "id": "ACR2",
+  "kind": "statement",
+  "source": "AC companion stabilizer.md#r2-why-the-diagonal-subgroup-suffices, R2",
+  "statement": "On the target stabilizer the equal-length diagonal terms with the original sheet give a retraction onto R. Pullback and restriction are inverse on integral representation classes. The compact character test works for R and its root stabilizers.",
+  "stmt_deps": [
+    "ACDiagonalStabilizer"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "ACD1",
+    "ACC8m",
+    "ACV1",
+    "ACCFM1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 347,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/stabilizer.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/stabilizer.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On $T^j M_d$ let $\\lambda(z)$ act by $z^{d-1-2j}$ for $z\\ne0$. Opposite exponents pair in (G1), so this is an isometry commuting with $L$. It centralizes the matrix image of $R$. In the double cover use $\\lambda(z^2)$ to lift the cocharacter by a monomial square root of its determinant. Commuting matrices have commuting lifts in the square-root model.\n\nA map between blocks of lengths $d$ and $b$ commuting with $x$ is determined on $M_d$ by terms landing in $T^\\ell M_b$ with $\\ell\\ge\\max(b-d,0)$, since $T^d$ kills its image. The weight of that term under conjugation by $\\lambda$ is $b-d-2\\ell\\le0$, with equality only at $b=d,\\ell=0$. It follows that\n$$\n \\pi_x(g)=\\lim_{z\\to0}\\lambda(z)^{-1}g\\lambda(z)\n$$\nexists for each $g\\in K_x$, retains the equal-length diagonal terms, and fixes the sheet value. It preserves the form, commutes with $L$ and $x$, and is regular by the matrix expression. Thus it is a retraction onto $R$. The limit is unchanged by using the squared cocharacter.",
+      "uses": [
+        "ACG1",
+        "ACD1",
+        "ACC8m",
+        "ACV1",
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any finite-dimensional rational $K_x$-module we require a little care. The cocharacter just used normalizes $K_x$ and need not itself centralize $x$. The following elementary argument avoids equipping an arbitrary module with an extra grading. Write $U=\\ker\\pi_x$. It is a subgroup of the upper unitriangular matrices in a suitable basis, by the strict weights above. In the cover its sheet coordinate is $1$. For any $u\\in U$ the curve $u^z=\\sum_{j\\ge0}\\binom zj(u-1)^j$ in matrix coordinates is polynomial and lies in $U$ since the equations hold at all nonnegative integers. Its image under any rational representation is polynomial in $z$. Finite differences at integers show that the representing matrix of $u$ is unipotent. Indeed the $m$th forward difference at zero is its difference from the identity raised to the $m$th power, which vanishes for large $m$.",
+      "uses": [
+        "ACG1",
+        "ACD1",
+        "ACC8m",
+        "ACV1",
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A group of upper unitriangular matrices is nilpotent, since a commutator of maps strictly advancing the flag by $a,b$ advances it by at least $a+b$. Thus the image of $U$ in every nonzero finite-dimensional module has a nonzero fixed space. To prove this induct on dimension. If the image is nontrivial, its last nontrivial lower central group contains a nonidentity central unipotent. Its fixed space is proper, nonzero and invariant under the image. Apply induction. Since $U$ is normal, the full $U$-fixed space is $K_x$-stable. Pass to the quotient and repeat. Every factor obtained this way factors through $\\pi_x$. Hence restriction $R(K_x)\\to R(R)$ and inflation along $\\pi_x$ are inverse maps on classes. This proof applies to disconnected stabilizers.\n\nThe matrix group of $R$ is a product of full orthogonal, symplectic and general linear groups by D1. Indeed use the two isometry groups on orthogonal signs or one general linear group on a pair of dual signs. The sheet is either absent or the inverse image under the determinant square root. A compact real form is Zariski dense by the same polar and chart argument as C8 after putting each form in standard coordinates. Thus finite-dimensional rational representations split by compact averaging and their characters determine their classes by coefficient orthogonality. For the finite-index subgroups $R_i$, the flag stabilizers are closed and their finitely many cosets are open and closed. Finite-index transport is therefore algebraic as well as exact.",
+      "uses": [
+        "ACG1",
+        "ACD1",
+        "ACC8m",
+        "ACV1",
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the character test take any simple compact test $T$ and average the action on $\\operatorname{Hom}(T,V)$ for each tested representation $V$. Its trace is the dimension of the intertwiner space, since the operator is a projection. The integrand has trace $\\operatorname{tr}_T(g^{-1})\\operatorname{tr}_V(g)$ by matrix units. Thus equality of characters gives equal simple multiplicities by compact splitting and the scalar endomorphism lemma (subtract an eigenvalue). The finite-index subgroups contain the identity component and meet the compact form on each component by the polar contraction, which stays in that component. Intertwiners extend back by density. This retains both lifts.",
+      "uses": [
+        "ACG1",
+        "ACD1",
+        "ACC8m",
+        "ACV1",
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

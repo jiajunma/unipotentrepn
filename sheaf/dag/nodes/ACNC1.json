@@ -1,0 +1,71 @@
+{
+  "id": "ACNC1",
+  "kind": "statement",
+  "source": "Power ranks and the ideal, (NR1)–(NR3)",
+  "statement": "Power-rank inequalities at equal dimension are equivalent to dominance. Every dominated admissible skew shape can be raised to the larger by the five changes in (NR3) with admissible intermediate shapes.",
+  "stmt_deps": [
+    "ClassicalOrbitRanks"
+  ],
+  "proof_deps": [
+    "ACG1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 39,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rankclosure.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_rankclosure.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "\\section{Power ranks without a covering theorem}\n\nWrite $d$ for the dimension of the complex matrix\nrepresentation. Use a nondegenerate bilinear form of symmetry\n$\\epsilon=1$ or $-1$ in the two skew cases. All\nconjugations below use the full group. By G1 a\nnilpotent skew operator has a partition of $d$ with\none restriction. Positive rows $l$ for which\n$\\epsilon(-1)^{l-1}=-1$ have even multiplicity.\nCall these lengths restricted. We include every\npartition in the linear case. For a decreasing\nrow list $a$ padded by zeros, put\n\\[\n R_j(a)=\\sum_i(a_i-j)_+,\\qquad\n A_h=\\sum_{i\\le h}a_i .\n\\]\nThe first integer is the rank of the $j$th power\nof the chain operator, including $R_0=d$. The\ntwo inversion formulas are\n\\[\n A_h=\\min_{j\\ge0}(hj+R_j(a)),\\qquad\n R_j(a)=\\max_{h\\ge0}(A_h-hj).                                \\tag{NR1}\n\\]\nIn the first formula cut each row at width $j$.\nThe uncounted initial pieces of the first $h$\nrows have total at most $hj$. For equality take\n$j=a_h$ if $h>0$, and $j$ at least the longest\nlength if $h=0$. In the second formula keep just\nthe rows longer than $j$. Consequently the\ninequalities $R_j(a)\\ge R_j(b)$ for all $j$\nare equivalent to $A_h\\ge B_h$ for all $h$.\nWe say $a$ dominates $b$.",
+      "uses": [
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a construction of a chain in the skew\ncase, using only prefix sums.\nWe start at $b$ and increase towards $a$, keeping\nall intermediate rows admissible. If $a=b$ there\nis nothing to do. Otherwise put\n\\[\n H_i=A_i-B_i,\\quad H_0=0,\\qquad\n p=\\min\\{i:H_i>0\\},\\qquad q=\\min\\{i>p:H_i=0\\}.\n\\]\nThe two totals agree, so $q$ exists.\nThe rows before $p$ agree individually.\nIn particular $b_{p-1}\\ge a_p>b_p$ when $p>1$.\nAlso $b_q>a_q\\ge a_{q+1}\\ge b_{q+1}$, since\n$H_{q+1}\\ge0$. Thus the interval $[p,q]$ consists\nof entire constant runs of positive rows of $b$.\n\nIf a restricted length $n$ occurs there, replace\nthe first and last occurrences of that run by\n$n+1,n-1$. There are at least two occurrences.\nOrder and admissibility hold, and the increase of\nprefix sums is one between the two positions, zero\nelsewhere. This stays under $A_i$.",
+      "uses": [
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose now that every $b_i$ in this interval\nhas the unrestricted parity. For $p\\le i<q$ we have\n\\[\n H_i\\ \\text{odd}\\quad\\Longrightarrow\\quad\n   a_i=a_{i+1}\\ \\text{of restricted parity}.                 \\tag{NR2}\n\\]\nFor the symmetric form, an odd number of even\nlengths must occur in $a_1,\\ldots,a_i$ by subtracting\nthe two prefix sums modulo two. Here the earlier\ncomplete runs of restricted lengths in $b$ have\neven total count, and the rest of this prefix of\n$b$ consists of odd rows. A prefix can have an\nodd count only by cutting a run of even lengths.\nInclude zeros by padding both lists to the same\nlength at least $d$ congruent to $d$ modulo two.\nThen the count of padded zeros in each admissible\northogonal list is even, since the number of positive\nrows is congruent to $d$. The same argument for\nthe alternating form counts the odd lengths.\nThis proves (NR2).",
+      "uses": [
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $\\Delta_i=a_i-b_i$. We choose the receiving\nrows as follows. Let $l$ be the last receiving\nposition.\n\\begin{itemize}\n\\item If $H_p\\ge2$, add two to $b_p$ and put\n$l=p$. There is room since $a_p\\ge b_p+2$.\n\\item If $H_p=1$, (NR2) gives $a_{p+1}=a_p=b_p+1$.\nThus $\\Delta_{p+1}\\ge1$ and $H_{p+1}\\ge2$.\nPut $l=p+1$. If $b_p=b_{p+1}$ add one to both.\nOtherwise add two to $b_{p+1}$, using the gap of\nat least two between the unrestricted lengths.\n\\end{itemize}\nIn either case $H_l\\ge2$. Let $h$ be the first\nindex after $l$ with $H_h<2$. It occurs by $q$.\nChoose the donating rows starting at $h$.\n\\begin{itemize}\n\\item If $H_h=0$, then $h=q$, $\\Delta_h\\le-2$\nand $b_h-2\\ge a_h\\ge b_{h+1}$. Remove two from\n$b_h$.\n\\item If $H_h=1$, then $h<q$ and $\\Delta_h\\le-1$.\nIf $b_h>b_{h+1}$, remove two from $b_h$, again\nusing the gap of at least two. If $b_h=b_{h+1}$,\n(NR2) gives $\\Delta_{h+1}=\\Delta_h$. Consequently\n$\\Delta_h=-1$ and $h+1=q$, by nonnegativity of\n$H_{h+1}$. Remove one from each of the two equal\nrows. The next row is at most $a_q=b_q-1$.\n\\end{itemize}\nThe two groups of indices are disjoint since $l<h$.\nA change by two at one position keeps the parity.\nA change by one on an equal pair creates two equal\nrows of the other parity. Drop zeros. The order\nchecks above also allow the two groups to lie in a\nsingle run. The rise in prefixes is two from $l$\nthrough $h-1$, with one additional rise of one\nat $l-1$ or $h$ if the corresponding end was a\npair. These increases are bounded by the original\n$H_i$. In all cases $\\sum_i H_i$ decreases strictly.\nThis proves termination, without any classification\nof the covers in the dominance order.",
+      "uses": [
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the two changes by a total of two at each\nend, read $n$ for the old receiving length and\n$m$ for the old donating length. The complete list\nof changes from special to generic rows is therefore\n\\[\n\\begin{array}{c|l|l}\n &\\text{special}&\\text{generic}\\\\ \\hline\n 1&(n,n)&(n+1,n-1)\\\\\n 2&(n,m)&(n+2,m-2)\\\\\n 3&(n,m,m)&(n+2,m-1,m-1)\\\\\n 4&(n,n,m)&(n+1,n+1,m-2)\\\\\n 5&(n,n,m,m)&(n+1,n+1,m-1,m-1)\n\\end{array}                                                   \\tag{NR3}\n\\]\nLine 1 uses a restricted pair. In lines 2--5,\n$n\\ge m>0$, with $m\\ge2$ for a single donor.\nEach singleton is unrestricted. Every designated\npair can be given the hyperbolic multiplicity form,\nand removing the designated rows leaves admissible\ncommon rows.",
+      "uses": [
+        "ACG1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "ParabolicPlaneWeak",
+  "kind": "statement",
+  "source": "AC companion Y7w, U3",
+  "statement": "For the normalized pair of a smaller admissible finitely generated pair with a Levi extension and symbol support in the smaller orbit bound, the weak top coefficients relative to the inserted bound are 1+e times the unique inverse coefficient, or zero if the inverse fails. This is a symbol assertion for all insertion depths.",
+  "stmt_deps": [
+    "ACPlaneFamily"
+  ],
+  "proof_deps": [
+    "PlaneFreeFibre",
+    "ACY4",
+    "ACY5",
+    "ACY6",
+    "ACG1",
+    "ACD1",
+    "ACI1",
+    "LeviPuncturedFibres",
+    "ACCFM1",
+    "ACS2",
+    "ACS1",
+    "NormalizedInductionSpecialization",
+    "SmallerLeviFiltration",
+    "ACB5",
+    "ACY1"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 338,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/blueprint/papers/ac/minors.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/one-plane.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For (9.38) take only fibre dimensions. This calculation omits the\nrepresentation-ring comparison in U5. On each reduced source\nlayer $N$ use the same enlarged lattice of Y6. The top fibre\nat $x$ has one summand for each root in Y5, since the quadratic\nalgebra splits with two distinct roots over the residue field.\nIts dimension is already the sum of all the layer ranks there,\nbecause after restriction the reduced orbit ideal acts by zero.\nAn empty chart gives the zero module there.",
+      "uses": [
+        "PlaneFreeFibre",
+        "ACY4",
+        "ACY5",
+        "ACY6",
+        "ACG1",
+        "ACD1",
+        "ACI1",
+        "LeviPuncturedFibres",
+        "ACCFM1",
+        "ACS2",
+        "ACS1",
+        "NormalizedInductionSpecialization",
+        "SmallerLeviFiltration",
+        "ACB5",
+        "ACY1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a given root the path through it induces a local ring map to\n$\\mathbf C[s]_{(s)}$ by Y4. Base change of the free module of\nY6 is free of that same rank. After passing to $\\mathbf C(s)$\nthe enlarged lattice and the old punctured module agree. Over\na finite field extension choose bases for the three primary spaces\nas in N5. The opposite spaces are in perfect duality and the zero\nspace has the signed type read in Y4. G1 and the two primitive\nforms in D1 give an isometry on this middle space, by successively\nusing unit pivots and adjoining square roots when necessary.\nThe matrix on it can therefore be put equal to a **fixed complex**\nrepresentative $y$ of the inverse diagram. All these changes\npreserve the grading and extend to an element of $K$ after\nlifting its sheet. In these coordinates the total matrix is\n$sa+y$ on the indicated summands. The punctured fibre calculation\nN5 shows that its dimension is $\\dim N/\\mathfrak m_yN$.\nDimensions do not change on field extension. This proves exactly\none copy of the source layer dimension per root, even when that\ndimension is zero.",
+      "uses": [
+        "PlaneFreeFibre",
+        "ACY4",
+        "ACY5",
+        "ACY6",
+        "ACG1",
+        "ACD1",
+        "ACI1",
+        "LeviPuncturedFibres",
+        "ACCFM1",
+        "ACS2",
+        "ACS1",
+        "NormalizedInductionSpecialization",
+        "SmallerLeviFiltration",
+        "ACB5",
+        "ACY1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The covariant functor on the punctured family is exact by\ncompact averaging. Specialization of classes is additive by S2.\nAfter adding the finitely many source layers, N6 and S1 identify\nthe result with the weak ranks of every good filtration of the\nactual induction. Thus the number multiplying the source\ncoefficient is $1+e$ for an allowed inverse and zero if the\ninverse fails. Every strict source support contributes zero on\ntarget tops. The calculation uses neither characters of the\nstabilizers nor any wavefront comparison.",
+      "uses": [
+        "PlaneFreeFibre",
+        "ACY4",
+        "ACY5",
+        "ACY6",
+        "ACG1",
+        "ACD1",
+        "ACI1",
+        "LeviPuncturedFibres",
+        "ACCFM1",
+        "ACS2",
+        "ACS1",
+        "NormalizedInductionSpecialization",
+        "SmallerLeviFiltration",
+        "ACB5",
+        "ACY1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

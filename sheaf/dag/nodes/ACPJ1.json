@@ -1,0 +1,79 @@
+{
+  "id": "ACPJ1",
+  "kind": "statement",
+  "source": "AC companion parabolic-core.md#pj1-a-left-ideal-at-each-flag, PJ1",
+  "statement": "For the full flag core the intersection Q is proper and two-sided. The fixed quotient has the PBW sum filtration and the incidence of its symbols has the actual Levi equations and free radical directions, with regular flag charts and the trace-dual inclusion.",
+  "stmt_deps": [
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "PBWFilteredBasis",
+    "ACG2a",
+    "ACPS1",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 538,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/parabolic-core.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/parabolic-core.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $G$ be a complex general linear group or a full complex orthogonal or symplectic group. Use a flag of subspaces in the first case, of totally isotropic subspaces in the other two cases. Include all translates under the **full** group. Write $P$ for its stabilizer, $L$ for a fixed block diagonal Levi and $N$ for its radical of strictly upper triangular blocks with identity on the diagonal. Use the corresponding lower-case fraktur letters for Lie algebras and $\\mathfrak n^-$ for the opposite radical Lie algebra. Allow direct products with the product flag. Put $U=U(\\mathfrak g)$, $R=\\operatorname{Sym}(\\mathfrak g)$. For a proper $L$-stable two-sided ideal $J\\subset U(\\mathfrak l)$ form\n$$\n \\mathfrak a=\\{v\\in U(\\mathfrak p):\\bar v\\in J\\},\\quad\n L_0=U\\mathfrak a,\\quad T=U/L_0,\\quad\n K(J)=\\bigcap_{g\\in G}\\operatorname{Ad}(g)L_0,\\quad\n D=U/K(J),\n \\tag{PJ1}\n$$\nwhere the bar kills the radical. The letter $K(J)$ denotes an ideal throughout this chapter. The compact group will have a subscript or its full name.",
+      "uses": [
+        "PBWFilteredBasis",
+        "ACG2a",
+        "ACPS1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Order words in the opposite radical first, then the Levi and then the radical. By PBW, $T$ is the vector space tensor product of $U(\\mathfrak n^-)$ with $U(\\mathfrak l)/J$, with the sum filtration. Indeed $U$ is a free right $U(\\mathfrak p)$-module on the ordered opposite monomials, and a class is in level $i$ exactly when its coefficient at a monomial of length $d$ is in level $i-d$. This proves $[1]\\ne0$. The left ideal $L_0$ is $P$-stable, since projection to $\\mathfrak l$ intertwines the parabolic conjugation with its Levi projection. The intersection $K(J)$ is a proper $G$-stable left ideal. In each finite filtered step differentiate stability to get $[\\mathfrak g,K(J)]\\subset K(J)$. Subtract commutators from left multiples to see it is **two-sided**.",
+      "uses": [
+        "PBWFilteredBasis",
+        "ACG2a",
+        "ACPS1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $Y=\\operatorname{Spec}(\\operatorname{gr}(U(\\mathfrak l)/J))$ with its actual equations. Consider the incidence $\\mathcal Z_J$ of $(x,gP)$ for $x\\in\\mathfrak g^*$ satisfying\n$$\n    (\\operatorname{Ad}^*(g^{-1})x)|_{\\mathfrak n}=0,\\qquad\n    (\\operatorname{Ad}^*(g^{-1})x)|_{\\mathfrak l}\\in Y.\n \\tag{PJ2}\n$$\nThe coadjoint action uses $(\\operatorname{Ad}^*(g)x)(Z)=x(\\operatorname{Ad}(g^{-1})Z)$. At the original flag these are precisely the equations of $\\operatorname{gr}T$ as a cyclic $R$-module, by the ordered basis above. The quotient is a polynomial algebra over $\\mathbf C[Y]$ in the free opposite-monomial symbols. The equations are $P$-stable. Under ordinary matrix trace, the free coordinates are the entries of the strictly upper block. In the skew case a Levi variable $Z$ using ordinary trace on a linear block gives diagonal entries $Z/2,-Z^t/2$ on the paired blocks. Indeed their traces against $A,-A^t$ add to $\\operatorname{tr}(ZA)$. The middle matrix is unchanged.",
+      "uses": [
+        "PBWFilteredBasis",
+        "ACG2a",
+        "ACPS1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the regular frames in G2 for an isotropic plane. For a flag use the same chart for its largest plane and ordinary flag charts inside it. These latter charts are obtained by inverting the successive leading minors of a frame, clearing blocks above the diagonal by triangular column operations and normalizing diagonal blocks to the identity. The lower entries are free. A frame change on the large plane extends by the inverse transpose on its dual. Translates cover all flags and a finite subcover suffices by the finite homogeneous-coordinate presentation of PS1. Over each such chart (PJ2) gives a product of the chart, $Y$ and an affine space. The transition on the fixed model is the indicated $P$-action. To check a polynomial identity in this action it suffices to check all complex group elements, by reducedness of the group in its matrix charts. This remains valid for coefficients in an arbitrary vector space by taking a basis of the finite coefficient span. Thus the ideals glue even for a nonreduced $Y$. In particular PS1–PS3 apply over the affine base $\\operatorname{Spec}R$.",
+      "uses": [
+        "PBWFilteredBasis",
+        "ACG2a",
+        "ACPS1",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "ACI1",
+  "kind": "statement",
+  "source": "AC companion I1, corrected inverse U1",
+  "statement": "For any insertion depth the indicated columns are ordered and admissible. The split test of the candidate inverse gives the unique valid source, and all possible outputs are the stated nonnegative allocations obeying the signed restrictions. This is the diagram calculation independent of multiplicity.",
+  "stmt_deps": [
+    "ACColumnInsertion"
+  ],
+  "proof_deps": [
+    "ACD1",
+    "ACG1"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 377,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/blueprint/papers/ac/insertion.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/one-plane.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take $\\kappa>0$, even for a quaternionic group, and allow arbitrary\ndepth. Write $c'_i$ for the source columns with zero padding,\n$q=\\#\\{i:c'_i>\\kappa\\}$, $b=\\kappa-c'_{q+1}$ and\n$e=[\\epsilon=(-1)^q\\ \\text{and}\\ b\\text{ odd}]$. Insert\n$\\kappa+e,\\kappa-e$ after column $q$ and discard terminal zeros.\nThese heights are ordered. The only nontrivial inequalities when\n$e=1$ are $c'_q\\ge\\kappa+1$ if $q>0$ and\n$\\kappa-1\\ge c'_{q+1}$. Rows longer than $q$ gain two positions.\nThere are $b-e$ rows of length $q+2$, $2e$ of length $q+1$,\nand $c'_q-\\kappa-e$ of length $q$ if positive lengths are\nbeing counted. Shorter lengths are unchanged. When length $q+2$\nis restricted by the form we have $\\epsilon=(-1)^q$ and $b-e$\nis even. The remaining length-$q$ count then has the same parity\nas $c'_q-c'_{q+1}$ if $q>0$. If length $q+1$ is restricted,\nits count is zero. This proves admissibility of the complex shape\nalso when the source has no signed point.",
+      "uses": [
+        "ACD1",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a signed target let $A_j$ be its bottom pair in length $j$.\nIf $e=1$ require $A_{q+1}=(1,1)$. To invert, leave all shorter\nlengths than $q$ alone, put\n$$\n A'_q=A_q+A_{q+2}+(e,e) \\quad(q>0),\\qquad\n A'_j=A_{j+2}\\quad(j>q,\\ j\\ge1).\n$$\nIgnore length zero. In quaternionic type, existence of a signed\ntarget forces $e=0$ since otherwise the inserted heights are odd.\nFor $e=0$ these sums preserve both equal counts and even coordinates\nwhere required. For $e=1$ in the remaining types the length-$q$\nconstraint, when present, requires equal counts. The extra pair\nhas this property. The reconstructed total at length $q$ is\n$c'_q-c'_{q+1}$. Each of $\\kappa-e$ two-position shortenings\nremoves one sign of each kind. With the two one-position shortenings\nof a split pair the combined loss is again one of each. Thus the\nsignature is the source signature, including for $q=0$ when\nlength-zero chains disappear. This proves uniqueness and shows\nthat an empty signed source top permits no surviving target.",
+      "uses": [
+        "ACD1",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely, starting with $A'$, use any $W$ of total $b-e$ for\n$A_{q+2}$ and set $A_{q+1}=(e,e)$,\n$A_q=A'_q-W-(e,e)$ if $q>0$, retaining exactly the nonnegative\nassignments satisfying D1. The other entries are forced by the\ninverse. In a paired length the allocation uses equal counts,\nand if $e=1$ it first reserves a split pair at positive length\n$q$. The total available is $c'_q-c'_{q+1}\\ge b+1$ there.\nIn a free length distribute the required total inside the two\ncapacities, in units of two for even-coordinate types. In those\ntypes $b$ is even **when a signed source top exists**, since all\nsource columns are then even. For $q=0$ there is no capacity\nconstraint. Each different choice changes $A_{q+2}$ and hence\ngives a distinct orbit. We still have to prove the split test\nand the multiplicity in the special module.",
+      "uses": [
+        "ACD1",
+        "ACG1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

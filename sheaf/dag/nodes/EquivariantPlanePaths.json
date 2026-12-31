@@ -1,0 +1,53 @@
+{
+  "id": "EquivariantPlanePaths",
+  "kind": "statement",
+  "source": "AC companion R3 and I4, U5",
+  "statement": "The chain paths for all q satisfy x_i(z²)=z²Ad(λ(z))x_i(1) and are transported by R with the permutation of the roots. The chosen lift commutes with the root stabilizer.",
+  "stmt_deps": [
+    "ACDiagonalStabilizer"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "ACD3o",
+    "ACI4",
+    "ACY4",
+    "ACR2",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 347,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/one-plane.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/one-plane.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "To see equivariance on these paths at every depth, put\n$\\lambda(z)T^i v=z^{d-1-2i}T^iv$ on length $d$. It is an isometry\ncentralizing the diagonal group $R$ of R1 and commuting with $L$.\nThe uncorrected chain step has weight $-2$. An ordinary last\narrow lowers the index by one with coefficient $s^2$. The paired\nlast arrow in I4 preserves index with coefficient $\\pm s$.\nEvery term lowering the index by $l$ in the form correction\nhas coefficient proportional to $s^l$, by reducing the corresponding\nmonomial in D3 or I4. The same is true of the finite binomial\nsquare root. Consequently for $s=z^2$ the corrected path is\n$$\n x_i(s)=s\\,\\operatorname{Ad}(\\lambda(z))x_i(1).\n$$\nA square root on the cover can be taken after one more field\nextension. The sheet commutes with all lifts of the centralizing\nmatrices. Scaling the two primitive isotropic generators reciprocally\ndoes not change any formula. Thus the root stabilizer $R_i$ fixes\nthe path and exchanging the two lines transports one path to the\nother. This includes the empty pivots and $q=0$.",
+      "uses": [
+        "ACG1",
+        "ACD3o",
+        "ACI4",
+        "ACY4",
+        "ACR2",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

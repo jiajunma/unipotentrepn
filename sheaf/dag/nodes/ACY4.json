@@ -1,0 +1,94 @@
+{
+  "id": "ACY4",
+  "kind": "statement",
+  "source": "AC companion minors.md#y4-which-roots-can-occur, Y4",
+  "statement": "The nonsplit exceptional top chart is empty. In each other case the inverse diagram occurs via explicit paths above the target, giving one root or both quadratic roots. The determinant on the primitive plane permutes the latter.",
+  "stmt_deps": [
+    "ACDiagonalStabilizer"
+  ],
+  "proof_deps": [
+    "ACY3",
+    "ACI1",
+    "ACD3o",
+    "ACI4",
+    "LeviPuncturedFibres",
+    "ACG1",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 415,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/minors.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/minors.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At $e=1$ a target signed point can occur only in an ordinary type. Indeed in quaternionic type $\\kappa$ is even, so the inserted odd columns would contradict the even columns required in D1. Thus $\\eta=\\epsilon=(-1)^q$. On the whole slice $SX=-XS$ and $S^t B S=\\eta B$, so $S^t A_+ S=-A_-$. Since the splitting is graded, the same relation holds for the Schur complements. In particular\n$$\n S_D^t L_0 S_D=-L_0,\\qquad S_D^t J S_D=J.\n$$\nIf the two bottom signs in length $q+1$ agree, the two generator signs agree as well. Then $S$ acts as a scalar on $D_0$ and $c=0$. Equation (2) forces $s^2=0$ on the chart of $Z$, impossible for a nonzero ring since $s$ is regular. Hence this chart is empty. The two signs must be **split**.",
+      "uses": [
+        "ACY3",
+        "ACI1",
+        "ACD3o",
+        "ACI4",
+        "LeviPuncturedFibres",
+        "ACG1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For every remaining signed target point construct a path over $s$ as follows. The corresponding source diagram $A'$ is read by reversing (I′). In length $q$ when $q>0$ it has the target length-$q$ pair plus the length-$(q+2)$ pair and, when $e=1$, another split pair. Every longer source length is obtained by shortening the target by two. Shorter lengths are unchanged. For $q=0$ discard the rows that would have length zero. This is a valid diagram in the source signature. The ordinary shortenings preserve parity and each removes one sign of each kind. The two exceptional shortenings by one together also remove one of each sign. The number of ordinary shortened chains is $c_{q+2}=\\kappa-e$. This proves the two dimension counts. The new split pair at length $q$ is permitted by D1. In quaternionic type only $e=0$ can arise at a signed top point, and sums of even counts stay even. These observations also show that a target with a surviving path cannot arise from a shape having no signed source top.",
+      "uses": [
+        "ACY3",
+        "ACI1",
+        "ACD3o",
+        "ACI4",
+        "LeviPuncturedFibres",
+        "ACG1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On every chain of length $j\\ge q+2$ use the algebra with relation $T^{j-2}(T^2-s^2)=0$ of D3, with its indicated Gram correction. Its semisimple eigenvalues are $s,-s$ once each for $s\\ne0$ and the primary part at zero has length $j-2$ with unchanged bottom sign.\n* Keep chains of length at most $q$ unchanged. If $e=0$ there are no chains of length $q+1$.\n* When $e=1$ use the paired paths of I4 on the length-$(q+1)$ plane, choosing either order of the two primitive isotropic lines. In that construction $T^q(T-s)$ and $T^q(T+s)$ each remove one box. In positive remaining length the new bottoms are exchanged by the grading up to scalars, giving exactly one of each sign.\n\nThe paths lie in $\\mathfrak p$, start at $x$, and for $s\\ne0$ their zero-primary part has the indicated signed source. Matching the two opposite eigenspaces as in N5 shows they lie in $Z^\\times$. In particular the union over all signed source points in the **bound** has been used here. The module assigned to a point can still be zero.",
+      "uses": [
+        "ACY3",
+        "ACI1",
+        "ACD3o",
+        "ACI4",
+        "LeviPuncturedFibres",
+        "ACG1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Each path lifts to $A^+$ at zero. In fact the generators $\\mathfrak d$ vanish there and their values on the path are divisible by $s$. In (3) the two possible values of $u$ at zero are distinct and nonzero. Both are attained. Reflect in one of the two graded nonisotropic generator lines on $D_0$ and extend by the same transformation on the full pair of chains, acting trivially elsewhere. It fixes $x$, belongs to the matrix image of $R$ and interchanges the two isotropic lines. Congruence on $(L_0)_{00}$ multiplies $c$ by $-1$. Thus the two paths reach opposite roots. More generally $R$ acts on these roots by the determinant on the primitive plane. The deck kernel fixes them.",
+      "uses": [
+        "ACY3",
+        "ACI1",
+        "ACD3o",
+        "ACI4",
+        "LeviPuncturedFibres",
+        "ACG1",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

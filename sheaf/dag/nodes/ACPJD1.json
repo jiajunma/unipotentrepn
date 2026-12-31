@@ -1,0 +1,59 @@
+{
+  "id": "ACPJD1",
+  "kind": "statement",
+  "source": "AC companion induction-bound.md#pjd1-a-stable-ideal-for-the-specified-extension, PJD1",
+  "statement": "The full stable core of a two-sided Levi annihilator is a finite intersection. Its ordinary PBW variety stays in any full stable bound for that annihilator. The assertion persists after the antipode and the normalizing character shift.",
+  "stmt_deps": [
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "PBWFilteredBasis",
+    "ACFA3",
+    "ACFA5",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 538,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/induction-bound.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/induction-bound.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\mathcal L$ be the full complex block Levi and $I_\\tau$ the annihilator of the given nonzero Levi pair with normalization. A scalar Lie character $\\rho$ gives the automorphism $Y\\mapsto Y+\\rho(Y)$ on the enveloping algebra since it kills brackets. Its inverse uses the opposite shift. Its graded map is the identity, so the original annihilator bound still holds.\n\nPut $I^\\circ=\\bigcap_{l\\in\\mathcal L}\\operatorname{Ad}(l)I_\\tau$. This is a **finite** intersection of distinct ideals. On every finite PBW level the subspace of a two-sided ideal is invariant under commutators, hence under $\\operatorname{Ad}(\\exp X)$ by the convergent exponential series. Each matrix near $1$ is such an exponential by the logarithm, which is bilinear-skew on the isometry factor. Substitute a Cayley chart on that factor and $1+Z$ on the linear factor. The entries of the action on the level are rational in chart variables. Pair the translates of a basis of the ideal subspace with all the equations of this subspace. The resulting rational functions vanish on a neighbourhood of zero, so their numerators vanish identically by the one-variable polynomial identity successively in the coordinates. Every matrix in this same open chart preserves the ideal, since inclusion of finite subspaces of equal dimension is equality. This **single** chart works on every level. Its translates cover $\\mathcal L$ and a finite subcover suffices by FA3. The result follows, with no density hypothesis on the real components.",
+      "uses": [
+        "PBWFilteredBasis",
+        "ACFA3",
+        "ACFA5",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The graded zero set of a finite intersection of two-sided ideals is the union of their graded zero sets. One inclusion follows from containment in each ideal. At a point outside the union take one symbol nonzero there from each ideal and lift each to its PBW degree. Their ordered product lies in every ideal and has that nonzero product as leading symbol. Hence the same stable closed bound holds for $I^\\circ$. Finally let $S$ be the antipode sending a Lie letter to its negative and reversing words. Then $J=S(I^\\circ)$ is a proper two-sided $\\mathcal L$-stable ideal in $S(I_\\tau)$. Its symbols are obtained by overall negation of the point. A homogeneous zero set is invariant under this operation. This proves the bound for the ideal needed in PJ1.",
+      "uses": [
+        "PBWFilteredBasis",
+        "ACFA3",
+        "ACFA5",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ACNC2",
+  "kind": "statement",
+  "source": "Power ranks and the ideal, (NR4)–(NR5)",
+  "statement": "For the full complex skew or general linear group the closure of a nilpotent orbit consists exactly of the matrices satisfying all its power-rank upper bounds, with both orientations in the full orthogonal case.",
+  "stmt_deps": [
+    "ClassicalOrbitRanks"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "ACNC1"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 39,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rankclosure.tex"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_rankclosure.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "\\section{Realizing the changes on the given form}\n\nReverse the chain just constructed by specializing a\nmatrix line at each step. Keep the unaltered summand\nfixed. In the changed part use a downward shift\n$D$ with $De_i=e_{i-1}$, $e_0=0$. For a length\n$n$ pair use the two chains $e,f$ and set\n\\[\n B(e_i,f_j)=(-1)^{i-1}[i+j=n+1],\n\\]\nwith the reverse pairing determined by $\\epsilon$\nand both individual chains isotropic. For a single\nchain put $f=e$ in this formula. This works precisely\nbecause its length is unrestricted. The antidiagonal\npairing is nonsingular and makes $D$ skew by\ncancellation on the next antidiagonal.\n\nIn lines 2--5 of (NR3) denote the short chain or\npair by $b,c$ with $b=c$ in the single case.\nUse the same convention on it, orthogonally to\nthe long part. For $z\\in\\mathbf C$ put\n\\[\n T_z w=Dw+z\\{B(c_1,w)e_n-\\epsilon B(e_n,w)c_1\\}.\n                                                               \\tag{NR4}\n\\]\nThe two extra terms are skew together by symmetry.\nThey add just the arrows $b_m\\mapsto t e_n$\nand $f_1\\mapsto u c_1$ to the shift, where $t,u$\nare nonzero multiples of $z$. Use $z\\ne0$.\nThe following test computes the entire type,\nincluding possible zero lengths.",
+      "uses": [
+        "ACG1",
+        "ACNC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any matrix $T$ the dimension of\n$\\ker T\\cap\\operatorname{im}T^j$ is the difference\nof the ranks of $T^j,T^{j+1}$. Suppose we exhibit\nindependent ends killed by $T$, one per proposed\npositive length $r$, each in $\\operatorname{im}T^{r-1}$.\nThen the difference is at least the number of\nthese lengths exceeding $j$. Sum over $j$ starting\nat zero. If the proposed lengths have sum the space\ndimension, telescoping forces equality throughout\nand eventual rank zero. Thus $T$ is nilpotent with\nexactly those lengths.\n\nFor (NR4) we have $T_z^n b_m=t e_1$ since $n\\ge m$.\nWith a single long chain the next image is $tu c_1$,\nwhich is killed. With two long chains $e_1$ is\nkilled and $T_z^n f_n=u c_1$ gives the other end.\nPut $r=m-2$ in the single short case and $r=m-1$\nin the paired short case. If $r>0$ the vectors\n\\[\n                  u c_{i+1}-f_i,\\qquad 1\\le i\\le r\n\\]\nare a chain in order from the bottom. Indeed the\ntwo arrows on the first vector cancel, and at later\nindices no altered top of the single short chain\noccurs. In the paired case $b_1,\\ldots,b_{m-1}$\nalso give a chain, omitted at $m=1$. The end\n$u c_2-f_1$ is distinguished by its $f_1$\ncoordinate. The remaining ends are distinct\nmembers of the coordinate basis among $b_1,c_1,e_1$.\nThis proves the required independence and the\nfour claims by the test.",
+      "uses": [
+        "ACG1",
+        "ACNC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In line 1 there is just the pair $e,f$. Set $c_1=e_1$\nin (NR4). Now $\\epsilon=-(-1)^{n-1}$, so the extra\narrows from $f_n$ to $e_n$ and from $f_1$ to $e_1$\nhave identical coefficient $z$. Thus $T_z^n f_n=2ze_1$,\nalso for $n=1$ when the arrows coincide. For $n>1$\nthe other chain has vectors $f_i-ze_{i+1}$ for\n$1\\le i<n$. Its end and $e_1$ are independent.\nThis proves line 1.\n\nOn a line every polynomial vanishing at all nonzero\nparameters vanishes at zero. By isometry classification\nthe general member has the required full orbit and\nevery member of the smaller orbit can be obtained by\nconjugating the whole line. Closure is transitive.\nConversely the rank bounds are closed by minors and\ninclude a zero bound at a finite power. We have proved\n\\[\n  \\overline{\\mathcal O_a}=\n   \\{x\\in\\mathfrak g:\\operatorname{rank}(x^j)\n                      \\le R_j(a)\\text{ for every }j\\}.\n                                                               \\tag{NR5}\n\\]\nIn the linear case take $p,q$ from (NR1) and move one\nbox from $b_q$ to $b_p$. The endpoint inequalities\nused there preserve order and the prefix condition.\nOn chains $e,b$ of lengths $n\\ge m$ add the single\narrow $b_m\\mapsto z e_n$ to $D$. For $z\\ne0$ the\nend $T_z^n b_m=z e_1$ gives length $n+1$. When\n$m>1$ the end $b_1$ gives length $m-1$ and is\nindependent. This proves (NR5) there as well. For a zero space there are no changes.\nIn the orthogonal case the full group is essential\nto (NR5), since it transports the two orientations\nin a very even shape.",
+      "uses": [
+        "ACG1",
+        "ACNC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

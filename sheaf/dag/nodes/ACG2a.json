@@ -1,0 +1,56 @@
+{
+  "id": "ACG2a",
+  "kind": "statement",
+  "source": "AC companion eigenflags.md#g2-the-family-before-any-rank-cutoff, G2a",
+  "statement": "Isotropic planes admit regular Witt frames on affine opens, the full group acts transitively and the middle stabilizer realizes the full middle group. The indicated incidence is closed over its affine base under projection.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 337,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/eigenflags.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/eigenflags.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a closed $G'$-stable set $Y$ of nilpotent middle matrices consider triples\n$$\n (x,s,E),\\qquad x\\in\\mathfrak g,\\quad x|_E=s\\,1,\\quad\n \\bar x\\text{ on }E^\\perp/E\\ \\in Y .\n \\tag{G2}\n$$\nThe last condition uses any isometry with the fixed middle space. Skewness gives stability of $E^\\perp$ and scalar $-s$ on $V/E^\\perp$. In a Witt decomposition for $E$ the matrix is upper triangular with diagonal $(s,\\bar x,-s)$ and arbitrary strictly upper skew part. Thus over a chart of the isotropic Grassmannian the incidence is a product with $\\mathbf A^1\\times Y\\times\\mathfrak n$. To see the chart, use a dual isotropic complement and write a nearby plane as a graph $u\\mapsto (u,Au,Cu)$. Isotropy fixes the symmetric part in the equation\n$$\n B(Cu,v)+B(u,Cv)=-B(Au,Av).\n$$\nThe remaining part is free. Extend the graph frame by the identity on the dual plane and send a middle vector $w$ to $w$ plus the unique dual-plane vector pairing with $u$ to cancel $B(w,Au)$. This gives a regular isometry on the chart, proving the product assertion. Dual isotropic complements exist by first lifting the dual basis and then subtracting half its Gram matrix. These constructions give transitivity under $G$ and realize the full middle group in the stabilizer.",
+      "uses": [
+        "ACC1",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Give the incidence the reduced structure. Its projection to $(x,s)$ has closed image $Z$. For an elementary proof, put the flags in projective space by the line of their top exterior power. A nonzero $\\kappa$-vector represents a plane exactly when the kernel of wedging a vector with it has dimension at least $\\kappa$. Indeed choose that many independent kernel vectors, extend to a basis and inspect the exterior coefficients. The criterion is closed by minors and gives the usual affine graph charts. Isotropy and (G2) are closed on these charts and hence on the whole product. On an affine base their equations may be represented by homogeneous polynomials in the projective variables. Homogenize each chart equation and multiply by the chart coordinate to vanish outside the chart. A fibre is empty precisely when the homogeneous ideal contains every monomial of some common degree, by the Nullstellensatz at the cone vertex. Surjectivity of the coefficient matrix in that degree persists on a principal open by a maximal minor. Thus the complement of the projection is open.",
+      "uses": [
+        "ACC1",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

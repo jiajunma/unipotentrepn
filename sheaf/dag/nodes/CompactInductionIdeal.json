@@ -1,0 +1,60 @@
+{
+  "id": "CompactInductionIdeal",
+  "kind": "statement",
+  "source": "JAMS, DOI 10.1090/jams/1082, §9.6 and joint flags, U2",
+  "statement": "For a nonzero admissible joint Levi pair under a full invariant annihilator bound, the annihilator variety of its normalized induction is contained in the closure of the conjugates of the upper block matrices with the indicated trace-dual Levi bound. This holds on the algebraic pair itself.",
+  "stmt_deps": [
+    "NormalizedCompactSections",
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "ACPJD1",
+    "ACPJ2u",
+    "CompactSectionAction",
+    "NormalizedInductionSpecialization"
+  ],
+  "bmsz": {
+    "scope": "Real isotropic flags for the JAMS isometry groups. Positive strictly decreasing split entries, complex block sizes, even on quaternionic spaces. Use the full compact preimages.",
+    "issue": 538,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/one-plane.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/one-plane.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose the nonzero joint pair for a flag is bounded on the\nannihilator side by an invariant closed Levi bound. Let\n$I_\\tau$ annihilate its infinitesimal Levi action with the scalar\nnormalization in N1. Translation by that scalar character is\na filtered automorphism with identity associated graded.\nThe full intersection $I^\\circ$ of the complex matrix Levi\ntranslates of $I_\\tau$ is a finite intersection and still satisfies\nthe bound by PJD1. The proof there\nuses the chart of the identity in each factor and the product\nof the nonzero leading symbols. It applies to any number of\nblocks. Take $J=S(I^\\circ)$ for the antipode $S$ on words.\n\nUse PJ1–PJ2, writing $\\mathfrak q$\nfor the parabolic so that $\\mathfrak p$ still denotes the slice.\nLet $\\mathfrak a$ be the inverse image of $J$ under the quotient\n$U(\\mathfrak q)\\to U(\\mathfrak l)$, $Q$ the intersection of all\nfull complex translates of the left ideal $U(\\mathfrak g)\\mathfrak a$.\nThe word support of $U(\\mathfrak g)/Q$ lies in the closure of the\nfull conjugates of upper block matrices with Levi symbol in the bound\nembedded by $\\iota$. In particular all free radical entries are allowed.",
+      "uses": [
+        "ACPJD1",
+        "ACPJ2u",
+        "CompactSectionAction",
+        "NormalizedInductionSpecialization"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Evaluation at one satisfies $\\operatorname{ev}_1D_Y=\n\\tau(Y)\\operatorname{ev}_1$ for $Y\\in\\mathfrak q$, by choosing\nzero compact component at one in N1. Iterate on parabolic words.\nSince $S(\\mathfrak a)$ maps into $I^\\circ$, evaluation kills the\nactions of the **right** ideal $S(\\mathfrak a)U(\\mathfrak g)$.\nFor $v\\in S(Q)$ and $k\\in K$, covariance gives\n$$\n (D_v F)(k)=\n \\operatorname{ev}_1 D_{\\operatorname{Ad}(k^{-1})v}(k^{-1}F)=0.\n$$\nIndeed the transported word is in the same right ideal by full\nstability, and the compact action uses the actual lift of $k$.\nThus $S(Q)$ annihilates the pair. On a homogeneous symbol the\nantipode gives just the sign of its degree. This yields the\nclaimed bound for the **annihilator**, already on compact sections.",
+      "uses": [
+        "ACPJD1",
+        "ACPJ2u",
+        "CompactSectionAction",
+        "NormalizedInductionSpecialization"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

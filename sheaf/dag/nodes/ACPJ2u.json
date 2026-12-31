@@ -1,0 +1,68 @@
+{
+  "id": "ACPJ2u",
+  "kind": "statement",
+  "source": "AC companion parabolic-core.md#pj2-the-filtration-given-by-all-flags, PJ2u",
+  "statement": "Any invariant closed bound on the incidence image bounds V(gr Q) for the ordinary quotient PBW filtration.",
+  "stmt_deps": [
+    "ACParabolicCore"
+  ],
+  "proof_deps": [
+    "ACPJ1",
+    "ACPS1",
+    "ACPS2",
+    "ACPS3",
+    "ACB6",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "scope": "Finite-dimensional classical matrix pairs over ℂ with their compact forms, including disconnected groups and the specified covers.",
+    "issue": 538,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/parabolic-core.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/parabolic-core.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Give $D$ the following auxiliary filtration $F$. For $u\\in U$ form the family\n$$\n        \\sigma_u(g)=[\\operatorname{Ad}(g^{-1})u]\\in T.\n$$\nIt is regular on frames, satisfies $\\sigma_u(gp)=p^{-1}\\sigma_u(g)$ for the conjugation action on $T$, and has kernel $K(J)$ as a family. Say $[u]\\in F_i$ if all values belong to $T_{\\le i}$. This is well defined, exhaustive and zero below zero. The ordinary quotient PBW level $i$ is contained in $F_i$. The inequality is deliberately one-sided. Left multiplication by a letter takes $F_i$ into $F_{i+1}$, since on the chart it multiplies by that letter transported into the frame.\n\nTaking the degree-$i$ part in $T$ gives a graded injection of $R$-modules\n$$\n                 \\operatorname{gr}_F D\n                \\hookrightarrow\n                 \\Gamma(\\mathcal Z_J,\\mathcal O)\n \\tag{PJ3}\n$$\nwhere the right side means exactly the compatible functions of PS1. For a word of degree $d$, the original section uses coordinates of $T_{\\le d}$. The components above $i$ vanish as functions on every flag chart if they vanish at all its points, since the flag chart itself is reduced. Its class modulo $T_{\\le i-1}$ is therefore a regular family of homogeneous degree-$i$ functions in the indicated coordinate ring, even with nilpotents in the coefficients. Conversely a zero family of these symbols puts all values in $T_{\\le i-1}$. This proves injectivity, and evaluation of a letter at the transported matrix proves $R$-linearity. The class of $1$ goes to $1$.",
+      "uses": [
+        "ACPJ1",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACB6",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By (PS3) the right side is finite over $R$. The polynomial ring is Noetherian, so the same holds on the left. This proves that $F$ is good. For completeness, finite homogeneous generators of the symbol lift to generators of all levels by induction on $i$. This gives finite-dimensional levels, even though $F$ was defined by an intersection over all flags. Also $F$ is preserved by conjugation. For the support we have\n$$\n \\operatorname{Ann}_R(\\operatorname{gr}_F D)\n     = \\ker\\big(R\\longrightarrow\\Gamma(\\mathcal Z_J,\\mathcal O)\\big).\n \\tag{PJ4}\n$$\nOne inclusion follows from (PJ3), the other by applying the annihilator to the unit. This argument only uses a filtered **module** on the left. Multiplicativity of $F$ on $D$ is unnecessary.\n\nIn particular **any** closed bound on the incidence image bounds the ordinary PBW support. Each polynomial vanishing on the image is nilpotent on every chart by the Nullstellensatz. A single exponent suffices for that polynomial since the cover is finite. Apply (PJ4) and the common pieces of B6 to compare $F$ with the ordinary quotient filtration. This part needs no closed-image theorem.",
+      "uses": [
+        "ACPJ1",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACB6",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

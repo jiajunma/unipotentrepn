@@ -1,0 +1,68 @@
+{
+  "id": "ACY6",
+  "kind": "statement",
+  "source": "AC companion minors.md#y6-enlarging-the-lattice-and-lifting-a-basis, Y6",
+  "statement": "For a reduced source layer the enlargement P⁺=P+s⁻¹dP in the exceptional case, or P in the ordinary case, has the same specialization class. It is locally free over the enlarged algebra near every surviving root before specializing.",
+  "stmt_deps": [
+    "ACPlaneFamily"
+  ],
+  "proof_deps": [
+    "ACY3",
+    "ACY5",
+    "ACS2",
+    "PlaneReducedLayers",
+    "LeviPuncturedGenerators",
+    "ACFA2",
+    "ACB4"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 415,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/minors.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/minors.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take one homogeneous reduced layer $N$ of the source symbol module, using the ideal of $Y'$. Choose a finite equivariant lattice\n$$\n P\\subset P^\\times=(\\mathbf C[K]\\otimes N)^H[s,s^{-1}]\n$$\nfor the action of N4. This is possible by N5 and S2. The module $P$ is over $A$ since $N$ is reduced over the source bound. Replace it by\n$$\n P^+=\n \\begin{cases}\n P,&e=0,\\\\\n P+s^{-1}\\mathfrak d P,&e=1 .\n \\end{cases}\n$$\nIt remains finite over $A$, equivariant and embedded in $P^\\times$. It has the same specialization **class** by S2. It need not give the same module at zero. Near any target top in the chart it equals $A^+P$ by (3), in particular it is a finite $A^+$-module there.\n\nThe central module $P^+/sP^+$ is a finite equivariant module on the reduced top orbit on restriction. Its underlying $B_0$-module is free locally. Indeed a finite module on a reduced homogeneous space is free on some nonempty open set by clearing denominators on an irreducible component away from the others. The translates cover. Alternatively use a maximal minor in a local finite presentation and the constant fibre dimension under translation. This argument applies also to the zero module.",
+      "uses": [
+        "ACY3",
+        "ACY5",
+        "ACS2",
+        "PlaneReducedLayers",
+        "LeviPuncturedGenerators",
+        "ACFA2",
+        "ACB4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It is locally free over (4) as well. For the only additional case let $u^2=d$ with $d$ a unit. If $Q$ is the central module, the surjection from the extension of scalars of its underlying $B_0$-module to $Q$ has **linear section over the quadratic algebra**\n$$\n v\\longmapsto \\tfrac12(1\\otimes v+u^{-1}\\otimes u v).\n$$\nIndeed multiplying by $u$ on either side gives the same expression, using $u^2=d$. Thus $Q$ is a direct summand of a finite free module. At each local ring it is free, by lifting a basis modulo the maximal ideal, splitting the surjection and applying Nakayama to its kernel.\n\nLocalize $P^+$ at any one of the points of (4). Lift a basis modulo $s$. It generates by Nakayama. Every relation has coefficients divisible by $s$, and dividing by $s$ gives another relation, since $P^+$ has no $s$-torsion. The finitely generated relation module therefore equals $s$ times itself and vanishes by Nakayama. We have proved local freeness **before specialization**, including in the presence of arbitrary nilpotent layers in the original source. No completion or normality of the entire orbit closure enters this step.",
+      "uses": [
+        "ACY3",
+        "ACY5",
+        "ACS2",
+        "PlaneReducedLayers",
+        "LeviPuncturedGenerators",
+        "ACFA2",
+        "ACB4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

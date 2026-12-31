@@ -1,0 +1,72 @@
+{
+  "id": "ACI2",
+  "kind": "statement",
+  "source": "AC companion insertion.md#i2-complex-bounds-and-attainment, I2",
+  "statement": "The full complex orbit induced from zero on the linear block and any middle orbit has exactly the inserted columns. All prescribed middle points and flags attain the bound. Over a top point the middle must be on its top orbit.",
+  "stmt_deps": [
+    "ACColumnInsertion"
+  ],
+  "proof_deps": [
+    "ACI1",
+    "ACNC2",
+    "ACG2",
+    "ACG1"
+  ],
+  "bmsz": {
+    "scope": "One real isotropic plane in any of the six JAMS families. Full compact and full complex groups, complex dimension κ>0, even for quaternionic groups. Allow any insertion depth.",
+    "issue": 377,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/insertion.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/insertion.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Work at $s=0$ in the incidence (G2) with $Y=\\overline{\\mathcal O'}$. Write $\\pi:E^\\perp\\to E^\\perp/E$ and $\\bar x$ for the middle transformation. For $j\\ge0$,\n$$\n r_j\\le r'_j+2\\kappa,\\qquad\n r_{j+1}\\le r'_j+\\kappa,\\qquad r_{j+2}\\le r'_j .\n$$\nIn fact $x^j E^\\perp$ projects to $\\operatorname{im}\\bar x^j$ with kernel of dimension at most $\\kappa$. Enlarging the domain to $V$ adds at most $\\kappa$. For the second inequality use $xV\\subset E^\\perp$, and for the third also $xE=0$. These arguments allow the actual middle ranks on the right. Use the first inequalities through index $q$, the second at $q+1$ and the third from $q+2$ onwards. In exception $e=1$ the form $B(-,x^{q+1}-)$ is alternating, so $r_{q+1}$ is even. Its proposed upper bound $r'_q+\\kappa$ is odd. Indeed $r'_q-c'_{q+1}=r'_{q+1}$ is even by the same form on the source. Lower this bound by one. The resulting bounds are exactly the ranks of (I), by summing its columns.",
+      "uses": [
+        "ACI1",
+        "ACNC2",
+        "ACG2",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Build $x$ with those columns by G1. Include in $E$ the bottoms of **all** chains of length $\\ge q+2$. When $e=1$ add one isotropic line in the bottom of the pair of length $q+1$, for its symmetric primitive form $\\beta_{q+1}$. This is a totally isotropic $\\kappa$-plane. In $E^\\perp/E$ each fully selected block loses two positions. In the exceptional pair choose primitive isotropic generators $u,v$ in duality, the first selected. Quotienting loses the bottom on $u$ and perpendicularity loses the top on $v$. Thus this pair gives two lengths $q$, empty for $q=0$. The remaining chains are unchanged. This gives exactly the source partition.\n\nBy G2a, transitivity on flags and the action of the full middle group show that these equalities are attained for every flag and every prescribed middle point in $\\mathcal O'$. The lifts form an affine space of upper blocks, on which attaining the finitely many ranks is a nonempty open condition. Taking closure, first on this space and then over the middle orbit, proves that the image is the closure of the shape (I). Over any top point the first and third inequalities together force equality of the middle ranks for **all** $j$. This excludes the entire boundary of the source.",
+      "uses": [
+        "ACI1",
+        "ACNC2",
+        "ACG2",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In detail, for $0\\le j\\le q$ the actual middle rank must be maximal in the first inequality since the left side takes the value $r'_j+2\\kappa$. For $j\\ge q$ use the third inequality with equality $r_{j+2}=r'_j$. The free upper-block space over a fixed middle point is irreducible since it is affine space. Inverting the nonzero witness minors gives an open dense part in it. Thus the top shape contains a nonempty relatively open set of the entire induction locus and is the unique such full shape. The entire saturation of that locus lies in its closure by the rank bounds, and G2 gives the opposite containment for the incidence over the closed middle bound.",
+      "uses": [
+        "ACI1",
+        "ACNC2",
+        "ACG2",
+        "ACG1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

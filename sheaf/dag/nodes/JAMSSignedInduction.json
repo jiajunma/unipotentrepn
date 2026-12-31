@@ -1,0 +1,37 @@
+{
+  "id": "JAMSSignedInduction",
+  "kind": "definition",
+  "source": "JAMS, DOI 10.1090/jams/1082, corrected (9.36)–(9.37), D5",
+  "statement": "Write u=c′₁, δ=κ−u and e_j=(j,j). Applied to a source sequence A′, the term [P,Q|R] denotes the bottom sequence (P,Q,A′₁−R,A′₂,…) with a negative coordinate giving zero. Use one basis vector per signed orbit with integral coefficients, then extend scalars to ℂ. The corrected (9.36)–(9.37) rule on a basis vector is the following table. For a source sign sequence $A=(A_1,A_2,\\ldots)$ write $[P,Q\\mid R]_A$ for the target sequence\n$$\n (P,\\ Q,\\ A_1-R,\\ A_2,\\ A_3,\\ldots).\n$$\nA negative coordinate gives the zero term. The notation $e_b=(b,b)$ includes $e_0=(0,0)$. Each pair $P$ or $Q$ in the table denotes a **separate** output. An unrestricted split consists of nonnegative integers $a,b$. In a quaternionic row impose the indicated coordinate parity, in addition to even $\\kappa$. In the negative rows impose $R\\le A_1$ coordinatewise.\n\n| Type | Range | Output $[P,Q\\mid R]_A$ | Coefficient |\n|---|---|---|---:|\n| $B,D,C^*$ | $\\delta\\ge0$ even | $[e_0,e_{\\delta/2}\\mid e_0]_A$ | $1$ |\n| $B,D$ | $\\delta\\ge0$ odd | $[e_1,e_{(\\delta-1)/2}\\mid e_0]_A$ | $2$ |\n| $B,D,C^*$ | $\\delta<0$ | $[(a,b),e_0\\mid(a,b)]_A$, $a+b=-\\delta$, both even in $C^*$ | $1$ |\n| $C,M,D^*$ | $\\delta\\ge0$ | $[e_0,(a,b)\\mid e_0]_A$, $a+b=\\delta$, both even in $D^*$ | $1$ |\n| $C,M,D^*$ | $\\delta<0$ even | $[e_{-\\delta/2},e_0\\mid e_{-\\delta/2}]_A$ | $1$ |\n| $C,M$ | $\\delta<0$ odd, $t=(1-\\delta)/2$ | $[e_{t-1},e_1\\mid e_t]_A$ | $2$ |",
+  "stmt_deps": [
+    "ACColumnInsertion",
+    "ACOrbitClass"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "JAMS Proposition 9.5 pp. 67–69 and (9.38), A06. Use an arbitrary continuous extension with trivial radical on the given representation or the corresponding pair action. Use κ≥c′₂ and κ>0, even in quaternionic types. Both central parts in type M.",
+    "issue": 338,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/blueprint/papers/parabolic/one-plane.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
