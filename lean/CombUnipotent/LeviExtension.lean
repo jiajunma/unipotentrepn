@@ -1872,3 +1872,6 @@ import CombUnipotent.LeviExtension.PencilBranchSwap
 import CombUnipotent.LeviExtension.PencilBranchGrading
 import CombUnipotent.LeviExtension.PencilBranchAction
 import CombUnipotent.LeviExtension.PencilBranchEquation
+import CombUnipotent.LeviExtension.PencilBranchOrbit
+import CombUnipotent.LeviExtension.PencilBranchAmbient
+import CombUnipotent.LeviExtension.PencilBranchLift
