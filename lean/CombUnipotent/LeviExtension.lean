@@ -1718,3 +1718,7 @@ import CombUnipotent.LeviExtension.PencilColumnResidual
 import CombUnipotent.LeviExtension.PencilColumnLimit
 import CombUnipotent.LeviExtension.PencilColumnZero
 import CombUnipotent.LeviExtension.PencilColumnNonzero
+import CombUnipotent.LeviExtension.PencilColumnPair
+import CombUnipotent.LeviExtension.PencilColumnAction
+import CombUnipotent.LeviExtension.PencilColumnGrading
+import CombUnipotent.LeviExtension.PencilColumnBasis
