@@ -1987,3 +1987,6 @@ import CombUnipotent.LeviExtension.PuncturedEquationPoint
 import CombUnipotent.LeviExtension.PuncturedEquationParameter
 import CombUnipotent.LeviExtension.PuncturedEquationEntry
 import CombUnipotent.LeviExtension.PuncturedEquationCoordinates
+import CombUnipotent.LeviExtension.PuncturedEquationVariable
+import CombUnipotent.LeviExtension.PuncturedEquationLinear
+import CombUnipotent.LeviExtension.PuncturedEquationLift
