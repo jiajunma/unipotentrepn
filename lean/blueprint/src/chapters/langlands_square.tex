@@ -463,3 +463,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   For a chosen vector $x$, all its matrix coefficients form the range of the linear map $\ell\mapsto(k\mapsto\ell(r(k)x))$. Each such function depends only on the restriction of $\ell$ to the orbit span of $x$. If that span is finite dimensional, the range lies in a linear image of its finite dimensional dual. Translation by $h$ acts by replacing $\ell$ with $\ell\circ r(h)$. Thus the range is finite dimensional, stable under left translations, and consists of continuous functions whenever the given coefficients are continuous.
 \end{proof}
+
+\begin{lemma}[Combining spaces of compact coefficients]
+  \label{lem:levi_window_profile_sum}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_profile_translate, BMSZ.Theory.LeviExtension.CompactBase.window_profile_continuous, BMSZ.Theory.LeviExtension.CompactBase.window_profile_sum}
+  \leanok
+  A finite family of finite dimensional spaces of continuous functions on $K$, stable under left translations, is contained in one such space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sum the coefficient spaces for the finitely many chosen vectors. The sum is finite dimensional. Every summand is stable under left translation and consists of continuous functions. These properties pass to the sum by checking zero and sums of two functions. The inclusion of each summand ensures that all selected coefficients survive, including when a vector occurs more than once.
+\end{proof}

@@ -1503,3 +1503,6 @@ import CombUnipotent.LeviExtension.WindowProfileLinear
 import CombUnipotent.LeviExtension.WindowProfileFinite
 import CombUnipotent.LeviExtension.WindowProfileLeft
 import CombUnipotent.LeviExtension.WindowProfileSpace
+import CombUnipotent.LeviExtension.WindowProfileTranslate
+import CombUnipotent.LeviExtension.WindowProfileContinuous
+import CombUnipotent.LeviExtension.WindowProfileSum
