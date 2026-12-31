@@ -1,0 +1,61 @@
+{
+  "id": "CountingTheorem215",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/type-a.md §A4",
+  "statement": "C-2.15, the first equality in (7.11) and (7.15). For the two unitary forms the packet size is the shifted signature painting count on the good transpose if (2.6) holds and zero otherwise. Under (2.6) and (2.7) it is the residual packet size.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "CountingLemma76",
+    "CountingProposition73",
+    "CountingEquation77",
+    "CountingMatchingBranch",
+    "SommersOneBox",
+    "CountingLemma66"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4–2.5, 6–7. Real and quaternionic general linear groups, ordinary and covered unitary groups, genuine summands on the determinant cover. Complex general linear inputs use both Lie factors. Retain the full compact group, all singular parameters and the empty cases.",
+    "issue": 771,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/type-a.md",
+      "papers/BMSZ_JEMS_correction.tex#L295",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=52",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=9"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/type-a.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the good term of R3 use (7.14) and two successive\nvertical strips $s,r$ by the strip rule. The starting\nshape has even rows, dotted. The next letters give\nexactly the two one-per-row additions of C-2.13.\nThe inverse reads the three prefixes and their sizes.\nThere are $2t$ dots and the two sizes obey $t+s=q_g$\nand $t+r=p_g$. Thus the term counts exactly the paintings\nof signature $(p_g,q_g)$. A1 proves the first equality\nof (7.11) and the formula of C-2.15, since\n$|\\gamma|=n_b/2$. If $\\alpha_b=2\\gamma$ but the\nsignature range fails, there is no painting satisfying\nthe shifted signature, agreeing with the initial test.\nThe parity of the residual rank is the original parity\nand the residual ordinary or genuine convention is the\nsame by T2. Therefore the good coefficient equals the\nentire good packet size, proving (7.15) also when that\nsize is zero. At residual rank zero the empty painting\nhas signature $(0,0)$ and the prescribed central part\non the covering group of zero rank has dimension one.",
+      "uses": [
+        "CountingLemma76",
+        "CountingProposition73",
+        "CountingEquation77",
+        "CountingMatchingBranch",
+        "SommersOneBox",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

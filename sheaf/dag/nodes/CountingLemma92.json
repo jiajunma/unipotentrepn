@@ -1,0 +1,72 @@
+{
+  "id": "CountingLemma92",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/linear.md §J5",
+  "statement": "C-9.2. Reading the last d on each left column identifies the common-dot bad paintings with the linear paintings of (9.2). The count equals the size of the genuine or ordinary linear packet of the actual Levi, also at rank zero.",
+  "stmt_deps": [
+    "CountingAPaintings",
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingBadCoefficient",
+    "CountingPrimitiveLabels",
+    "CountingProposition74",
+    "CountingTheorem212",
+    "ACFT1",
+    "CompactSectionStages",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions.",
+    "issue": 779,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/type-induction.md#ai6-characters-in-counting-and-examples",
+      "papers/BMSZ_JEMS_correction.tex#L361",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=11",
+      "lean/blueprint/papers/ac/real-linear.md#rl3-the-actual-sheet-on-a-metaplectic-levi",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=61"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/linear.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Write $h_i$ for the rows of $\\check{\\mathcal O}'_b$, obtained\nby taking one row of each equal pair with multiplicities.\nThe following maps implement C-9.2 column by column.\n\n* In $B,M$ a height $2a+1$ gives heights $a+1,a$.\n  The right column is dotted and the left ends in $c$\n  or $d$ after the same dots. On the linear column\n  put $2a$ dots followed by that last letter.\n* In $C,D$ a height $2a$ gives two columns of height $a$.\n  By equality of the dots and column uniqueness these\n  are either all dots or have terminal $d,c$ respectively.\n  On the linear side put $2a$ dots in the former case\n  and $2a-2$ dots followed by $c,d$ in the latter.\n* In $C^*,D^*$ both columns of height $a$ are dotted\n  and the sole linear choice is the all-dot column\n  of height $2a$.\n\nThe prefix tests are equivalent in both directions.\nWithin each equal-height run a final $d$ on the left\nis possible exactly on a suffix, by deleting that letter\nand requiring a diagram. For $C,D$ this is also the\nsuffix having a final $c$ on the right. Across different\nheights the loss of at most one on either side still\ngives decreasing dot heights, and the intermediate\nheights are decreasing by the same inequality. On the\nlinear side the suffix test suffices by A3. Thus the\nlast-$d$ test of p. 61 has the specified inverse and\nincludes the case $a=0$ in the odd list. The empty\nlists correspond uniquely.",
+      "uses": [
+        "CountingBadCoefficient",
+        "CountingPrimitiveLabels",
+        "CountingProposition74"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $M$ use the Cartesian square (2.15). Tensor a real\nlinear pair, pulled back to the inverse image, by\n$\\chi(g,z)=z$ on $z^2=\\operatorname{sgn}\\det g$.\nIt has zero derivative and is the chosen genuine\ncharacter. Conversely cancel it on any genuine pair.\nThe deck group then acts trivially so the full compact\naction descends, with the same Lie action. These\nfunctors are inverse on objects and maps and preserve\nthe annihilator. On compact linear blocks the root of\nthe product determinant is the single root coordinate\nof this Levi. In a product of covers it is the product\nof the individual roots, trivial on the kernel of that\nmultiplication. Thus this is also the sheet used by FT1\nunder induction in stages. At size zero it gives the\nprescribed character of the two-point kernel. With\nJ4 this proves both equalities of C-9.2 including the\nquaternionic dimension $n_b/2$.",
+      "uses": [
+        "CountingTheorem212",
+        "ACFT1",
+        "CountingProposition74",
+        "CompactSectionStages",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

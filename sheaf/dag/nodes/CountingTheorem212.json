@@ -1,0 +1,61 @@
+{
+  "id": "CountingTheorem212",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/linear.md §J4",
+  "statement": "C-2.12. The real and quaternionic flag constructions of §2.4 yield a bijection from the specified paintings to the simple pairs of the packet.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "ACFT1",
+    "ACFT2",
+    "ACFT3",
+    "ACFT4m",
+    "CountingScalarLinear",
+    "CountingProposition74",
+    "CountingEquation72"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4–2.5, 6–7. Real and quaternionic general linear groups, ordinary and covered unitary groups, genuine summands on the determinant cover. Complex general linear inputs use both Lie factors. Retain the full compact group, all singular parameters and the empty cases.",
+    "issue": 770,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/type-induction.md#ai6-characters-in-counting-and-examples",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/linear.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Apply FT1 to each list with the order of columns in the\npaper. The only exterior test that occurs has degree\n$r$ the sum of the sizes of the blocks ending in $d$,\nand it occurs once. The full compact signs are essential\nfor this statement. If two such pairs are isomorphic,\ntheir degrees agree. By FT2 their invariant-operator\nscalars agree on that line. FT3 is an identity of\npolynomials after simultaneous permutation of exponents\nand bits. In particular its use is valid on these singular\nlists, even when adjacent intertwiners themselves have\nzeros or poles there. FT4 recovers the marked multiplicity\nof every size. The suffix rule of A3 recovers the actual\npainting by fixing the positions inside each run.\nConversely equal paintings prescribe the same flag and\ncharacter.\n\nThus J3–J4 give an injection of the paper's real painting\nset, and J3 gives the quaternionic injection since there\nis at most one painting. By A3 and (7.2) each injection\nhas cardinality equal to that of the entire packet.\nThis proves C-2.12 on the two stated groups. If a\nquaternionic dual row is odd the painting set and packet\nare both empty.",
+      "uses": [
+        "ACFT1",
+        "ACFT2",
+        "ACFT3",
+        "ACFT4m",
+        "CountingScalarLinear",
+        "CountingProposition74",
+        "CountingEquation72"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

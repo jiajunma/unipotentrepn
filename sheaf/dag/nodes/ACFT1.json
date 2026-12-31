@@ -1,0 +1,81 @@
+{
+  "id": "ACFT1",
+  "kind": "statement",
+  "source": "AC companion fine-types.md#ft1-the-line-on-which-to-evaluate, FT1",
+  "statement": "The compact multiplicity of W_j is one for j=r and zero otherwise, also on the stated minimal series with internal exponents −ρ. For a finite-length scalar induction just one simple factor, counted with multiplicity, retains the exterior type.",
+  "stmt_deps": [
+    "CountingExteriorTest"
+  ],
+  "proof_deps": [
+    "ACA1",
+    "ACC1",
+    "ACC8m",
+    "SpecialOrthogonalOrientation",
+    "CompactSectionAction",
+    "CompactSectionStages"
+  ],
+  "bmsz": {
+    "scope": "Counting §§2.4, 2.7 and 9.2 and correction C07. Real GL, SO(n,n+δ) (δ=0,1) on the prescribed component, or metaplectic at rank n. Use normalized compact-finite induction and retain all compact components.",
+    "issue": 610,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/fine-types.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=61",
+      "papers/BMSZ_JEMS_correction.tex#L381"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/fine-types.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the following groups, with their specified compact groups. Write $E=\\mathbf C^n$.\n\n| Group | Compact action on $E$ | Test $W_r$ |\n|---|---|---|\n| $\\mathrm{GL}_n(\\mathbf R)$ | defining orthogonal | $\\bigwedge^r E$ |\n| $\\mathrm{SO}(n,n+\\delta)$, $\\delta=0,1$ | first orthogonal factor | $\\bigwedge^r E$ |\n| $\\mathrm{Mp}_{2n}(\\mathbf R)$ | defining unitary | $\\bigwedge^r E$ times the common sheet character |\n\nThe orthogonal groups here retain the full real determinant-one group. For the second row use the chosen maximal real isotropic flag. Choose bases so that its isotropic vectors are sums of corresponding positive and negative basis vectors. Changing the final orientation in the split even case can be done on the negative factor, leaving the positive factor unchanged. In the third row the sheet means the character of the compact determinant cover restricting to the chosen genuine character of (2.15) on the linear subgroup. Use it also in all minimal characters below. It has zero differential on the real linear Levi. In the compact realization this is the square root in C1, or its inverse in the reciprocal convention.",
+      "uses": [
+        "ACA1",
+        "ACC1",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the upper minimal parabolic $B_0=M_0 A_0 N_0$. All three groups have a real split torus of rank $n$, with coordinates on the ordered lines of the flag. The positive part has entries $a_i>0$ there, and inverse entries on dual lines if present. After taking out the sheet, $M_0$ acts by all independent signs on these coordinates. Indeed the compact stabilizer of the complete real flag in GL preserves the successive orthogonal lines. In the orthogonal pair it acts with matching signs on the two lists, and with determinant one on the remaining space of dimension $\\delta$. In the symplectic case the orthogonal changes of a real Lagrangian extend to the dual block and one takes their inverse image in the cover. The Lie algebra splits as a vector space\n$$\n          \\mathfrak g=\\mathfrak a\\oplus\\mathfrak n\\oplus\\mathfrak k.\n$$\nUse the compact plus triangular decomposition in C1 for successive flag steps, or pair strict root spaces under the Cartan involution. The compact stabilizer is finite, so the sum is direct. The compact groups are transitive on the corresponding real flag spaces, using F4 for the orientation and ordinary orthonormal frames inside each plane.",
+      "uses": [
+        "ACA1",
+        "ACC1",
+        "SpecialOrthogonalOrientation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $P(\\varepsilon,\\nu)$ denote the compact-finite normalized minimal induction, with sign bits $\\varepsilon_i$, complex exponent $\\prod a_i^{\\nu_i}$ and the fixed sheet when required. The half modulus is extra. Use the left covariance and right translation of C3. For $I=\\{i:\\varepsilon_i=1\\}$, evaluation at $1$ identifies\n$$\n \\operatorname{Hom}_{K_0}(W_j,P(\\varepsilon,\\nu))\n =\\begin{cases}\n       \\mathbf C\\,\\ell_I & j=|I|,\\\\\n       0                 & j\\ne|I|,\n   \\end{cases}\n$$\nwhere $\\ell_I$ extracts the ordered basis wedge with indices $I$. To check this, a compact map with evaluation $\\ell$ is $w\\mapsto(k\\mapsto\\ell(k w))$, and the exact condition on $\\ell$ is equivariance for $M_0$. Independent signs separate all the basis wedges. They also show irreducibility of $W_j$ since permutations act transitively on the wedges and can be lifted to the actual compact group. In the orthogonal pair a change of determinant on the first factor is matched on the second. In the metaplectic case divide out the common character in this calculation.",
+      "uses": [
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now take positive sizes $b_i$ summing to $n$ and sign bits $s_i$ on the real linear blocks. Induce their scalar characters with the same sheet convention. This module embeds in the preceding minimal induction with the list\n$$\n          (\\varepsilon,\\nu)=\n       \\coprod_i \\big((s_i,\\ldots,s_i),-\\rho_{b_i}\\big),\n    \\qquad  \\rho_b=((b+1)/2-j)_{1\\le j\\le b}.\n \\tag{FT1}\n$$\nIndeed a section for the larger parabolic already satisfies its restriction to the minimal flag. The ratio of the two half moduli is the product of the internal linear half moduli by F2. Their exponents are $\\rho_b$ by multiplying the ratios $a_i/a_j$ for $i<j$. This explains the minus sign. The distinguished wedge functional is equivariant on the entire compact block subgroup since it uses exactly the full sign blocks. Thus the compact multiplicities agree with the minimal calculation for every $W_j$. This includes degree zero and the empty flag. On any finite-length such induction, compact projection therefore puts $W_r$, $r=\\sum s_i b_i$, in exactly one simple factor including multiplicity.",
+      "uses": [
+        "CompactSectionStages",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

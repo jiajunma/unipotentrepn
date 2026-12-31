@@ -1,0 +1,73 @@
+{
+  "id": "ACFT2",
+  "kind": "statement",
+  "source": "AC companion fine-types.md#ft2-a-polynomial-on-the-multiplicity-space, FT2",
+  "statement": "Invariant word operators act on the unique line by subquotient-compatible polynomials in the exponents. There are tensors of order 2m with prescribed top scalar ∑_{i∈I}ν_i^{2m}.",
+  "stmt_deps": [
+    "CountingExteriorTest"
+  ],
+  "proof_deps": [
+    "ACFT1",
+    "PBWFilteredBasis",
+    "CompactSectionAction",
+    "ACA1",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "Counting §§2.4, 2.7 and 9.2 and correction C07. Real GL, SO(n,n+δ) (δ=0,1) on the prescribed component, or metaplectic at rank n. Use normalized compact-finite induction and retain all compact components.",
+    "issue": 610,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/fine-types.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=61",
+      "papers/BMSZ_JEMS_correction.tex#L381"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/fine-types.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take $r=|I|$. For an invariant tensor $D=\\sum u_\\alpha\\otimes T_\\alpha$ in\n$$\n       \\left(U(\\mathfrak g)\\otimes\\operatorname{End}W_r\\right)^{K_0}\n$$\nlet it send a compact map $f$ to the compact map\n$$\n        w\\longmapsto\\sum_\\alpha \\pi(u_\\alpha) f(T_\\alpha w).\n$$\nInvariance gives equivariance by conjugating both factors. This operation commutes with pair morphisms, and the scalar on the line in FT1 is the same on every subquotient retaining that line. Indeed compact maps lift through quotients by averaging a lift on a finite span. The two nonzero maps of lines for the inclusion and the projection are isomorphisms.\n\nFor a word bound $d$ on the first factor, this scalar $p_D(\\varepsilon,\\nu)$ is a polynomial in $\\nu$ of degree at most $d$. To compute it evaluate on the basis wedge $I$ at $1$. Order the word with the upper triangular letters first and compact letters last, by PBW. At the identity the former act by evaluation of the character differential with its half modulus, with radical letters giving zero. The latter act on the finite-dimensional compact type before evaluation. The part of degree $d$ thus uses only the projection onto $\\mathfrak a$ along $\\mathfrak n+\\mathfrak k$ on every letter of the top symbol. All reordering brackets have lower word order. Equivalently evaluate that symbol at the functional $\\lambda_\\nu$ restricting to $\\nu$ on $\\mathfrak a$ and vanishing on $\\mathfrak n+\\mathfrak k$, then take its $I,I$ entry.",
+      "uses": [
+        "ACFT1",
+        "PBWFilteredBasis",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For every integer $m\\ge1$ we can choose a tensor $D_m$ of order $2m$ whose scalar has degree-$2m$ term\n$$\n                       \\sum_{i\\in I}\\nu_i^{2m}.\n \\tag{FT2}\n$$\nFor GL identify the dual by trace, project along the compact directions to the symmetric matrix $x$ and use $x^{2m}$ on $E$. For the other two rows use half trace in the defining complex space. The split torus in the isotropic basis has opposite entries on the two blocks, so the element with entries $\\nu_i,-\\nu_i$ represents $\\lambda_\\nu$ by triangularity and trace orthogonality to $\\mathfrak k$. Its remaining entry in odd dimension is zero.\n\n* In the orthogonal pair, in positive and negative bases the noncompact matrix has off-diagonal blocks $Q,Q^t$. Use $(QQ^t)^m$ on $E$. The torus gives $Q=(\\operatorname{diag}\\nu,0)$ with the last empty or zero column omitted as appropriate.\n* In the symplectic pair use the eigenspaces for the compact complex structure, identified with $E,E^\\vee$. The two off-diagonal blocks $Q,R$ are symmetric, and $QR$ acts on $E$ by conjugation. The torus interchanges each such pair of basis lines with product $\\nu_i^2$, as the eigenvectors of the complex structure are sums and differences of a real vector and $i$ times its dual partner. Use $(QR)^m$.",
+      "uses": [
+        "ACFT1",
+        "ACA1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In each case send the selected endomorphism to the sum of its actions on the $r$ wedge slots and act trivially on the twisting line. This is an equivariant polynomial in the dual variable, hence an invariant tensor in $\\operatorname{Sym}^{2m}\\mathfrak g\\otimes\\operatorname{End}W_r$. Symmetrize the first factor by averaging all word orders. Its symbol has exactly the diagonal just computed. At $r=0$ the zero tensor suffices.",
+      "uses": [
+        "ACFT1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

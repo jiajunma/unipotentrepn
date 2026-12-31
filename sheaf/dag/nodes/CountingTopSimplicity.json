@@ -1,0 +1,59 @@
+{
+  "id": "CountingTopSimplicity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/linear.md §J2",
+  "statement": "At an exact infinitesimal character in the indicated groups every simple subquotient of a finite-length pair supported within the greatest ideal orbit closure belongs to the corresponding packet and uses at least one unit of total top rank. Total rank one implies simplicity.",
+  "stmt_deps": [
+    "CountingPrimeSpace"
+  ],
+  "proof_deps": [
+    "ACB6",
+    "PairSymbolSaturation",
+    "CountingIdealPacket",
+    "CountingLemma329",
+    "JosephPairPrimitive",
+    "ACB4"
+  ],
+  "bmsz": {
+    "scope": "Real parabolic induction of admissible finitely generated pairs with the full compact and actual lifts, in the general linear, unitary, symplectic and special orthogonal groups of Counting. Include products of Lie factors and all actual Levi embeddings.",
+    "issue": 770,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/type-induction.md#ai6-characters-in-counting-and-examples",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/linear.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Suppose a nonzero finite-length induced pair has the\ngiven exact central character and its symbol is bounded\nby the closure of the connected orbit of the greatest\nideal there. The saturation formula L1 holds\nfor these matrix pairs. Then every simple subquotient\nis in the corresponding packet, and each uses at least\none unit of the total rank over the top compact-complex\norbits of the bound.\n\nIndeed B6 with submodule and quotient filtrations puts\nits symbol inside the original support. The saturation\nformula\nkeeps its annihilator variety inside the same closure,\nsince the compact action is inner on the ambient algebra.\nBy the maximal-ideal test N5 the simple is killed by\nthat ideal. In detail a proper annihilator at this\ncharacter lies inside the greatest ideal. Its variety\ncontains the latter's variety, and the reverse inclusion\nhas just been proved. On the simple pair the annihilator\nis primitive by D7, so a strict inclusion\nwould contradict C-3.29. Thus L1 and the finite number\nof compact-complex orbits force a point of the top in\nthe subquotient symbol. Otherwise the saturation lies\nin the closed proper boundary. The localized module has\npositive length there, by finite generation and the\nfiltration by the reduced support ideal on the open\norbit. These lengths add by B6. In particular a total\ntop rank one forces simplicity. The same reasoning\napplies to products at a single product orbit.",
+      "uses": [
+        "ACB6",
+        "PairSymbolSaturation",
+        "CountingIdealPacket",
+        "CountingLemma329",
+        "JosephPairPrimitive",
+        "ACB4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "CountingNormalizedCenter",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/linear.md §J1",
+  "statement": "A normalized regular section pair for a joint Levi of exact character ν has the same shifted character under the prescribed Cartan inclusion, including the two covering conventions and the chosen component in even orthogonal type.",
+  "stmt_deps": [
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "CompactSectionAction",
+    "PBWFilteredBasis",
+    "ACPB1",
+    "JosephCentralCharacter",
+    "StableCentralCore"
+  ],
+  "bmsz": {
+    "scope": "Real parabolic induction of admissible finitely generated pairs with the full compact and actual lifts, in the general linear, unitary, symplectic and special orthogonal groups of Counting. Include products of Lie factors and all actual Levi embeddings.",
+    "issue": 770,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/type-induction.md#ai6-characters-in-counting-and-examples",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/linear.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let the joint Levi input have exact infinitesimal character\n$\\nu$ in the common Cartan, using the prescribed embedding\nof the Levi. For a central word $z$ take the PBW order\n$\\mathfrak n,\\mathfrak l,\\mathfrak n^-$.\nThe grading with strictly positive eigenvalues on\n$\\mathfrak n$ shows that every term outside the pure\nLevi projection has a radical letter at the left.\nIndeed all terms have total degree zero and the last\nblock has strictly negative degrees. At the identity\nN1 evaluates a left parabolic letter on a section by\nthe inflated Levi action plus $\\rho_{\\mathfrak n}$.\nIn particular the left radical letter kills the value,\nand the pure Levi projection acts by its evaluation at\n$\\nu+\\rho_{\\mathfrak n}$. The scalar shift follows by\napplying the trace character to a Levi highest vector,\nor by shifting just the Cartan variables in its PBW\nprojection. The radical acts by zero on the inflated\nmodule.",
+      "uses": [
+        "CompactSectionAction",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The projection formula PB1\nfor the **opposite** parabolic subtracts precisely\n$\\rho_{\\mathfrak n}$. It applies to every central word:\nthe Levi projection is central by the Lie adjoint action\nand the proof uses the common Cartan and a highest vector.\nChanging the positive roots by a Weyl element does not\nchange the shifted evaluation on a given Weyl orbit,\nby conjugation of the projection and invariance of the\nshifted polynomial. Hence $z$ acts by $\\chi_\\nu(z)$\nat the identity. Translate by all compact elements.\nTheir adjoint actions in the linear, unitary, symplectic\nand special orthogonal groups used here belong to the\nconnected complex inner group, so fix $z$. The kernels\nhave trivial adjoint action. This proves the scalar\non the entire section space, including for singular\ncharacters. In even orthogonal type the common Cartan\nmust be read in the component of the actual plane.\nThe proof also applies to direct products by applying\nthe projections one factor at a time. For complex\nlinear blocks in the unitary group the two coordinate\nlists are placed on the plane and its dual, with the\ncontragredient list in the latter position. This follows\nby differentiating the inverse adjoint on the dual.\nAn order reversal or a negative on a whole string\n$\\rho_h$ does not change its multiset.",
+      "uses": [
+        "ACPB1",
+        "JosephCentralCharacter",
+        "StableCentralCore",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

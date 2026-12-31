@@ -1,0 +1,66 @@
+{
+  "id": "ACFT4m",
+  "kind": "statement",
+  "source": "AC companion fine-types.md#ft4-recovering-the-sign-multiplicities, FT4m",
+  "statement": "For a fixed size list the isomorphism class of the simple factor retaining the test determines the number of marked blocks of each size. For a real linear painting it recovers the painting.",
+  "stmt_deps": [
+    "CountingExteriorTest"
+  ],
+  "proof_deps": [
+    "ACFT3",
+    "ACFT2",
+    "ACFT1",
+    "CountingProposition74"
+  ],
+  "bmsz": {
+    "scope": "Counting §§2.4, 2.7 and 9.2 and correction C07. Real GL, SO(n,n+δ) (δ=0,1) on the prescribed component, or metaplectic at rank n. Use normalized compact-finite induction and retain all compact components.",
+    "issue": 610,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/fine-types.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=61",
+      "papers/BMSZ_JEMS_correction.tex#L381"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/fine-types.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose the full list of block sizes is fixed. Two isomorphic factors retaining the tested type must have the same $r$ by FT1, and the same scalars by FT2. We show they have identical multisets of sizes on their sign blocks.\n\nBy FT3, place all marked coordinates first. The polynomial for $D_m$ now has the same expression for both factors and is separately symmetric in the two sets. Subtract the power sum (FT2). The remainder is a polynomial in the two lists of power sums of degrees at most $2m-1$ with coefficients depending only on the group, $r$ and the chosen operator. To check this directly, products of power sums give the sums over distinct indices plus terms with equal indices combined. Induct on the number of indices to subtract the latter. Averaging ordinary monomials over each permutation group yields a spanning family of such distinct-index sums up to scalar, and the operation respects total degree.\n\nBy (FT1) odd power sums vanish **in each list**. The total power sums are fixed by the block sizes. Thus, starting at $m=1$, equality of the scalars forces equality of the two marked power sums of degree $2m$ at every step. This inference needs only permutations. All sign reflections of a real Weyl group can be omitted. Degree zero is the known cardinality $r$.",
+      "uses": [
+        "ACFT3",
+        "ACFT2",
+        "ACFT1",
+        "CountingProposition74"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The multiset of the marked squared coordinates is determined by these moments. For each possible value use the polynomial equal to one there and zero on all the others, obtained by the product of the corresponding normalized linear differences. Sum over the marked list. This uses only the moments up to one less than the number of distinct possible values, with the empty list immediate. Now recover the largest size $b$ first. A copy of its string contributes two occurrences of $((b-1)/2)^2$ if $b>1$ and one zero if $b=1$. No smaller size contributes to its largest value. Read the number of marked copies, subtract their entire strings, then descend.\n\nFor the real painting, erase the $d$'s. The remaining height is $b$ or $b-1$, its even part filled by dots and the possible last box by $c$. The erased boxes must be a suffix of each equal-height run. Conversely any such collection gives a legal painting, since the two remaining heights and their even parts are weakly decreasing. This is also the sign test and inverse construction. Thus the recovered numbers determine the painting itself.",
+      "uses": [
+        "ACFT3",
+        "ACFT2",
+        "ACFT1",
+        "CountingProposition74"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

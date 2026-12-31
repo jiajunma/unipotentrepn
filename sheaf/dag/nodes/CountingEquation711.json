@@ -1,0 +1,68 @@
+{
+  "id": "CountingEquation711",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/type-a.md §A5",
+  "statement": "C-7.5, all equalities of (7.11). For every good unitary parameter the number of admissible simple pairs in the prescribed packet equals the signature painting count and the number of real nilpotent orbits in the indicated complex orbit.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "CountingSplitSpaces",
+    "SommersStrings",
+    "CountingTheorem215",
+    "ACPB3"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4–2.5, 6–7. Real and quaternionic general linear groups, ordinary and covered unitary groups, genuine summands on the determinant cover. Complex general linear inputs use both Lie factors. Retain the full compact group, all singular parameters and the empty cases.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/type-a.md",
+      "papers/BMSZ_JEMS_correction.tex#L295",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/type-a.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Represent the imaginary dual of the unitary Lie algebra\nby self-adjoint operators $T$ for its nondegenerate\nHermitian form $H$ via $X\\mapsto\\operatorname{tr}(TX)$.\nThe trace is imaginary on skew-adjoint $X$. It is a\nperfect pairing since multiplying by $i$ interchanges\nthe two real forms and the complex trace pairing is\nnondegenerate. This convention fixes the choice of real\norbit for the count. The determinant cover acts via the\nsame group on the dual. Nilpotence and the complex\nJordan diagram are unchanged by this identification.",
+      "uses": [
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each length $l$ the quotient\n$$\n \\ker T^l/(\\ker T^{l-1}+T\\ker T^{l+1})\n$$\ncarries the form $H(x,T^{l-1}y)$. It is Hermitian and\nnondegenerate. Indeed the radical test is\n$T^{l-1}x\\in(\\ker T^l)^\\perp=\\operatorname{im}T^l$,\nequivalent to the displayed denominator after lifting\na preimage and using $T^l x=0$. The quotient dimension\ncounts the length $l$ strings by the Jordan basis.\nFor the longest strings lift a diagonal basis with entries\n$\\pm1$ for this form. On the lifts and their iterates the\nGram matrix is block anti-triangular with this invertible\nantidiagonal. If $D$ is that antidiagonal and $F$ the\ncurrent Gram matrix on the generators against their\n$k$-th iterates, replace the generator matrix $V$ by\n$V+T^{l-1-k}V(-D^{-1}F/2)$ for $k=l-2,\\ldots,0$.\nHere $H$ is linear in the second variable. The two\ncross terms sum to $-F$ since $F$ is Hermitian. The\nquadratic term and all changes at higher powers vanish.\nThus the chains split with just the signed antidiagonal\npairings. Continue on their orthogonal complement, which\nis $T$-stable by self-adjointness. Shorter primitive\nspaces are unaffected by removing the longer chains.\nThis proves existence and uniqueness up to the full\nisometry group for every list of signs on the rows of\n$\\beta$, unordered among equal lengths. Conversely\nthese antidiagonal matrices construct every such orbit.\nAn even row contributes equal inertia indices. An odd\nrow gives one extra index of the sign of its middle entry.",
+      "uses": [
+        "SommersStrings",
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the same shape an odd row in C-2.13 must have just\none final letter $s$ or $r$, and an even row has only\ndots or ends with $sr$. Use the positive sign for $r$\nin the odd case and for the all-dot row in the even\ncase. In an equal-length run the $s$ endings precede\nthe $r$ endings and the all-dot rows precede the $sr$\nendings, by the prefix tests. Across a strict drop\nthese tests are automatic. Indeed at a drop from even\n$h$ the next dot prefix has length at most $h-2$,\nand at a drop from odd $h$ at most $h-1$. In both\ncases the next prefix through $s$ has length at most\n$h-1$. This verifies the inverse construction. Inertia\nis (2.5) and the zero diagram gives just the zero\norbit. For a good parameter P10 identifies the shape\nwith the actual dual orbit. This proves the second\nequality in (7.11). Identifying which orbit occurs in\nthe distributional wavefront set requires a further\nargument beyond this equality of cardinalities.",
+      "uses": [
+        "CountingTheorem215",
+        "ACPB3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

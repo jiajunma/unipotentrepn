@@ -1,0 +1,59 @@
+{
+  "id": "CountingLemma76",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/type-a.md §A4",
+  "statement": "C-7.6. Nonemptiness in unitary type forces paired bad rows and the signature inequalities. The bad coefficient is then one. Odd total size on the determinant cover gives the empty packet.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "CountingLemma63",
+    "CountingMarkedPlanes",
+    "CountingLemma66",
+    "CountingProposition73",
+    "CountingMatchingBranch",
+    "CountingEquation77"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4–2.5, 6–7. Real and quaternionic general linear groups, ordinary and covered unitary groups, genuine summands on the determinant cover. Complex general linear inputs use both Lie factors. Retain the full compact group, all singular parameters and the empty cases.",
+    "issue": 766,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/type-a.md",
+      "papers/BMSZ_JEMS_correction.tex#L295",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/type-a.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In the unitary cases a nonempty packet first requires\n$n_b$ even and $p,q\\ge n_b/2$ by T3. Indeed all bad\ncoordinates must occur in hyperbolic pairs, each costing\none of each sign. This argument also works when no bad\nfactor group can be defined. For a determinant cover\nin odd ambient dimension the good rows are even and the\nbad total odd, so the packet is empty. If the first\ntests pass, put $p_g=p-n_b/2,\\ q_g=q-n_b/2$. The\nbad term of R3 and (7.14) have a nonzero coefficient\nexactly when $\\alpha_b'$ has even rows. This says\n$\\alpha_b=2\\gamma$, since the multiplicity of length\n$h$ is the difference of consecutive column heights.\nThe coefficient is then one. This proves C-7.6.",
+      "uses": [
+        "CountingLemma63",
+        "CountingMarkedPlanes",
+        "CountingLemma66",
+        "CountingProposition73",
+        "CountingMatchingBranch",
+        "CountingEquation77"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

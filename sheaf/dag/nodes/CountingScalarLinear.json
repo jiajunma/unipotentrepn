@@ -1,0 +1,59 @@
+{
+  "id": "CountingScalarLinear",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/linear.md §J3",
+  "statement": "The scalar flag pair prescribed in C-2.12 is simple with exactly the required ideal. The same is true for complex GL with two identical parameter lists, inducing trivial characters from its column flag.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "CountingNormalizedCenter",
+    "HalfNeutralStrings",
+    "ACAI2",
+    "TypeACharacterInduction",
+    "ACPB3",
+    "CountingTopSimplicity"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4–2.5, 6–7. Real and quaternionic general linear groups, ordinary and covered unitary groups, genuine summands on the determinant cover. Complex general linear inputs use both Lie factors. Retain the full compact group, all singular parameters and the empty cases.",
+    "issue": 770,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/type-induction.md#ai6-characters-in-counting-and-examples",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/linear.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For real, quaternionic or complex general linear groups\nlet the flag block sizes over the complexification be\n$h_i>0$ in decreasing order. Count a quaternionic block\nof size $a$ as $2a$. Use arbitrary determinant signs\nin the real row and the trivial characters in the other\ntwo rows. In the complex row use the two Lie factors\non complexification. Each scalar has zero differential\nand parameter $\\rho_{h_i}$ on each factor. J1 gives\ntheir multiset union on each outside factor, exactly\nthe half-neutral parameter for the dual list by E2.\nThe normalization is the one in §2.4 since restriction\nof the real radical trace to the real algebra equals\nthe trace on its complexification.\n\nBy AI2 and L4\nthese admissible pairs have finite length and a single\ntop of rank one with columns $h_i$, bounded by the\ncorresponding closure. This includes the complex case\nwith the product of two equal transpose closures and\nthe diagonal compact action. The bound is exactly the\none for the greatest ideal by P10. J2 proves membership\nand simplicity. The empty list gives the trivial pair\nin zero dimension. For the real group the signs in the\npaper are the indicators that the corresponding columns\nend in $d$. For the quaternionic group these characters\nexist at precisely the possible all-dot inputs of A3.",
+      "uses": [
+        "CountingNormalizedCenter",
+        "HalfNeutralStrings",
+        "ACAI2",
+        "TypeACharacterInduction",
+        "ACPB3",
+        "CountingTopSimplicity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

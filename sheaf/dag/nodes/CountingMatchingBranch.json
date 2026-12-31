@@ -1,0 +1,60 @@
+{
+  "id": "CountingMatchingBranch",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/type-a.md §A2",
+  "statement": "The two matching inductions (7.14) and (7.10) have multiplicity one exactly on diagrams with even row lengths and even column lengths respectively.",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "SymmetricSignBlocks",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4–2.5, 6–7. Real and quaternionic general linear groups, ordinary and covered unitary groups, genuine summands on the determinant cover. Complex general linear inputs use both Lie factors. Retain the full compact group, all singular parameters and the empty cases.",
+    "issue": 764,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/type-a.md",
+      "papers/BMSZ_JEMS_correction.tex#L295",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=52",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=50"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/type-a.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $B_t\\subset\\mathfrak S_{2t}$ stabilize a perfect matching\nas in R2. Its trivial induction is the permutation space\non matchings. The dimension of its commuting algebra\nequals the number of orbits on ordered pairs of matchings,\nsince a commuting matrix is constant on each orbit of\nentries. Superimpose the two matchings using two colors.\nEvery component is an alternating cycle of length $2a$,\nincluding a doubled edge with $a=1$. The half-lengths\npartition $t$. Conversely each such partition gives a pair\nby drawing the cycles, and any two with these half-lengths\nare related by matching starting points and edge colors\ncycle by cycle. The dimension is therefore the number of\npartitions of $t$.\n\nFor every shape $\\mu$ of size $2t$ with even row lengths,\nmap its row permutation module to this space by sending\na tabloid to the sum of matchings internal to each row.\nThis commutes with relabeling. Fix a filling and alternate\nits tabloid under the column permutations. Its image has\npositive coefficient on the matching that pairs adjacent\ncolumns $1,2$ then $3,4$ and so on in each row. Indeed the\ntwo columns of a pair have identical height and their\npermutations must be identical for each matched pair of\nletters still to be in the same row. Conversely these\nconditions suffice and the two signs always multiply\nto one. In particular the identity contributes. By B2\nthe only simple in the row space supporting this column\nsign is $S^\\mu$, once. Thus all the asserted types occur.",
+      "uses": [
+        "SymmetricSignBlocks",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Dividing the row lengths by two puts these types in\nbijection with the partitions of $t$. By semisimplicity\nthe commuting dimension is the sum of squares of the\nmultiplicities, so these are all the types and each\noccurs once. This is (7.14). The sign of $\\mathfrak S_{2t}$\nrestricts to $\\epsilon$, since swapping pairs is even.\nTwisting the result gives precisely the shapes with all\ncolumn lengths even, each once, by B2. This is (7.10).\nAt $t=0$ the calculation uses one empty matching.",
+      "uses": [
+        "SymmetricSignBlocks",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

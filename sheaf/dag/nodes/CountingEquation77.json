@@ -1,0 +1,72 @@
+{
+  "id": "CountingEquation77",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/type-a.md §A1",
+  "statement": "For each type A residue the equal-level sizes are the column lengths of its dual rows. The sign-twisted truncated support of (7.7) is the single transpose Specht type. It is the ordinary Springer type of the transpose orbit. The contribution in (7.2) factors on the actual group of (6.19).",
+  "stmt_deps": [
+    "CountingAPaintings"
+  ],
+  "proof_deps": [
+    "HalfNeutralStrings",
+    "CountingLemma66",
+    "SymmetricSignBlocks",
+    "ClassicalSignSpecial",
+    "HeckeSignTruncation",
+    "CountingProposition333",
+    "CountingProposition326",
+    "ACPB3",
+    "CountingCorollary615",
+    "CountingEquation72"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4–2.5, 6–7. Real and quaternionic general linear groups, ordinary and covered unitary groups, genuine summands on the determinant cover. Complex general linear inputs use both Lie factors. Retain the full compact group, all singular parameters and the empty cases.",
+    "issue": 764,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/type-a.md",
+      "papers/BMSZ_JEMS_correction.tex#L295",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=49"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/type-a.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Within one nonempty residue factor the coordinates at the\nneutral point are the union of the strings $\\rho_{\\alpha_i}$.\nThe multiplicities of their distinct levels are, up to order,\nthe column lengths $\\alpha'_j$. Indeed a length $h$ string\nhas exactly the levels with $2|x|\\le h-1$ of its parity.\nOrdering levels as $0,1,-1,2,-2,\\ldots$ for odd rows and\n$1/2,-1/2,3/2,-3/2,\\ldots$ for even rows puts each string on\nan initial segment of length $h$. The wall subgroup permutes\nthe equal levels. This proves the stabilizer assertion of\n(7.7) using the two factors separately.\n\nFor a symmetric group let $S^\\mu$ be the representation of\nB2. Its first degree is\n$u(\\mu)=\\sum_j\\binom{\\mu'_j}2$ by F2. The sign test for\nblocks of lengths $\\mu'_j$ succeeds once there. By\nY3\nits generic order is at least this sum and at most the\nfirst degree. This proves equality for **every** $\\mu$.\nIn the sign test for blocks of lengths $\\alpha'_j$ a\nsuccessful $\\mu$ must have $\\mu'$ dominating $\\alpha'$\nby B2. Strict dominance makes the sum of binomials strictly\nlarger. In fact for decreasing padded lists $a,b$ of the\nsame total, the difference of twice the sums equals\n$\\sum_j D_j(a_j+b_j-a_{j+1}-b_{j+1})$, where $D_j$ is\nthe cumulative difference. With $D_j\\ge0$, equality\nforces $D_j=0$ at each drop of $a+b$. Between these\nendpoints both lists are constant, so $D$ is linear and\nzero there too. Thus $J$ retains only $S^\\alpha$, once.\nThe least-degree $j$ gives that same type by the single\nmirror line in Y3. After sign twist the answer is $S^\\beta$\nby B2.",
+      "uses": [
+        "HalfNeutralStrings",
+        "CountingLemma66",
+        "SymmetricSignBlocks",
+        "ClassicalSignSpecial",
+        "HeckeSignTruncation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This is also the ordinary Springer convention on the\ntranspose orbit. For a one-parity row list the integral\ngroup is the full permutation group. The unique retained\ntype is the Goldie rank type of the greatest ideal by\nC-3.33. By C-3.26 its Springer orbit is the dense orbit\nof that ideal, which has diagram $\\beta$ by\nP10.\nFor an arbitrary list the two separate calculations give\n(7.7), since induction in the product is the tensor\nproduct, sign is the product sign and the minimum order\nrequires equality in each factor. The empty factor uses\nthe trivial group and the empty diagram. By C-6.15 and\n(7.2) the packet size is the product of the two coefficients\nat these transpose labels, whenever the groups (6.19)\nexist.",
+      "uses": [
+        "CountingProposition333",
+        "CountingProposition326",
+        "ACPB3",
+        "CountingCorollary615",
+        "CountingEquation72"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
