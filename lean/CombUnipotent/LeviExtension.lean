@@ -1168,3 +1168,6 @@ import CombUnipotent.LeviExtension.PencilEntryZero
 import CombUnipotent.LeviExtension.PencilEntryVariable
 import CombUnipotent.LeviExtension.PencilEntryPolynomial
 import CombUnipotent.LeviExtension.PencilEntryValue
+import CombUnipotent.LeviExtension.PencilEntryImage
+import CombUnipotent.LeviExtension.PencilEntryVanishing
+import CombUnipotent.LeviExtension.PencilEntryWitt
