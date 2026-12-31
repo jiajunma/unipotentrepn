@@ -17,6 +17,10 @@ declaration, its owner, its dependencies and the replay records to review.
 A complete paper argument still requires a comparison of the statements
 and all remaining inputs.
 
+The [cycle proof routes](CYCLES.md) join the companion, graded
+comparisons and historical statements. Keep the choice of a proof route
+separate from the status of the corresponding theorem.
+
 ## Baseline
 
 The owner paused ordinary proof production on 31 December 2026. The frozen
