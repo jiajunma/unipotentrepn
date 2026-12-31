@@ -1921,3 +1921,6 @@ import CombUnipotent.LeviExtension.PencilInducedKernel
 import CombUnipotent.LeviExtension.PencilInducedTest
 import CombUnipotent.LeviExtension.PencilInducedCoefficient
 import CombUnipotent.LeviExtension.PencilInducedClosed
+import CombUnipotent.LeviExtension.PencilSliceRight
+import CombUnipotent.LeviExtension.PencilSliceZero
+import CombUnipotent.LeviExtension.PencilSliceLeft
