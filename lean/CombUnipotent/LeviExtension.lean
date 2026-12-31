@@ -1441,3 +1441,6 @@ import CombUnipotent.LeviExtension.WindowAlgebraMultiply
 import CombUnipotent.LeviExtension.WindowAlgebraOne
 import CombUnipotent.LeviExtension.WindowAlgebraSpan
 import CombUnipotent.LeviExtension.WindowWordSpan
+import CombUnipotent.LeviExtension.WindowFactorCount
+import CombUnipotent.LeviExtension.WindowFactorDelta
+import CombUnipotent.LeviExtension.WindowFactorSum
