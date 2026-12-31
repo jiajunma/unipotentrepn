@@ -1966,3 +1966,6 @@ import CombUnipotent.LeviExtension.PencilSpecialNegative
 import CombUnipotent.LeviExtension.PencilSpecialSign
 import CombUnipotent.LeviExtension.PencilSpecialTarget
 import CombUnipotent.LeviExtension.PencilSpecialClosed
+import CombUnipotent.LeviExtension.PencilSpecialProjection
+import CombUnipotent.LeviExtension.PencilSpecialPair
+import CombUnipotent.LeviExtension.PencilSpecialAction
