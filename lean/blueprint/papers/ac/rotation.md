@@ -26,7 +26,7 @@ This assertion only needs the existence of the nondegenerate rank-$k$ chart on t
 
 ## GR2. The preceding oscillator on the two row blocks
 
-By [HC1](identification.md#hc1-all-projections-at-a-painted-row) and [V6](passage.md#v6-the-analytic-projections) there is a surjection onto $T$ from a module
+The polynomial presentation of [PG1](good-pairs.md#pg1-the-input-from-the-painted-construction) gives a surjection onto the shorter constructed pair $T$ from a module
 $$
        \chi\otimes \mathbf C[X,Y]\otimes E,
          \qquad X\in\operatorname{Mat}_{k,\ell},\quad
