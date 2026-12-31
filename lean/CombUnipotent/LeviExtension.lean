@@ -1386,3 +1386,8 @@ import CombUnipotent.LeviExtension.WindowDensityBasis
 import CombUnipotent.LeviExtension.WindowTraceIsolate
 import CombUnipotent.LeviExtension.WindowTraceWeight
 import CombUnipotent.LeviExtension.WindowTraceMultiplicity
+import CombUnipotent.LeviExtension.PencilEvaluationProduct
+import CombUnipotent.LeviExtension.PencilEvaluationRestriction
+import CombUnipotent.LeviExtension.PencilEvaluationTime
+import CombUnipotent.LeviExtension.PencilEvaluationPoint
+import CombUnipotent.LeviExtension.PencilEvaluationFinite
