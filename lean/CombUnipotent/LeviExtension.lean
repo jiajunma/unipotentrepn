@@ -1436,3 +1436,7 @@ import CombUnipotent.LeviExtension.WindowExactTrace
 import CombUnipotent.LeviExtension.WindowWordInclusion
 import CombUnipotent.LeviExtension.WindowWordProduct
 import CombUnipotent.LeviExtension.WindowWordMultiply
+import CombUnipotent.LeviExtension.WindowAlgebraAction
+import CombUnipotent.LeviExtension.WindowAlgebraMultiply
+import CombUnipotent.LeviExtension.WindowAlgebraOne
+import CombUnipotent.LeviExtension.WindowAlgebraSpan
