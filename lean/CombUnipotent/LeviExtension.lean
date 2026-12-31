@@ -1141,3 +1141,8 @@ import CombUnipotent.LeviExtension.IncidencePathCentral
 import CombUnipotent.LeviExtension.IncidencePathPoint
 import CombUnipotent.LeviExtension.IncidencePathTransport
 import CombUnipotent.LeviExtension.IncidencePathValue
+import CombUnipotent.LeviExtension.RegularPathBase
+import CombUnipotent.LeviExtension.RegularPathProduct
+import CombUnipotent.LeviExtension.RegularPathPolynomial
+import CombUnipotent.LeviExtension.RegularPathVanishing
+import CombUnipotent.LeviExtension.RegularPathEval
