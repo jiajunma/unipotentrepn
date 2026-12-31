@@ -1904,3 +1904,6 @@ import CombUnipotent.LeviExtension.PencilInducedProjection
 import CombUnipotent.LeviExtension.PencilInducedFixed
 import CombUnipotent.LeviExtension.PencilInducedBasis
 import CombUnipotent.LeviExtension.PencilInducedChart
+import CombUnipotent.LeviExtension.PencilInducedNegative
+import CombUnipotent.LeviExtension.PencilInducedCenter
+import CombUnipotent.LeviExtension.PencilInducedSection
