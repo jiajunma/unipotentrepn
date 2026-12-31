@@ -1,0 +1,80 @@
+{
+  "id": "JosephWindow",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_lines.tex",
+  "statement": "For X simple highest weight the height exponent equals word growth d. Words of length ≤3n realize every map X[n]→X[n] and the word growth exponent of R is 2d. The orthant decompositions give positive leading coefficients and additive e on finite R-modules.",
+  "stmt_deps": [
+    "JosephHeightGrowth"
+  ],
+  "proof_deps": [
+    "PBWFilteredBasis",
+    "JosephVermaTensor",
+    "JosephCentralCharacter",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 713,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_lines.tex",
+      "lean/blueprint/papers/joseph/lines.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_lines.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Choose $x$ in the real Cartan with positive integral simple-root\nvalues. Central directions can be ignored. For a simple highest\nweight module $X$ with highest vector $v$, let $X[n]$ consist of\nweights at $x$-height at most $n$ below the highest weight.\nUse zero for negative bounds. Write $U_j$ for words of length at\nmost $j$, $R=U/\\operatorname{Ann} X$, with quotient word filtration.\nThe following two estimates will be used together:\n\\[\n \\dim X[n]=b_x(X)n^d+O((n+1)^{d-1}),\\qquad\n \\dim R_n=b(R)n^{2d}+O((n+1)^{2d-1}),\n \\qquad b_x(X),b(R)>0 .\n\\]\nFor degree zero read the formula as eventual equality.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the first estimate order negative root monomials by total\ndegree and then lexicographically, in a fixed PBW order. Relations\non $v$ are weight homogeneous after separating their weight parts.\nLeading exponents are upward closed since commuting letters lowers\nword length. Only finitely many minimal exponents occur. Indeed\nevery infinite sequence of nonnegative integers has an infinite\nnondecreasing subsequence, and one can apply this successively to\neach coordinate. Reduction therefore leaves a basis of the\ncomplement. Cut each coordinate at a bound greater than all the\nminimal exponents in it. Subdivide the part below the bound into\nsingletons. Each surviving box is a fixed translate of a coordinate\northant. For free coordinates of weights $b_1,\\ldots,b_j$ the count\nthrough height $n$ is\n$n^j/(j!\\prod_i b_i)+O((n+1)^{j-1})$ by covering the weighted\nsimplex with unit cubes and shifting its bounding hyperplane by\n$\\sum b_i$. A point contributes one eventually. This proves the\nfirst estimate, with $d$ independent of $x$. The same argument for\nordered words on all letters gives a polynomial growth degree for\n$R$ and for finite filtered modules over it. For a free presentation\nuse a final tie breaker for the generator index. A submodule with\nthe induced filtration has finitely many leading generators by the\nsame argument, lifting them gives a good filtration. Any two good\nword filtrations differ by bounded shifts, by comparing generators.\nThus top coefficients in a fixed degree add on exact sequences\nwith smaller degrees contributing zero.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To see the lower bound on the degree of $R$, the image of $U_{3n}$\non $X[n]$ contains every map $X[n]\\to X[n]$. For a positive word\nof weight $\\beta$ and height $j\\le n$, read its highest-vector\ncoefficient on weight $\\operatorname{wt}(v)-\\beta$. Such\nfunctionals span the dual of that weight space. Otherwise a\nnonzero weight vector in their common kernel could not generate\n$v$, by putting positive letters first in the action and using\nthat no weight is higher than $v$. This contradicts simplicity.\nAfter the positive word apply the polynomial in $x$ which is one\non $v$ and zero at the next $n$ lower integral heights. All surviving\noutputs before this polynomial have height between zero and $n$.\nThen apply a negative word of height at most $n$. This realizes\nevery rank-one matrix by linear combination. Both words have\nlength at most $n$. This construction works for repeated weights\nand does not depend on the highest weight being integral.\n\nConversely put $b=\\max(1,\\max_{\\alpha>0}\\alpha(x))$, taking $1$\nin the absence of roots. The adjoint heights in $U_n$ lie between\n$-bn$ and $bn$. A commutator with more than $2bn$ successive\nnegative letters is zero. If a word sum kills $X[2b^2 n]$, all\nshorter such commutators kill $v$ by expansion. Commuting past\narbitrary negative words shows that it kills $X$. Hence $R_n$\ninjects into the maps from $X[2b^2 n]$ to $X[(2b^2+b)n]$.\nTogether the estimates prove the asserted exponent $2d$.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Give $X=L(w\\eta)$ its highest vector $v$, with $\\eta$ regular\ndominant. For any real Cartan direction $x$ with strictly positive\nintegral simple-root values put $X[n]$ equal to the sum of the\nweight spaces of height at most $n$ below the highest weight.\nLet $b$ be the maximum of one and the positive-root values.\nPBW gives\n$$\n X[n]\\subseteq U_n v\\subseteq X[bn] .\n$$\nThus the exponent $d$ in the window calculation is the ordinary\nword growth exponent of $X$, independent of the direction.\nFor any finite module over $R=U/\\operatorname{Ann}X$ use a word\nfiltration by finitely many generators. All such growth exponents\nare at most $2d$ by the finite free presentation and the window\nestimate for $R$. The coefficient $e$ at degree $2d$ is rational,\na nonnegative multiple of $1/(2d)!$. The reason is that the\nsurviving orthants of unweighted word exponents in a free\npresentation contribute one such multiple per orthant of dimension\n$2d$. In particular no discreteness assumption on a real-valued\ndimension is needed in the maximization step.\n\nFor an exact sequence start with good degrees on the middle\nmodule and take the induced submodule and quotient levels.\nThe graded submodule is finite over the polynomial symbol ring.\nLifting its homogeneous generators gives a good filtration by\ndescending degree. Bounded shifts preserve top coefficients,\nso $e$ is additive. This justifies applying the argument to\nthe submodules, quotient rows and images of maps occurring in\nthe comparison, even if an entry of a matrix has positive\nfiltration degree.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephVermaTensor",
+        "JosephCentralCharacter",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

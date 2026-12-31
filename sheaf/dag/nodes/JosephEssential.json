@@ -1,0 +1,57 @@
+{
+  "id": "JosephEssential",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_lines.tex",
+  "statement": "Every essential left ideal of the prime ring R contains c with rc=0 only for r=0. An essential submodule in a finite submodule of a finite free module has quotient of e zero. Every nonzero submodule of a finite free module has positive e.",
+  "stmt_deps": [
+    "JosephHeightGrowth"
+  ],
+  "proof_deps": [
+    "JosephWindow",
+    "PBWFilteredBasis",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 713,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_lines.tex",
+      "lean/blueprint/papers/joseph/lines.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_lines.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Regard free left modules as rows. For an idempotent $p$ of size $a$\nover $R$ let $P=R^{1\\times a}p$. Write $e(P)$ for the coefficient\nin degree $2d$ of its word growth. The ring is prime, since each\nnonzero ideal sends the faithful simple $X$ onto itself. It is\nNoetherian on either side by the leading-word argument.\n\nCall a submodule essential if it meets every nonzero submodule\nnontrivially. An essential left ideal $I$ contains $c$ such that\n$rc=0$ implies $r=0$. Here is the argument with sides specified.\nIn any nonzero left ideal take a nonzero $a$ with maximal left\nannihilator. By primeness choose $s$ with $asa\\ne0$. The left\nannihilators of $asa$ and $a$ agree. For $b=sa$, $rb^2=0$\nimplies $rb=0$ by applying that equality to $rs$. Thus $Rb$\nmeets the left annihilator of $b$ trivially. Starting with $K=R$,\nchoose such a $b$ in $K\\cap I$ while $K\\ne0$, replacing $K$ by\nits intersection with the left annihilator of $b$. The $Rb$ form\na direct sum, since all later summands kill the earlier $b$ on the\nleft. Noetherianity forces termination, and the sum of the chosen\n$b$ has zero left annihilator.",
+      "uses": [
+        "JosephWindow",
+        "PBWFilteredBasis",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently an essential submodule $E$ of any finite module $Q$\nhas $e(Q/E)=0$ when $Q$ is a submodule of a finite free module.\nFor each generator $v$ of $Q$ the left ideal\n$\\{r:rv\\in E\\}$ is essential: test a nonzero left ideal on $v$\nand distinguish zero image from nonzero image. Modulo $E$ this\ncyclic image is thus a quotient of $R/Rc$. Right multiplication\nby $c$ is injective with bounded degree shift, so the quotient has\nzero coefficient. Sum over generators. Conversely every nonzero\nsubmodule of a finite free module has positive coefficient. Project\nto a nonzero coordinate containing $r\\ne0$. The ideal $RrR$ is\nessential as a left ideal by primeness: for a nonzero left ideal\n$J$ the product $(RrR)J$ is nonzero and lies in their intersection.\nMoreover $RrR$ is a finite sum of $Rr s_i$ by Noetherianity.\nEach is a homomorphic image of $Rr$, proving the assertion.\n\nFor the essential-ideal argument, a nonzero left ideal in the\nprime ring need not be essential. What is used for a nonzero\ncoordinate $r$ is that $RrR$ is essential, which gives positive\n$e(Rr)$ by finite generation. In the construction of a left\nregular multiplier, if $\\sum r_i b_i=0$ then multiply on the\nright by the first $b_i$ with nonzero $r_i b_i$. All later terms\nkill it, and the chosen equality of annihilators forces $r_i b_i=0$.\nThis verifies directness with the indicated sidedness.\nThe argument works in degree zero, where $e$ is ordinary dimension.",
+      "uses": [
+        "JosephWindow",
+        "PBWFilteredBasis",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

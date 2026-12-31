@@ -1,0 +1,55 @@
+{
+  "id": "JosephCellBimodule",
+  "kind": "statement",
+  "source": "Counting v4, p. 23, lean/blueprint/papers/joseph/duality.md",
+  "statement": "C-3.22(c). The entire double cell quotient for W × H is the direct sum of Ind_H^W(S) ⊗ S over the right types equivalent in C-3.20 to the least-degree S_D. This includes all nonintegral and exceptional systems.",
+  "stmt_deps": [
+    "JosephIntegralBlock"
+  ],
+  "proof_deps": [
+    "JosephWeylSelfDual",
+    "CountingDoubleOrder",
+    "JosephFirstDegreeImage",
+    "JosephIntegralCells",
+    "JosephFiniteBlocks"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 721,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/duality.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=23"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/duality.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the action $a\\mapsto g a h^{-1}$ a block of right type\n$S$ has left type $S^*$ by the ordinary description of endomorphisms\nas vectors times covectors. Extending the left action to $W$\ntensors with $\\mathbb C W$ over $A$, free by the coset basis.\nBy L9 this extends both the span and its strict lower subspace,\nso also their quotient. By self-duality the whole quotient is\n$$\n       \\bigoplus_{S\\ \\text{at this step}}\n                  \\operatorname{Ind}_H^W S\\ \\otimes S .\n$$\nThis is the full bimodule formula of C-3.22(c), including the\nblocks absent at the least symmetric degree. The unique\nleast-degree type of L9 lies at this step. The remaining\nclassification assertion in (b) asks whether these particular\nleast-degree types are exactly the externally defined special\nrepresentations.",
+      "uses": [
+        "JosephWeylSelfDual",
+        "CountingDoubleOrder",
+        "JosephFirstDegreeImage",
+        "JosephIntegralCells",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

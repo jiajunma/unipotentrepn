@@ -1,0 +1,62 @@
+{
+  "id": "JosephProjectorSize",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_lines.tex",
+  "statement": "For every idempotent p of size a over the primitive quotient R, dim(p X^a ∩ X[n]^a) has leading expression (e(P)/e(R)) b_x(X)n^d+o(n^d), also for d=0 and for p=0.",
+  "stmt_deps": [
+    "JosephHeightGrowth"
+  ],
+  "proof_deps": [
+    "JosephWindow",
+    "JosephEssential"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 713,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_lines.tex",
+      "lean/blueprint/papers/joseph/lines.md"
+    ],
+    "corrections": [],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_lines.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Take another such summand $Q=R^{1\\times b}q$. If $e(P)=e(Q)$\nthere exists a left module map $Q\\to P$ with cokernel of zero\ncoefficient. Choose a map with largest image coefficient. This\nexists since the box argument with all word weights one makes\nthese numbers multiples of $1/(2d)!$ bounded by $e(P)$. If the\ncoefficient falls short, the kernel $K$ is nonzero and the image\nis disjoint from some nonzero submodule $J$ of $P$. Add a map\ninto $J$ nonzero on $K$. To obtain one take a coordinate nonzero\non $K$, multiply it on the right by a suitable element of $R$ and\nthen by a fixed nonzero row in $J$. Primeness supplies the middle\nelement. The kernel of the sum is the intersection of the kernels.\nIts loss has positive coefficient by the preceding paragraph.\nAdditivity contradicts maximality.",
+      "uses": [
+        "JosephWindow",
+        "JosephEssential"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write the map as right multiplication by $B=qBp$, using the free\nextensions. On columns this gives $B:pX^a\\to qX^b$. We claim\nthat the kernel on $pX^a\\cap X[n]^a$ has dimension $o(n^d)$.\nDenote this finite kernel by $V_n$. Evaluate rows of $P$ on\n$V_n$. The rows of $QB$ vanish, so evaluation followed by\nprojection to $X[n]$ factors through $P/QB$. Up to word order\n$3n+O(1)$ it gives \\emph{all} linear maps $V_n\\to X[n]$.\nIndeed extend such a map to $X[n]^a$, use the finite-window\nconstruction in each coordinate, and multiply the resulting\nrow by $p$, which is the identity on $V_n$. Consequently\n\\[\n       \\dim V_n\\,\\dim X[n]\\le\n       \\dim (P/QB)_{3n+O(1)}=o(n^{2d}).\n\\]\nWhen $d=0$ the quotient vanishes. Every matrix here moves the\nheight bound by at most a constant. Applying the argument in both\ndirections compares the two column dimensions up to bounded shifts\nand $o(n^d)$ errors.\n\nTake enough copies of $P$ and of $R$ to equalize their coefficients,\nusing rationality. This gives, also for $p=0$,\n\\[\n \\dim(pX^a\\cap X[n]^a)\n   =\\frac{e(P)}{e(R)} b_x(X)n^d+o(n^d).\n \\tag{L1}\n\\]\nThe fraction depends only on the matrix over the quotient.\nNo density statement for arbitrary Harish-Chandra modules\nhas been used.",
+      "uses": [
+        "JosephWindow",
+        "JosephEssential"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the last step of (L1), when $e(P)>0$ choose positive integers\n$a',b'$ with $a'e(P)=b'e(R)$. Apply the two opposite row maps\nto these direct sums. The resulting bounds for $a'$ times the\ncolumn dimension lie between $b'\\dim X[n-C]-o(n^d)$ and\n$b'\\dim X[n+C]+o(n^d)$ for one constant $C$. Divide by $a'$.\nWhen $e(P)=0$ the row summand is zero, hence so is the matrix.",
+      "uses": [
+        "JosephWindow",
+        "JosephEssential"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

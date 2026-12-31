@@ -214,6 +214,17 @@ same injection without a cutoff gives finiteness of every block.
 This argument identifies the simple basis by evaluation, independently
 of any proposed list of standard module parameters.
 
+[Individual harmonic lines](joseph/lines.md) prove
+[C-3.8](../../../sheaf/dag/nodes/CountingLemma38.json) and the
+[singular ideal criterion](../../../sheaf/dag/nodes/CountingProposition316.json).
+The input from primitive quotients is the size of a projected
+column space. Orthant generating functions give the first
+coefficient without analytic continuation. L7 proves simultaneous
+independence. L9 controls edges of equal degree even between
+different cells. [The inverse conjugacy proof](joseph/duality.md)
+removes the dual in [C-3.22(c)](../../../sheaf/dag/nodes/JosephCellBimodule.json)
+for every crystallographic type.
+
 1. [The highest weight and support argument](../../../papers/BMSZ_annihilator_varieties.tex#L187) leads to [the orbit label](../../../papers/BMSZ_annihilator_varieties.tex#L1523). Passing from a whole span to its [individual lines](../../../papers/BMSZ_annihilator_varieties.tex#L1714) uses multiplicity one, least degree and strictness. Equality of spans alone allows a change of basis. The new [polynomial line chapter](../src/chapters/written_lines.tex) instead compares growth in a simple module under the common central projector. It gives rank one, independence, and an intrinsic irreducible label. Identifying it with the external classification is a separate step in [#800](https://github.com/jiajunma/unipotentrepn/issues/800).
 2. [The bound for one ideal](../../../papers/BMSZ_annihilator_varieties.tex#L1444) is enough for some exhaustion arguments. At a singular parameter a constituent contributes the dimension of its stabilizer invariants. A bound on the total leaves room for strict inequality in a fibre. The [tensor chapter](../src/chapters/written_cells.tex) proves additivity at fixed annihilator degree, the family inclusion and the weighted count for the specified pair data. It also gives a two-test proof of the comparison of τ sets. The geometric naming of the types is a separate input. General C-4.14 remains listed as a conjecture. [#801](https://github.com/jiajunma/unipotentrepn/issues/801) separates this route from the good packet argument.
 3. [C-6.10](cartan-6-10.md) tests a plane on the original block. The replacement can change dimension or form. The [marked Cartan chapter](../src/chapters/written_cartans.tex) corrects the uniqueness claim in [#755](https://github.com/jiajunma/unipotentrepn/issues/755), constructs the matched parameters and separates the two index cases. For [type D](../../../papers/BMSZ_counting_D.tex) keep the two Weyl groups and the corrected wall calculation. The [painting recursions](../../docs/blueprints/INDEX.md#counting) then count labels. [The direct count](../src/chapters/written_counts.tex) uses the full-group upper bound first. Restriction removes exactly the determinant bit at the good orthogonal end. The common-dot correspondence counts the bad factor. The independent induction classes then give C-8.7 and the fixed-signature exchanges give C-2.27 without using coherent continuation to count packet members. The Cartan modules and cell multiplicities remain necessary for the separate claims of C-8.1–C-8.6. C-9.5 concerns packet membership and irreducibility. A-9.5 concerns weak cycles.
