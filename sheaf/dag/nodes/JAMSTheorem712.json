@@ -1,0 +1,76 @@
+{
+  "id": "JAMSTheorem712",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "Under (7.19)–(7.21) and μ>−κ−1 the normalized series equal the iterated quotient sums, with two scalar characters for B,D, the two determinant positions for C,M and one term in D*. In C* the upper iterated integral sum embeds strictly and the cokernel is a quotient of the sum of the two-step full smooth lifts of size N−2.",
+  "stmt_deps": [
+    "JAMSStarSections",
+    "JAMSScalarSeries",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACRP3",
+    "ACRP1",
+    "JAMSLemma710",
+    "OscillatorBlockProduct",
+    "JAMSProposition74",
+    "SmoothCompactDetection"
+  ],
+  "bmsz": {
+    "scope": "JAMS pp. 45–47, (7.19)–(7.21), A02–A04. Apply to the given paired smooth representations, matching genuine sector for 7.12 and all unitary twists for the estimates. The oscillator is the specified one for each block. Include κ=0 and compatible lifted choices.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/papers/lifts/scalar.md",
+      "lean/CombUnipotent/Analysis/NativeRallisAllBlocks.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $J=Y/Z$ with the quotient topology. It is zero in\nthe first three rows of (RB3). In the last row the open\nprojection\n$$\n          X\\widehat\\otimes D\\longrightarrow Y\n                     \\longrightarrow J\n$$\nkills the image of $1\\otimes j$ by D3. The decomposition\nof (D2) as topological vector spaces by the section of\n$t$ identifies its tensor with the sum of the two\ncompleted tensors. This follows by tensoring the two\nmutually inverse continuous linear decompositions.\nWe obtain a continuous surjection from\n$X\\widehat\\otimes Q_-$ onto $J$. It is open since its\ncomposite with $1\\otimes t$ is open and $1\\otimes t$\nis a continuous surjection. It kills simultaneous $A$\ndifferences, since the star pairing does so by Haar\ntranslation and $t$ intertwines.",
+      "uses": [
+        "ACRP3",
+        "ACRP1",
+        "JAMSLemma710",
+        "OscillatorBlockProduct",
+        "JAMSProposition74",
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By 7.10 the individual terms of $Q_-$ are the full\nsmooth scalar lifts on the same $R$. Write their test\nspaces as products of the two smaller oscillators by\n(RB13). For each lower signature the composite from\n$X$ tensored with these two Schwartz spaces kills the\nclosed spans of the simultaneous $A$ differences and\nthe simultaneous smaller group differences. The\ngroups commute. Dividing by the two closed spans\nsuccessively gives the quotient by the closure of\ntheir sum. Indeed for a quotient by a closed subspace\n$L$ the inverse image of the closure of the image of\n$M$ is $\\overline{L+M}$, by openness. The completed\ntensor quotient calculation of I6 identifies the first\nstep, in the other order, with the tensor of the first\n**full** smooth lift and the second oscillator. The\nsecond step is the next full smooth lift. We have proved\nthe continuous open equivariant surjection\n$$\n \\bigoplus_{S_-}\n       \\check\\Theta_{U,S_-}\\bigl(\\check\\Theta_{S_-,A}X\\bigr)\n                          \\longrightarrow J .\n$$\nThe statement includes $N=2$, when the lower group has\nsize zero. All identifications of maps use the actions\non their given tensor representatives. Together with D3\nthis proves every part of 7.12. On taking compact-finite\nvectors the sequence and the surjection remain exact.\nLift a vector arbitrarily and apply the sum of the\ncompact character projections of the finitely many\ntypes of that vector. The projections are finite under\ncompact translation and commute with all the maps.",
+      "uses": [
+        "ACRP3",
+        "ACRP1",
+        "JAMSLemma710",
+        "OscillatorBlockProduct",
+        "JAMSProposition74",
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

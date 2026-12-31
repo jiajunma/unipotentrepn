@@ -1,0 +1,83 @@
+{
+  "id": "JAMSGoodSystem",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "For N≥2 the opposite deck sector makes all three first lifts and the geometric image zero. The matching part, both character choices where applicable and the actual induced orbit satisfy the hypotheses of 7.12 and 9.5 on the same blocks.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSPairedBound",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACT7",
+    "JAMSLemma103",
+    "ACC1",
+    "GeometricLiftKernels",
+    "GeometricLiftOnFibres",
+    "ACRP1",
+    "JAMSLemma711",
+    "JAMSOrderTest",
+    "JAMSLemma82"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§8 and 10, A02–A06. Take a good descent with O′-bounded given smooth source of order μ>−κ−1 on the given nondegenerate pairing, including both deck sectors. Keep all stabilizers, compact groups and components. For the two sums require N≥2.",
+    "issue": 693,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/ac/equality.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Now take the good descent of Definition 10.1. Write\n$p,q$ for the first two columns of $\\mathcal O$, with\nsource orbit $\\mathcal O'$. Use the size shift $\\kappa$\nof (10.1) and assume the source is bounded by\n$\\mathcal O'$ with $\\mu>-\\kappa-1$ in the given pairing.\nFor $N\\le1$ use the finite projector of T7. Suppose\n$N\\ge2$.\n\nIn case the source is metaplectic split both smooth\nspaces by the two continuous idempotents of the deck\nelement. Different eigenspaces pair to zero by invariance.\nThe two restricted pairings are nondegenerate with\nunchanged estimates, and the length and orbit bounds pass\nto either summand. The nongenuine summand gives zero for\nthe algebraic and smooth quotients, since the oscillator\nhas the negative deck sign and every tensor is a scalar\nmultiple of a compact difference. Its integral pairing\nis zero as well. On each geometric fibre the deck lies\nin the kernel group, with the same vacuum sign, so the\nprediction is zero there also. Work on the matching\npart, possibly zero. This projection applies throughout\nto the given right-hand tests too.",
+      "uses": [
+        "ACT7",
+        "JAMSLemma103",
+        "ACC1",
+        "GeometricLiftKernels",
+        "GeometricLiftOnFibres",
+        "ACRP1",
+        "JAMSLemma711",
+        "JAMSOrderTest",
+        "JAMSLemma82"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take $U$ of source type with both signature sizes\nincreased by $\\kappa$. By T3 the induced orbit\n$\\mathcal O''$ has good descent to $\\mathcal O$ and\n$\\kappa\\ge c_2(\\mathcal O')$, $\\kappa>0$, even in\nthe starred rows. Indeed in the quaternionic cases\n$\\kappa=N-n$ is a difference of even dimensions. The\nresidual split space exists by the paired frame\nconstruction. Reversing the first form and its $L$\nmakes the ambient signature $(n+\\kappa,n+\\kappa)$,\nwith full even orthogonal group in the row of two odd\northogonal blocks. Substitution gives exactly the\nvalues of $l$ in D1. These are the prescribed blocks\nand orbits. The family in 7.12 is indexed by all\nintermediate signatures in $B,D,C^*$, once by the\nbalanced signature in $D^*$ and twice in $C,M$, the\nsecond time using the determinant on the input and\noutside on the output. The $C,M$ determinant twists\npreserve orbit bounds and ranks. Indeed use the same\nfiltration and tensor its compact action by the\ncharacter, since the differential of this twist is zero.\nThere are two normalized inductions in $B,D$ and one\notherwise. Denote their number by $r$. Each actual\nnormalized section uses exactly the source Levi\nextension in 9.5 with its chosen linear character, by\nO2 and D2. All the hypotheses for 7.12 and 9.5 are\nnow satisfied on this fixed family.",
+      "uses": [
+        "ACT7",
+        "JAMSLemma103",
+        "ACC1",
+        "GeometricLiftKernels",
+        "GeometricLiftOnFibres",
+        "ACRP1",
+        "JAMSLemma711",
+        "JAMSOrderTest",
+        "JAMSLemma82"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

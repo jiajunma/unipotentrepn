@@ -1,0 +1,103 @@
+{
+  "id": "ACRP3",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "For μ>−κ−1 the sum of the actual upper iterated integral quotients with the indicated twists embeds as a closed subspace of the normalized sum. The map on compact types is (RB14). It is onto outside C*.",
+  "stmt_deps": [
+    "JAMSStarSections",
+    "JAMSScalarSeries",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACRP2",
+    "ACRP1",
+    "JAMSProposition74",
+    "JAMSTheorem75",
+    "JAMSLemma711",
+    "SmoothEmbedding",
+    "JAMSProposition612",
+    "OscillatorBlockProduct",
+    "ACSQ2",
+    "ACV6"
+  ],
+  "bmsz": {
+    "scope": "JAMS pp. 45–47, (7.19)–(7.21), A02–A04. Apply to the given paired smooth representations, matching genuine sector for 7.12 and all unitary twists for the estimates. The oscillator is the specified one for each block. Include κ=0 and compatible lifted choices.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/lifts/open.md",
+      "lean/blueprint/src/chapters/written_rallisbound.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For one summand of $Q$, (RB13) and the two-order\ncalculation of I6 identify the star\nproduct of $X$ with that summand with the actual two\nintegral lifts, twisted on the indicated blocks. In\nparticular both sides are quotients of the very same\ncompleted tensor of $X$ and two Schwartz spaces, by\nthe same closed left radical. This uses D1 for absolute\nintegrability and the common scalar Haar choice in D2.\nFor the finite sum the star pairing is diagonal in the\nscalar indices. Each radical can be tested separately\nby setting the other reciprocal coordinates equal to\nzero.",
+      "uses": [
+        "ACRP2",
+        "ACRP1",
+        "JAMSProposition74",
+        "JAMSTheorem75",
+        "JAMSLemma711",
+        "SmoothEmbedding",
+        "JAMSProposition612",
+        "OscillatorBlockProduct",
+        "ACSQ2",
+        "ACV6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $Z$ denote the sum of these actual iterated quotients\nwith the outside twists and let $Y$ now denote the sum\nof the small normalized inductions in 7.12, one per\n$D_j$. Use 7.5 with the characters in D2. Write\n$\\mathcal B_Q,\\mathcal B_D$ for the two star pairings\nbefore dividing out their radicals. On completed tensors\nwe have\n$$\n \\mathcal B_D((1\\otimes j)v,w)=\n             \\mathcal B_Q(v,(1\\otimes j')w).                  \\tag{D3}\n$$\nIndeed on pure tensors the integrands agree at each\nfirst-block element by the transpose identity and\nequivariance. The integrals converge by D1, D2 and\n7.4–5. Extend by density and continuity. The tensor\nof $j'$ is onto by its continuous section. Thus the\npreimage of the left radical of $\\mathcal B_D$ is\nexactly the left radical of $\\mathcal B_Q$. We get a\ncontinuous injection $Z\\to Y$ on the actual quotients.\nIt respects the entire $U$ action and therefore all\nLie directions on compact types. In $B,D,C,M,D^*$ it is\nonto by (D2). In every case it is a closed embedding\nby B4. Indeed $Z$ is smooth of moderate growth with\ncompact-finite module of finite length by applying 6.12\nand V6 twice, and $Y$ is smooth of moderate growth by\nO4. This uses no exactness assumption on a star functor.",
+      "uses": [
+        "ACRP2",
+        "ACRP1",
+        "JAMSProposition74",
+        "JAMSTheorem75",
+        "JAMSLemma711",
+        "SmoothEmbedding",
+        "JAMSProposition612",
+        "OscillatorBlockProduct",
+        "ACSQ2",
+        "ACV6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On compact types this is exactly (RB14). Use a polynomial\nwave and a compact-finite vector of $X$. Its image in\n$Q_i$ is the polynomial scalar projection, then apply\n(RI5), and on the small compact picture use the radial\ncutoff formula of O6. The scalar transpose of any\nfinite reciprocal test is represented by a polynomial\nwave under (RI3) by SQ2. Substitution into (D3) yields\n(RB15), now with the actual reciprocal vector in $X'$.\nIn the $C,M$ determinant copy the first-block factor\nis $\\det_A$ in the integral, and the second-block\naction is tensored with $\\det_U$. The two slots must\nboth be retained even if there is an isomorphism of\nthe input pairs.",
+      "uses": [
+        "ACRP2",
+        "ACRP1",
+        "JAMSProposition74",
+        "JAMSTheorem75",
+        "JAMSLemma711",
+        "SmoothEmbedding",
+        "JAMSProposition612",
+        "OscillatorBlockProduct",
+        "ACSQ2",
+        "ACV6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

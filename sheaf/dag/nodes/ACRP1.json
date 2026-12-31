@@ -1,0 +1,95 @@
+{
+  "id": "ACRP1",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "On every specified block system at μ>−κ−1, all characters used on the upper side meet (O1) and have trivial diagonal restriction. Both t and the reciprocal transpose of j in (D2) have continuous linear right inverses. The block restrictions place the two determinant twists on the correct factors.",
+  "stmt_deps": [
+    "JAMSStarSections",
+    "JAMSScalarSeries",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "JAMSLemma79",
+    "JAMSLemma710",
+    "JAMSTheorem75",
+    "JAMSLemma711",
+    "OscillatorBlockProduct",
+    "ACSQ2",
+    "ACC1",
+    "ACC8"
+  ],
+  "bmsz": {
+    "scope": "JAMS pp. 45–47, (7.19)–(7.21), A02–A04. Apply to the given paired smooth representations, matching genuine sector for 7.12 and all unitary twists for the estimates. The oscillator is the specified one for each block. Include κ=0 and compatible lifted choices.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/scalar.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use (RB3) with full smooth spaces here. Write $Q_i$ for\nthe upper scalar Haar quotients including the second\ndeterminant copy in $C,M$. Write $D_j$ for the normalized\nscalar series, $D=\\bigoplus D_j$ in this section only.\nUse $Q_-$ for the sum of the lower scalar full lifts in\n$C^*$ and zero otherwise. The scalar calculation gives\n$$\n             0\\longrightarrow Q=\\bigoplus_i Q_i\n             \\xrightarrow{j} D\\xrightarrow{t} Q_-\n             \\longrightarrow 0 .                             \\tag{D2}\n$$\nIn detail the first two characters in $B,D$ are\ndistinguished by the parity of the negative signature.\nOn the real linear part its connected subgroup has no\nnontrivial finite-valued character. On the compact\northogonal subgroup the two extensions are given by the\ntwo signs, multiplied in the genuine case by the root\ncharacter. Indeed restrict first to the kernel and divide\nby one such root. The quotient factors through the\nordinary group, whose connected real determinant-positive\npart is connected by polar contraction. For $C,M$ use\nthe trivial ambient character and for $D^*,C^*$ the\npowers $-1/2,1/2$ of the complex determinant respectively.\nThe latter characters are unique by connectedness. This\nrecovers the choices of (7.21). The diagonal contribution\nof O2 is one. It is trivial on a symplectic group or\nits diagonal lift, on a quaternionic isometry by the\npositive determinant of modulus one, and on the remaining\northogonal rows because the ambient character is trivial.\nThe restricted linear characters are exactly (7.12),\nwith the joint deck action cancelled as in O2.\nThe threshold (O1) is $\\mu>-\\kappa-1$ in all rows.",
+      "uses": [
+        "JAMSLemma79",
+        "JAMSLemma710",
+        "JAMSTheorem75",
+        "JAMSLemma711",
+        "OscillatorBlockProduct",
+        "ACSQ2",
+        "ACC1",
+        "ACC8"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These identifications hold in every specified system.\nTransport the split plane and orthonormal adapted bases\nas in C1. On a covered symplectic compact use the\ndeterminant root in that basis and on the reversed\ncompact use its inverse. The identifications extend over\nthe polar factors by the lifted paths of C8. The\nintermediate action on the doubled oscillator uses\nonly that split space. The separate actions are the\nones in (RB13), by the direct symplectic sum and\nvacuum comparison. Any change of these coordinates\nis implemented on the waves, and using the reciprocal\nmap on the tests preserves the given pairing. Carry\nHaar along or rescale by a positive constant. These\nchanges identify the radicals. The ambient character\n$\\det_R$ in the second $C,M$ term restricts to\n$\\det_A\\det_U$ on the two blocks. This accounts for\nthe twist on the input of the first integral **and**\nthe outside twist on the final action.",
+      "uses": [
+        "JAMSLemma79",
+        "JAMSLemma710",
+        "JAMSTheorem75",
+        "JAMSLemma711",
+        "OscillatorBlockProduct",
+        "ACSQ2",
+        "ACC1",
+        "ACC8"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The map $t$ has a continuous linear section by S6.\nThere is also a continuous surjection\n$$\n                  j':D'\\longrightarrow\\overline Q\n$$\nwith a continuous linear section. Here $D'$ is the\nreciprocal series sum. Use its bilinear compact pairing\nwith $D$ and the scalar positive pairing of $Q$ with\nits conjugate. On compact types take the transpose of\n$j$. The conjugate of the reciprocal compact model\nidentifies with the original compact model. The matrix\nof the transpose in these metrics is consequently the\nfinite adjoint after conjugating the output. On the\nmatching types the singular values and their inverses\nare polynomially bounded by (S6), including each twist.\nOff these types take zero. Compact summation as in S6\ngives both the indicated map and a continuous linear\nsection. The transpose identity extends by continuity\nfrom the compact-finite vectors. It implies equivariance\nunder all of $R$ since the two pairings are invariant\nand separate the vectors. There is no requirement that\neither chosen linear section intertwine.",
+      "uses": [
+        "JAMSLemma79",
+        "JAMSLemma710",
+        "JAMSTheorem75",
+        "JAMSLemma711",
+        "OscillatorBlockProduct",
+        "ACSQ2",
+        "ACC1",
+        "ACC8"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
