@@ -10743,3 +10743,21 @@ vacuum coordinate and its inverse.
   \leanok
   The split plane operator $A$ has image in the kernel of $T$. Skewness of $T$ also puts its image in the perpendicular of the plane, so $TA=AT=0$. The two velocities $A$ and $-A$ lie in the negative Cartan summand. Their difference acts by $2$ on $u$, and $B(u,v)=1$, so the kernel pairing test excludes every ambient commutator. Negating the commutator gives separation for the reverse order.
 \end{proof}
+
+\begin{definition}[A reflected pair of reversed arrows]
+  \label{def:levi_pencil_chain_lift}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilChainLift, BMSZ.Theory.LeviExtension.Effective.pencilChainMatrix, BMSZ.Theory.LeviExtension.Effective.pencilChainDeformation}
+  \leanok
+  On a string of length $n+1$, let $E_i$ place the entry at $i$ in position $i+1$ with every other entry zero. Put $W_i=(E_i+E_{n-1-i})/2$ and $X_i(z)=T+z^2 W_i$, with $T$ the original lowering operator.
+\end{definition}
+
+\begin{lemma}[A quadratic deformation in the fixed form]
+  \label{lem:levi_pencil_chain_ambient}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_chain_action, BMSZ.Theory.LeviExtension.Effective.pencil_chain_left, BMSZ.Theory.LeviExtension.Effective.pencil_chain_right, BMSZ.Theory.LeviExtension.Effective.pencil_chain_skew, BMSZ.Theory.LeviExtension.Effective.pencil_chain_ambient}
+  \leanok
+  A reversed edge and its reflection have opposite adjoints in the original antidiagonal form. Their half-sum is skew, so the quadratic pencil is skew at every parameter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Number the slots of a string from $0$ to $n$ with the bottom at $0$. Reverse the arrow $i+1\to i$ by the operator $E_i$ which takes slot $i$ to slot $i+1$ with coefficient one. Write $i^*=n-1-i$. In the antidiagonal form, $B(E_i x,y)$ reads the entries $x_i,y_{i^*}$ with weight $w_{i+1}$, while $B(x,E_{i^*}y)$ reads them with weight $w_i=-w_{i+1}$. The two contributions cancel. Interchanging the edges gives skewness of their sum. Thus $W=(E_i+E_{i^*})/2$ is skew and $X=T+z^2W$ is skew in the fixed form.
+\end{proof}

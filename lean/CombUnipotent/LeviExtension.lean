@@ -1559,3 +1559,11 @@ import CombUnipotent.LeviExtension.PencilShortLeft
 import CombUnipotent.LeviExtension.PencilShortRight
 import CombUnipotent.LeviExtension.PencilShortSeparation
 import CombUnipotent.LeviExtension.PencilShortTangent
+import CombUnipotent.LeviExtension.PencilChainLift
+import CombUnipotent.LeviExtension.PencilChainMatrix
+import CombUnipotent.LeviExtension.PencilChainDeformation
+import CombUnipotent.LeviExtension.PencilChainAction
+import CombUnipotent.LeviExtension.PencilChainLeft
+import CombUnipotent.LeviExtension.PencilChainRight
+import CombUnipotent.LeviExtension.PencilChainSkew
+import CombUnipotent.LeviExtension.PencilChainAmbient
