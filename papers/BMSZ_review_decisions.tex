@@ -1,0 +1,241 @@
+% Compile with pdfLaTeX. This is a separate reference for readers of the two papers.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=18mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting and reduction | Questions on the corrections},
+  pdfsubject={Reading the JEMS formulas and comparing the JEMS and JAMS editions},
+  pdflang={en-US},bookmarksopen=true}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\AV}{AV}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\co}{\check{\mathcal O}}
+\newcommand{\W}{\mathsf W}
+\newcommand{\Sym}{\mathsf S}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PBP}{\mathrm{PBP}}
+\newcommand{\head}[3]{\ifnum#1>1\newpage\fi
+ \pdfbookmark[0]{#2}{part#1}
+ {\sffamily\small\bfseries COUNTING AND REDUCTION\hfill QUESTIONS ON THE CORRECTIONS\quad 0#1 / 03\par}
+ \vspace{1pt}\hrule\vspace{8pt}
+ {\sffamily\LARGE\bfseries #2\par}\vspace{1pt}
+ {\sffamily\small #3\par}\vspace{2pt}}
+\newcommand{\ask}[2]{\par\addvspace{11pt}
+ {\sffamily\small\bfseries #1\par}\nobreak
+ {\bfseries #2\par}\nobreak}
+\newcommand{\foot}[1]{\par\vfill\hrule\vspace{3pt}
+ {\sffamily\small\raggedright #1\par}}
+\newcommand{\jems}{\href{https://doi.org/10.4171/JEMS/1609}{JEMS 10.4171/JEMS/1609}}
+\newcommand{\jams}{\href{https://doi.org/10.1090/jams/1082}{JAMS 10.1090/jams/1082}}
+\begin{document}
+\fontsize{11}{13.65}\selectfont
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\head{1}{The two inductions in Proposition 8.6}
+{Marked p.~82 corresponds to JEMS pp.~80--81 and to p.~61 of the clean manuscript.}
+\ask{JEMS p.~80 \quad / \quad Proposition 8.6, type $D^*$, $n_{\mathrm g}>0$}
+{Why keep the two identical entries in the formula for $\widetilde\tau_{\mathrm b}$?}
+The published formula is correct.
+\[
+ \widetilde\tau_{\mathrm b}:=\Ind_{\W'_{n_{\mathrm b}}}^{\W_{n_{\mathrm b}}}\tau_{\mathrm b}
+   =(\OO'_{\mathrm b},\OO'_{\mathrm b}).
+\]
+To read the repeated label, start with the complex diagram of $\OO'_{\mathrm b}$
+in Lemma~2.17, following (2.8). It has $n_{\mathrm b}$ boxes. Its column lengths
+$r_i(\co'_{\mathrm b})$ are even in type $D^*$, so its rows occur in equal
+pairs. Count one row from each pair in each entry of the bipartition.
+This gives exactly the common diagram in (8.4)--(8.5),
+\[
+ \tau_{L,\mathrm b}=\tau_{R,\mathrm b}=
+ \bigl(r_1(\co'_{\mathrm b})/2,\ldots,r_c(\co'_{\mathrm b})/2\bigr)_{\rm col},
+ \qquad c=c_1(\co'_{\mathrm b}).
+\]
+Each entry has $n_{\mathrm b}/2$ boxes. This reading is local to the bipartition.
+The orbit in (2.8) keeps its full complex diagram.
+
+For $n_{\mathrm b}>0$ the restriction of the diagonal representation splits
+into two conjugate summands. By Frobenius reciprocity, induction of either
+summand contains the diagonal representation. Since the subgroup has
+index two, the dimensions agree.
+For $n_{\mathrm b}=0$ both groups are trivial.
+
+\ask{JEMS p.~81 \quad / \quad Proposition 8.6, the multiplicity calculation}
+{Can the same argument be used for $\mathcal C_{\mathrm b}$?}
+The direction of induction matters. Put $B=\W_{n_{\mathrm b}}$, $D=\W'_{n_{\mathrm b}}$,
+$H=\HH_{n_{\mathrm b}/2}$ and $E=\Ind_H^D\eta$. Proposition~8.1 uses
+$\mathcal C_{\mathrm b}=E$. For $n_{\mathrm b}>0$, $H\subseteq D$ and the two
+cosets of $D$ in $B$ give, for $w\in B\setminus D$,
+\[
+ \Res_D^B\Ind_H^B\eta\cong E\oplus{}^w E .
+\]
+Inducing back to $B$ gives two copies of $\Ind_H^B\eta$ since the two terms
+are conjugate. The last multiplicity calculation requires one copy, as in
+(8.10). In rank zero there is only one coset.
+
+\ask{JEMS p.~73 \quad / \quad Proposition 8.2 \qquad Marked p.~74}
+{Which group occurs in the type $D$ denominator?}
+Use $\W_c$ in place of $\W'_c$. The induction is to $\W_{n_{\mathrm g}}$.
+Restrict the whole induced representation to $\W'_{n_{\mathrm g}}$ afterwards.
+
+\ask{JEMS pp.~75--76, 80 \quad / \quad Section 8.3 and (8.10) \qquad Marked pp.~76--77, 81}
+{Does the description by the $\eta$-line change the choice of type I?}
+No. For $t=2r>0$ and $\tau_L=\tau_R=\sigma\vdash r$ the common constituent of
+$(\sigma,\sigma)|_{\W'_t}$ and $\Ind_{\Sym_t}^{\W'_t}(2\sigma)$ is
+$j_{\Sym_t}^{\W'_t}(2\sigma)$. Here $2\sigma$ repeats each row of $\sigma$.
+Its multiplicity is one since
+$c_{\sigma,\sigma}^{2\sigma}
+=c_{\sigma^{\mathrm t},\sigma^{\mathrm t}}^{\sigma^{\mathrm t}+\sigma^{\mathrm t}}=1$
+by the highest weight rule. For the paired embedding conjugated by
+$(1,-1,\ldots,1,-1)$ after (8.1), the exchange of the two halves acts
+by $(-1)^r$ on both the Specht generator and the $\eta$-line.
+The two descriptions therefore select the same constituent. At $t=0$
+use the trivial representation.
+
+\ask{JEMS p.~78 \qquad Marked p.~79}
+{Which subscript is used off the diagonal for $\star=\widetilde C$?}
+For $\imath_\wp\ne\jmath_\wp$ we use the subscript~I by convention.
+The restriction is irreducible. Only a diagonal pair in positive
+rank gives two distinct constituents.
+\foot{\jems\quad (9.1) and Proposition~9.1 on JEMS p.~82 appear on marked p.~84.}
+
+\head{2}{The counting bound and maximality}
+{Corollaries 2.2 and 5.4 \quad / \quad Proposition 3.33 \quad / \quad Lemma 3.35 \quad / \quad Proposition 5.5}
+\ask{JEMS pp.~6--7, 35, 53--54 \qquad Marked pp.~6--7, 35--36, 53--54}
+{Where does the hypothesis on $\nu$ enter?}
+In (3.14) and in both unweighted counting bounds, take a dominant
+\[
+ \nu=\check h_{\co}/2\in\Lambda,
+\]
+where $\co$ is a nilpotent orbit in the dual Lie algebra and $\check h_{\co}$
+is the semisimple element of an $\mathfrak{sl}_2$-triple for $\co$.
+Use the same hypothesis in the paragraph preceding Corollary~2.2.
+The hypotheses for equality stay as printed.
+
+The relevant multiplicity is
+$d_\sigma=[1_{W_\nu}:\sigma]=\dim\sigma^{W_\nu}$ for
+$\sigma\in\operatorname{Irr}_{\overline{\OO_\nu}}(W(\Lambda))$.
+The bound $d_\sigma\leq1$
+in (3.14) permits the unweighted sum over its support.
+Theorems~2.1 and~5.3 already include the multiplicities and retain their
+full range.
+
+\ask{JEMS p.~35 \qquad Marked pp.~35--36}
+{Does Proposition 3.33 need two displays for the special representation?}
+One suffices. Keep the first isomorphism of the proposition for every
+dominant $\nu$. Introduce the extra hypothesis just before (3.13).
+Under it, write
+\[
+ \sigma_{\nu,I_\nu}\cong
+ \bigl(j_{W_\nu}^{W(\Lambda)}\sgn\bigr)\otimes\sgn .
+\]
+For a general dominant $\nu$ the two sides belong to the same double
+cell. Lemma~3.35 and Proposition~5.5 then take the special member of
+that cell, indicated by $[\,\cdot\,]^{\mathrm{sp}}$. The paper uses
+$\cong$ for isomorphism. The double-cell relation $\approx$ expresses
+a different assertion. The support in Definition~3.34 is unchanged.
+
+\ask{JEMS pp.~34--36 \qquad Marked p.~36}
+{Does maximality already give the required comparison of associated varieties?}
+Yes. The maximal ideal $I_\nu$ at the fixed infinitesimal character is
+unique. A primitive ideal $I$ at that character is contained in a maximal
+ideal there, hence in $I_\nu$. Passing to associated graded ideals and
+then to zero sets gives
+\[
+ I\subseteq I_\nu
+ \quad\Longrightarrow\quad
+ \AV(I)\supseteq\AV(I_\nu).
+\]
+In the converse direction of Lemma~3.35, the hypothesis on $\sigma_{\nu,I}$
+and Proposition~3.26 give equality of the varieties. Strict inclusion of
+the ideals would force a strict dimension inequality by Borho--Kraft [20, Korollar~3.6],
+as on p.~34. Thus $I=I_\nu$. The printed argument by maximality stands.
+The extra steps are optional proof details.
+
+\ask{Both papers \qquad Editions and markup}
+{How should a proposed change be classified?}
+Compare it with the published article first. Keep changes to a minimum and preserve the published
+equation numbers and order. Incorporate changes already made by the
+journal silently. For JAMS the published text governs the body and
+numbering. The abstract comes from the supplied \href{https://arxiv.org/abs/1712.05552v7}{arXiv v7} source.
+
+In the JEMS review, red marks necessary corrections, including typos,
+and a red strikeout preserves a deleted reading. Blue marks only
+optional proof details. A correct formula stays black. The clean
+arXiv files retain the accepted text without editorial markup.
+\foot{\jems\quad and\quad \jams.\\
+For \emph{Counting and reduction}, (3.23)--(3.24) in \href{https://arxiv.org/abs/2205.05266v4}{arXiv v4} correspond to (3.13)--(3.14) in JEMS.}
+
+\head{3}{Column lengths and cardinalities}
+{JEMS Section 10 \quad / \quad Write $r_i=r_i(\co)$ and $\OO=d_{\rm BV}(\co)$.}
+\ask{JEMS pp.~16, 79, 95--96 \qquad Marked pp.~16, 81, 98--99}
+{Why can the original column bounds in the definition of the tail stay?}
+The pair in (2.12) already gives the desired bounds. After (10.6)
+distinguish the shapes of the painting in (8.8) from the pair used to
+read the bounds,
+\[
+ \tau=(\imath_\wp,\mathcal P)\times(\jmath_\wp,\mathcal Q)\times\gamma,
+ \qquad
+ (\imath,\jmath)=(\imath_\emptyset,\jmath_\emptyset).
+\]
+Thus $c_1(\imath)=r_2/2$ in type $B$, and $c_1(\jmath)=(r_2-1)/2$
+in nonempty type $D$. These are precisely the two cuts in the printed
+ranges. No auxiliary heights are needed. For empty $D$ take the formal
+letter $d$.
+
+If $(2,3)\in\wp$, the corresponding column of the painted shape has
+height $r_3/2$ in $B$ or $(r_3-1)/2$ in $D$. Substituting that height
+would add $(r_2-r_3)/2$ letters. With the pair in (2.12) the length is
+always $k=(r_1-r_2)/2+1$, including the extra letter in $B$.
+
+\ask{JEMS pp.~94, 96 \qquad Marked p.~99}
+{Which part of the type $D$ rule needs a change?}
+At a positive tie $r_2=r_3$, the recoloring test in case $D$(a)
+requires $\mathcal P(i,1)\in\{r,d\}$ for every
+$c_1(\jmath)<i\le c_1(\imath)$, together with the printed boundary
+pair $(r,c)$. An endpoint test can miss an interior $c$ and produce a
+second $c$. This condition concerns the letters in the interval.
+Its endpoints stay fixed.
+
+\ask{JEMS p.~97 \quad / \quad Corollary 10.10 \qquad Marked pp.~101--102}
+{Is the added recovery argument a correction?}
+It supplies proof details. The first descent determines the second.
+In the general case the signature formula in Proposition~10.9 therefore
+determines the signature of the tail. In $B,D$ the
+bit fixes the number of $d$'s. The parity of the first tail coordinate
+then fixes the number of $c$'s. The remaining counts of $r,s$ follow
+from the two coordinates. For one row in $B$ the tail signature is $(p_\tau,q_\tau+1)$ and the extra letter records
+the label. For empty $D$ there is a unique painting. In $C^*$ only $r,s$
+occur. The one-row identity $r_1=2k+1$ in $C^*$ is a separate correction,
+valid also for $k=0$.
+
+\ask{JEMS pp.~98--99 \quad / \quad Proposition 10.11 \qquad Marked p.~103}
+{Which exponent should be used in both parts?}
+Use $(\mathbf p\mathbf q)^{c_1(\OO)-2k}$ in (a) and (b). In this range
+$c_1(\OO)=r_1+1$, so $c_1(\OO)-2k=r_2-1$. This is the common shift in
+Proposition~10.9, including at a positive tie. In (b) with a tailed
+$(2,3)$ there are just two rows in type $D$ and the inner diagram is empty.
+
+\ask{JEMS p.~99 \quad / \quad Proof of Proposition 10.2 \qquad Marked p.~104}
+{Are both $\PBP_\star$ subscripts correct?}
+Yes. Keep the identity
+\[
+ \#\PBP_\star(\co,\wp)=\#\PBP_\star(\co,\emptyset).
+\]
+In $B,D$ use induction on the number of rows for each
+polynomial $f^S$. If $r_2=0$ there is no choice of $\wp$. Otherwise
+Proposition~10.11 selects a case determined by $\co$, and the inner
+polynomials are independent of the selection by induction. For a fixed
+$\mathrm{SO}(p,q)$ take the coefficient of $\mathbf p^p\mathbf q^q$.
+For $C,\widetilde C$ use Proposition~10.12 at $(1,1)$, since the rank
+determines the group. Summing over $\wp$ gives the second assertion.
+\foot{The added proof on marked p.~104 explains the passage from the identity for a type to the result for a fixed group. The cardinality identity stays as printed.}
+\end{document}

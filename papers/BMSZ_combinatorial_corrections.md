@@ -26,7 +26,7 @@ The [combined errata](BMSZ_correction.pdf) ([TeX](BMSZ_correction.tex)) can be r
 | JAMS p. 87, (11.37) | The type and orbit of the cycle after descent | Change the right-hand side of the equality to $\mathrm{MYD}_{C^*}(\mathcal O')$, identified below with $\mathrm{SYD}_{C^*}$, where $\mathcal O'$ is the BV dual of the dual partition after descent |
 | JAMS p. 94, Appendix A.2, after (A.6) | The definition of $V_S$ and the parameters of A.7 | Write $\dim V_S=\max(\dim\ker X_0-\dim E,0)$ consistently |
 | Counting before (2.17) | The labels in Definition 2.24 and the signature in (2.17) | Change $\{\alpha\}$ to $\{\gamma\}$ in the counting notation |
-| Counting Corollaries 2.2, 5.4, Proposition 3.33, v4 (3.23)–(3.24) | Weighted Theorems 2.1, 5.3 and the support in Definition 3.34 | Retain stabilizer multiplicities for general parameters. Remove the weights only after separately proving multiplicity one for the required parameters. The corresponding JEMS equations are (3.13)–(3.14) |
+| Counting Corollaries 2.2, 5.4, Proposition 3.33, v4 (3.23)–(3.24) | Weighted Theorems 2.1, 5.3 and the support in Definition 3.34 | Retain stabilizer multiplicities for general parameters. Use the [dominant dual-orbit parameter](BMSZ_review_decisions.pdf#page=2) $\nu=\check h_{\check{\mathcal O}}/2$ for JEMS (3.13)–(3.14) and the two unweighted corollaries |
 | Counting §4.3, p. 32, before (4.13) | The second differential condition, Definition 4.2 and (4.13)–(4.14) | Change $\xi_{\mathfrak b'}(\beta)$ in the first condition to $\xi_{\mathfrak b'}(w\beta)$ |
 | Counting proof of Proposition 7.4 | The count for the quaternionic general linear group | Cite Proposition 7.2 as well |
 | Counting §6.1, pp. 40–42 | The orientations in (6.4)–(6.7) and the direct sum in (6.13) | Before (6.4), write the top-degree pairing as $\det[\langle u_i,v_{m+1-j}\rangle]$, $m=\dim V$. For $m=2n$ with $n$ odd, the original formula gives the orientation in (6.7) self-pairing $-1$ |
@@ -34,12 +34,12 @@ The [combined errata](BMSZ_correction.pdf) ([TeX](BMSZ_correction.tex)) can be r
 | Counting Proposition 8.2, p. 53 | The entire type $D$ term is restricted to $W'_{n_g}$ at the end | Change $W'_c$ to $W_c$. See the [proof through Theorem 2.27](BMSZ_counting_D.pdf) |
 | Counting §8.2, p. 53 | The lists of real and imaginary roots | Add $\pm e_i\pm e_j$ ($2t<i<j\le 2t+a$) to the real roots and write the imaginary short roots as $\pm e_k$. The real Weyl group and sign formula are unchanged |
 | Counting §8.2, p. 54 | The summation indices in Propositions 8.1, 8.2 | Add $n_b-c-d\le 2t$ to the range of $(c,d)$ |
-| Counting §§8.1–8.4 | (6.5), (6.7), (8.2), (8.4), (8.8) and (8.10) | When inducing directly to $W'$ in Propositions 8.1, 8.2 and (8.16), conjugate the embedding of $H_t$ by $(1,-1)^t$. When $|\sigma|=t>0$, define I by the component containing $\eta$ under this embedding. Take the trivial representation in rank zero. Choose nonnegative coordinates in (8.5) and use it only in the diagonal case |
+| Counting §§8.1–8.4 | (6.5), (6.7), (8.2), (8.4), (8.8) and (8.10) | When inducing directly to $W'$ in Propositions 8.1, 8.2 and (8.16), conjugate the embedding of $H_t$ by $(1,-1)^t$. When $\lvert\sigma\rvert=t>0$, the constituent containing $\eta$ under this embedding is type I. Take the trivial representation in rank zero. Use (8.5) on the diagonal with nonnegative coordinates. In type $\widetilde C$ use I off the diagonal by convention |
 | Counting Definition 8.5, pp. 57–58 | (8.6), (8.7) and the colors allowed on both sides | Add the condition in Definition 2.24(1) that the two diagrams have the same set of dotted boxes |
-| Counting proof of Proposition 8.6, p. 59 | The Weyl group of the bad part in type $D^*$ and its induction | Take $\widetilde\tau_b=(\tau_{L,b},\tau_{R,b})$. Following Proposition 8.1, take $C_b=\operatorname{Ind}_{H_{n_b/2}}^{W'_{n_b}}\eta$ and remove the subsequent restriction |
+| Counting proof of Proposition 8.6, p. 59 | The Weyl group of the bad part in type $D^*$ and its induction | Keep $\widetilde\tau_b=(\mathcal O'_b,\mathcal O'_b)$ as printed. Following Proposition 8.1, take $C_b=\operatorname{Ind}_{H_{n_b/2}}^{W'_{n_b}}\eta$ and remove the subsequent restriction |
 | Counting Proposition 9.3, pp. 61–62 | The proposition and the orbit bound | Delete the single-orbit assertion. First select a subquotient using a fine type, then deduce irreducibility from multiplicity 1 once the count is exhaustive |
-| Counting §10.5, below (10.7) | $k$, the colors of the tail column and the ordering rule | Only when $(2,3)\in\wp$, change $c_1(\iota)$ in type B to $c_2(\jmath)$ and $c_1(\jmath)$ in type D to $c_2(\iota)-1$ |
-| Counting §10.6, Proposition 10.11, pp. 72–73 | The tail polynomial, both kinds of recurrence and the algorithm for the total count | Use $r_2(\check{\mathcal O})-1$ consistently as the exponent of the common factor in both branches |
+| Counting §10.5, below (10.7) | $k$, the colors of the tail column and the ordering rule | Use $(\imath_\wp,\jmath_\wp)$ for the painting and $(\imath_\emptyset,\jmath_\emptyset)$ for the printed column bounds |
+| Counting §10.6, Proposition 10.11, pp. 72–73 | The tail polynomial, both kinds of recurrence and the algorithm for the total count | Use $c_1(\mathcal O)-2k=r_2(\check{\mathcal O})-1$ for the common exponent in both branches |
 
 The integral errata concern Lemma 6.8, Proposition 6.12 and Lemma 6.13 on pp. 36–37, Proposition 7.4 on pp. 39–40,
 Lemma 7.11 on pp. 45–46, the passage before (10.4) on p. 72 and the final paragraph of the proof of Theorem 10.9 on p. 74.
@@ -148,15 +148,17 @@ See [The two-step formula with integer coefficients and the endpoint](../lean/bl
 
 ## 2. Minimal revision of the tail column
 
-In Counting §10.5, $k$ is determined by the first two rows. When $(2,3)$ is selected, (8.9) interchanges the two columns,
-and the truncation heights must follow the interchange. Type B always takes $r_2/2$, and type D always takes $\max(0,(r_2-1)/2)$.
-For any legal choice, the printed formula exceeds the prescribed $k$ boxes by exactly
-$\mathbf 1_{(2,3)\in\wp}(r_2-r_3)/2$ boxes. When the pair is selected, this difference is a positive integer.
+In Counting §10.5, use the selected shapes for the paintings and the pair for $\wp=\emptyset$ for the bounds, as in
+[the JEMS reading of (2.12)](BMSZ_review_decisions.pdf#page=3). In type $B$ this gives $c_1(\imath)=r_2/2$.
+In nonempty type $D$ it gives $c_1(\jmath)=(r_2-1)/2$. The empty type $D$ tail is $d$.
+The following tests concern the alternative reading in which the bounds use the selected shapes as well.
+On that reading the length differs from $k$ by exactly
+$\mathbf 1_{(2,3)\in\wp}(r_2-r_3)/2$ boxes. When the pair is selected, these are extra boxes.
 When the pair is unselected, the type B multiset is correct. In type D, if a $c$ is already present,
 endpoint recoloring must not insert another $c$. In that case the printed formula would give exactly two occurrences of $c$.
 [The criterion for an arbitrary choice](../lean/CombUnipotent/CountingProof/PrintedTail.lean) and
 [existence and uniqueness of the tail column](../lean/CombUnipotent/CountingProof/TailLegality.lean)
-prove the sufficiency of the two checks above. Whenever the printed formula gives a legal tail column of $k$ boxes, it agrees with the revised formula.
+prove the sufficiency of the two checks above. Whenever the selected bounds give a legal tail column of $k$ boxes, it agrees with the one obtained from the fixed bounds.
 
 **Row-length criterion for the type D endpoint rule.** Fix a type D partition of good parity and any legal choice $\wp$.
 The original paintings in Construction are taken on the special shape, with $\wp$ serving only as a label.
@@ -166,10 +168,9 @@ $$
  r_2=r_3>0,\qquad r_1\ge r_2+4.
 $$
 
-Counting takes the shape specified by $\wp$. The condition for the existence of the endpoint obstruction above is the same,
-but the column length in (10.7) is also affected by the selection of $(2,3)$.
-Thus the original formula gives a legal tail column for every painting for this choice if and only if $(2,3)\notin\wp$ and the above obstruction is absent.
-It is correct for all choices if and only if $r_3=0$, or $r_2=r_3$ and $r_1\le r_2+2$.
+In Counting the same endpoint obstruction occurs. Reading the bounds on the selected shapes also changes the length
+in (10.7) when $(2,3)$ is selected. With that reading and the endpoint test, the formula gives a legal tail column for every painting for this choice if and only if $(2,3)\notin\wp$ and the above obstruction is absent.
+That reading works for all choices if and only if $r_3=0$, or $r_2=r_3$ and $r_1\le r_2+2$.
 See [the shape criterion for the endpoint obstruction](../lean/CombUnipotent/MYD/EndpointShapeTail.lean)
 and [the proofs concerning descent and fibers](../lean/blueprint/src/chapters/recovery.tex).
 
@@ -503,8 +504,9 @@ the identification of parameters in Definition 4.2, Theorem 4.5 and the wall com
 Their full identification with the coherent continuation and representation count in Lean remains open in
 [#14](https://github.com/jiajunma/unipotentrepn/issues/14).
 
-**The two constituents of an equal bipartition.** If $|\sigma|=r>0$, then $\sigma$ labels a representation of
-$S_r$ and cannot serve as an input for $S_{2r}$ in the printed formula on page 55.
+**The two constituents of an equal bipartition.** For $|\sigma|=r>0$, the type I constituent on page 55 is
+$j_{S_{2r}}^{W'_{2r}}(2\sigma)$, where $2\sigma$ repeats each row. Under the conjugated embedding below the
+$\eta$-line selects this same constituent. See [the note on the two inductions](BMSZ_review_decisions.pdf#page=1).
 Fix its invariant symmetric form, interchange the two halves in the bipartition model, and take the transpose.
 The paired sign changes in (8.2) imply that a vector of type $\eta$ is nonzero only when exactly one coordinate is chosen from each pair.
 Evaluation at the standard coordinates identifies this space with $\operatorname{End}_{S_r}(\sigma)$,
@@ -603,11 +605,11 @@ fine subquotient. One must take Weyl orbits of the two kinds of data simultaneou
 In [the example $(4,4,2,2,2,2)$ of type $D$](../lean/CombUnipotent/Theory/FineVoganCollision.lean),
 two distinct paintings have the same compact type and the same permutation orbit of exponents.
 
-In type $D^*$, $\mathcal O'_b$ is an orbit of $\mathrm{GL}_{n_b}$ in (2.11),
-with $n_b$ boxes. Page 59 repeats this diagram twice, giving a total of $2n_b$ boxes.
-After halving each column height according to (8.6), (8.7), the two subdiagrams are equal and have exactly $n_b$ boxes in total.
-For example, $(3,2,2,1)$ has $n_b=2$, with one box in each diagram.
-See [WeylRanks.lean](../lean/CombUnipotent/CountingProof/WeylRanks.lean).
+**Proposition 8.6, type $D^*$.** Keep $\widetilde\tau_b=(\mathcal O'_b,\mathcal O'_b)$ on page 59
+([JEMS p. 80, marked p. 82](BMSZ_review_decisions.pdf#page=1)). The complex diagram in v4 (2.11) has $n_b$ boxes.
+Its columns are even, so its rows occur in equal pairs. Counting one row from each pair in each entry
+gives exactly $\tau_{L,b}=\tau_{R,b}$ in v4 (8.6)–(8.7), with $n_b/2$ boxes in each entry.
+In [WeylRanks.lean](../lean/CombUnipotent/CountingProof/WeylRanks.lean), `label_Dstar` computes these entries as `shapes μ`, where `μ` is the full complex diagram.
 
 In the definition of $C_b$ on the same page, one must induce directly to $W'_{n_b}$. If one first induces to $W_{n_b}$ and then restricts,
 the sign-change character is identically 1 on the inducing subgroup because $H_{n_b/2}\subset W'_{n_b}$.
@@ -637,7 +639,10 @@ gives the conditions in both directions. No change to the formula is needed when
 Let $r_i=r_i(\check{\mathcal O})$, $k=(r_1-r_2)/2+1$.
 The diagonal shift in Proposition 10.9 corresponds to $(xy)^z$. Removing the first two rows changes the total degree by $r_1+r_2$.
 The tail polynomial has total degree $2k$. Hence $2z+2k=r_1+r_2$ uniquely gives $z=r_2-1$.
-This agrees with $2c_1(Q)$ in type D and $2c_1(P)-1$ in type B in the two descents,
+Since $c_1(\mathcal O)=r_1+1$ in this range, the common exponent is $c_1(\mathcal O)-2k$.
+In the proof of Proposition 10.2 the two $\mathrm{PBP}_\star$ subscripts stand.
+See [the passage from the polynomial to a fixed group](BMSZ_review_decisions.pdf#page=3).
+This exponent agrees with $2c_1(Q)$ in type D and $2c_1(P)-1$ in type B in the two descents,
 where $P,Q$ denote the two diagrams of the special shape. The printed formulas (a) and (b) use
 $c_1(\check{\mathcal O})$ and $c_1(\check{\mathcal O})-1$, respectively.
 
