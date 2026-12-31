@@ -1,0 +1,61 @@
+{
+  "id": "MixedComplexFlag",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mixed.md",
+  "statement": "For the shapes (M) and a selected target orientation there is a unique connected complex orbit of planes of dimension n_b inducing that target from the linear transpose shape and the residual good shape. At positive very even shape the plane has the orientation of the bottom half space.",
+  "stmt_deps": [
+    "MixedDiagramData",
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "ACLA2",
+    "ACLA3",
+    "MixedColumnIdentity",
+    "ClassicalIdentityGroup",
+    "ACG2a",
+    "SpecialFlagClosure",
+    "SpecialOrthogonalOrientation"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4, 2.6, 6.4, 9.2 and JAMS 4.7. Types B,C,M,C*,D,D*. Complex diagrams and chosen orientations, with the diagram rule (M) kept separate from the maximal ideal assertion.",
+    "issue": 378,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/src/chapters/levi.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the target and residual shapes of (M). For a positive\nvery even shape select a complex orientation. The linear\nfactor on a plane of size $n_b$ has columns $b$. By LA2–LA3\nand M3 the induced complex closure has precisely the target\nshape. Every top lift has these exact Levi shapes. Over an\nodd row a complex orthogonal plane has a nonzero residual\nspace here, by total size in $B$ and M3 in $D$. Its Witt\nframes can be adjusted to determinant one by a middle\nreflection. Symplectic frames already have determinant one.\nThus there is only one complex plane orbit in these cases.\nFor a positive very even shape the plane is maximal and\nthere are two special classes. Each refined insertion has\n$e=0$, and Q4 shows inductively that the orientation of\n$F(x)$ on the top is the orientation of the initial maximal\nplane, by successive inverse images starting at zero.\nExactly one class gives the specified target. Dimension\nzero has one plane.",
+      "uses": [
+        "ACLA2",
+        "ACLA3",
+        "MixedColumnIdentity",
+        "ClassicalIdentityGroup",
+        "ACG2a",
+        "SpecialFlagClosure",
+        "SpecialOrthogonalOrientation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

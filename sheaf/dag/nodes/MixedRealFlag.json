@@ -1,0 +1,87 @@
+{
+  "id": "MixedRealFlag",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mixed.md",
+  "statement": "For the prescribed target the real plane stabilizer is unique up to conjugacy if it exists. The criterion is (2.12), with exactly one realized complex orientation in the positive very even D* case. The whole compact Levi including the sheet is retained.",
+  "stmt_deps": [
+    "MixedDiagramData",
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "MixedComplexFlag",
+    "ACC1",
+    "ACC8m",
+    "SpecialOrthogonalOrientation",
+    "SpecialSectionFamily",
+    "JointSymbolAction",
+    "MixedColumnIdentity"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 (2.11)–(2.15), (6.19), Proposition 9.3 and correction C07. Actual normalized pairs and their subquotients, including the genuine kernel. AC and relevance at the stated diagram bounds.",
+    "issue": 378,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/src/chapters/levi.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "A complex plane stabilizer occurring here determines its\npositive-dimensional plane even at the Lie algebra level.\nIn the splitting $E,V_0,E^\\vee$ its grading element\nseparates the three subspaces. A stable subspace of size\n$\\dim E$ meeting $E$ contains it by the full general linear\naction. Any nonzero vector of $V_0$ can be sent into $E$\nnontrivially by a radical block, and a vector of $E^\\vee$\ncan first be sent into $V_0$ if this is nonzero. Indeed\none may choose the map $V_0\\to E$ arbitrarily together\nwith its forced opposite adjoint. At zero middle the direct\nblock $E^\\vee\\to E$ is symmetric in the alternating group\nand alternating in the orthogonal group. It does not kill\na prescribed nonzero vector for a suitable choice, except\nfor a one-dimensional orthogonal plane. That exception is\nimpossible here since $n_b$ is even in type $D$. Hence a\nreal parabolic of this complexified type gives a $J$-stable\nplane by conjugation. Conversely its real stabilizer is\nthe real parabolic of C1, with the given preimage for a\ncover. With the real parabolic convention of the paper\nthe group is the normalizer of the real parabolic Lie\nalgebra. The normalizer must preserve this plane by uniqueness,\nand the plane stabilizer normalizes that Lie algebra.\nFor $n_b=0$ use the whole group.",
+      "uses": [
+        "MixedComplexFlag",
+        "ACC1",
+        "ACC8m",
+        "SpecialOrthogonalOrientation",
+        "SpecialSectionFamily",
+        "JointSymbolAction",
+        "MixedColumnIdentity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "C1 proves compact transitivity over the real form and gives\nthe stabilizer blocks and residual signature. Here are explicit\nexistence tests. If $\\eta=1$, both signed projections of a\n$J$-stable isotropic plane are injective by definiteness on each\nsign. Thus $p,q_{\\rm sig}\\ge n_b$ in complex dimensions.\nConversely take isometric subspaces for the positive metric,\ncommuting with the real or quaternionic structures, and form\ntheir diagonal. The signs of $B(-,J-)$ cancel there. For\n$J^2=-1$ the required size is even. If $\\eta=-1$, take unit\nvectors $u_j$ of $V_i$ forming an orthonormal basis. The\n$Ju_j$ are a dual basis up to a common scalar in $V_{-i}$.\nFor the real symplectic case the vectors $u_j+Ju_j$ span\na real form of a maximal isotropic plane. Take as many as\nneeded. For the quaternionic orthogonal case take the pairs\n$$\n     u_{2j-1}+Ju_{2j},\\qquad Ju_{2j-1}-u_{2j}.\n$$\nEach is isotropic by the disjoint indices and the cross terms\ncancel by symmetry. Use $n_b/2$ such pairs. This works since\n$n_b\\le\\dim V_i$ and $n_b$ is even.",
+      "uses": [
+        "MixedComplexFlag",
+        "ACC1",
+        "ACC8m",
+        "SpecialOrthogonalOrientation",
+        "SpecialSectionFamily",
+        "JointSymbolAction",
+        "MixedColumnIdentity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For ordinary orthogonal groups a real middle reflection\nadjusts determinant when the complement is nonzero. In\nmaximal split signature a compact reflection interchanges\nthe two orientations and the flag stabilizer has determinant\none. Thus each prescribed complex orientation has exactly\none real special orbit. In $D^*$ the full real group already\nhas determinant one and the compact transitivity of C1 puts\nall real planes in one orientation. Hence precisely one of\nthe two possible complex target orientations is realized in\nthe positive very even case. This gives the real relevance\ntest for the indicated target. In the Levi, the linear\naction and its inverse transpose together have determinant\none. The entire special condition is on the residual factor.\nThe product and sheet description is the one in (2.13)–(2.15).",
+      "uses": [
+        "MixedComplexFlag",
+        "ACC1",
+        "ACC8m",
+        "SpecialOrthogonalOrientation",
+        "SpecialSectionFamily",
+        "JointSymbolAction",
+        "MixedColumnIdentity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

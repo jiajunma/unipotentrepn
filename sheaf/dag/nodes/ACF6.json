@@ -1,0 +1,67 @@
+{
+  "id": "ACF6",
+  "kind": "statement",
+  "source": "AC companion blocks.md#f6-all-top-terms-for-counting-93, F6",
+  "statement": "At the group G_b of (6.19), for the normalized induction of the given linear characters the complete signed cycle has rank one on each entry of the four-row table in F6 and vanishes on all other tops. In particular both terms for the genuine rank-one flag in type M occur. Every constituent has the upper bound.",
+  "stmt_deps": [
+    "MixedDiagramData"
+  ],
+  "proof_deps": [
+    "BadParityPairCycle",
+    "ACD1",
+    "ACI1",
+    "ACC3",
+    "MixedColumnIdentity"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 (2.11)–(2.15), (6.19), Proposition 9.3 and correction C07. Actual normalized pairs and their subquotients, including the genuine kernel. AC and relevance at the stated diagram bounds.",
+    "issue": 378,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/blocks.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/papers/parabolic/mixed.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/blocks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In (6.15) the bad group of ambient type $C$ has type $D$ and that of $C^*$ has type $D^*$. Thus (6.19) gives just the following four cases. Use the relevant real flag of 9.3. Write $k_{l+1}=0$ and assume first that $l>0$. Each listed signed output has coefficient **one**.\n\n| Type of $G_b$ | Real group in (6.19) | Signed data |\n|---|---|---|\n| $B$ | $\\mathrm{SO}(n_b,n_b+1)$ | One negative row of length $2l+1$. At length $2j$ use equal counts with total $k_j-k_{j+1}$ for $j<l$ and total $k_l-1$ for $j=l$. |\n| $D$ | $\\mathrm{SO}(n_b,n_b)$ | Only lengths $2j$, equal counts of total $k_j-k_{j+1}$. Use the given flag orientation. |\n| $D^*$ | $\\mathrm{SO}^*(2n_b)$ | Only lengths $2j$. Both counts are even, with sum $k_j-k_{j+1}$. Use every such pair in the real orientation. |\n| $M$ | $\\mathrm{Mp}_{2n_b}(\\mathbf R)$ | Only lengths $2j$. Use every nonnegative pair of sum $k_j-k_{j+1}$. |",
+      "uses": [
+        "BadParityPairCycle",
+        "ACD1",
+        "ACI1",
+        "ACC3",
+        "MixedColumnIdentity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $B$ the source is the character of the trivial special group on the negative residual line. The odd $k_i$ start at least at one. For $D,D^*$ the source is on the zero space and the $k_i$ are even. For $M$ it is the rank-one genuine representation of the rank-zero kernel and the $k_i$ are odd. In each case $\\kappa$ is at least the preceding first column, so **9.5 alone**, with the determinant refinement, suffices here. Each insertion adds a pair of columns at the front and shifts earlier rows by two. The new short pair has the indicated total, with the initial subtraction of one in $B$. This proves the table by D1 and M6. For $l=0$ keep the residual one-dimensional representation and its length-one cycle at the origin.\n\nIn particular $k_1=1$ in $M$ gives the two diagrams $A_2=(1,0)$ and $(0,1)$, one copy each. The compact picture also sees both tails of weights. The compact double circle modulo the inverse image of $\\mathrm O(1)$ has the induced character on a four-element subgroup. The allowed characters of the circle form a two-sided arithmetic progression by the evaluation formula in C3. This is the smallest check on the deletion in C07. For $D^*$ and $k_1=2$ the pairs $(2,0),(0,2)$ likewise both occur. These computations concern the associated cycle and require no comparison with distributions.",
+      "uses": [
+        "BadParityPairCycle",
+        "ACD1",
+        "ACI1",
+        "ACC3",
+        "MixedColumnIdentity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "BadParityPairCycle",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mixed.md",
+  "statement": "For the character flags of §2.4, including (2.15), and a residual pair bounded by the good diagram (M), induction in stages gives the stated mixed bound on every subquotient. At the top all signed extensions (I′) in reverse block order have the ancestral rank with no exceptions, keeping just the prescribed orientation. The strong rule is (Q).",
+  "stmt_deps": [
+    "MixedDiagramData",
+    "JointParabolicBound"
+  ],
+  "proof_deps": [
+    "MixedRealFlag",
+    "TypeACharacterInduction",
+    "MixedColumnIdentity",
+    "JointParabolicRanks",
+    "ACLA6",
+    "ACLA7",
+    "CompactSectionStages",
+    "ACD1",
+    "SpecialOrthogonalOrientation",
+    "SpecialFlagClosure",
+    "EquivariantPlanePaths"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 (2.11)–(2.15), (6.19), Proposition 9.3 and correction C07. Actual normalized pairs and their subquotients, including the genuine kernel. AC and relevance at the stated diagram bounds.",
+    "issue": 378,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/src/chapters/levi.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $b=(k_1,\\ldots,k_l)$ in decreasing order. Use the\nordinary trivial and determinant-sign characters of Counting\n§2.4, the trivial character on quaternionic blocks, and the\ncommon genuine factor of (2.15) in type $M$. On the real\nlinear cover this is $w$ with $w^2=\\operatorname{sgn}\\det$.\nIts pullback to the block product is the product of the block\nsheets. On the linear group L4 gives a single top line for\nthe shape with columns $b$. Let the residual admissible\nfinite-length pair be bounded by the good shape, with the\nmatching central sign on the cover.\n\nInduce the external product of these two actual factors on\nthe relevant group. By N2 this is precisely the normalized\ninduction from the refined character flag starting with\n$k_l$, then $k_{l-1}$ and ending with $k_1$. Thus the\nstrong class is Q3 or Q5. At each step M3 gives $e=0$.\nOn the full groups take every feasible output of (I')\nwith that column. Each has the ancestral rank and different\nancestors cannot merge. This proves the assertion also\nfor an upper bound with a missing top. The output bound\nholds on every subquotient by Q1 and Q4–Q5, including\nany constituent singled out by a compact type.",
+      "uses": [
+        "MixedRealFlag",
+        "TypeACharacterInduction",
+        "MixedColumnIdentity",
+        "JointParabolicRanks",
+        "ACLA6",
+        "ACLA7",
+        "CompactSectionStages",
+        "ACD1",
+        "SpecialOrthogonalOrientation",
+        "SpecialFlagClosure",
+        "EquivariantPlanePaths"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the ordinary determinant-one cases with an odd row the\npreceding top has an odd row too. The positive semisimple\nbase is unchanged by a residual reflection and neither\nsigned orbit splits. Thus the unique root in Q5 is kept\nand gives the same rank. For positive very even output all\ncolumns come from $b$, in pairs. At every stage the new\nheight is at least the preceding first height, so the unique\nplane is the full kernel. Q4 makes the output orientation\nthe lifted one. Conversely a top with this orientation has\nthat prescribed predecessor orientation. Indeed a transporter\nbetween the middle maximal planes has the same determinant as\nits extension to the original space by the identity on the\nouter hyperbolic pair. At the first maximal step the positive\nprimary plane of the path has the orientation of the kernel.\nIn fact at this step every chain has length two and this\nprimary plane is the image of $X(s)+s$ for nonzero $s$.\nThe image has constant rank down to zero with limit\n$\\operatorname{im}x=\\ker x$. Hence Q5 keeps the unique root\nexactly on the chosen orientation. For $D^*$ there is no\ncompact restriction. In the very even case every signed top\nhas the real orientation. A real maximal plane is transverse\nto $V_i$ since it is disjoint from its $L$-translate. At\nlength $2d$ the intersection of $F(x)$ with $V_i$ has\ndimension $\\lceil d/2\\rceil A_{2d}^++\\lfloor d/2\\rfloor\nA_{2d}^-$, even since both counts are even. The relative\ndeterminant formula in F4 therefore gives the same orientation\nas for the real plane. This proves the full rank rule with\nthe actual components retained.",
+      "uses": [
+        "MixedRealFlag",
+        "TypeACharacterInduction",
+        "MixedColumnIdentity",
+        "JointParabolicRanks",
+        "ACLA6",
+        "ACLA7",
+        "CompactSectionStages",
+        "ACD1",
+        "SpecialOrthogonalOrientation",
+        "SpecialFlagClosure",
+        "EquivariantPlanePaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

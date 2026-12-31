@@ -171,6 +171,14 @@ For the [selected special group](../../../sheaf/dag/nodes/ACLA7.json)
 read the middle coefficient at the transported oriented point, separately
 on each retained branch.
 
+[Mixed columns](parabolic/mixed.md) derive the common power-rank
+test for the two collapses and the [relevant plane](../../../sheaf/dag/nodes/MixedRealFlag.json).
+For Counting 9.3 the [four-row table](../../../sheaf/dag/nodes/ACF6.json)
+keeps every signed term. The [fine constituent](../../../sheaf/dag/nodes/BadParityFineType.json)
+inherits the orbit bound. The test at these diagram bounds is
+separate from identifying the dual by its maximal ideal or proving
+exhaustion.
+
 [The doubling argument](parabolic/doubling.md) applies the same
 [9.5 proof](../../../sheaf/dag/nodes/JAMSProposition95.json) to
 [10.5(a)–(d)](../../../sheaf/dag/nodes/JAMSProposition105.json).

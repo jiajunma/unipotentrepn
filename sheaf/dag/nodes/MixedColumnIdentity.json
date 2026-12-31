@@ -1,0 +1,62 @@
+{
+  "id": "MixedColumnIdentity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mixed.md",
+  "statement": "Every positive pair k,k of bad parity inserts exactly k,k in the dual columns. This works for every sublist, with e=0 at each step. In D and D* a positive very even output occurs precisely with empty good part.",
+  "stmt_deps": [
+    "MixedDiagramData",
+    "ACColumnInsertion"
+  ],
+  "proof_deps": [
+    "TwoCollapseFormula",
+    "ClassicalRankCorrection",
+    "ACI1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4, 2.6, 6.4, 9.2 and JAMS 4.7. Types B,C,M,C*,D,D*. Complex diagrams and chosen orientations, with the diagram rule (M) kept separate from the maximal ideal assertion.",
+    "issue": 539,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/src/chapters/levi.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Insert $k,k$ with $k>0$, $k\\equiv q\\bmod 2$, just after\nthe $i$ original rows strictly larger than $k$. The two\nnew bounds at indices $i,i+2$ are $u_i+2k,u_i$, with\n$u_i+k$ between them. Earlier bounds increase by $2k$,\nlater ones are shifted by two positions. Away from these\nthree indices the losses of M1 are unchanged under that\nshift, since adjacent constrained losses keep their parity.\n\nIf $i$ is constrained, the outer two losses equal\n$\\delta_i$ and the middle loss equals them by the equal\nslopes. Otherwise $\\delta_i=0$, by the strict cut or the\nrule at zero. The tail $t_i$ is even by the cut argument\nin M2, since the cut is outside any bad pair. The new\nmiddle bound is therefore even, giving zero loss there\nand at both adjacent unconstrained places. This includes\nties on the right. In either case all three losses equal\nthe old one. Taking successive differences inserts exactly\n$k,k$ in the output columns. In particular the two inserted\ncolumns are already in decreasing order. The new diagram is\nadmissible, so an exception in (I) is impossible. Such an\nexception would leave an odd multiplicity in the restricted\nlength at the cut before correction.",
+      "uses": [
+        "TwoCollapseFormula",
+        "ClassicalRankCorrection",
+        "ACI1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This proves the mixed column identity for every sublist\nof $b$, in every order. In type $D$ a positive very even\noutput occurs exactly when $g$ is empty. If $g$ has a row\nit has an even positive number of odd rows. On $g$ the\nloss at one is one and that at zero is zero. Thus the\nmultiplicity of length one is at least one by the convexity\ncalculation of M1. Inserting the bad pairs adds two to\nselected row lengths and preserves an odd row. Starting\nat zero gives only even rows. In $B$ an odd row persists\nby total size.",
+      "uses": [
+        "TwoCollapseFormula",
+        "ClassicalRankCorrection",
+        "ACI1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

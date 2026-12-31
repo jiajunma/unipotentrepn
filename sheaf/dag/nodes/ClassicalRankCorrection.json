@@ -1,0 +1,58 @@
+{
+  "id": "ClassicalRankCorrection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mixed.md",
+  "statement": "For arbitrary input columns λ and q∈{0,1}, the greatest admissible ranks under tⱼ+q at the specified size s₀ are obtained by rounding constrained indices to even and losing one at unconstrained positive indices only between two losses on equal slopes.",
+  "stmt_deps": [
+    "ClassicalOrbitRanks"
+  ],
+  "proof_deps": [
+    "ACNC1",
+    "ACG1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4, 2.6, 6.4, 9.2 and JAMS 4.7. Types B,C,M,C*,D,D*. Complex diagrams and chosen orientations, with the diagram rule (M) kept separate from the maximal ideal assertion.",
+    "issue": 378,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/src/chapters/levi.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use $o=1$ for $B,D,D^*$ and $o=0$ for $C,C^*,M$. A\nnilpotent of the target kind has even ranks of powers with\nindex $j\\equiv o\\bmod 2$. This is equivalent to the usual\ncondition on restricted lengths. Indeed for power ranks $r$\nthe multiplicity at length $i$ is\n$r_{i-1}-2r_i+r_{i+1}$. Even multiplicity for $i$ of the\nopposite parity says that the two neighbouring ranks have\nthe same parity. Start with the eventual zero ranks and\ndescend. This includes $j=0$ for alternating spaces.\n\nLet $\\lambda_1\\ge\\cdots\\ge\\lambda_l>0$ be any column list,\npadded with zeros, $t_j=\\sum_{i>j}\\lambda_i$, and\n$u_j=t_j+q$ with $q=0$ or $1$. At every constrained index\nset $\\delta_j=u_j\\bmod 2$. At an unconstrained $j>0$ set\n$\\delta_j=1$ exactly if\n$$\n        \\lambda_j=\\lambda_{j+1},\\qquad\n        \\delta_{j-1}=\\delta_{j+1}=1 .\n$$\nSet all other losses to zero, including at zero if unconstrained.\nThen $s_j=u_j-\\delta_j$ are the **greatest** admissible ranks\nunder these bounds with size $s_0$.",
+      "uses": [
+        "ACNC1",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the proof they are nonnegative and eventually zero. If\n$u_j=0$ then $q=0$ and there is no forced loss to its right.\nOn the eventual constant tail all losses equal $q$.\nCheck convexity at $j>0$. The surplus is\n$$\n \\lambda_j-\\lambda_{j+1}\n        +2\\delta_j-\\delta_{j-1}-\\delta_{j+1}.\n$$\nA loss at $j$ suffices. At a constrained position without\nloss neither neighbour can have a loss. At an unconstrained\nposition a gap of at least two suffices. A gap of one makes\nthe two neighbouring bounds of opposite parity. At gap zero\ntheir parities agree, so absence of a middle loss forces\nboth neighbours to have no loss. This proves convexity.\nEventual vanishing gives monotonicity, and the successive\ndifferences of $s$ now give an allowed column list. Every\ncompetitor loses at least the forced units by parity and\nmust lose the middle unit by convexity between equal slopes.\nThis proves maximality. At $q=0$ and admissible total size\nthis proves the usual collapse formula by the equivalence of\npower ranks and dominance. It needs no choice of a sequence\nof local corrections.",
+      "uses": [
+        "ACNC1",
+        "ACG1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

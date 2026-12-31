@@ -1,0 +1,66 @@
+{
+  "id": "TwoCollapseFormula",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mixed.md",
+  "statement": "For a dual diagram the decomposition into good rows and paired bad rows is unique and the procedure (M) has the maximal corrected ranks of M1 at size |λ|+q−(1−o).",
+  "stmt_deps": [
+    "MixedDiagramData"
+  ],
+  "proof_deps": [
+    "ClassicalRankCorrection",
+    "ACNC1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4, 2.6, 6.4, 9.2 and JAMS 4.7. Types B,C,M,C*,D,D*. Complex diagrams and chosen orientations, with the diagram rule (M) kept separate from the maximal ideal assertion.",
+    "issue": 539,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/src/chapters/levi.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Now use the **rows** of the dual diagram for $\\lambda$, so\nthe initial partition is $T=\\lambda^t$. Put $q=1$ for $B,M$,\nzero otherwise. The sum $R$ is odd exactly in $C,C^*$.\nLengths congruent to $q$ are bad and have even multiplicity.\nRetaining the other lengths gives $g$. Halving each bad\nmultiplicity gives $b$. These sorted lists are uniquely\ndetermined by counting each length. Removing pairs preserves\nthe total parity. In $C,D$ and their starred forms $b$\nconsists of even lengths. Set $n_b=|b|$, the sum of its\nentries. The target size is $R+q-(1-o)$ and decreases by\n$2n_b$ on removing the pairs. The ranks $s$ in M1 have\nthis size, including the empty admissible inputs.",
+      "uses": [
+        "ClassicalRankCorrection",
+        "ACNC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $D$ for orthogonal collapse also in odd dimension,\n$C$ for symplectic collapse, $+$ for adding one box to\nthe first row, and $-$ for removing one from the last\nnonempty row. Define the diagram operation by\n$$\n \\begin{array}{c|cccc}\n &B&C,C^*&D,D^*&M\\\\ \\hline\n &D(C(T)^+)&C(D(T)^-)&D(T)&C((D(T)^+)^-).\n \\end{array}                                                    \\tag{M}\n$$\nIt gives precisely the ranks $s$ above. We verify both\ninclusions of competitor sets. For $D,D^*$ this is M1.\nIn the other cases first collapse at the complementary\nparity. If $j$ is constrained in this first collapse and\n$t_j$ is odd, then $j>0$ and the cut is inside a pair\nof equal bad lengths. For $q=1$ the odd tail counts an\nodd number of bad lengths. For $q=0$ the parity of the\ntotal number of good lengths is $1-o$, the parity of $j$.\nHence the odd tail of good lengths means an odd number of\nbad lengths on the left. In both cases the assertion follows\nbecause every bad multiplicity is even. The bounds\n$t_{j-1}+q,t_{j+1}+q$ are both odd since the cut length has\nparity $q$. Both are constrained in the **target**. Thus\nevery target competitor already loses one at $j$ by\nconvexity. The other losses of the first collapse, if any,\nare forced between such neighbouring positions. This proves\nthat replacing $t$ by the first collapsed ranks in $t+q$\nchanges no target competitor.",
+      "uses": [
+        "ClassicalRankCorrection",
+        "ACNC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any partition of width $w$, extending the first row\nincreases its ranks by one exactly for $0\\le j\\le w$.\nA competitor bounded by the old ranks plus one has rank\nat most one at $w$, hence zero beyond $w$ since a positive\nrank must strictly decrease. This proves the extension test\nalso at $w=0$. Shortening the last nonempty row of length\n$a$ decreases the ranks just for $j<a$. The old ranks on\n$[0,a]$ lie on a straight line. A competitor of the smaller\nsize is below this line at zero by one and no higher at\n$a$. Convexity makes it strictly below at every integer\n$j<a$, hence at least one below. The reverse inequalities\nfor both operations follow from the described ranks.\nAll required shortenings have positive input size. Apply\nM1 with $q=0$ to the final ordinary collapse. This proves\n(M) for the complete list. Identification of this diagram\noperation with the annihilator definition of the dual\nrequires the maximal-ideal argument separately.",
+      "uses": [
+        "ClassicalRankCorrection",
+        "ACNC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

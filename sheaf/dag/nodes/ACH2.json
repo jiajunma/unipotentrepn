@@ -1,0 +1,59 @@
+{
+  "id": "ACH2",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mixed.md",
+  "statement": "On good diagrams the stated column rule holds. Under a nonempty first row deletion the alternating and orthogonal spaces interchange, n−r₁=d∈{0,1}, r′ⱼ=r_(j+1) for j≥1 and d=1 forces an alternating target and N+r₂=2r₁. This includes the balanced complex C* computation irrespective of real occurrence.",
+  "stmt_deps": [
+    "MixedDiagramData"
+  ],
+  "proof_deps": [
+    "TwoCollapseFormula",
+    "ClassicalRankCorrection"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.4, 2.6, 6.4, 9.2 and JAMS 4.7. Types B,C,M,C*,D,D*. Complex diagrams and chosen orientations, with the diagram rule (M) kept separate from the maximal ideal assertion.",
+    "issue": 534,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "papers/BMSZ_counting_reduction_v4.pdf",
+      "lean/blueprint/src/chapters/levi.tex",
+      "lean/blueprint/papers/ac/histories.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The good column rule used in a one-step reduction follows\nfrom M1 as well. In $B,D,D^*$ start with the first row\nincreased by one and then pair rows. In $C,C^*,M$ pair\nfrom the start. Keep an equal pair, and replace a strict\npair $(u,v)$ by $(u-1,v+1)$. An unpaired last even row\n$u$ gives $u-1,1$, an unpaired last odd row $u$ gives\n$u-1$. Suppress zeros. For the empty list use a single\ncolumn of height one in $B$ and no columns in the other\nallowed cases. Indeed in the positive part the constrained\nlosses are one, by the total parity and the common row\nparity. At a paired position the intermediate loss is\none precisely for equality. The last constrained loss\nat or beyond the end is $q$ and the eventual corrections\nare constant there. Subtract consecutive corrected ranks\nto get the stated rule, including the single-row cases.",
+      "uses": [
+        "TwoCollapseFormula",
+        "ClassicalRankCorrection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For descent use $B\\leftrightarrow M$ and $D\\leftrightarrow C$\nwith the same complex data for the starred forms. Delete the\nfirst dual row $x$. Let $N,n$ be the two target dimensions,\n$p$ the first output column, $d=n-N+p$, and $y$ the next dual\nrow or zero. For an orthogonal target $p=x+1,d=0$ and the\nremaining columns are exactly the smaller ones. For an\nalternating target with $x>y$, $p=x-1,d=0$ and the next\ncolumn, if there is a next row, is $y+1$. When $y=0$ the\nremaining column is one for $M$ and absent for $C,C^*$.\nFor $x=y>0$ in an alternating target the first columns\nare $x,x$ and $d=1$. The smaller first column is $x+1$.\nThus deleting $p$ and adding $d$ to the next column gives\nthe smaller columns in all cases. In terms of power ranks\n$r'_j=r_{j+1}$ for $j\\ge1$, $n-r_1=d\\in\\{0,1\\}$, and\n$d=1$ implies $N+r_2=2r_1$. This computation is on complex\nspaces even when a signed realization is empty.",
+      "uses": [
+        "TwoCollapseFormula",
+        "ClassicalRankCorrection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Ten lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
