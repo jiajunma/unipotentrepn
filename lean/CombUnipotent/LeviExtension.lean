@@ -1515,3 +1515,8 @@ import CombUnipotent.LeviExtension.PencilExceptionalLeft
 import CombUnipotent.LeviExtension.PencilExceptionalRight
 import CombUnipotent.LeviExtension.PencilExceptionalDiagonal
 import CombUnipotent.LeviExtension.PencilExceptionalKernel
+import CombUnipotent.LeviExtension.PencilPlaneAction
+import CombUnipotent.LeviExtension.PencilPlaneAmbient
+import CombUnipotent.LeviExtension.PencilPlaneSign
+import CombUnipotent.LeviExtension.PencilPlaneDiagonal
+import CombUnipotent.LeviExtension.PencilPlaneKernel
