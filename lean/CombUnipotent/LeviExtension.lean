@@ -1758,3 +1758,4 @@ import CombUnipotent.LeviExtension.PencilColumnLength
 import CombUnipotent.LeviExtension.PencilColumnSource
 import CombUnipotent.LeviExtension.PencilColumnTarget
 import CombUnipotent.LeviExtension.PencilColumnTrace
+import CombUnipotent.LeviExtension.PencilColumnFormula
