@@ -10900,3 +10900,14 @@ vacuum coordinate and its inverse.
   \leanok
   Take the range of $F$. The two root columns are in this subspace by evaluating on the two outer factors. With $z\ne0$ we can therefore recover powers $n+1,n$ on every generator by addition and subtraction. If $k<n$, evaluate the residual column in position $n-1-k$. It gives $X^{k+2}e(u)-z^2X^ke(u)$, so membership of the higher power implies that of the lower by division by $z^2$.
 \end{proof}
+
+\begin{lemma}[Generation by the two roots and the residual columns]
+  \label{lem:levi_pencil_block_span}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_block_range, BMSZ.Theory.LeviExtension.Effective.pencil_block_limit, BMSZ.Theory.LeviExtension.Effective.pencil_block_closed, BMSZ.Theory.LeviExtension.Effective.pencil_block_span}
+  \leanok
+  Suppose the generator satisfies the relation of degree $n+2$ and is contained in no proper invariant subspace. For $z\ne0$ the block map from the two root spaces and $n$ residual entries is surjective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By descending induction starting with the last two powers, all powers through $n+1$ on the generator lie in the range. For larger exponents write $k=(n+2)+d$ and replace the leading factor using the polynomial identity on the generator. This reduces membership to the power $n+d$, a strictly smaller exponent. The set of vectors whose nonnegative powers all belong to the range is a subspace, stable under $X$. If the generators suffice for generation under $X$, this subspace is the full space and the zeroth power gives surjectivity.
+\end{proof}
