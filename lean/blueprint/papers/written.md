@@ -8,7 +8,7 @@
 
 ## New written arguments
 
-[Read the 29 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
+[Read the 30 chapters together](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/written.pdf). These are mathematical drafts for review. Their premises are listed in the text. No Lean status has been promoted.
 
 | Start with | Argument | Remaining dependency |
 |---|---|---|
@@ -41,8 +41,9 @@
 | [Radial matrix coefficients](../src/chapters/written_radial.tex) | Formal series, jet equations, convergence, continuation through intersecting walls and a common exponential bound (RE1)–(RE5) | Use on finite isotypes in chapter 16 |
 | [Unitary completion](../src/chapters/written_hilbert.tex) | A common analytic radius, compact contraction on all loops, the prescribed components and a partial isometry on normalized flag models | Review and formalize (UH1)–(UH5) on the concrete pair and Hilbert objects [#707](https://github.com/jiajunma/unipotentrepn/issues/707) |
 | [Howe duality for Theorem 2.1](../src/chapters/written_polyhowe.tex) | Polynomial invariants, both finite rank tests, the simple positive quotient and recovery of the input with its twists | Apply after nonvanishing and positivity in 10.9 [#322](https://github.com/jiajunma/unipotentrepn/issues/322) |
+| [The form on the action in (2.2)](../src/chapters/written_givenform.tex) | A polynomial estimate for one compact projection of a unitary representation and a continuous positive form on the given action | Use after the pair proof for the ten series [#707](https://github.com/jiajunma/unipotentrepn/issues/707) |
 
-**Shortest route for A-2.1.** In chapter 8 start from the simple pair with the packet ideal and sector. Pull back its positive form by a pair injection and use chapter 28 to realize the unitary action of the specified group. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–29 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
+**Shortest route for A-2.1.** In chapter 8 start from the simple pair with the packet ideal and sector. Pull back its positive form by a pair injection and use chapter 28 to realize the unitary action of the specified group. For the mixed cases it suffices to span the space of simple classes by classes of positive representations. Thus one can omit the common-constituent chapter when proving unitarity. The stronger packet bijection in A-2.3 uses it. The links in chapters 8–30 open individual steps in the public reader. For A-2.2 use chapters 10–23 for the extra cases.
 
 **Exchanged factors in A-2.2.** In chapter 12 prove the two directions of (T2) separately, then work over a rational function field in the squared exponential variables. The top polynomial monomials with parity tags in (T3) recover the two row lists by (T4). A genuine spin action would interchange the lists of counts, which is impossible. This gives a proof of the conclusion of [the spin paper, Theorem 7](https://arxiv.org/pdf/2303.03571#page=6) without invoking its assertion. Equality of the ordinary orbit dimensions would lose this information.
 
@@ -74,7 +75,9 @@
 
 **Unitary representations.** Form the Hilbert completion only after the invariant positive form is available. Chapter 28 proves a differential word bound on the pair with a common convergence radius, descent to the specified group and uniqueness. For the mixed classification use (UH5) on concrete unitary inductions in chapter 7. This argument requires no equivalence of representation categories.
 
-**Theorem 2.1, the two Howe implications.** [Chapter 29](../src/chapters/written_polyhowe.tex) proves both on the polynomial oscillator. For 10.9 first use the integral comparison and the signed history to obtain a nonzero quotient. The overconvergence test gives a positive form. Orthogonal splitting and (PH1) now prove simplicity. For 5.2 use the other projection after the marked cycle recovers the signature and twists. These implications require neither an equivalence of categories nor the classification of all possible theta lifts.
+**Theorem 2.1, the two Howe implications.** [Chapter 29](../src/chapters/written_polyhowe.tex) proves both on the polynomial oscillator. For 10.9 first use the integral comparison and the signed history to obtain a nonzero quotient. The overconvergence test gives a positive form. Orthogonal splitting and (JH1) now prove simplicity. For 5.2 use the other projection after the marked cycle recovers the signature and twists. These implications require neither an equivalence of categories nor the classification of all possible theta lifts.
+
+**Theorem 2.1 on the original space.** In [chapter 30](../src/chapters/written_givenform.tex) start with a single simple quotient of the compact-finite module. Compare the actual matrix coefficients using (UF2). The fixed projection estimate (UF3) and the compact summation (UF8) extend the map to the Hilbert completion. Irreducibility eliminates its kernel. This proves the final implication for the action that occurs in (2.2).
 
 ## Find a proof
 
@@ -130,4 +133,4 @@ Every intervening difference in the second chain is effective and their sum is $
 
 Run `python3 tools/written_proofs.py` at the repository root. Use `--write` to refresh section pages and `--export FILE` for the reader data. The generator checks the chapter list, label destinations, declared dependencies and paper identifiers against [the concordance](entries.tsv), [the companion](ac/nodes.tsv) and [the graded comparison](ac_steps.tsv). Prerequisite issue links describe planned work. They are separate from proof dependencies. An absent dependency annotation gives no assurance of self-containment.
 
-The public snapshot includes 6,455 definition and statement labels from 706 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
+The public snapshot includes 6,455 definition and statement labels from 707 chapter files and 14,131 declared dependency edges. The second graph contains 534 companion steps and 21 graded comparisons. Select a statement or step to see its prerequisites in reading order and its direct users. Search by label to find material outside the paper tags. The graphs are acyclic within their annotations. They omit implicit appeals made in prose.
