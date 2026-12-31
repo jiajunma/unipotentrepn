@@ -1400,3 +1400,4 @@ import CombUnipotent.LeviExtension.OperatorPencilRepresentation
 import CombUnipotent.LeviExtension.OperatorPencilPoint
 import CombUnipotent.LeviExtension.OperatorPencilCharacter
 import CombUnipotent.LeviExtension.OperatorPencilEvaluate
+import CombUnipotent.LeviExtension.OperatorPencilLift

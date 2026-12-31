@@ -10365,3 +10365,14 @@ vacuum coordinate and its inverse.
   \leanok
   If the second action on $v$ is regular, evaluation at $h$ gives $1\otimes S(h)v$. Apply the middle inclusion and add the scalar term. The resulting tensor is $1\otimes(ta+j(S(h)v))$. If the first action is regular on every vector, in particular it is regular on this last vector. Applying its character at $g$ gives $1\otimes T(g)(ta+j(S(h)v))$. Thus every realization of a matrix by the ordinary actions gives exactly the desired complex tensor equation.
 \end{proof}
+
+\begin{lemma}[Simultaneous realization of the acted pencil]
+  \label{lem:levi_operator_pencil_lift}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.operator_pencil_lift}
+  \leanok
+  Let $A,C$ be finite type function algebras, $U$ finite dimensional, $T$ regular on every vector and $S$ regular on $v$. Suppose that near zero at nonzero time $t$ the family $F$ has values $T(g)(t a+j(S(h)v))$ for some $g,h$ at each point. If the linear readings of $F$ have the readings of $X$ as rational values at a local point $x$ over an algebraically closed field with $x_t\ne0$, then $X$ has this form at time $x_t$ for one pair of geometric characters.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the tensor product of the polynomial algebra in time with the two function algebras. It is of finite type. Use their inclusions and the polynomial generator to form the universal acted pencil, first applying the middle action to the fixed vector, then adding the time term and applying the outer action. At a complex parameter with nonzero time, choose the two group elements in the local description. The product of evaluation at the prescribed time and the two evaluation characters takes the universal tensor to the given vector, by the evaluation calculation. Apply the rational section lifting result with this same time generator and all the linear readings. It gives a single character whose time value and vector value are the required ones. Restrict it to both function algebras and evaluate the universal tensor once more to obtain the asserted formula.
+\end{proof}
