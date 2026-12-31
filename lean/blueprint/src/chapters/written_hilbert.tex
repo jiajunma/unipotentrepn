@@ -47,9 +47,32 @@ on $M$ satisfies
   (kv,kw)=(v,w),\qquad (Xv,w)+(v,Xw)=0
            \quad(k\in K,\ X\in\mathfrak g_0).                 \tag{UH1}
 \]
-Let $\mathcal H$ be its Hilbert completion. The compact
-action extends continuously, first on finite spans and
-then by density and the isometry bound. For a simple compact type $E$
+Let $\mathcal H$ be its Hilbert completion. Here is how
+to use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:positive_hilbert_bridge}{completion and isometry lemmas}
+on precisely this pair. Write $A$ for the form in the
+convention conjugate linear in its first variable,
+interchanging arguments if necessary. Give $M$ its
+inner product norm. The estimate
+$|A(v,w)|\le\|v\|\|w\|$ follows by subtracting the
+orthogonal projection on the line of $v$ if $v\ne0$.
+It gives continuity, including at zero. Use
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#thm:positive_quotient}{the invariant form predicate} for
+the group $K$ alone. Each $k$ is a continuous linear
+isometry by (UH1) and has inverse $k^{-1}$. The orbit
+of $v$ is continuous in its finite compact span and
+hence in this norm. Thus the completion map $j$ has
+dense range and
+$\langle jv,jw\rangle=A(v,w)$, so is injective. The
+extended compact operators satisfy $U_k jv=j(kv)$.
+The group law on this dense range extends by continuity.
+For strong continuity at $l$ use
+\[
+ \|U_k z-U_l z\|\le 2\|z-jv\|+\|j(kv-lv)\|.
+\]
+The completion has used no action of the noncompact
+directions.
+
+For a simple compact type $E$
 of dimension $d_E$ set
 \[
        e_E v=d_E\int_K\overline{{\rm tr}\,E(k)}\,k v\,dk .
@@ -89,7 +112,34 @@ therefore converge on every vector. Their images
 are compact-finite because a polynomial in matrix
 entries and their conjugates has finite translate
 span. This also gives separation by the projections
-$e_E$. For compact groups outside these rows one can
+$e_E$.
+
+For Lean there is a shorter use of
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:jams_compact_finite}{the nonzero finite vector lemma}.
+Inside any closed $K$-stable $W\subset\mathcal H$ let
+$L$ be the closure of the span of its finite vectors.
+Then $T=W\cap L^\perp$ is closed and $K$-stable since
+$U_k^*=U_{k^{-1}}$. If $T\ne0$, take the action
+on $T$ itself, with both groups in that lemma equal
+to $K$ and with inclusion the identity. The compact
+matrix group and its finite compact covers are Hausdorff
+and second countable, using finitely many sheets over a
+countable base of evenly covered sets. The space $T$
+is nontrivial, complete for the additive uniformity of
+its norm, first countable and locally convex with a
+single defining norm. The restricted orbits are continuous
+by the preceding estimate. The lemma supplies $z\ne0$
+whose \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:quotient_dual_finite}{orbit span} in $T$ is
+finite dimensional. Inclusion takes it to a finite
+orbit span in $W$. Thus $z\in L\cap L^\perp$, a
+contradiction. Hence $L=W$. For this last step, the
+closest vector in $L$ to any $w\in W$ exists since
+the parallelogram law makes a minimizing sequence
+Cauchy. Varying the minimum along each complex
+line in $L$ puts the residual in $T$. This proof of
+density needs no global irreducibility.
+
+For compact groups outside these rows one can
 use the approximation proved with (PG4) in chapter 25.
 
 Write $A_i,B_j$ for orthonormal bases in $\mathfrak k_0$
@@ -168,42 +218,86 @@ After additionally shrinking a common ball we have
 \[
                             U_X U_Y=U_Z .                     \tag{UH3}
 \]
-Here are details for all matrix rows. For small
-$X,Y$ the matrix logarithm at identity is a
-convergent power series and takes the product into
-the Lie algebra. Indeed the defining involutions
-are compatible with the logarithm, with inversion
-giving negation. Use the identity sheet for a cover.
-In the enveloping algebra, with a formal scale $t$,
-consider
+Here is a proof on vectors for all ten rows. It uses
+only the bracket rule, a real parameter and (UH2).
+Put
 \[
- W=\log(\exp(tX)\exp(tY)).
+  Z(t)=\log(\exp X\exp(tY)),\qquad 0\le t\le1.
 \]
-Each coefficient lies in the Lie algebra. For the
-coproduct sending $X$ to $X\otimes1+1\otimes X$ and
-likewise for all Lie letters, the product in the
-logarithm maps to its tensor square. The two tensor
-positions commute, so $W$ maps to $W\otimes1+1\otimes W$.
-In the word filtration a leading symbol of degree $j$
-of such a coefficient therefore satisfies
-$f(x+y)=f(x)+f(y)$ by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B2}{B2}. Taking $x=y$ forces
-$j=1$ unless the symbol is zero. A scalar with this
-property vanishes. Applying the defining matrix
-representation, injective on the Lie algebra, thus
-identifies every coefficient with the corresponding
-one of the matrix logarithm. This proves the formal
-multiplication identity here. The local chart proof
-of chapter 25 gives the same identity in the general
-setting of that chapter.
+On a sufficiently small matrix ball the series
+for $\log(1+D)$ and its derivative converge uniformly
+on smaller closed balls. The scalar power series
+identities for exponential and logarithm apply to a
+single matrix by absolute convergence. In particular
+inversion gives negation under logarithm. Conjugating,
+taking adjoints and imposing the real or quaternionic
+condition gives the defining Lie equations for $Z(t)$.
+For a covering group use a single identity sheet,
+shrinking the balls so that both products lie there.
+The differential of the matrix projection is injective
+even for a cover. We can require $C|Z(t)|\le q<1$
+on an open interval containing $[0,1]$, with the
+same $q$ for all $X,Y$ in smaller balls.
 
-Multiply $X,Y$ by $t$. On $|t|\le1$ and a slightly
-larger disk the analytic logarithm is small enough
-to substitute in the norm-convergent power series
-on each $v$. Use the complex series on vectors
-without claiming bounded operators at nonreal $t$.
-The Taylor series on the two sides agree by the
-formal multiplication identity just proved. Evaluate
-at $t=1$ and use density. The same construction gives
+For $Z=Z(t)$ and $W=Z'(t)$ use the finite-dimensional
+series
+\[
+     D_Z(W)=\sum_{m\ge0}
+        \frac{(-1)^m}{(m+1)!}(\operatorname{ad}Z)^m W .
+\]
+It converges since $|[Z,W]|\le b|Z||W|$ for a
+fixed $b$. We claim
+\[
+ \frac{d}{dt}U_{Z(t)}v=U_Z\big(D_Z(W)v\big),\qquad
+ \frac{d}{dt}\exp Z(t)=\exp Z\,D_Z(W).
+\]
+The same finite calculation proves both identities.
+In differentiating the term of degree $n+1$, the
+numerator is
+$\sum_{i=0}^n Z^{n-i}W Z^i$.
+Moving $W$ through $i$ letters by $WZ=ZW-[Z,W]$
+gives
+\[
+ WZ^i=\sum_{m=0}^i(-1)^m \binom{i}{m}
+          Z^{i-m}(\operatorname{ad}Z)^m W,
+\]
+where the last factor is a single Lie letter.
+The recursion on $i$ is Pascal's identity. Summing
+$\binom{i}{m}$ from $m$ to $n$ gives
+$\binom{n+1}{m+1}$, so after division by $(n+1)!$
+the coefficient of $Z^{n-m}(\operatorname{ad}Z)^m W$
+is $(-1)^m/((n-m)!(m+1)!)$.
+
+To justify differentiation, take $v\in E$ as in (UH2).
+With $(a)_r=a\cdots(a+r-1)$, the sum of the norms
+of the $n+1$ differentiated terms after division
+is at most
+\[
+       C |W|\,\|v\|(a)_{n+1}q^n/n!.
+\]
+This is summable uniformly on $[0,1]$. After moving
+the letters the majorant for indices $r=n-m,m$
+is
+\[
+ C|W|\,\|v\|\,
+ \frac{(a)_{r+1}q^r}{r!}\frac{(b|Z|)^m}{(m+1)!}.
+\]
+Both factors are summable, so the regrouping is
+valid. The matrix argument uses the same calculation
+with the ordinary operator norm bound for words.
+Since $\exp Z(t)=\exp X\exp(tY)$ the second identity
+gives $D_Z(W)=Y$ by cancellation. The first now
+gives the $j$-th derivative $U_{Z(t)}Y^j v$ by
+induction, since every $Y^j v$ is in $M$.
+Integrate this derivative successively from zero.
+The remainder after order $j-1$ at time one is
+bounded by $\|Y^j v\|/j!$, using the isometry and
+the volume $1/j!$ of the ordered integration simplex.
+It tends to zero by (UH2). As $Z(0)=X$, the limit
+is $U_X U_Yv$. Density proves (UH3). The local chart
+argument of chapter 25 covers its more general setting.
+
+The same construction gives
 $kU_Xk^{-1}=U_{\operatorname{Ad}(k)X}$ by pair covariance,
 taking a $K$-invariant norm on the Lie algebra. On small
 compact exponentials $U_X$ agrees with the original

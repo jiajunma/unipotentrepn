@@ -302,6 +302,33 @@ This gives \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#NC3}{NC3} at 
 extra classification when implementing the
 last implication of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N2}{N2}.
 
+For the skew cases there is a direct implementation
+of the last comparison. Let $x,y$ be the columns of
+$b,a$ respectively, indexed from zero. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:rank_conditions}{rank sequence} of $x$ is
+$\sum_{j\ge i}x_j$ at index $i$ because each Jordan
+row contributes its length minus $i$ if positive.
+It has the required even ranks. In fact the form
+$(v,w)\mapsto(v,T^i w)$ has the same rank as
+$T^i$ and has symmetry $\epsilon(-1)^i$.
+An alternating matrix has even rank by splitting off
+nondegenerate planes until it vanishes. Thus take
+the Boolean true for orthogonal and false for
+symplectic, including the metaplectic Lie algebra.
+The two lists have equal size, $y$ is decreasing
+and the ranks of $x$ are bounded by those of $y$.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:mixed_bound_columns}{column comparison} now
+gives $\operatorname{cost}(y)\le\operatorname{cost}(x)$.
+Its cost is $C-\epsilon o$ since the alternating
+sum of column heights counts the odd rows. Hence
+the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:mixed_bound_geometry}{integer in the growth comparison}
+$2\dim\mathfrak g-\operatorname{cost}$ equals twice
+the orbit dimension. If this integer for $x$ is at
+least the one for $y$, the costs agree. Use
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:mixed_bound_columns}{rank rigidity} to get
+equality at every index and take first differences.
+This argument even allows trailing zero columns.
+
 \section{The columns to test before knowing the ideal}
 
 In the two general linear and two unitary rows
@@ -513,6 +540,91 @@ calculations a full-group-stable closed support
 containing one top point contains every top point,
 including both orientations in very even shape.
 
+\paragraph{A power of the ideal using ordinary primes.}
+The following algebraic consequence of the lower
+bound will also apply to flag sections and bimodules.
+Put $B=\mathbf C1+\mathfrak g\subset U$ and
+$H_J(j)=\dim\operatorname{im}(B^j\to U/J)$.
+Here $B^0=\mathbf C1$. For any proper two-sided ideal
+$J$, without a stability condition, we have
+\[
+ \ker\chi\subseteq J,\qquad H_J(j)=O((j+1)^b)
+       \quad\Longrightarrow\quad
+       I^m\subseteq J\ \text{for some }m\ge1 .
+                                                               \tag{NR8a}
+\]
+Only the lower bound for $I$ in (NR8) is needed.
+Take $b$ algebraically independent linear coordinates
+on a component of dimension at least $b$. Such a set
+is obtained by taking a maximal independent sublist
+of the coordinate generators of its function field.
+All monomials of degree through $j$ in them are
+independent on the component. A linear relation on
+lifts in $U/I$ would give a relation on their top
+homogeneous parts. Thus
+$H_I(j)\ge\binom{j+b}{b}$, including $b=0$.
+For any proper $A$ over $\ker\chi$, its full stable
+core is contained in $I$ by maximality. Its quotient
+embeds in the direct sum of the quotients by the
+distinct conjugates of $A$. There are at most two,
+as above, and conjugation fixes $B$ as a space.
+Consequently
+\[
+               H_I(j)\le H_{A^{\rm st}}(j)\le 2H_A(j).
+\]
+In particular no such $A$ has growth of degree
+strictly less than $b$. This gives the lower inequality
+in the doubled convention as well, even if one works
+with a single extension of the invariant character.
+
+Here are the inputs for the existing ring lemmas.
+Use the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:mixed_bound_filtered}{word filtration}
+on this $B$. It contains the identity, is finite
+dimensional, generates $U$ and is closed under
+commutators by the defining relation. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:mixed_bound_filtered}{ascending chain condition}
+holds for left ideals. Indeed the graded algebra
+is a quotient of a polynomial algebra on finitely
+many letters, and equality of leading ideals for
+nested left ideals gives equality by order reduction.
+The \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#def:mixed_bound_growth}{growth predicate} asks
+for the estimate on every finite-dimensional subspace
+containing one. The hypothesis on $B$ suffices.
+Enlarge its constant to a natural number to cover
+the finitely many small orders. Any such test
+subspace lies in $B^k$ by taking a maximum on a
+basis, so its $j$-th power lies in $B^{kj}$.
+Use $kj+1\le(k+1)(j+1)$.
+
+Take an ordinary prime $P\supseteq J$. If $I$ is
+not contained in $P$, then $P\subsetneq P+I$.
+We check that the sum is proper. Otherwise every
+conjugate $P_i$ has an element $p_i$ congruent to
+one modulo $I$. Their product in any fixed order
+belongs to every $P_i$ by two-sidedness. Hence it
+belongs to $P^{\rm st}\subseteq I$ and is congruent
+to one modulo $I$, impossible. The upper estimate
+descends from $J$ to $P$. The
+\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#prop:mixed_bound_growth}{strict growth drop} on the
+proper inclusion $P\subsetneq P+I$ gives an integer
+$e<b$ bounding the growth of $U/(P+I)$, contradicting
+the lower estimate with $A=P+I$. When $b=0$ the
+drop itself is impossible.
+
+We have proved $I\subseteq P$ for every prime over
+$J$. Apply the \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#lem:mixed_bound_power}{ideal power lemma}
+only in its ring form. To see the induction, suppose
+the conclusion fails and take a maximal failing ideal
+above $J$ by the ascending chain condition. It is
+proper and cannot be prime. Thus two strictly larger
+ideals have product contained in it. Each contains
+a power of $I$, so their product contains the power
+with the sum of the exponents, a contradiction.
+The zeroth power cannot lie in a proper ideal.
+This proves (NR8a) directly from the growth lemmas,
+without choosing a maximal ideal over a full central
+character.
+
 \section{From the pair to the ideal and back}
 
 Write $S(V)$ for the support of a good symbol
@@ -573,27 +685,14 @@ all the prescribed ranks. The orbit just detected
 has positive coefficient by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B5}{B5}. This proves the
 second line.
 
-For the last line set $R=U/J^{\rm st}$. It is
-right Noetherian by the polynomial filtration.
-Each nonzero stable ideal of $R$ acts onto $V$,
-since its preimage acts nontrivially by definition
-of the core, and its image span is a submodule of
-the pair. Hence products of nonzero stable ideals
-are nonzero. Also $J^{\rm st}\subseteq I$. If
-$I/J^{\rm st}$ were nonzero, \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N3}{N3} gives in it an
-element of order at most $l$, $l\ge1$, acting
-injectively by left multiplication on $R$.
-Writing $H$ for cumulative dimensions, this gives
-\[
-     H_{U/I}(j+l)\le H_R(j+l)-H_R(j).
-\]
-Sum on $j=0,l,\ldots,(m-1)l$. The right side
-is $O((m+1)^b)$, while the left side is at least
-a positive constant times $m^{b+1}$ by (NR8).
-This contradiction gives $J^{\rm st}=I$ even for
-a disconnected compact group. Thus $IV=0$.
-No simplicity on restriction to the Lie algebra
-is needed.
+For the last line the two estimates give exactly
+(NR8a) for $J=\operatorname{Ann}V$. Thus $I^mV=0$.
+The span $IV$ is a pair submodule, since $I$ is
+two-sided and stable under the full compact group.
+If $IV=V$ then $I^mV=V$, impossible. Simplicity
+therefore gives $IV=0$. Also $I=J^{\rm st}$ by
+maximality. This is the conclusion of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N3}{N3}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N4}{N4}
+without simplicity on restriction to the Lie algebra.
 
 These implications also explain the zero-kernel
 test of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#N5}{N5}. A surjection of bounded pairs with
@@ -609,6 +708,6 @@ Add their nonnegative coefficients. In particular
 one must establish the scalar hypothesis on the
 source or those factors before using this test
 in chapter 32. At $b=0$ the lower bound is a
-positive constant, the strict growth contradiction
-is linear against bounded, and the zero orbit is
+positive constant, there is no smaller natural growth degree, and
+the zero orbit is
 itself the top. This completes \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#NC5}{NC5}.

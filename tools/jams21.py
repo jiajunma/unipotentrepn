@@ -149,7 +149,87 @@ def audit(chapters, steps, labels):
     return companion, local
 
 
-def export(folder, chapters, companion, local):
+def label_declarations(local, required):
+    """Resolve the names in each directly cited statement, without its proof."""
+    by_file = {}
+    for key in required:
+        row = local[key]
+        by_file.setdefault(row["name"], {})[row["line"]] = key
+    names = {}
+    statement = re.compile(
+        r"\\begin\{(definition|theorem|lemma|corollary|proposition)\}(.*?)\\end\{\1\}", re.S
+    )
+    for name, lines in by_file.items():
+        text = (SRC / "chapters" / (name + ".tex")).read_text(encoding="utf-8")
+        text = re.sub(r"(?<!\\)%[^\n]*", "", text)
+        for match in statement.finditer(text):
+            key = lines.get(text.count("\n", 0, match.start()) + 1)
+            if key is None:
+                continue
+            if key not in re.findall(r"\\label\{([^}]+)\}", match[2]):
+                raise ValueError(f"Stale statement location for {key}")
+            names[key] = {
+                token.strip() for block in re.findall(r"\\lean\{([^}]+)\}", match[2])
+                for token in block.split(",") if token.strip()
+            }
+    if names.keys() != required:
+        raise ValueError(f"Missing Lean references in {sorted(required - names.keys())}")
+    return names
+
+
+def check_calls(chapters, local, rows):
+    """One selection for each (written chapter, directly linked local label)."""
+    required = set()
+    places = {}
+    for record in chapters.values():
+        n = str(record["number"])
+        body = record["tex"]
+        offset = re.search(r"\\setcounter\{section\}\{(\d+)\}", body)
+        first = 1 + (int(offset[1]) if offset else 0)
+        places[n] = set(record["tags"])
+        places[n].update(f"{n}.{i}" for i in range(first, first + body.count(r"\section{")))
+        required.update((n, key) for key in record["links"] if key in local)
+    names = label_declarations(local, {key for _, key in required})
+    calls = {}
+    selected = set()
+    for line, row in enumerate(rows, 2):
+        if set(row) != {"chapter", "place", "label", "declarations", "use"} or not all(
+            v and v.strip() for v in row.values()
+        ):
+            raise ValueError(f"Malformed row in jams21-calls.tsv at line {line}")
+        n, label = row["chapter"], row["label"]
+        key = n, label
+        if key not in required:
+            raise ValueError(f"Unexpected or repeated selection for {key}")
+        if row["place"] not in places[n]:
+            raise ValueError(f"Missing application {row['place']} in chapter {n}")
+        picked = row["declarations"].split()
+        missing = set(picked) - names[label]
+        if missing or len(set(picked)) != len(picked):
+            raise ValueError(f"Check the declaration selection for {key}, unknown {sorted(missing)}")
+        calls.setdefault(n, []).append(dict(row, declarations=picked))
+        selected.update(picked)
+        required.remove(key)
+    if required:
+        raise ValueError(f"Missing selections for {sorted(required)}")
+    print(f"Lean references in {sum(map(len, calls.values()))} chapter and label pairs, "
+          f"{len(selected)} distinct declarations")
+    return calls
+
+
+def lean_index(chapters, local):
+    """The replay ledger locates historical evidence. It is not a fresh check."""
+    calls = check_calls(chapters, local, ac_index.rows(ac_index.PAPERS / "jams21-calls.tsv"))
+    history = {name: [] for rows in calls.values() for row in rows for name in row["declarations"]}
+    for rec in ac_index.rows(ac_index.PAPERS / "replays.tsv"):
+        name = rec["declaration"]
+        if name in history:
+            history[name].append(dict(batch=rec["batch"], module=rec["module"], kind=rec["kind"]))
+    print(f"Historical replay records for {sum(map(bool, history.values()))} selected names")
+    return dict(calls=calls, history=history)
+
+
+def export(folder, chapters, companion, local, lean=None):
     folder.mkdir(parents=True, exist_ok=False)
     shutil.copytree(SRC / "macros", folder / "macros")
     header = (SRC / "print.tex").read_text().split(r"\title{", 1)[0]
@@ -191,7 +271,7 @@ fixes the numbering. We use its
         parts.append(record["tex"].replace(ATLAS + r"\#", ATLAS + r"jams21.html\#"))
     parts.append("\\end{document}\n")
     (folder / "jams21.tex").write_text("".join(parts))
-    payload = dict(chapters=chapters, companion=companion, labels=local)
+    payload = dict(chapters=chapters, companion=companion, labels=local, lean=lean)
     (folder / "jams21.json").write_text(json.dumps(payload, ensure_ascii=False))
 
 
@@ -201,8 +281,9 @@ def main():
     args = parser.parse_args()
     chapters = collect_chapters()
     companion, local = audit(chapters, ac_index.load(), written_proofs.labels())
+    lean = lean_index(chapters, local)
     if args.output is not None:
-        export(args.output, chapters, companion, local)
+        export(args.output, chapters, companion, local, lean)
 
 
 if __name__ == "__main__":
