@@ -1742,3 +1742,7 @@ import CombUnipotent.LeviExtension.PencilColumnNegative
 import CombUnipotent.LeviExtension.PencilColumnTest
 import CombUnipotent.LeviExtension.PencilColumnImage
 import CombUnipotent.LeviExtension.PencilColumnModel
+import CombUnipotent.LeviExtension.PencilColumnSingular
+import CombUnipotent.LeviExtension.PencilColumnScaling
+import CombUnipotent.LeviExtension.PencilColumnPositive
+import CombUnipotent.LeviExtension.PencilColumnChart
