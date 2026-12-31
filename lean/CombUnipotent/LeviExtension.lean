@@ -1423,3 +1423,8 @@ import CombUnipotent.LeviExtension.WindowSeriesInclusion
 import CombUnipotent.LeviExtension.WindowSeriesQuotient
 import CombUnipotent.LeviExtension.WindowSeriesFormula
 import CombUnipotent.LeviExtension.WindowSeriesTrace
+import CombUnipotent.LeviExtension.WindowExactInclusion
+import CombUnipotent.LeviExtension.WindowExactProjection
+import CombUnipotent.LeviExtension.WindowExactInjective
+import CombUnipotent.LeviExtension.WindowExactSurjective
+import CombUnipotent.LeviExtension.WindowExactIntertwine

@@ -232,3 +232,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Suppose the maps $f,g,k$ of the three finite dimensional spaces satisfy $gi=if$ and $qg=kq$. Write $1=ip+sq$ with $pi=1$ and $qs=1$ using compatible splittings. Then $g=ipg+sqg$. Cyclicity of the trace between different spaces gives $\operatorname{tr}(ipg)=\operatorname{tr}(pgi)=\operatorname{tr}(f)$ and $\operatorname{tr}(sqg)=\operatorname{tr}(qgs)=\operatorname{tr}(k)$. Add the two equalities. This includes a zero subspace or quotient.
 \end{proof}
+
+\begin{lemma}[Maps on projected spaces]
+  \label{lem:levi_window_exact_intertwine}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_exact_inclusion, BMSZ.Theory.LeviExtension.CompactBase.window_exact_projection, BMSZ.Theory.LeviExtension.CompactBase.window_exact_injective, BMSZ.Theory.LeviExtension.CompactBase.window_exact_surjective, BMSZ.Theory.LeviExtension.CompactBase.window_exact_intertwine}
+  \leanok
+  Given split pairs $(b,p)$ and $(c,r)$ and a map $i$ with $ibp=cri$, the induced map $rib$ preserves injections, surjections and the intertwining of operators after compression.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $bp$ and $cr$ be projections, with $pb=1$ and $rc=1$. If $i$ intertwines them, the induced map $i'=rib$ satisfies $ci'=ib$ by applying the intertwining to $b$ and $i'p=ri$ by composing with $r$. In particular $i'$ is injective when $i$ is, since $b$ is injective. If $i$ is onto, a preimage of $cy$ projects to a preimage of $y$. For operators with $gi=if$, the two identities give $(rgc)i'=rgib=rifb=i'(pfb)$. The operators need not preserve the projected spaces.
+\end{proof}
