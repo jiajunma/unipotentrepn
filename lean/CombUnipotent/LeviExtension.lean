@@ -1451,3 +1451,6 @@ import CombUnipotent.LeviExtension.WindowFamilyMultiplicity
 import CombUnipotent.LeviExtension.PencilTangentProduct
 import CombUnipotent.LeviExtension.PencilTangentMap
 import CombUnipotent.LeviExtension.PencilTangentTime
+import CombUnipotent.LeviExtension.PencilTangentLocal
+import CombUnipotent.LeviExtension.PencilTangentOrigin
+import CombUnipotent.LeviExtension.PencilTangentValue
