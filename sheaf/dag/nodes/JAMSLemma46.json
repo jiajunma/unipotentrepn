@@ -1,0 +1,78 @@
+{
+  "id": "JAMSLemma46",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/detection.md",
+  "statement": "The full invariant ideal of (2.2) has the PBW variety of 4.6, the entire closure for the columns of 4.5. For the larger range the same stable assertion uses (M) and the linear transpose.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "ACZ1",
+    "StableCentralCore",
+    "HalfNeutralStrings",
+    "ACPB2",
+    "ACPB3",
+    "ACH2",
+    "ACFC3",
+    "GoodStablePBW"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.5–7 and 10.7–9. Full isometry groups, all good dual lists, actual covers and invariant centre. In the stable ideal test one may also take mixed lists and the linear transpose. Use the full bound on the appropriate pair, or the actual given smooth action of moderate growth with finite length on the compact-finite vectors.",
+    "issue": 691,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/detection.md",
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/parabolic/ideals.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/detection.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the full matrix group on the complex Lie algebra, including\nboth orthogonal components, and its invariant enveloping\nalgebra. For a dual diagram $\\check{\\mathcal O}$ use the\nhalf-neutral central character of (2.2), and write $I$ for the\ngreatest proper **stable** ideal over this character. Indeed\nthis is the invariant restriction of the character on the\nshifted Verma line. On each Jordan chain the eigenvalues of\nthe neutral element divided by two form the string from\n$(r-1)/2$ to $(1-r)/2$ in steps of minus one. Passing to\nCartan coordinates retains the positive entries and half\nthe zeros rounded down. A possible last sign in type $D$\ndoes not affect invariant words. Z1 and E1 of the\ncentral trace proof identify the\nideal with the intersection of the translates for an exact\ncentral extension.",
+      "uses": [
+        "ACZ1",
+        "StableCentralCore",
+        "HalfNeutralStrings",
+        "ACPB2",
+        "ACPB3",
+        "ACH2",
+        "ACFC3",
+        "GoodStablePBW"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By PB2 the variety of this ideal is the full closure for\nthe diagram (M), for the good parameter by the reduction\nincluding the empty list. For clarity on the identification\nwith 4.5, write the positive good rows in order. In\n$B,D,D^*$ first put the single column $r_1+1$ for nonempty\ninput, then make pairs starting at the second row. In\n$C,M,C^*$ pair from the first row. The equal pairs are\nunchanged and the strict positive pairs $(x,y)$ give\n$(x-1,y+1)$. An unpaired even row gives $(x-1,1)$\nand an unpaired odd one $(x-1,0)$. In fact the even rows\nare those of $B,M$, where comparison with zero gives\nthe primitive adjustment. The odd singleton in the other\ntypes gives the tailed adjustment. Empty $B$ gives one\ncolumn of height one and the other allowed empty inputs\ngive no columns. These are exactly the columns of\nM4, hence (M) is the diagram of\n4.5. This proves 4.6. For the mixed application keep (M)\nwith all bad pairs reinserted, and for linear factors use\nPB3. The stable zero set is the union of the selected\nconnected closures where there are two. On a fixed\nexact-centre extension use instead the selected closure\nof FC3.",
+      "uses": [
+        "ACZ1",
+        "StableCentralCore",
+        "HalfNeutralStrings",
+        "ACPB2",
+        "ACPB3",
+        "ACH2",
+        "ACFC3",
+        "GoodStablePBW"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

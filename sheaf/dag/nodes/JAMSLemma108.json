@@ -1,0 +1,74 @@
+{
+  "id": "JAMSLemma108",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/detection.md",
+  "statement": "Every simple pair or topologically irreducible given smooth representation in K2 is killed by the designated stable maximal ideal and has nonzero top cycle. In good parity the annihilator equals that ideal.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "ACN2",
+    "StableStrictSupport",
+    "ACFA2",
+    "PBWFilteredBasis",
+    "ACFC1",
+    "StableCentralCore",
+    "ACZ1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.5–7 and 10.7–9. Full isometry groups, all good dual lists, actual covers and invariant centre. In the stable ideal test one may also take mixed lists and the linear transpose. Use the full bound on the appropriate pair, or the actual given smooth action of moderate growth with finite length on the compact-finite vectors.",
+    "issue": 694,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/detection.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/blueprint/papers/parabolic/trace.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/detection.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Assume in addition simplicity of the pair or topological\nirreducibility of the given smooth action. Set\n$R=U/J^{\\rm st}$ as in K2. This is right Noetherian\nsince its graded is a quotient of a polynomial algebra\nand finite homogeneous ideal generators lift by degree\ninduction. The matrix group acts through the component\ngroup on the set of ideals. A nonzero stable ideal in $R$\nacts nontrivially on the original module. Otherwise its\npreimage would be contained in $J$ and by stability in\nthe core. Its image span is stable under the Lie algebra\nand the entire compact group in the pair case and invariant\nunder the whole group in the smooth case by covariance.\nHere the adjoint action factors through the matrix action\neven in the genuine case. The span is therefore the whole\npair or is dense on the smooth space. Any other nonzero\nstable ideal has a word acting nontrivially. Such an\noperator cannot kill that span, by continuity in the\nsecond case. This proves the stable product hypothesis\nof K3.",
+      "uses": [
+        "ACN2",
+        "StableStrictSupport",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ACFC1",
+        "StableCentralCore",
+        "ACZ1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take $L=I/J^{\\rm st}$. The equality of supports is K2.\nWe conclude $I=J^{\\rm st}$, in particular $I$ annihilates\nthe original module. In good even orthogonal type of\npositive size the even number of odd dual rows supplies\nat least two zeros before passing to Cartan coordinates.\nThus the two central extensions coincide by FC1 and the\ngreatest exact ideal is already stable. Since $J$ could\nhave a priori been defined only over the invariant kernel,\nnote that it **contains** $I$ by the conclusion just\nproved, and hence contains that exact kernel too.\nThe exact ideal is maximal among proper ideals, so\n$J=I$. In the other good types the same conclusion follows\nsince the full centre is invariant, including the trivial\nrank cases. Together K2 and K4 give 10.8 without any\nassertion about irreducibility on restriction.",
+      "uses": [
+        "ACN2",
+        "StableStrictSupport",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ACFC1",
+        "StableCentralCore",
+        "ACZ1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

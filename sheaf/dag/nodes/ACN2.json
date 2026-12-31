@@ -1,0 +1,58 @@
+{
+  "id": "ACN2",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/detection.md",
+  "statement": "For a nonzero finite-length pair at the invariant parameter, bounded by the full orbit of K1, the top cycle is nonzero. The same holds on every nonzero subquotient and on the given smooth actions.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "JAMSLemma46",
+    "ACZ1",
+    "StableCentralCore",
+    "JAMSLemma82",
+    "ACB6",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.5–7 and 10.7–9. Full isometry groups, all good dual lists, actual covers and invariant centre. In the stable ideal test one may also take mixed lists and the linear transpose. Use the full bound on the appropriate pair, or the actual given smooth action of moderate growth with finite length on the compact-finite vectors.",
+    "issue": 694,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/detection.md",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/detection.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the six isometry rows let a nonzero finite-length pair\nhave the invariant central action of K1 and the full bound\n$\\overline{\\mathcal O}$ of K1. The same argument applies\nto the compact-finite vectors of a given smooth action\nof finite length on those vectors. Its annihilator $J$\nis the annihilator on the whole smooth space, since\nthe differentiated words are continuous and the vectors\nare dense. Every two-sided ideal in $U$ is invariant\nunder the connected inner action. On each finite word\nspace its intersection is stable under all commutators\nwith letters, hence under their exponentials, which\ngenerate the connected group by local coordinates.\nThus its stable core $J^{\\rm st}$ is a finite intersection.\nBy Z1 it is contained in $I$ because it is proper and\ncontains the invariant kernel. Its symbol zero set is\nthe union of the full translates of the one for $J$\nby E1. In particular\n$$\n  \\overline{\\mathcal O}=V(\\operatorname{gr}I)\n       \\subseteq V(\\operatorname{gr} J^{\\rm st})\n       \\subseteq \\overline{\\mathcal O}.\n$$\nTherefore $V(\\operatorname{gr}J)$ meets the actual full\norbit. By 8.2 the cycle is nonzero. This conclusion holds\nalso for each nonzero subquotient. Indeed the invariant\ncentral equalities descend to subquotients and the\nannihilator bound persists since the annihilator can only\nincrease. Positive ranks add by B6.",
+      "uses": [
+        "JAMSLemma46",
+        "ACZ1",
+        "StableCentralCore",
+        "JAMSLemma82",
+        "ACB6",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
