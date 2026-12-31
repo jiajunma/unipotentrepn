@@ -2029,3 +2029,6 @@ import CombUnipotent.LeviExtension.CovariantLatticeFinite
 import CombUnipotent.LeviExtension.CovariantLatticeParameter
 import CombUnipotent.LeviExtension.CovariantLatticePower
 import CombUnipotent.LeviExtension.CovariantLatticeModule
+import CombUnipotent.LeviExtension.ChartParameterTower
+import CombUnipotent.LeviExtension.ChartParameterKernel
+import CombUnipotent.LeviExtension.ChartParameterRegular
