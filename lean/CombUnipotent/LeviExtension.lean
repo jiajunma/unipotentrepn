@@ -1528,3 +1528,7 @@ import CombUnipotent.LeviExtension.PencilDyadSwap
 import CombUnipotent.LeviExtension.PencilDyadNegative
 import CombUnipotent.LeviExtension.PencilDyadSkew
 import CombUnipotent.LeviExtension.PencilDyadGrading
+import CombUnipotent.LeviExtension.PencilFourGrading
+import CombUnipotent.LeviExtension.PencilFourSign
+import CombUnipotent.LeviExtension.PencilFourAmbient
+import CombUnipotent.LeviExtension.PencilFourDeformation
