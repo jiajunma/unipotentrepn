@@ -1,0 +1,54 @@
+{
+  "id": "ACO6",
+  "kind": "statement",
+  "source": "AC companion oscillator.md#o6-scalar-action-on-all-three-lifts, O6",
+  "statement": "JAMS 10.7. From the empty seed along any prescribed sequence of good first row deletions in reverse order, with the indicated sign twists, the invariant centre acts by the target half-neutral character on all three lifts.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "HalfNeutralParameter",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACO6a",
+    "ACV6",
+    "ACV1",
+    "ACV2"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.5–7 and 10.7–9. Full isometry groups, all good dual lists, actual covers and invariant centre. In the stable ideal test one may also take mixed lists and the linear transpose. Use the full bound on the appropriate pair, or the actual given smooth action of moderate growth with finite length on the compact-finite vectors.",
+    "issue": 173,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/oscillator.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/oscillator.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the full smooth quotient and its integral quotient apply V5–V7 to transfer the equation to the compact-finite vectors. Since the differentiated operators are continuous and these vectors are dense, the equation holds on the smooth spaces as well. Equivalently one can run the same relation calculation in the smooth tensor product on elementary tensors and extend by continuity. Twisting on either side by the determinant signs or the component characters in the construction leaves the Lie action unchanged.\n\nFor the initial empty partition the possible groups have rank zero, so their invariant enveloping algebra is the scalars. This includes the nontrivial central sheet in metaplectic rank zero. Apply O5 and the preceding calculation inductively to the histories. This proves JAMS **10.7** on the source of the projection in 10.9 as well as on its quotient. It does not use projection injectivity, simplicity or nonvanishing.",
+      "uses": [
+        "ACO6a",
+        "ACV6",
+        "ACV1",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

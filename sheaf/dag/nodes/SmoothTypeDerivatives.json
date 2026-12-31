@@ -1,0 +1,63 @@
+{
+  "id": "SmoothTypeDerivatives",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/embedding.md §B2",
+  "statement": "For q and n as specified, the first derivatives of a vector on one compact type satisfy (B2) with a polynomial in d_E uniform over the types.",
+  "stmt_deps": [
+    "SmoothCompactTest"
+  ],
+  "proof_deps": [
+    "SmoothCompactDetection"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.8. A real reductive group with its Cartan decomposition, full maximal compact and component representatives, possible finite sheets. Use the given smooth Fréchet action F of moderate growth and finite length on the compact-finite module, with continuous orbit derivatives. No positivity hypothesis.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/embedding.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/embedding.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a continuous seminorm $q$ use the auxiliary norm\n$$\n        n(v)=p(v)+\\sup_g H(g)^{-b}q(\\pi(g)v)\n$$\nwith $b$ sufficiently large. It is continuous, compact\ninvariant and admits locally bounded operator norms in both\ndirections. For a compact type $E$ put\n$D_K=1-\\sum K_j^2$ and $D_K|_E=d_E\\ge1$. We claim that\n$$\n      L_n(v)=\\max_j n(d\\pi(Y_j)v)\\le C(1+d_E)^c n(v)\n                     \\qquad(v\\in e_E F).                       \\tag{B2}\n$$\nTake $Z=\\sum_{\\mathfrak p}Y_j^2-\\sum K_j^2$, the central\nword of $B$, and choose $P$ monic with $P(d\\pi(Z))=0$.\nFor any linear functional bounded by $n$, let\n$f(g)=\\lambda(\\pi(g)v)$. With fields differentiating along\n$g\\exp tY$ put $\\Delta=\\sum Y_j^2$. Then\n$$\n                  P(\\Delta+2(d_E-1))f=0.\n$$\nIndeed $Z=\\Delta-2\\sum K_j^2$ commutes with $D_K$ and\nthe compact word acts on the right vector. Pass to a\npositive power of $P$ so $m=2\\deg P$ exceeds half the\nreal dimension plus one.",
+      "uses": [
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details of the local estimate. In an exponential\nbox about one the principal part at zero is the ordinary\nLaplacian to the power $m/2$. For a smooth compactly\nsupported scalar $u$ denote by $|u|_j$ the sum of the $L^2$\nnorms of partials through order $j$. Then\n$$\n |u|_m\\le C(\\|\\Delta_0^{m/2}u\\|_2+\\|u\\|_2),\\qquad\n |u|_j\\le C(\\eta^{m-j}|u|_m+\\eta^{-j}|u|_0),\\quad\n             0<\\eta\\le1,\\quad j<m .\n$$\nFor the first inequality expand the squared Laplacian norm\nby integration by parts, getting the sum of squared\norder-$m$ partials with their positive multinomial weights.\nFor the interpolation let $b_j$ be the largest norm of a\npartial of exact order $j$. Moving one derivative gives\n$b_j^2\\le b_{j-1}b_{j+1}$, hence $b_j\\le\nb_0^{1-j/m} b_m^{j/m}$ by convexity, with the zero case\nimmediate. Rescaling and weighted arithmetic means give\nthe second inequality and bound the intermediate terms in\nthe first. We may increase $m$ at the outset to be strictly\nlarger than the real dimension plus one.",
+      "uses": [
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Shrink the fixed box so the discrepancy of the order-$m$\ncoefficients can be absorbed in the left side. All lower\ncoefficients of $P(\\Delta+2(d_E-1))$ are bounded by a fixed\npolynomial in $1+d_E$. Multiply $f$ by a cutoff equal to one\non the box of radius $r$, supported within $r+\\delta$,\nwith derivatives through order $m$ bounded by $C\\delta^{-m}$.\nUse radii in a fixed interval $[r_0,2r_0]$ inside the chart.\nCommuting this cutoff past the equation leaves derivatives of\n$f$ of order at most $m-1$. The preceding estimate gives\n$$\n |f|_{m,r}\\le C(1+d_E)^c\\delta^{-m}|f|_{m-1,r+\\delta}.\n$$\nThe second subscript restricts norms to the smaller box.\nFor the right hand side apply interpolation to a second\ncutoff equal to one there and supported within $r+2\\delta$.\nIts order-$m$ norm after multiplication by $f$ is at most\n$C\\delta^{-m}|f|_{m,r+2\\delta}$. Taking $\\eta$ a sufficiently\nsmall fixed multiple of $\\tau\\delta^{2m}(1+d_E)^{-c}$\ngives, for any $0<\\tau<1$,\n$$\n |f|_{m,r}\\le\\tau |f|_{m,r+2\\delta}\n    +C\\tau^{-A}\\delta^{-A}(1+d_E)^A |f|_{0,2r_0}\n$$\nwith one fixed $A$. Take $r=r_0$ initially and halve the\nremaining distance to $2r_0$ at each step. Fix\n$\\tau<2^{-A-1}$ and iterate. The error sum is geometric\nand the last term tends to zero by smoothness. Inside the\nsmaller box a first derivative at the origin is bounded\nby $C|f|_{m,r_0}$ by applying a fixed cutoff and integrating\nonce in each coordinate from outside the box. The norm\n$|f|_{0,2r_0}$ is bounded by a constant times $n(v)$ by local\nboundedness. Take the supremum over functionals, using\nHahn–Banach on the normed space, to obtain (B2). If the\nLie algebra is zero the assertion is empty.",
+      "uses": [
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

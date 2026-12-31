@@ -1,0 +1,52 @@
+{
+  "id": "ACM5",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marks.md",
+  "statement": "JAMS 8.24. Starting at any of the allowed lines and iterating (4.22) with the prescribed twists gives nonnegative integral coefficients on admissible lines and a unique expansion, also after changing the auxiliary vacuum representation.",
+  "stmt_deps": [
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "ACM1",
+    "ACM4",
+    "JAMSProposition94",
+    "JAMSLemma823"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.2, 8.22–24 and 9.1–4, with A02 and A05. The six isometry signatures and their full classical compact groups or covering preimages. In a lifting assertion use a regular descent and the actual descended shape.",
+    "issue": 162,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marks.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/marks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Begin (4.22) on the zero orbit with the determinant for the $B^-$ seed, the genuine line for the empty metaplectic seed and the trivial character in the other cases. These are admissible since the adjoint trace of the full compact algebra is zero. At each step perform the prescribed input twist, M3–M4 and the prescribed output twist. By M2 and induction the result is a nonnegative integral combination of admissible lines, uniquely read in M1. This proves Corollary 8.24. If the auxiliary vacuum used to represent a line changes at the next step, keep the actual fibre character and change its expression by the quotient of the two vacuum characters. That quotient is trivial on the deck and factors through the matrix action, as in `changeDatum_action`. Reading by M1 is unchanged. This justifies iterating on marked generators without a compatibility hypothesis on auxiliary expressions.",
+      "uses": [
+        "ACM1",
+        "ACM4",
+        "JAMSProposition94",
+        "JAMSLemma823"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

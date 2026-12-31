@@ -1,0 +1,71 @@
+{
+  "id": "ACT7",
+  "kind": "statement",
+  "source": "AC companion doubling.md#t7-sizes-below-the-doubling-range, T7",
+  "statement": "For N≤1 each good descent has exactly the listed signature possibilities. The two full lifts and the integral quotient are bounded and have the geometric cycle, including both deck parts at size zero.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSPairedBound",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "GeometricLiftOnFibres",
+    "JAMSLemma44",
+    "JAMSOscillator",
+    "ACV4",
+    "ACV5",
+    "ACC1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§8 and 10, A02–A06. Take a good descent with O′-bounded given smooth source of order μ>−κ−1 on the given nondegenerate pairing, including both deck sectors. Keep all stabilizers, compact groups and components. For the two sums require N≥2.",
+    "issue": 357,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Theorem 10.2 requires a separate computation for $N\\le1$. Keep its good descent, boundedness and strict convergence hypothesis. Every classical Lie algebra is zero in the following table.\n\n| Target type and size | Source type and size | Source selection | Target action |\n|---|---|---|---|\n| $B,1$ | $M,0$ | genuine part | trivial on the orthogonal line |\n| $M,0$ | $B,1$ | trivial part on the orthogonal line | genuine sign |\n| $C,0$ | $D,0$ | whole space | trivial |\n| $C^*,0$ or $D^*,0$ | $D^*,0$ or $C^*,0$ respectively | whole space | trivial |\n\nIndeed for $N=1$ only the orthogonal line has this size. Here $p=1,q=0$ forces $n=0$. At $N=0$ the condition $p>q$ excludes $D$ as well as $B$. The quaternionic source must have size zero. The ordinary symplectic types allow $n\\in\\{0,1\\}$, and the parity of the Howe dual selects the indicated value. Either signature of the orthogonal line works.",
+      "uses": [
+        "GeometricLiftOnFibres",
+        "JAMSLemma44",
+        "JAMSOscillator",
+        "ACV4",
+        "ACV5",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The joint space is zero. The polynomial and smooth oscillator lines have the same character by T2. In the two rows involving $M$ the square-root coordinate on the zero space still has values $\\pm1$ and its exponent is odd. All source groups are finite, and all admissible sources are finite dimensional by decomposition into the two eigenspaces at most. The algebraic and smooth quotients are the image of\n$$\n P=\\frac{1}{\\#G_{s'}}\\sum_{h\\in G_{s'}}\\zeta_{s,s'}(1,h)\\,\\pi'(h).\n$$\nIndeed each difference is killed and $1-P$ is the average of differences. The integral pairing is the original nondegenerate tensor pairing with this projector inserted, times the positive Haar mass. Its left radical is exactly $\\ker P$.\n\nOn the geometric side $H_f=K_V$ at the unique joint point. T1 gives the same projection and target action. A finite filtration over the zero Lie algebra adds its successive vector-space classes to the original representation. The only possible orbit bound is $\\{0\\}$, so all three cycles are exactly the stated class. This gives the complete small-size proof for `BMSZ.AC.zero_joint_theorem_10_2` in #357.",
+      "uses": [
+        "GeometricLiftOnFibres",
+        "JAMSLemma44",
+        "JAMSOscillator",
+        "ACV4",
+        "ACV5",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

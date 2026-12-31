@@ -1,0 +1,62 @@
+{
+  "id": "SmoothEmbedding",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/embedding.md §B4",
+  "statement": "One has the estimate (B4). An injective continuous intertwiner T to a smooth Fréchet action W is a closed topological embedding whenever p is bounded by some continuous seminorm of Tv. For moderate W this holds automatically for a large enough exponent a.",
+  "stmt_deps": [
+    "SmoothCompactTest"
+  ],
+  "proof_deps": [
+    "SmoothTypeDerivatives",
+    "SmoothLocalFrequencies",
+    "SmoothCompactDetection"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.8. A real reductive group with its Cartan decomposition, full maximal compact and component representatives, possible finite sheets. Use the given smooth Fréchet action F of moderate growth and finite length on the compact-finite module, with continuous orbit derivatives. No positivity hypothesis.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/embedding.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/embedding.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On an individual compact type B2 and B3 give\n$$\n                 q(v)\\le C d_E^s p(v)\\qquad(v\\in e_E F).\n$$\nFor a finite list of compact types with $d_E\\le T$, the\nsum of squared dimensions grows at most polynomially in\n$1+T$. Here is a direct proof. Use the span of their\nmatrix coefficients with its compact $L^2$ norm. Its\ndimension is that sum by averaging the rank one matrix\nmaps between types. Each compact letter has operator\nnorm at most $\\sqrt T$ by compact skew adjointness.\nEvery first derivative supremum in a finite set of\ncharts is bounded by $C(1+T)^b$ times the $L^2$ norm.\nIndeed use smooth cutoffs and integrate the mixed\nderivative as in B2, expressing each chart derivative\nby the compact letters with smooth coefficients.\nA grid in these boxes of mesh $c(1+T)^{-b}$ with\n$c$ sufficiently small detects every nonzero function\nin the span. A function vanishing on the grid has\nsupremum at most half its $L^2$ norm by integration\nalong straight segments. The grid cardinality proves\nthe polynomial bound, uniformly over all finite lists.\nIn dimension zero use all points. Hence the series\nof $d_E^{-m}(\\dim E)^2$ is summable for large $m$.",
+      "uses": [
+        "SmoothTypeDerivatives",
+        "SmoothLocalFrequencies",
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Compact invariance gives\n$p(e_E w)\\le(\\dim E)^2 p(w)$. Apply this to $D_K^m v$,\nsum the single-type inequality and use the preceding\nbound with $m$ large. On finite sums and hence by density\nand continuity on $F$ we get\n$$\n                         q(v)\\le C' p(D_K^m v).                \\tag{B4}\n$$\nIn particular let $T:F\\to W$ be an injective continuous\nintertwiner into a smooth Fréchet action. If\n$p(v)\\le q_W(Tv)$ for a continuous seminorm on $W$,\nthen $T$ is a topological embedding by (B4) and\ncontinuity of the compact derivatives on $W$. Its\nimage is closed, since a converging sequence in the\nimage pulls back to a Cauchy sequence in the complete\nspace $F$. When $W$ has moderate growth the required\nbound always holds for large $a$. Indeed the norm on\nthe finite-dimensional $T(eF)$ is controlled by a\ncontinuous seminorm on $W$, by finite-dimensional\nseparation. Use that seminorm after the continuous\nprojection $e$ and apply moderate growth to $Tv$.",
+      "uses": [
+        "SmoothTypeDerivatives",
+        "SmoothLocalFrequencies",
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

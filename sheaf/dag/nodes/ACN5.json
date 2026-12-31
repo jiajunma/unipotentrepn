@@ -1,0 +1,64 @@
+{
+  "id": "ACN5",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/detection.md",
+  "statement": "At any good row where 10.2 applies with the indicated smaller central scalar, both projections are isomorphisms on compact-finite pairs and the full smooth quotient maps homeomorphically to the integral one. For every bounded pair in K2 composition length is at most total top rank.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "HalfNeutralParameter",
+    "JAMSSmoothLifts",
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "ACN2",
+    "ACO6",
+    "JAMSTheorem102",
+    "ACV6",
+    "ACV1",
+    "ACB6",
+    "JAMSLemma84"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.5–7 and 10.7–9. Full isometry groups, all good dual lists, actual covers and invariant centre. In the stable ideal test one may also take mixed lists and the linear transpose. Use the full bound on the appropriate pair, or the actual given smooth action of moderate growth with finite length on the compact-finite vectors.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/detection.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/blueprint/papers/lifts/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/detection.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the setting of K2, a surjection on finite-length pairs\npreserving the total top rank has zero kernel. A nonzero\nkernel would contribute a positive integer by K2 and B6.\nIn fact total top rank bounds the composition length.\nThis applies already when the ranks agree **after**\nforgetting all marks. The central scalar must hold on\nthe source of the surjection. In using (3.16) start\nat the specified scalar character of the seed. By O6\nthe equality on the central words holds inductively\non the full polynomial quotient at every good row.\nV6 and compact density give the same action on each\nof its analytic quotients. Once 10.2 applies, the\nalgebraic-to-smooth and smooth-to-integral maps are\nsurjections with identical top ranks. Both are\nisomorphisms on compact-finite pairs. The second is a\nquotient of two spaces with the same projective tensor\nrepresentatives. Its closed kernel has dense compact-finite\npart by compact approximation, hence is zero. The quotient\ntopologies therefore agree. This comparison does not\nassume nonvanishing. If the geometric cycle is zero\nthe bounded pair itself is zero by K2.",
+      "uses": [
+        "ACN2",
+        "ACO6",
+        "JAMSTheorem102",
+        "ACV6",
+        "ACV1",
+        "ACB6",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

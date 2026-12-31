@@ -1,0 +1,74 @@
+{
+  "id": "JAMSLemma67",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open.md §O1",
+  "statement": "On any split classical group of size 2l the normalized scalar series pairing is bounded by the product of compact suprema times a positive majorant of order c−l−2|β|, uniform in the plane and the character of that modulus. This majorant may be used in the coefficient integral.",
+  "stmt_deps": [
+    "JAMSStarSections"
+  ],
+  "proof_deps": [
+    "ClassicalSphericalProduct",
+    "ClassicalRadialWords",
+    "ClassicalSphericalBound",
+    "ACC1",
+    "ACC3",
+    "ACC6",
+    "ACC8"
+  ],
+  "bmsz": {
+    "scope": "JAMS 6.7. Split space, including size zero. Use any scalar character satisfying (6.5) with exponent β, including either covering action, and the reciprocal series.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/open.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a split space of size $2l$ take a scalar Siegel series\nof character $\\chi$ with $|\\chi|=|\\det_{\\mathbf C}|^\\beta$\non the maximal plane. Its reciprocal uses $\\chi^{-1}$. The\nradical is the exterior square for $\\epsilon=1$ and the\nsymmetric square for $\\epsilon=-1$, by the adjoint equation\nbetween the opposite planes. Thus its modulus is\n$|\\det_{\\mathbf C}|^{l-\\epsilon}$, multiplying the diagonal\nweights after complexification. The product of reciprocal\nsections transforms by the inverse modulus, the tangent\nJacobian on the flag. Compact probability integration\ntherefore pairs the series invariantly. It is nondegenerate\nby taking the conjugate compact test, since the character\nhas modulus one on the compact stabilizer.",
+      "uses": [
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords",
+        "ClassicalSphericalBound",
+        "ACC1",
+        "ACC3",
+        "ACC6",
+        "ACC8"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $g^{-1}k$ take triangular decomposition adapted to a\ncomplete Witt frame of the plane. Write $h_i$ for the real\ndiagonal logarithms, starting at $i=0$. There are $l/c$ of\nthem and the logarithm of the absolute determinant on the\nplane is $c\\sum h_i$. This follows from the real or\nquaternionic triangular factors, all compact diagonal\nmatrices having determinant of modulus one. Bounding the\ntwo compact pictures by their suprema leaves the positive\nmajorant\n$$\n        \\int_K\\exp\\big(-a(l-\\epsilon+2\\beta)\n                      \\textstyle\\sum h_i(g^{-1}k)\\big)\\,dk .\n$$\nThe coefficient of $h_i$ in $\\rho$ is\n$a(2l-\\epsilon-c)-c^2 i$ by (XI2). Its difference from\n$a(l-\\epsilon+2\\beta)$ is bounded in absolute value by\n$a(l-c+2|\\beta|)$ for $l>0$. Also\n$\\sum|h_i|\\le T(g)$. Indeed take the diagonal minor of the\nfull triangular factor choosing the expanding entry in\neach reciprocal pair, repeated $c$ times. Compact diagonal\nunits can be removed or retained in whole blocks. Its\nabsolute determinant is $\\exp(c\\sum|h_i|)$, bounded by the\nnorm of that exterior power, at most $\\exp(cT(g))$. Thus\nthe majorant is bounded by\n$$\n         \\exp(a(l-c+2|\\beta|)T(g))\\,\\Xi_R(g)\n$$\nby inversion symmetry. It has order $c-l-2|\\beta|$ and\ndoes not depend on the plane or phases. For $l=0$ take one.\nThe compact model is admissible of finite length by C3,\nC6 and C8 with the scalar Levi character. At the trivial\nflag use the character itself.",
+      "uses": [
+        "ClassicalSphericalProduct",
+        "ClassicalRadialWords",
+        "ClassicalSphericalBound",
+        "ACC1",
+        "ACC3",
+        "ACC6",
+        "ACC8"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

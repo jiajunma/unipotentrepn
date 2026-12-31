@@ -1,0 +1,93 @@
+{
+  "id": "ScalarPairSequence",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/scalar.md §S5",
+  "statement": "The full algebraic and smooth scalar lifts and the Haar quotient agree on compact types. Each lift is simple and positive on this pair. The scalar sums are direct, and in C* the transpose is onto the full sum of lower scalar lifts with kernel the sum of upper images. The full smooth kernel is the integral radical.",
+  "stmt_deps": [
+    "JAMSScalarSeries",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACSQ6",
+    "ScalarUnitarySymbol",
+    "ScalarProductSymbol",
+    "JAMSLemma84",
+    "ACV1",
+    "ACV6",
+    "ACSQ1",
+    "ACSQ2"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/scalar.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/scalar.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The arguments in S3 and S4 exhaust the upper symbol.\nIndeed if its target polynomial span from the vacuum misses\nany vector, take a finite stable span containing such a vector\nand a compact complement to its intersection with the\npolynomial span. This would give a missing preferred vector,\nalso a simultaneous central eigenvector in the product case.\n(W4) and degree induction therefore give cyclic generation of\nthe algebraic scalar lift by the vacuum.\n\nOn compact-finite vectors there are surjections from that\nalgebraic lift to the full smooth lift, then to the scalar\nHaar quotient, and then to its section image by (RI4)–(RI6).\nEvery weight permitted by S3 is realized in this last image\nby (RI8)–(RI9). Every weight with its prescribed central\nsigns from S4 occurs there by the leading-minor construction\non the compact group itself. All are nonzero by the displayed\ndiagonal tests on the complex flag coordinates. The upper\nsymbol bounds the dimension of each preferred space of the\nalgebraic lift. Indeed on each finite level take a compact\nsplitting of the filtration and of the graded surjection.\nThe same bound applies to any finite collection of vectors\nby putting them in one level. Thus the composite has zero\nkernel, since a nonzero kernel would contain a preferred\nvector and a preferred lift of the surviving vector of the\nsame weight would be independent of it. This also identifies\nthe upper symbol with the actual graded module by the same\nsplittings. Every map is an isomorphism to its image.",
+      "uses": [
+        "ACSQ6",
+        "ScalarUnitarySymbol",
+        "ScalarProductSymbol",
+        "JAMSLemma84",
+        "ACV1",
+        "ACV6",
+        "ACSQ1",
+        "ACSQ2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Each scalar lift is simple. Its positive form gives a stable\northogonal complement to any subpair, by taking complements on\nthe finite isotypes and using skew adjointness of all real\ndirections. The vacuum character occurs exactly once by S3\nor S4. The nonzero vacuum must belong to just one summand,\nwhich therefore generates the whole pair. This proves\nsimplicity, including the smaller source of dimension zero.\nTwisting does not affect simplicity or positivity. The two\nclosed kernels upstairs on the Schwartz space also agree.\nIndeed the kernel of the map from the full smooth quotient\nto the scalar Haar quotient is closed and compact stable.\nIts compact-finite part vanishes, so V1 makes it zero. Both\nspaces have the quotient topology from the **same** waves.\nThis proves the paired identification for the conjugate\nsource as well by conjugating the calculation.",
+      "uses": [
+        "ACSQ6",
+        "ScalarUnitarySymbol",
+        "ScalarProductSymbol",
+        "JAMSLemma84",
+        "ACV1",
+        "ACV6",
+        "ACSQ1",
+        "ACSQ2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are the disjointness checks in the sum of maps. In\n$B,D$ two signatures in the same series have indices\n$u<u'$ with $u'\\ge u+2$. The first forces\n$\\lambda_{u+1}\\le u-N/2$, whereas the second forces\n$\\lambda_{u'-1}\\ge u'-N/2$, a contradiction. Across the\ntwo series the residual congruences modulo two differ. In\n$C^*$ both strict crossing and equality in (RI10) specify\ntheir indices uniquely. The product row with two maps has\nthe two distinct central signs of S4. Hence the compact\nsums in (RI2) are direct. In the exact sequence the\ntranspose (RI11) is **onto** the sum of the lower scalar\nquotients by the injectivity just proved and perfect pairing\non each isotype. Its kernel is the sum of the upper images.",
+      "uses": [
+        "ACSQ6",
+        "ScalarUnitarySymbol",
+        "ScalarProductSymbol",
+        "JAMSLemma84",
+        "ACV1",
+        "ACV6",
+        "ACSQ1",
+        "ACSQ2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

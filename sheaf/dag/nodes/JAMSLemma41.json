@@ -1,0 +1,52 @@
+{
+  "id": "JAMSLemma41",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/classification.md",
+  "statement": "There exists a classical space of each prescribed signature and any two are isomorphic, including rank zero. The comparison can use compact changes of standard coordinates with the given deck action.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D. Use the actual polynomial pairs, the displayed projective Schwartz quotients and the specified invariant integral. The labels are isomorphism classes of pairs. The real group completion carries the full compact action.",
+    "issue": 698,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/classification.md",
+      "lean/blueprint/papers/ac/compact.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/classification.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $\\epsilon$ for the symmetry of $B$ and $\\eta=L^2$.\nWith $H(u,v)=B(Lu,Jv)$ linear in the first argument,\n$L$ is unitary and $J$ antiunitary since they commute,\n$L$ preserves $B$ and $J$ conjugates it. Recover\n$B(u,v)=H(L^{-1}u,J^{-1}v)$. It suffices to put $L,J$\nin a common orthonormal basis. There are three cases.\n\n* For $\\eta=1$, the two eigenspaces are orthogonal and\n  $J$-stable. If $\\epsilon=1$, use a real orthonormal\n  basis of each fixed space. Indeed every vector is a\n  real fixed vector plus $i$ times another, by the sum\n  and difference with its conjugate, and $H$ is real\n  there. The block of $B$ on each basis vector is its\n  $L$ eigenvalue.\n* For $\\eta=1,\\epsilon=-1$, choose a unit vector $u$\n  at a time in each eigenspace. Then $v=Ju$ is orthogonal\n  to $u$ by $J^2=-1$ and antiunitarity. Use the pair\n  and continue on its $J$-stable perpendicular. On each\n  pair $Jv=-u$ and $B(u,v)=-B(v,u)$ is the eigenvalue.\n  Both eigenspace dimensions are even as required.\n* For $\\eta=-1$, the eigenspaces for $i,-i$ are orthogonal\n  and exchanged by $J$. Take any orthonormal basis on\n  the first side and its image on the second. Each pair\n  $u,v=Ju$ satisfies $Jv=-\\epsilon u$ and\n  $B(u,v)=-i,\\ B(v,u)=-\\epsilon i$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "In the two paired cases the diagonal entries of $B$ vanish\nand distinct blocks are orthogonal. Conversely these blocks\nwith antilinear $J$ give $J^2=\\epsilon\\eta$, conjugate the\nform, commute with $L$ and give identity Gram matrix for\n$H$, by the displayed entries. The prescribed multiplicities\ngive existence, with the empty sum allowed. Matching the\nbases proves 4.1. In particular we can use a single standard\nspace for each ordered signature on both sides of every\ncomparison. Changes between two such identifications are\nisometries commuting with $L,J$ and thus compact. On a\ncover use any compact lift for the conjugation, independent\nof the central sign. This keeps the two deck actions intact.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

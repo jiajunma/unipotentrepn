@@ -1,0 +1,68 @@
+{
+  "id": "JAMSIntegralProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/tower.md",
+  "statement": "At a good row over the smaller prescribed scalar suppose the given simple smooth source pair on compact-finite vectors satisfies the order of 10.2 and the smaller orbit bound. For a nonzero integral quotient with continuous positive form, the compact-finite quotient gives the unique simple head and both actual projections are isomorphisms. Positivity and the paired bound transfer across the second. This applies with either allowed twist.",
+  "stmt_deps": [
+    "JAMSPaintedTower"
+  ],
+  "proof_deps": [
+    "JAMSTowerTwists",
+    "ACV1",
+    "ACV6",
+    "JAMSLemma84",
+    "HoweSimpleHead",
+    "ACO6a",
+    "JAMSTheorem102",
+    "ACN5"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D. Use the actual polynomial pairs, the displayed projective Schwartz quotients and the specified invariant integral. The labels are isomorphism classes of pairs. The real group completion carries the full compact action.",
+    "issue": 316,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/tower.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/detection.md",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/ac/equality.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/tower.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Work with the pre-twisted simple source and remove any common post-twist by R1. By V1 and V6, nonzero output gives a nonzero compact-finite quotient of the polynomial lift with its positive invariant form. The full polynomial lift has finite length by 8.4. HoweSimpleHead gives precisely its simple head on this quotient. The maps are the two pure tensor projections of V6, composed on their common polynomial representatives. The central action on the source of both projections is the one in O6a. With 10.2 the bounds and the full cycles, in particular the top ranks, agree. K5 shows that each projection has zero kernel. The second one on smooth spaces is open since both spaces have quotient topology from the same completed tensor, so its inverse is continuous as well. Composition with this map pulls the positive form back to a positive form. Use the same paired tests, pulling the first seminorm of the coefficient bound back along the projection, and keep the same dual action. Invariance, nondegeneracy, the exponent and continuity all follow. Restore the output twist by R1.",
+      "uses": [
+        "JAMSTowerTwists",
+        "ACV1",
+        "ACV6",
+        "JAMSLemma84",
+        "HoweSimpleHead",
+        "ACO6a",
+        "JAMSTheorem102",
+        "ACN5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

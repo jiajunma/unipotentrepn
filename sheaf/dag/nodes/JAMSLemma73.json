@@ -1,0 +1,58 @@
+{
+  "id": "JAMSLemma73",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open.md §O1",
+  "statement": "For any paired orders μ,λ on A,R with μ+λ>−m the star integral is absolutely convergent, with continuous pairing on the completed tensors and a smooth Fréchet radical quotient of moderate growth.",
+  "stmt_deps": [
+    "JAMSStarSections"
+  ],
+  "proof_deps": [
+    "JAMSLemma71",
+    "JAMSOrderTest",
+    "ClassicalPolarIntegration",
+    "JAMSProposition612",
+    "ACV2"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6–7, all classical dual signatures of Table 2.1, full compact and both covering actions, any positive normalization of Haar. Use A02–A04. Use the actual paired actions for the smooth conclusions.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open.md",
+      "lean/blueprint/papers/lifts/integrals.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/open.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For orders $\\mu,\\lambda$ on $A,R$ with\n$\\mu+\\lambda>-m$, multiply the coefficient estimates,\nrestrict and use the radial density. The two spherical\nfactors cancel the growing exponential and the remaining\nbound is polynomial times $\\exp(-a(\\mu+\\lambda+m)T)$,\nintegrable on the chamber. At compact rank zero use finite\nmass. The resulting absolute bound is a product of continuous\nseminorms. The star pairing therefore extends to the two\ncompleted projective tensors, still by the coefficient\nintegral, by the $L^1$ argument of I1.\nThe quotient by its closed left radical is a smooth Fréchet\naction of $U$ of moderate growth by tensoring, restriction\nand passage to the quotient. For smoothness on these tensors,\ndifferentiate on finite sums. Uniform bounds on compact\nsets for the orbit and all derivative operators follow from\nthe tensor seminorms and continuity of all Lie words on the\nfactors. Uniform convergence along coordinate segments\ngives the derivative formula on the completion.",
+      "uses": [
+        "JAMSLemma71",
+        "JAMSOrderTest",
+        "ClassicalPolarIntegration",
+        "JAMSProposition612",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

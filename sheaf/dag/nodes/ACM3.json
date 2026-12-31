@@ -1,0 +1,59 @@
+{
+  "id": "ACM3",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marks.md",
+  "statement": "The allowed residual pairs e and signed outputs are exactly the algorithm of (M3), including its correction (d,d), at any regular excess.",
+  "stmt_deps": [
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "JAMSLemma92",
+    "JAMSLemma43",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.2, 8.22–24 and 9.1–4, with A02 and A05. The six isometry signatures and their full classical compact groups or covering preimages. In a lifting assertion use a regular descent and the actual descended shape.",
+    "issue": 161,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marks.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/marks.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $A=(A_1,A_2,\\ldots)$ for the marked **source**, $|A|$ for its componentwise absolute values and $(p',q')=\\sigma(|A|)$. Write $(p,q)$ for the target signature, $c_1,c_2$ for its first two column heights. Put\n$$\n d=|s'|-(|s|-c_1),\\qquad\n B(A)=\\sum_{j\\ {\\rm odd}} |A_j|+\n         \\sum_{j\\ {\\rm even}}\\operatorname{swap}|A_j| .\n$$\nThus $B$ counts signs at the heads, the convention of `firstColSign`. When lifting a chain and keeping its bottom sign, the additional sign of the enlarged signature is opposite to the old head sign. This follows by alternating along the chain. The calculations below use the actual descended shape $(c_2+d,c_3,\\ldots)$.\n\nChoose the residual sign pair $e=(a,b)$ on $D$, with sum $d$. For each choice the only possible signed output is obtained as follows.\n\n1. Remove $e$ from $|A_1|$. Reject the choice if either count becomes negative or if $D$ fails the length-one test of D1 in the source type.\n2. Increase all remaining lengths by one, keeping their bottom signs. Prepend a length-one pair $w$ so the full signature is $(p,q)$. Reject any invalid or negative pair. Equivalently\n   $$\n   w=(p,q)-(p',q')-\\operatorname{swap}B(A)+(d,d).\n   \\tag{M3}\n   $$\n   In fact the removed one-box chains cost $e$ in the old signature and $\\operatorname{swap}e$ in the increment. The sum is $(d,d)$.",
+      "uses": [
+        "JAMSLemma92",
+        "JAMSLemma43",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely this algorithm gives an actual joint point by T1–T2. The length-one total in (M3) is $c_1-c_2$. All higher lengths are prescribed by the tail, so no freedom remains. Different choices of $e$ give different length-two pairs. This also proves Lemma 9.2 by reading the same test backwards. Given a signed target $F$, the required pair is $\\sigma(s')-\\sigma(\\operatorname{tail} F)$. Both coordinates must be nonnegative. Equalities of the two counts or evenness constraints on a residual pair follow by taking the difference of two valid signatures of the same source type.\n\nFor $B,D,C^*$ targets there is only $e=(d/2,d/2)$, since $D$ has multiplier $-1$. For $C,M,D^*$ targets take all $(a,d-a)$ with $0\\le a\\le d$, requiring even entries for $D^*$. Here $w$ is already balanced by (M3) since extending any odd source chain makes a balanced chain and the even source chains have balanced counts. Thus $w=((c_1-c_2)/2,(c_1-c_2)/2)$. Nonintegral parameters give zero.",
+      "uses": [
+        "JAMSLemma92",
+        "JAMSLemma43",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

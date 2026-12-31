@@ -1,0 +1,60 @@
+{
+  "id": "CountingProposition109",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G6",
+  "statement": "C-10.9 and A-11.4. In B,D for y>0 and in C* in its product range the two deletions with the corrected tail give the product at a strict drop y>z or for C*, and the stated restricted image at a positive orthogonal tie. The coordinate shifts are c₂ and c₂−1 respectively.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingOddOrthogonalInverse",
+    "CountingEvenOrthogonalInverse",
+    "CountingSelectedDescent",
+    "CountingStarDescent",
+    "ACH2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=71",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At an orthogonal step $y>0$ the unselected double inverse in G4 or G5 works with all later selections intact. It permits every pair at $y>z$. At $y=z$ the inner terminal $d$ permits every tail, terminal $r,c$ require $s$ or $c$ in the tail and terminal $s$ is excluded. A selected first orthogonal position occurs only at a strict drop. By G6 its double descent is the same map precomposed with a bijection preserving signature and tail. Thus exactly the same assertion holds. The second BV column from H2 is $y-1$ at a strict drop and $y$ at equality. The common shift $y-1$ of (G4) gives both formulas of 10.9. For $C^*$ take G7 with shift $2a_0$, exactly the second BV column by H2. Empty $D$ is excluded. The case $B$ with $y=z=0$ is covered by the separate virtual formula in G5.",
+      "uses": [
+        "CountingOddOrthogonalInverse",
+        "CountingEvenOrthogonalInverse",
+        "CountingSelectedDescent",
+        "CountingStarDescent",
+        "ACH2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

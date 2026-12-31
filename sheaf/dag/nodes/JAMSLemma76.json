@@ -1,0 +1,113 @@
+{
+  "id": "JAMSLemma76",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open.md §O4",
+  "statement": "The open tensor integrals identify both actual open star quotients topologically and equivariantly with Y,Y′. The pairing agrees up to fixed positive normalization.",
+  "stmt_deps": [
+    "JAMSStarSections"
+  ],
+  "proof_deps": [
+    "StarGraphSchwartz",
+    "StarGraphDensity",
+    "JAMSLemma73",
+    "ACC3",
+    "ACC6",
+    "ACC8",
+    "ClassicalSphericalBound"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6.7 and 7.1–8. Keep the original pair of smooth actions and their pairing as in 6.5. Use prescribed real embeddings and opposite grading on the first block. In §§7.5–8 take the whole split system and normalized scalar characters with (6.5) and μ>2|β|−κ−c. Include κ=0 and zero blocks.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/open.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $Y$ be the smooth normalized small induction of\n$(X\\otimes\\chi_1)\\boxtimes\\chi_0$, with $Y'$ the reciprocal\none from $X'$. They are smooth Fréchet of moderate growth\nand finite length on compact types. Use the compact\nmodel C3, finite generation and length C6 and derivative\nbounds C8, with the given scalar extension on the product\nLevi which descends by O2. At $\\kappa=0$ simply take\nthe original actions with the indicated character.\nThe compact integral of the fibre pairing is invariant\nby cancellation of scalar characters and the density\nJacobian. It separates in both directions by choosing a\nlocal compact frame, a fibre test nonzero at a point and\na nonnegative bump in a neighbourhood where the real\npart after adjusting phase stays positive.",
+      "uses": [
+        "StarGraphSchwartz",
+        "StarGraphDensity",
+        "JAMSLemma73",
+        "ACC3",
+        "ACC6",
+        "ACC8",
+        "ClassicalSphericalBound"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the open test space define\n$$\n            \\mathcal T(F,x)(k)=\n                 \\int_A f_k(h)\\pi(h^{-1})x\\,dh .               \\tag{O4}\n$$\nUse the reversed identification for the input action.\nOn the cover the two deck signs cancel. Every compact\nderivative and seminorm on this integral is absolutely\ncontrolled by the Schwartz seminorms of O3 and continuous\nseminorms on $X$. In fact the source operator costs a\nfixed power of $M$ for each seminorm and $M^{-b}$ is\nintegrable for large $b$ by the radial bound (PI2).\nIntegration on growing compact sets thus converges in\nthe Fréchet space, as do the differentiated integrals.\nThe result has the required covariance by (O2), setting\n$h=s b$ on the right, which contributes $\\pi(b^{-1})$.\nBlock translation proves equivariance under $U$ and\ninvariance under the simultaneous $A$ action, by left\ntranslation of the fibre variable. Consequently the map\nextends continuously from the completed projective tensor\nto $Y$. Use the identical formula on the reciprocal spaces.",
+      "uses": [
+        "StarGraphSchwartz",
+        "StarGraphDensity",
+        "JAMSLemma73",
+        "ACC3",
+        "ACC6",
+        "ACC8",
+        "ClassicalSphericalBound"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This map has a continuous linear right inverse. Split\na small section $y$ over a finite smooth partition of\nunity with supports inside compact base charts. In each\nlocal frame and on a relatively compact fibre patch form\n$$\n                  (k,h)\\longmapsto\n                    b(h)\\pi(h)y(k)\n$$\nwith $b$ smooth of compact support and integral one.\nHere $k$ denotes the local base representative and $y$\nincludes the cutoff. On a cover take $b$ deck invariant\non both patches so these values have the prescribed sign.\nExtend locally supported sections by zero, using the\ntransformations of O2 to recover the other frames. Formula\n(O4) gives back $y$.",
+      "uses": [
+        "StarGraphSchwartz",
+        "StarGraphDensity",
+        "JAMSLemma73",
+        "ACC3",
+        "ACC6",
+        "ACC8",
+        "ClassicalSphericalBound"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To verify that this construction lands in the completed\ntensor with continuous dependence on $y$, work on a\ncoordinate box containing a compact support and extend\nperiodically from a larger box where the function vanishes\nnear the faces. Take the vector Fourier coefficients by\nintegration. In every seminorm they decay faster than\nany power by integration by parts, bounded at each rate\nby finitely many uniform derivative seminorms. Multiply\nthe scalar exponentials by another cutoff in the larger\nbox equal to one on the original support, extending them\nas local scalar sections. Every required scalar seminorm\ngrows only polynomially in the frequency, since the\nsupports stay fixed. Thus the sum of these scalar sections\ntensored with their vector coefficients converges for\nevery projective seminorm with the asserted continuity.\nIts value is the original vector function. Indeed the\nabsolutely convergent series has the same coefficients,\nand uniqueness follows by averaging against products of\nthe probability kernels\n$|\\sum_{j=0}^{d-1}e^{ijt}|^2/d$ with normalized circle\nmeasure. These kernels concentrate at one by the geometric\nsum formula. The same series can be integrated termwise\nin (O4). Use finitely many smaller boxes and patches as\nneeded. This proves surjectivity in both pictures.",
+      "uses": [
+        "StarGraphSchwartz",
+        "StarGraphDensity",
+        "JAMSLemma73",
+        "ACC3",
+        "ACC6",
+        "ACC8",
+        "ClassicalSphericalBound"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For compactly supported open tests, insertion of (O3)\nin the star pairing and $s=t^{-1}h$ gives, up to its\nfixed positive normalization,\n$$\n \\int_{K_U,A,A} f_k(s)H((h,k))\n                 B(\\pi(hs^{-1})x,x')\\,dk\\,dh\\,ds\n       =(\\mathcal T(F,x),\\mathcal T'(H,x'))_Y .              \\tag{O5}\n$$\nThe equality uses invariance to split the two translated\nvariables and the definition of the small pairing. It\ncontinues to all completed open tensors. Indeed invariant\nderivatives of a smooth cutoff of\n$(1+\\|h\\|_{\\rm HS}^2+\\|h^{-1}\\|_{\\rm HS}^2)/j$ supported\nwhere this quantity is at most two and equal to one\nbelow one are bounded at each order uniformly in $j$.\nThis follows by differentiating the matrix factors on\nthe transition annulus. The cutoff is independent of the\ncompact frame by compact invariance. Rapid decay therefore\ngives approximation by compactly supported tests in O3.\nUse continuity and tensor density. The two surjections\nand separation identify the left and right kernels\nprecisely. The constructed right inverses are continuous,\nso the quotient identifications are homeomorphisms.\nThis proves 7.6.",
+      "uses": [
+        "StarGraphSchwartz",
+        "StarGraphDensity",
+        "JAMSLemma73",
+        "ACC3",
+        "ACC6",
+        "ACC8",
+        "ClassicalSphericalBound"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

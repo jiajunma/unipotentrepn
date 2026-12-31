@@ -1,0 +1,50 @@
+{
+  "id": "HoweSimpleHead",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_polyhowe.tex",
+  "statement": "A nonzero algebraic lift A(X) has a unique simple quotient up to isomorphism, with a unique maximal proper kernel. Every nonzero positive quotient is this simple head.",
+  "stmt_deps": [
+    "HowePolynomialActions",
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "HoweCorrespondence",
+    "JAMSLemma84"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
+    "issue": 316,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The polynomial lift has finite length and finite compact multiplicities by W4. If it is nonzero, a maximal proper subpair exists by the chain condition, and gives a simple admissible quotient. By (JH1) all such targets are isomorphic, and after composition with such an isomorphism all nonzero arrows to the fixed simple target are proportional. Hence all the kernels coincide.\n\nTake the source with its prescribed pre-twist. Let\n$I$ be a nonzero quotient of $A(X)$ which is admissible,\nof finite length and carries a positive invariant form.\nEvery submodule has an invariant orthogonal complement\nby the finite compact isotypes and the skew identity\nof (UH1). Hence $I$ is a finite direct sum of simples.\nTwo nonzero summands give two projections from $A(X)$,\ncontradicting (JH1), either by distinct targets or by\ntwo independent projections to the same simple. Thus\n$I$ is simple.\n\nIndeed every vector is a finite sum of its compact projections, so the orthogonal splitting on their finite-dimensional spaces defines an algebraic sum decomposition. If $v$ is in the complement and $u$ in the chosen submodule, then $(Yv,u)=-(v,Yu)=0$ for real Lie letters $Y$, giving stability under complexification. The projections are arrows for the full pair. Thus the positive quotient is the unique simple head just described. If one instead fixes a simple output and varies the source, the other projection in (JH1) recovers the actual simple source including its compact action. None of these implications forces the lift to occur.",
+      "uses": [
+        "HoweCorrespondence",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "JAMSTheorem109",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/tower.md",
+  "statement": "A-10.9. For every inner parameter the pair of (3.16) is simple and unitarizable on the specified group, O-bounded and (d′τ−ν)-bounded with full associated cycle (4.22). Its given realization is topologically irreducible and has the R3 projection and pairing.",
+  "stmt_deps": [
+    "JAMSPaintedTower"
+  ],
+  "proof_deps": [
+    "JAMSTowerInduction",
+    "ACV1",
+    "JAMSTowerMargins"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D. Use the actual polynomial pairs, the displayed projective Schwartz quotients and the specified invariant integral. The labels are isomorphism classes of pairs. The real group completion carries the full compact action.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/tower.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/painted.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/tower.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "A closed invariant subspace of $Y$ has dense compact-finite\npart by V1. That part is stable under the Lie algebra since\nderivatives of its vectors stay in the closed subspace, and\nthe compact span of the derivatives lies in the image of the\nfinite adjoint tensor with the original compact span.\nSimplicity on $Y_K$ gives zero or all by density. For the\nunitary action complete $Y_K$ in the form from R3.\nCompact approximation and continuity of the form give the\nsame completion as for $Y$. Group operators act isometrically\nthere, with inverses from the inverse group elements. Strong\ncontinuity on a dense subspace implies it everywhere by the\nisometry bound. Compact projections on the completion have\nthe original ranges since their images on the dense space\nare finite dimensional. Thus this is exactly the given pair\non compact-finite vectors, with its derivatives (the original\nsmooth orbit maps compose with the continuous inclusion).\nThe same projection test on a closed invariant subspace of\nthe completion proves irreducibility. This argument retains\nevery component of the full real group. A central element\nof the metaplectic kernel acts by its required scalar on\nthe seed or target oscillator and therefore on the quotient\nand the completion.",
+      "uses": [
+        "JAMSTowerInduction",
+        "ACV1",
+        "JAMSTowerMargins"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

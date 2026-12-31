@@ -1,0 +1,42 @@
+{
+  "id": "ACN3",
+  "kind": "statement",
+  "source": "AC companion detection.md#n3-a-strict-growth-argument-with-a-finite-group-of-components, N3",
+  "statement": "In a right Noetherian algebra with a group acting through finitely many permutations on ideals, suppose products of nonzero stable ideals are nonzero. Each nonzero stable two-sided ideal then contains an element with injective left multiplication.",
+  "stmt_deps": [
+    "ComplexLieModule"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
+    "issue": 386,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/detection.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/detection.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Assume a right Noetherian algebra $R$ has a group of automorphisms acting through finitely many permutations on ideals, and products of nonzero **stable** ideals are nonzero. Then every nonzero stable ideal $I$ contains an element $c$ with $\\ker(c:R\\to R)=0$, using left multiplication.\n\n* First $R$ has no nonzero nilpotent two-sided ideal. The sum of its finitely many translates would be stable and nilpotent. In a product of sufficiently many factors one ideal occurs at least as many times as its nilpotence index, and the intervening factors are absorbed by two-sidedness. Thus $aRa\\ne0$ for $a\\ne0$.\n* Every nonzero right ideal $L$ contains $b\\ne0$ with $bR\\cap\\ker b=0$. Choose $a\\in L$ nonzero with maximal right annihilator among nonzero elements of $L$, by the ascending chain condition. Choose $r$ with $ara\\ne0$. Since $ara\\in L$ and $\\ker a\\subseteq\\ker(ara)$, they have equal right annihilators. For $b=ar$, $b^2x=0$ therefore implies $arx=0$, as required.\n* Start with $K=R$. As long as $K\\ne0$, $KI\\ne0$ since the left annihilator of $I$ is stable and zero. Choose $b$ as above in the right ideal $KI$ and replace $K$ by $K\\cap\\ker b$. The successive nonzero right ideals $bR$ are in direct sum. In a finite relation all terms after the first belong to the first kernel, so its first term vanishes, and continue. The ascending chain condition forces termination with $K=0$. The sum $c$ of the selected $b$ lies in $I$ and $cx=0$ implies each $bx=0$ by directness. Thus $x=0$.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

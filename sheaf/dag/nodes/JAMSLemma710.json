@@ -1,0 +1,58 @@
+{
+  "id": "JAMSLemma710",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/scalar.md",
+  "statement": "All scalar sources, also the lower ones, are overconvergent. The comparison from the smooth full quotient to the integral quotient is an isomorphism on the prescribed paired actions with their actual topologies.",
+  "stmt_deps": [
+    "JAMSScalarSeries",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ScalarPairSequence",
+    "JAMSOrderTest",
+    "ACSQ1",
+    "JAMSProposition612"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/scalar.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFull.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/scalar.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "With the scalar source of size $d$ use $\\mu=-\\nu_s(d)$ by (PI3). The gap $D=2l-2\\nu_s(d)$ is $2,2,6,2$ in the four successive rows and $6$ for the smaller signature. It exceeds the extra cost in $\\nu_s^+$ in each case. The estimate uses the matrix source after sheet cancellation. In the quaternionic model there are $l/2$ columns, as in the derivation of (RI3). A nonzero Gaussian survives by evaluation at zero. The scalar pair calculation identifies the closed kernel with the integral radical. Both topologies are final for the same quotient map. The pairing on the integral model therefore transports on the full quotient and its conjugate, with all Haar normalizations allowed.",
+      "uses": [
+        "ScalarPairSequence",
+        "JAMSOrderTest",
+        "ACSQ1",
+        "JAMSProposition612"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

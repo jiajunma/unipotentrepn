@@ -1,0 +1,53 @@
+{
+  "id": "StableStrictSupport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/detection.md",
+  "statement": "On a word-filtered enveloping quotient satisfying the N3 hypotheses a nonzero quotient by a stable ideal with the same symbol zero set has zero kernel.",
+  "stmt_deps": [
+    "ComplexLieModule"
+  ],
+  "proof_deps": [
+    "ACN3",
+    "ACFA2",
+    "ACFA3",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "JAMS 4.5–7 and 10.7–9. Full isometry groups, all good dual lists, actual covers and invariant centre. In the stable ideal test one may also take mixed lists and the linear transpose. Use the full bound on the appropriate pair, or the actual given smooth action of moderate growth with finite length on the compact-finite vectors.",
+    "issue": 694,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/detection.md",
+      "lean/blueprint/papers/ac/detection.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/detection.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For a right Noetherian algebra $R$ on which a group acts\nthrough finitely many permutations on ideals, suppose\nproducts of nonzero stable two-sided ideals are nonzero.\nThen every nonzero stable ideal has an element $c_0$\nwhose left multiplication is injective by\nN3.\nWe give a short comparison needing only equality of the\ntwo symbol zero sets. Let $R$ be a word-filtered quotient\nof $U$ and $B=R/L$ a nonzero quotient by a stable ideal\nwith this equality. Put $h(j)=\\dim F_j R$,\n$k(j)=\\dim F_j B$. If $L\\ne0$, the injective left\nmultiplication by such a $c_0\\in L$ of degree at most\n$s\\ge1$ gives\n$$\n                        k(j+s)\\le h(j+s)-h(j).\n$$\nOn the other hand the kernel of\n$\\operatorname{gr}R\\to\\operatorname{gr}B$ is nilpotent.\nEach homogeneous generator vanishes at all closed points\nby the support equality, and use FA2–3 for a finite list\nand a common power. The finite filtration by powers of\nthis kernel has successive modules generated over\n$\\operatorname{gr}B$ by a finite total of $b$ homogeneous\nvectors of nonnegative degrees. Thus $h(j)\\le b k(j)$\nat every $j$. With $b$ enlarged to at least two, this\nforces $h(j+s)\\ge b\\,h(j)/(b-1)$, contradicting\nthe polynomial upper bound given by the PBW monomials.\nHence $L=0$.",
+      "uses": [
+        "ACN3",
+        "ACFA2",
+        "ACFA3",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

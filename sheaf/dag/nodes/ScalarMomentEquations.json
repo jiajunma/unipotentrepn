@@ -1,0 +1,80 @@
+{
+  "id": "ScalarMomentEquations",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/scalar.md §S2",
+  "statement": "The two sets of scalar source moment equations in S2 give reduced coordinate rings with the stated generic ranks and components.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "HomogeneousReducedFibre",
+    "ACSQ3",
+    "ACV4",
+    "ACC1",
+    "JAMSLemma84"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/scalar.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/scalar.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take the trivial line on the scalar source. The upper symbol in\nW4 is the vacuum times the invariants of the\npolynomial ring modulo the entries of the source moment. Use\n(V4) on the creation spaces of (RI8). In the unitary compact\nrows the space of arguments is a pair of matrices $A,B$ of\nsizes $l\\times u,l\\times v$, with actions\n$(g^t A,g^{-1} B)$ on substitution on the target. The compact\nsource acts on the column indices by its two independent\nisometry groups. The equations are\n$$\n                         A^t B=0.                              \\tag{S2}\n$$\nIndeed the adjoint pairing of the two target grades is the\nevaluation pairing. These entries give the entire opposite-grade\nblock on the source up to invertible form changes, and its\nother block is the signed adjoint. In the product rows use\nmatrices $A,B$ of size $l\\times r$. The column substitutions\nare $A\\mapsto A h$, $B\\mapsto B h^{-t}$ for\n$h\\in\\mathrm{GL}_r$ by the two opposite source grades. Here\nthe two target grades have separate forms $J_1,J_2$ of the\nsame symmetry. The opposite-grade blocks of the source moment\nare independently\n$$\n                 A^t J_1 A=0,\\qquad B^t J_2 B=0 .\n$$\nKeep the independent entries of each of these forms. These\nequations follow also by testing the source quadratics against\none arbitrary opposite-grade block and its required mate\nin the unitary rows, and against either symmetric or alternating\nblock in the product rows. The vacuum on the scalar source\nis trivial by balance. All column invariance assertions may\nuse the complex groups by compact density.",
+      "uses": [
+        "HomogeneousReducedFibre",
+        "ACSQ3",
+        "ACV4",
+        "ACC1",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For (S2), over the stratum of rank $i$ for $A$, the columns of\n$B$ run independently in a kernel of dimension $l-i$. The rank\nstratum has dimension $i(l+u-i)$ by solving on an invertible\nminor. It is irreducible by factoring $A$ as two full-rank\nmatrices. The kernel bundle has vector space charts on those\nopens, so its total space is irreducible. The codimension in\nthe ambient space is\n$$\n                  uv+(u-i)(l-v-i).\n$$\nHere $l\\ge u+v-1$. More directly the union is covered by the\nclosures of strata where $A$ or $B$ is full column rank. If\nboth ranks are deficient, first increase $A$ while keeping $B$\nfixed. Its columns can be perturbed to full rank in the kernel\nof $B^t$ of dimension at least $l-v+1\\ge u$. An invertible\nminor along the perturbation is nonzero off finitely many\nscalars. The full-column loci present have codimension $uv$,\nand their differential maps onto the full equation space by\nvarying just the opposite matrix. Thus S1 applies. When\n$l\\ge u+v$ the locus of simultaneous full column ranks is\ndense in both, by the same perturbation in the other kernel.\nFor $l=u+v-1$ the two possible generic ranks are\n$(u,v-1)$ and $(u-1,v)$, retaining only nonnegative pairs.\nIf a width is zero the other matrix is entirely free.",
+      "uses": [
+        "HomogeneousReducedFibre",
+        "ACSQ3",
+        "ACV4",
+        "ACC1",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the product rows a rank deficient isotropic frame can be\napproached by full frames. Extend a basis of its span to a\nmaximal isotropic basis by completing hyperbolic pairs, and\nperturb the coefficient matrix in this basis to an invertible\none. Full frames form one orbit under the connected complex\ngroup. Complete each to a hyperbolic basis and in the odd\northogonal case choose the sign of the middle vector to match\ndeterminants. The compact connected groups are connected by\nsuccessively moving unit vectors, and positive polar paths\ngive complex connectedness. The orbit is irreducible since\nthe group is covered by smooth irreducible translated Cayley\ncharts with overlapping chains. At a full frame $A$ we can\nvary $A^t J_1\\,dA$ arbitrarily. Symmetrizing or alternating\ngives all the independent differentials. To compute codimension\nwithout assuming any regularity result, fix a dual isotropic\nframe and split off the middle. Where the first square block\nis invertible write the frame as $(1,Z,Y)^t$ in block column\nnotation after right normalization. The equation fixes exactly\nthe symmetric or alternating part of $Y$ by the middle Gram\nmatrix of $Z$. The other part, the middle, and the original\ninvertible block are free. The same argument applies to $B$\nindependently. This verifies the dimension hypothesis of S1\nand proves reducedness in the product rows as well.",
+      "uses": [
+        "HomogeneousReducedFibre",
+        "ACSQ3",
+        "ACV4",
+        "ACC1",
+        "JAMSLemma84"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ACRP4",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "At every doubled top for N≥2 the smooth cokernel J has zero full cycle. The compact-finite smaller polynomial lifts cover it in C*, also at N=2.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSPairedBound",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "JAMSGoodSystem",
+    "JAMSTheorem712",
+    "ACV6",
+    "ACV5",
+    "JAMSLemma84",
+    "JAMSLemma103",
+    "ACB6",
+    "JAMSProposition95"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§8 and 10, A02–A06. Take a good descent with O′-bounded given smooth source of order μ>−κ−1 on the given nondegenerate pairing, including both deck sectors. Keep all stabilizers, compact groups and components. For the two sums require N≥2.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/ac/equality.md",
+      "lean/blueprint/src/chapters/written_rallisbound.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $C^*$ take the quotient $J$ of D4. The two successive\nfull smooth lifts through each smaller source are covered\non compact types by the two successive polynomial lifts.\nFor the first use V6. Tensor its surjection with the\nsecond polynomial space. Taking the compact differences\nand Lie images is right exact, since every representative\nlifts. Apply V6 to the second projection. These applications\nhave finite-length inputs by W4 and V6 and need no\nregularity of the lower descents. Filter the last\npolynomial lift by W4. Every minor of order $N-1$ in its\nlast moment $f^*f$ is zero as a polynomial, since the product\nfactors through size $N-2$. Indeed in the expansion of\na determinant of the composition every choice of distinct\nintermediate indices would require $N-1$ of them. Thus\nthe minors kill the upper symbol, the associated graded\nof the lift and the sum followed by the image filtration\non $J$. At $N=2$ these are ordinary matrix entries.\nThe actual compact-finite $J$ is already bounded by\n$\\mathcal O''$ as a quotient of the normalized sections\nby 9.5. At every signed point of that top the rank is\n$m-p=N$ by T3. One of the minors is a unit locally, so\nits entire graded localization is zero. Independence\nof good filtration gives\n$\\operatorname{AC}_{\\mathcal O''}J=0$ in the full\ngroup, even if the lower lifts have several maximal\nsupport orbits.",
+      "uses": [
+        "JAMSGoodSystem",
+        "JAMSTheorem712",
+        "ACV6",
+        "ACV5",
+        "JAMSLemma84",
+        "JAMSLemma103",
+        "ACB6",
+        "JAMSProposition95"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

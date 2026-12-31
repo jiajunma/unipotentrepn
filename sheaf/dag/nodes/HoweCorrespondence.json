@@ -1,0 +1,63 @@
+{
+  "id": "HoweCorrespondence",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_polyhowe.tex",
+  "statement": "On these full-compact isometry pairs the Howe relation has injective projections and all its Hom spaces have dimension one. Equivalently (JH1) holds, allowing zero for a nonoccurring pair.",
+  "stmt_deps": [
+    "HowePolynomialActions"
+  ],
+  "proof_deps": [
+    "HoweRestrictedDual",
+    "HoweProductGraph",
+    "HoweFirstPiece",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
+    "issue": 316,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/CombUnipotent/Howe/AlgebraicArrows.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Choose $L$ to be the common kernel of two maps in\n(JH2) with the same first factor $U=X^\\vee$. Write\n$Q$ for the second factor of their combined target,\nso $Q=Y_1\\oplus Y_2$. Suppose the combined map\n$F:P\\to U\\otimes Q$ is onto. Choose $0\\ne v\\in D$\nin the image of a diagonal matrix unit $e$ of the\nfirst compact group and a diagonal matrix unit $f$\nof the second. Such units act on a given irreducible\ntype by its coordinate projection and vanish on other\ntypes, by averaging matrix coefficients. There is such\na choice by decomposition of the finite compact space\n$D$. The two units commute and $F(v)\\ne0$.",
+      "uses": [
+        "HoweRestrictedDual",
+        "HoweProductGraph",
+        "HoweFirstPiece",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We have $eP\\subset L+(\\mathfrak g_2,K_2)v$, writing\nthe last term for the span under the generated algebra.\nIndeed a vector in $eP_j$ can be obtained as $Tv$ with\n$T:D\\to P_j$ equivariant for the first compact. On\nthe type of $e$ this is an arbitrary linear map on\nmultiplicity spaces sending one specified nonzero\nvector to the desired vector. Apply the preceding\nparagraph. Likewise $fP\\subset L+(\\mathfrak g_1,K_1)v$.\nIt follows that\n$$\n \\begin{split}\n      eU\\otimes Q&=(\\mathfrak g_2,K_2) F(v),\\\\\n      U\\otimes fQ&=(\\mathfrak g_1,K_1) F(v).\n \\end{split}\n$$\nHere $F(v)\\in eU\\otimes fQ$. The first equality\nforces the first tensor support of $F(v)$ to be all\nof $eU$, since the second action cannot enlarge\nthat support. The second forces the other support\nto be all of $fQ$. Both dimensions equal the rank\nof the one finite matrix. Projecting the same two\nequalities onto each $Y_i$ gives\n$$\n         0<\\dim eU=\\dim fQ=\\dim fY_1=\\dim fY_2.\n$$\nThis contradicts additivity of $\\dim fQ$. Thus the\nonly alternative is the graph described after (JH2).\nInterchange the factors in this argument when the\nsecond factor is common. Restricted biduality recovers\n$X$ itself. The scalar endomorphism assertion proves\nmultiplicity one. This proves (JH1) even if $Z=0$,\nwhen the only possible surviving degree is zero.",
+      "uses": [
+        "HoweRestrictedDual",
+        "HoweProductGraph",
+        "HoweFirstPiece",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

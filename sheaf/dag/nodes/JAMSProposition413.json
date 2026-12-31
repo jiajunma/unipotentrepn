@@ -1,0 +1,61 @@
+{
+  "id": "JAMSProposition413",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_tailtests.tex",
+  "statement": "Geometric equality in C,M,D* recovers the ordered successor signature. In C,M it also recovers the first selection bit and, at a strict drop, the inner cycle. The two-point alternative in (PT5) occurs exactly at an inner d.",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "JAMSProposition412",
+    "JAMSProposition118",
+    "JAMSStarCycles",
+    "ACM1",
+    "ACM3",
+    "ACM4",
+    "CountingProposition108"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 698,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/papers/counting/descent.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_tailtests.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "By 4.10 and M1 equality gives equality of the full lists. Write $(u,v)$ for the successor signature.\n\nFor $C,M$ delete the first pair on each term\nas in the distinctness argument. Forget the\nmarks and compute the signature on what remains.\nIn the strict case the sole result is $(u,v)$.\nIn the tied case the set of results satisfies\n$$\n \\{(u-1,v)\\}\\ \\subseteq\\ \\mathcal S\\\n                \\subseteq\\ \\{(u-1,v),(u,v-1)\\}.               \\tag{PT5}\n$$\nThe first inclusion uses the required positive\ncut of (PT1), proved in (PT3). Thus adding one\nto the first coordinate at its minimum recovers\nthe ordered pair, including when the set is a\nsingleton. At a tie $\\delta=0$. In the strict\ncase undo the common $T$ and augmentation.\nThis recovers the orthogonal class with its\ninput determinant. The preceding test gives\n$\\delta$, which is fixed at zero for empty $D$.\n\nAt a tie both points occur exactly when the second cut is nonzero, i.e. at an inner $d$ by 11.8. At empty $M$ the successor is empty $B^+$ and no bit is selected. For $D^*$ the term determines the whole parameter by G9, including the signature of its first deletion. Empty $D^*$ uses the formal $[1]$ with signature zero.",
+      "uses": [
+        "JAMSProposition412",
+        "JAMSProposition118",
+        "JAMSStarCycles",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "CountingProposition108"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

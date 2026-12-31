@@ -1,0 +1,93 @@
+{
+  "id": "JAMSTheorem75",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open.md §O6",
+  "statement": "Under (O1) the actual full star products with the scalar series are topologically isomorphic to Y and Y′, including the diagonal character. On compact-finite tensors (O4) and the reciprocal integral give surjective pair maps from the algebraic diagonal quotients with (O5) on the full tests.",
+  "stmt_deps": [
+    "JAMSStarSections"
+  ],
+  "proof_deps": [
+    "JAMSLemma78",
+    "JAMSLemma76",
+    "JAMSLemma77",
+    "JAMSLemma73",
+    "SmoothCompactDetection",
+    "ACC3",
+    "JAMSOrderTest",
+    "StarGraphDensity"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6.7 and 7.1–8. Keep the original pair of smooth actions and their pairing as in 6.5. Use prescribed real embeddings and opposite grading on the first block. In §§7.5–8 take the whole split system and normalized scalar characters with (6.5) and μ>2|β|−κ−c. Include κ=0 and zero blocks.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open.md",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisInductionNative.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/open.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $W,W'$ for the two radical quotients on the full\ntensors. The open injections induce continuous maps\n$Y\\to W$, $Y'\\to W'$ by O4 and O5. Their pairing agrees\nwith that of $Y,Y'$ after the fixed positive normalization.\nThe maps are injective. Moreover $W$ is separated by\n$Y'$ by O5, and every nonzero vector in $Y'$ is detected\nby $Y$. The pairing on $W\\times Y'$ is continuous by\nthe open quotient map and the continuous right inverse\nin O4. Apply B5 with source $Y$, reciprocal $Y'$ and\nlarger action $W$, which is smooth by O1. This proves\nthe equivariant homeomorphism in 7.5, also for the\nreciprocal by swapping. The normalization can equivalently\nbe absorbed in that reciprocal pairing.",
+      "uses": [
+        "JAMSLemma78",
+        "JAMSLemma76",
+        "JAMSLemma77",
+        "JAMSLemma73",
+        "SmoothCompactDetection",
+        "ACC3",
+        "JAMSOrderTest",
+        "StarGraphDensity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For later use we record the formula on compact types\ndirectly. Under (O1) the right side of (O4) on arbitrary\ncompact-finite $F,x$ converges by compact radial cutoffs\ninside a finite sum of compact isotypes of $X$. In fact\nfor each $k$ the right $K_A$ types of $f_k$ lie in one\nfixed finite list by (O2) with compact middle $b$. As a\nfunction of $k$ the sections lie in the left finite type\nlist of $F$, whose matrix coefficients also have finite\nright list. Allow the fixed diagonal character. Translating\nthe vector integral and changing $h$ on the right show\nthe asserted finite type bound, independently of the\ncutoff. Multiplicities are finite. Test against a dual\nbasis in $X'$. Equations (O6) and (PI2)–(PI3) now give\nabsolute convergence, uniformly in $k$, since the\nsingle-variable margin is\n$\\kappa+c-2|\\beta|+\\mu>0$. The same holds in the\nreciprocal series.",
+      "uses": [
+        "JAMSLemma78",
+        "JAMSLemma76",
+        "JAMSLemma77",
+        "JAMSLemma73",
+        "SmoothCompactDetection",
+        "ACC3",
+        "JAMSOrderTest",
+        "StarGraphDensity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To identify this formula with the inverse of the\nhomeomorphism, test against the open quotient on the\nother side using compactly supported graph tests. The\ninsertion giving (O5) is absolute when one fibre\nvariable stays compact. For the other variable use the\nsingle-variable estimate with the dual test translated\nover a compact set. Its continuous seminorms stay\nbounded. Thus (O5) gives exactly the pairing of the\ncutoff limit with the open test. These tests cover the\nreciprocal by the right inverse in O4. This proves the\nformula. Finally the map on compact-finite algebraic\ntensors is onto the compact-finite small induction.\nThose tensors are dense before quotienting. Project to\na finite list of $K_U$ types after applying the map.\nThe projection preserves the tensors because the large\nscalar vector has finite compact span. Its target is\nfinite dimensional by C3, hence the projected images\nare the entire target on that list. The diagonal\ncompact differences and Lie images for $A$ vanish by\ntranslation and differentiation of the star pairing.\nThis proves (RB11)–(RB12) in the specialized notation.",
+      "uses": [
+        "JAMSLemma78",
+        "JAMSLemma76",
+        "JAMSLemma77",
+        "JAMSLemma73",
+        "SmoothCompactDetection",
+        "ACC3",
+        "JAMSOrderTest",
+        "StarGraphDensity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

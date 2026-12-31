@@ -1,0 +1,59 @@
+{
+  "id": "HoweRaisingMaps",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_polyhowe.tex",
+  "statement": "K₁-equivariant maps Pᵢ→Pⱼ with j>i have (JH4). For j=i the extra terms are symmetrized pure input-output operators, and the two sets of such extra operators commute.",
+  "stmt_deps": [
+    "HowePolynomialActions"
+  ],
+  "proof_deps": [
+    "HoweTensorContractions",
+    "HoweCreationBlocks",
+    "ACV4"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
+    "issue": 316,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix one of the compacts, temporarily called $K_1$,\nand call the other pair $(\\mathfrak g_2,K_2)$.\nThe rule just proved has the following consequences\nfor $K_1$-maps $P_i\\to P_j$.\n\n* If $j>i$, each term has at least one output-output\npair. It has the form $m_Q T$ with $T$ a $K_1$-map to\n$P_{j-2}$ and $m_Q$ multiplication by an invariant\nquadratic.\n\n* If $j=i$, a term with such a pair still has\nthis form. All other terms join inputs to outputs,\nand are symmetrized products of $i$ endomorphisms\nof $Z$ commuting with $K_1$. They are in the span of\n$\\operatorname{Sym}^i B$ with $B\\in\\operatorname{End}_{K_1} Z$.\nIndeed take the coefficient of $t_1\\cdots t_i$ in\nthe power for $B=\\sum t_j B_j$, using ordinary finite\ninterpolation. At degree zero take the identity.\n\nFor the two choices of $K_1$, the two sets of pure\ninput-output operators commute. For the block group\nthe commutant on $Z$ acts on $S$ and $S^*$ separately.\nFor the unitary group it acts on $R_+$ and $R_-$\nseparately. Distinct nonzero blocks on the first side\nare inequivalent by the two independent factors,\nincluding $O(1)$, and $S$ and $S^*$ are distinguished\nby scalar rotations. The commutation follows on $Z$\nand then on each symmetric power.",
+      "uses": [
+        "HoweTensorContractions",
+        "HoweCreationBlocks",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every invariant quadratic just used is a linear\ncombination of degree-two multipliers in the action\nof $\\mathfrak g_2$. In fact for the block group the\ncontractions within each $R_\\pm$ give\n$\\operatorname{Sym}^2 S,\\operatorname{Sym}^2 S^*$\nin the orthogonal case, and\n$\\bigwedge^2 S,\\bigwedge^2 S^*$ in the quaternionic\ncase. These are exactly the off-diagonal blocks\npreserving the alternating, respectively symmetric,\npairing on $S\\oplus S^*$. For the unitary group\ncontraction of $S$ with $S^*$ gives $R_+\\otimes R_-$,\nthe off-diagonal block on $R$ with its opposite block\ndetermined by adjunction. To check the actual map,\ninsert the two components in (JH3) in the quadratic\nof V4. An off-diagonal matrix on $S\\oplus S^*$\npairs the two $S$ entries of the same block against\nthat matrix and takes their $R_\\pm$ pairing. The two\noff-diagonal matrices are independent. An off-diagonal\nmatrix on $R$ pairs one column from each block by\n$S^*(S)$ and takes the matrix entry between their\n$R$ indices. The two cross terms agree since\n$\\Omega(z,Xw)=\\Omega(w,Xz)$ for a symplectic Lie\nletter $X$. The scalar of the quantization is\nnonzero. Taking matrix units with the stated symmetry\ntherefore supplies every contraction, including when\nsome contractions are zero. The rest of that Lie\noperator sends $P_m$ into degrees $\\le m$ and\ncommutes with $K_1$. Thus in the first case above\nwe can replace each $m_Q T$ by a sum of terms\n$$\n       D_X T,\\quad X\\in\\mathfrak g_2,\\quad\n       T:P_i\\to P_{j-2},\n       \\qquad\\text{and maps }P_i\\to P_h,\\ h<j,               \\tag{JH4}\n$$\nall maps on the right being $K_1$-equivariant.\nFor $j=1$ with $i=0$ there are no terms.",
+      "uses": [
+        "HoweTensorContractions",
+        "HoweCreationBlocks",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

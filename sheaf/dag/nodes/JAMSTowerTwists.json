@@ -1,0 +1,75 @@
+{
+  "id": "JAMSTowerTwists",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/tower.md",
+  "statement": "The operations use exactly the actions and geometric fibre conventions of the two recursions. Each character is defined on the full group and preserves the pairing estimates, positivity and simplicity, with the indicated twist of every cycle layer.",
+  "stmt_deps": [
+    "JAMSPaintedTower"
+  ],
+  "proof_deps": [
+    "JAMSPaintedRecords",
+    "JAMSOscillator",
+    "ACV3",
+    "ACV4",
+    "ACB6",
+    "ACM5"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D. Use the actual polynomial pairs, the displayed projective Schwartz quotients and the specified invariant integral. The labels are isomorphism classes of pairs. The real group completion carries the full compact action.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/tower.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/papers/ac/passage.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/tower.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use the spaces and covers of Table 2.1. In the following recursion\n$X$ is an admissible, finitely generated pair with its full compact\naction. On an actual given smooth space $Y$ write $Y_K$ for its\ncompact-finite vectors. Use the oscillator with the polarization,\ndifferential and vacuum of V3–V4. For each label use the two\ncharacters $\\alpha,\\beta$ from (3.16), respectively before and\nafter the lift. In $C,M$ take $\\alpha=\\det^\\delta$ for the\nfirst selection bit. In $B,D$ take $\\beta=\\det_-^\\epsilon$ from\nthe first columns. All unspecified characters are trivial. These\nare actual unitary characters. A compact-block determinant\nextends uniquely through the component group since the polar\ndeformation to the maximal compact identifies components and\nthe special orthogonal group of each definite block is connected\nby plane rotations. The zero block has determinant one. This\nalso explains why neither character acts by a differential.",
+      "uses": [
+        "JAMSPaintedRecords",
+        "JAMSOscillator",
+        "ACV3",
+        "ACV4",
+        "ACB6",
+        "ACM5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the lines of M5 on the empty lists. At each positive\nstep with smaller label denoted by a prime, form\n$$\n \\begin{aligned}\n X&=\\beta\\otimes A(\\alpha\\otimes X'),\\\\\n Y&=\\beta\\otimes S(\\alpha\\otimes Y'),\\\\\n Z&=\\beta\\otimes I(\\alpha\\otimes Z'),\\\\\n P&=\\beta\\otimes\\vartheta(\\alpha\\otimes P').\n \\end{aligned}\n$$\nHere $A$ takes the polynomial pair quotient, $S$ the quotient\nof the completed projective tensor by closed group differences,\nand $I$ the left radical quotient of the invariant integral.\nFor $I$ use the conjugate pairing from the preceding positive\nform, starting with the norm of the seed. Keep the two actions\nin each pairing, twisting the second by the inverse character.\nThe initial $P$ is the geometric class of the seed line.\nThus $Y$ is exactly the given construction (3.16) and $P$\nis (4.22) by the corrected descent and the common oscillator.\nA sign twist preserves each filtered subspace, keeps its\ninfinitesimal action and tensors the symbol and all fibre\nlayers by that sign. This checks the twist in the equivariant\ncycle group directly. In the coefficient bound of (6.5) it\nonly contributes a factor of modulus one. Positivity and\nsimplicity also persist, by invariance of the form and by\ntensoring back with the inverse.",
+      "uses": [
+        "JAMSPaintedRecords",
+        "JAMSOscillator",
+        "ACV3",
+        "ACV4",
+        "ACB6",
+        "ACM5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

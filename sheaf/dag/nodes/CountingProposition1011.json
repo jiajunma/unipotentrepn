@@ -1,0 +1,68 @@
+{
+  "id": "CountingProposition1011",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G8",
+  "statement": "C-10.11. The three ordered signature polynomials for B,D satisfy the two corrected recursions with exponent y−1, including the tailed odd end.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "JAMSProposition315",
+    "CountingProposition109",
+    "CountingOddOrthogonalInverse",
+    "ACH2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=72",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the polynomial versions use\n$\\nu_j=\\sum_{i=0}^j p^{2i}q^{2(j-i)}$, zero when $j<0$,\nand one monomial $p^a q^b$ per signature. Write superscripts\n$d,R,s$ for last letter $d$, either $c,r$, or $s$.\nFor a free column of length $k>0$ the three sums in that order\nare\n$$\n T_k=(pq\\nu_{k-1}+p^2q^2\\nu_{k-2},\n             (p^2+pq)\\nu_{k-1},q^{2k}).\n$$\nFor $d$ separate the absence and presence of $c$.\nWithout $d$ use either a required $r$ when $c$ is absent, or\none $c$, or only $s$'s. Any remaining letters are a sorted\nstring of $s,r$. If $s$ or $c$ must occur, the three sums are\n$$\n H_k=((p^2q^2+pq^3)\\nu_{k-2},\n                  pq\\nu_{k-1}+p^2q^2\\nu_{k-2},q^{2k}).\n$$\nIndeed in the branches without $c$ require also an $s$ unless\nall entries are already $s$. In particular empty $B$ or one\n$B$ row $2j$ has the three polynomials $H_{j+1}/q$ by G5,\nand empty $D$ has $(1,0,0)$ by its formal convention.",
+      "uses": [
+        "JAMSProposition315",
+        "CountingProposition109",
+        "CountingOddOrthogonalInverse",
+        "ACH2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $f$ for the sum on double successors with the shifted\nselection. For $B,D$ and $y>0$ put $k=(x-y)/2+1$.\nBy the proved inverse maps and (G4) the vector of the three\npolynomials on the given input is\n$$\n (pq)^{y-1}\n \\begin{cases}\n  T_k f & y>z,\\\\\n  T_k f^d+H_k f^R & y=z.\n \\end{cases}\n$$\nThe strict case includes $D$ with $y=1,z=0$. A terminal odd\nrow here gives no selection but the unrestricted column, since\nthe empty double successor has only its formal $d$ term. Thus\nthe nonprimitive formula of 10.11(b) agrees in this case.\nIn the tied case $f^s$ has no contribution. This proves the\ncorrected 10.11 since the first BV column minus $2k$ is $y-1$.",
+      "uses": [
+        "JAMSProposition315",
+        "CountingProposition109",
+        "CountingOddOrthogonalInverse",
+        "ACH2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

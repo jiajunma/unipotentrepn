@@ -1,0 +1,64 @@
+{
+  "id": "JAMSLemma1110",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/painted.md",
+  "statement": "A07. For B or nonempty D assume r₂=r₃>0 implies r₃>r₅. Equality of the two plus cuts with common ε, or of two nonzero minus cuts, forces equality of tail signatures.",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "JAMSLemma119",
+    "JAMSProposition118",
+    "JAMSLemma115",
+    "JAMSPaintedRecords"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 700,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/painted.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On the same dual list compare two $B$ or nonempty $D$ labels.\nAssume either equal positive cuts and equal $\\epsilon$, or\nequal nonzero negative cuts. In the second case both exponents\nare zero by (PT3). If the positive cuts in the first case\nvanish, both first tail weights are zero by (PT3) and the\nweight sums are the same, including the virtual convention.\nOtherwise the common tested cut is nonzero. On its terms add\nback the removed unit. This recovers the entire sublist\nsurviving the test, since a positive mark is restored by\naddition even if the resulting smaller factor was absent.\nAway from a positive middle tie the first coordinate throughout\nthis sublist is the first tail weight, including when $y=0$.",
+      "uses": [
+        "JAMSLemma119",
+        "JAMSProposition118",
+        "JAMSLemma115",
+        "JAMSPaintedRecords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $y=z>0$ write $a_i,b_i$ for the tail weights. Suppose\n$a_1>a_2$. P2 forces every matched term to come from the first\nminus and second plus branches, with $a_1=a_2+1$. Indeed the\npossible first coordinates are $a_i,a_i-1$. The first pairs\nare constant within each branch, so the whole of both these\nbranches survives. The common nonzero sublist thus identifies\nthese branches in full. Cancel their equal post-twist, delete\nthe common first pair and use $b_1=b_2-1$ in P2. The resulting\nequality is exactly the forbidden equality of P3 with\n$j=(a_2-b_2)/2$ on the double successor. Its required first\nversus third row test there is $r_3>r_5$. This is precisely the\nextra condition A07 at the tie. The opposite strict inequality\nis excluded by exchanging the two labels. The fixed sum now\ndetermines the entire tail signature. This proves corrected\n11.10. The bit tests in 4.12–13 use (PT3) and (PT5) directly\nand do not use this row hypothesis.",
+      "uses": [
+        "JAMSLemma119",
+        "JAMSProposition118",
+        "JAMSLemma115",
+        "JAMSPaintedRecords"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

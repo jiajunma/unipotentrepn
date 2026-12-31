@@ -1,0 +1,74 @@
+{
+  "id": "JAMSLemma77",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open.md §O5",
+  "statement": "If a full left tensor pairs to zero against all reciprocal open tests it pairs to zero against the full reciprocal completion. This also holds with left and right exchanged.",
+  "stmt_deps": [
+    "JAMSStarSections"
+  ],
+  "proof_deps": [
+    "JAMSLemma67",
+    "JAMSLemma76",
+    "StarGraphDensity",
+    "ClassicalSphericalProduct",
+    "ClassicalSphericalBound",
+    "JAMSOrderTest",
+    "JAMSLemma73"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6.7 and 7.1–8. Keep the original pair of smooth actions and their pairing as in 6.5. Use prescribed real embeddings and opposite grading on the first block. In §§7.5–8 take the whole split system and normalized scalar characters with (6.5) and μ>2|β|−κ−c. Include κ=0 and zero blocks.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/open.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For arbitrary scalar sections the graph frame satisfies\n$$\n |f_k(h)|\\le C\\|F\\|_\\infty\n        \\exp(-a(l-\\epsilon+2\\beta)T_h).\n                                                               \\tag{O6}\n$$\nThe determinant of the plane factor is\n$\\det_{\\mathbf C}((1+h^\\dagger h)/2)^{1/2}$ since the graph\nhas metric twice the original one and its image has\nmetric $1+h^\\dagger h$. The extra isotropic plane is\nunchanged and perpendicular in this metric. Multiplying\nreciprocal singular values gives $\\prod(\\cosh t_i)^c$,\nincluding quaternionic repetitions. This proves (O6),\nwith $-\\beta$ for $H$.\n\nIn (O5) take absolute values **before** integrating.\nPut $\\mu_-=\\min(\\mu,0)$. Submultiplicativity of the\ngreatest exterior power norm, with degree allowed to\nvary, gives $T_{hs^{-1}}\\le T_h+T_s$ since its logarithm\nis $cT$. Thus the last coefficient is bounded by source\nseminorms times\n$$\n             C(1+T_h+T_s)^b\n             e^{-a\\mu_-(T_h+T_s)}\\Xi_A(hs^{-1}).\n$$\nWith (O6) all other factors are radial in $h,s$. Average\nin $h\\mapsto hk_0$ for compact $k_0$. Tonelli and the\nspherical product replace the last weight by\n$\\Xi_A(h)\\Xi_A(s)$ by inversion symmetry. For\n$\\nu_A=n-\\epsilon-c$ the two residual margins are at\nleast\n$$\n        l-\\epsilon-2|\\beta|-\\nu_A+\\mu_-\n                =\\kappa+c-2|\\beta|+\\mu_- .                     \\tag{O7}\n$$\nIf this number is positive, the radial density and (PI2)\ngive an integrable majorant, including both fibre\nintegrations.",
+      "uses": [
+        "JAMSLemma67",
+        "JAMSLemma76",
+        "StarGraphDensity",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "JAMSOrderTest",
+        "JAMSLemma73"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is an additional range in (O1) when $\\mu>0$ and\n$2|\\beta|\\ge\\kappa+c$. For that range we only need a\ndominating function in the **original** order of the\nstar integral. We now give a bound for the entire\nrange. For an arbitrary reciprocal $H$ use the cutoffs\nof O4 in the open coordinates, extended by zero. Their\nabsolute values are bounded pointwise in compact frames\nby $|H|$, and they converge to $H$ on the conull open.\nFor each fixed $t\\in A$ the compact flag pairing against\n$\\Pi(t)F$ therefore converges by dominated convergence.\nFor the integral over $t$ use the positive majorant in\nO1 for $R$, times the absolute coefficient bound on $X$.\nIt is integrable by (O1), independently of the cutoffs.\nThis proves convergence against any fixed pure left\ntensor and pure reciprocal source vector. The bound is\nby the product of one continuous left projective seminorm,\na continuous source seminorm on $X'$ and the uniform\ncompact scalar bound on $H$. Approximate any completed\nleft tensor by finite sums with error in this seminorm,\nuniformly in the cutoffs. Hence vanishing on open\nreciprocal tests implies vanishing on all pure reciprocal\ntensors and by continuity on their completion. The same\nproof with the two actions exchanged proves the other\ndirection of 7.7. No density of the flat sections in\nthe smooth compact topology is needed.",
+      "uses": [
+        "JAMSLemma67",
+        "JAMSLemma76",
+        "StarGraphDensity",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "JAMSOrderTest",
+        "JAMSLemma73"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

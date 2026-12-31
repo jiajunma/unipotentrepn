@@ -1,0 +1,63 @@
+{
+  "id": "JAMSTheorem102",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "For every good descent and every O′-bounded input of order μ>−κ−1, the integral, full smooth and full algebraic lifts are O-bounded and all three equivariant cycles equal the geometric lift of the O′ cycle. This includes all compact components, either central part, empty tops and arbitrary multiplicities.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSPairedBound",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "ACE5",
+    "JAMSLemma106",
+    "JAMSLemma104",
+    "JAMSGoodSystem",
+    "ACT7",
+    "ACV7"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§8 and 10, A02–A06. Take a good descent with O′-bounded given smooth source of order μ>−κ−1 on the given nondegenerate pairing, including both deck sectors. Keep all stabilizers, compact groups and components. For the two sums require N≥2.",
+    "issue": 693,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/ac/equality.md",
+      "lean/blueprint/papers/ac/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In particular $L_i(P_i-I_i)=0$.\nThe class $P_i-I_i$ belongs to the interval between\nzero and $P_i$. By 10.4 a nonzero class in this interval\ncannot have zero second lift. Hence $I_i=P_i$ and the\nsame argument on the first chain gives\n$$\n                         I_i=S_i=A_i=P_i .\n$$\nChoose the requested intermediate signature and untwisted\ninput. This is 10.2 in the full equivariant group, with\nthe projection in D5 restoring arbitrary source sectors.\nThe argument includes zero source, absent signed orbits\nand any finite multiplicities.",
+      "uses": [
+        "ACE5",
+        "JAMSLemma106",
+        "JAMSLemma104",
+        "JAMSGoodSystem",
+        "ACT7",
+        "ACV7"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

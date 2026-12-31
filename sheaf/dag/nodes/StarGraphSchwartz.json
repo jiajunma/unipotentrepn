@@ -1,0 +1,85 @@
+{
+  "id": "StarGraphSchwartz",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open.md §O3",
+  "statement": "The two open Schwartz inductions extend by zero as closed block-equivariant subspaces of the two smooth scalar series. They are exactly the sections flat on the complement.",
+  "stmt_deps": [
+    "JAMSStarSections"
+  ],
+  "proof_deps": [
+    "StarGraphDensity",
+    "ACC1",
+    "ACC8",
+    "ClassicalPolarIntegration"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6.7 and 7.1–8. Keep the original pair of smooth actions and their pairing as in 6.5. Use prescribed real embeddings and opposite grading on the first block. In §§7.5–8 take the whole split system and normalized scalar characters with (6.5) and μ>2|β|−κ−c. Include κ=0 and zero blocks.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/open.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the open homogeneous coordinates of O2 take the\nSchwartz sections in (7.17). In a finite collection of\nrelatively compact base charts with local compact frames\nuse all derivatives on the charts and all invariant\nderivatives in $h$, weighted by arbitrary powers of\n$$\n                   M(h)=\\max(1,\\|h\\|,\\|h^{-1}\\|)\n$$\nin the positive defining metric. These are the Schwartz\nseminorms in this picture. Indeed the fibre is cut out by\nthe isometry and real structure equations, the inverse is\ngiven by the adjoint, and right and left derivatives are\nrelated by the adjoint coefficients of polynomial growth.\nOne can take the base charts by solving on nonzero minors\nand orthonormalizing with positive square roots, shrinking\nbefore taking closures. The compact transition matrices and\nall their derivatives are then bounded. In these coordinates\npolynomially weighted derivatives defined by the matrix\nembedding are controlled by the displayed family and\nconversely. To see the fibre assertion directly, at $h$\nuse the parametrization $h(1+Z)(1-Z)^{-1}$ on a fixed\nsmall ball of skew $Z$. Each derivative of this chart\nand of its inverse restricted at its centre is bounded by\na power of $M$ by the product and inverse rules. Its jets\nare obtained from invariant derivatives by Taylor expansion\nat the identity and conversely. The same description\npulls back on the finite cover. On the compact charts a\npartition of unity hence gives a complete Fréchet topology\nby uniform convergence of weighted derivatives. The\nstabilizer covariance uses $\\Delta_P$ on the linear part\nby O2, as required by normalized Schwartz induction.",
+      "uses": [
+        "StarGraphDensity",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We check extension by zero including its topology. Use the\nsmallest singular value $\\sigma$ of the projection of a\nmaximal plane onto the reversed space, counting as many\nvalues as the dimension of that space. If $n=0$ everything\nis compact. In a graph frame the domain of projection\northogonal to its kernel consists of $(w,kw')$ with\n$w'=h^{-1}w$ in the middle. Hence\n$\\sigma=(1+\\|h^{-1}\\|^2)^{-1/2}$, comparable with $M^{-1}$\nsince the adjoint relation makes the two operator norms\nequal. As the projection is represented in smooth\northonormal frames on a finite cover of the flag,\n$\\sigma$ is Lipschitz there by the minimum formula on the\ndual unit sphere. Thus $\\sigma$ is bounded above by a\nconstant times distance to the complement, when nonempty.\n\nIn the other direction write $h$ in compact polar coordinates\nand let one largest nonnegative exponent tend to infinity,\nleaving all the other exponents and compact factors fixed.\nIn orthonormal singular frames each affected plane line has\nnormalized coordinate pair proportional to $(e^{\\pm t},1)$,\nwith the quaternionic mates changed together when present.\nThe limiting lines give a plane with deficient projection.\nThe length of this path from its initial value is at most\n$C e^{-t}$ by differentiating the normalized pairs. Hence\ndistance to the complement is at most $C/M$. For compact\n$A$ the whole graph locus is compact as a bundle and conull,\nhence the entire flag.",
+      "uses": [
+        "StarGraphDensity",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "All coordinate and scalar frame changes between the open\npicture and smooth compact flags cost at most a power of\n$M$ at each fixed derivative order. Here is an explicit\ncheck. In a compact orthonormal frame of the moving plane\nwrite $D$ for its projection to the first space. Then\n$D^\\dagger(DD^\\dagger)^{-1}$ is a right inverse of\nnorm $\\sigma^{-1}$ and $1-D^\\dagger(DD^\\dagger)^{-1}D$\nprojects to the intersection. Its second component\nidentifies $E'$ by a projection in the compact base.\nProject the second rows of the right inverse to the\nchosen middle to recover $h^{-1}$ up to compact frame\nchanges. Differentiating these formulas introduces only\npowers of $\\sigma^{-1}$, since the inverse Gram norm is\n$\\sigma^{-2}$. In the forward direction apply $(h,k)$ to\na frame of $L_0$ and form the orthogonal projector by the\ninverse of its Gram matrix. Both the matrix and its inverse\non their images cost powers of $M$. Passing to local compact\nframes of these projections has bounded derivatives on\nshrunken charts. The Levi transition is obtained by\nmultiplication with these frames and restriction to the\nfixed plane. Its entries and inverse have the same growth\nbounds. Any derivative of a character uses its constant\nLie derivative on the logarithmic matrix differential, and\nits absolute value and reciprocal cost fixed powers of $M$\nby (6.5). This proves the assertion also in lifted charts.",
+      "uses": [
+        "StarGraphDensity",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently all derivatives of a Schwartz section in\ncompact frames tend to zero to every order at the\ncomplement. Extension by zero is smooth and flat there,\nby the difference quotient at each boundary point,\ninductively on derivatives. Conversely a flat smooth\nsection satisfies estimates of every positive power of\nthe distance for all derivatives by Taylor's formula in\ncompact charts at a nearest boundary point. The reverse\ndistance bound and polynomial frame costs give all the\nSchwartz estimates. Both directions use only finitely\nmany seminorms per asserted estimate. This proves the\nclosed embedding as the intersection of the kernels of\nthe boundary jets. Invariance, smooth action and moderate\ngrowth follow from the ambient series since the open is\nblock stable. Apply the same construction to the reciprocal\ncharacter on the same charts.",
+      "uses": [
+        "StarGraphDensity",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

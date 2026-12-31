@@ -1,0 +1,78 @@
+{
+  "id": "CountingStarDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G7",
+  "statement": "In D* deletion is bijective and in C* the double successor and one free split are equivalent to the original painting. The split changes the signature as in G7. These are A-4.9,11.20–21, and the starred steps of C-10.8–9.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingProposition101",
+    "CountingPrimitiveLabels",
+    "JAMSLemma37",
+    "ACH2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=71",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "By U6 a selected or positively balanced designated pair rules\nout paintings. For a $D^*$ first deletion all these designated\ntests are retained, so in those cases the bijection is empty on\nboth sides. In a $C^*$ double deletion any obstruction later than\nthe first pair remains on both sides. At a balanced first pair\nthere is no tail range, corresponding to a zero polynomial below.\nUse the product assertion with an actual tail of nonnegative\nlength in the admissible range. In particular use the empty selection in\nthe quaternionic product of 10.9(a), as in the reduction by 10.1.\nIf a selection at the first $C^*$ pair were allowed in that\nproduct, it would disappear after double deletion. With strict\npairs throughout and only this choice made, the source would be\nempty by U6 while the two factors would be nonempty by the interval\ndescription below. Thus the reduction must precede taking the\nproduct.",
+      "uses": [
+        "CountingProposition101",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37",
+        "ACH2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write the paired rows of $C^*$ as $2b_i+1,2a_i-1$, indexed\nfrom zero, where $a_i=0$ indicates a terminal missing row.\nIn $D^*$ first set aside the row $2m-1$. For the unselected,\nunobstructed shapes,\n$$\n b_i\\ge a_i,\\qquad a_i\\ge b_{i+1}+1\n   \\text{ when the next pair exists},\\qquad m\\ge b_0+1\n   \\text{ when the initial row is set aside}.\n$$\nThese follow from strictness inside each pair and weak decrease\nbetween pairs. In $C^*$ the left column is $a_i$ dots and the\nright one is $a_i$ dots, $t_i-a_i$ letters $s$ and $b_i-t_i$\nletters $r$. In $D^*$ the corresponding columns have\n$t_i$ dots each followed respectively by $\\ell_i-t_i$ letters\n$s$ and $b_i-t_i$ letters $r$, where $\\ell_0=m$ and\n$\\ell_{i+1}=a_i$. In either case precisely\n$a_i\\le t_i\\le b_i$ is required. In $D^*$ the lower bound\nis forced because a letter through $s$ in the next left column\nrequires a dot to its left. In both cases the inequalities above\ngive the remaining strip and order conditions across columns,\nso all choices in the intervals are independent.",
+      "uses": [
+        "CountingProposition101",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37",
+        "ACH2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "G1 takes $D^*$ to $C^*$ with identical $t_i$, because the right\n$r$ intervals never change. The same observation after deleting\nthe first right column of $C^*$ gives $D^*$ with the shifted list\n$t_{i+1}$. It follows that double deletion in $C^*$ simply drops\n$t_0$. Its inverse takes $k=b_0-a_0$ and a column\n$s^{k-u}r^u$ for $0\\le u\\le k$, and prepends $t_0=b_0-u$.\nThe signature difference is\n$$\n (2a_0,2a_0)+(2u,2(k-u)).\n$$\nHere $2a_0$ is the second BV column, with zero used at the end.\nEmpty $D^*$ and the formal successor $[1]$ both have one painting.\nAt a lone row $2b_0+1$ the second successor is this $[1]$ and\nhas signature zero.",
+      "uses": [
+        "CountingProposition101",
+        "CountingPrimitiveLabels",
+        "JAMSLemma37",
+        "ACH2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "JAMSTowerInduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/tower.md",
+  "statement": "For every prefix of the construction from a seed the three compact-finite pairs coincide and are simple. The original smooth projection is a homeomorphism onto the nonzero positive integral quotient. They have the prescribed invariant scalar, BV bound and cycle P. The conjugate pairing has order n−ν at each positive row.",
+  "stmt_deps": [
+    "JAMSPaintedTower"
+  ],
+  "proof_deps": [
+    "JAMSTowerTwists",
+    "JAMSPaintedRecords",
+    "JAMSTowerMargins",
+    "JAMSLemma1010",
+    "JAMSProposition612",
+    "JAMSTheorem615",
+    "JAMSTheorem102",
+    "JAMSProposition410",
+    "ACV6",
+    "JAMSIntegralProjection",
+    "ACO6",
+    "ACN5",
+    "HoweSimpleHead"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D. Use the actual polynomial pairs, the displayed projective Schwartz quotients and the specified invariant integral. The labels are isomorphism classes of pairs. The real group completion carries the full compact action.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/tower.md",
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/papers/ac/equality.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/integrals.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/tower.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Induct on the number of positive rows. The seed in $B$\nis trivial at $(1,0)$ and determinant at $(0,1)$ before\nthe final bit, the seed in $M$ is the genuine character of\nthe two-element kernel and in empty $D,D^*$ it is the\ntrivial line. The Lie algebras are zero. The one-stage\nfiltration gives the prescribed line at the origin, the\nform is positive and every order holds. The formal\nsuccessor of empty $D,D^*$ does not introduce a new lift.\n\nAt a nonempty step assume the preceding $X'$ is simple\nand identified with $Y'_{K'}$ and $Z'_{K'}$, the given\nsmooth actions being isomorphic by the quotient projection.\nAssume the preceding pairing has the asserted estimate\nand is the pairing with its conjugate from a continuous\npositive invariant form. Carry the smaller orbit bound,\ncentral character and cycle as induction conclusions.\nBy R1 these all apply with the input twist. The comparison\nof $Y'$ and $Z'$ lifts to the completed tensors by applying\nthe isomorphism and its inverse on one factor. It respects\nthe relations for the full quotient. Thus all three\ncomparisons below start with exactly this common source.",
+      "uses": [
+        "JAMSTowerTwists",
+        "JAMSPaintedRecords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By 10.10 the prescribed pair of BV orbits is a good\ndescent with the appointed smaller orbit. R2 permits\ncorrected 6.12, so $Z$ exists with paired smooth quotient\nof order $n-\\nu$. In particular this is the order needed\nat the next step. Because the incoming pair is conjugate,\ninterchanging the two arguments in its Hermitian integral\nconjugates the value on pure tensors and hence everywhere\nby continuity. Its two radicals are conjugate, as are\ntheir quotient topologies. By 6.15 and R2 this form gives\na continuous positive definite invariant form on the very\nleft quotient. Equivalently, on the completed tensor\nnonnegativity implies by the two-vector quadratic inequality\nthat the null vectors are exactly the radical. The form\nhere agrees with the new paired estimate. This step by\nitself allows a zero quotient.\n\nApply 10.2 to this same twisted source and then apply the\noutput twist. All three objects are bounded by the required\norbit and\n$$\n \\operatorname{AC}_{\\mathcal O}X=\n \\operatorname{AC}_{\\mathcal O}Y_K=\n \\operatorname{AC}_{\\mathcal O}Z_K=P\n$$\nin the full group of stabilizer classes. The geometric\ninput is exactly the induction class by R1. By 4.10 the\nright side contains a line, so $Z_K$ is nonzero. The map\nfrom the polynomial model to the integral quotient is\nonto on compact-finite vectors by V6. Untwisting the\ntarget gives the required occurrence for this particular\nsource in the algebraic lift. This supplies the\nnonvanishing needed in the Howe argument.",
+      "uses": [
+        "JAMSTowerTwists",
+        "JAMSTowerMargins",
+        "JAMSLemma1010",
+        "JAMSProposition612",
+        "JAMSTheorem615",
+        "JAMSTheorem102",
+        "JAMSProposition410",
+        "ACV6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The source remains simple. The invariant form on the\nnonzero quotient is positive on its pair, so the unique\nsimple head theorem for the polynomial oscillator gives\nsimplicity of $Z_K$, also after the output twist. By O6\nthe full polynomial lift already has the prescribed\ninvariant half-neutral scalar action, and that action\npasses to the two quotients. In particular it holds on\nthe sources of both projections. K5 now identifies\n$X\\to Y_K\\to Z_K$ by their equal top ranks. It also\ngives the topological isomorphism $Y\\to Z$ on the actual\nquotients, via the common representatives just described.\nThus the growth bound and the positive pairing on $Z$\nare transported by an equivariant homeomorphism to $Y$.\nThis supplies all the hypotheses at the next deletion\nand proves the induction, including the target $[1]$\nin $C,C^*$ and the genuine target with a line source.",
+      "uses": [
+        "JAMSTowerTwists",
+        "JAMSIntegralProjection",
+        "ACO6",
+        "ACN5",
+        "HoweSimpleHead"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

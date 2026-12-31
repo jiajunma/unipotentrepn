@@ -1,0 +1,64 @@
+{
+  "id": "JAMSStarCycles",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G9",
+  "statement": "A-11.2 and A-11.18–22. At fixed signature in C*,D*, (4.22) is the bijection from the paintings to single signed terms, each with coefficient one. It determines the descended signature. A balanced designated pair makes both sides empty.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingStarDescent",
+    "CountingProposition101",
+    "ACH2",
+    "ACM3",
+    "ACM4",
+    "ACM5",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=73",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the paired heights of G7 the $C^*$ BV columns are\n$2b_0,2a_0,2b_1,2a_1,\\ldots$ and in $D^*$ one prepends $2m$.\nAt a positive designated tie the two corresponding columns\nare odd. But every typed row multiplicity is even in total,\nso all column sums must be even. For a list without that\nobstruction write $k_i=b_i-a_i$, $u_i=b_i-t_i$ and use zero\nfor a missing $b_{i+1}$. In $C^*$ the signed counts at lengths\n$2i+1,2i+2$ are exactly\n$$\n (2u_i,2(k_i-u_i)),\\qquad (a_i-b_{i+1},a_i-b_{i+1}).\n$$\nIndeed the differences of the columns prescribe the totals,\nand the two typing conditions impose even entries and equal\nentries respectively. All possible choices are obtained just\nonce. In $D^*$ shift these pairs by one length, prepending\n$(m-b_0,m-b_0)$. The equalities with the iterated geometric\nrule follow by deleting one length. At a $D^*$ step the extra\npair is forced equal. At a $C^*$ step the intermediate\n$D^*$ has both signature coordinates\n$2a_0+|\\operatorname{Sign}(\\rho)|/2$ for double successor\n$\\rho$. Its head counts are obtained by subtracting the\nsignature of $\\rho$, since all other boxes form that diagram.\nHence after adding the opposite heads the new signature\nbefore the free pair is $\\operatorname{Sign}(\\rho)+(2a_0,2a_0)$.\nG7 gives exactly the stated pair. This also proves preservation\nof the original signature and covers $[1]$. In empty $D^*$ use\nthe empty signed list. A formal terminal zero has no effect.",
+      "uses": [
+        "CountingStarDescent",
+        "CountingProposition101",
+        "ACH2",
+        "ACM3",
+        "ACM4",
+        "ACM5",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

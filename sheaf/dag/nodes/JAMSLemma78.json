@@ -1,0 +1,52 @@
+{
+  "id": "JAMSLemma78",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/embedding.md §B5",
+  "statement": "Take a smooth Fréchet W paired continuously, nondegenerately and invariantly with the given smooth reciprocal action of F of moderate growth. Any continuous linear map T:F→W preserving the pairings is an equivariant topological isomorphism.",
+  "stmt_deps": [
+    "SmoothCompactTest"
+  ],
+  "proof_deps": [
+    "SmoothEmbedding",
+    "SmoothCompactDetection"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.8. A real reductive group with its Cartan decomposition, full maximal compact and component representatives, possible finite sheets. Use the given smooth Fréchet action F of moderate growth and finite length on the compact-finite module, with continuous orbit derivatives. No positivity hypothesis.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/embedding.md",
+      "lean/CombUnipotent/Analysis/NativeRallisReductiveSurjectivity.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/embedding.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Now let $F^\\vee$ be the given paired action of moderate\ngrowth, with nondegenerate continuous invariant bilinear\npairing. Assume $W$ pairs continuously and invariantly\nwith $F^\\vee$, nondegenerately, and the restriction\nalong $T$ is the given pairing. Separation itself gives\ninjectivity and equivariance of the continuous linear\nmap $T$. For each finite compact projection the two\npaired spaces for the dual types in $F,F^\\vee$ pair\nperfectly. Projecting in the opposite slot isolates\nexactly the dual projection without changing the\npairing. The same test injects each type of $W$ into\nthe dual of that finite space, and $T$ already fills\nit. Thus $T(F)$ contains the compact-finite vectors\nof $W$ and is dense.\n\nTo prove closedness without any growth hypothesis on\n$W$, choose a finite basis in the reciprocal types\ntesting $eF$. Express $\\|e\\pi(g)v\\|$ up to a fixed\nconstant by the maximum of the absolute pairings of\n$Tv$ against their translates by $g^{-1}$. By continuity\nof the pairing and moderate growth on $F^\\vee$, this\nis bounded by $H(g)^a q_W(Tv)$ with fixed seminorm\nand sufficiently large $a$. Use B4. Thus $T$ is onto\nwith continuous inverse, proving Lemma 7.8 on the\ngiven actions.",
+      "uses": [
+        "SmoothEmbedding",
+        "SmoothCompactDetection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

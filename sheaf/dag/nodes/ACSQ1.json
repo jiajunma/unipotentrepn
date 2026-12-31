@@ -1,0 +1,112 @@
+{
+  "id": "ACSQ1",
+  "kind": "statement",
+  "source": "Scalar image, (RI3)–(RI4)",
+  "statement": "The scalar Haar form (RI3) on the actual Schwartz space is continuous positive semidefinite and separately source invariant. Evaluation at zero after any ambient translate kills its radical.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACV3",
+    "ACV4",
+    "JAMSOscillator",
+    "JAMSLemma68",
+    "ClassicalPolarIntegration",
+    "JAMSOrderTest"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_spherical.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Choose the real position space $Z$ of maps from\n$L_0$ to the source defining space $V_S$ commuting\nwith the real structures. In ordinary types these\nare real matrices with $l$ columns. In starred\ntypes they are quaternionic matrices with $l/2$\ncolumns. Use the same convention for $S_-$ and\ndenote the current complex source dimension by\n$d$. The source preserves Lebesgue measure on $Z$\nand acts by linear substitution on the waves.\nHere is a check of this model. In the real\nsymplectic space of maps on the doubled defining\nspace the kernel of restriction to $L_0$ is\nLagrangian by the adjoint and isotropy equations.\nAny complementary split plane gives the conjugate\ncoordinates by trace duality. Use the compact\npositive metric and the compact rotation of $L_0$\nto choose the complement. In a symplectically\northonormal frame the complementary coordinates\nare momenta and the vacuum is the round Gaussian\nas in V3. The source acts on positions by left\nmultiplication and on momenta by its inverse\ntranspose. Substitution implements this, and the\nnormalized action differs at most by a character\nsince two implementers of the same position and momentum change differ by a scalar. Indeed their quotient commutes with all the creation and annihilation operators. It sends the vacuum to a joint solution of the annihilation equations, a multiple of that Gaussian. Commute past each creation monomial and use density.\nTheir differentials agree by V4, since the\nsymmetrized position derivative includes just half\nthe divergence, zero here. The compact actions\nagree on the vacuum by the balanced dimensions\nand the orthogonal vacuum convention. Polar paths\ngive equality on all components.",
+      "uses": [
+        "ACC1",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma68",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "With the inner product linear in the first entry\nset\n$$\n B_S(\\phi,\\psi)=\n  \\int_S\\int_Z\\phi(s^{-1}z)\\overline{\\psi(z)}\\,dz\\,ds .\n                                                               \\tag{RI3}\n$$\nIn this integral $s$ denotes a group element.\nBoth integrals are absolutely convergent together.\nOn $|\\phi|,|\\psi|$ the one-sided dilation bound\nof (PI4) and the Haar density (XI3) in (PI2) leave\nexponential decay with margin $2l-2\\nu_s(d)$.\nFor detail, bound the waves by multiples of a\nfixed radial $(1+\\|z\\|^2)^{-L}$ of sufficiently\nlarge integer order. The polar compact factors\npreserve this majorant. Each expanding position\ndirection paired with its reciprocal gives the\ndecay from scaling one of the two factors.\nEquivalently apply the dilation proof to products\nof integrable one-variable bounds by taking $L$\nlarger than the number of real coordinates.\nThe margins in (RI1) are $2,2,6,2$ respectively,\nand $6$ at the lower size in the last row.\nAt a point or in compact rank zero use the finite\nmass directly. This gives continuity on pairs\nof Schwartz waves. Commutation and unitarity\ngive $R$-invariance. Inversion and translation give\nHermitian symmetry and invariance in each slot\nunder $S$ separately.",
+      "uses": [
+        "ACC1",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma68",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We prove the two additional assertions\n$$\n  B_S\\ge0,\\qquad\n  \\phi\\in\\operatorname{rad} B_S\\ \\Longrightarrow\\\n                  \\int_Z\\phi(z)\\,dz=0 .                      \\tag{RI4}\n$$\nLet $Z^o$ consist of the surjective matrices in\nthe last three lines of (RI1). In the first line\ntake injective matrices with nondegenerate image.\nThese sets are open and conull. The complementary\ndeterminant or minor conditions are proper, by\ntaking a coordinate frame or projection. A nonzero\npolynomial has a null zero set by successive\none-variable integration. On this open set the\nsource action is proper in the following concrete\nsense. For compact $C,C'\\subset Z^o$ all $s$ with\n$sC\\cap C'\\ne\\varnothing$ stay in a compact set.\nFor a surjection $z$ choose a locally bounded\nright inverse by pivots. Then $s=(sz)z^{\\rm right}$\nis bounded. In the first line complete the frame\nby a local unit vector in the orthogonal line,\nusing orthogonal projection and division by the\nsquare root of the absolute squared norm. There\nare only two signs in comparing this vector with\nthe one at $sz$. Finite chart covers and the\nisometry equation, which also bounds the inverse,\ngive the assertion. It holds for the trivial\nsource too.",
+      "uses": [
+        "ACC1",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma68",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take nonnegative smooth compactly supported\nfunctions $\\eta_j$ in $Z^o$ increasing to one\nthere. They can be formed from successive bump\nfunctions on an exhaustion by taking one minus\nthe product of their complements. Put\n$$\n d_j(z)=\\int_S\\eta_j(sz)\\,ds,\\qquad\n h_j(z)=\\frac{\\eta_j(z)}{d_j(z)+1/j},\\qquad\n w_j(z)=\\int_S h_j(sz)\\,ds=\\frac{d_j(z)}{d_j(z)+1/j}.\n$$\nProperness makes the first integral smooth locally\nby differentiation over compact sets. Extend $h_j$\nby zero outside this open set. The functions $w_j$\nare invariant, bounded by one and tend to one\nthere, since every point eventually has a\nneighbourhood of positive values. The groups are\nunimodular by the invariant trace pairing on their\nLie algebras. With\n$A\\phi(z)=\\int_S\\phi(s^{-1}z)\\,ds$ we have\n$$\n \\int_{Z^o}h_j(z)|A\\phi(z)|^2\\,dz\n   =\\int_{S\\times Z^o}\n        w_j(z)\\phi(s^{-1}z)\\overline{\\phi(z)}\\,ds\\,dz .\n$$\nIndeed expand the square and substitute $z=tu$\nin the term of the second group variable $t$.\nThe same calculation on absolute values is finite\nby (RI3), so this also justifies the expansion\nalmost everywhere. Letting $j$ tend to infinity\ngives the first assertion of (RI4). For a radical\nvector,\n$$\n       0=B_S(\\phi,h_j)=\\int_Z w_j(z)\\phi(z)\\,dz .\n$$\nDominated convergence proves the second. This\nargument uses no measure on a singular orbit.",
+      "uses": [
+        "ACC1",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma68",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The compact rotation interchanging position and\nmomentum in a split orthonormal frame belongs to\n$R$. Indeed the compact operator defining the\npositive metric on its defining space takes $L_0$\nto the complementary plane and takes that plane\nback to $L_0$. On the joint position and momentum\nspaces the two off-diagonal blocks are negative\ninverse transposes by the alternating pairing.\nThe implementer is a Fourier transform followed\nby a linear change of coordinates and a nonzero\nscalar. This follows by checking translations\nand modulations and using the same uniqueness of implementers. Consequently evaluation at zero on\nthe rotated wave is a nonzero multiple of the\nintegral in (RI4). The radical is $R$-stable.\nWe conclude that evaluation at zero vanishes\non every translate of every radical vector.\nThe argument includes $Z=0$, where integration\nand evaluation agree after choosing the mass.",
+      "uses": [
+        "ACC1",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "JAMSLemma68",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

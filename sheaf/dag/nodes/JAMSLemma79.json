@@ -1,0 +1,115 @@
+{
+  "id": "JAMSLemma79",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/scalar.md §S6",
+  "statement": "All three scalar decompositions and the strict short exact sequence in C* hold on the actual smooth quotients. The scalar lifts including the lower ones are irreducible and unitarizable.",
+  "stmt_deps": [
+    "JAMSScalarSeries",
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "ScalarPairSequence",
+    "JAMSLemma710",
+    "PositiveDualEstimate",
+    "PositiveFrequencyBound",
+    "PositiveCompactGrid",
+    "IntegratePositivePair",
+    "ACSQ6",
+    "ACV1",
+    "JAMSOscillator"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/scalar.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/scalar.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $Q$ for one smooth scalar Haar quotient and $U$ for\nits unitary completion. By S5 it has a simple compact-finite\nspace. Any closed invariant subspace of $U$ has dense\ncompact-finite part by V1, in this same pair by finite\nmultiplicity and density. Thus $U$ is irreducible. For any\ncontinuous seminorm $q$ on $Q$ we have, on a single compact\ntype $E$,\n$$\n            q(v)\\le C d_E^b\\|v\\|_U,\\qquad\n            d_E=(1-\\textstyle\\sum K_j^2)|_E .\n$$\nUse orthonormal compact letters for an invariant metric.\nApply F2 to the continuous positive pairing with\nthe conjugate space, so the identification there is just\nconjugation. Its dimension factor is polynomial by the\ncompact grid bound after (UF8). The growth hypothesis in F2\nholds on this quotient by the oscillator bound and the\nquotient seminorms. For any invariant closed kernel, an\nestimate $q(gv)\\le C H(g)^a q_1(v)$ descends by taking the\ninfimum over all representatives. This applies also to\ndeterminant twists. Write $H(g)=1+\\|g\\|_{\\rm HS}^2+\n\\|g^{-1}\\|_{\\rm HS}^2$ in the defining matrix.",
+      "uses": [
+        "ScalarPairSequence",
+        "JAMSLemma710",
+        "PositiveDualEstimate",
+        "PositiveFrequencyBound",
+        "PositiveCompactGrid",
+        "IntegratePositivePair",
+        "ACSQ6",
+        "ACV1",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $j$ denote one of the maps into its smooth scalar series,\nupper or lower. Use compact probability measure on the series\nand its $L^2$ norm. We claim\n$$\n       C^{-1} d_E^{-b}\\|v\\|_U\\le\\|jv\\|_2\n                    \\le C d_E^b\\|v\\|_U                         \\tag{S6}\n$$\nwith enlarged constants. The upper bound follows from the\npreceding estimate by continuity. For the lower bound choose\none fixed nonzero isotype projection $e$ in $U$. The action\non the series has $L^2$ operator norm bounded by $C H(g)^a$\nfor some $a$. Indeed the half-modulus factor cancels the\nJacobian on changing compact frames in the integral. In a\nfactorization $g^{-1}k=k'p$ the remaining character is\nbounded by a power of $H(g)$ by exterior powers on the\nplane, applying the same bound to the inverse. The root and\nsign characters on the compact lifts have modulus one. The\nsame estimate covers both reciprocal series.\n\nSince $j$ is injective on $eQ$ we obtain\n$$\n    \\|eU(g)v\\|_U\\le C\\|e\\,j(U(g)v)\\|_2\n                     \\le C' H(g)^a\\|jv\\|_2 .\n$$\nHere $U(g)v$ uses the original action on $Q$, and projection\ncommutes with $j$. For $v$ of type $E$, the first-derivative\nbound of (UF8) is $C\\sqrt{d_E}\\|v\\|_U$. In fact the invariant\ntrace Casimir is scalar on this simple pair, and moving the\ncompact squares across its signed sum of squares bounds the\nsum of all squared first derivatives by $C d_E\\|v\\|_U^2$.\nApply (UF3) with this $e$ and $a$ to prove the lower bound.",
+      "uses": [
+        "ScalarPairSequence",
+        "JAMSLemma710",
+        "PositiveDualEstimate",
+        "PositiveFrequencyBound",
+        "PositiveCompactGrid",
+        "IntegratePositivePair",
+        "ACSQ6",
+        "ACV1",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To spell out the series argument, on compact sections\n$F=\\sum_E F_E$ we have\n$\\|F_E\\|_2\\le d_E^{-m}\\|D_K^m F\\|_2$ for arbitrary $m$,\nwhere $D_K=1-\\sum K_j^2$. Conversely all derivative suprema\non type $E$ are bounded by fixed powers of $d_E$ times its\n$L^2$ norm. Each letter has norm at most $\\sqrt{d_E}$ there\nand a mixed derivative bound in finitely many compact charts\ncontrols the supremum. For the latter multiply by a cutoff\nand integrate the mixed derivative from outside a box once\nper coordinate, then use Cauchy–Schwarz. By the grid bound\n$\\sum_E d_E^{-m}<\\infty$ for large $m$, grouping by dyadic\nintervals. Thus sums of components with arbitrarily rapid\npolynomial decay converge smoothly and compact projections\nseparate them by V1. The same estimates give convergence in\n$Q$ from rapid decay in $\\|\\cdot\\|_U$ by its seminorm bound.\nFor a vector already in $Q$ rapid decay follows by applying\n$D_K^m$ and the continuous Hilbert norm.",
+      "uses": [
+        "ScalarPairSequence",
+        "JAMSLemma710",
+        "PositiveDualEstimate",
+        "PositiveFrequencyBound",
+        "PositiveCompactGrid",
+        "IntegratePositivePair",
+        "ACSQ6",
+        "ACV1",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now sum the finite inverses in (S6). They define a continuous\ninverse on the smooth sections whose compact spectrum lies in\nthe specified set of types, a closed subspace given by\nvanishing of all excluded projections. Here arbitrary\n**infinite** sums over allowed types are admitted. This\nproves the isomorphisms and closed inclusion. For $C^*$ take\nthe finite adjoints of the lower maps with the two compact\npictures identified as compact Hilbert spaces. They have the\nsame singular bounds (S6) on the matching types, with zero\non the upper ones. Their sum therefore extends continuously\nonto the smooth sum of lower quotients with a continuous\nlinear right inverse, using the inverse adjoints on the\nmatching types. The kernel equals the closed upper image.\nThe extension intertwines the full actions by (RI11) on\nsmooth vectors. Indeed that identity extends by continuity,\nthe compact pairing is reciprocal-invariant and the scalar\nHaar pairing is invariant and separates the lower sum.\nThis proves strict exactness. The right inverse is only\nrequired as a linear map.",
+      "uses": [
+        "ScalarPairSequence",
+        "JAMSLemma710",
+        "PositiveDualEstimate",
+        "PositiveFrequencyBound",
+        "PositiveCompactGrid",
+        "IntegratePositivePair",
+        "ACSQ6",
+        "ACV1",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

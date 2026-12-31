@@ -1,0 +1,90 @@
+{
+  "id": "StarGraphDensity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open.md §O2",
+  "statement": "The power bound (O1) implies convergence in 7.2. The open orbit is conull, with (7.15), (7.16), the exact covariance (O2) and the density (O3) on the specified lifts. The small Levi action descends.",
+  "stmt_deps": [
+    "JAMSStarSections"
+  ],
+  "proof_deps": [
+    "JAMSLemma67",
+    "JAMSLemma73",
+    "ACC1",
+    "ACC8",
+    "ClassicalPolarIntegration"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§6.7 and 7.1–8. Keep the original pair of smooth actions and their pairing as in 6.5. Use prescribed real embeddings and opposite grading on the first block. In §§7.5–8 take the whole split system and normalized scalar characters with (6.5) and μ>2|β|−κ−c. Include κ=0 and zero blocks.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/open.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Consequently the strict bound in 7.5 is precisely\n$$\n                       \\mu>2|\\beta|-\\kappa-c .                 \\tag{O1}\n$$\nAll estimates include the reciprocal modules, the same\nscalar integration measures and the actual preimages of\nthe parabolics.\n\nIndeed $\\mu+(c-l-2|\\beta|)>-m$ is (O1) by $m-l=\\kappa$.\n\nSuppose the original space embeds in the final one with\nsplit perpendicular complement. Fix a real-structure-stable\nisotropic $\\kappa$-plane $E$ in it and let $P\\subset U$\nbe its stabilizer. Identify $E^\\perp/E$ with the original\nspace. A maximal ambient plane projecting onto the reversed\nfirst space meets the second in a plane $E'$ of dimension\n$\\kappa$. The isotropy equation puts the second entries in\n$(E')^\\perp$. Modulo $E'$ they give the graph of an isometry\nfrom the first space with its original form, onto by dimension.\nConversely take the inverse image of such a graph. These are\nsmooth coordinates by solving on pivot minors. Thus in local\ncompact frames $k$ of $U/P$ the open locus has coordinates\n$$\n                (h,k)L_0,\\qquad\n           L_0=\\{(w,w+e): w\\in V_A,\\ e\\in E\\}.\n$$\nThe fibre variable runs over the matrix group of $A$. Use\nlifts and normalized kernel mass for a cover. Equally, the\nmiddle isometry in $U$ alone moves through the fibre, so\nthis is the open homogeneous space of (7.15). The stabilizer\ninside $U$ acts as the identity on $E^\\perp/E$. It consists\nof the linear block and radical, with their indicated\npreimage. In a cover the choice of lift on the middle\nidentity is absorbed by the other factor.",
+      "uses": [
+        "JAMSLemma67",
+        "JAMSLemma73",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This locus is conull. On each component of the compact\nframes some frame gives full projection. In the orthogonal\ncase either sign of each nonempty definite space of $R$ can\nbe obtained by a reflection on one of its two summands,\npreserving the open condition. This also works for $\\kappa=0$.\nThe other compact matrix factors are connected by moving\nsuccessive complex unit vectors for unitary transformations or\nquaternionic unit vectors with their mates. The rank minors\nare analytic, rational in translated Cayley charts. A minor\nnonzero at one point cannot vanish on another open box of\nthe same component by propagation along overlapping boxes.\nThe zero set of a nonzero polynomial is null by induction\nusing the one-variable root bound and integration. A finite\ncover preserves this conclusion. At size zero the empty\nprojection is surjective.",
+      "uses": [
+        "JAMSLemma67",
+        "JAMSLemma73",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $F$ for a section of the large normalized series and\n$f_k(h)=F((h,k))$. Write $a_0,b$ for the linear and middle\nparts of $p\\in P$, in the product before any identification\nof kernels. Let $\\chi_0$ be the restriction to the linear\npart and $\\chi_1(b)=\\chi((b,b))$ on the diagonal. The\nelement $(b,p)$ fixes $L_0$, with diagonal actions $b,a_0$.\nThe triangular remaining part acts trivially in the\ncharacter since its elementary matrices are commutators\nwith a diagonal dilation. The diagonal contribution\n$\\chi_1$ is quadratic. Indeed on ordinary linear groups\na scalar character is trivial on the connected\ndeterminant-one part by elementary matrices. On quaternionic\nlinear groups the absolute complex determinant is positive\nand its kernel is connected with Lie algebra the real\ncommutator algebra. Polar contraction reduces connectedness\nto compact symplectic connectedness, and the bracket claim\nfollows by complexifying to the trace-zero algebra. For\nthe covered symplectic middle the diagonal of the deck\nelement maps to one by the block product of opposite\ncompact roots. This also holds in size zero. The diagonal\ncharacter descends to the matrix symplectic group and is\ntrivial by connectedness and its perfect Lie algebra.\nConsequently $(X\\otimes\\chi_1)\\boxtimes\\chi_0$ descends\nthrough the common kernel of the small Levi by genuineness.\nOn matrix orthogonal middles retain the possible determinant.",
+      "uses": [
+        "JAMSLemma67",
+        "JAMSLemma73",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The large modulus restricts to the small modulus. The\nmiddle determinant has absolute value one, and the small\nexponent is $n+\\kappa-\\epsilon=l-\\epsilon$ from the\nmiddle rectangular block and the corner square. Factoring\n$(h,kp)=(hb^{-1},k)(b,p)$ gives\n$$\n f_{kp}(h)=\\Delta_P(p)^{-1/2}\n       \\chi_0(a_0)^{-1}\\chi_1(b)^{-1} f_k(hb^{-1}).             \\tag{O2}\n$$\nThe formula uses arbitrary $k\\in U$ for the extension\noff the compact picture. Both choices of lifts give the\nsame value with the indicated covariance.\n\nFor a reciprocal section $H$ the ambient invariant pairing\nis, up to a fixed positive factor,\n$$\n                 \\int_{K_U}\\int_A f_k(h)H((h,k))\\,dh\\,dk .\n                                                               \\tag{O3}\n$$\nIndeed the half-moduli give the density on the base by O2\nand Haar measure in the fibre is unchanged by the frame\nchange. The groups are unimodular by their invariant forms.\nThus this is the same density on the open up to a constant,\nsince the ratio is smooth and invariant on a transitive\norbit. Conullness gives (O3) on the whole flag.",
+      "uses": [
+        "JAMSLemma67",
+        "JAMSLemma73",
+        "ACC1",
+        "ACC8",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "CountingLemma103",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/descent.md §G2",
+  "statement": "The actual first-pair maps of C-10.3 in C and M are mutually invertible with their stated inverse rules.",
+  "stmt_deps": [
+    "CountingPaintedDescent"
+  ],
+  "proof_deps": [
+    "CountingEvenExchange",
+    "CountingInnerExchange",
+    "CountingOddExchange"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §10 and JAMS §§3,11, using C08, C09 and A01. Good lists, both B labels, M for the metaplectic row. All primitive selections on the shapes in Counting. In a quaternionic product reduce to the empty selection by 10.1. In JAMS use unselected shapes with separate transported selection bits.",
+    "issue": 784,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/descent.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=65",
+      "papers/BMSZ_JEMS_correction.tex#L485",
+      "lean/blueprint/src/chapters/descent.tex",
+      "lean/blueprint/src/chapters/selected_descent.tex",
+      "lean/blueprint/src/chapters/quaternionic.tex",
+      "lean/blueprint/papers/counting/paintings.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/counting/descent.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At a selected first pair undo the map $T$ of 10.3, before reading\nany label. In $M$ the low dot heights coincide and the two first\ncolumns are exchanged by renaming $s,r$ and $c,d$ in their\nrespective alphabets. This is precisely U7.\n\nFor $C$ the two heights before selection are $Y+1,X$, with $X>Y$.\nUse U8 with $a$ the dot count and $b,c$ the heights\nthrough $r,c$ in the first left column. When $a\\le Y$ the column\nends in a non-dot. Its terminal string of complex letters is empty,\n$c$, $d$ or $cd$. Adding $X-Y$ to $b,c$ inserts that many $r$'s\nimmediately before this string, exactly case (a) of the forward\nrule, including when the last old letter was $r$. The right first\ncolumn is truncated to $Y$. If $a=Y+1$, the test $d=Y+1$ in U8\nfor the second left height through $r$ says that the cell in that\nrow exists and is $r$, since its dot height is at most $Y$.\nThe two exceptional outputs have respectively a last $d$ with\nthis neighbor changed to $c$, or a terminal $cd$ with the\nneighbor unchanged. Both have $Y$ dots. These are exactly case\n(b). In the inverse, a penultimate $c$ and no $r$ at row $Y$\n(including $Y=0$) detect the latter exceptional image. In the\nremaining case with penultimate $r$, a final $d$ and neighbor\n$c$ at row $Y+1$ detect the former. These are the two failures\nof ordinary subtraction in U8. Thus U8 proves bijectivity of\nthe specified map in both directions with all later choices\nunchanged. For $M$ an empty smaller column is allowed. For $C$\nthe right height after selection can be zero.",
+      "uses": [
+        "CountingEvenExchange",
+        "CountingInnerExchange",
+        "CountingOddExchange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "JAMSLemma711",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "Under (7.20) any unitary twist of order μ passes the first test for μ>−κ−1, relaxed to μ>−κ−3 in C*. Use E>L(D) for the second and E>L(D)+ν⁺−ν for overconvergence as in D1. For μ>−κ−1 both integration orders hold also through the lower C* size.",
+  "stmt_deps": [
+    "JAMSStarSections",
+    "JAMSScalarSeries",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "JAMSOrderTest",
+    "JAMSProposition612",
+    "JAMSProposition74"
+  ],
+  "bmsz": {
+    "scope": "JAMS pp. 45–47, (7.19)–(7.21), A02–A04. Apply to the given paired smooth representations, matching genuine sector for 7.12 and all unitary twists for the estimates. The oscillator is the specified one for each block. Include κ=0 and compatible lifted choices.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/ac/equality.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Take the block system of 7.12. In the notation of O1–O2\nlet $N\\ge2$ be the intermediate size, $S$ an intermediate\ngroup, $A,U$ the outer groups of sizes $n,m$, and\n$l=n+\\kappa$ on the split space $R$. Use any prescribed\ncontragredient pair $X,X'$ of the given order $\\mu$.\nFor the ambient scalar source take its matrix quotient\nwhen the two genuine actions in the $M$ row cancel.\nUse all the compact components and the matching sector\non $A$ in 7.12. For the estimate of 7.11 alone no sector\nis needed. A unitary character twist and its inverse on\nthe reciprocal side preserve every coefficient estimate.\n\nWith $\\nu$ for $S$ and $\\nu'$ for $A$ put\n$D=\\mu+N-\\nu'$, $E=n+m-2\\nu$,\n$L(D)=\\max(2c-D,0)$. The estimates of 6.12 give the\nfirst integral for $D>0$, a paired quotient of order\n$n-\\nu-L(D)$ and consequently second margin $E-L(D)$.\nThis last number must be positive for the ordinary test\nand strictly greater than $\\nu^+-\\nu$ for the stronger\ntest. The table gives the exact conditions supplied by\nthese estimates, using $n+m=2l$. Its last two columns\ngive strict **lower bounds** on $\\mu$ for the second lift.",
+      "uses": [
+        "JAMSOrderTest",
+        "JAMSProposition612",
+        "JAMSProposition74"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "| $S$ | $l$ | $(\\nu,\\nu')$ | $D$ | $E$ | ordinary | stronger |\n|---|---:|---|---|---:|---|---|\n| $B$ | $N-1$ | $(N-2,n)$ | $\\mu+\\kappa+1$ | 2 | $-\\kappa-1$ | $-\\kappa$ |\n| $D$ | $N-1$ | $(N-2,n)$ | $\\mu+\\kappa+1$ | 2 | $-\\kappa-1$ | $-\\kappa-1$ |\n| $C,M$ | $N+1$ | $(N,n-2)$ | $\\mu+\\kappa+1$ | 2 | $-\\kappa-1$ | $-\\kappa-1$ |\n| $D^*$ | $N$ | $(N-3,n-1)$ | $\\mu+\\kappa+1$ | 6 | $-\\kappa-1$ | $-\\kappa-1$ |\n| $C^*$ | $N$ | $(N-1,n-3)$ | $\\mu+\\kappa+3$ | 2 | $-\\kappa-1$ | $-\\kappa$ |\n\nIndeed $\\nu^+-\\nu$ is one on $B,C^*,D^*$ and zero\nelsewhere. In the last row the first test only asks\n$\\mu>-\\kappa-3$. The ordinary second test with $E=2$\nasks $D>2$ there, and the stronger one asks $D>3$.\nIn the other starred row $E=6$ beats even $2c+1$.\nFor the lower $C^*$ signatures replace $D$ by $D-2$\nand $E$ by $E+4=6$, without moving the outer blocks.\nAll the ordinary margins and $D+E>2c$ are strict under\n$\\mu>-\\kappa-1$, also at $\\kappa=0$ and at the lower\nsize zero. This proves 7.11 with A03–A04 and justifies\nboth orders in 7.4 on these systems.",
+      "uses": [
+        "JAMSOrderTest",
+        "JAMSProposition612",
+        "JAMSProposition74"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "HoweCreationBlocks",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_polyhowe.tex",
+  "statement": "The creation space for the real oscillator is (JH3), and between any graded pieces one may compute compact intertwiners on symmetric powers of those blocks without the vacuum.",
+  "stmt_deps": [
+    "HowePolynomialActions"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACV3",
+    "ACV4",
+    "JAMSOscillator"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
+    "issue": 316,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Put $R=R_+\\oplus R_-$. The degree-one space without\nthe vacuum factor is, up to interchanging $S$ and\n$S^*$,\n$$\n                  Z=(R_+\\otimes S)\\oplus(R_-\\otimes S^*).\n                                                               \\tag{JH3}\n$$\nFor $B,D$ against $M,C$ the two blocks are the\nordinary defining spaces of $O(p),O(q)$ and $S$\nis the defining space of $U(l)$ on the symplectic\nside. For $C^*$ against $D^*$ the two blocks are the\ncomplex defining spaces of the two compact quaternionic\nsymplectic groups and $S$ is the defining space of\n$U(l)$ on the orthogonal side. Thus a quaternionic\nblock of dimension $b$ has complex dimension $2b$.\nIn the polarization of V4 the two compact eigenvalues\non $S,S^*$ are opposite. The creation condition pairs\none with the positive block and the other with the\nnegative block, giving (JH3) also when one block is\nzero. The degree spaces are the symmetric powers of\n$Z$ times the same vacuum line in every degree. The\nline cancels in Hom spaces between grades. Testing\ninvariants there uses the entire displayed compact\ngroups, since the compact covers surject onto them.",
+      "uses": [
+        "ACC1",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

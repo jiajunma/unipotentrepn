@@ -1,0 +1,94 @@
+{
+  "id": "ACE5",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubling.md",
+  "statement": "The two strong chains hold on these actual bounded quotients. The sum of the actual second weak cycles and the geometric sum both equal r times the signed induction of the matching source.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSPairedBound",
+    "JAMSSmoothLifts",
+    "JAMSDoubledMembers"
+  ],
+  "proof_deps": [
+    "JAMSGoodSystem",
+    "ACRP4",
+    "JAMSProposition95",
+    "JAMSProposition105",
+    "GeometricDoubleWeak",
+    "JAMSLemma103",
+    "ACV7",
+    "JAMSLemma711",
+    "JAMSProposition612",
+    "GeometricLiftOnFibres",
+    "ACB6",
+    "JAMSTheorem712"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§8 and 10, A02–A06. Take a good descent with O′-bounded given smooth source of order μ>−κ−1 on the given nondegenerate pairing, including both deck sectors. Keep all stabilizers, compact groups and components. For the two sums require N≥2.",
+    "issue": 17,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/ac/equality.md",
+      "lean/blueprint/papers/ac/doubling.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/doubling.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use $I_i,S_i,A_i$ for the three first cycles in the order\nintegral, full smooth, algebraic. Take superscript $(2)$\nfor a lift of the **first integral** pair before the outside\ntwist. Write $D_i,L_i$ for the two geometric maps and\n$P_i=D_i(\\operatorname{AC}_{\\mathcal O'} X_i)$ with\n$X_i$ the actual first input, including its prescribed\ntwist. W5 and V7 applied twice give\n$$\n \\begin{aligned}\n  0&\\preceq I_i\\preceq S_i\\preceq A_i\\preceq P_i,\\\\\n  0&\\preceq I_i^{(2)}\\preceq S_i^{(2)}\n        \\preceq A_i^{(2)}\\preceq L_i I_i\\preceq L_i P_i .\n \\end{aligned}                                                \\tag{D6}\n$$\nBoth applications give the corresponding orbit bounds.\nFor the second, the first integral pair has the required\norder by D1 and its actual pairing and projections by\n6.12. Ordinary convergence suffices. The final inequality\nuses exactness on the compact kernel group in the fibre\nformula. Every difference is represented by an actual\nclass, with all stabilizer actions.",
+      "uses": [
+        "JAMSGoodSystem",
+        "ACRP4",
+        "JAMSProposition95",
+        "JAMSProposition105",
+        "GeometricDoubleWeak",
+        "JAMSLemma103",
+        "ACV7",
+        "JAMSLemma711",
+        "JAMSProposition612",
+        "GeometricLiftOnFibres",
+        "ACB6",
+        "JAMSTheorem712"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $Y_0$ be the signed induction of the original\nmatching source weak cycle. By 7.12 and D5, additivity\non the exact compact sequence and 9.5 give\n$$\n  \\sum_i\\operatorname{wk} I_i^{(2)}\n     =\\sum_{j=1}^r\\operatorname{wk}\n           \\operatorname{AC}_{\\mathcal O''}(Y_j)\n     =rY_0 .\n$$\nHere $Y_j$ are the actual normalized inductions and the\noutside determinant on one summand preserves its weak\nranks. The two linear characters in $B,D$ give identical\nweak cycles by 9.5. The full fibre computation of 10.5\non the same signatures gives\n$$\n                    \\sum_i\\operatorname{wk} L_iP_i=rY_0 .\n$$\nBoth equalities keep both $C,M$ tests, even if the source\nor the chosen prediction is zero. They take place on the\nsame signed top orbits of the same group.",
+      "uses": [
+        "JAMSGoodSystem",
+        "ACRP4",
+        "JAMSProposition95",
+        "JAMSProposition105",
+        "GeometricDoubleWeak",
+        "JAMSLemma103",
+        "ACV7",
+        "JAMSLemma711",
+        "JAMSProposition612",
+        "GeometricLiftOnFibres",
+        "ACB6",
+        "JAMSTheorem712"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

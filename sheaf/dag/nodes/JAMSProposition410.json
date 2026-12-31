@@ -1,0 +1,75 @@
+{
+  "id": "JAMSProposition410",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/histories.md",
+  "statement": "On every extended parameter the geometric cycle (4.22) is a nonempty sum of admissible orbit lines over pairwise distinct compact-complex orbits. Every nonzero rank is one.",
+  "stmt_deps": [
+    "JAMSExtendedPainting"
+  ],
+  "proof_deps": [
+    "JAMSProposition118",
+    "JAMSStarCycles",
+    "ACM1",
+    "ACM3",
+    "ACM4",
+    "ACM5",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "JAMS A01, A02, A05, A07 in §§3–5 and 10–11. All good-parity lists for the six isometry rows, fixed ordered signatures and genuine character in M. Use full orthogonal groups, independent selection on the special shapes, and a final bit exactly in B and nonempty D.",
+    "issue": 695,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/painted.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/counting/descent.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/ac/histories.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write $P_\\tau$ for the class computed by (4.22), with the input and output twists of H1. The explicit rule M3–M5 computes it in the free group on admissible lines. Fix the entire list of signatures, starting line and twists. Suppose two contributions end on the same signed orbit $F$. The previous signed orbit must be\n$$\n \\operatorname{tail}F+e,\\qquad\n e=\\sigma(s')-\\sigma(\\operatorname{tail}F)\n$$\nby T2, with addition in length one. Thus both the previous signed orbit and the cut are determined. Repeat to the seed. On this unique signed path the starting marks and the twists determine each following mark, and every surviving arrow has coefficient one. This proves injectivity of forgetting the marks on the support and coefficient one there. It includes both branches of a balanced pair, with no need to recover a painting from the final diagram. In particular, testing **one** candidate signed orbit requires only a reverse pass on signatures and a forward pass on marks. Independence of the simple classes in M1 makes this a proof in the full group, as in Proposition 4.10.",
+      "uses": [
+        "JAMSProposition118",
+        "JAMSStarCycles",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Indeed the deletion here reduces every remaining chain length by one without changing its bottom sign. At a disappearance of a primitive factor no sign has to be guessed for this reconstruction of the underlying orbit. Existence of at least one full path follows in the ordinary types by 11.8 and its simultaneous induction, and in the starred types from the actual lifts of G9. M5 proves admissibility and M1 distinguishes all line coefficients. Tensoring by a final character is invertible and changes none of the ranks.",
+      "uses": [
+        "JAMSProposition118",
+        "JAMSStarCycles",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
