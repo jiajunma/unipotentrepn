@@ -309,3 +309,14 @@ projections and the trace comparison on the specified standard modules.
   \leanok
   Put $c_i(n)=\sum_{k<n}[\sigma(k)=i]$ in $\mathbf N$. Then $c_i(n+1)=c_i(n)+[\sigma(n)=i]$. The sum of the weights $w_i$ against this last indicator is $w_{\sigma(n)}$ because precisely one index survives. Starting with the empty sum and using the recurrence shows that $\sum_{k<n}w_{\sigma(k)}=\sum_i c_i(n)w_i$. No distinctness of the successive factors is needed.
 \end{proof}
+
+\begin{lemma}[Trace along a filtration]
+  \label{lem:levi_window_family_trace}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.window_family_trace}
+  \leanok
+  In a filtration by compatible exact sequences, assume the initial projected space vanishes and the projected spaces at all stages and on all quotients are finite dimensional. Then the final compressed trace is the sum of the compressed traces on the successive quotients.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $W_j$ be the successive submodules and $V_{\sigma(j)}$ the quotients in a filtration of length $n$. Assume each short exact sequence intertwines the ambient endomorphisms and separately the split projections onto finite dimensional spaces $F_j$ and $E_{\sigma(j)}$. The trace on $F_0=0$ is zero. At step $j$ projected trace additivity gives the trace on $F_{j+1}$ as the sum of the trace on $F_j$ and the compressed trace of the operator on $V_{\sigma(j)}$. Induction from the empty sum proves the formula. Only the terms with index at most $n$ are used.
+\end{proof}
