@@ -1999,3 +1999,6 @@ import CombUnipotent.LeviExtension.PuncturedEquationShift
 import CombUnipotent.LeviExtension.ParameterRegularInjective
 import CombUnipotent.LeviExtension.ParameterRegularTensor
 import CombUnipotent.LeviExtension.ParameterRegularTransfer
+import CombUnipotent.LeviExtension.ParameterDescentZero
+import CombUnipotent.LeviExtension.ParameterDescentQuotient
+import CombUnipotent.LeviExtension.ParameterDescentEquiv
