@@ -1833,3 +1833,4 @@ import CombUnipotent.LeviExtension.PencilFibreExtension
 import CombUnipotent.LeviExtension.PencilFibreInverse
 import CombUnipotent.LeviExtension.PencilFibreClosed
 import CombUnipotent.LeviExtension.PencilFibreSeparation
+import CombUnipotent.LeviExtension.PencilFibreSection
