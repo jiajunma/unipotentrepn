@@ -1954,3 +1954,6 @@ import CombUnipotent.LeviExtension.PencilRankCoefficient
 import CombUnipotent.LeviExtension.PencilRankPositive
 import CombUnipotent.LeviExtension.PencilRankNegative
 import CombUnipotent.LeviExtension.PencilRankFormula
+import CombUnipotent.LeviExtension.PencilSpecialAmbient
+import CombUnipotent.LeviExtension.PencilSpecialRange
+import CombUnipotent.LeviExtension.PencilSpecialZero
