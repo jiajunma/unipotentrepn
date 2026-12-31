@@ -10541,3 +10541,18 @@ vacuum coordinate and its inverse.
   \leanok
   Choose a single time derivative map to the dual numbers. For each pencil use the corrected geometric lift with this derivative. Choice gives the family of displacements and the two families of characters along with the origin, orbit and geometric identities. If the derivatives $A_i$ are pairwise distinct modulo ambient commutators with $T$, the preceding separation argument gives injectivity after including the Lie algebra into the endomorphisms. This implies injectivity before applying the inclusion. The argument involves no choice of a distinguished index.
 \end{proof}
+
+\begin{lemma}[Transverse length from realized signed pencils]
+  \label{lem:levi_compact_pencil_length}
+  \lean{BMSZ.Theory.LeviExtension.CompactBase.compact_pencil_length}
+  \leanok
+  Assume the common Cartan section with its kernel, image and finiteness bounds, positive orbit coordinates, and a family of realized signed pencils whose cardinality equals the number of fixed graphs. Assume their first derivatives are pairwise distinct modulo commutators. For the compatible localized finite lattice of the reduced layer, suppose time acts injectively on the completed quotient and the central filtration is nilpotent with free layers of ranks $d_j$ on the orbit base. Then
+    \[
+        \sum_{j<n}d_j=\sum_{i\in\Lambda}\dim_{\mathbf C}\operatorname{Fibre}(N,e_i).
+    \]
+    Here the middle elements have the prescribed columns, and the coefficient action is regular and compatible with multiplication by linear coordinates.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict each Levi element to the middle subspace. Take the algebraic closure of the fraction field of the time series ring as coefficient field, so that no extension or character is needed in the input. The family construction supplies distinct corrected displacements with vanishing origin and positive orbit coordinates together with both characters and the geometric conjugation identities, using the grading element as the semisimple term. These are exactly the inputs for the corrected path length theorem. Apply it with the original localized lattice, bound, finite map and central filtration. Each fixed graph is counted by cardinality and injectivity, and its contribution is the full dimension of the indicated middle fibre. The same argument gives zero for the empty family.
+\end{proof}
