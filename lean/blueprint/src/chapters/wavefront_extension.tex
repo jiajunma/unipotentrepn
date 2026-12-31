@@ -12149,3 +12149,21 @@ vacuum coordinate and its inverse.
   \leanok
   Recover a permitted source from the fitted target and the good doubling. This first recovery uses only the shape, row type and numerical conditions. If its split test fails there is no further obligation for that source. If the test holds, the ambient split criterion puts the required pair at index zero. The inversion theorem now provides a possibly different permitted source with the same columns and a choice giving exactly this target point. Use that source instead. The argument includes the case of empty support for the source module.
 \end{proof}
+
+\begin{definition}[The fibre cycle of a polynomial module]
+  \label{def:levi_pencil_rank_cycle}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencilRankCycle}
+  \leanok
+  For a finite list of orbit representatives take the sum of the point classes weighted by the complex dimensions of the corresponding fibres.
+\end{definition}
+
+\begin{lemma}[One fibre cycle for each layer of the orbit ideal]
+  \label{lem:levi_pencil_rank_sum}
+  \lean{BMSZ.Theory.LeviExtension.Effective.pencil_rank_evaluation, BMSZ.Theory.LeviExtension.Effective.pencil_rank_zero, BMSZ.Theory.LeviExtension.Effective.pencil_rank_sum}
+  \leanok
+  The cycle evaluates to the indicated dimension on the list and to zero outside. The weak cycle of length $n$ is the sum of the cycles of the first $n$ layers for the orbit ideal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a polynomial module on a chosen system of orbit representatives, put its fibre dimension at every listed point and zero elsewhere. Evaluation of the sum of singleton functions leaves just the matching term on the list and no term off it. Expand the weak cycle along the powers of the orbit ideal. At a listed point the sum of these individual dimensions is precisely the defining layer sum. Off the list both sides vanish. Interchanging the finite sums gives the same identity of cycles.
+\end{proof}

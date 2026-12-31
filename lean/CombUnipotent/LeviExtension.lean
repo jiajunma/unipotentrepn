@@ -1937,3 +1937,7 @@ import CombUnipotent.LeviExtension.PencilSliceSign
 import CombUnipotent.LeviExtension.PencilSliceRange
 import CombUnipotent.LeviExtension.PencilSliceTest
 import CombUnipotent.LeviExtension.PencilSliceOrbit
+import CombUnipotent.LeviExtension.PencilRankModel
+import CombUnipotent.LeviExtension.PencilRankEvaluation
+import CombUnipotent.LeviExtension.PencilRankZero
+import CombUnipotent.LeviExtension.PencilRankSum
