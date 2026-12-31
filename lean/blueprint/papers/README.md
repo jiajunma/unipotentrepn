@@ -30,7 +30,7 @@ The [geometric comparison](AC.md) follows JAMS 8.1–8.21 and 10.2. Its [step in
 [Relevant Cartans in Counting 6.10](cartan-6-10.md) gives the
 operator test on the original bad block, its proof for every subgroup
 and the comparison with the numerical split test. The construction on
-the replacement block is [Lemma 6.11](https://github.com/jiajunma/unipotentrepn/issues/755).
+the replacement block is treated in [the marked Cartan chapter](../src/chapters/written_cartans.tex), with a correction proposed for [Lemma 6.11](https://github.com/jiajunma/unipotentrepn/issues/755).
 
 ## Reading the evidence
 
@@ -65,6 +65,7 @@ Consult the [correction](../../../papers/BMSZ_correction.pdf) and the [integral 
 |C07|In C-9.3 use only the orbit upper bound. Test individual constituents first, then apply compact-type multiplicities and the total count to prove exhaustion.|
 |C08|In §10.5 when (2,3) is selected, form the tail using the revised length of the second column.|
 |C09|Use exponent r₂ − 1 in both signature polynomials of C-10.11(a) and (b).|
+|C10|Project proposal for C-6.11–13. In B allow either determinant on the auxiliary complement. Require special conjugacy of the matching after the good block is added. In covering unitary type preserve the nontrivial deck action. See the [counterexamples and proof](../src/chapters/written_cartans.tex).|
 
 ## Work and priorities
 

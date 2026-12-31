@@ -61,9 +61,9 @@ See the [corrections](README.md#correction-index) and the [direct proof of JAMS 
 | [C-5.4](entries.tsv#L234) | Corollary | Count for the orbit of the maximal ideal | H | C01 | [#750](https://github.com/jiajunma/unipotentrepn/issues/750) |
 | [C-5.5](entries.tsv#L235) | Proposition | Criterion for evaluation in a given orbit closure | H | C02 | [#751](https://github.com/jiajunma/unipotentrepn/issues/751) |
 | [C-6.3](entries.tsv#L238) | Lemma | Each allowed Cartan lies in a relevant parabolic | F | - | [#754](https://github.com/jiajunma/unipotentrepn/issues/754) |
-| [C-6.11](entries.tsv#L246) | Lemma | Cartan of the bad part on the split block | F | - | [#755](https://github.com/jiajunma/unipotentrepn/issues/755) |
-| [C-6.12](entries.tsv#L247) | Lemma | Gluing triples gives an allowed parameter | F | - | [#756](https://github.com/jiajunma/unipotentrepn/issues/756) |
-| [C-6.13](entries.tsv#L248) | Proposition | Injectivity of parameter gluing and image at index two | H | C04 | [#757](https://github.com/jiajunma/unipotentrepn/issues/757) |
+| [C-6.11](entries.tsv#L246) | Lemma | Cartan of the bad part on the split block | F | C10 | [#755](https://github.com/jiajunma/unipotentrepn/issues/755) |
+| [C-6.12](entries.tsv#L247) | Lemma | Gluing triples gives an allowed parameter | F | C10 | [#756](https://github.com/jiajunma/unipotentrepn/issues/756) |
+| [C-6.13](entries.tsv#L248) | Proposition | Injectivity of parameter gluing and image at index two | H | C04,C10 | [#757](https://github.com/jiajunma/unipotentrepn/issues/757) |
 | [C-6.14](entries.tsv#L249) | Proposition | Coherent module injection preserving basis vectors | H | - | [#758](https://github.com/jiajunma/unipotentrepn/issues/758) |
 | [C-6.15](entries.tsv#L250) | Corollary | Induction or tensor decomposition of two coherent blocks | H | - | [#759](https://github.com/jiajunma/unipotentrepn/issues/759) |
 | [C-6.16](entries.tsv#L251) | Proposition | Unique specialized injection at a singular weight | H | - | [#760](https://github.com/jiajunma/unipotentrepn/issues/760) |
