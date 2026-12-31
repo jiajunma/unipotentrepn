@@ -1,0 +1,88 @@
+{
+  "id": "ACSQ4",
+  "kind": "statement",
+  "source": "Scalar image, (RI9)–(RI10)",
+  "statement": "In B,D and C* all preferred weights have (RI9). Each image contains exactly the allowed preferred lines with the stated positive and negative counts. The upper sums exhaust both series for B,D. Equation (RI10) partitions the C* types between the upper and reciprocal lower images.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ3",
+    "ScalarPreferredTest"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $h=1$ for symmetric $X$ and $h=2$ for\nalternating $X$. Set $t=l/h$. Write $D_i$\nfor the determinant or Pfaffian of the leading\n$hi$ square and $D_0=1$. On the nonempty open\nset with all $D_i\\ne0$, upper unitriangular\ncongruence reduces $X$ to successive blocks\n$$\n             z_i\\quad\\text{or}\\quad\n             \\begin{pmatrix}0&z_i\\\\-z_i&0\\end{pmatrix},\n                 \\qquad z_i=D_i/D_{i-1}.\n$$\nIndeed subtract combinations of the first block\nof columns from all later ones and perform the\nsame row operations to clear its pairings, then\nrepeat. A preferred vector divided by the\nreference inverse vacuum is thus determined by\nits values there. On the blocks the diagonal\ntorus scales the $z_i$ independently, by a square\nin the first case and by a product of two\ncoordinates in the second. A weight vector has\nto restrict to one Laurent monomial. It follows\nthat each weight has at most one preferred vector\nup to scalars. With the \\emph{current} signature\nas reference its expression and weights are\n$$\n \\begin{array}{rl}\n  f(k)&=\\zeta_S(k)^{-1}\\displaystyle\\prod_{i=1}^t z_i^{m_i},\n           \\qquad m_1\\ge\\cdots\\ge m_t,\\quad m_i\\in\\mathbf Z,\\\\\n  B,D:&\\lambda_i=\\alpha+2m_i,\\\\\n  C^*:&\\lambda_i=\\alpha+m_i\\quad\n                              \\text{on both slots of pair }i .\n \\end{array}                                                    \\tag{RI9}\n$$\nHere and below a nonzero constant is immaterial.\nTo verify monotonicity, vary just two adjacent\nblocks, keeping the others normalized. For a\nsymmetric form take the two by two matrix\nwith rows $(w,1),(1,0)$. For an alternating\nform take the four by four matrix\n$$\n               \\begin{pmatrix}wJ&I_2\\\\-I_2&0\\end{pmatrix},\n             \\qquad J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}.\n$$\nThe first pivot is $w$, and the product of\nthe two pivots is a nonzero constant. There is\nno pole at $w=0$ since the whole matrix is\ninvertible there. This forces $m_i\\ge m_{i+1}$.\nThe weight formula uses the left action on\nsections, so the inverse vacuum in the function\ncontributes $+\\alpha$ to the weight.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If the number of positive $m_i$ is at most\n$u/h$ and the number of negative ones at most\n$v/h$, this preferred vector is in the image\nof (RI5). Indeed the positive part of the\nmonomial is a product of nonnegative powers\nof leading $D_i$ of size at most $u$, by\nsuccessive differences. The negative part is\na product of determinants or Pfaffians of\ntrailing blocks of $X^{-1}$ of size at most\n$v$. On the normalized blocks these give,\nup to fixed signs, the inverse products of the\nlast pivots. They are unchanged by upper\nunitriangular congruence on $X$, since the\ninverse transforms by the inverse matrices in\nthe opposite order. The identities thus hold\non the whole pivot open set, which is dense\nby the nonvanishing polynomial test. Now use\nthe block polynomials obtained from (RI8).",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $B,D$ fix either one of the two series.\nThe signatures mapping into it have $u$ in\none parity class between zero and $N$, and\n$\\alpha=u-N/2$. Read the same $\\lambda_i$\nin (RI9) with each such reference. Choose the\nleast available $u$ with\n$\\lambda_{u+1}\\le u-N/2$, treating a slot\nbeyond $l$ as $-\\infty$. A choice exists\nsince the last $u$ is at least $N-1=l$.\nThere are at most $u$ positive residual exponents.\nIf $u\\ge2$ the failure for $u-2$ implies\n$$\n     \\lambda_{u-1}>\\alpha-2,\\qquad\n     \\lambda_{u-1}\\ge\\alpha ,\n$$\nthe last by the parity in (RI9). Consequently\nat most $l-u+1=N-u=v$ residual exponents are\nnegative. This is automatic for $u=0,1$.\nThus every preferred vector occurs, on both\nseries separately. This proves the first case\nof (RI2), including $l=1$.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $C^*$ put $a=u/2,\\ b=v/2$. With $a+b=r$\nthe shift is $a-b=2a-r$. With $a+b=r-1$ it is\n$2a-r+1$. The compact functions in the two\nseries with exponents $1/2,-1/2$ are on the\nsame quotient and carry identical compact\nactions. For any weakly decreasing integral\nlist of paired weights compare\n$$\n                      \\lambda_i\\quad\\text{with}\\quad\n                   2i-r-1,\\qquad 1\\le i\\le r .               \\tag{RI10}\n$$\nThe right side strictly increases. If no equality\noccurs, let $a$ be the number of strictly greater\nentries on the left. Then\n$\\lambda_a\\ge 2a-r\\ge\\lambda_{a+1}$,\nomitting the endpoint inequalities that have\nno index. Hence the positive and negative\nresidual counts are bounded by $a,r-a$ for\nthe upper signature with these two half sizes.\nIf equality occurs at $i=a+1$, the counts\nrelative to $2a-r+1$ are bounded by $a,r-1-a$.\nThe lower signature with these half sizes\ngives the preferred vector. In this case its\nreciprocal scalar series is used only on the\nsame compact quotient.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is also necessity of the count bounds.\nIt proves disjointness of the two lists, which\nis useful in transposing the lower images.\nAny preferred vector in an image lifts to a\npreferred vector of the same weight in a finite\nspace of polynomials in the creation operators.\nIndeed take the compact span of one preimage,\nthen split off the kernel by compact averaging.\nAfter removing the vacuum, view these polynomials\nas functions on\n$$\n            (E^\\vee\\otimes F_1^\\vee)\n                          \\oplus(E\\otimes F_2^\\vee).\n$$\nWrite the arguments as matrices $A,B$ with\n$l$ rows and $u,v$ columns respectively. Upper\nunitriangular invariance says that their\nsimultaneous change to $(g^t A,g^{-1}B)$ leaves\nthe function fixed. If $u<l$, the first $u$\nrows of $A$ are generically independent. By\nadding them to later rows set all later rows\nof $A$ to zero. A nonzero polynomial therefore\nhas nonzero restriction to this slice. On the\nslice the torus weights in slots after $u$\nare nonpositive since only entries of $B$ are\nleft in those rows. Separately clear the first\n$l-v$ rows of $B$ by the last $v$ when $v<l$,\nwithout constraining $A$. This gives nonnegative\nweights through slot $l-v$. Width zero needs no\nclearing. These are exactly the asserted bounds\non positive and negative slots, with each weight\nrepeated twice for alternating forms.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular an upper image in $C^*$ requires\n$\\lambda_a\\ge 2a-r\\ge\\lambda_{a+1}$,\nand thus strict crossing in (RI10). A lower\nimage requires equality at slot $a+1$ since its\nresidual weight there is both nonpositive and\nnonnegative. As compact modules the sum of\nupper images and the sum of lower images are\northogonal for compact Haar measure. Otherwise\nbetween two of these spaces there would be\na nonzero compact intertwining projection,\nand isomorphic simple factors would have\npreferred vectors of the same weight. The\nspanning test above gives their orthogonal\nsum equal to the whole compact-finite space.\nAt $r=1$ the lower list consists of the single\nweight zero and the source has size zero.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

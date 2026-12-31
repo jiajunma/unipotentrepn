@@ -1,0 +1,64 @@
+{
+  "id": "ACSQ5",
+  "kind": "statement",
+  "source": "Scalar image, product quotients",
+  "statement": "In the product models leading minors with decreasing nonnegative weights, with the optional determinant to fix central signs, give every preferred vector. The images span the compact-finite series.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ3",
+    "ScalarPreferredTest"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We prove the spanning assertion for $J$ using\nthe polynomials in $C$ obtained in (RI8).\nUse the paired basis from the elimination\nargument, with an extra middle vector for the\nodd orthogonal group. First use the determinant\none subgroup. The extra central matrix $-1$\nin odd orthogonal type takes one component\nto the other. Decompose functions into its\ntwo eigenspaces, so that each is determined\nby the restriction to determinant one.\n\nLet $f$ be a preferred vector on that component,\ninvariant under lower triangular unipotents on\nthe left and upper triangular unipotents on the\nright. For nonzero leading pivots, ordinary\nelimination gives a unique decomposition\n$$\n C=L\\,\\operatorname{diag}(t_1,\\ldots,t_r,(1),\n                          t_r^{-1},\\ldots,t_1^{-1})\\,U ,\n$$\nwith $L,U$ unitriangular in the indicated\ngroups. To check the isometry condition, first\nfactor with no isometry requirement. The\nautomorphism $C\\mapsto (C^*)^{-1}$ with $*$\nthe bilinear adjoint preserves each of the\nlower, diagonal and upper factors as a class,\nby the antidiagonal form. Uniqueness forces\nthe three factors to be fixed individually.\nIn the odd case determinant one gives the\nmiddle entry.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The restriction of $f$ therefore equals a scalar\ntimes $\\prod_i t_i^{m_i}$ for integers $m_i$,\nby the diagonal action on the right. Equality\non this open set determines the function on\nthe compact connected component. Indeed the\npivots are nonzero at the identity and their\nzero sets have empty interior there by real\nanalytic continuation. Connectedness of the\nspecial orthogonal and compact symplectic\ngroups follows by successively moving the first\nunit vector and then its perpendicular frame,\nfixing the orientation on the last real line\nand moving quaternionic mates together. The\nregular identities used to test the monomial\nalso hold on complex isometries by the density\nargument above.\n\nFor $i<r$ vary an $\\mathrm{SL}_2$ block on\nslots $i,i+1$ and take the inverse transpose\nin the matched dual bases. The block\n$$\n                    \\begin{pmatrix}w&-1\\\\1&0\\end{pmatrix}\n$$\nhas first pivot $w$ and determinant one. Its\nvalues for $w\\ne0$ force $m_i\\ge m_{i+1}$ by\nregularity at zero. For the last slot in\nsymplectic type take the same block on the last\nsymplectic plane to get $m_r\\ge0$. In odd\northogonal type take its symmetric square on\nthe three middle vectors. This preserves the\ndiscriminant form $b^2-4ac$ of a binary quadratic,\nwhich in the basis of the two square terms\nwith the mixed term between them is a split\nantidiagonal form. Rescale that basis to the\ngiven one. The first pivot is now $w^2$.\nThus $2m_r\\ge0$ in this case as well.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Writing $m_{r+1}=0$, the preferred vector is\ntherefore a product of powers $m_i-m_{i+1}$\nof the leading $i$ by $i$ minors of $C$, up to\na constant. This uses only the first $r$ rows\nin the complex bases, as allowed in (RI8).\nOn the odd orthogonal group this product is\nan eigenfunction of $C\\mapsto -C$. Multiply\nby $\\det C$ if the extension to the other\ncomponent needs the opposite sign. This is\nexactly the second map in (RI5) on that group.\nThe resulting images contain every preferred\nvector on the product quotients. This gives the assertion on all product quotients.",
+      "uses": [
+        "ACSQ3",
+        "ScalarPreferredTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

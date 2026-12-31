@@ -1,0 +1,59 @@
+{
+  "id": "ACSQ6",
+  "kind": "statement",
+  "source": "Scalar image, (RI11)",
+  "statement": "Let $D$ be the sum of scalar series on compact\ntypes in (RB3). Write $W$ for the sum of images\nin $D$ of the following maps $j_S$ constructed\nbelow, using all signatures in a row. For $C,M$\nuse both $Q_S$ and $Q_S\\otimes\\det_R$.\nOne has\n$$\n\\begin{split}\n &j_S:Q_S\\longrightarrow D,\\qquad\n       W=D\\quad(s\\ne C^*),\\\\\n &s=C^*:\\quad\n   \\bigoplus_{S_-}(P_{S_-})_{(\\mathfrak s_-,K_{S_-})}\n                      \\longrightarrow D/W\\longrightarrow0 .\n\\end{split}                                                     \\tag{RI2}\n$$\nThe first line includes the map on the extra\ntwisted copy. All arrows are maps for the pair\nof $R$. Each $j_S$ is given on the original\nwaves by a continuous equivariant map to smooth\nsections. On compact types we have the positive\ndefinite scalar Haar pairing on $Q_S$, and each\ncompact-finite functional pulled back by $j_S$ is given\nby this pairing with a polynomial wave.\nWe prove these facts also for the lower sources\nin the reciprocal series. This formulation\nretains the maps needed under the two integrals\nin (RB15).",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ2",
+    "ACSQ4",
+    "ACSQ5"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "It remains to obtain the arrow from the smaller\npolynomial spaces in (RI2). For $C^*$ denote\nthe reciprocal series by $D'$, and let\n$j_-:\\bigoplus Q_{S_-}\\to D'$ be the sum of the\nlower evaluation maps. On the two compact\npictures the integral\n$$\n         (F,H)_K=\\int_{K_R}F(k)\\overline{H(k)}\\,dk\n$$\nfor $F\\in D,H\\in D'$ is invariant for the pair.\nIndeed the two powers\nof the positive determinant cancel and the half\nmoduli give the density on the flag. Define the\nmap $T:D\\to\\bigoplus Q_{S_-}$ by\n$$\n       B_-(TF,q)=(F,j_- q)_K,\\qquad\n                     B_-=\\bigoplus_{S_-} B_{S_-}.           \\tag{RI11}\n$$\nFor each $F$ the right side only sees finitely\nmany compact types. The representation by the\npositive scalar Haar form was proved after\n(RI7), so this gives a unique $TF$. Compact\ncovariance is immediate. For a real Lie letter\n$A$, differentiating the pairing gives\n$$\n   B_-(T(AF),q)=-(F,j_-(Aq))_K\n                 =-B_-(TF,Aq)=B_-(A(TF),q).\n$$\nThis proves Lie covariance. By (RI10) and\ndisjointness, $\\ker T=W$ on the nose. Indeed\nthe lower images are the compact orthogonal\ncomplement of the upper ones. Consequently $T$\nidentifies $D/W$ with a submodule of the positive\ndirect sum.",
+      "uses": [
+        "ACSQ2",
+        "ACSQ4",
+        "ACSQ5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally project orthogonally onto $\\operatorname{im}T$\nin each finite compact isotype. This is a map\nof pairs, since the perpendicular is stable\nunder all real Lie letters by skew adjointness\nand then under their complex span. Compose\nthe smaller polynomial quotient maps with this\nprojection and $T^{-1}$ on the image. This is\nthe required surjection in (RI2), including\nthe scalar line for $N=2$. \nIn particular the lower bound (RB2) can use\nthe scalar maps on this one split space, with\nno claim about closedness of images of a\ncompleted tensor product.",
+      "uses": [
+        "ACSQ2",
+        "ACSQ4",
+        "ACSQ5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

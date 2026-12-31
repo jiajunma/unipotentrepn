@@ -1,0 +1,77 @@
+{
+  "id": "ACSQ3",
+  "kind": "statement",
+  "source": "Scalar image, (RI8)",
+  "statement": "The generating identity (RI8) gives all block polynomials of the allowed widths, with the inverse vacuum or determinant as specified.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ2",
+    "ACV3",
+    "ACV4"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The evaluation on an arbitrary creation monomial\nis determined by a single nondegenerate symmetric\nbilinear form $b$ on the complex space $Y$ of\ncreation operators. In fact identify these operators\nin a positive orthonormal coordinate frame with\n$a_i^\\dagger=(t_i-\\partial_i)/\\sqrt2$, choosing\nthe coordinates of V3 up to an invertible linear\nchange. For the standard vacuum $\\phi_0$ we have\nthe formal series identity\n$$\n \\frac{(\\exp a^\\dagger(y)\\phi_0)(t)}{\\phi_0(t)}\n       =\\exp(\\sqrt2\\,t\\cdot y-y\\cdot y/2).\n$$\nDifferentiation in each $y_i$ verifies the creation\nequation and the constant coefficient is one.\nThus at zero the quadratic form is $b(y,y)=-y\\cdot y$.\nCovariance gives\n$$\n \\frac{j_S(\\exp a^\\dagger(y)\\phi_0)(k)}{\\phi_0(0)}\n      =\\zeta_S(k)^{-1}\n               \\exp\\big(b(k^{-1}y,k^{-1}y)/2\\big) .           \\tag{RI8}\n$$\nUse the vacuum character of the relevant row,\nwith no twist in this formula. Coefficients are\nthe images of actual polynomial vectors. The\nbilinear form $b$ is invariant under $H$ and the\ncompact source. Indeed both act on positions by\northogonal changes, with the same scalar on the\nvacuum and on evaluation at zero. Cancelling\nthat scalar in (RI8) proves the assertion.",
+      "uses": [
+        "ACSQ2",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the two unitary compact rows V4 gives\n$$\n            Y=(E\\otimes F_1)\\oplus(E^\\vee\\otimes F_2)\n$$\nwhere $F_1,F_2$ are the duals of the negative\nand positive source grading spaces of dimensions\n$u,v$. They carry symmetric forms in $B,D$ and\nalternating forms in $C^*$. The same respective\nsymmetries hold for the invariant form $B_0$ of\n$H$ on $E$. The two compact source factors act\nindependently so the cross term vanishes, by\nchanging one sign. On each nonempty part $b$\nis a nonzero multiple of the tensor product of\nthe two forms, using $B_0^{-1}$ on $E^\\vee$.\nFor the orthogonal assertion commute a matrix\nwith all coordinate signs and permutations.\nFor the compact symplectic assertion use the\nindependent diagonal circles in paired frames,\nthe swaps within pairs up to sign and permutations\nof the pairs. In either case the commuting\nmatrices are scalar. After identifying duals\nby the forms, applying this fact in each factor\ngives the assertion for the tensor product.\nNondegeneracy makes the multiples nonzero.\nThis includes an orthogonal line.",
+      "uses": [
+        "ACSQ2",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently after the vacuum factor the functions\nin (RI8) use the matrices\n$$\n      X=(k^{-1})^t B_0 k^{-1},\\qquad X^{-1}.\n$$\nOn the first part the exponent is a nonzero\nmultiple of the contraction of $X$ with a form\n$Z B_1 Z^t$, with arbitrary $l$ by $u$ matrix\n$Z$ and fixed form $B_1$ in $F_1$. On the second\npart use $X^{-1}$ and width $v$. All forms of\nthe same symmetry on the first $u$ coordinates,\npadded by zeros, occur in the first contraction,\ntaking at most $l$ coordinates. Indeed split a\nform into its radical and nonsingular part, and\nembed the latter by orthonormal or symplectic\nframes. Use the last $v$ coordinates for the\nsecond contraction. It follows that the image\ncontains the vacuum factor times \\emph{every}\nproduct of polynomials on these two principal\nblocks. To see this, scale $y$ separately on the\ntwo summands in (RI8). The coefficients give the\nproducts of the two arbitrary powers of such\nlinear forms. Polarizing those powers spans all\npolynomials on the indicated blocks. For width\nzero only constants are needed.",
+      "uses": [
+        "ACSQ2",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the product rows put $J={\\rm O}(2r+1)$ or\n$\\mathrm{Sp}(r)$ as appropriate and let $E_1,E_2$\nbe its two defining spaces. Now\n$$\n               Y=(E_1\\otimes F)\\oplus(E_2\\otimes F^\\vee)\n$$\nwith $\\dim F=r$ and the source compact group\nacting through $\\mathrm{U}(r)$. This follows\nagain by taking the dual of the two Hom blocks\nin V4, identifying the $E_i$ with their duals.\nThe central circle forces $b$ to pair just the\ntwo different summands. On restriction to the\ndiagonal $J$ it is the product of the invariant\nform with the evaluation on $F$, up to a\nnonzero scalar, by the commuting matrix check.\nIdentify the flag with $C=k_1 k_2^{-1}\\in J$.\nFor instance the cross coefficient on two frame\nvectors is\n$$\n    B_0(k_1^{-1}x,k_2^{-1}y)=B_0(x,Cy).\n$$\nThe matrices contracting with $C$ now run over\nall matrices of rank at most $r$, by factoring\nthrough $F$. Polarization in (RI8) thus gives\nevery polynomial in any fixed $r$ rows of $C$,\nin any chosen complex bases. In $C,M$ the twisted\nimage gives these same functions times $\\det C$.",
+      "uses": [
+        "ACSQ2",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

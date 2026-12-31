@@ -1,0 +1,86 @@
+{
+  "id": "ScalarUnitarySymbol",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/scalar.md §S3",
+  "statement": "In the unitary compact rows the upper symbol for the scalar lift has at most one preferred line per weight and the exact allowed list of (RI9). It is generated from the vacuum by target coordinates.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ScalarMomentEquations",
+    "ACSQ4",
+    "ScalarPreferredTest",
+    "ACV4"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/scalar.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/lifts/scalar.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the unitary compact rows choose matrices of the two source\nforms in column coordinates so the invariant Gram matrices are\n$$\n                 X=A J_- A^t,\\qquad Y=B J_+ B^t .\n$$\nThe relevant form or its inverse is used according to the\ncolumn action. They have the symmetry in (RI9). Multiplication\nby their independent entries, up to invertible linear choices\nand a nonzero scalar, is precisely the target symbol action\nby the same block multiplication as S2. They satisfy $XY=0$.\nTheir transformed values are $g^t Xg,g^{-1}Yg^{-t}$. On each\ngeneric rank locus of S2 the two Gram matrices have the full\nrespective ranks $i,j$ of $A,B$ on a dense open. Indeed take\nnondegenerate rows supported in the first $i$ and last $j$\nslots with standard Gram blocks. For alternating forms $i,j$\nare even. On this open each Gram matrix determines the matrix of\nrows up to the column isometry group. Its kernel is precisely\nthe space of relations on the rows, so the specified matching\nof rows defines an isometry of nondegenerate spans. Extend by\nan isometry on their orthogonal complements. Reflections are\nincluded.",
+      "uses": [
+        "ScalarMomentEquations",
+        "ACSQ4",
+        "ScalarPreferredTest",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use upper unitriangular congruence on the nonempty open with\nall the first $i/h$ block pivots of $X$ nonzero, in the\nnotation $h=1,2$ of (RI9). The result is a block diagonal\nmatrix with these nonzero pivots followed by zeros, by rank.\nThe first $i$ rows and columns of $Y$ must now vanish. The\nremaining upper unitriangular group preserves this $X$, and\nreduces $Y$ from the last slot inwards on the open with its\nlast $j/h$ pivots nonzero. These pivot conditions are\nsimultaneously possible by the standard Gram blocks above.\nThe last pivot tests on $Y$ are unchanged by the first\nunitriangular substitutions. The resulting diagonal slice\ndetermines every preferred invariant polynomial on the\ncomponent by S2.",
+      "uses": [
+        "ScalarMomentEquations",
+        "ACSQ4",
+        "ScalarPreferredTest",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "More explicitly, remove the vacuum character. Represent these\nblocks by scaling **rows** of the standard frames independently.\nThe restriction of a torus weight polynomial is one monomial\nin those scalars. It is polynomial even at zero. In a symmetric\nslot its exponent is even since changing the sign preserves\nthe Gram matrix. In an alternating pair the two exponents\nare equal by reciprocal scaling. The slots in $Y$ have the\nnegative weight convention. Slots between the two lists have\nweight zero. The residual weight is dominant. Indeed for\nadjacent slots write $E,F,H$ for the standard raising, lowering\nand difference matrices. On an $E$-killed vector of difference\nweight $b$, the equality\n$EF^k w=k(b-k+1)F^{k-1}w$ at the first zero gives $b=k-1$.\nSuch a zero exists in the finite compact span. This proves\nexactly the shape of (RI9), with at most $u/h$ positive and\n$v/h$ negative exponents.\n\nWhen there are two components, a preferred polynomial nonzero\non both has zero residual weight at position $u$. On their\nrespective slices set the row at this position to zero, in\n$A$ on the first and in $B$ on the second. They give the same\npair of standard frames with that slot absent. The exponent is\nzero on both, so the value identifies the two constants. In\nfact whenever the weight permits both slices the value there\ndetermines the polynomial even if its restriction to a\ncomponent was zero. When it permits just one slice that one\nconstant suffices. Reducedness therefore bounds the preferred\nspace by one in all cases.",
+      "uses": [
+        "ScalarMomentEquations",
+        "ACSQ4",
+        "ScalarPreferredTest",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely, for the allowed exponents the product of leading\nminors or Pfaffians of $X$ and trailing ones of $Y$, with the\ndifferences of exponents in the positive and negative lists,\nis nonzero on a compatible diagonal slice. To see existence\nof that slice when $l=u+v-1$, the two nonzero lists have\ndisjoint positions, so at least one uses strictly fewer\nthan the available slots of its width. The product is\npreferred by triangular invariance and has the required\nweight. In particular **every** preferred space of the upper\nsymbol is generated from the vacuum by target coordinates.",
+      "uses": [
+        "ScalarMomentEquations",
+        "ACSQ4",
+        "ScalarPreferredTest",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

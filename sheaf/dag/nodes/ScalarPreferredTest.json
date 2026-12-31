@@ -1,0 +1,75 @@
+{
+  "id": "ScalarPreferredTest",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_scalarimage.tex",
+  "statement": "On each compact quotient every compact-finite section is polynomial after its vacuum adjustment. To prove compact spanning it suffices to cover all indicated torus eigenvectors invariant under the chosen unipotents.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ3",
+    "ACV1"
+  ],
+  "bmsz": {
+    "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
+    "issue": 3,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_scalarimage.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We give the spanning checks in detail. On the\nunitary compact quotient divide the section by\na fixed inverse vacuum character with the required\nrestriction to $H$. The result is an ordinary\nfunction of $X$, since equality of $X$ for two\nframes gives exactly a right change by $H$.\nUse the trivial character as this reference\nfor $C^*$, also at lower size. The inverse\ncharacter for any other signature of the same\nseries differs from the reference by a function\nof $X$. In $B,D$ this is a power of $\\det X$\nup to a constant, since the exponent difference\nis even. In $C^*$ it is a power of the Pfaffian\nsince $\\operatorname{Pf} X=\\operatorname{Pf} B_0\n\\det(k)^{-1}$. This follows from the top exterior\npower of the form, which also fixes the sign.\nThe product models already have scalar functions\nof $C$.",
+      "uses": [
+        "ACSQ3",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every compact-finite function in these models is\npolynomial in $X,X^{-1}$, or in the entries of\n$C$. In the first model the entries separate\npoints and their conjugates are entries of the\ninverse up to transpose, using a unitary $B_0$.\nIn the second the inverse is linear in entries\nby the isometry equation. Such polynomials are\nuniformly dense by the compact polynomial kernel\nargument of V1. In detail the embedded variables\nhave constant Euclidean norm. A sufficiently\nsmall $c>0$ gives a nonnegative kernel\n$(1-c\\|x-y\\|^2)^j$ with peak exactly on the\ndiagonal and normalization independent of $x$\nby compact transitivity. Integration after\nnormalizing approximates the identity uniformly,\nby comparing a small ball with the complement of\na larger one. These integral polynomials lie in\nfinite stable degree spaces. Each isotypic\nprojection therefore preserves polynomials.\nIts range on functions is finite dimensional,\nsince a copy of a fixed compact irreducible\nis determined by evaluation at the base frame\nand matrix coefficients. Project the uniform\napproximation to obtain the assertion.",
+      "uses": [
+        "ACSQ3",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We recall the small highest weight argument\nneeded here. Within any nonzero finite stable\nspace diagonalize the compact circles. Weights\nare integral by periodicity, with the fixed\nhalf shift if there is a covering root. Choose\na lexicographically greatest weight and a nonzero\nvector of that weight. The upper triangular\nroot operators raising the weight kill this\nvector. Indeed a strictly upper matrix unit has\nweight $e_i-e_j$ with $i<j$. For an isometry\ngroup take the paired basis in order\n$1,\\ldots,r,(0),\\bar r,\\ldots,\\bar1$ with\nopposite weights on mates and zero on the\noptional middle vector. The nonzero weights\nof the strictly upper triangular isometry Lie\nalgebra are again positive in that order, by\nthe paired matrix entries. For independent\nleft and right actions one can choose opposite\norders, using the lower triangular algebra on\nthe left and the upper on the right. Take the\nlexicographic maximum for this combined list\nof circles. A vector killed by these operators\nis fixed by the corresponding complex unipotent\ngroups. In fact differentiate the polynomial\naction and exponentiate. A triangular unipotent\nis the exponential of its finite logarithm,\nwhich lies in the isometry algebra in the\nisometry case since the adjoint takes the\nmatrix to its inverse.",
+      "uses": [
+        "ACSQ3",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For these computations all needed identities\nextend to complex matrices. In the first model\nthe action after removing the character is\n$$\n                     f(X)\\longmapsto f(g^tXg).\n$$\nIt extends from the compact group to\n$\\mathrm{GL}_l(\\mathbf C)$. The variable $X$\nthen runs through the open set of invertible\nforms of the given symmetry by change of basis.\nIn the second model extend each factor to the\ncomplex isometry group. Regular identities\nextend by compact density as in V1, or by\ndiagonalizing a positive polar factor and using\nfinite sums of exponentials on its path. For\nisometries the polar factors still preserve\nthe form by the adjoint equation, and the\ncompact group includes both determinants in\nthe orthogonal case. Thus the preferred weight\nvectors just chosen can be studied by ordinary\ntriangular elimination.\n\nIn using this argument to prove that a stable\nimage exhausts a compact-finite space, take\northogonal complements on each finite isotype\nfor compact Haar measure. If the complement\nis nonzero it contains one of the preferred\nvectors. It suffices to show that every such\nvector is already in the image. We will also\nuse the following multiplicity test. If the\nspace of preferred vectors of each fixed weight\nhas dimension at most one, two copies of an\nisomorphic simple compact module are impossible,\nsince an intertwiner carries a preferred vector\nto a preferred vector of the same weight.\nHere one only uses complete reducibility of\nfinite dimensional compact spaces by averaging\nan inner product.",
+      "uses": [
+        "ACSQ3",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
