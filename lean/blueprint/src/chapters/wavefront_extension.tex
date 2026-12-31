@@ -12452,3 +12452,14 @@ vacuum coordinate and its inverse.
   \leanok
   On a tensor product, a scalar from the base may be moved to the module factor. Hence an equation killing the original lattice also annihilates its scalar extension. Applying this to each element of a generating family proves annihilation by its span, without assuming that the scalar extension is flat.
 \end{proof}
+
+\begin{lemma}[Clearing powers in the scalar span]
+  \label{lem:levi_lattice_parameter_induction}
+  \lean{BMSZ.Theory.LeviExtension.Effective.lattice_parameter_add, BMSZ.Theory.LeviExtension.Effective.lattice_parameter_scalar, BMSZ.Theory.LeviExtension.Effective.lattice_parameter_induction}
+  \leanok
+  Suppose the $A$-action on $M$ is induced by $\gamma:A\to B$. If every $b\in B$ satisfies $b\gamma(t)^n=\gamma(a)$ for some $n$ and $a$, then each element in the $B$-span of a subset of an $A$-submodule has a power of $t$ carrying it into that submodule.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If two elements have denominators of degrees m and n, their sum is cleared by degree m+n. For the product of a vector with denominator of degree m by a scalar with denominator of degree n, take the same degree m+n. Move the powers to the scalar ring, commute the factors there and use the numerator to act on the cleared vector. Induction on the scalar span, starting with degree zero on the generators and zero, gives the assertion.
+\end{proof}

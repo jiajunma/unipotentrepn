@@ -2014,3 +2014,6 @@ import CombUnipotent.LeviExtension.ParameterCompleteProjection
 import CombUnipotent.LeviExtension.ParameterCompleteAction
 import CombUnipotent.LeviExtension.ParameterCompleteKernel
 import CombUnipotent.LeviExtension.ParameterCompleteEquation
+import CombUnipotent.LeviExtension.LatticeParameterAdd
+import CombUnipotent.LeviExtension.LatticeParameterScalar
+import CombUnipotent.LeviExtension.LatticeParameterInduction
