@@ -1618,3 +1618,6 @@ import CombUnipotent.LeviExtension.PencilBlockSpan
 import CombUnipotent.LeviExtension.PencilBlockDimension
 import CombUnipotent.LeviExtension.PencilBlockAmbient
 import CombUnipotent.LeviExtension.PencilBlockInverse
+import CombUnipotent.LeviExtension.PencilBlockDiagonal
+import CombUnipotent.LeviExtension.PencilBlockZero
+import CombUnipotent.LeviExtension.PencilBlockAction
