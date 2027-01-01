@@ -1,0 +1,89 @@
+{
+  "id": "CountingGluedSpecial",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/gluing.md §G2",
+  "statement": "The special type of this cell and the special maximal-ideal test at the actual wall both factor as in (G4) and (G5), including the even sign group on the good metaplectic block.",
+  "stmt_deps": [
+    "CountingPrimeSpace",
+    "CountingFamilyOfCell",
+    "KLVMarkedStandards"
+  ],
+  "proof_deps": [
+    "JosephIntegralCells",
+    "HeckeMultiplication",
+    "CountingProposition321",
+    "CountingGluedCell",
+    "CountingFamilyInclusion",
+    "CountingDoubleOrder",
+    "CountingProposition322",
+    "JosephFiniteBlocks",
+    "JosephTruncatedInduction",
+    "HeckeSignTruncation",
+    "CountingNeutralSimplification"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Use the relevance and dual-type choices at the start of Counting §9. The cell actions are for the integral reflection groups. The map is (6.26) on the first copy, specialized as in C-6.16.",
+    "issue": 778,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/gluing.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48",
+      "papers/BMSZ_JEMS_correction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=60"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/gluing.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We justify the family and special-type product rules used\nto read (G2). By L9 the right types of the double quotients\nmay be read inside the integral group algebra without\nchanging the cell order. For the product Coxeter group\nthe Hecke generators from different factors commute.\nThe standard basis and the bar operator tensor by the\nmultiplication rule. The tensor of two normalized\nKazhdan–Lusztig elements is bar invariant, triangular\nfor the product order, with lower coefficients divisible\nby $v$ in $\\mathbf Z[v]$. The subword condition is\ncomponentwise since the two alphabets commute. Thus\nuniqueness gives the tensor product basis. The formula\n(I) of H11\nthen gives the same product rule for the integral\n$c$ basis. Both lengths and longest elements have\nthe product formulas there.",
+      "uses": [
+        "JosephIntegralCells",
+        "HeckeMultiplication",
+        "CountingProposition321"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Applying the arrow argument to left and right generators\nshows that the double quotients tensor. Each ordinary\ntype occurs on the right in just one such quotient by\nC-3.20. The families are therefore exactly the products\nof the two families, since the simple modules of a\ntensor of two split semisimple algebras are precisely\nthe outer products of simples. The least symmetric\ndegrees add. In fact symmetric powers of the direct\nsum are the sums over all bidegrees, and additional\nfixed directions cannot lower the first occurrence.\nBy C-3.22 the unique type of least such degree in\neach family is its special member. Hence for any\ntwo types\n$$\n      \\operatorname{sp}(E_b\\boxtimes E_g)=\n      \\operatorname{sp}(E_b)\\boxtimes\\operatorname{sp}(E_g).\n                                                               \\tag{G3}\n$$\n\nChoose a constituent $E_i$ of $V(C_i)$, possible\nsince each quotient contains the class of its chosen\nbasis vector. The inclusion of C-4.14, proved in\nthe tensor argument, says that\n$\\operatorname{sp}(E_i)=\\sigma_{C_i}$. By (G2)\n$E_b\\boxtimes E_g$ occurs in $V(C)$. Applying\nthe same inclusion there and (G3) gives\n$$\n                      \\sigma_C=\\sigma_{C_b}\\boxtimes\n                                      \\sigma_{C_g}.             \\tag{G4}\n$$\nIn particular no occurrence of $\\sigma_{C_i}$ in\nthe corresponding cell representation has been assumed.",
+      "uses": [
+        "CountingGluedCell",
+        "CountingFamilyInclusion",
+        "CountingDoubleOrder",
+        "CountingProposition322",
+        "JosephFiniteBlocks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the maximal ideal test put\n$t=(j_P^H\\operatorname{sgn}_P)\\otimes\\operatorname{sgn}_H$\nand $s=\\operatorname{sp}(t)$, with $t_i,s_i$ defined in\nthe two factors. Sign on a parabolic first occurs as\nthe product of its positive roots, with multiplicity\none. Indeed a sign polynomial vanishes on every\nreflecting hyperplane and hence is divisible by the\nproduct of the distinct linear equations, which\ntransforms by sign by the simple reflection test.\nIn the two independent reflection spaces this polynomial\nfor $P$ is the product of the two polynomials for\n$P_i^\\lambda$. The span under $H$ is the tensor of\ntheir spans since the actions are independent and\nmultiplication in the disjoint variables is injective\non their tensor. By the first occurrence construction\nof truncated induction this gives the product rule\nfor $j$ here. Total sign factors, so (G3) implies\n$$\n             t=t_b\\boxtimes t_g,\\qquad s=s_b\\boxtimes s_g.\n                                                               \\tag{G5}\n$$\nAll these formulas hold on a trivial factor with\nconstant polynomial one. In these classical integral\nsystems the simplification $t=s$ is available. Using\n$s$ throughout keeps the corrected C-5.5 test unchanged.",
+      "uses": [
+        "CountingGluedCell",
+        "JosephTruncatedInduction",
+        "HeckeSignTruncation",
+        "CountingNeutralSimplification",
+        "CountingProposition322"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
