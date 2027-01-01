@@ -432,6 +432,8 @@ For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective
 
 [H1–H7](klv/weights.md) prove the [projective signs](../../../sheaf/dag/nodes/KLVProjectiveSigns.json), [compact weight bounds](../../../sheaf/dag/nodes/KLVCompactWeights.json) and [restriction identity](../../../sheaf/dag/nodes/KLVProjectiveImage.json) used on the fibres. They include the support and product maps and [refined intersection](../../../sheaf/dag/nodes/KLVDiagonal.json) over a singular base.
 
+[P1–P8](klv/splitting.md) prove [projective splitting](../../../sheaf/dag/nodes/KLVDecomposition.json) for the covers. The universal hyperplane gives the [relative powers](../../../sheaf/dag/nodes/KLVRelativePower.json), the rescaled filtration gives the [two primitive signs](../../../sheaf/dag/nodes/KLVDoublePrimitive.json), and [(K4)](klv/weights.md#h7-a-restriction-identity) gives the [point summands](../../../sheaf/dag/nodes/KLVPointSplitting.json).
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

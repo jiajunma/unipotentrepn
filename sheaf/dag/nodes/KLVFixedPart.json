@@ -1,0 +1,66 @@
+{
+  "id": "KLVFixedPart",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/splitting.md §P7",
+  "statement": "In a smooth projective family over a smooth connected quasi-projective base, the cohomology local systems in characteristic zero over the rationals or complexes are semisimple. Invariants on each tensor power of a cohomology group are Hodge substructures.",
+  "stmt_deps": [
+    "KLVProjectiveMap"
+  ],
+  "proof_deps": [
+    "KLVProjectiveImage",
+    "KLVProjectiveSigns",
+    "KLVLayerSplitting",
+    "KLVDescent",
+    "KLVCompactWeights"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/splitting.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/splitting.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $b:T\\to S$ be a smooth projective map over a smooth\nconnected quasi-projective base, and $V=H^k(T_s,\\mathbf Q)$.\nThe action by continuation around loops on $V$ is semisimple.\nHere are the details, including the fixed-subspace argument.\nOver a small coordinate ball the map is smoothly trivial\nby lifting the radial paths with a horizontal complement\nto the tangent of the fibres. Properness over the closed\nsmall ball permits the ordinary differential equations to\nbe solved for their entire intervals. The cohomology sheaves\nare thus local systems. The fibrewise ample class gives\nthe opposite power isomorphisms of H2 in ordinary degrees\ncentered at the relative dimension. Hence T6 for the\nordinary truncations gives\n$$\n H^k(T)\\ \\longrightarrow\\ H^0(S,R^k b_*\\mathbf Q)\n                          =V^{\\pi_1(S,s)}\n$$\nsurjective. This is evaluation of the global class on\nthe fibres, since all summands of positive base degree\nrestrict trivially at a point. Work componentwise for\ndifferent relative dimensions. By H7 the image at $s$\nis a Hodge substructure. Here it suffices that $T$ is\nsmooth, using the first assertion of H7. Apply the same\nargument to every fibre power over $S$ and use the\nKünneth decomposition by degrees, which respects types\nand monodromy, to get the same conclusion on tensor powers\nof $V$.",
+      "uses": [
+        "KLVProjectiveImage",
+        "KLVProjectiveSigns",
+        "KLVLayerSplitting",
+        "KLVDescent",
+        "KLVCompactWeights"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $W$ be any rational invariant subspace of dimension\n$h>0$, and $w$ the top wedge of a lattice basis there.\nThere is an invariant full lattice in $V$ from integral\ncohomology modulo torsion, finite by the finite convex\ncover in H4. Its intersection with $W$ is full, so each\nmonodromy acts on $w$ by $\\pm1$. Thus $w\\otimes w$\nis invariant in the tensor power of degree $2h$ via\nantisymmetrization. The operator $J$ acting by $i^{p-q}$\non each type is real, and $J^{\\otimes 2h}$ preserves\nthe invariants by the preceding Hodge-subspace calculation.\nConsequently $(Jw)\\otimes(Jw)$ is invariant as well, where\n$J$ on a wedge denotes its exterior power. Its line\ndetermines $JW_{\\mathbf R}$ by wedge annihilation.\nThis real subspace is invariant. The polarization on the\nwhole fibre given by H2 is monodromy invariant, since\ntransport preserves the ample class, cup product and\norientation. With the sign convention for that polarization\nthe pairing between $W_{\\mathbf R}$ and $JW_{\\mathbf R}$\nis perfect by positivity. Thus the perpendicular of\n$JW_{\\mathbf R}$ for it is an invariant complement to\n$W_{\\mathbf R}$. Existence of an equivariant retraction\nonto $W$ is a system of rational linear equations. Only\nfinitely many independent equations occur, so a real\nsolution implies a rational one. This proves complete\nreducibility. The same statement holds over $\\mathbf C$.\nFor example take the finite dimensional rational algebra\nspanned by the monodromy. It embeds as a left module\nin a sum of copies of $V$ by evaluation on a basis. A\nsubmodule in a finite sum of simples has a complementary\nsum of simple summands by adjoining independent summands\nuntil none remains. Thus the left regular module is\nsemisimple, and its endomorphisms, the opposite algebra,\nare a product of matrices over division rings by the\nkernel and image test on simples. The regular trace pairing is\nnondegenerate on each simple matrix block over a division\nalgebra in characteristic zero. A nonzero entry can be\nmultiplied back to a diagonal matrix unit for this test.\nThe trace form stays nondegenerate after extension, so\na nilpotent radical there is impossible. Indeed the common\nannihilator of the simple modules lowers any composition\nseries of the regular module, hence is nilpotent and pairs\nto zero with the whole algebra. If this annihilator is\nzero, evaluation on finitely many vectors of simple modules\nembeds the regular module into their sum, and all finite\nmodules are semisimple as quotients of finite free modules.",
+      "uses": [
+        "KLVProjectiveImage",
+        "KLVProjectiveSigns",
+        "KLVLayerSplitting",
+        "KLVDescent",
+        "KLVCompactWeights"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

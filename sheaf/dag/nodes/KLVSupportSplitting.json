@@ -1,0 +1,63 @@
+{
+  "id": "KLVSupportSplitting",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/splitting.md §P6",
+  "statement": "With the point conclusion also on smaller general cuts, P₀ is a direct sum of middle extensions from the supports. The local systems here have not yet been split.",
+  "stmt_deps": [
+    "KLVProjectiveMap"
+  ],
+  "proof_deps": [
+    "KLVPointSplitting",
+    "KLVWeakLefschetz",
+    "KLVHeart",
+    "KLVConstructible"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/splitting.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/splitting.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For each smooth piece $S$ of dimension $s$ adapted to the\nstalk and costalk cohomologies of $P_0$, make it closed\nby removing its boundary temporarily. The corresponding\nmap of local systems\n$$\n \\mathcal H^{-s}(i_S^!P_0)\\longrightarrow\n                   \\mathcal H^{-s}(i_S^*P_0)\n$$\nis an isomorphism. To check it take $s$ successive general\nhyperplanes of the original projective base. They meet\nthe piece transversely at points and one can test every\nconnected piece in this way by T3. Take the cuts also\ngeneral for the complementary triangles of T2, extended\nto the projective closures. This identifies the restriction\nof both sides with the point tests of the shifted pullback.\nIn detail, ordinary restriction commutes with restriction\nto the piece, and with the ordinary extension from its\ncomplement by the crossing calculation in T2 applied\nto that extension. The latter assertion for a general\nopen and a constructible input follows by resolving the\ninput in triangles by ordinary images of local systems from\nits strata. Use the second open and closed triangle of T2\nand decrease the dimension of the complement. Composition\nof ordinary images then reduces to T2. Take the fibre of\nrestriction to that complementary extension for the costalk\nassertion. The shift is $[-s]$ throughout. By T5 the sliced\nlayer is the zeroth layer of the projective map with\nsmooth sliced source. P5 applies there. For $s=0$ it\napplies directly.",
+      "uses": [
+        "KLVPointSplitting",
+        "KLVWeakLefschetz",
+        "KLVHeart",
+        "KLVConstructible"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On an open union of strata add one closed stratum at a\ntime to the already treated larger-dimensional part.\nThe indicated largest subobject and quotient there\nare the same, so that the term on the newly added\nstratum splits off. The rest is the middle extension\nof the old restriction by T4. Since middle extension\ncommutes with direct sums, the result on the whole\nspace is a sum of middle extensions of local systems.\nAt this stage the local systems on supports need not\nyet have been split into irreducibles.",
+      "uses": [
+        "KLVPointSplitting",
+        "KLVWeakLefschetz",
+        "KLVHeart",
+        "KLVConstructible"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
