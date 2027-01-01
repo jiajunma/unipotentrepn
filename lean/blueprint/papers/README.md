@@ -37,6 +37,8 @@ and [sign on constituents](joseph/constituents.md) give the corresponding
 multiplicities and the order on right types.
 [Transport](joseph/transport.md) and [resolution labels](joseph/labels.md)
 identify the full regular families across matched Coxeter systems.
+[Regular support](joseph/support.md) identifies the unique double
+cell of each irreducible right type and its full multiplicity.
 The [comparison with projectives](joseph/lefschetz.md)
 and the application to the integral Weyl group in C-3.21 remain open.
 
@@ -44,8 +46,9 @@ and the application to the integral Weyl group in C-3.21 remain open.
 
 The [augmentation calculation](ac/augmentation.md) characterizes
 membership at the augmentation ideal for the full compact action.
-The scalar-character result assumes that the image commutes.
-Classification on the sector quotient and unitarity are separate steps.
+When the compact image commutes on each member, the
+[character lines](ac/good-pairs.md) classify the sector quotient.
+Identifying the paper ideal and proving unitarity are separate steps.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.
 

@@ -2444,6 +2444,38 @@ the hypotheses of the individual declarations.
 | K853C | a329822725 | 24 | 31 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4939451, record check 4939547. |
 | K854A | 0a26bc8cc7 | 33 | 33 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940150, record check 4940650. |
 | K854B | 0a26bc8cc7 | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940149, record check 4940650. |
+| K855A | 4f65fc10d2 | 50 | 54 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940749, record check 4940853. |
+| K855B | 4f65fc10d2 | 32 | 32 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940756, record check 4940853. |
+
+K855A and K855B cover [regular support](joseph/support.md) and
+[augmentation lines](ac/good-pairs.md) at
+`4f65fc10d256b51c1326c8e8a346932e2ada32f5` for [#862](https://github.com/jiajunma/unipotentrepn/issues/862)
+and [#852](https://github.com/jiajunma/unipotentrepn/issues/852).
+Job 4940628 passed the root build, strict coverage, the audit of
+164,306 declarations in 17,393 modules, Reader with 66,434 distinct names
+in 750 chapters and the downstream test. Job 4940845 compared the
+frozen inputs with the integrated sources. All 86 targets passed
+fresh replay with only the allowed axioms. The ledger records
+type hashes without separate statement specifications.
+
+SHEAF checked the first group in 4939842 and both groups in
+4940145. Slurm lost submission replies in 4940029 and 4940075.
+The successor controllers adopted the pending requests, including
+the original jobs 4940068 and 4940132. Jobs 4940020, 4940692
+and 4940697 checked the selected dependencies, submission history,
+Kimi receipts and axiom lists. Job 4940745 matched all 79 Kimi
+proof bodies. Four line proofs used a reviewed local transparency
+attribute and the original delivery after four attempts.
+Kimi wrote 49 ordinary statements. Codex supplied the other
+30 key statements and seven definitions.
+
+For a finite group each irreducible right type occurs on just one
+regular double cell, with its full dimension as multiplicity.
+Its special member and identification in the ambient group are
+further steps. At the augmentation ideal the line classification
+on the sector quotient requires commuting compact image for
+each member. Identification of the paper ideal, characters in
+specific groups and positive forms remain separate.
 
 K854A and K854B cover [the Coxeter identification](joseph/transport.md)
 and [the bijection on all resolution labels](joseph/labels.md) at
