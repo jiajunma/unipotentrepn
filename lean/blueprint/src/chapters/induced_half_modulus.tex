@@ -1,0 +1,75 @@
+\chapter{The half-modulus term for normalized sections}
+\label{chap:induced_half_modulus}
+
+Use the punctured real limits $J(f,v,u)$ of the section derivative calculation, with
+quotient $D(f,v;t)=t^{-1}(f(t)-v)$. The vector spaces in the product rule have
+continuous addition and complex scalar multiplication.
+
+\begin{lemma}[Recovering the value of a curve]
+  \label{thm:imod_value}
+  \lean{BMSZ.Theory.LeviExtension.sectionSlope_increment, BMSZ.Theory.LeviExtension.section_parameter_limit, BMSZ.Theory.LeviExtension.sectionJet_tendsto}
+  \leanok
+  For $t\ne0$, $tD(f,v;t)=f(t)-v$. The complex image of a real argument tends to the
+  complex image of its limit, also on a punctured neighbourhood. In particular
+  $J(f,v,u)$ implies $f(t)\to v$ as $t\to0$ through nonzero values.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Cancel the nonzero scalar in the quotient and use continuity of the real inclusion
+  into the complex numbers. The product of the parameter and the quotient tends to
+  zero. Add back $v$ to recover the asserted limit.
+\end{proof}
+
+\begin{lemma}[A scalar weight with base value one]
+  \label{thm:imod_product}
+  \lean{BMSZ.Theory.LeviExtension.sectionSlope_weighted, BMSZ.Theory.LeviExtension.sectionJet_weighted}
+  \leanok
+  \uses{thm:imod_value}
+  If $J(b,1,\beta)$ and $J(f,v,u)$ then $J(bf,v,u+\beta v)$ for a complex scalar
+  curve $b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Insert $b(t)v$ in the difference to obtain $D(bf,v;t)=b(t)D(f,v;t)+D(b,1;t)v$. The
+  scalar curve tends to one by the previous result. Apply continuity of the two
+  scalar products and add their limits.
+\end{proof}
+
+\begin{theorem}[Derivative of the positive square root]
+  \label{thm:imod_half}
+  \lean{BMSZ.Theory.LeviExtension.section_modulus_tendsto, BMSZ.Theory.LeviExtension.section_sqrt_modulus_tendsto, BMSZ.Theory.LeviExtension.section_sqrt_modulus_squared}
+  \lean{BMSZ.Theory.LeviExtension.section_sqrt_modulus_add_one_ne, BMSZ.Theory.LeviExtension.section_sqrt_modulus_slope, BMSZ.Theory.LeviExtension.section_sqrt_modulus_jet}
+  \leanok
+  \uses{thm:imod_value}
+  Let $p$ be a curve in the parabolic, $\Delta(t)=\delta(p(t))$ its positive real
+  modulus and $b(t)=\sqrt{\Delta(t)}$. Embed both scalars in $\mathbb C$. If
+  $J(\Delta,1,\lambda)$ then $J(b,1,\lambda/2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The embedded modulus tends to one. Taking real parts and then the continuous real
+  square root shows that $b(t)$ tends to one. Its square equals the modulus, and
+  $b(t)+1$ is nonzero by positivity. Factoring $b(t)^2-1$ gives
+  $D(b,1;t)=D(\Delta,1;t)/(b(t)+1)$. The denominator tends to two, so division gives
+  the limit.
+\end{proof}
+
+\begin{theorem}[Evaluation of the differentiated normalized action]
+  \label{thm:imod_formula}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator_jet, BMSZ.Theory.LeviExtension.invertedValue_half_modulus}
+  \leanok
+  \uses{thm:imod_product,thm:imod_half}
+  For a given realization suppose $J(\Delta,1,\lambda)$ and $J(X(s(p(\cdot)))v,v,w)$
+  for its Levi lift $s$. Then $J(N(p(\cdot))v,v,w+(\lambda/2)v)$. In the section
+  formula take $v=F_k(y)$. Under the same local factorization, Levi law, $p(0)=1$,
+  continuity and orbit and compact derivative hypotheses,
+  $F_k(z)=u+(w+(\lambda/2)v)$, where $z$ is the orbit derivative and $u$ the compact
+  contribution.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By definition $N(p(t))$ multiplies the unnormalized Levi operator by the positive
+  square root. Apply the scalar product rule with its computed derivative. Use the
+  resulting operator limit on the fixed vector $v$ in the comparison of the two
+  derivatives of the factored section.
+\end{proof}

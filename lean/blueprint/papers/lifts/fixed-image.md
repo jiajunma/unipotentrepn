@@ -39,3 +39,6 @@ dyadic reduction holds. If $L$ vanishes, the bound at radius one
 already gives a uniform bound at every radius, with exponent zero.
 Constructing the operators with one finite-dimensional image per
 radius and excluding the bad sequence are further steps.
+
+The [weighted projection application](applied-test.md) specializes this
+criterion and the dyadic alternative to the given unitary action.

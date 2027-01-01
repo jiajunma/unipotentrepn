@@ -16,6 +16,8 @@ containing those vectors contains this span, since it is closed under
 linear combinations of group elements. Thus this really is the
 generated subrepresentation. Write $\iota:S\to P$ for the inclusion
 and $a:A\to S|_H$ for $f$ with codomain restricted to the span.
+The [postcomposition criterion](post-range.md) constructs the map
+into the span from a linear left inverse of any ambient inclusion.
 The inclusion is equivariant by definition of the restricted action,
 and $\iota a=f$ implies that $a$ is equivariant by injectivity.
 Neither map is zero.

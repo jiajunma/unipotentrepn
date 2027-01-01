@@ -1,0 +1,62 @@
+\chapter{The radius criterion for the weighted compact test}
+\label{chap:uf_applied_radius}
+
+Let $U$ be an action of a group $G$ by complex linear isometries of a Hilbert space
+$V$. Use the weighted supremum $p(v)=\sup_g\|PU(g)v\|/H(g)^a$ for a bounded complex
+linear contraction $P$, a height $H\ge1$ and $a\ge0$. For separation suppose $P$ is
+nonzero and $U$ has no proper nonzero closed invariant complex subspace.
+
+\begin{lemma}[Continuity and real homogeneity]
+  \label{thm:uapp_test}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_dist, BMSZ.Theory.Paper.JAMS.compactTestNorm_continuous, BMSZ.Theory.Paper.JAMS.compactTestNorm_real_smul}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_comp_real_smul, BMSZ.Theory.Paper.JAMS.compactTestNorm_comp_eq_zero}
+  \leanok
+  The function $p$ is continuous with Lipschitz constant at most one and
+  $p(bv)=bp(v)$ for $b>0$. Under the separation assumptions and for a real linear
+  isometry $j:W\to V$, the function $q=p\circ j$ is positively homogeneous and
+  vanishes exactly at zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The triangle inequality and the Hilbert upper bound give the distance estimate in
+  both orders. For $b>0$ apply complex homogeneity to its complex image, whose norm
+  is $b$. Use real linearity of $j$ for the composite. Since $p$ separates vectors
+  and $j$ is injective, $q$ also separates vectors.
+\end{proof}
+
+\begin{theorem}[The radius estimate and vanishing derivatives]
+  \label{thm:uapp_radius}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_radius, BMSZ.Theory.Paper.JAMS.compactTestNorm_no_derivatives, BMSZ.Theory.Paper.JAMS.compactTestNorm_polynomial_zero}
+  \leanok
+  \uses{thm:uapp_test}
+  Under the separation assumptions let $L:W\to\mathbb R$. If the common finite-
+  dimensional approximation for $j,p,L$ exists at each radius $R\ge1$, then
+  $\|w\|\le A_R q(w)$ whenever $L(w)\le R\|w\|$. For $L=0$ the approximation at one
+  alone gives a uniform bound and the polynomial estimate with exponent zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The preceding continuity and homogeneity, together with nonnegativity and
+  separation of $p$, verify the finite-image criterion. Apply it at each fixed
+  radius. When $L$ vanishes every vector is in the cone at one. Use the positive
+  constant there at all radii and take exponent zero.
+\end{proof}
+
+\begin{theorem}[The normalized alternative for this projection]
+  \label{thm:uapp_alternative}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_dyadic}
+  \leanok
+  \uses{thm:uapp_radius}
+  Keep the same assumptions at every radius. Suppose $L$ is nonnegative and
+  positively homogeneous. Either the polynomial estimate holds for $q,L$ or the
+  least dyadic costs $c(n)$ give $n_i\ge i$, $h_i=2^{-n_i}\to0$, $C_i=2^{c(n_i)}$
+  and unit vectors $w_i$ with $h_i L(w_i)\le2$ and $C_i q(w_i)<2^{-i}$. For all
+  $i,v$ one then has $\|v\|\le C_i q(v)+h_i L(v)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding bounds at every radius. Nonnegativity of $p$ gives nonnegativity
+  of $q$, and the real homogeneity passes along the isometry. Apply the dyadic
+  alternative on the normed space $W$ to these two functions. It gives both
+  estimates with the same costs and indices.
+\end{proof}

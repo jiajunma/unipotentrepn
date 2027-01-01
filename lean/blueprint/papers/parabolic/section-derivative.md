@@ -45,3 +45,6 @@ The identity is conditional on the local factorization, continuity
 and indicated derivatives. Establishing them on the actual pair,
 identifying the modulus derivative with the half trace and comparing
 with the signed cycle coefficients remain separate tasks.
+
+For a supplied derivative of the modulus the [product calculation](half-modulus.md)
+identifies the sign and the factor of one half in the normalized action.

@@ -332,7 +332,9 @@ identifies the conjugate with the dual, giving $S_D\simeq S_D^*$.
 The [generated span argument](generated.md) gives the truncated
 induction step from a multiplicity-one occurrence on restriction.
 It also identifies the actual subrepresentation realizing the
-conclusion.
+conclusion. The [matrix calculation](matrix-image.md) identifies
+the action matrices on this generated simple constituent and
+their restrictions along the copy of the input type.
 
 Let $a(\sigma)$ denote the first symmetric degree as in (3.14).
 The fixed complement of the integral coroot space contributes
