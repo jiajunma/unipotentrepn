@@ -1,0 +1,89 @@
+\chapter{A common finite image at one radius}
+\label{chap:uf_common_image}
+
+For JAMS A-2.1 and issue \#809 let $U$ be the given unitary action of a compact
+group $K$ on a complex Hilbert space $V$. Assume the underlying action $r$ on
+vectors has finite types. For each finite-dimensional complex representation $\tau$
+this gives one finite-dimensional subspace containing the ranges of all intertwiners
+from $\tau$ to $r$.
+
+\begin{lemma}[A single compact type space]
+  \label{thm:ufi_space}
+  \lean{BMSZ.Theory.Paper.JAMS.column_common_linear, BMSZ.Theory.Paper.JAMS.column_common_intertwines, BMSZ.Theory.Paper.JAMS.column_common_space}
+  \lean{BMSZ.Theory.Paper.JAMS.column_common_range}
+  \leanok
+  Fix a finite unitary matrix action $T$ on $\mathbb C^I$ and the associated real
+  isometries on vector columns. For a fixed column $x$ the map $B_x(v)=\sum_i v_i
+  x_i$ is complex linear and intertwines the action $v\mapsto T(k)v$ with $r$. One
+  finite-dimensional complex subspace contains all such values, including the
+  outputs of any operator admitting these witnesses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the finite sum for addition and scalar multiplication of $v$. The fixed
+  column identity expresses $B_x(T(k)v)$ as $U(k)B_x(v)$. Use the vector comparison
+  with $r$. Apply finite types once to the scalar column representation, then vary
+  $x$ and $v$ in the resulting space.
+\end{proof}
+
+\begin{theorem}[A common image for the normalized peak]
+  \label{thm:ufi_read}
+  \lean{BMSZ.Theory.Paper.JAMS.column_common_read, BMSZ.Theory.Paper.JAMS.column_common_peak_power, BMSZ.Theory.Paper.JAMS.column_common_estimates}
+  \lean{BMSZ.Theory.Paper.JAMS.column_common_compact}
+  \leanok
+  \uses{thm:ufi_space}
+  Take a faithful finite-dimensional unitary action with a nonempty orthonormal
+  basis and continuous basis orbits. For every open identity neighborhood $O$ and
+  continuous subadditive test $p$ homogeneous for nonnegative scalars with
+  $p(U(k)v)\leq p(v)$, a positive power of the trace peak gives a mass $0<c\leq1$
+  and a real continuous linear operator $N$ with image in one finite-dimensional
+  complex space. It satisfies $p(Nv)\leq p(v)$ and $\|Nv-v\|\leq\|v\|/2$ if
+  $\|U(k)v-v\|\leq\|v\|/4$ for all $k\in O$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose the exponent by the compact cover estimate. Realize the inverse coefficient
+  by a single unitary matrix action. Keep the fixed columns before passing to
+  individual orbit spans. Apply the common space argument to these witnesses, and
+  use the same mass and mean to bound the test and the error.
+\end{proof}
+
+\begin{lemma}[From displacement to finite approximation]
+  \label{thm:ufi_local}
+  \lean{BMSZ.Theory.Paper.JAMS.column_common_radius, BMSZ.Theory.Paper.JAMS.column_common_local}
+  \leanok
+  \uses{thm:ufi_read}
+  Let $j:W\to V$ be a real linear isometry, $L$ a real test and $R$ fixed. Suppose
+  the quarter displacement estimate holds on $O$ for all $j(w)$ with $L(w)\leq
+  R\|w\|$. Then the finite approximation condition holds at $R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict scalars in the common image to obtain a finite-dimensional real subspace.
+  Take $B(w)=N(jw)$ and use the norm equality for $j$ in the displacement hypothesis
+  and the half estimate. Test contraction holds on the whole cone.
+\end{proof}
+
+\begin{theorem}[The actual weighted observation]
+  \label{thm:ufi_weight}
+  \lean{BMSZ.Theory.Paper.JAMS.column_common_approximation, BMSZ.Theory.Paper.JAMS.column_common_test_bound, BMSZ.Theory.Paper.JAMS.column_common_test_alternative}
+  \leanok
+  \uses{thm:ufi_local}
+  Use the action of $G$ restricted along $i:K\to G$, a complex linear contraction
+  $P$, a right $i(K)$-invariant height $H\geq1$ and $a\geq0$. Assume the compact
+  hypotheses above and the displacement input for each $R\geq1$. For $p(v)=\sup_g
+  H(g)^{-a}\|PU(g)v\|$ finite approximation holds at all these radii. If $P\neq0$
+  and the action of $G$ is irreducible on closed complex subspaces, each such radius
+  admits $A$ with $\|w\|\leq A p(jw)$ on its cone. For $L$ nonnegative and
+  positively homogeneous, either the polynomial test holds or there is an
+  exceptional sequence with the least dyadic exponents.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use continuity and the triangle inequality of the weighted test. In the complete
+  space use complex homogeneity on the image of a nonnegative real scalar, including
+  zero. Right invariance gives the compact test inequality. Apply the local
+  construction at every radius, then the existing fixed-radius estimate and dyadic
+  alternative. The exceptional branch, actual compact and local hypotheses and the
+  integral in \#808 remain separate.
+\end{proof}

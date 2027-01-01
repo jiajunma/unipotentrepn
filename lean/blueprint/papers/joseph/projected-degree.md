@@ -78,3 +78,5 @@ are included. These statements do not assert faithfulness on the
 whole quotient, closure of an arbitrary list under the right action,
 or the basal row formulas and specialness still needed in
 [#721](https://github.com/jiajunma/unipotentrepn/issues/721).
+
+The [two Verma actions](verma-translations.md) determine both substitutions. The [incomplete row calculation](incomplete-rows.md) gives the central fibres and residual kernel without a spanning condition.

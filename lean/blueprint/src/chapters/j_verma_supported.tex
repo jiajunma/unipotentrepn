@@ -1,0 +1,42 @@
+\chapter{Comparing supported translates}
+\label{chap:j_verma_supported}
+
+For Counting (3.19) and issue \#877 take the actual Verma map $\alpha$ and the sum
+$W$ of the indicated principal left spans in the ambient group algebra. The action
+data are those of the two Verma translations.
+
+\begin{lemma}[Membership under translation]
+  \label{thm:jvs_member}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_supported_left, BMSZ.Counting.Continuation.AV.Standards.verma_supported_both}
+  \leanok
+  Left translation preserves membership of the Verma element in $W$. For a combined
+  translation $L_uR_g z$ it suffices that $\alpha(z)[g^{-1}]\in W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the formulas for the two actions. In the combined formula associate the
+  multiplication on the right first. The span is closed under all left
+  multiplications. We retain membership after the right multiplication as an
+  explicit hypothesis.
+\end{proof}
+
+\begin{theorem}[The translated equality test]
+  \label{thm:jvs_test}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_supported_test, BMSZ.Counting.Continuation.AV.Standards.verma_supported_test_at}
+  \leanok
+  \uses{thm:jvs_member}
+  Assume the supported row factorization on the whole homogeneous space in degree
+  $d$, with a split simple inclusion and a split input quotient. For
+  $\alpha(w),\alpha(z)[g^{-1}]\in W$, equality of
+  $F(z,g^{-1}\nu,\operatorname{transpose}(u)x)$ and $F(w,\nu,x)$ at all weights and
+  points is equivalent to $e[u]\alpha(z)[g^{-1}]=e\alpha(w)$, where $e$ is the
+  normalized lift of the identity of that simple type.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the membership assertion. Equality of the two complete tests of the
+  supported elements is equivalent to equality of the central values, without a
+  spanning assumption on the rows. Use function extensionality twice and replace the
+  translated test by the two substitutions. Actual row factorizations and the right
+  membership on a given cell remain separate.
+\end{proof}

@@ -85,3 +85,5 @@ test function. Identifying the real form and transpose in each family,
 proving surjectivity onto the radical, lifting the chart to a cover
 and computing the Levi determinant in the actual parabolic remain
 separate applications.
+
+The [upper isometry equations](matrix-radical.md) give a converse under the stated grade preservation hypotheses, and the pushed measure in matrix space is invariant on both sides.

@@ -84,3 +84,5 @@ specified representation. The estimate on the chosen neighborhood,
 the required projection and the preceding integration in
 [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
 remain separate at the application.
+
+The [common image argument](common-column-image.md) uses the fixed witnesses for all inputs and supplies the finite approximation needed at each radius.

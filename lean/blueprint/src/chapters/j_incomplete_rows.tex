@@ -1,0 +1,76 @@
+\chapter{Central fibres on an incomplete set of rows}
+\label{chap:j_incomplete_rows}
+
+For Counting (3.19) and issue \#877 let $P$ act on $V$ for a finite group $G$. Take
+a simple finite-dimensional $S$ on $Z$, an intertwining inclusion $i:Z\to V$ with
+linear left inverse $p$ and a linear surjection $q:V\to U$ with section $f$. Assume
+$P(c_j)x=\ell_j(qx)i(v_j)$ for all $j,x$. Put $A=\mathbb C[G]$, $W=\sum_j Ac_j$ and
+$e$ equal to the normalized matrix lift of $1_Z$. The rows may be repeated, zero or
+absent.
+
+\begin{lemma}[Multipliers on the original span]
+  \label{thm:jir_left}
+  \lean{BMSZ.Counting.JInduction.left_column_span_mul, BMSZ.Counting.JInduction.supported_span_mul, BMSZ.Counting.JInduction.supported_left_endomorphism}
+  \leanok
+  Left multiplication by any $a\in A$ maps each principal left span to itself and
+  induces a linear endomorphism of $W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the range of right multiplication by $b$ write $a(rb)=(ar)b$. Pass to the sum
+  of the ranges by linearity and restrict the codomain to $W$.
+\end{proof}
+
+\begin{theorem}[Equal central values]
+  \label{thm:jir_equal}
+  \lean{BMSZ.Counting.JInduction.supported_central_on_copy, BMSZ.Counting.JInduction.supported_central_action, BMSZ.Counting.JInduction.supported_central_fibres}
+  \lean{BMSZ.Counting.JInduction.supported_central_zero_iff, BMSZ.Counting.JInduction.supported_incomplete_power}
+  \leanok
+  \uses{thm:jir_left}
+  We have $P(e)i=i$ and $P(ew)=P(w)$ for $w\in W$. Equality under $P$ on $W$ is
+  equivalent to equality after left multiplication by $e$. In particular the kernels
+  agree. For a homogeneous power space one can test the equality by evaluating on
+  all pure powers and points.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The lift acts by the identity in $S$. The image of $P(w)$ lies in $i(Z)$ by the
+  row formula. This proves one direction. For the other, the central value is the
+  lift of $pP(w)i$, so it depends only on $P(w)$. Compare with zero and apply
+  injectivity of the pure power test in the indicated model.
+\end{proof}
+
+\begin{lemma}[Idempotents and quotients]
+  \label{thm:jir_quot}
+  \lean{BMSZ.Counting.JInduction.supported_projected_classes, BMSZ.Counting.JInduction.supported_projection_idempotent, BMSZ.Counting.JInduction.supported_projection_kernel}
+  \lean{BMSZ.Counting.JInduction.supported_projection_descends}
+  \leanok
+  Let $M$ be an idempotent linear endomorphism and let $D\subseteq\ker M$. The
+  quotient projection $Q([w])=[Mw]$ is idempotent, $[Mw]=[My]$ exactly when $Mw=My$,
+  and $\ker Q$ is the set of classes $[w-Mw]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Lift $M$ through the quotient to its original target and then compose with the
+  quotient map. Evaluate on representatives to get idempotence. Applying the lifted
+  map cancels the quotient on projected values. Every difference belongs to the
+  kernel and every kernel representative has $Mw=0$, giving the reverse containment.
+\end{proof}
+
+\begin{theorem}[The projection on a strict quotient]
+  \label{thm:jir_classes}
+  \lean{BMSZ.Counting.JInduction.supported_central_twice, BMSZ.Counting.JInduction.supported_central_annihilator, BMSZ.Counting.JInduction.supported_central_projection}
+  \lean{BMSZ.Counting.JInduction.supported_projection_read}
+  \leanok
+  \uses{thm:jir_left,thm:jir_equal,thm:jir_quot}
+  For a subspace $D\subseteq W$ with $P(D)=0$, take $M(w)=ew$. The preceding
+  conclusions hold. On a homogeneous power space, equality of the two full power
+  tests is equivalent to equality of the projected classes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Idempotence follows from $e^2=e$. The kernel criterion shows $M(D)=0$. Use the
+  quotient calculation and the equivalence of the tests with equality of central
+  values. No spanning condition on the rows or right stability of $D$ enters.
+  Identifying the actual strict subspace and its action remains open.
+\end{proof}

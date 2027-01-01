@@ -1,0 +1,70 @@
+\chapter{Both actions on the Verma element}
+\label{chap:j_verma_translations}
+
+For Counting (3.17)--(3.19) and issue \#877 take the standard and simple bases of
+the given coherent space with its root and centre compatibility and the highest
+character hypothesis. Write $W$ for the ambient Weyl group, $H$ for the integral
+group at the chosen weight and $[u]$ for the singleton of $u$ in the group algebra.
+
+\begin{lemma}[The standard and singleton bases]
+  \label{thm:jvt_equiv}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_element_equiv, BMSZ.Counting.Continuation.AV.Standards.verma_element_bijective}
+  \leanok
+  The Verma map $\alpha$ taking the standard basis vector $\mathcal B_w$ to $[w]$ is
+  the underlying linear map of the equivalence of these two bases. In particular it
+  is bijective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both maps agree on every standard basis vector. The basis equivalence has inverse
+  given by the reverse basis assignment.
+\end{proof}
+
+\begin{lemma}[Left and right on the standard basis]
+  \label{thm:jvt_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_action_left_basis, BMSZ.Counting.Continuation.AV.Standards.verma_action_right_basis}
+  \leanok
+  For $u\in W$ and $g\in H$ the actions $L_u,R_g$ take $\mathcal B_w$ to $\mathcal
+  B_{uw}$ and $\mathcal B_{wg^{-1}}$ respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first equation is the left basis law. For the second use the tensor invariance
+  and the centre condition in the right basis law at the integral element.
+\end{proof}
+
+\begin{theorem}[Multiplication in the ambient algebra]
+  \label{thm:jvt_actions}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_element_left, BMSZ.Counting.Continuation.AV.Standards.verma_element_right, BMSZ.Counting.Continuation.AV.Standards.verma_element_actions}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_actions_commute}
+  \leanok
+  \uses{thm:jvt_equiv,thm:jvt_basis}
+  On every family $z$, $\alpha(L_u z)=[u]\alpha(z)$ and $\alpha(R_g
+  z)=\alpha(z)[g^{-1}]$. In particular $\alpha(L_uR_g z)=[u]\alpha(z)[g^{-1}]$ and
+  the actions commute.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend the two basis formulas by linearity and multiply singletons in the group
+  algebra. Associate the three factors in both ways and apply injectivity.
+\end{proof}
+
+\begin{theorem}[Action on the two arguments]
+  \label{thm:jvt_test}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_test_value, BMSZ.Counting.Continuation.AV.Standards.verma_test_left, BMSZ.Counting.Continuation.AV.Standards.verma_test_right}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_test_actions, BMSZ.Counting.Continuation.AV.Standards.verma_test_simple_actions}
+  \leanok
+  \uses{thm:jvt_actions}
+  For every degree $d\geq 0$ let $F(z,\nu,x)$ be evaluation at the Cartan point $x$
+  of the action of $\alpha(z)$ on $\nu^d$. Then $F(L_uR_g
+  z,\nu,x)=F(z,g^{-1}\nu,\operatorname{transpose}(u)x)$. For a simple family the
+  latter expression is its numerator at the indicated arguments.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The action on homogeneous functions gives the same value as the matrix on the
+  included pure power. Left multiplication acts on the output by substitution of the
+  transposed point. Right multiplication by $[g^{-1}]$ acts on the input power by
+  replacing the weight by $g^{-1}\nu$. Combine the substitutions, then use the
+  numerator formula for the chosen simple family.
+\end{proof}

@@ -1,0 +1,120 @@
+\chapter{The upper isometry equations}
+\label{chap:induced_upper_image}
+
+For JAMS A-9.5 and issue \#689 use the defining complex matrices as a real space,
+graded by differences of three levels in $[-1,1]$. Let $C,s$ be real linear, fix
+$1$, preserve the grades, and respectively preserve and reverse multiplication. The
+actual frame identifications are separate.
+
+\begin{definition}[The upper isometry locus]
+  \label{def:imu_upper}
+  \lean{BMSZ.Theory.LeviExtension.radicalUpper, BMSZ.Theory.LeviExtension.radicalChart}
+  \leanok
+  An upper isometry has $y=1+(x+h)$ with $x,h$ of grades one and two, $C(y)=y$ and
+  $s(y)y=1$. Write $X,Z$ for the real skew subspaces in those grades. Use the chart
+  $F(x,u)=1+(x+u+x^2/2)$ on their product.
+\end{definition}
+
+\begin{lemma}[Splitting the form equation]
+  \label{thm:imu_split}
+  \lean{BMSZ.Theory.LeviExtension.radical_upper_reality, BMSZ.Theory.LeviExtension.radical_upper_product, BMSZ.Theory.LeviExtension.radical_upper_components}
+  \leanok
+  \uses{def:imu_upper}
+  For such a matrix $C(x)=x$, $C(h)=h$, $s(x)=-x$ and $s(h)+h=x^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Separate the two grades of the reality equation. In the form equation only $s(x)x$
+  survives in the product of the two strictly upper parts. The grade one equation
+  gives skewness of $x$. Substitution into the grade two equation gives the claimed
+  symmetric part.
+\end{proof}
+
+\begin{lemma}[The two inverse constructions]
+  \label{thm:imu_recover}
+  \lean{BMSZ.Theory.LeviExtension.radical_upper_skew_corner, BMSZ.Theory.LeviExtension.radical_upper_corner, BMSZ.Theory.LeviExtension.radical_upper_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.radical_upper_of_coordinates}
+  \leanok
+  \uses{thm:imu_split}
+  The corrected corner $u=h-x^2/2$ belongs to $Z$. Thus the upper isometry is the
+  value of the chart on $X\times Z$. Conversely every chart value satisfies the
+  upper equations.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The square has grade two, is real and is fixed by the transpose. Subtracting half
+  the square from $h$ gives a skew corner, and adding it back proves the chart
+  equation. In the other direction use the corner support, reality and the two
+  matrix inverse identities.
+\end{proof}
+
+\begin{theorem}[A linear reading on the entire image]
+  \label{thm:imu_unique}
+  \lean{BMSZ.Theory.LeviExtension.radical_upper_linear_reading, BMSZ.Theory.LeviExtension.radical_upper_range, BMSZ.Theory.LeviExtension.radical_upper_unique}
+  \leanok
+  \uses{thm:imu_recover}
+  The range of $F$ is the upper isometry locus. Each of its elements has a unique
+  pair of coordinates. Their sum is $(y-s(y))/2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the two constructions on the subspaces specified by the slice equations. The
+  transpose negates the coordinates and leaves the quadratic term unchanged.
+  Subtraction therefore gives twice the sum. Chart injectivity gives uniqueness,
+  including zero-dimensional factors.
+\end{proof}
+
+\begin{lemma}[Topology of the chart]
+  \label{thm:imu_borel}
+  \lean{BMSZ.Theory.LeviExtension.radical_matrix_second_countable, BMSZ.Theory.LeviExtension.radical_subspace_second_countable, BMSZ.Theory.LeviExtension.radical_subspace_addition}
+  \lean{BMSZ.Theory.LeviExtension.radical_chart_continuous, BMSZ.Theory.LeviExtension.radical_chart_measurable}
+  \leanok
+  \uses{def:imu_upper}
+  Finite matrix space and its real subspaces are second countable. With their Borel
+  structures the subspace sum is measurable and $F$ is continuous and measurable for
+  the product structure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The matrix topology is the finite product topology on functions with values in
+  finite tuples of complex numbers. Pass to subspaces. Continuous addition is
+  measurable, and the projections, finite matrix operations and fixed scalar
+  multiplication give continuity of $F$. Second countability gives the product Borel
+  identification.
+\end{proof}
+
+\begin{lemma}[Transport by a shear]
+  \label{thm:imu_push}
+  \lean{BMSZ.Theory.LeviExtension.MatrixImage.radical_chart_transport}
+  \leanok
+  \uses{thm:imu_borel}
+  Let $\lambda$ be the product of two s-finite additive left invariant measures. If
+  a measurable ambient map $T$ satisfies $T F(x,u)=F(a+x,t(x)+u)$ for a fixed $a$
+  and measurable $t$, then $T_*(F_*\lambda)=F_*\lambda$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Base translation preserves the first measure. At each fixed input the shift by
+  $t(x)$ preserves the second. The triangular step preserves the product, so
+  composition of pushforwards gives the claim.
+\end{proof}
+
+\begin{theorem}[Left and right multiplication in matrix space]
+  \label{thm:imu_invariant}
+  \lean{BMSZ.Theory.LeviExtension.radical_chart_shift_left, BMSZ.Theory.LeviExtension.radical_chart_action_left, BMSZ.Theory.LeviExtension.radical_chart_map_left}
+  \lean{BMSZ.Theory.LeviExtension.radical_chart_shift_right, BMSZ.Theory.LeviExtension.radical_chart_action_right, BMSZ.Theory.LeviExtension.radical_chart_map_right}
+  \lean{BMSZ.Theory.LeviExtension.radical_upper_invariant}
+  \leanok
+  \uses{thm:imu_unique,thm:imu_push}
+  The pushforward by $F$ is invariant under multiplication on either side by every
+  matrix satisfying the upper equations.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take coordinates $(a,b)$ of the given matrix and put $p(a,x)=(ax-xa)/2$. The two
+  shifts are $b+p(a,x)$ and $b+p(x,a)$. Each is measurable by continuity of the
+  matrix expression into the corner subspace. Use the product law, reordering the
+  two additions for the right action. The two ambient multiplications are
+  continuous, so apply the shear assertion. Passage to a cover, the diagonal
+  determinant and the induction comparison remain separate.
+\end{proof}
