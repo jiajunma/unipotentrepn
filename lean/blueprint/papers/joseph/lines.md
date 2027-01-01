@@ -238,6 +238,11 @@ $\tau$ also applies to the full pair criterion of
 
 ## L9. The first matrix block on a double cell
 
+The [regular support computation](support.md) identifies the unique
+double cell carrying a fixed simple right type and calculates its
+multiplicity. The first-degree comparison below also needs the
+geometric identification.
+
 First use $A=\mathbb C H$ with basis $c_u$ for $u\in H$.
 In $\mathbb C W=\bigoplus_{d\in D(\Lambda)}dA$ each such
 basis element is carried to $c_{du}$ by $d$ on the left.

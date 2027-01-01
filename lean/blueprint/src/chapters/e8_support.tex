@@ -1,0 +1,174 @@
+\chapter{The unique regular cell of an irreducible right type}
+\label{chap:e8_support}
+
+Let $W$ be any finite group. Take an arbitrary complex basis $(d_i)_{i\in W}$ of the
+functions on $W$, with product action $R(p,q)u(x)=u(p^{-1}xq)$. Write $X$ for a
+finite-dimensional representation, $\chi$ for its character and $m_o(X)$ for its
+multiplicity in the right component at $o$.
+
+\begin{definition}[Character convolution and the principal span]
+  \label{def:e8u_convolution}
+  \lean{BMSZ.Counting.Hecke.regularProjection, BMSZ.Counting.Hecke.regularDiagonal, BMSZ.Counting.Hecke.BiStable}
+  \lean{BMSZ.Counting.Hecke.principalSpan, BMSZ.Counting.Hecke.regularCell}
+  \leanok
+  Define $Pu=\sum_g\chi(g^{-1})R(1,g)u$ and $a_i=(P d_i)_i$ in the chosen basis. A
+  stable subspace is invariant under all $R(p,q)$. Let $U_i$ be the span of the
+  basis vectors reached from $i$ by the product action and $D(i)$ the double cell at
+  $i$.
+\end{definition}
+
+\begin{lemma}[The translates of the character]
+  \label{lem:e8u_image}
+  \lean{BMSZ.Counting.Hecke.doubleAction_right_apply, BMSZ.Counting.Hecke.doubleAction_conjugate, BMSZ.Counting.Hecke.regularProjection_apply}
+  \lean{BMSZ.Counting.Hecke.regularProjection_rotate, BMSZ.Counting.Hecke.regularProjection_sum, BMSZ.Counting.Hecke.regularProjection_combination}
+  \lean{BMSZ.Counting.Hecke.regularProjection_mem, BMSZ.Counting.Hecke.regularProjection_of_character}
+  \leanok
+  \uses{def:e8u_convolution}
+  We have $Pu(x)=\sum_t\chi(xt^{-1})u(t)$, so $Pu$ is a sum of right translates of
+  $\chi$. A stable subspace containing $u$ contains $Pu$, and one containing $\chi$
+  contains the whole image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the sum of translates and set $t=xg$. Then $g^{-1}=t^{-1}x$ and cyclic
+  invariance of trace gives $\chi(t^{-1}x)=\chi(xt^{-1})$. The summand is $u(t)$
+  times the translate by $(1,t^{-1})$. Both inclusions follow by closure under sums
+  and scalar multiplication. The same action formula for $(s^{-1},s^{-1}a)$ gives
+  the translate $x\mapsto u(sxs^{-1}a)$.
+\end{proof}
+
+\begin{lemma}[The Schur average of the image]
+  \label{lem:e8u_average}
+  \lean{BMSZ.Counting.Hecke.regularProjection_average_term, BMSZ.Counting.Hecke.regularProjection_mean_sum, BMSZ.Counting.Hecke.regularProjection_average}
+  \lean{BMSZ.Counting.Hecke.regularProjection_scaled}
+  \leanok
+  \uses{lem:e8u_image}
+  For irreducible $X$ one has $\chi(x)Pu(a)=\chi(1)\operatorname{mean}_s
+  Pu(sxs^{-1}a)$. This is a function identity in $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the translated sum for $Pu(a)$ combine $\chi(x)$ and $\chi(at^{-1})$ by the
+  Schur averaging formula. Move $u(t)$ inside the mean. Interchange the sum with the
+  mean and associate the group products to recognize the translated sum at
+  $sxs^{-1}a$.
+\end{proof}
+
+\begin{theorem}[A nonzero image vector generates the image]
+  \label{thm:e8u_generate}
+  \lean{BMSZ.Counting.Hecke.regular_mean_mem, BMSZ.Counting.Hecke.regular_conjugates_mem, BMSZ.Counting.Hecke.regular_cancel_scalar}
+  \lean{BMSZ.Counting.Hecke.regularProjection_character_mem, BMSZ.Counting.Hecke.regularProjection_generates}
+  \leanok
+  \uses{lem:e8u_average,lem:e8u_image}
+  If $X$ is irreducible and a stable subspace contains $Pu\ne0$, it contains $\chi$
+  and every $Pv$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose $a$ with $Pu(a)\ne0$. All translates $x\mapsto Pu(sxs^{-1}a)$ belong to the
+  subspace, hence so does their mean, a finite sum scaled by the inverse group
+  order. Multiply by $\chi(1)$ and use the average identity to obtain $Pu(a)\chi$.
+  Scale by $Pu(a)^{-1}$ and apply the translate formula.
+\end{proof}
+
+\begin{theorem}[The nonzero diagonal entries are mutually reachable]
+  \label{thm:e8u_connected}
+  \lean{BMSZ.Counting.Hecke.principalSpan_stable, BMSZ.Counting.Hecke.principalSpan_self, BMSZ.Counting.Hecke.principalSpan_detect}
+  \lean{BMSZ.Counting.Hecke.regularProjection_ne_zero, BMSZ.Counting.Hecke.principalSpan_contains, BMSZ.Counting.Hecke.regularDiagonal_reach}
+  \lean{BMSZ.Counting.Hecke.regularDiagonal_both, BMSZ.Counting.Hecke.regularDiagonal_cell}
+  \leanok
+  \uses{thm:e8u_generate}
+  For irreducible $X$ and $a_i\ne 0$ the entire image of $P$ lies in $U_i$. Every
+  $j$ with $a_j\ne 0$ belongs to $D(i)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reflexivity puts $d_i$ in $U_i$. Stability follows by appending an edge to any
+  path. The vector $P d_i$ then belongs to the span and is nonzero by its coordinate
+  at $i$. The generation result puts $P d_j$ in $U_i$. The coordinate criterion for
+  a basis span now gives reachability of $j$ whenever $a_j\ne0$. Interchange $i,j$
+  and use the mixed-path equivalence for the two regular actions.
+\end{proof}
+
+\begin{lemma}[The total trace]
+  \label{lem:e8u_total}
+  \lean{BMSZ.Counting.Hecke.regularDiagonal_sum, BMSZ.Counting.Hecke.doubleAction_right_trace, BMSZ.Counting.Hecke.regularEntry_delta}
+  \lean{BMSZ.Counting.Hecke.doubleAction_right_trace_eq, BMSZ.Counting.Hecke.regularDiagonal_weight, BMSZ.Counting.Hecke.regularDiagonal_total}
+  \leanok
+  \uses{def:e8u_convolution}
+  Write $r_g(i)$ for the diagonal entry of $R(1,g)$ at $i$. Then
+  $a_i=\sum_g\chi(g^{-1})r_g(i)$ and $\sum_i a_i=|W|\chi(1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Distribute the coordinate functional over the finite sum. The sum of $r_g(i)$ over
+  $i$ is the trace in the given basis. Compute it also in the delta basis. A
+  diagonal term is one when $ig=i$ and zero otherwise. Thus only $g=1$ contributes
+  after the interchange of sums and its trace is $|W|$.
+\end{proof}
+
+\begin{lemma}[Existence of a nonzero diagonal entry]
+  \label{lem:e8u_support}
+  \lean{BMSZ.Counting.Hecke.irreducible_dimension_pos, BMSZ.Counting.Hecke.irreducible_character_one_ne, BMSZ.Counting.Hecke.regularDiagonal_exists}
+  \leanok
+  \uses{lem:e8u_total}
+  For irreducible $X$ some $a_i$ is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The simple module is nontrivial and finite dimensional. Its dimension is positive,
+  so the character at the identity is nonzero. The group order is nonzero in
+  $\mathbb C$. The total trace therefore cannot be a sum of zeros.
+\end{proof}
+
+\begin{lemma}[The sum over a double cell]
+  \label{lem:e8u_mean}
+  \lean{BMSZ.Counting.Hecke.rightDiagonal_weight, BMSZ.Counting.Hecke.rightCell_weighted_sum, BMSZ.Counting.Hecke.cellMultiplicity_diagonal}
+  \leanok
+  \uses{lem:e8u_total}
+  In $\mathbb C$ one has $m_o(X)=|W|^{-1}\sum_{j\in D(o)}a_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the character average for the dimension of the intertwiner space. Replace
+  the right component character by its diagonal sum. Interchange the finite sums. At
+  each vertex in the component the inner sum is $a_j$ by the coordinate formula.
+  Outside the component each term is zero.
+\end{proof}
+
+\begin{theorem}[Full multiplicity on the supporting cell]
+  \label{thm:e8u_multiplicity}
+  \lean{BMSZ.Counting.Hecke.regularCell_self, BMSZ.Counting.Hecke.regularCell_eq, BMSZ.Counting.Hecke.regularCell_disjoint}
+  \lean{BMSZ.Counting.Hecke.regularDiagonal_same, BMSZ.Counting.Hecke.regularDiagonal_other, BMSZ.Counting.Hecke.cellMultiplicity_full}
+  \lean{BMSZ.Counting.Hecke.cellMultiplicity_outside, BMSZ.Counting.Hecke.cellMultiplicity_ne_iff, BMSZ.Counting.Hecke.cellMultiplicity_formula}
+  \leanok
+  \uses{lem:e8u_mean,lem:e8u_support,thm:e8u_connected}
+  For irreducible $X$ choose $i$ with $a_i\ne0$. On $D(i)$ the multiplicity is $\dim
+  X$, and outside $D(i)$ it is zero. Thus occurrence is equivalent to membership in
+  $D(i)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every vertex belongs to its own double cell. Cells sharing a vertex coincide by
+  transitivity in both directions. Hence a cell meeting $D(i)$ contains all nonzero
+  terms in the diagonal sum and a disjoint cell contains none. In the first case
+  divide the total trace by the nonzero group order. In the second use the vanishing
+  sum. Cast back to natural numbers and use positive dimension.
+\end{proof}
+
+\begin{theorem}[A unique double cell as a set of vertices]
+  \label{thm:e8u_unique}
+  \lean{BMSZ.Counting.Hecke.unique_right_cell, BMSZ.Counting.Hecke.regularCell_of_occurrence, BMSZ.Counting.Hecke.cellMultiplicity_exists}
+  \leanok
+  \uses{thm:e8u_multiplicity}
+  Every irreducible right type occurs, and exactly one double cell is its set of
+  occurrences. Any occurrence names this cell and all its multiplicities there equal
+  the full dimension.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a nonzero diagonal entry. Its index lies in its own cell and so gives an
+  occurrence. The equivalence just proved identifies the cell with the set of all
+  occurrences by extensionality. Every other occurrence belongs to the same cell,
+  which proves uniqueness independently of the naming vertex.
+\end{proof}

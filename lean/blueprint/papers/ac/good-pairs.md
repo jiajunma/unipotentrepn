@@ -11,9 +11,10 @@ Here is the order of proof. At a seed use the line itself. At the first new row 
 ## PG2. The two base tests on arbitrary pairs
 
 The [augmentation calculation](augmentation.md) gives the ideal and
-membership criteria on arbitrary pairs. It gives the scalar character
-when the full compact image commutes. Identifying the paper ideal for
-each group and checking the character parameters are separate steps.
+membership criteria on arbitrary pairs. Under commutation of the full
+compact image on all members, the tested characters classify the
+actual sector quotient. Identifying the paper ideal for each group
+and checking the character parameters are separate steps.
 
 For the zero-dimensional space, [the seed classification](seed.md) proves exhaustion directly from rationality on the full cover and identifies the quotient in each sector. The argument below also concerns the zero orbit on a larger space.
 

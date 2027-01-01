@@ -1,0 +1,148 @@
+\chapter{Character lines in the augmentation packet}
+\label{chap:augmentation_lines}
+
+Fix the compact cover $s$ with full group $G$, the prescribed kernel function $\chi$
+and the augmentation ideal $J$. A label is a multiplicative complex character whose
+scalar action has rational coefficients in the specified model, admits the required
+tangent curves with all coefficient derivatives zero and has value $\chi$ on the
+projection kernel. No connectedness or invariant Hermitian form is assumed.
+
+\begin{lemma}[The character gives a pair action]
+  \label{lem:augline_action}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.exists_line_action}
+  \leanok
+  For each label $a$ there exists an action on $\mathbb C$ with compact operator
+  given by multiplication by $a(g)$ and with zero Lie action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiplicativity gives the compact representation. The rationality and curve tests
+  supply the coefficient conditions and the zero derivative. The bracket and
+  covariance identities follow from the zero Lie action.
+\end{proof}
+
+\begin{definition}[The pair on the line]
+  \label{def:augline_pair}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.line}
+  \leanok
+  \uses{lem:augline_action}
+  Use this action on $\mathbb C$ for the pair $M_a$.
+\end{definition}
+
+\begin{theorem}[Membership with the full kernel action]
+  \label{thm:augline_member}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.line_action, BMSZ.AC.PacketDescent.Augmentation.line_lie, BMSZ.AC.PacketDescent.Augmentation.line_sector}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.line_compact_simple, BMSZ.AC.PacketDescent.Augmentation.line_finite, BMSZ.AC.PacketDescent.Augmentation.line_member}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.line_commuting}
+  \leanok
+  \uses{def:augline_pair}
+  The pair $M_a$ has zero Lie action, compact action $x\mapsto a(g)x$ and the
+  prescribed sector. It is compact simple and finite dimensional, belongs to the
+  packet and has commuting compact image.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read the two actions from their construction and use the kernel test of the label.
+  A nonzero submodule containing $x\ne 0$ contains every $y=(y/x)x$. The carrier is
+  one-dimensional. Apply the augmentation membership criterion. Multiplication of
+  the complex scalars commutes.
+\end{proof}
+
+\begin{definition}[The class map]
+  \label{def:augline_class}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.classOf}
+  \leanok
+  \uses{thm:augline_member}
+  Let $c(a)$ be the class of $M_a$ in the quotient of the members for $J,\chi$ by
+  isomorphism of pairs.
+\end{definition}
+
+\begin{lemma}[Isomorphism on the labels]
+  \label{lem:augline_injective}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.line_intertwiner_value, BMSZ.AC.PacketDescent.Augmentation.line_same_iff, BMSZ.AC.PacketDescent.Augmentation.classOf_injective}
+  \leanok
+  \uses{def:augline_class}
+  Two such lines are isomorphic exactly when the labels agree. In particular $c$ is
+  injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the compact intertwining relation to $1$. The image of $1$ is nonzero, and
+  scalar multiplication by both character values on this vector agrees for every
+  $g$. Cancel the vector and use extensionality of the characters. The identity
+  gives the converse. Equality in the quotient gives an isomorphism, proving
+  injectivity.
+\end{proof}
+
+\begin{lemma}[The scalar action on a compact simple module]
+  \label{lem:augline_equiv}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.scalar_span_stable, BMSZ.AC.PacketDescent.Augmentation.scalar_span_surjective, BMSZ.AC.PacketDescent.Augmentation.scalar_equiv}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.scalar_equiv_compact, BMSZ.AC.PacketDescent.Augmentation.scalar_equiv_inverse}
+  \leanok
+  If the full compact action on a compact simple pair $M$ is by scalars
+  $\lambda(g)$, every nonzero $x$ gives a linear isomorphism $\mathbb C\to M$ by
+  $z\mapsto zx$. This map intertwines the two compact actions and the inverse
+  recovers scalar multiplication.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The span of $x$ is stable under the scalar action and nonzero. Compact simplicity
+  makes it the whole space, so the linear map is surjective. Cancellation against
+  $x$ gives injectivity. Linearity identifies the scalar actions through this map.
+  Apply its inverse to recover the action on the line.
+\end{proof}
+
+\begin{lemma}[Transport of the character tests]
+  \label{lem:augline_tests}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.scalar_rational, BMSZ.AC.PacketDescent.Augmentation.scalar_flat, BMSZ.AC.PacketDescent.Augmentation.scalar_sector}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.character_tests, BMSZ.AC.PacketDescent.Augmentation.same_of_scalar}
+  \leanok
+  \uses{lem:augline_equiv,thm:augline_member}
+  If a member has scalar character $\lambda$, it satisfies all three label tests and
+  is isomorphic as a pair to the corresponding line.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the linear isomorphism above. Transport the coefficient expressions by
+  composing with the inverse map. Use the same curves as on the given member. For
+  each functional on the line compose with the inverse map. The compact velocities
+  and continuity of the vacuum are unchanged and the derivative is zero because the
+  differential vanishes. Test the kernel action on a nonzero vector. The map
+  intertwines both actions since both Lie actions vanish.
+\end{proof}
+
+\begin{theorem}[Exhaustion on a commuting image]
+  \label{thm:augline_exhaust}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.exists_label, BMSZ.AC.PacketDescent.Augmentation.unique_label, BMSZ.AC.PacketDescent.Augmentation.classOf_eq}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.classOf_rep}
+  \leanok
+  \uses{lem:augline_tests,lem:augline_injective}
+  Every member whose compact operators commute is isomorphic to exactly one of the
+  character lines and its class equals the image of that label.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The scalar character of a commuting compact image is obtained by the eigenspace
+  criterion for a finite-dimensional compact simple module. Transport the tests to
+  get the label and isomorphism. Two such identifications give an isomorphism of
+  lines and hence the same label. Pass to the quotient.
+\end{proof}
+
+\begin{theorem}[Classification on the sector quotient]
+  \label{thm:augline_bijective}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.classOf_surjective, BMSZ.AC.PacketDescent.Augmentation.classification, BMSZ.AC.PacketDescent.Augmentation.classification_equiv}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.classification_of_commutators, BMSZ.AC.PacketDescent.Augmentation.classification_of_abelian}
+  \leanok
+  \uses{thm:augline_exhaust,lem:augline_injective}
+  When compact operators commute on every member, $c$ is bijective and gives an
+  equivalence from the labels to the sector quotient. This holds if all commutators
+  lie in the projection kernel and $\chi$ is one on them, in particular for abelian
+  $G$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a representative of each class and use exhaustion to obtain a preimage.
+  Combine with injectivity and form the equivalence. In the commutator case the full
+  kernel test makes each commutator act trivially. In the abelian case
+  multiplicativity directly gives commutation.
+\end{proof}
