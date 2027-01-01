@@ -18,6 +18,30 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_submodule_supremum_has_an_explicit_family(self):
+        req = request(module="CombUnipotent.JInduction.Span", prompt="Submodule.iSup_induction")
+        before = req.copy()
+        got = guided(req, self.filter)
+        self.assertEqual(before, req)
+        self.assertIn("submodule_supremum", got["guidance"])
+        self.assertIn("motive :=", got["prompt"])
+        self.assertIn("iSup_le", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt="Submodule.span_induction")):
+            self.assertNotIn("submodule_supremum", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_cancel_after_reducing_pair_projections(self):
+        text = "∃! p : A × A, p.1 = y ∧ p.2 = x - y"
+        req = request(module="CombUnipotent.JInduction.Quotient", prompt=text)
+        before = req.copy()
+        got = guided(req, self.filter)
+        self.assertEqual(before, req)
+        self.assertIn("pair_projections", got["guidance"])
+        self.assertIn("sub_add_cancel", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt=text.replace(" - ", " + ")), dict(prompt="∃! x, f x = y - x")):
+            self.assertNotIn("pair_projections", guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_measurable_composition_uses_the_given_spaces(self):
         for prompt in ("MeasurePreserving f μ μ", "IsOpen.measure_pos"):
             req = request(module="CombUnipotent.LeviExtension.InducedRadical", prompt=prompt)

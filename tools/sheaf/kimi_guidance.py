@@ -141,6 +141,18 @@ MATRIX_EVALUATION = (
      "linear isometry, use rw with the full evaluation arguments or apply "
      "congrArg to that outer isometry. Keep it on both sides."),
 )
+SUBMODULE_SUPREMUM = (
+    ("submodule_supremum", "For containment of a sum of submodules use iSup_le "
+     "on each summand. For elimination Submodule.iSup_induction takes the "
+     "family as the first explicit argument and (motive := fun r => ...), "
+     "then the membership proof, mem i x hx, zero and add x y hx hy. "
+     "Avoid induction h using the bare theorem and the parameter s."),
+)
+PAIR_PROJECTIONS = (
+    ("pair_projections", "When reconstructing an element from a pair, reduce "
+     "the projections first with change or dsimp only. "
+     "For t + (x - t), commute the outer sum and use sub_add_cancel."),
+)
 APPLIED_FUNCTION = (
     ("applied_function", "When a rewrite cannot find a term inside an applied "
      "lambda, expose the application first. Use change with the evaluated "
@@ -267,6 +279,11 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.Unitary.UF")
                 and any(k in text for k in ("Matrix.one_apply", "mixColumns", "columnEvaluate"))):
             rules = MATRIX_EVALUATION + rules
+        if module.startswith("CombUnipotent.JInduction."):
+            if "Submodule.iSup_induction" in text:
+                rules = SUBMODULE_SUPREMUM + rules
+            if "∃!" in text and ".1" in text and ".2" in text and " - " in text:
+                rules = PAIR_PROJECTIONS + rules
         if ("open Matrix" in text and "mul_inv_rev" in text
                 and module.startswith(("CombUnipotent.Unitary.UF", "CombUnipotent.LeviExtension."))):
             rules = GROUP_INVERSE + rules

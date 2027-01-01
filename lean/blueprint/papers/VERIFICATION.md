@@ -2490,6 +2490,39 @@ the hypotheses of the individual declarations.
 | K869A | db45aa927d | 32 | 32 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945456, record check 4945613. |
 | K869B | db45aa927d | 23 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945452, record check 4945613. |
 | K869C | db45aa927d | 27 | 29 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945453, record check 4945613. |
+| K870A | cdd59b3855 | 31 | 34 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945825, record check 4945901. |
+| K870B | cdd59b3855 | 26 | 27 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945824, record check 4945901. |
+| K870C | cdd59b3855 | 22 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945823, record check 4945901. |
+
+K870A through K870C cover [the supported quotient](joseph/supported-quotient.md)
+in [#874](https://github.com/jiajunma/unipotentrepn/issues/874),
+[the modulus comparison](parabolic/modulus-comparison.md) in
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[simultaneous projections](lifts/simultaneous-projection.md) in
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4945692 verified the sources of `cdd59b38555da230deeedab832039fe7544edaa9` by strict coverage,
+the library build, Audit on 165,550 declarations in 18,336 modules, Reader
+on 67,420 names in 797 chapters and the downstream test.
+Fresh kernel replay checked all 84 declarations with only the permitted
+axioms. Jobs 4945900 and 4945901 checked source comparison and records.
+
+SHEAF 4945446 and 4945630, export 4945690 and audit 4945788 cover
+76 Kimi proofs in 91 deliveries and 43 ordinary statements in 45
+deliveries. Codex supplied 33 key statements and eight definitions.
+The [fourth-attempt review](../../../sheaf/PRODUCTION.md#restriction-to-the-supported-quotient)
+accounts separately for eight exhausted deliveries on two auxiliaries.
+
+A full ambient row action now gives a restriction and explicit section
+on the strict quotient. Identifying the actual basal rows, both quotient
+actions and the geometric kernel remains open. The determinant identifies
+the specified parabolic modulus under the chart, Haar and covariance
+hypotheses. The actual factorizations and determinant calculations,
+the induced module comparison and the cycle formula remain open.
+Two orthogonal projections give the joint real convex hull under the
+given isometric actions. Applying this to columns, proving a positive
+normalization, checking the specified unitary representation, nonzero
+projection, bounds and the positive pairing in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808) remain separate.
 
 K869A through K869C cover [common kernel support](joseph/common-kernel.md)
 in [#873](https://github.com/jiajunma/unipotentrepn/issues/873),

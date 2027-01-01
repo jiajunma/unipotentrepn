@@ -257,6 +257,52 @@ deliveries. Export 4945152 counted 73 jobs with a retained request,
 including two mixed batches with one retired member each.
 
 
+## Restriction to the supported quotient
+
+The [supported restriction](../lean/blueprint/papers/joseph/supported-quotient.md)
+for [#874](https://github.com/jiajunma/unipotentrepn/issues/874) used
+controllers 4945446 and 4945630. The first completed 71 nodes, including
+all 26 AC nodes and 22 unitarity nodes. Two auxiliary proofs reached the
+four-delivery limit. The review covered their statements, the full
+written argument, each candidate and compiler log and the original
+delivery records.
+
+| Attempt | JQuotSplit | JQuotSpan |
+|---|---|---|
+| 1 | 4945500 residual equation | 4945551 invalid unfold syntax |
+| 2 | 4945518 residual equation | 4945560 bare eliminator |
+| 3 | 4945540 residual equation | 4945567 bare eliminator |
+| 4 | 4945549 residual equation | 4945590 invalid argument name |
+
+In the first column, `abel` did not close the sum with the two
+projections of the chosen pair. In the second column,
+`Submodule.iSup_induction` requires the family as its first explicit
+argument and the predicate as `motive`. The attempted argument `s`
+does not exist. Neither error fits the recorded unchanged-source
+rechecks. Both nodes remain exhausted. The project guidance covers
+the eliminator arguments and cancellation after reducing projections.
+
+The revised [argument](../lean/blueprint/papers/joseph/supported-quotient.md)
+tests an arbitrary subspace predicate on every summand in both directions,
+using the least upper bound property. This supplies the original application
+`supported_map_factor` directly on the subtype. The original quotient
+statement uses the verified residual and uniqueness lemmas on quotient
+classes. Commuting the two summands reduces the reconstruction to
+subtraction followed by addition.
+
+Job 4945628 checked the eight archived deliveries, the prior job history,
+the absence of requests for all seven waiting targets and the unchanged
+ledger. Only two waiting proofs changed dependencies. The statements
+were preserved. Plan 4945629 led to 11 first deliveries across eight
+targets, including the new general criterion and the seven descendants.
+The last was `supported_quotient_section` in job 4945684.
+
+The two controllers used 98 Kimi jobs for 144 requests. Export 4945690
+verified 91 proof deliveries and 45 ordinary statement deliveries for
+the surviving modules. Seven jobs only carried retired proofs. Job 4945500
+also carried the retained JQuotRealize task. The eight failed proofs
+remain recorded separately from the verified declarations.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)
