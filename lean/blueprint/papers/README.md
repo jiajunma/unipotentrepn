@@ -30,6 +30,11 @@ Both tables use the same 285 identifiers in source order. The following counts c
 |C|20|0|45|9|2|0|15|1|0|92|
 |Total|100|9|64|9|2|0|17|1|1|203|
 
+For Counting §3.6, [signed inversion](joseph/inversion.md) and
+[order reversal](joseph/double-cells.md) prove the finite Coxeter
+calculation for the two regular bases. The [comparison with projectives](joseph/lefschetz.md)
+and the application to the integral Weyl group in C-3.21 remain open.
+
 [Coherent continuation and annihilator varieties](../../../papers/BMSZ_annihilator_varieties.pdf) gives a short argument for the real comparison and the one-ideal bound, with a proposed orbit comparison by orbital varieties. The [source](../../../papers/BMSZ_annihilator_varieties.tex) links the Lean proofs and open inputs for Counting §§3–5 and JAMS 3.6.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.

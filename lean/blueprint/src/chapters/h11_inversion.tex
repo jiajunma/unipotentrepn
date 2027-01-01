@@ -1,0 +1,139 @@
+\chapter{Signed inversion of canonical columns}
+\label{chap:h11_inversion}
+
+Let $W$ be a finite Coxeter group with longest element $b$. Use the integral Laurent
+ring, its involution $\iota$ sending $v$ to $v^{-1}$, and $d=v^{-1}-v$. Write
+$C_y(z)=h_{z,y}$ for the canonical columns of H1. The calculation includes the
+trivial system and products.
+
+\begin{definition}[Signed pairing and specialization]
+  \label{def:h11d_pair}
+  \lean{BMSZ.Counting.Hecke.atOne, BMSZ.Counting.Hecke.atOneColumn, BMSZ.Counting.Hecke.dualColumn}
+  \lean{BMSZ.Counting.Hecke.lengthSign, BMSZ.Counting.Hecke.signedPair}
+  \leanok
+  Put $e_z=(-1)^{\ell(z)}$ and $F(f,g)=\sum_z e_z f(zb)g(z)$. Write
+  $T_y(x)=h_{x,y}(1)$ for evaluation at one, and set $c_u(x)=e_u e_x T_{bu}(bx)$.
+\end{definition}
+
+\begin{lemma}[Length signs]
+  \label{lem:h11d_sign}
+  \lean{BMSZ.Counting.Hecke.lengthSign_cases, BMSZ.Counting.Hecke.lengthSign_fixed, BMSZ.Counting.Hecke.lengthSign_simple}
+  \lean{BMSZ.Counting.Hecke.lengthSign_inv, BMSZ.Counting.Hecke.lengthSign_longest, BMSZ.Counting.Hecke.lengthSign_one}
+  \lean{BMSZ.Counting.Hecke.lengthSign_square, BMSZ.Counting.Hecke.lengthSign_translate}
+  \leanok
+  \uses{def:h11d_pair}
+  The signs are fixed by $\iota$, are invariant under inversion, square to one and
+  change sign under a simple step. We have $e_1=1$ and $e_{bx}e_{bu}=e_xe_u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use parity of the length. A simple step changes length by one. Longest translation
+  complements it in $\ell(b)$, and the two extra copies of $e_b$ cancel.
+\end{proof}
+
+\begin{lemma}[The top coefficient]
+  \label{lem:h11d_top}
+  \lean{BMSZ.Counting.Hecke.signedPair_add_left, BMSZ.Counting.Hecke.signedPair_smul_left, BMSZ.Counting.Hecke.signedPair_sub_left}
+  \lean{BMSZ.Counting.Hecke.signedPair_add_right, BMSZ.Counting.Hecke.signedPair_smul_right, BMSZ.Counting.Hecke.signedPair_sub_right}
+  \lean{BMSZ.Counting.Hecke.signedPair_zero, BMSZ.Counting.Hecke.signedPair_unit, BMSZ.Counting.Hecke.bar_longest}
+  \leanok
+  \uses{def:h11d_pair,lem:h11d_sign}
+  The pairing is bilinear. Pairing against $H_1$ gives $f(b)$, and $\overline
+  f(b)=\iota(f(b))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Distribute the finite sum and evaluate its single surviving term at the identity.
+  Expand $f$ in standard vectors. Every index other than $b$ has smaller length and
+  its bar has zero coefficient at $b$. The leading coefficient of the bar of $H_b$
+  is one.
+\end{proof}
+
+\begin{lemma}[Signed adjunction]
+  \label{lem:h11d_adj}
+  \lean{BMSZ.Counting.Hecke.simple_sum, BMSZ.Counting.Hecke.descent_complement, BMSZ.Counting.Hecke.signed_left_row}
+  \lean{BMSZ.Counting.Hecke.signed_right_row, BMSZ.Counting.Hecke.signed_off_diagonal, BMSZ.Counting.Hecke.signed_adjoint}
+  \lean{BMSZ.Counting.Hecke.signed_inverse_left, BMSZ.Counting.Hecke.signed_inverse_right}
+  \leanok
+  \uses{lem:h11d_top,lem:h11d_sign}
+  For left multiplication $L$ by $H_s$, $F(Lf,g)+F(f,Lg)=dF(f,g)$. Moving $L$ across
+  the pairing replaces it by $d-L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the two row formulas reindex the first off-diagonal sum by $z\mapsto sz$. The
+  length sign changes and the two sums cancel. Exactly one of $sz<z$ and $szb<zb$
+  holds by complementary lengths. Thus each remaining term contributes once to
+  $dF(f,g)$. Subtract the other term to get both inverse identities.
+\end{proof}
+
+\begin{theorem}[Compatibility with bar]
+  \label{thm:h11d_bar}
+  \lean{BMSZ.Counting.Hecke.bar_inverse_vector, BMSZ.Counting.Hecke.bar_simple_vector, BMSZ.Counting.Hecke.signed_bar_step}
+  \lean{BMSZ.Counting.Hecke.signed_bar, BMSZ.Counting.Hecke.signed_canonical_fixed}
+  \leanok
+  \uses{lem:h11d_top,lem:h11d_adj}
+  We have $F(\overline f,\overline g)=\iota(F(f,g))$. In particular $F(C_y,C_t)$ is
+  fixed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct in the second variable by generation of the regular module, keeping $f$
+  arbitrary. Bilinearity and semilinearity handle sums, zero and scalars, and the
+  top coefficient handles $H_1$. For $Lg$ use $\overline{Lg}=(L-d)\overline g$.
+  Signed adjunction gives $-F(L\overline f,\overline g)$. Use $L\overline
+  f=\overline{(L-d)f}$ and the induction hypothesis, then signed adjunction again.
+  Both canonical columns are bar fixed.
+\end{proof}
+
+\begin{lemma}[Removing the diagonal]
+  \label{lem:h11d_powers}
+  \lean{BMSZ.Counting.Hecke.strictPowers_add, BMSZ.Counting.Hecke.strictPowers_neg, BMSZ.Counting.Hecke.strictPowers_sign}
+  \lean{BMSZ.Counting.Hecke.strictPowers_sum, BMSZ.Counting.Hecke.strictPowers_mul, BMSZ.Counting.Hecke.canonical_negative}
+  \lean{BMSZ.Counting.Hecke.canonical_cross, BMSZ.Counting.Hecke.signed_diagonal, BMSZ.Counting.Hecke.signed_remove}
+  \lean{BMSZ.Counting.Hecke.signed_difference}
+  \leanok
+  \uses{def:h11d_pair,lem:h11d_sign}
+  The difference $F(C_y,C_t)-e_t[y=tb]$ has only strictly positive powers of $v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each entry has no negative powers. In a product with a strictly positive factor,
+  an exponent at most zero forces a vanishing coefficient in every convolution term.
+  Only $z=t$ and $zb=y$ allow two diagonal entries, whose product is one. Remove
+  that contribution, then use stability under sign and finite sums.
+\end{proof}
+
+\begin{theorem}[The integral inversion formula]
+  \label{thm:h11d_inversion}
+  \lean{BMSZ.Counting.Hecke.signed_delta_fixed, BMSZ.Counting.Hecke.signed_canonical, BMSZ.Counting.Hecke.inverse_translated_entry}
+  \lean{BMSZ.Counting.Hecke.inverse_longest_test, BMSZ.Counting.Hecke.signed_reindex, BMSZ.Counting.Hecke.canonical_inversion}
+  \leanok
+  \uses{thm:h11d_bar,lem:h11d_powers}
+  For every $y,t$ one has $\sum_z e_z h_{bz,y}h_{z,t}=e_t[y=bt]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The strictly positive difference is fixed by inversion of powers, so all its
+  coefficients vanish. Apply $F(C_y,C_t)=e_t[y=tb]$ to $y^{-1},t^{-1}$ and replace
+  $z$ by $z^{-1}$. Inversion preserves the canonical entries with both indices
+  inverted. Use $b^{-1}=b$ to turn right translation into left translation.
+\end{proof}
+
+\begin{theorem}[The dual integral columns]
+  \label{thm:h11d_dual}
+  \lean{BMSZ.Counting.Hecke.longest_twice, BMSZ.Counting.Hecke.inversion_translated, BMSZ.Counting.Hecke.canonical_dual_identity}
+  \lean{BMSZ.Counting.Hecke.canonical_dual_map, BMSZ.Counting.Hecke.atOne_lengthSign, BMSZ.Counting.Hecke.atOne_signed_term}
+  \lean{BMSZ.Counting.Hecke.dual_column_pairing, BMSZ.Counting.Hecke.finite_signed_inversion}
+  \leanok
+  \uses{thm:h11d_inversion,lem:h11d_sign}
+  For a longest element the duality identity holds after every ring map from the
+  Laurent ring to a commutative ring. In particular $\sum_x c_u(x)T_y(x)=[y=u]$ in
+  $\mathbf Z$. Such a longest element exists for every finite system.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Set $t=bu$ and $z=bx$ in the inversion identity. Multiply by $e_{bu}$ and cancel
+  the square of the sign. The resulting scalar is $e_x e_u$. Apply the ring map term
+  by term, then specialize at one. Finiteness supplies the longest element.
+\end{proof}

@@ -2437,6 +2437,30 @@ the hypotheses of the individual declarations.
 | K850A | d3d4bb3114 | 57 | 63 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935117, record check 4935162. |
 | K851A | d33b69c411 | 36 | 38 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935624, record check 4935686. |
 | K851B | d33b69c411 | 103 | 109 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935625, record check 4935686. |
+| K852A | c7d6fa0a9d | 55 | 59 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935932, record check 4939243. |
+| K852B | c7d6fa0a9d | 50 | 58 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935933, record check 4939243. |
+
+K852A and K852B cover [signed inversion](joseph/inversion.md) and
+[the two regular bases](joseph/double-cells.md) at
+`c7d6fa0a9dba3ab5f1fc804a9875cbc11cb020df` for
+[#855](https://github.com/jiajunma/unipotentrepn/issues/855) and
+[#856](https://github.com/jiajunma/unipotentrepn/issues/856).
+Job 4935838 checked the original proof sources. Job 4939259 built
+and audited all 17,145 modules after integration, with 163,997
+declarations. Reader checked 66,167 distinct names in 743 chapters.
+Job 4939248 compared the frozen inputs with the integrated sources.
+All 117 targets agree. Fresh replay used only the allowed axioms.
+The records include type hashes and no separate statement specifications.
+Job 4939247 matched all 102 Kimi proof bodies to the source. Kimi supplied
+88 ordinary statements and Codex supplied 14 key statements.
+
+For finite Coxeter systems the signed Laurent identity specializes
+to the duality of the canonical and signed columns. The inverse
+transpose formula for the two regular actions shows that longest
+multiplication reverses two-sided reachability and induces an
+involution of double cells. This proves the order calculation in H11.
+The identification of constituents on the quotients and the comparison
+with projectives in H10 require further arguments.
 
 K851A and K851B cover [the product and trace](joseph/product.md)
 and [the canonical basis](joseph/canonical.md) at

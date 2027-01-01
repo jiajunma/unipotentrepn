@@ -420,6 +420,11 @@ to any integral root subsystem in the question.
 
 ## H11. The sign and the order
 
+The [signed pairing](inversion.md) proves the Laurent identity below by
+regular induction. The [two regular bases](double-cells.md) then give
+order reversal directly on the complex double cells. Their comparison
+with the projective basis uses the preceding geometric steps.
+
 Let $\epsilon$ be the linear automorphism of the Hecke
 algebra with $\epsilon(H_s)=-H_s^{-1}$. It sends
 $H_z$ to $(-1)^{\ell z}\overline{H_z}$, as follows

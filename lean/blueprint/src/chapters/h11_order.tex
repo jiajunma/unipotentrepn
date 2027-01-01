@@ -1,0 +1,136 @@
+\chapter{Dual regular bases and double cells}
+\label{chap:h11_order}
+
+Use the complex space of functions on $W$ with its bilinear dot product. This
+section concerns the two-sided order on the regular bases. Its comparison with the
+projective realization is a separate step.
+
+\begin{definition}[Signs, columns and regular operators]
+  \label{def:h11w_vectors}
+  \lean{BMSZ.Counting.Hecke.changeLeft, BMSZ.Counting.Hecke.columnDot, BMSZ.Counting.Hecke.complexColumn}
+  \lean{BMSZ.Counting.Hecke.complexDual, BMSZ.Counting.Hecke.complexSign, BMSZ.Counting.Hecke.regularOperator}
+  \leanok
+  Extend $T,c,e$ to complex scalars. Write $[f,g]=\sum_x f(x)g(x)$. For $p=(a,r)$
+  put $(P(p)f)(x)=f(a^{-1}xr)$ and $\theta(p)=(bab,r)$.
+\end{definition}
+
+\begin{lemma}[Complex signs and longest translation]
+  \label{lem:h11w_signs}
+  \lean{BMSZ.Counting.Hecke.parity_exponent, BMSZ.Counting.Hecke.complexSign_mul, BMSZ.Counting.Hecke.complexSign_inv}
+  \lean{BMSZ.Counting.Hecke.complexSign_ne, BMSZ.Counting.Hecke.complexSign_square, BMSZ.Counting.Hecke.complexSign_translate}
+  \lean{BMSZ.Counting.Hecke.complexDual_apply, BMSZ.Counting.Hecke.complexDual_translate}
+  \leanok
+  \uses{def:h11w_vectors,lem:h11d_sign}
+  The complex sign is multiplicative, has square one and is unchanged under
+  inversion. In particular $c_{bj}(bx)=e_je_xT_j(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use additivity of length modulo two for the product and cancel even powers.
+  Substitute $bj,bx$ in the defining formula and cancel both occurrences of $b$ and
+  the two factors of $e_b$.
+\end{proof}
+
+\begin{lemma}[Coordinate extraction and independence]
+  \label{lem:h11w_dual}
+  \lean{BMSZ.Counting.Hecke.columnDot_comm, BMSZ.Counting.Hecke.columnDot_zero, BMSZ.Counting.Hecke.columnDot_linearCombination}
+  \lean{BMSZ.Counting.Hecke.columnDot_of_dual, BMSZ.Counting.Hecke.columnDot_independent, BMSZ.Counting.Hecke.columnDot_repr}
+  \lean{BMSZ.Counting.Hecke.complex_pairing, BMSZ.Counting.Hecke.complex_pairing_rev, BMSZ.Counting.Hecke.complexColumn_independent}
+  \lean{BMSZ.Counting.Hecke.complexDual_independent}
+  \leanok
+  \uses{thm:h11d_dual,def:h11w_vectors}
+  The two families are dual and linearly independent. Pairing a linear combination
+  against the opposite family recovers each coefficient, hence also gives the
+  coordinates in the associated basis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Extend the integral pairing to complex scalars and interchange factors by
+  symmetry. Distribute the finite sum over a linear combination. All terms but the
+  selected diagonal vanish. Pair a zero combination with every opposite vector to
+  deduce independence. Apply extraction to the basis expansion of an arbitrary
+  vector.
+\end{proof}
+
+\begin{lemma}[Regular product action]
+  \label{lem:h11w_action}
+  \lean{BMSZ.Counting.Hecke.regularOperator_apply, BMSZ.Counting.Hecke.regularOperator_mul, BMSZ.Counting.Hecke.regularOperator_one}
+  \lean{BMSZ.Counting.Hecke.regular_action_exists, BMSZ.Counting.Hecke.regular_sum_subst, BMSZ.Counting.Hecke.regular_dot_adjoint}
+  \leanok
+  \uses{def:h11w_vectors}
+  The $P(p)$ define a representation with $[f,P(p)g]=[P(p^{-1})f,g]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identity fixes every coordinate. With $q=(d,t)$ successive evaluation gives
+  $d^{-1}a^{-1}xrt$, as for $pq$. In the dot product substitute $x=azr^{-1}$, whose
+  inverse substitution is $z=a^{-1}xr$.
+\end{proof}
+
+\begin{definition}[Two bases and their matrix coefficients]
+  \label{def:h11w_bases}
+  \lean{BMSZ.Counting.Hecke.columnBasis, BMSZ.Counting.Hecke.doubleAction, BMSZ.Counting.Hecke.regularEntry}
+  \lean{BMSZ.Counting.Hecke.simpleBasis}
+  \leanok
+  \uses{lem:h11w_dual,lem:h11w_action}
+  Use the two independent families of cardinality $\dim\mathbf C^W$ as bases and the
+  preceding product representation as the double action. Write $A(p;i,j)$ and
+  $D(p;i,j)$ for the coefficients at $j$ of the translate of vector $i$ in the $T$
+  and $c$ bases respectively.
+\end{definition}
+
+\begin{theorem}[Inverse transpose]
+  \label{thm:h11w_transpose}
+  \lean{BMSZ.Counting.Hecke.doubleAction_apply, BMSZ.Counting.Hecke.columnBasis_apply, BMSZ.Counting.Hecke.simpleBasis_apply}
+  \lean{BMSZ.Counting.Hecke.columnBasis_repr, BMSZ.Counting.Hecke.simpleBasis_repr, BMSZ.Counting.Hecke.column_entry}
+  \lean{BMSZ.Counting.Hecke.simple_entry, BMSZ.Counting.Hecke.simple_entry_transpose}
+  \leanok
+  \uses{def:h11w_bases,lem:h11w_action,lem:h11w_dual}
+  For every $p,i,j$ the matrix entries satisfy $D(p;i,j)=A(p^{-1};j,i)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take coordinates using the opposite basis. Then
+  $D(p;i,j)=[T_j,P(p)c_i]=[c_i,P(p^{-1})T_j]$. The last term is the required $T$
+  coordinate.
+\end{proof}
+
+\begin{theorem}[Signed translation]
+  \label{thm:h11w_twist}
+  \lean{BMSZ.Counting.Hecke.changeLeft_inv, BMSZ.Counting.Hecke.entry_sign_product, BMSZ.Counting.Hecke.signed_entry_term}
+  \lean{BMSZ.Counting.Hecke.simple_entry_twist, BMSZ.Counting.Hecke.entry_sign_ne, BMSZ.Counting.Hecke.simple_entry_ne}
+  \leanok
+  \uses{lem:h11w_signs,thm:h11w_transpose}
+  We have $D(p;i,j)=e_i e_j e_a e_r A(\theta(p);bi,bj)$. Consequently $D(p;i,j)$ is
+  nonzero precisely when $D(\theta(p)^{-1};bj,bi)$ is nonzero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the pairing for $A$ substitute $bx$ for the row. Use $c_{bj}(bx)=e_j e_x
+  T_j(x)$ and $(bab)^{-1}bxr=ba^{-1}xr$. The sign multiplying the sum cancels the
+  second factor $e_j$ and gives the summand of $D$. All four signs are nonzero, so
+  the inverse transpose identity gives the equivalence.
+\end{proof}
+
+\begin{theorem}[Order reversal on double cells]
+  \label{thm:h11w_order}
+  \lean{BMSZ.Counting.Hecke.simple_edge_iff, BMSZ.Counting.Hecke.longest_edge, BMSZ.Counting.Hecke.longest_edge_iff}
+  \lean{BMSZ.Counting.Hecke.longest_path, BMSZ.Counting.Hecke.longest_reach_iff, BMSZ.Counting.Hecke.longest_both_iff}
+  \lean{BMSZ.Counting.Hecke.longest_double_iff, BMSZ.Counting.Hecke.longest_double_image, BMSZ.Counting.Hecke.longest_image_involutive}
+  \lean{BMSZ.Counting.Hecke.finite_longest_order}
+  \leanok
+  \uses{thm:h11w_twist}
+  In the $c$ basis, $i$ reaches $j$ for the two-sided relation if and only if $bj$
+  reaches $bi$. Left multiplication by $b$ maps the double cell of $i$ onto that of
+  $bi$ and acts on cells by an involution.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An edge is witnessed by a nonzero entry of the product representation. Signed
+  translation reverses its direction with the translated indices. Apply the
+  implication twice for the converse. Reverse a path by induction, prepending its
+  last reversed edge, and keep the empty path. Product reachability equals the
+  closure of the two factor relations by the mixed-path theorem. Apply the
+  equivalence to both directions and use $b^2=1$ for equality of sets and
+  involutivity.
+\end{proof}
