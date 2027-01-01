@@ -13,7 +13,7 @@ NAME = re.compile(r"[^\s./\\:]+(?:\.[^\s./\\:]+)*")
 FIELDS = {"id", "kind", "target", "source", "statement", "stmt_deps", "proof_deps", "proof",
           "formal", "argument", "proof_origin", "mathlib_searches", "mathlib_match", "lean", "bmsz"}
 META = {"scope", "issue", "mode", "hypotheses", "corrections", "sources",
-        "labels", "route", "origin_id", "context", "evidence", "review"}
+        "labels", "description", "route", "origin_id", "context", "evidence", "review"}
 
 
 def text(value):
@@ -87,20 +87,36 @@ def check_node(d, rev):
     mode = m.get("mode")
     require(type(d.get("target", False)) is bool, f"{i} has a non-boolean target flag")
     if d.get("target"):
-        require(d["kind"] == "statement" and mode != "mathlib",
+        require(d["kind"] == "statement" and mode not in {"mathlib", "source"},
                 f"{i} is not a project theorem")
-    require(mode in ("seed", "split", "mathlib", "reuse", "route"), f"{i} invalid mode")
+    require(mode in ("seed", "split", "mathlib", "reuse", "route", "source"), f"{i} invalid mode")
     require(isinstance(pf, list), f"{i} proof must be a list")
     require(("mathlib_match" in d) == (mode == "mathlib"), f"{i} ambiguous Mathlib leaf")
-    require(("lean" in d) == (mode == "reuse"), f"{i} unexpected Lean binding")
+    require(("lean" in d) == (mode in {"reuse", "source"}), f"{i} unexpected Lean binding")
     if "labels" in m:
         require(mode in {"reuse", "mathlib"} and texts(m["labels"]) and m["labels"],
                 f"{i} invalid blueprint labels")
-    if mode == "reuse":
+    if mode == "source":
+        require("description" in m and not d.get("target"), f"{i} is inspection-only")
+    if "description" in m:
+        info = m["description"]
+        require(mode in {"reuse", "source"} and not pf and not d["proof_deps"]
+                and not d["stmt_deps"] and d["kind"] == "statement"
+                and isinstance(info, dict) and set(info) ==
+                {"scope", "input", "formula", "translation", "review"}
+                and text(info["formula"]) and isinstance(binding, dict)
+                and "code" in binding and "labels" not in m,
+                f"{i} needs one supplementary statement without a written proof")
+        require(info["scope"] in {"public", "private", "instance", "generated"}
+                and (mode == "source" or info["scope"] == "public")
+                and binding.get("declaration", "").startswith("_private.") == (info["scope"] == "private"),
+                f"{i} violates declaration visibility")
+    if mode in {"reuse", "source"}:
         fields = {"module", "declaration", "statement"}
         require(isinstance(binding, dict) and set(binding) in (fields, fields | {"code", "kind", "span"})
                 and all(text(binding[k]) for k in fields) and MODULE.fullmatch(binding["module"])
-                and NAME.fullmatch(binding["declaration"]) and text(m.get("evidence"))
+                and NAME.fullmatch(binding["declaration"])
+                and (mode == "source" or text(m.get("evidence")))
                 and text(m.get("review")), f"{i} needs a reviewed library binding")
         if "code" in binding:
             require(text(binding["code"]) and binding["statement"] in binding["code"]
@@ -140,7 +156,7 @@ def check_node(d, rev):
                     bool(d["stmt_deps"]) == (mode == "split"),
                     f"{i} definition needs its notions before stage 2")
         return
-    if mode == "reuse" and not pf:
+    if mode in {"reuse", "source"} and not pf:
         require(not d["proof_deps"], f"{i} library boundary has no proof steps")
         return
     require(pf and text(d.get("proof_origin")), f"{i} missing written proof or origin")
@@ -242,7 +258,7 @@ def project(nodes, targets, root=ROOT):
     require(targets and texts(list(targets)), "Supply distinct targets")
     for i in targets:
         require(i in nodes and nodes[i]["kind"] == "statement"
-                and nodes[i]["bmsz"]["mode"] != "mathlib", f"{i} is not a project theorem")
+                and nodes[i]["bmsz"]["mode"] not in {"mathlib", "source"}, f"{i} is not a project theorem")
 
     def expand(ids):
         return list(dict.fromkeys(j for i in ids for j in native_ids(nodes, i)))
@@ -256,6 +272,7 @@ def project(nodes, targets, root=ROOT):
         if i in projected:
             continue
         original = nodes[i]
+        require(original["bmsz"]["mode"] != "source", f"{i} is inspection-only")
         node = dict(original, target=i in native)
         # A component or reading reference does not add premises to a proof.
         node.pop("formal", None)

@@ -85,7 +85,9 @@ def snapshot(draft, nodes):
             z.write((encode(row) + "\n").encode())
     groups = output / "blueprint.jsonl"
     write_lines(groups, (labels[k] for k in sorted(labels)))
+    notes = output / "statements.jsonl"
+    write_lines(notes, (nodes[k] for k in sorted(nodes) if "description" in nodes[k]["bmsz"]))
     routes = output / "routes.jsonl"
     write_lines(routes, (nodes[k] for k in sorted(nodes)
-                         if nodes[k]["bmsz"]["mode"] not in {"reuse", "mathlib"}))
-    return {p.relative_to(draft).as_posix(): sha(p.read_bytes()) for p in (data, groups, routes)}
+                         if nodes[k]["bmsz"]["mode"] not in {"reuse", "source", "mathlib"}))
+    return {p.relative_to(draft).as_posix(): sha(p.read_bytes()) for p in (data, groups, routes, notes)}

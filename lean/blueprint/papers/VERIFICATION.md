@@ -2401,6 +2401,18 @@ kind, statement specification, projection owner, type hash and axioms.
 | K846C | f3d929c749 | 38 | 42 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931648, record check 4931692. |
 | K846D | f3d929c749 | 32 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931649, record check 4931692. |
 | BR1A | e5b963d97b | 22 | 71 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4932084, record check 4932134. |
+| BR1B | ce93b5ddcd | 292 | 848 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4932361, record check 4932394. |
+
+For the [code-only statements](https://github.com/jiajunma/unipotentrepn/issues/845),
+BR1B checks another 848 theorem terms outside Reader, including 845 private
+declarations and three local instance proofs. Job 4932353 identified the
+pending terms. Job 4932354 froze their inputs. Fresh replay checked the
+exact internal names against their owning modules with no differences
+from the live Lean sources and only the permitted axioms. The local
+instances are checked as proof terms. Neither they nor the private names
+become global registrations. Replay checks the Lean terms. The English
+statements have their own review and do not supply written proofs.
+
 
 For the SHEAF join in [#822](https://github.com/jiajunma/unipotentrepn/issues/822),
 BR1A covers the 71 Reader names missing from the current replay identities.

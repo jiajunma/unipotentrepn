@@ -5,6 +5,7 @@ from collections import defaultdict
 from copy import deepcopy
 import re
 
+import descriptions
 import graph
 import passages
 import spans
@@ -68,7 +69,8 @@ class Catalog:
         self.commands, self.external = spans.load()
         self.bindings = {n: d for n, d in self.commands.items() if n in self.groups and d.batch}
         self.paper = targets.register()
-        self.ids = {n: identity(n) for n in self.groups}
+        self.notes = descriptions.load(self.commands, self.groups)
+        self.ids = {n: identity(n) for n in (*self.groups, *self.notes)}
         self.roots = {}
         for row in rows(DATA / "dag/targets.tsv"):
             names = expand(self.labels, [row["selector"]])
@@ -141,6 +143,7 @@ class Catalog:
                                       result=[dict(query=n, result=row["url"])]),
                 mathlib_match=dict(declaration=n, comparison="Reader resolves this exact name in "
                                    "Mathlib on YoungDiagram at the pinned revision."))
+        nodes.update(descriptions.declarations(self.notes, self.commands, self.ids, statement))
         return nodes
 
     def route(self, refs, level, review):

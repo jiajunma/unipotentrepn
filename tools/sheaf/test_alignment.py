@@ -5,6 +5,7 @@ from copy import deepcopy
 import unittest
 
 import align
+import descriptions
 import graph
 import implementation
 import library
@@ -180,6 +181,100 @@ class AlignmentTest(unittest.TestCase):
         d["lean"]["code"] = "another declaration"
         with self.assertRaisesRegex(ValueError, "inconsistent"):
             graph.check_node(d, graph.pin())
+
+    def test_statement_selection(self):
+        from types import SimpleNamespace
+
+        decl = SimpleNamespace(kind="theorem", projection=False)
+        current = {"a": decl, "b": decl, "c": decl, "d": decl,
+                   "p": SimpleNamespace(kind="theorem", projection=True),
+                   "f": SimpleNamespace(kind="definition", projection=False)}
+        commands = current.keys() - {"d"}
+        self.assertEqual(descriptions.eligible(commands, {"b"}, current), {"a", "c"})
+        self.assertEqual(descriptions.coverage(commands, {"b"}, {"c": {}}, current),
+                         {"eligible": 2, "missing": 1, "first_missing": ["a"]})
+
+    def test_supplementary_statements(self):
+        c = self.catalog
+        self.assertTrue(c.notes)
+        self.assertFalse(c.groups.keys() & c.notes.keys())
+        self.assertTrue({"MYD", "CountingProof", "Howe"} <=
+                        {c.commands[n].module.split(".")[1] for n in c.notes})
+        for n, row in c.notes.items():
+            d = self.nodes[c.ids[n]]
+            self.assertEqual(d["statement"], row["statement"])
+            self.assertEqual(d["bmsz"]["description"]["formula"], row["formula"])
+            self.assertNotIn("proof", d)
+            self.assertNotIn("formal", d)
+            self.assertEqual(d["lean"]["declaration"], n)
+            self.assertEqual(d["bmsz"].get("evidence"), c.commands[n].batch)
+            self.assertEqual(align.resolve(self.nodes, c, [n]), [c.ids[n]])
+
+    def test_readable_statement_and_proof(self):
+        c = self.catalog
+        n = "AC.base_nonzero"
+        i = c.ids[n]
+        result = align.readable(i, self.nodes[i], code=True)
+        self.assertIn(c.notes[n]["statement"], result)
+        self.assertIn(c.notes[n]["formula"], result)
+        self.assertIn(self.nodes[i]["lean"]["code"], result)
+        self.assertIn("\n\n### Lean proposition\n\n~~~lean\n", result)
+        self.assertIn("No separate written proof", result)
+        self.assertNotIn("### Written proof", result)
+        k = "HoweRealDuality"
+        self.assertIn("### Written proof", align.readable(k, self.nodes[k]))
+        self.assertIn("component", align.readable("C-2.22", self.nodes["C-2.22"]))
+
+    def test_statement_visibility(self):
+        self.assertEqual(descriptions.visibility("u", "protected theorem u : True"), "public")
+        self.assertEqual(descriptions.visibility("_private.D.0.u", "lemma u : True"), "private")
+        self.assertEqual(descriptions.visibility("u", "local instance u : P"), "instance")
+        self.assertEqual(descriptions.visibility("u", "structure X where"), "generated")
+
+    def test_header_comparison(self):
+        c = self.catalog
+        n = next(iter(c.notes))
+        r, b = c.notes[n], c.commands[n]
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / "types.jsonl"
+            one = json.dumps([b.module, n, {"formula": r["formula"]}, None]) + "\n"
+            p.write_text(one)
+            self.assertEqual(descriptions.compare_types({n: r}, c.commands, p), 1)
+            with self.assertRaisesRegex(ValueError, "Changed Lean proposition"):
+                descriptions.compare_types({n: dict(r, formula="False")}, c.commands, p)
+            p.write_text(one + one)
+            with self.assertRaisesRegex(ValueError, "duplicate header"):
+                descriptions.compare_types({n: r}, c.commands, p)
+            p.write_text("")
+            with self.assertRaisesRegex(ValueError, "Missing"):
+                descriptions.compare_types({n: r}, c.commands, p)
+
+    def test_protect_private_statements(self):
+        c = self.catalog
+        n = next(n for n in c.notes if n.startswith("_private."))
+        i = c.ids[n]
+        d = deepcopy(self.nodes[i])
+        self.assertEqual(d["bmsz"]["mode"], "source")
+        with self.assertRaisesRegex(ValueError, "not a project theorem"):
+            graph.project({i: d}, [i])
+        d["bmsz"]["mode"] = "reuse"
+        with self.assertRaisesRegex(ValueError, "visibility"):
+            graph.check_node(d, graph.pin())
+        r = dict(c.notes[n])
+        r.pop("source")
+        b = c.commands[n]
+        family = b.module.split(".")[1]
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            descriptions.validate(r, b._replace(digest=sha(b"other")), family)
+        with self.assertRaisesRegex(ValueError, "Unexpected owner"):
+            descriptions.validate(r, b, "Missing")
+        with self.assertRaisesRegex(ValueError, "independent review"):
+            descriptions.validate(dict(r, review=r["translation"]), b, family)
+        with self.assertRaisesRegex(ValueError, "Invalid translation"):
+            descriptions.validate(dict(r, translation=dict(r["translation"], attempt=5)), b, family)
 
     def test_actual_lean_dependencies(self):
         queries = ["CountingSelectionCount", "thm:all_pairs@prop_10_2", "HoweRealDuality"]
