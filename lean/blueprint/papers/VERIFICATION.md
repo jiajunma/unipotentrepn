@@ -2370,6 +2370,42 @@ kind, statement specification, projection owner, type hash and axioms.
 | K845B | c89b0079a7 | 48 | 48 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931387, record check 4931419. |
 | K845C | c89b0079a7 | 49 | 51 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931390, record check 4931419. |
 | K845D | c89b0079a7 | 49 | 51 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931395, record check 4931419. |
+| K846A | f3d929c749 | 50 | 55 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931651, record check 4931692. |
+| K846B | f3d929c749 | 27 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931647, record check 4931692. |
+| K846C | f3d929c749 | 38 | 42 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931648, record check 4931692. |
+| K846D | f3d929c749 | 32 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931649, record check 4931692. |
+
+K846A through K846D cover [finite trace and signed block tests](https://github.com/jiajunma/unipotentrepn/issues/841)
+at `f3d929c7494d2b81f7a8d22dc0f38bbbb2390544`. Job 4931520 built and audited the root. Job 4931639
+checked the same Lean sources with the four new chapters. The audit
+counted 161,978 declarations, including 119,212 theorems in 16,402 modules.
+Reader checked 64,819 distinct names in 729 chapters. Job 4931704 checked
+the library export. Jobs 4931640, 4931709 and 4931714 checked the written
+routes, tools and integration with the C-6.14 and C-9.5 updates. The four
+fresh replays matched the project and used only the allowed axioms. This
+batch has no separate statement specifications.
+
+* K846A proves sign orthogonality on every finite cube and extracts
+  repeated weights by linear tests. The induction criterion needs
+  a trace expansion, nonvanishing weights, incompatible sign supports
+  and independence of the residual tests.
+* K846B proves separation on arbitrary nonzero finite windows of
+  inequivalent simple pairs. The joint algebra prescribes the action
+  on all the chosen bases at once and retains the full compact group.
+* K846C orders the operators by covariance. Convergence to the compressed
+  traces, or the corresponding diagonal coefficients, suffices for
+  residual independence. The simultaneous analytic approximation for
+  the actual models remains to be constructed.
+* K846D recovers the signed block multiplicities from the doubled
+  absolute strings, including repeated and zero entries. The criterion
+  uses a common leading exponent, a matching of the signed positions
+  and positive multiplicities times a common nonzero scalar in each
+  column. The actual expansion, sector and support comparisons, rank
+  bounds and count remain open.
+* Job 4931717 matched all 141 Kimi proof bodies without edits. Kimi
+  supplied 101 ordinary statements and Codex supplied 40 key statements.
+  Integration clarified the linear independence comment and used the
+  common classical equality decision in the four spectrum applications.
 
 K845A through K845D cover the [signed chart and induction matrix](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `c89b0079a75033b6dee059afec8eb4ea44064e5b`. Job 4931296 built and audited the root. Job 4931382
