@@ -125,6 +125,22 @@ SUBGROUP_MEASURE = (
      "inferInstanceAs (SecondCountableTopology ↥(K : Set G)) to supply "
      "SecondCountableTopology K."),
 )
+MEASURE_COMPOSITION = (
+    ("measure_composition", "For a measurable composite involving a continuous linear "
+     "map, first state continuity on the exact function in the goal. For example, "
+     "use have hc : Continuous (fun y => C.symm y) := ... and then "
+     "h.measurable.comp hc.measurable when h preserves measure. Expose the "
+     "composition with change. Keep the given measurable spaces throughout. "
+     "For IsOpen.measure_pos, check the measure argument before the nonempty "
+     "witness."),
+)
+MATRIX_EVALUATION = (
+    ("matrix_evaluation", "For an identity matrix acting inside a finite sum, "
+     "use Finset.sum_eq_single at the designated index and Matrix.one_apply "
+     "at both the diagonal and off-diagonal entries. For equality inside a "
+     "linear isometry, use rw with the full evaluation arguments or apply "
+     "congrArg to that outer isometry. Keep it on both sides."),
+)
 APPLIED_FUNCTION = (
     ("applied_function", "When a rewrite cannot find a term inside an applied "
      "lambda, expose the application first. Use change with the evaluated "
@@ -245,6 +261,12 @@ def guided(request, sensitive):
                 any(k in text for k in ("MeasurableMul₂", "OrbitModel", "orbit_slice_decomposition",
                                        "SecondCountableTopology"))):
             rules = SUBGROUP_MEASURE + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and any(k in text for k in ("MeasurePreserving", "IsOpen.measure_pos"))):
+            rules = MEASURE_COMPOSITION + rules
+        if (module.startswith("CombUnipotent.Unitary.UF")
+                and any(k in text for k in ("Matrix.one_apply", "mixColumns", "columnEvaluate"))):
+            rules = MATRIX_EVALUATION + rules
         if ("open Matrix" in text and "mul_inv_rev" in text
                 and module.startswith(("CombUnipotent.Unitary.UF", "CombUnipotent.LeviExtension."))):
             rules = GROUP_INVERSE + rules

@@ -2487,6 +2487,41 @@ the hypotheses of the individual declarations.
 | K868A | 266d8c3940 | 30 | 31 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945252, record check 4945314. |
 | K868B | 266d8c3940 | 16 | 16 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945249, record check 4945314. |
 | K868C | 266d8c3940 | 25 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945250, record check 4945314. |
+| K869A | db45aa927d | 32 | 32 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945456, record check 4945613. |
+| K869B | db45aa927d | 23 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945452, record check 4945613. |
+| K869C | db45aa927d | 27 | 29 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945453, record check 4945613. |
+
+K869A through K869C cover [common kernel support](joseph/common-kernel.md)
+in [#873](https://github.com/jiajunma/unipotentrepn/issues/873),
+[triangular translations and the Levi-first measure](parabolic/triangular-haar.md)
+in [#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[unitary Hilbert columns](lifts/column-isometry.md) in
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4945365 verified the sources of `db45aa927d43112e51ee09b35dad8c2734f045d5` by strict coverage,
+the library build, Audit on 165,449 declarations in 18,257 modules, Reader
+on 67,336 names in 794 chapters and the downstream test. Fresh kernel
+replay passed on all 86 declarations with only the permitted axioms.
+Jobs 4945565 and 4945613 checked source comparison and records.
+
+SHEAF 4945190 retained the 71 checked nodes of K868. Export 4945345
+matched each parent to the earlier sources and selected 82 new
+modules. The 54 new Kimi jobs delivered 79 proofs in 86 attempts
+and 46 ordinary statements in 47 attempts. The seven proof retries
+and one statement retry succeeded on the second attempt. Codex supplied
+33 key statements and seven definitions. Audit 4945439 verified attribution.
+
+The common kernel characterizes support for individual lifts and
+for all columns. A split coordinate model needs every label and admits
+a selection of one representative per label. Descent to the strict
+quotient and the actual basal coordinates remain separate. The
+translation laws for a triangular layer yield right scaling by the
+forward absolute determinant under the stated coordinate identities.
+The parabolic charts, their determinants, the section comparison and
+the cycle formula remain open. The Hilbert sum has the specified
+conjugation action and evaluation. The simultaneous projections,
+positive scalar, specified action and nonzero projection, bounds and
+the positive pairing in [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+are still required.
 
 K868A through K868C cover [support in the individual left spans](joseph/row-ideal.md)
 in [#872](https://github.com/jiajunma/unipotentrepn/issues/872),

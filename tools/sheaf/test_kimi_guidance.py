@@ -18,6 +18,33 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_measurable_composition_uses_the_given_spaces(self):
+        for prompt in ("MeasurePreserving f μ μ", "IsOpen.measure_pos"):
+            req = request(module="CombUnipotent.LeviExtension.InducedRadical", prompt=prompt)
+            before = req.copy()
+            got = guided(req, self.filter)
+            self.assertEqual(req, before)
+            self.assertIn("measure_composition", got["guidance"])
+            self.assertIn("h.measurable.comp hc.measurable", got["prompt"])
+            for patch in (dict(role="statement"), dict(prompt="Continuous f"),
+                          dict(module="CombUnipotent.Other")):
+                other = guided(dict(req, **patch), self.filter)
+                self.assertNotIn("measure_composition", other["guidance"])
+
+    def test_matrix_evaluation_keeps_outer_isometry(self):
+        for prompt in ("Matrix.one_apply", "mixColumns", "columnEvaluate"):
+            req = request(module="CombUnipotent.Unitary.UFIsomEval", prompt=prompt)
+            before = req.copy()
+            got = guided(req, self.filter)
+            self.assertEqual(req, before)
+            self.assertIn("matrix_evaluation", got["guidance"])
+            self.assertIn("Finset.sum_eq_single", got["prompt"])
+            self.assertIn("congrArg", got["prompt"])
+            for patch in (dict(role="statement"), dict(prompt="matrixLift"),
+                          dict(module="CombUnipotent.Other")):
+                other = guided(dict(req, **patch), self.filter)
+                self.assertNotIn("matrix_evaluation", other["guidance"])
+
     def test_monoid_induction_motive_is_scoped_to_group_algebra_proofs(self):
         req = request(module="CombUnipotent.JInduction.JRowRange",
                       prompt="Type mismatch at MonoidAlgebra.induction_on a")
