@@ -2473,6 +2473,43 @@ the hypotheses of the individual declarations.
 | K864A | 900c224fed | 20 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944103, record check 4944142. |
 | K864B | 900c224fed | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944099, record check 4944142. |
 | K864C | 900c224fed | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944098, record check 4944142. |
+| K865A | 0a41c53419 | 25 | 27 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944320, record check 4944396. |
+| K865B | 0a41c53419 | 5 | 5 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944321, record check 4944396. |
+| K865C | 0a41c53419 | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944319, record check 4944396. |
+| K865D | 0a41c53419 | 21 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944317, record check 4944396. |
+| K865E | 0a41c53419 | 11 | 11 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944318, record check 4944396. |
+
+K865A through K865E cover [both actions](joseph/block-transport.md)
+and the [generated summand](joseph/generated-splitting.md) for
+[#870](https://github.com/jiajunma/unipotentrepn/issues/870),
+the [closed parabolic slice](parabolic/haar-slice.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and the [finite coefficient](lifts/matrix-test.md) for powers of the
+real trace peak before UF3 in [#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4944237 checked the sources of `0a41c53419627202c633bffc288594fd47b0e91a` with strict coverage, the
+library build, Audit on 165,070 declarations in 17,970 modules, Reader on
+67,036 names in 782 chapters and a downstream test. Fresh workers
+replayed all 85 declarations with only the permitted axioms. Jobs
+4944390 and 4944396 checked source identity and exact replay records.
+
+SHEAF controllers 4943367, 4943594, 4943998 and 4944138 supplied
+the proof history. Export 4944194 matched the 58 previously published
+parent modules and selected 81 new modules. Audit 4944307 checked
+79 Kimi proofs from 89 proof deliveries and 45 ordinary statements
+from 46 statement deliveries. Codex supplied 34 key statements and
+six definitions. The [two exhausted proof roles](../../../sheaf/PRODUCTION.md#the-real-trace-and-the-measurable-compact-product)
+are excluded from these counts.
+
+The generated simple summand needs a nonzero occurrence of a simple
+type with multiplicity one and compatible coset coordinates. Its group
+algebra lift is [#871](https://github.com/jiajunma/unipotentrepn/issues/871).
+The compact normalization uses a second countable group, flag, Haar
+and modulus data and a closed stable slice. Actual induction derivatives
+and associated cycles remain open. The coefficient uses a continuous
+action in a finite nonempty orthonormal basis. The strict peak also
+needs faithfulness. The simultaneous projections, translation bounds,
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808) and the
+application to the specified unitary action are separate.
 
 K864A, K864B and K864C cover the [explicit linear section](joseph/split-block.md)
 for [#870](https://github.com/jiajunma/unipotentrepn/issues/870),

@@ -120,6 +120,50 @@ statements. The trace and cover results passed in 4943819 and
 4943815. K864C contains the general results and their applications.
 Neither exhausted declaration is imported.
 
+## The real trace and the measurable compact product
+
+Controller 4943998 delivered all five remaining statements about the
+generated section. Two independent auxiliary proof goals stopped
+after four deliveries each. Their statements, proofs, diagnostics
+and receipts remain in the original ledger.
+
+| Attempt | UFMatrixReal | InducedHaarOrbit |
+|---|---|---|
+| 1 | 4944053 left a product inside a real cast | 4944064 lacked joint measurability of multiplication |
+| 2 | 4944061 tried to rewrite the cast by reflexivity | 4944097 introduced the Borel space on the flag space |
+| 3 | 4944071 still had a product inside the cast | 4944123 changed the order of the local definitions |
+| 4 | 4944096 applied congruence to incompatible expressions | 4944130 supplied the Borel structure on the subgroup |
+
+For [#809](https://github.com/jiajunma/unipotentrepn/issues/809),
+the Kimi statement from 4944050 passed. The proof goal digest was
+`355d6631ee40e95b8da0640fb68418c787de2a8a92fa70ccb04432d115cc55de`.
+The prompt had abbreviated the right hand side of `Complex.add_conj`
+incorrectly. The pinned lemma embeds the entire real product. The
+cast has to distribute before scalar normalization.
+
+For [#689](https://github.com/jiajunma/unipotentrepn/issues/689),
+the selected key statement had proof goal digest
+`981d09b2931524fae896a0cd5b35fe332433bb4a9f8d500e34afd6185cedc7c5`.
+The proof needs joint measurability of multiplication on the compact
+subgroup with the product measurable structure. The Borel assumptions
+of this auxiliary statement alone did not supply it. The actual
+Haar application already has second countability of the ambient
+group, inherited by the subgroup.
+
+Neither failure admits a supported recheck preserving proof bytes.
+After reviewing all eight attempts we retired both requests. Guard
+4944133 kept 133 checked modules, every prior receipt and the two
+pending application statements. Controller 4944138 used the
+[direct sum with the conjugate](../lean/blueprint/papers/lifts/matrix-test.md)
+and a scalar identity in 4944163. The peak and inverse test passed
+in 4944165 and 4944179. The [closed slice argument](../lean/blueprint/papers/parabolic/haar-slice.md)
+used the actual flag and measures directly. Job 4944180 supplied the
+subgroup topology through the underlying subtype. The normalized
+decomposition passed in 4944190. The two retired declarations stay
+outside the library. The [guidance](../tools/sheaf/kimi_guidance.py)
+now covers these casts, subgroup instances and evaluation of applied
+functions before rewriting. Job 4944192 passed 27 regression tests.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

@@ -59,6 +59,9 @@ with the inverse on the input. The [sum of conjugate projections](joseph/coset-p
 is the scalar given by the index and the two dimensions.
 The [linear section](joseph/split-block.md) uses the reciprocal scalar
 for a positive-dimensional subgroup type and determines the kernel.
+The [two actions](joseph/block-transport.md) respect this splitting,
+including on the [actual generated summand](joseph/generated-splitting.md)
+at multiplicity one.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -92,6 +95,8 @@ observations.
 The [normalized real trace](lifts/trace-peak.md) gives such a peak
 for a finite-dimensional faithful action with continuous orbit maps
 and a nonempty orthonormal basis.
+Each power has a [single finite coefficient test](lifts/matrix-test.md)
+evaluated at the inverse.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
 
@@ -112,6 +117,9 @@ transfers a weighted change of variables to any measurable equivariant
 lift with the same projection.
 With the orbit and measure data, the [prescribed slice](parabolic/slice-change.md)
 gives a normalized decomposition using exactly those factors.
+A [closed stable slice](parabolic/haar-slice.md) gives continuous
+factors and uses the actual compact intersection under the flag,
+measure and modulus hypotheses.
 The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.
