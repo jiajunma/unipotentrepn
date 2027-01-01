@@ -1,0 +1,104 @@
+\chapter{Real adjoint entries in the normalized section}
+\label{chap:induced_frame_entries}
+
+Use complex square matrices with a real curve parameter. Write $X^*$ for conjugate
+transpose. In the application $F,J$ are the projected parabolic factor and its
+inverse. The differentiation formulas specify the needed entry derivatives
+explicitly.
+
+\begin{definition}[The positive real frame]
+  \label{def:ifr_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.realFrameEntry, BMSZ.Theory.LeviExtension.adjointFrameCurve, BMSZ.Theory.LeviExtension.adjointFrameTangent}
+  \lean{BMSZ.Theory.LeviExtension.adjointTraceMatrix}
+  \leanok
+  Put $(N,X)_+=\operatorname{Re}\operatorname{tr}(N^*X)$. For a finite family $N_i$
+  use the real matrices $M(t)_{ij}=(N_i,F(t)N_jJ(t))_+$ and $A_{ij}=(N_i,UN_j-
+  N_jU)_+$. Define $D_N=\sum_i(N_iN_i^*-N_i^*N_i)$.
+\end{definition}
+
+\begin{lemma}[Product, inverse and conjugation derivatives]
+  \label{thm:ifr_product}
+  \lean{BMSZ.Theory.LeviExtension.frame_product_derivative, BMSZ.Theory.LeviExtension.frame_constant_derivative, BMSZ.Theory.LeviExtension.frame_left_derivative}
+  \lean{BMSZ.Theory.LeviExtension.frame_right_derivative, BMSZ.Theory.LeviExtension.frame_derivative_inverse, BMSZ.Theory.LeviExtension.frame_conjugation_derivative}
+  \leanok
+  If $F,J$ have entry derivatives $U,W$ at zero, $FJ$ has entry derivative
+  $UJ(0)+F(0)W$. Constants have zero derivative. If $F(0)=J(0)=1$ and $FJ=1$, then
+  $W=-U$. With these initial values and $W=-U$, the derivative of $F(t)XJ(t)$ is
+  $UX-XU$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the scalar product rule in each entry and sum over the common index. For a
+  constant factor the corresponding term vanishes. The constant product has
+  derivative zero, so uniqueness gives $U+W=0$. Apply the rule with constant right
+  factor $X$ and again with $J$ to obtain the commutator.
+\end{proof}
+
+\begin{lemma}[Derivatives of the real matrix entries]
+  \label{thm:ifr_derivative}
+  \lean{BMSZ.Theory.LeviExtension.frame_trace_derivative, BMSZ.Theory.LeviExtension.frame_real_derivative, BMSZ.Theory.LeviExtension.frame_pair_derivative}
+  \lean{BMSZ.Theory.LeviExtension.adjointFrameCurve_derivative, BMSZ.Theory.LeviExtension.adjointFrameCurve_at_zero}
+  \leanok
+  \uses{def:ifr_coordinates,thm:ifr_product}
+  Assume $F(0)=J(0)=1$, with derivatives $U,-U$ in each entry. Then $M$ has real
+  entry derivatives $A$. For a real orthonormal frame $M(0)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Trace is the sum of diagonal entries. Taking real parts is continuous real linear.
+  Multiply by the constant $N_i^*$ and apply these two rules to the derivative of
+  $F(t)N_jJ(t)$. At zero the pairings are exactly the entries of the Gram matrix.
+\end{proof}
+
+\begin{lemma}[The real trace functional]
+  \label{thm:ifr_functional}
+  \lean{BMSZ.Theory.LeviExtension.adjointFrame_diagonal, BMSZ.Theory.LeviExtension.frame_trace_sum, BMSZ.Theory.LeviExtension.adjointFrameTangent_trace}
+  \lean{BMSZ.Theory.LeviExtension.adjointTraceMatrix_hermitian}
+  \leanok
+  \uses{def:ifr_coordinates}
+  The matrix $D_N$ is Hermitian and $\operatorname{tr}
+  A=\operatorname{Re}\operatorname{tr}(UD_N)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both products in each commutator with the adjoint are Hermitian. In a diagonal
+  pairing cycle the trace to write both terms with $U$ on the left. Distribute
+  multiplication over the sum and commute trace and real part with that sum.
+\end{proof}
+
+\begin{lemma}[The original tangent]
+  \label{thm:ifr_original}
+  \lean{BMSZ.Theory.LeviExtension.frame_skew_trace, BMSZ.Theory.LeviExtension.frame_skew_real_trace, BMSZ.Theory.LeviExtension.adjointFrameTangent_original}
+  \leanok
+  \uses{thm:ifr_functional}
+  If $B-U$ is skew-Hermitian, $\operatorname{tr}
+  A=\operatorname{Re}\operatorname{tr}(BD_N)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For skew-Hermitian $X$ and Hermitian $D$, conjugation sends
+  $\operatorname{tr}(XD)$ to $\operatorname{tr}(-DX)=-\operatorname{tr}(XD)$. The
+  real part vanishes. Take $X=B-U$ and $D=D_N$ and use linearity.
+\end{proof}
+
+\begin{theorem}[The half trace in the factored derivative]
+  \label{thm:ifr_section}
+  \lean{BMSZ.Theory.LeviExtension.section_jet_adjoint_frame, BMSZ.Theory.LeviExtension.invertedValue_adjoint_frame}
+  \leanok
+  \uses{thm:ifr_derivative,thm:ifr_original}
+  Under the frame, entry derivative and tangent conditions above, assume
+  $\delta(p(t))=|\det M(t)|$ on a punctured neighbourhood of zero. The multiplier
+  has derivative $\operatorname{Re}\operatorname{tr}(BD_N)$ in the section limit. In
+  the normalized factored section theorem, retain the given local factorization,
+  $p(0)=1$, Levi law, vector, compact and inducing derivatives and continuity of the
+  normalized operator. The section value on the derived vector is the sum of the
+  compact and inducing terms plus $\tfrac12\operatorname{Re}\operatorname{tr}(BD_N)$
+  times the initial value.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the actual modulus derivative formula to $M,A$ using the initial identity,
+  the real entry derivatives and the determinant comparison. Replace the trace by
+  the formula on $B$, then use the factored section derivative with this multiplier
+  derivative. The positive sign comes from the given normalization.
+\end{proof}

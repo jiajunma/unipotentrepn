@@ -83,3 +83,5 @@ row and column, independent of $k$ and of the later vector to be
 approximated. This proves the algebraic coefficient identity in F2.
 Using this action to construct the simultaneous projected
 intertwiners and proving the derivative bounds are further steps.
+
+For the [weighted projection test](height-change.md), right invariance suffices even when the height exceeds one on the subgroup.

@@ -1,0 +1,128 @@
+\chapter{The subgroup element of the complex group algebra}
+\label{chap:j_matrix_lift}
+
+Take a finite group $H$ of order $d$ with complex representations $S,P$ on $U,V$.
+When taking traces on $U$ assume $r=\dim U$ finite. The action of a group algebra
+element uses the given representation on the entire target.
+
+\begin{definition}[The rectangular sum and the matrix lift]
+  \label{def:jml_maps}
+  \lean{BMSZ.Counting.JInduction.rectangularSum, BMSZ.Counting.JInduction.matrixLift}
+  \leanok
+  For $B:U\to V$ set $J_{S,P}(B)=\sum_h P(h)BS(h^{-1})$. For
+  $A\in\operatorname{End}(U)$ set $\mathcal
+  L_S(A)=\sum_h(r/d)\operatorname{tr}(S(h^{-1})A)[h]$.
+\end{definition}
+
+\begin{lemma}[The sum is an intertwiner]
+  \label{thm:jml_maps}
+  \lean{BMSZ.Counting.JInduction.rectangularSum_fixed, BMSZ.Counting.JInduction.rectangularSum_intertwiner, BMSZ.Counting.JInduction.rectangularSum_inequivalent}
+  \leanok
+  \uses{def:jml_maps}
+  The rectangular sum is an intertwiner. For inequivalent simple types it vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left translation permutes the summands under the action on linear maps. The sum
+  thus belongs to the invariant subspace identified with intertwiners. A nonzero
+  intertwiner between simple types would be bijective, contradicting inequivalence.
+\end{proof}
+
+\begin{lemma}[The normalized sum on the source]
+  \label{thm:jml_self}
+  \lean{BMSZ.Counting.JInduction.rectangularSum_trace, BMSZ.Counting.JInduction.rectangularSum_ratio, BMSZ.Counting.JInduction.matrix_lift_scalar_cancel}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_average}
+  \leanok
+  \uses{thm:jml_maps}
+  For simple $S$, $(r/d)J_{S,S}(A)=\operatorname{tr}(A)1_U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The invariant endomorphism is scalar and its trace is $d\operatorname{tr}(A)$ by
+  conjugation invariance. Thus the scalar is $d\operatorname{tr}(A)/r$. On a nonzero
+  space $r>0$, so cancel both positive dimensions and orders. On the zero space both
+  maps have identical values.
+\end{proof}
+
+\begin{lemma}[An occurrence of multiplicity one]
+  \label{thm:jml_projection}
+  \lean{BMSZ.Counting.JInduction.rectangularSum_post, BMSZ.Counting.JInduction.rectangularSum_projection}
+  \leanok
+  \uses{thm:jml_maps}
+  Let $f:U\to V$ and $q:V\to U$ be intertwiners with $qf=1$. If all intertwiners
+  from $S$ to $P$ are multiples of $f$, then $J_{S,P}(B)=f J_{S,S}(qB)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Postcompose each term with $q$ and commute $q$ past $P(h)$. The result is
+  $J_{S,S}(qB)$. The original rectangular sum is a multiple of $f$, so
+  postcomposition with $fq$ leaves it fixed.
+\end{proof}
+
+\begin{lemma}[Reading the coefficient and the action]
+  \label{thm:jml_coeff}
+  \lean{BMSZ.Counting.JInduction.finite_single_coefficients, BMSZ.Counting.JInduction.matrix_lift_coeff, BMSZ.Counting.JInduction.matrix_lift_trace_sum}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_sum, BMSZ.Counting.JInduction.matrix_lift_apply}
+  \leanok
+  \uses{def:jml_maps}
+  The coefficient at $h$ is $(r/d)\operatorname{tr}(S(h^{-1})A)$. The lift preserves
+  finite sums and acts on $v$ by summing these coefficients times $P(h)v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  At each index only its own singleton contributes. Distribute composition and trace
+  over finite sums. To compute the action apply the algebra map, use its value on a
+  basis element and evaluate the resulting sum on the vector.
+\end{proof}
+
+\begin{lemma}[Action of each lifted column]
+  \label{thm:jml_rank}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_rank_trace, BMSZ.Counting.JInduction.matrix_lift_rank_action, BMSZ.Counting.JInduction.matrix_lift_rank_self}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_rank_other, BMSZ.Counting.JInduction.matrix_lift_rank_copy}
+  \leanok
+  \uses{thm:jml_maps,thm:jml_self,thm:jml_projection,thm:jml_coeff}
+  For a linear form $\varphi$ and $u\in U$, $P(\mathcal
+  L_S(u\varphi))v=(r/d)J_{S,P}(v\varphi)u$. For simple $S$ this reconstructs the
+  column on $U$, kills inequivalent simple types, and gives $f(u\varphi)q$ under the
+  preceding multiplicity assumption.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The translated rank one map has trace $\varphi(S(h^{-1})u)$. Insert it into the
+  action sum. For $P=S$ use the normalized sum on $v\varphi$, of trace $\varphi(v)$.
+  For an inequivalent simple the sum vanishes. For the specified copy use the
+  projection formula with $q(v\varphi)=(qv)\varphi$.
+\end{proof}
+
+\begin{theorem}[Reconstruction on arbitrary matrices]
+  \label{thm:jml_action}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_basis, BMSZ.Counting.JInduction.matrix_lift_column_action, BMSZ.Counting.JInduction.matrix_lift_action}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_inequivalent, BMSZ.Counting.JInduction.matrix_lift_copy, BMSZ.Counting.JInduction.matrix_lift_multiplicity_one}
+  \leanok
+  \uses{thm:jml_rank}
+  For simple $S$ we have $S(\mathcal L_S(A))=A$. The action vanishes on each
+  inequivalent simple. If $f$ is a nonzero occurrence of multiplicity one with
+  equivariant retraction $q$, then $P(\mathcal L_S(A))=fAq$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For basis vectors $b_i$ and their coordinate functions $\varphi_i$, apply $A$ to
+  the expansion of a vector to get $A=\sum_i(Ab_i)\varphi_i$. Lift each column and
+  sum the action formulas. In dimension one of the intertwining space every map is a
+  multiple of $f$.
+\end{proof}
+
+\begin{lemma}[Both translations]
+  \label{thm:jml_translate}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_left, BMSZ.Counting.JInduction.matrix_lift_right}
+  \leanok
+  \uses{thm:jml_coeff}
+  For $x\in H$, $[x]\mathcal L_S(A)=\mathcal L_S(S(x)A)$ and $\mathcal
+  L_S(A)[x]=\mathcal L_S(AS(x))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left and right translation evaluate the coefficient at $x^{-1}h$ and $hx^{-1}$
+  respectively. Use the inverse product formula and move the leading factor $S(x)$
+  to the end under the trace in the second calculation.
+\end{proof}

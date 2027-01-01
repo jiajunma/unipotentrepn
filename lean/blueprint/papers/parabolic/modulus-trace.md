@@ -51,3 +51,5 @@ continuity and orbit limits are inputs to the comparison.
 The [compact factor](full-factors.md) is bijective on the full group
 under the slice hypotheses. The [fibre integral](fibre-averaging.md)
 transfers the change of measure from one lift to another.
+
+The [real entries of the adjoint curve](adjoint-entries.md) express the derivative by the commutator and extract the half trace from the original tangent.

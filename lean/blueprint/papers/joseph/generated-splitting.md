@@ -57,3 +57,5 @@ section transforms by precisely this change of coordinates.
 The target is the bilinear dual tensor model from the tensor image
 comparison. No Hermitian identification or geometric realization of
 the kernel has been used.
+
+The [subgroup element](subgroup-lift.md) realizes any matrix on a simple type. Its action on the entire ambient representation at multiplicity one uses the inclusion and a retraction.

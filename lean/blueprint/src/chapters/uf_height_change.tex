@@ -1,0 +1,84 @@
+\chapter{Right invariance of the weighted test}
+\label{chap:uf_height_change}
+
+Use a unitary action $U$ on a complex Hilbert space, a complex linear contraction
+$P$, $a\ge0$ and $H:G\to[1,\infty)$. Write $p_H(v)=\sup_g H(g)^{-a}\|PU(g)v\|$. The
+original height can exceed one on the compact subgroup.
+
+\begin{lemma}[Preservation by right invariance]
+  \label{thm:ufhc_action}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestTerm_right, BMSZ.Theory.Paper.JAMS.compactTestNorm_right_le, BMSZ.Theory.Paper.JAMS.compactTestNorm_right_invariant}
+  \leanok
+  For a homomorphism $i:K\to G$ assume $H(gi(k))=H(g)$ for every $g,k$. Then
+  $p_H(U(i(k))v)=p_H(v)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expanding the action on a translated vector gives the old summand at $gi(k)$ with
+  exactly the same weight. Every such summand is bounded by the old supremum. For
+  the reverse bound apply this inequality at $k^{-1}$ to $U(i(k))v$ and use the
+  group law.
+\end{proof}
+
+\begin{theorem}[Simultaneous approximation at the original height]
+  \label{thm:ufhc_mean}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_mean_right_invariant}
+  \leanok
+  \uses{thm:ufhc_action}
+  Retain the simultaneous compact mean assumptions with compact action
+  $r(k)=U(i(k))$ of finite types, the fixed test action, cone, isometry, nonnegative
+  weights, positive mass, tail bound, simultaneous means, displacement estimate and
+  intertwining realizations of the means. With the right invariance above we obtain
+  the compact approximation criterion for $p_H$ at the specified radius.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use continuity, subadditivity and nonnegative real homogeneity of $p_H$. The
+  compact translates preserve both the norm and the weighted test. Rewrite the
+  intertwining identities with $r(k)=U(i(k))$. The finite image criterion applies to
+  this orbit and the given approximants.
+\end{proof}
+
+\begin{definition}[Changing the height on one subgroup]
+  \label{def:ufhc_height}
+  \lean{BMSZ.Theory.Paper.JAMS.subgroupTestHeight}
+  \leanok
+  For $C\le G$ let $H_C(g)=1$ on $C$ and $H_C(g)=H(g)$ elsewhere.
+\end{definition}
+
+\begin{lemma}[Comparison and multiplication]
+  \label{thm:ufhc_compare}
+  \lean{BMSZ.Theory.Paper.JAMS.subgroupTestHeight_on, BMSZ.Theory.Paper.JAMS.subgroupTestHeight_off, BMSZ.Theory.Paper.JAMS.subgroupTestHeight_one_le}
+  \lean{BMSZ.Theory.Paper.JAMS.height_subgroup_constant, BMSZ.Theory.Paper.JAMS.height_left_of_right, BMSZ.Theory.Paper.JAMS.subgroupTestHeight_inv}
+  \lean{BMSZ.Theory.Paper.JAMS.subgroupTestHeight_mul, BMSZ.Theory.Paper.JAMS.subgroupTestHeight_compare}
+  \leanok
+  \uses{def:ufhc_height}
+  Assume now inversion symmetry, submultiplicativity and right invariance under $C$.
+  Put $b=H(1)$. Then $H_C$ is symmetric and submultiplicative, with $1\le H_C\le
+  H\le bH_C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inversion preserves membership. Apply right invariance after inversion to obtain
+  left invariance. On $C$ the original height is $b$, so both cases give the
+  comparison. A product in $C$ has new height one. Otherwise remove a factor lying
+  in $C$ by invariance. When neither factor lies in $C$ use submultiplicativity of
+  $H$.
+\end{proof}
+
+\begin{theorem}[Return to the original test]
+  \label{thm:ufhc_transfer}
+  \lean{BMSZ.Theory.Paper.JAMS.subgroupTestHeight_old_weight, BMSZ.Theory.Paper.JAMS.subgroupTestHeight_new_weight, BMSZ.Theory.Paper.JAMS.compactTestNorm_le_subgroup}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_subgroup_le, BMSZ.Theory.Paper.JAMS.compactTestNorm_transfer}
+  \leanok
+  \uses{thm:ufhc_compare}
+  We have $p_H\le p_{H_C}\le b^a p_H$. Consequently $\|v\|\le A R^N p_{H_C}(v)$
+  implies $\|v\|\le (A b^a)R^N p_H(v)$ for $A,R\ge0$ and $N$ natural.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The weights coincide off $C$. On $C$ use $b^{-a}\le1$ and $b^a b^{-a}=1$ since
+  $b>0$. Multiply by the common nonnegative norm and compare each summand with the
+  appropriate supremum. Multiply the second inequality by $A R^N$ and regroup. No
+  continuity of the changed height is required.
+\end{proof}
