@@ -94,11 +94,32 @@ class GuidanceTests(unittest.TestCase):
         got = guided(req, self.filter)
         self.assertEqual(got["guidance"][0], "project-lemmas")
         self.assertIn("simple_sum cs i F", got["prompt"])
+        self.assertIn("Equiv.sum_comp e F", got["prompt"])
+        self.assertIn("Equiv.Perm.sum_comp", got["prompt"])
         self.assertNotIn("cancellation", got["guidance"])
         self.assertEqual(got["goal"], req["goal"])
         for other in (request(module=module, role="statement"), request(),
                       request(module="CombUnipotent.CountingProof.HOneVInvEntry")):
             self.assertNotIn("project-lemmas", guided(other, self.filter)["guidance"])
+
+    def test_finite_prefix_hint_is_limited_to_statement_scope(self):
+        stmt = request(role="statement", module="CombUnipotent.CountingProof.HOneQApply",
+                       prompt="For [Fintype I] prove the formula.", checklist="spec")
+        got = guided(stmt, self.filter)
+        self.assertEqual(got["guidance"][:2], ["finite-binder", "receipt"])
+        self.assertIn("exact Lean prefix", got["prompt"])
+        for patch in (dict(role="proof"), dict(module="CombUnipotent.AC.SeedMatch"),
+                      dict(prompt="Use the basis lemma.")):
+            self.assertNotIn("finite-binder", guided(dict(stmt, **patch), self.filter)["guidance"])
+
+    def test_image_involution_hint_tracks_the_rewriting_problem(self):
+        req = request(module="CombUnipotent.CountingProof.HOneWTwice",
+                      prompt="Use Set.image_image to prove Function.Involutive.")
+        got = guided(req, self.filter)
+        self.assertEqual(got["guidance"][0], "involution")
+        self.assertIn("nested image", got["prompt"])
+        for patch in (dict(role="statement"), dict(prompt="Use Set.image_image.")):
+            self.assertNotIn("involution", guided(dict(req, **patch), self.filter)["guidance"])
 
     def test_bytes_and_room_for_retry(self):
         for size in (200, 4800, 6319, 6550, 7100, 7999, 8192):

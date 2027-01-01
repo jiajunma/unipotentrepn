@@ -57,7 +57,22 @@ HECKE_NAMES = (
     ("project-lemmas", "A project lemma in BMSZ.Counting.Hecke that starts with "
      "cs is applied as lemmaName cs. Use dot notation only for actual declarations "
      "in the receiver's namespace. In particular write simple_sum cs i F. For "
-     "a reindexing use Equiv.sum_comp with the summand as a function."),
+     "a sum over a finite type use Equiv.sum_comp e F. Avoid e.sum_comp when "
+     "e is a permutation, since Lean can select Equiv.Perm.sum_comp and expect "
+     "an extra Finset. Pass the summand F as a function."),
+)
+FINITE_PREFIX = (
+    ("finite-binder", "For a requested [Fintype I] or [Fintype W] inspect only the "
+     "exact Lean prefix before the theorem doc comment to decide if it is in scope. "
+     "A variable line inside the imported definitions describes a different file. "
+     "If the exact prefix lacks the requested instance, include it in the signature. "
+     "Skip it if the statement does not ask for it."),
+)
+IMAGE_INVOLUTION = (
+    ("involution", "After introducing the set in Function.Involutive, expose the "
+     "nested image by change or dsimp only before using Set.image_image. The "
+     "result uses a lambda. Simplify its body using the pointwise identity before "
+     "applying Set.image_id."),
 )
 CANCELLATION = (
     ("cancellation", "The group element in cs.simple_mul_simple_cancel_left is "
@@ -90,6 +105,10 @@ def guided(request, sensitive):
     rules = STATEMENT if request["role"] == "statement" else PROOF
     if request["role"] == "statement" and request.get("checklist"):
         rules = RECEIPT + rules
+    if (request["role"] == "statement"
+            and module.startswith("CombUnipotent.CountingProof.HOne")
+            and "[Fintype " in text):
+        rules = FINITE_PREFIX + rules
     if request["role"] == "proof":
         if module.startswith(("CombUnipotent.AC.Seed", "CombUnipotent.AC.Augment")):
             rules = PAIR + rules
@@ -103,6 +122,8 @@ def guided(request, sensitive):
                 rules = HECKE_NAMES + rules
             if "simple_mul_simple_cancel_left i " in text:
                 rules = CANCELLATION + rules
+            if "Function.Involutive" in text and "Set.image_image" in text:
+                rules = IMAGE_INVOLUTION + rules
     limit = LIMIT - (4608 if request.get("previous_attempt") else 0)
     extra = ""
     labels = []
