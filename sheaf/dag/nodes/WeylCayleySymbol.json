@@ -1,0 +1,63 @@
+{
+  "id": "WeylCayleySymbol",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/weyl.md §E2",
+  "statement": "The distribution symbol of any oscillator implementer off the Cayley pole has the phase and modulus in (E4). The scalar is smooth on each smooth local lift and one at the identity.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "WeylKernelLetters",
+    "SchwartzSymplecticPaths",
+    "SchwartzFourier",
+    "UnitaryQuotientOperators"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. Assume the output π is nonzero and has a finite length admissible compact-finite pair of smooth vectors. Use the matrix groups for orbit geometry and the indicated genuine actions on covers.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/weyl.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/weyl.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $U$ a unitary implementer of $R$ in the oscillator,\nsuppose $1+R$ invertible. Put\n$Z=2(R-1)(R+1)^{-1}$, an infinitesimal symplectic\nmatrix by the symplectic equation. Then\n$$\n b_U(T)=a_U\\exp(i\\Omega(ZT,T)/2),\\qquad\n |a_U|^2=|\\det_{\\mathbb R}(1-Z/2)| .                           \\tag{E4}\n$$\nIndeed covariance gives\n$\\operatorname{Tr}(U W(y)\\operatorname{Op}(b))=\n\\operatorname{Tr}(U\\operatorname{Op}(b)W(Ry))$ by\ncyclicity. Differentiate with (E3) in trace norm\nof the Schwartz factors. For every $y$ this gives\n$$\n       \\partial_{(R+1)y} b_U\n                  =2i\\Omega((R-1)y,T)b_U\n$$\nin distributions. The inverse exponential in (E4)\ntherefore reduces $b_U$ to a distribution with zero\nfirst derivatives, since $\\Omega(Z\\cdot,\\cdot)$\nis symmetric. Such a distribution is constant.\nIndeed subtract a product bump of the same integral,\nthen take successive primitives in the coordinates\nafter subtracting each coordinate marginal times a\nunit bump. The zero-integral primitives are Schwartz\nby integrating their tails. Thus the distribution\nkills every test of total integral zero.",
+      "uses": [
+        "WeylKernelLetters",
+        "SchwartzSymplecticPaths"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To determine the modulus take $B=\\operatorname{Op}(b)$\na nonzero rank-one Schwartz product and integrate\n$|\\operatorname{Tr}(U B W(y))|^2$ in $y$. By cyclicity\nthis is the squared integral norm of the coefficient\nof $W(y)$ between the two vectors, with $U$ applied\nto one. It is unchanged on replacing $U$ by one.\nFor this last assertion use\n$$\n W(q,p)c(x)=e^{i\\sqrt2 p\\cdot(x+q/\\sqrt2)}c(x+\\sqrt2 q).\n$$\nPlancherel in $p$ and integration in $q$ give a fixed\nconstant times the product of squared vector norms.\nOn the other hand insert the right product formula\nof E1 into the distribution pairing for $b_U$.\nTranslate $T$ by $y/\\sqrt2$ to put the test at $T$.\nUp to a phase depending only on $y$, the result is\n$a_U(2\\pi)^{-m}$ times the Fourier integral of\n$b(T)e^{i\\Omega(ZT,T)/2}$ with kernel\n$e^{i\\sqrt2\\Omega((1-Z/2)y,T)}$. A second Plancherel\ncomparison with $U=1$ gives exactly (E4).\n\nFor a smooth local section of the oscillator operators,\n$a_U$ is smooth, since we may pair with a fixed compact\nbump of integral one times the inverse exponential.\nThe trace pairing depends smoothly on these parameters\nby differentiating Schwartz vectors and using D4's\nsummable expansion, with each fixed derivative bounded\non a compact parameter box by Schwartz seminorms. At\nthe identity on the identity sheet $a_1=1$. A different\nsheet multiplies $a_U$ by the implementing scalar.\nThis proof uses the actual scalar locally and its\nmodulus elsewhere. There is no phase convention to\nchoose on a disconnected Cayley domain.",
+      "uses": [
+        "WeylKernelLetters",
+        "SchwartzFourier",
+        "SchwartzSymplecticPaths",
+        "UnitaryQuotientOperators"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

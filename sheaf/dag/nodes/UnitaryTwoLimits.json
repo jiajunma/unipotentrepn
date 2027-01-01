@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryTwoLimits",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/weyl.md §E7",
+  "statement": "For every large test supported in rank at least n, the two limits in (E14) hold with factor (2π)^(n²−nN) and the pushforward w₀ of b₀ dT by ν. This includes all covers and the zero tail.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "UnitaryRealMoments",
+    "UnitaryExactAverage",
+    "WeylCayleySymbol",
+    "UnitaryOscillator",
+    "UnitaryLargeTraceCut",
+    "UnitarySmallTraceCut",
+    "CharacterSingleLimit"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. Assume the output π is nonzero and has a finite length admissible compact-finite pair of smooth vectors. Use the matrix groups for orbit geometry and the indicated genuine actions on covers.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/weyl.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/weyl.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Put $l=\\dim_{\\mathbb R} H=n^2$. Normalize the tangent\nmeasure $dY$ on its Lie algebra by the Haar density of\nthe **matrix** group. Use this and its dual $d\\eta$\nin the Fourier convention (T3). For $\\nu$ in (E5)\ndefine smooth densities\n$$\n            \\nu_*(b_t\\,dT)=w_t(\\eta)\\,d\\eta .\n$$\nThese are compactly supported on the dual of the\nsmaller Lie algebra and $w_t\\to w_0$ in every smooth\nseminorm. Indeed on the fixed compact support of\n(E8) use finitely many submersion charts for $\\nu$,\na smooth partition, and integrate in the other\ncoordinates. Compact support in the chart interiors\njustifies all derivatives. This includes the\nzero-dimensional target.\n\nIn the small chart $c(Y)$, take the identity lift\nand denote its oscillator scalar of E2 by $a_H(Y)$.\nThen (E4) and (E8) give the exact formula\n$$\n \\begin{split}\n   g_t(c(Y))&=(2\\pi)^{-m}t^{-m}a_H(Y)\n                  \\int e^{-i\\eta(Y)/t}w_t(\\eta)\\,d\\eta\\\\\n            &=(2\\pi)^{l-m}t^{-m}a_H(Y)\\check w_t(Y/t).\n \\end{split}                                                     \\tag{E13}\n$$\nThe factor $t^{-m}$ is the Jacobian on the real\n$2m$-space. On a different sheet both $\\omega$ and\n$\\sigma$ have the matching sign, so the product\nof $g_t$ with $\\sigma$ is unchanged. Each lift has\nthe reciprocal sheet mass. The factors cancel,\nincluding on a two-point seed.",
+      "uses": [
+        "UnitaryRealMoments",
+        "UnitaryExactAverage",
+        "WeylCayleySymbol",
+        "UnitaryOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let the leading exponents for $\\pi,\\sigma$ in L6 be\n$d_G,d_H$ respectively, and let their cycles be\n$\\sum c_O O,\\sum c_S S$. Equations (E9)–(E13) give\ntwo limits of exactly the same trace,\n$$\n \\begin{split}\n \\lim_{t\\downarrow0} t^{d_G}\\operatorname{Tr}\\pi(F_t)\n                &=\\sum c_O\\int_O f\\,d\\beta_O,\\\\\n \\lim_{t\\downarrow0} t^{m-l+d_H}\\operatorname{Tr}\\pi(F_t)\n                &=(2\\pi)^{l-m}\\sum c_S\\int_S w_0\\,d\\beta_S .\n \\end{split}                                                     \\tag{E14}\n$$\nFor the second line, after E6 the local measure in (E13)\nis multiplied by a fixed cutoff, the Haar Jacobian with\nvalue one, and the smooth $a_H$ with value one. Rescaling\n$Y$ by $t$ contributes $t^l$. Apply (L10) in the Cayley\nchart, with equicontinuity for the varying tests. The\ndiscarded part is rapid and both exponents are finite.\nWhether the two exponents agree and how the right-hand\nside integrates on the large orbits will follow from\nthe rank and reduction argument.",
+      "uses": [
+        "UnitaryLargeTraceCut",
+        "UnitarySmallTraceCut",
+        "UnitaryExactAverage",
+        "CharacterSingleLimit"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

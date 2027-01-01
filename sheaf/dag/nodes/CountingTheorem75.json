@@ -1,0 +1,65 @@
+{
+  "id": "CountingTheorem75",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/unitary.md §F5",
+  "statement": "C-7.5. At good parity (7.11) holds. For every member its distributional wavefront set is the closure of one real orbit in the given complex shape. The assignment (7.12) is bijective for the linear and genuine unitary sectors. The leading coefficient in (L2) is one.",
+  "stmt_deps": [
+    "CharacterOrbitCycle",
+    "UnitaryRectangle"
+  ],
+  "proof_deps": [
+    "UnitaryHistoryWavefront",
+    "CharacterPairIndependence",
+    "CharacterFrequencySupport",
+    "CountingGoodUnitaryPairs",
+    "CountingEquation711",
+    "RealNilpotentStrata",
+    "UnitaryGoodPositive"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting 7.5, all good dual parameters in the prescribed sector, including the empty diagram, every signature and either allowed cover. Classify admissible simple pairs and use their concrete unitary actions for the distributional character.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/unitary.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/positive.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/unitary.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix the good dual diagram, signature and prescribed\nordinary or genuine sector. Every admissible simple\npair in the packet occurs exactly once in H5 by the\nalgebraic upper bound and the construction at every\ngraded diagram. F3 and F4 identify its wavefront\norbit by replacing each graded generator sign by\nthe same primitive sign of A5. Conversely every\nreal nilpotent orbit in the given complex shape has\nsuch signs, by A5. Use them as graded generator\nsigns. This is an allowed list by the alternating\nsignature rule, since each even length contributes\nequal counts and each\nodd length has its extra entry in the generator sign.\nThe signature is therefore correct. The resulting\nhistory has exactly this orbit by F3. Equal real\norbits give equal lists, hence the same pair by H5.\nDistinct real orbits cannot have the same closure\nsince their real boundaries have strictly smaller\ndimension by L1.\n\nIn painting coordinates the construction of H5\ntakes terminal $r$ on odd rows and terminal $sr$\non even rows for the plus generator. A5's counting\nbijection could instead take the all-dot even row\nfor plus. That convention counts the same lists but\ninterchanges the even signs relative to this history.\nThe sign of the actual character follows from\n(F1)–(F2) and (E14). This proves (7.12)\nand, together with the count in A5,\nboth equalities of (7.11). It includes an empty\nsignature fibre and the size-zero seed on either\nsheet convention.",
+      "uses": [
+        "UnitaryHistoryWavefront",
+        "CharacterPairIndependence",
+        "CharacterFrequencySupport",
+        "CountingGoodUnitaryPairs",
+        "CountingEquation711",
+        "RealNilpotentStrata",
+        "UnitaryGoodPositive"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
