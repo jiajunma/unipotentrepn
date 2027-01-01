@@ -452,6 +452,8 @@ For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective
 
 [Coherent action](klv/families.md) proves the [based map on flag families](../../../sheaf/dag/nodes/KLVBasedFamilies.json) for [#758](https://github.com/jiajunma/unipotentrepn/issues/758) using the relative two-term complex and the two right derivatives of the determinant correspondence.
 
+[Compact Cartan induction](klv/compact.md) proves the [moving point calculation](../../../sheaf/dag/nodes/KLVMovingPoint.json) and [full lowest compact type](../../../sheaf/dag/nodes/KLVLowestCompact.json) in the standard of [#758](https://github.com/jiajunma/unipotentrepn/issues/758).
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

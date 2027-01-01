@@ -1,0 +1,170 @@
+{
+  "id": "KLVMovingPoint",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/compact.md §Z3",
+  "statement": "The compact induction complex of (K57) is concentrated in degree s. There it is the closed orbit module of sections, nonzero and simple with the assigned split character, by (K60).",
+  "stmt_deps": [
+    "KLVCompactStandard"
+  ],
+  "proof_deps": [
+    "KLVRelativeCompact",
+    "KLVPointStandard",
+    "KLVFrameDescent",
+    "KLVRelativeOperators",
+    "KLVTransferComposition",
+    "KLVNormalTransfer",
+    "KLVGradedTransport",
+    "KLVOrbitAffine",
+    "KLVOpenComparison",
+    "CasianF3",
+    "CasianF4",
+    "CasianLocalization",
+    "CasianExactSections"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/compact.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/compact.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We identify (K59) with the closed orbit calculation.\nUse the frame construction R2 for the Levi. Its\nmatrix group can be taken to be the complex Levi\nin (6.1), using its weight torus and the inverse\nimage of the compact group. Only (K11), O5 and\nthe volume rule are needed here, so primitivity\nof a rank-one coroot is unnecessary. The weights\nare rational in this torus and $d$ can again be\nchosen sufficiently divisible. Write $X_L$ for\nthe frames, $C_y$ for the frame torus over $y$,\nand $O_X$ for the inverse image of $J_L y$.\nUse hats on the acting groups in case of a\ncentral frame cover, taking the full preimage\nalso on the compact Cartan. Then\n$$\n    D_0=\\widehat J_L/\\widehat T_{\\mathbf C}\n                       =J_L/T_{\\mathbf C}\n$$\nis affine of dimension $2s$. Indeed it is the\norbit of a regular Cartan tuple. Its stabilizer\nis the indicated full centralizer and F3 of the\nCartan calculation gives ordinary closedness\nof each of the finitely many components. Thus\nit is closed algebraically by the density\nargument in U1. The homogeneous identification\nis regular with regular inverse using the\nlocal étale sections as in M4.",
+      "uses": [
+        "KLVRelativeCompact",
+        "KLVPointStandard",
+        "KLVFrameDescent",
+        "KLVRelativeOperators",
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVGradedTransport",
+        "KLVOrbitAffine",
+        "KLVOpenComparison",
+        "CasianF3",
+        "CasianF4",
+        "CasianLocalization",
+        "CasianExactSections"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $D_y$ be the operator module on $X_L$ supported\non $C_y$ for the label of Z1. It is the normal\nextension of the system on $C_y$ from (K11)\nwith the specified flat character $\\sigma$.\nIt is strongly equivariant under the lifted\ncompact Cartan and the powered frame torus.\nIn left notation its global sections at the\nchosen power weight are (K58) by O5, and there\nis no higher cohomology. The latter follows\nby filtering by normal order over the affine\n$C_y$ as in E2. The same construction applies\nto the closed orbit module $\\mathcal H$ on\n$X_L$, supported on $O_X$ and restricting to\nthe given flat system there in the normal\nextension sense of F2.",
+      "uses": [
+        "KLVRelativeCompact",
+        "KLVPointStandard",
+        "KLVFrameDescent",
+        "KLVRelativeOperators",
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVGradedTransport",
+        "KLVOrbitAffine",
+        "KLVOpenComparison",
+        "CasianF3",
+        "CasianF4",
+        "CasianLocalization",
+        "CasianExactSections"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $D_0\\times X_L$ take the translates of\n$D_y$ in the following precise way. Over\n$\\widehat J_L\\times X_L$ use the coordinates\n$(j,x')$ with $x=jx'$ in the target copy\nof $X_L$. Take the constant connection in $j$\ntimes $D_y$ in $x'$, descending under\n$(j,x')\\mapsto(jt,t^{-1}x')$ to the product\nin the coordinates $(j\\widehat T_{\\mathbf C},x)$.\nCall the resulting module $\\mathcal N$.\nThe descent can be checked on local étale sections.\nOver the group the pullback identifications\nfor two local sections agree along variable $t$\nbecause the $\\widehat T_{\\mathbf C}$ action is\nstrong, exactly as for the action pullback in E3.\nThus they are operator identifications satisfying\nthe cocycle condition. Modules over functions\ndescend by the equalizer in M4 and the differential\noperators descend by their compatibility in étale\ncoordinates. Equivalently $\\mathcal N$ is the\nnormal extension from the smooth closed subspace\n$$\n            Z=D_0\\times_{J_L y} O_X\n                      \\ \\subset\\ D_0\\times X_L\n$$\nof the pullback of the flat system of $\\mathcal H$.\nIndeed on the group cover this is the same\nsupport and the same flat system by its action\nlinearization, and normal extension commutes with\nthis smooth pullback by the local basis in F2.",
+      "uses": [
+        "KLVRelativeCompact",
+        "KLVPointStandard",
+        "KLVFrameDescent",
+        "KLVRelativeOperators",
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVGradedTransport",
+        "KLVOrbitAffine",
+        "KLVOpenComparison",
+        "CasianF3",
+        "CasianF4",
+        "CasianLocalization",
+        "CasianExactSections"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Project to $X_L$ by $p$. On $Z$ the map to $O_X$\nis an affine-space fibration with fibre\n$T_{\\mathbf C}N_c^-/T_{\\mathbf C}\\simeq N_c^-$.\nThe quotient notation here means cosets of the\nright $T_{\\mathbf C}$. Exponential root coordinates\nidentify the fibre with $\\mathbf A^s$. Pulling to\nlocal étale sections of $J_L\\to J_L y$ gives\nproducts. On a product the relative polynomial\nde Rham complex of this pullback has just\nthe constants of the fibre. The homotopy on\npositive total degree is contraction with the\nEuler field divided by polynomial degree plus\nform degree. The inclusion of constants is\nindependent of the chart. Flat base change\nfor this calculation follows by tensoring\nthe chart complex in (K50), so local exactness\ndescends. By F1–F2 and W2 this proves\n$$\n                            p_+\\mathcal N=\\mathcal H[s].          \\tag{K60}\n$$",
+      "uses": [
+        "KLVRelativeCompact",
+        "KLVPointStandard",
+        "KLVFrameDescent",
+        "KLVRelativeOperators",
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVGradedTransport",
+        "KLVOrbitAffine",
+        "KLVOpenComparison",
+        "CasianF3",
+        "CasianF4",
+        "CasianLocalization",
+        "CasianExactSections"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Compute global cohomology of the other description\nof $p_+\\mathcal N$ by (K50) and take the frame\nweight $-dt$. Before the shift $[2s]$ this gives\nprecisely (K59) for $M^-$. To verify the assertion\non terms, first push the individual relative\nform terms to $D_0$. After the group base\nchange their sections in the $X_L$ variable\nare those of $D_y$ with form indices in\n$\\bigwedge^i(\\mathfrak k_L/\\mathfrak t)^*$,\nin the moving coordinates. There are no higher\nterms by the preceding normal filtration, flat\nbase change and affineness of $D_0$. The\nsections over $D_0$ are exactly the equivariant\nfunctions in (K59). The finite frame kernel\non the chosen weight disappears by O5. For\nthe differential hold $x$ fixed and change\n$j$ to $j\\exp(uX)$. Then $x'$ changes to\n$\\exp(-uX)x'$. The extra derivative is the\noperator action of $X$ with the sign of P1.\nThe differential on left invariant frames adds\nthe projected bracket, giving the relative\ncochain formula. Left translation acts on $j$\nand a Lie letter on the target acts on the\nmoving point by $\\operatorname{Ad}(j^{-1})Z$.\nThis verifies the equality as complexes with\nboth actions.",
+      "uses": [
+        "KLVRelativeCompact",
+        "KLVPointStandard",
+        "KLVFrameDescent",
+        "KLVRelativeOperators",
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVGradedTransport",
+        "KLVOrbitAffine",
+        "KLVOpenComparison",
+        "CasianF3",
+        "CasianF4",
+        "CasianLocalization",
+        "CasianExactSections"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the right of (K60), taking this weight gives\nthe closed orbit module on the flag with no\nhigher cohomology by L3. Hence (K59) has only\ndegree $2s-s=s$, where it is **the sections\nof that closed orbit module**. This module of\nsections is nonzero and simple by L4 and\nsimplicity of the rank-one homogeneous system\nwith all components retained. The result\nincludes $s=0$, including the case of a torus\nLevi, and gives the specified split character.\nIt identifies the inducing pair without using\nan equivalence with a category of globalizations.",
+      "uses": [
+        "KLVRelativeCompact",
+        "KLVPointStandard",
+        "KLVFrameDescent",
+        "KLVRelativeOperators",
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVGradedTransport",
+        "KLVOrbitAffine",
+        "KLVOpenComparison",
+        "CasianF3",
+        "CasianF4",
+        "CasianLocalization",
+        "CasianExactSections"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

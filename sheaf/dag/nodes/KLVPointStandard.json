@@ -1,0 +1,107 @@
+{
+  "id": "KLVPointStandard",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/compact.md §Z1",
+  "statement": "The coinduction (K57) is isomorphic with the point Verma (K58) at regular integral-dominant marked weights. Its generator has character F, and the closed orbit kernel has character Γ.",
+  "stmt_deps": [
+    "KLVCompactStandard"
+  ],
+  "proof_deps": [
+    "CasianScalarRing",
+    "CasianExactSections",
+    "CasianLocalization",
+    "CasianNormalModule",
+    "KLVFrameLabels",
+    "KLVRealSupport",
+    "CasianF4",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/compact.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/compact.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Take a Levi $L$ centralizing the split part of a stable\nCartan $H=T A_s$ in one of the groups in §6, with its\nfull compact subgroup $K_L$ and algebraic compact\ngroup $J_L$. Here $A_s$ is the positive split subgroup.\nAll roots of $\\mathfrak l$ are imaginary, and\n$\\mathfrak a_s$ is central in it. Write $\\lambda=\\xi q$\nand let $+$ be the imaginary system specified by\n$\\xi R_0$ in (4.2). Use half sums $\\rho_c,\\rho_n$\nof its compact and noncompact roots, respectively,\nand put $\\rho_I=\\rho_c+\\rho_n$ and\n$s=\\#\\Delta_c^+$. Assume regularity and that the\npairings of $\\lambda$ on the positive imaginary\ncoroots are not negative integers. Set $\\Gamma=\\Gamma_q$.\nThen\n$$\n       d\\Gamma=\\lambda+\\rho_n-\\rho_c,\\qquad\n       F=\\Gamma|_T+2\\rho_c,\\qquad dF=(\\lambda+\\rho_I)|_{\\mathfrak t}.\n                                                                    \\tag{K56}\n$$\nAdditions to a character use actual root characters,\nincluding on components. Extend the differential on\nthe split center by $\\lambda$.",
+      "uses": [
+        "CasianScalarRing",
+        "CasianExactSections",
+        "CasianLocalization",
+        "CasianNormalModule",
+        "KLVFrameLabels",
+        "KLVRealSupport",
+        "CasianF4",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the right derived compact induction convention\nfor this inducing pair, often called the Zuckerman\nconstruction. Put $\\mathfrak b^\\pm=\\mathfrak h+\n\\mathfrak n^\\pm$ for the two opposite Borels in\n$\\mathfrak l$. In the coinduced module\n$$\n        M=\\operatorname{Hom}_{U(\\mathfrak b^+)}\n                 (U(\\mathfrak l),F)_{T\\text{-finite}},             \\tag{K57}\n$$\nthe positive radical acts trivially on $F$. Lie\nletters act by right multiplication on the argument\nand $T$ acts by conjugation on that argument and\nits action on $F$. Use degree $s$ of the derived\ncompact functor in Z2 below. In the convention with\nthe imaginary rho cover, the genuine Cartan\ncharacter of differential $\\lambda$ is obtained by\ntensoring $\\Gamma$ by $2\\rho_c$ and dividing by\nthe tautological $\\rho_I$. Removing this rho\nonce more gives the actual inducing character\n$\\Gamma-2\\rho_n$ on the Cartan. The top exterior\nfactor of the positive radical adds $2\\rho_I$,\ngiving exactly $F$. This calculation specifies\nthe input also without any rho cover. The split\ncharacter is left in the pair throughout.",
+      "uses": [
+        "CasianScalarRing",
+        "CasianExactSections",
+        "CasianLocalization",
+        "CasianNormalModule",
+        "KLVFrameLabels",
+        "KLVRealSupport",
+        "CasianF4",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At the flag $y$ of $\\mathfrak b^-$ use the scalar\n$\\lambda-\\rho_I$ in physical coordinates. The\nflat fibre (K12) is $\\Gamma|_T-2\\rho_n$ because\n$p_y=-2\\rho_c$. The kernel of the flag equations\nfor the module supported at the **point** has\ncharacter $F$, since the full tangent determinant\nadds $2\\rho_I$. For the closed $J_L$-orbit of the\nsame flag the normal determinant adds $2\\rho_n$\ninstead, so the kernel on the orbit has character\n$\\Gamma|_T$. The orbit is closed by the fixed\nlocus argument of U1, since $\\theta$ fixes this\nBorel. Its stabilizer is $T_{\\mathbf C}N_c^-$\nby F4 of the Cartan calculation, where $N_c^-$\nuses the negative compact letters. The notation\n$T_{\\mathbf C}$ includes the component group.",
+      "uses": [
+        "CasianScalarRing",
+        "CasianExactSections",
+        "CasianLocalization",
+        "CasianNormalModule",
+        "KLVFrameLabels",
+        "KLVRealSupport",
+        "CasianF4",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The point module has sections\n$$\n           M^-=U(\\mathfrak l)\\otimes_{U(\\mathfrak b^-)}F\n                                                                    \\tag{K58}\n$$\nby the point calculation of L2 and PBW. This\nVerma module is simple. The point module is\nsimple even without equivariance by normal\nderivatives. L2–L4, in their nonequivariant\nform, give exactness and detection at this\nantidominant parameter for the negative Borel,\nand the inverse by tensoring over the global\nring. This applies to the Levi by the same\nflag argument, including its center. There\nis a map to (K57) sending the generator to\nthe functional on $U(\\mathfrak b^+)U(\\mathfrak n^-)$\ngiven by the character on the first factor\nand augmentation on the second. It is killed\nby the negative letters, has character $F$\nand is nonzero. The two modules have the same\nfinite weight dimensions by PBW. For (K57)\nthe $T$-finite part of the product of dual\nweight spaces is their direct sum, since all\nroots are imaginary and the split part acts\ncentrally. Simplicity therefore proves that\nthe map is an isomorphism of pairs with $T$,\nincluding on the disconnected part.",
+      "uses": [
+        "CasianScalarRing",
+        "CasianExactSections",
+        "CasianLocalization",
+        "CasianNormalModule",
+        "KLVFrameLabels",
+        "KLVRealSupport",
+        "CasianF4",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
