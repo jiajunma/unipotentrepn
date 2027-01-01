@@ -49,6 +49,18 @@ class GuidanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             guided(got, self.filter)
 
+    def test_matrix_carrier_hint_follows_the_augmentation_proof(self):
+        req = request(module="CombUnipotent.AC.AugmentFactor",
+                      prompt="Inputs in matrixLie Q, equality on M.action.fibre.d.")
+        got = guided(req, self.filter)
+        self.assertIn("matrix-carrier", got["guidance"])
+        self.assertIn("Q.g", got["prompt"])
+        self.assertEqual(got["goal"], req["goal"])
+        self.assertEqual(got["kimi_attempt"], req["kimi_attempt"])
+        for other in (dict(req, role="statement"), dict(req, module="CombUnipotent.AC.SeedMap"),
+                      dict(req, prompt="A character."), dict(req, prompt="matrixLie Q")):
+            self.assertNotIn("matrix-carrier", guided(other, self.filter)["guidance"])
+
     def test_operator_scope_and_statement_separation(self):
         got = guided(request(module="CombUnipotent.CountingProof.HOneRLeft"), self.filter)
         self.assertIn("operators", got["guidance"])

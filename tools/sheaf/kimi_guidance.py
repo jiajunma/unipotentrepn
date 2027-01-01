@@ -31,6 +31,14 @@ PROOF = (
      "there. For linear maps apply LinearMap.ext. For finitely supported functions "
      "apply Finsupp.ext without descending into polynomial coefficients."),
 )
+AUGMENTATION = (
+    ("matrix-carrier", "The Lie generators take inputs in matrixLie Q, while the "
+     "differential takes inputs in Q.g. These carriers agree by definition. For "
+     "Lie instances annotate the input as matrixLie Q before applying the generator. "
+     "For the differential use Q.g. When comparing endomorphisms, make the carrier "
+     "M.E explicit and use change for definitional equalities such as zero applied "
+     "to a vector. Avoid relying on simp to identify the carrier projections."),
+)
 PAIR = (
     ("witness", "For surjectivity or an existential goal, defining a candidate with "
      "let does not supply it. Use refine ⟨a, ?_⟩ with your witness before proving "
@@ -149,6 +157,9 @@ def guided(request, sensitive):
     if request["role"] == "proof":
         if module.startswith(("CombUnipotent.AC.Seed", "CombUnipotent.AC.Augment")):
             rules = PAIR + rules
+            if (module.startswith("CombUnipotent.AC.Augment") and "matrixLie Q" in text
+                    and ("action.fibre" in text or "action.D" in text)):
+                rules = AUGMENTATION + rules
         elif module.startswith("CombUnipotent.CountingProof.HOne"):
             rules = HECKE + rules
             if module.startswith(("CombUnipotent.CountingProof.HOneV",

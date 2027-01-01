@@ -37,6 +37,16 @@ between a controller's successful exit, verified library modules and a paper
 claim. Review the declarations, assumptions, applications and final replay
 records before integrating a module and recording paper evidence.
 
+For the [augmentation review](https://github.com/jiajunma/unipotentrepn/issues/852),
+the runtime accepts a line break before the first binder. It still compares the
+entire signature and requires the original receipt. Follow the
+[recheck procedure](https://github.com/jiajunma/SHEAF/blob/main/template/tools/PIPELINE.md#rechecking-a-reviewed-delivery)
+after inspecting all four failures. Bind the review to one saved delivery.
+An elaboration review may mark named definitions locally implicit-reducible
+for that module. Preserve both source hashes and the Kimi proof verbatim.
+The project guidance distinguishes the carrier of the matrix Lie algebra
+from its underlying submodule when Lean needs an explicit type.
+
 ## Historical single-pass dispatch
 
 The #799 and #793 workspaces use the XMU version of SHEAF with its library-fragment
