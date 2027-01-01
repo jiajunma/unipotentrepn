@@ -117,6 +117,49 @@ class AlignmentTest(unittest.TestCase):
         self.assertEqual(align.resolve(nodes, self.catalog, ["DualPart.prop_10_2",
                                 "thm:all_pairs@prop_10_2"]), ["CountingSelectionCount"])
 
+    def test_shared_statements(self):
+        nodes = self.nodes
+        for key, owner in (("C-4.11", "CountingLemma411"), ("C-3.26", "CountingProposition326"),
+                           ("A-9.5", "JAMSProposition95")):
+            d = nodes[key]
+            self.assertEqual(d["argument"]["owner"], owner)
+            self.assertEqual(graph.written_body(d), graph.written_body(nodes[owner]))
+            self.assertEqual(graph.endpoints(nodes, key), [key])
+            self.assertEqual(graph.native_ids(nodes, key), [owner])
+            self.assertTrue(d["target"])
+            self.assertTrue(d["proof"])
+            self.assertEqual(d["formal"]["level"], "component")
+        projected, sources = graph.project(nodes, ["A-9.5", "JAMSProposition95", "C-4.11"])
+        self.assertEqual({k for k, d in projected.items() if d["target"]},
+                         {"JAMSProposition95", "CountingLemma411"})
+        self.assertNotIn("A-9.5", projected)
+        self.assertIn("sheaf/dag/arguments.tsv", sources)
+        self.assertIn("lean/blueprint/papers/entries.tsv", sources)
+        self.assertIn("lean/blueprint/papers/routes/A-9.md", sources)
+
+    def test_argument_requires_comparison(self):
+        key = "C-4.11"
+        row = proofs.arguments()[key]
+        name = row["node"]
+        owner = deepcopy(self.nodes[name])
+        owner.pop("formal")
+        paper = self.catalog.paper
+        for field in ("statement", "stmt_deps", "scope", "hypotheses"):
+            d = deepcopy(owner)
+            target = d if field in d else d["bmsz"]
+            target[field] += ["Extra"] if isinstance(target[field], list) else " changed"
+            with self.assertRaisesRegex(ValueError, "Review the statement"):
+                proofs.connect_arguments({name: d}, paper, {key: row})
+        for bad in (dict(row, review=""), dict(row, node="Unknown")):
+            with self.assertRaises(ValueError):
+                proofs.connect_arguments({name: owner}, paper, {key: bad})
+        local = {name: owner}
+        proofs.connect_arguments(local, paper, {key: row})
+        local[key]["proof"][0]["text"] += " changed"
+        self.assertNotEqual(local[key]["proof"], local[name]["proof"])
+        with self.assertRaisesRegex(ValueError, "exact written argument"):
+            graph.validate(local)
+
     def test_incomplete_applications(self):
         for i in ("A-2.1", "A-2.4", "C-2.27", "CountingTheorem227",
                   "C-2.22", "CountingRemark222", "HoweProductGraph", "HoweTensorContractions"):

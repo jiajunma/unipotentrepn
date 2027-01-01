@@ -11,7 +11,7 @@ DAG = DATA / "dag/nodes"
 HEX = re.compile(r"[0-9a-f]{64}")
 NAME = re.compile(r"[^\s./\\:]+(?:\.[^\s./\\:]+)*")
 FIELDS = {"id", "kind", "target", "source", "statement", "stmt_deps", "proof_deps", "proof",
-          "formal", "proof_origin", "mathlib_searches", "mathlib_match", "lean", "bmsz"}
+          "formal", "argument", "proof_origin", "mathlib_searches", "mathlib_match", "lean", "bmsz"}
 META = {"scope", "issue", "mode", "hypotheses", "corrections", "sources",
         "labels", "route", "origin_id", "context", "evidence", "review"}
 
@@ -40,6 +40,8 @@ def source_hashes(node, root=ROOT, *, known=None):
     """Pin all reviewed local source documents, including corrections and Lean."""
     meta = node["bmsz"]
     paths = {v.split("#")[0] for k in ("sources", "corrections") for v in meta[k]}
+    if "argument" in node:
+        paths.update(p.split("#")[0] for p in node["argument"]["sources"])
     if "lean" in node:
         paths.add(str(module_file(node["lean"]["module"], root).relative_to(root)))
     out = {}
@@ -107,6 +109,12 @@ def check_node(d, rev):
                     and isinstance(binding["span"], list) and len(binding["span"]) == 8
                     and all(type(n) == int and n >= 0 for n in binding["span"]),
                     f"{i} inconsistent Lean source")
+    if "argument" in d:
+        a = d["argument"]
+        require(mode == "split" and isinstance(a, dict) and
+                set(a) == {"owner", "review", "sources"} and text(a["owner"]) and
+                NODE.fullmatch(a["owner"]) and text(a["review"]) and texts(a["sources"])
+                and a["sources"], f"{i} invalid written argument")
     if "formal" in d:
         f = d["formal"]
         require(mode in {"seed", "split", "route"} and isinstance(f, dict)
@@ -147,6 +155,17 @@ def check_node(d, rev):
     require(uses == set(d["proof_deps"]), f"{i} proof steps disagree with proof_deps")
 
 
+def claim_digest(node):
+    """Identity being compared with a numbered statement, independent of proof revisions."""
+    return sha(encode([node[k] for k in ("id", "kind", "statement", "stmt_deps")] +
+                      [node["bmsz"][k] for k in ("scope", "hypotheses")]).encode())
+
+
+def written_body(node):
+    """Compare the entire proof as well as its hypotheses and source data."""
+    return {k: v for k, v in node.items() if k not in ("id", "target", "formal", "argument")}
+
+
 def validate(nodes, rev=None):
     rev = rev or pin()
     bindings, edges = {}, {}
@@ -157,6 +176,12 @@ def validate(nodes, rev=None):
             name = node["lean"]["declaration"]
             require(name not in bindings, f"Duplicate library identity {name}")
             bindings[name] = i
+        if "argument" in node:
+            j = node["argument"]["owner"]
+            require(j in nodes and "argument" not in nodes[j] and
+                    all(n.get("formal", {}).get("level") != "complete" for n in (node, nodes[j]))
+                    and written_body(node) == written_body(nodes[j]),
+                    f"{i} must share the exact written argument of {j}")
         links = node.get("formal", {}).get("nodes", [])
         require(all(j in nodes and nodes[j]["bmsz"]["mode"] in {"reuse", "mathlib"}
                     for j in links), f"{i} links to an unknown or unproved declaration")
@@ -205,6 +230,12 @@ def endpoints(nodes, i):
     return f["nodes"] if f and f["level"] == "complete" else [i]
 
 
+def native_ids(nodes, i):
+    """Share one task for two names of an identical argument. This supplies no Lean proof."""
+    a = nodes[i].get("argument")
+    return [a["owner"]] if a else endpoints(nodes, i)
+
+
 def project(nodes, targets, root=ROOT):
     """Lower complete routes to native statements, leaving conditional goals live."""
     validate(nodes, pin(root))
@@ -214,7 +245,7 @@ def project(nodes, targets, root=ROOT):
                 and nodes[i]["bmsz"]["mode"] != "mathlib", f"{i} is not a project theorem")
 
     def expand(ids):
-        return list(dict.fromkeys(j for i in ids for j in endpoints(nodes, i)))
+        return list(dict.fromkeys(j for i in ids for j in native_ids(nodes, i)))
 
     todo = expand(targets)
     native = {i for i in todo if nodes[i]["kind"] == "statement"}

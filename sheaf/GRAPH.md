@@ -33,6 +33,7 @@ superseded nodes outside active closures. The immutable
 | mathlib_searches | Tool, ISO date, pinned revision and a result list of queries with counts or outcomes |
 | mathlib_match | Only for a Mathlib leaf, the declaration and a comparison on the correct objects |
 | lean | The module, name and statement, plus the complete code, declaration kind and source range for Reader members |
+| argument | Named owner of the same written claim, scope comparison and paper references |
 | formal | Evidence selectors, the resolved members, the scope comparison and its level |
 | target | A selected statement, evaluated again for the requested native draft |
 | bmsz | Scope, issue number, mode, hypotheses, local sources and corrections, optional route and context |
@@ -45,6 +46,25 @@ source or correction is a repository-relative path, optionally followed by
 a fragment. Each draft pins the containing files. Use the edition specified
 in the [paper guide](../papers/README.md). The checker validates structure.
 A reviewer checks the mathematics, including every cited hypothesis.
+
+## One written proof under two names
+
+[Reviewed matches](dag/arguments.tsv) identify a corrected numbered
+statement with a named written argument. For example, C-4.11 and
+CountingLemma411 present the same Casian map and proof. Review the
+hypotheses and compare the application in the cited edition before
+adding a row. The digest covers the named ID, kind, statement,
+statement dependencies, scope and hypotheses. Recompute it with
+`graph.claim_digest` only after reviewing any change to these data.
+
+The linked graph materializes the entire proof and its dependencies
+under both names. A numbered definition or hypothesis needs its own
+record. A change of hypotheses or a further deduction also needs its
+own record. The validator rejects different written bodies, chained
+identifications and substitutions for completed routes.
+`graph.endpoints` concerns formal evidence only. `graph.native_ids`
+also chooses a single writer for identical written arguments. The
+draft retains the requested names and the original evidence levels.
 
 ## Modes and bounded drafts
 

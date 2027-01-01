@@ -177,7 +177,7 @@ def prepare(draft, nodes, targets, *, template=DEFAULT_TEMPLATE, root=ROOT, keys
     projected, sources = graph.project(nodes, targets, root)
     native_targets = sorted(k for k, d in projected.items() if d["target"])
     mapping = owners(projected, root)
-    require(graph.texts(list(keys)) and all(i in projected and i not in targets
+    require(graph.texts(list(keys)) and all(i in projected and i not in native_targets
             and projected[i]["kind"] == "statement" and "lean" not in projected[i]
             for i in keys), "Choose reachable new non-target key statements explicitly")
     draft.mkdir(mode=0o700)
@@ -197,7 +197,7 @@ def prepare(draft, nodes, targets, *, template=DEFAULT_TEMPLATE, root=ROOT, keys
     import implementation
     manifest = dict(written=sha(arguments.read_bytes()), catalog=implementation.snapshot(draft, nodes),
                     draft=str(draft), tools=tools, sources=sources, targets=native_targets,
-                    requested={i: graph.endpoints(nodes, i) for i in targets},
+                    requested={i: graph.native_ids(nodes, i) for i in targets},
                     keys=sorted(keys), owners=mapping, nodes=sha(encode(projected).encode()),
                     library=library, profile=sha(PROFILE.read_bytes()))
     with (draft / "coord/bmsz.json").open("x") as f:

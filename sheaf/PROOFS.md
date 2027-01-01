@@ -17,6 +17,7 @@ object. The commands only read the checkout.
 ~~~sh
 python3 -B tools/sheaf/align.py check
 python3 -B tools/sheaf/align.py show C-10.2 JAMSProposition315
+python3 -B tools/sheaf/align.py show C-4.11 CountingLemma411 A-9.5
 python3 -B tools/sheaf/align.py show thm:all_pairs@prop_10_2
 python3 -B tools/sheaf/align.py show HoweCorrespondence HoweRealDuality
 python3 -B tools/sheaf/align.py trace A-11.18 --depth 1 --code
@@ -29,6 +30,10 @@ python3 -B tools/sheaf/align.py trace DualPart.prop_10_2
   `formal.nodes` list identifies the relevant declarations. The
   `declarations` field includes their code, originating passage, proof uses
   and replay batch. Add `--full` for the entire written dependency graph.
+  For a [shared argument](dag/arguments.tsv), inspect `node.argument`
+  for the named owner and the comparison. The numbered node itself
+  contains the full written steps. The native draft uses one task
+  for that statement even when both names are requested.
 * **trace** follows project constants in elaborated Lean types and values.
   It also accepts a helper absent from the blueprint. Depth zero gives the
   direct bindings. Without a depth bound it visits every reachable project

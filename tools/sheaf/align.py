@@ -43,6 +43,7 @@ def report(nodes, catalog):
                 numbered=Counter(r["state"] for r in catalog.paper.values()),
                 numbered_with_evidence=sum(bool(ns) for ns in catalog.papers.values()),
                 numbered_without_evidence=[k for k, ns in catalog.papers.items() if not ns],
+                shared_arguments=sum("argument" in d for d in nodes.values()),
                 written_routes=Counter(nodes[i]["formal"]["level"] for i in proofs.links()))
 
 

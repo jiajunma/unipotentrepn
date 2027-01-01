@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from copy import deepcopy
 import re
 
 import graph
@@ -158,6 +159,7 @@ class Catalog:
             require(nodes.pop(i, None) == record, f"Missing or stale key target {i}")
         require(not nodes.keys() & declarations.keys(), "SHEAF name collides with a declaration")
         nodes.update(declarations)
+        connect_arguments(nodes, self.paper, arguments())
         for key, row in self.paper.items():
             if key not in nodes:
                 nodes[key] = paper_target(row)
@@ -190,6 +192,27 @@ class Catalog:
                                    for name in r["papers"].split())
             nodes[k]["formal"] = self.route(distinct(refs), r["level"], review)
         return nodes
+
+
+def arguments():
+    path = DATA / "dag/arguments.tsv"
+    return unique(((r["paper"], r) for r in rows(path)), "numbered written argument")
+
+
+def connect_arguments(nodes, paper, reviewed):
+    """Materialize the same text under the paper ID before joining any Lean evidence."""
+    for key, match in reviewed.items():
+        name = match["node"]
+        require(key in paper and key not in nodes and name in nodes and name not in paper,
+                f"Unknown or conflicting written argument {key} / {name}")
+        row, d = paper[key], nodes[name]
+        require(row["kind"] not in {"Definition", "Hypothesis"} and d["kind"] == "statement"
+                and d["bmsz"]["mode"] == "split" and d.get("proof") and
+                graph.claim_digest(d) == match["claim_sha256"] and graph.text(match["review"]),
+                f"Review the statement of {key} against {name}")
+        info = dict(owner=name, review=match["review"],
+                    sources=["sheaf/dag/arguments.tsv", row["concordance"], row["route"]])
+        nodes[key] = dict(deepcopy(d), id=key, target=True, argument=info)
 
 
 def links():
