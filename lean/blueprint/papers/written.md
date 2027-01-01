@@ -489,6 +489,8 @@ The two copies of the bad columns in (8.12) come from M3 and P9–P11.
 
 [L1–L6](wavefront/limit.md) prove [ambient compact finiteness of each orbital measure](../../../sheaf/dag/nodes/RealOrbitTempered.json) and [the single-group character limit](../../../sheaf/dag/nodes/CharacterSingleLimit.json) on Schwartz tests. The isolated-orbit calculation works to all orders on its chart. The global limit retains the largest dimension.
 
+[P1–P8](wavefront/dimension.md) address components of smaller dimension. A [rank bound](../../../sheaf/dag/nodes/CharacterFibreRank.json) for the form in (P4) gives a [proper enveloping quotient](../../../sheaf/dag/nodes/CharacterOrbitDimension.json) with growth bounded by the dimension of each relatively open real wavefront orbit. [At the prescribed half-neutral bound](../../../sheaf/dag/nodes/CharacterHalfNeutralSupport.json) this leaves only the top shape.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.
