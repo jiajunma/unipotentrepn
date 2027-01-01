@@ -30,6 +30,56 @@ class GuidanceTests(unittest.TestCase):
                       dict(prompt="powerColumn d i q T"), dict(prompt="Set.range (fun x => f x)")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_matrix_subspace_borel_addition(self):
+        for ty in ("MeasurableAdd₂", "SecondCountableTopology"):
+            req = request(module="CombUnipotent.LeviExtension.InducedImageAdd",
+                          prompt=f"X : Submodule ℝ (Matrix κ κ ℂ), {ty} X")
+            before = req.copy()
+            got = guided(req, self.filter)
+            self.assertEqual(before, req)
+            self.assertIn("matrix_borel", got["guidance"])
+            self.assertIn("SecondCountableTopology (κ → κ → ℂ)", got["prompt"])
+            self.assertIn("inferInstanceAs (SecondCountableTopology ↥(X : Set (Matrix κ κ ℂ)))",
+                          got["prompt"])
+            self.assertTrue(got["prompt"].endswith(req["prompt"]))
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.LeviExtension.Other"),
+                          dict(prompt=f"{ty} X"), dict(prompt="Matrix κ κ ℂ")):
+                self.assertNotIn("matrix_borel", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_typed_real_multiplier_for_matrix_continuity(self):
+        req = request(module="CombUnipotent.LeviExtension.InducedGradeField",
+                      prompt="Continuous (fun p => radicalBracket p.1 p.2)")
+        got = guided(req, self.filter)
+        self.assertIn("fixed_real_scalar", got["guidance"])
+        self.assertIn(".const_smul ((2 : ℝ)⁻¹)", got["prompt"])
+        self.assertTrue(got["prompt"].endswith(req["prompt"]))
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.LeviExtension.Other"),
+                      dict(prompt="Continuous f"), dict(prompt="radicalBracket")):
+            self.assertNotIn("fixed_real_scalar", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_scaled_operators_and_projection_membership(self):
+        for prompt in ("(c⁻¹ • L) w", "ContinuousLinearMap.smul_apply", "starProjection_apply_mem"):
+            req = request(module="CombUnipotent.Unitary.UFMassCancel", prompt=prompt)
+            before = req.copy()
+            got = guided(req, self.filter)
+            self.assertEqual(before, req)
+            self.assertIn("scaled_operator", got["guidance"])
+            self.assertIn("(realFixedSpace R) x", got["prompt"])
+            self.assertIn("c • (L w)", got["prompt"])
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.Unitary.Other"),
+                          dict(prompt="c • w")):
+                self.assertNotIn("scaled_operator", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_group_algebra_basis_order(self):
+        req = request(module="CombUnipotent.JInduction.JActionBasis",
+                      prompt="MonoidAlgebra.basis")
+        got = guided(req, self.filter)
+        self.assertIn("algebra_basis", got["guidance"])
+        self.assertIn("MonoidAlgebra.basis G ℂ", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.JInductionX"),
+                      dict(prompt="Module.Basis")):
+            self.assertNotIn("algebra_basis", guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_gram_composition_varies_both_factors(self):
         req = request(module="CombUnipotent.LeviExtension.InducedPlaneProjectField",
                       prompt="ContinuousAt Inv.inv ((D g)ᴴ * D g)")

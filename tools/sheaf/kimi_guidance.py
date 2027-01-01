@@ -178,6 +178,35 @@ MONOID_MOTIVE = (
      "The argument names P and p are invalid. For a subrepresentation, the "
      "subtype is an intertwiner and its induced module map respects scalars."),
 )
+MATRIX_BOREL = (
+    ("matrix_borel", "For a Borel real subspace X of Matrix κ κ ℂ with finite "
+     "indices, prove SecondCountableTopology (Matrix κ κ ℂ) by change "
+     "SecondCountableTopology (κ → κ → ℂ) followed by infer_instance. Install "
+     "this ambient instance with letI. For the submodule X use "
+     "inferInstanceAs (SecondCountableTopology ↥(X : Set (Matrix κ κ ℂ))). "
+     "With that local instance, continuous addition is measurable. Use "
+     "radical_subspace_addition X if imported. Keep both Borel structures and "
+     "the given measures."),
+)
+REAL_CONSTANT = (
+    ("fixed_real_scalar", "For a continuous matrix function h and fixed real "
+     "scalar c, use h.const_smul (c : ℝ). For example, take the continuous "
+     "difference first and use .const_smul ((2 : ℝ)⁻¹). The untyped expression "
+     "continuous_const.smul can leave the scalar type unresolved. Give a "
+     "constant matrix function its domain and matrix codomain."),
+)
+SCALED_OPERATOR = (
+    ("scaled_operator", "A scalar times a continuous linear map acts pointwise "
+     "by definition. Use change to display (c • L) w as c • (L w), or prove "
+     "the evaluation equality by rfl. ContinuousLinearMap.smul_apply is not "
+     "available here. In a fixed space use Submodule.starProjection_apply_mem "
+     "(realFixedSpace R) x with both the submodule and the vector."),
+)
+ALGEBRA_BASIS = (
+    ("algebra_basis", "The standard group algebra basis is MonoidAlgebra.basis G ℂ "
+     "with the group first. Use MonoidAlgebra.basis_apply ℂ g to read a basis "
+     "vector as MonoidAlgebra.single g (1 : ℂ)."),
+)
 GRAM_COMPOSITION = (
     ("gram_composition", "For a varying rectangular matrix D, both factors in "
      "(D g)ᴴ * D g vary. The Gram matrix is square on the column index. "
@@ -305,6 +334,21 @@ def guided(request, sensitive):
                 and "ContinuousAt" in text
                 and any(k in text for k in ("planeProject", "ᴴ", "Gram"))):
             rules = GRAM_COMPOSITION + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and ("ContinuousSMul" in text or ("Continuous" in text and
+                     any(k in text for k in ("radicalBracket", "radicalCorrection",
+                                             "continuous_const.smul"))))):
+            rules = REAL_CONSTANT + rules
+        if (module.startswith("CombUnipotent.Unitary.UF")
+                and any(k in text for k in ("ContinuousLinearMap.smul_apply",
+                                           "starProjection_apply_mem", "⁻¹ • L"))):
+            rules = SCALED_OPERATOR + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and "Matrix " in text
+                and any(ty in text for ty in ("MeasurableAdd₂", "SecondCountableTopology"))):
+            rules = MATRIX_BOREL + rules
+        if module.startswith("CombUnipotent.JInduction.") and "MonoidAlgebra.basis" in text:
+            rules = ALGEBRA_BASIS + rules
         if module.startswith("CombUnipotent.JInduction.") and "Fintype.sum_prod_type" in text:
             rules = PRODUCT_SUM + rules
         if module.startswith("CombUnipotent.Unitary.UF"):

@@ -342,6 +342,55 @@ and the K871 attribution audit separate 103 proof and 65 ordinary
 statement deliveries for the 101 new modules from nine deliveries on
 the retired auxiliaries. The other 79 modules have their K870 records.
 
+## The first operator and the three matrix levels
+
+Plan 4946006 led to controller 4946010. It retained 180 verified parents
+and verified 80 more modules. Counting [#876](https://github.com/jiajunma/unipotentrepn/issues/876)
+completed the first degree test and the projected column on supported
+rows. The [compact peak](../lean/blueprint/papers/lifts/column-mass.md)
+for [#809](https://github.com/jiajunma/unipotentrepn/issues/809) has a
+common positive mass. In [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+the [graded chart](../lean/blueprint/papers/parabolic/three-grades.md)
+has a checked product. `InducedGradeMultiply` passed on delivery four
+in 4946126. The proof of the measure application remains open.
+
+| Proof attempt | `InducedGradeField` | `InducedGradeTranslation` |
+| --- | --- | --- |
+| 1 | 4946033 | 4946165 |
+| 2 | 4946055 | 4946167 |
+| 3 | 4946068 | 4946170 |
+| 4 | 4946080 | 4946173 |
+
+The first four calls left the real scalar in `continuous_const.smul`
+undetermined. The third also had an uncurry mismatch. Review of
+the statement, written argument and logs showed that each side only
+needs a fixed section. Job 4946151 archived the failed joint continuity
+step and checked the unchanged 260 parents. Under plan 4946154,
+controller 4946156 requested the previously unattempted application.
+The sections elaborated using `.const_smul ((2 : ℝ)⁻¹)`.
+
+All four application proofs lacked `MeasurableAdd₂` on Borel matrix
+subspaces. Finite matrices have the topology of a finite product of
+finite products of complex lines. Second countability passes to the
+subspaces. Installing that fact explicitly supplies measurable addition.
+Job 4946178 checked only the first delivery with a local
+`implicit_reducible` hint on `_root_.Matrix`. It failed with the same
+missing instances. Neither goal was sent for another translation.
+Both proof counts remain four. The guidance tests in 4946202 cover
+the matrix topology, fixed real scalars, pointwise scaling of operators
+and group algebra basis order.
+
+A follow-up probe in 4946250 showed that inference on the submodule
+itself can stall even after installing the ambient topology instance.
+The successful 4946290 delivery uses `inferInstanceAs` on the underlying
+set. Regression tests 4946311 check this more precise instruction.
+
+Together the two controllers used 104 Kimi jobs for 145 requests.
+Export 4946191 covers all 260 verified modules and separates the
+80 new modules from the 180 older ones. The K872 attribution record
+covers 90 proof deliveries and 47 ordinary statements. The other eight
+deliveries belong to the two exhausted goals above.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

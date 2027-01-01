@@ -2497,6 +2497,42 @@ the hypotheses of the individual declarations.
 | K871B | 86e8e056a2 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946018, record check 4946147. |
 | K871C | 86e8e056a2 | 32 | 35 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946017, record check 4946147. |
 | K871D | 86e8e056a2 | 28 | 29 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946015, record check 4946147. |
+| K872A | dc7e0b4126 | 9 | 9 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946253, record check 4946348. |
+| K872B | dc7e0b4126 | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946254, record check 4946348. |
+| K872C | dc7e0b4126 | 31 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946251, record check 4946348. |
+| K872D | dc7e0b4126 | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946252, record check 4946348. |
+
+K872A through K872D cover [the first operator and central projection](joseph/projected-degree.md)
+for [#876](https://github.com/jiajunma/unipotentrepn/issues/876),
+[the three matrix levels](parabolic/three-grades.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[positive column mass](lifts/column-mass.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4946194 checked the sources of `dc7e0b4126d1ace37d309a4b4bd39a2bbd36ed00` by strict coverage, the
+library build, Audit on 165,785 declarations in 18,517 modules, Reader on
+67,612 names in 805 chapters and the downstream test. All 85 targets
+passed fresh kernel replay with only the permitted axioms. Jobs
+4946341 and 4946348 checked the source comparison and records.
+
+SHEAF 4946010 and 4946156, export 4946191 and attribution audit 4946224
+cover 78 Kimi proofs in 90 deliveries and 47 ordinary statements in
+47 deliveries. Codex supplied 31 key statements and seven definitions.
+The [review](../../../sheaf/PRODUCTION.md#the-first-operator-and-the-three-matrix-levels)
+accounts separately for eight failed proofs on two retired helpers.
+
+The first degree is characterized by the first nonzero homogeneous
+operator. The central column of a supported element agrees with the
+section of its restriction under the specified row hypotheses.
+Neither the existence of that degree in the application nor the
+geometric identification of the strict kernel follows. The chart
+multiplication is verified on the graded real skew subspaces. The
+measure calculation in these coordinates is written only. The group
+comparison, cover and determinant are open. A faithful compact
+matrix model with continuous basis orbits gives a normalized test
+for each identity neighborhood. A common finite image, the given
+action and nonzero observation, frequency control and the integral
+in [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+remain separate.
 
 K871A through K871D cover [powers](joseph/power-column.md) and
 [the Verma element](joseph/verma-action.md) for
