@@ -1,12 +1,51 @@
 # SHEAF dispatch for the project library
 
+## Run the reviewed DAG on XMU
+
+[Issue #859](https://github.com/jiajunma/unipotentrepn/issues/859) uses the
+[native pipeline](https://github.com/jiajunma/SHEAF/blob/main/template/tools/PIPELINE.md)
+pinned in [the runtime manifest](../../sheaf/runtime.json).
+[The project installer](runtime.py) installs the reviewed template and
+[project guidance](kimi_guidance.py). Keep the ledger, receipts and the original
+DAG node IDs together in the private draft. Keep older writers paused. Use the
+published commands below in that draft after reviewing the selected goals,
+payload scope and retry instructions.
+
+```bash
+sbatch --parsable tools/sheaf.sbatch project-cpu-exempt pipeline plan
+sbatch --parsable tools/sheaf_pipeline.sbatch project-cpu-exempt check
+sbatch --parsable tools/sheaf_pipeline.sbatch project-cpu-exempt run --approve "$SCOPE" --site-proxy
+```
+
+The plan supplies `SCOPE`. The optional check consumes no model attempts.
+Review the plan again after changes to code, inputs or guidance. Use a single
+controller per private project. The order of priorities in
+`coord/pipeline.json` is combinatorics (1), Howe correspondence (2), paper
+integrals (3), associated cycles of parabolic induction (4) and character
+theory (5). Start with the reviewed H11 DAG in #857 and #858. Each controller
+reads exact inputs and the statement and proof dependencies, including imported
+definition modules. A supplied base declaration must be present in the pinned
+sources. The job keeps one offline Lake tree and delegates Kimi calls to CPU
+ranks on the approved route. The project maximum is 64 simultaneous Kimi calls.
+
+On a review exception inspect the statement, the failed translations, the
+private job records and the written argument. A corrected prompt or a new
+workspace retains the budget for the same mathematical goal and role. Keep
+ordinary statements and all proof bodies with Kimi. The target and key
+interfaces need a separate human or Codex review. Preserve the distinction
+between a controller's successful exit, verified library modules and a paper
+claim. Review the declarations, assumptions, applications and final replay
+records before integrating a module and recording paper evidence.
+
+## Historical single-pass dispatch
+
 The #799 and #793 workspaces use the XMU version of SHEAF with its library-fragment
 backend. [ac_wave.py](ac_wave.py) connects the library tasks to SHEAF's
 existing dispatch lock, progress ledger, provider selection, slot limits,
 Slurm packing and per-rank receipt checks. Each invocation performs a single
 pass and terminates. It does not start sessions on the login node.
 
-## Integration
+### Integration for historical drafts
 
 The private SHEAF checkout must provide `xmu_library`, `xmu_jobs`,
 `xmu_progress`, `xmu_routing` and the XMU branch of `dispatch.py`.
@@ -66,7 +105,7 @@ prepended import from the supplied direct dependency list. The coordinator
 reviews the change, retains the original candidate, compares the integrated
 hash with the Lean input and records the preamble change on landing.
 
-## Finite passes
+### Finite passes
 
 Run from the private SHEAF root on XMU. The project CPU exemption applies.
 For example, the following submits a control job to collect finished ranks

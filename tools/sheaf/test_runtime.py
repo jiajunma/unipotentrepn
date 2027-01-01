@@ -60,6 +60,22 @@ class RuntimeTest(unittest.TestCase):
                 runtime.install(root, root / "output")
             self.assertFalse((root / "output").exists())
 
+    @unittest.skipUnless(runtime.DEFAULT_TEMPLATE.is_dir(), "Needs a pinned SHEAF template")
+    def test_install_pipeline_and_reject_partial_backport(self):
+        profile = read(runtime.PROFILE)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            installed = runtime.install(runtime.DEFAULT_TEMPLATE, root / "draft")
+            for rel in ("tools/dispatch.py", "tools/sheaf_pipeline.sbatch", "tools/xmu_pipeline.py",
+                        "tools/xmu_check.py", "tools/xmu_scope.py", "tools/xmu_translate.py"):
+                self.assertEqual(installed[rel], profile["files"][rel])
+            self.assertEqual((root / "draft/tools/kimi_guidance.py").read_bytes(),
+                             Path(runtime.__file__).with_name("kimi_guidance.py").read_bytes())
+            (root / "draft/tools/xmu_check.py").unlink()
+            with self.assertRaisesRegex(ValueError, "Unknown or mixed"):
+                runtime.install(root / "draft", root / "bad")
+            self.assertFalse((root / "bad").exists())
+
     def test_missing_import_and_name(self):
         for update in ({"imports": ["CombUnipotent.Missing.Module"]},
                        {"namespace": "Other"}, {"module": "CombUnipotent/Bad"},

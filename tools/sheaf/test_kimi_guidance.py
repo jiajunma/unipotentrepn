@@ -18,6 +18,23 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_pinned_coordinate_api_is_scoped(self):
+        req = request(module="CombUnipotent.CountingProof.HOneQSum",
+                      prompt="Use Finsupp.finset_sum_apply.")
+        got = guided(req, self.filter)
+        self.assertIn("coordinates", got["guidance"])
+        self.assertIn("Finsupp.finsetSum_apply", got["prompt"])
+        self.assertNotIn("coordinates", guided(dict(req, role="statement"), self.filter)["guidance"])
+        self.assertNotIn("coordinates", guided(dict(req, prompt="A root."), self.filter)["guidance"])
+
+    def test_right_type_projection_hint(self):
+        req = request(role="statement", module="CombUnipotent.CountingProof.HOneFIndex",
+                      prompt="For (S : Resolution W L) show the formula using S.action l.")
+        got = guided(req, self.filter)
+        self.assertIn("right-types", got["guidance"])
+        self.assertEqual(got["goal"], req["goal"])
+        self.assertNotIn("right-types", guided(dict(req, prompt="Unrelated."), self.filter)["guidance"])
+
     def test_same_goal_and_budgets_new_prompt(self):
         req = request()
         got = guided(req, self.filter)
@@ -101,6 +118,41 @@ class GuidanceTests(unittest.TestCase):
         for other in (request(module=module, role="statement"), request(),
                       request(module="CombUnipotent.CountingProof.HOneVInvEntry")):
             self.assertNotIn("project-lemmas", guided(other, self.filter)["guidance"])
+
+    def test_finite_prefix_hint_is_limited_to_statement_scope(self):
+        stmt = request(role="statement", module="CombUnipotent.CountingProof.HOneQApply",
+                       prompt="For [Fintype I] prove the formula.", checklist="spec")
+        got = guided(stmt, self.filter)
+        self.assertEqual(got["guidance"][:2], ["finite-binder", "receipt"])
+        self.assertIn("exact Lean prefix", got["prompt"])
+        for patch in (dict(role="proof"), dict(module="CombUnipotent.AC.SeedMatch"),
+                      dict(prompt="Use the basis lemma.")):
+            self.assertNotIn("finite-binder", guided(dict(stmt, **patch), self.filter)["guidance"])
+
+    def test_finite_import_does_not_restrict_a_general_statement(self):
+        args = dict(role="statement", module="CombUnipotent.CountingProof.HOneQSignOne")
+        stmt = '"statement": "With no extra binders, show the identity."'
+        prompt = 'Preamble\n{' + stmt + ', "context": "variable [Fintype W]"}'
+        got = guided(request(**args, prompt=prompt), self.filter)
+        self.assertIn("general-binder", got["guidance"])
+        self.assertNotIn("finite-binder", got["guidance"])
+        for field in ('"statement": "For (x : W), show the identity."',
+                      '"statement": null', '"statement": invalid'):
+            other = guided(request(**args, prompt=prompt.replace(stmt, field)), self.filter)
+            self.assertNotIn("general-binder", other["guidance"])
+            self.assertNotIn("finite-binder", other["guidance"])
+        field = '"statement": "For [Fintype W] (x : W), show the identity."'
+        finite = guided(request(**args, prompt=prompt.replace(stmt, field)), self.filter)
+        self.assertIn("finite-binder", finite["guidance"])
+
+    def test_image_involution_hint_tracks_the_rewriting_problem(self):
+        req = request(module="CombUnipotent.CountingProof.HOneWTwice",
+                      prompt="Use Set.image_image to prove Function.Involutive.")
+        got = guided(req, self.filter)
+        self.assertEqual(got["guidance"][0], "involution")
+        self.assertIn("nested image", got["prompt"])
+        for patch in (dict(role="statement"), dict(prompt="Use Set.image_image.")):
+            self.assertNotIn("involution", guided(dict(req, **patch), self.filter)["guidance"])
 
     def test_bytes_and_room_for_retry(self):
         for size in (200, 4800, 6319, 6550, 7100, 7999, 8192):

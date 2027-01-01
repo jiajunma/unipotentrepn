@@ -68,11 +68,17 @@ def install(template, draft):
     """Copy only reviewed source files. Never import credentials or coordination state."""
     profile = read(PROFILE)
     current = profile["files"]
-    previous = dict(current, **profile["previous"]["files"])
-    files = {rel: safe_child(template, rel).read_bytes() for rel in current}
+    accepted = [current]
+    for version in (profile["previous"], *profile.get("legacy", [])):
+        release = dict(current, **version["files"])
+        accepted.append({p: h for p, h in release.items() if h is not None})
+    files = {}
+    for rel in current:
+        path = safe_child(template, rel)
+        if path.exists():
+            files[rel] = path.read_bytes()
     actual = {rel: sha(data) for rel, data in files.items()}
-    require(actual == current or actual == previous,
-            "Unknown or mixed SHEAF release. Check sheaf/runtime.json")
+    require(actual in accepted, "Unknown or mixed SHEAF release. Check sheaf/runtime.json")
     installed = {}
     for rel, data in files.items():
         dest = safe_child(draft, rel)
@@ -80,8 +86,14 @@ def install(template, draft):
         result = data if actual == current else adapt(rel, data)
         with dest.open("xb") as f:
             f.write(result)
-        dest.chmod(0o700 if dest.suffix in (".sh", ".py") else 0o600)
+        dest.chmod(0o700 if dest.suffix in (".sh", ".py", ".sbatch") else 0o600)
         installed[rel] = sha(result)
+    if "tools/xmu_pipeline.py" in installed:
+        rel = "tools/kimi_guidance.py"
+        data = Path(__file__).with_name("kimi_guidance.py").read_bytes()
+        with safe_child(draft, rel).open("xb") as f:
+            f.write(data)
+        installed[rel] = sha(data)
     return installed
 
 

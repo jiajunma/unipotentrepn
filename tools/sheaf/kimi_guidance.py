@@ -4,6 +4,7 @@ Keep the mathematical goal independent of these hints. A new wording changes
 the outgoing prompt digest and requires review before release.
 """
 from hashlib import sha256
+import json
 
 
 # Every entry is a complete instruction. Order by relevance within each role.
@@ -61,6 +62,24 @@ HECKE_NAMES = (
      "e is a permutation, since Lean can select Equiv.Perm.sum_comp and expect "
      "an extra Finset. Pass the summand F as a function."),
 )
+FINITE_PREFIX = (
+    ("finite-binder", "For a requested [Fintype I] or [Fintype W] inspect only the "
+     "exact Lean prefix before the theorem doc comment to decide if it is in scope. "
+     "A variable line inside the imported definitions describes a different file. "
+     "If the exact prefix lacks the requested instance, include it in the signature. "
+     "Skip it if the statement does not ask for it."),
+)
+GENERAL_PREFIX = (
+    ("general-binder", "The statement requests no new Fintype binder. Keep the "
+     "range of the statement. A finite group used in a neighboring definition "
+     "does not restrict this lemma. Retain the variables in the exact prefix."),
+)
+IMAGE_INVOLUTION = (
+    ("involution", "After introducing the set in Function.Involutive, expose the "
+     "nested image by change or dsimp only before using Set.image_image. The "
+     "result uses a lambda. Simplify its body using the pointwise identity before "
+     "applying Set.image_id."),
+)
 CANCELLATION = (
     ("cancellation", "The group element in cs.simple_mul_simple_cancel_left is "
      "implicit. This overrides any example passing the element after i. Use "
@@ -75,7 +94,38 @@ COLUMNS = (
      "before vector f. A zero finitely supported function may still need "
      "Finsupp.zero_apply after rewriting a coefficient."),
 )
+COORDINATES = (
+    ("coordinates", "For a sum of finitely supported functions use Finsupp.finsetSum_apply "
+     "with that capitalization. Pi.basisFun_repr has four explicit arguments in order, "
+     "the ring, the index type, the vector and the index. Use simp only [Pi.basisFun_repr] "
+     "if its arguments are determined by the goal. These pinned API facts override "
+     "abbreviated or older spellings in the mathematical outline."),
+)
+RIGHT_TYPES = (
+    ("right-types", "Preserve projection names literally. For a resolution S, the action "
+     "at the label l is written S.action l. Keep multiplicity statements in the given "
+     "order and preserve each requested finite-dimensional instance."),
+)
 LIMIT = 24576
+
+
+def _finite_rules(text):
+    # The request contains a JSON statement as well as imported examples.
+    # Read the statement field without consulting the examples or an older reply.
+    _, marker, body = text.partition('"statement":')
+    statement = text
+    if marker:
+        try:
+            statement, _ = json.JSONDecoder().raw_decode(body.lstrip())
+        except ValueError:
+            return ()
+        if not isinstance(statement, str):
+            return ()
+    if "[Fintype " in statement:
+        return FINITE_PREFIX
+    if "[Fintype " in text and "no extra binders" in statement.lower():
+        return GENERAL_PREFIX
+    return ()
 
 
 def guided(request, sensitive):
@@ -92,6 +142,10 @@ def guided(request, sensitive):
     rules = STATEMENT if request["role"] == "statement" else PROOF
     if request["role"] == "statement" and request.get("checklist"):
         rules = RECEIPT + rules
+    if (request["role"] == "statement"
+            and module.startswith("CombUnipotent.CountingProof.HOne")
+            and "[Fintype " in text):
+        rules = _finite_rules(text) + rules
     if request["role"] == "proof":
         if module.startswith(("CombUnipotent.AC.Seed", "CombUnipotent.AC.Augment")):
             rules = PAIR + rules
@@ -103,8 +157,16 @@ def guided(request, sensitive):
             if module.startswith(("CombUnipotent.CountingProof.HOneD",
                                   "CombUnipotent.CountingProof.HOneW")):
                 rules = HECKE_NAMES + rules
+            if module.startswith("CombUnipotent.CountingProof.HOneQ") and any(
+                    s in text for s in ("Pi.basisFun", "Finsupp.finset", "d.coord")):
+                rules = COORDINATES + rules
             if "simple_mul_simple_cancel_left i " in text:
                 rules = CANCELLATION + rules
+            if "Function.Involutive" in text and "Set.image_image" in text:
+                rules = IMAGE_INVOLUTION + rules
+    if (module.startswith("CombUnipotent.CountingProof.HOneF") and
+            "Resolution " in text and "S.action" in text):
+        rules = RIGHT_TYPES + rules
     limit = LIMIT - (4608 if request.get("previous_attempt") else 0)
     extra = ""
     labels = []
