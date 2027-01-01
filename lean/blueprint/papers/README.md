@@ -54,6 +54,9 @@ induction from a simple input occurring once at its first degree.
 The [action matrices](joseph/matrix-image.md) span all maps from
 that copy to its generated summand. Precomposition with a retraction
 picks out the maps vanishing on its kernel.
+The [dual tensor comparison](joseph/tensor-image.md) gives both actions
+with the inverse on the input. The [sum of conjugate projections](joseph/coset-projector.md)
+is the scalar given by the index and the two dimensions.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -80,6 +83,10 @@ under the approximation at radius one.
 The [simultaneous estimates](lifts/simultaneous.md) give the finite
 image approximation from concentration, small translations and
 evaluations of compact intertwiners under the joint mean hypothesis.
+The [projection theorem](lifts/orbit-minimum.md) gives joint convex
+approximation on a real Hilbert space. The [finite cover estimate](lifts/concentrated-power.md)
+gives the mass and tail bounds from a strict peak and its translated
+observations.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
 
@@ -94,6 +101,10 @@ contributes one half that derivative times the section value.
 For an absolute determinant at the identity the
 [trace calculation](parabolic/modulus-trace.md) gives this derivative
 from the derivatives of the matrix entries.
+The [compact factor](parabolic/full-factors.md) gives a bijection for
+every translate under the stated slice hypotheses. A [fibre integral](parabolic/fibre-averaging.md)
+transfers a weighted change of variables to any measurable equivariant
+lift with the same projection.
 The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.

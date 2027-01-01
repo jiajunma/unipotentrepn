@@ -56,6 +56,35 @@ equivariance. Controller 4942558 proved these two facts and the image
 criterion, then applied the criterion to inclusions. K861A records the
 resulting checked declarations.
 
+## The scalar projection on a simple target
+
+In controller 4943052, [#870](https://github.com/jiajunma/unipotentrepn/issues/870)
+included a separate statement of nonzero dimension for a simple representation.
+Kimi supplied the statement of `JProjectDimension` in job 4943076. The proof
+goal digest was
+`955147df72064b1fb45f4d4e3b6e2e0c8dbdae84ad8441b870051624c8e2898c`.
+
+| Proof attempt | Slurm job | Result |
+|---|---|---|
+| 1 | 4943090 | Instance search for nontriviality of the module failed |
+| 2 | 4943110 | The nontriviality of the lattice did not supply the module instance |
+| 3 | 4943132 | The lattice witness did not give distinct vectors |
+| 4 | 4943157 | Instance search for nontriviality of the module failed |
+
+The statement is true. In the pinned Mathlib,
+`IsSimpleModule.nontrivial R M` takes explicit arguments for the ring
+and the module. Neither of the supported declaration adjustments applies.
+The proof role remains exhausted. No fifth translation was requested.
+The [guidance](../tools/sheaf/kimi_guidance.py) records this argument order
+and the spelling of pullbacks used in the four key statements checked by
+4943105.
+
+The [normalized trace calculation](../lean/blueprint/papers/joseph/coset-projector.md)
+recovers a scalar endomorphism in every finite dimension, including zero.
+Controller 4943191 applied this calculation after Schur's lemma and retained
+the original projection identity. The separate failed lemma contributes no
+verified declaration.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

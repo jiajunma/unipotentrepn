@@ -2464,6 +2464,48 @@ the hypotheses of the individual declarations.
 | K862A | 24bd614e86 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943018, record check 4943063. |
 | K862B | 24bd614e86 | 12 | 12 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943021, record check 4943063. |
 | K862C | 24bd614e86 | 21 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943020, record check 4943063. |
+| K863A | accd3ecf9e | 15 | 17 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943390, record check 4943595. |
+| K863B | accd3ecf9e | 15 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943392, record check 4943595. |
+| K863C | accd3ecf9e | 17 | 18 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943389, record check 4943595. |
+| K863D | accd3ecf9e | 15 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943398, record check 4943595. |
+| K863E | accd3ecf9e | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943391, record check 4943595. |
+| K863F | accd3ecf9e | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943388, record check 4943595. |
+
+K863A, K863B, K863C, K863D, K863E and K863F cover the
+[tensor image](joseph/tensor-image.md) for [#869](https://github.com/jiajunma/unipotentrepn/issues/869),
+[compact factors](parabolic/full-factors.md) for [#689](https://github.com/jiajunma/unipotentrepn/issues/689),
+[orthogonal projection](lifts/orbit-minimum.md) for [#809](https://github.com/jiajunma/unipotentrepn/issues/809),
+the [sum of projections](joseph/coset-projector.md) for [#870](https://github.com/jiajunma/unipotentrepn/issues/870),
+the [fibre integral](parabolic/fibre-averaging.md) and [power concentration](lifts/concentrated-power.md)
+at `accd3ecf9e93fcafa02daea98102a25f8be69ce4`. Job 4943240 passed strict coverage, the library build,
+Audit with 164,892 declarations in 17,831 modules, Reader with 66,892
+distinct names in 774 chapters and the downstream test. All 93
+declarations passed fresh replay with only the permitted axioms.
+Job 4943592 compared the frozen inputs. Job 4943595 generated the
+reviewed records. These checks use type hashes without separate
+statement specifications.
+
+Controllers 4942902, 4943052 and 4943191 completed a cumulative
+384 nodes. Audit 4943228 checked the 294 previous modules and
+exported the next 90. Job 4943358 matched 87 Kimi proofs to the
+original bodies. They took 101 proof attempts. The 45 ordinary
+statements took 46 attempts. Codex supplied 42 key statements and
+six definitions. The separate statement and four failed proofs
+of `JProjectDimension` remain in the [review log](../../../sheaf/PRODUCTION.md#the-scalar-projection-on-a-simple-target).
+They are excluded from these verified totals. The normalized trace
+lemma applies in every dimension.
+
+Both actions on the generated tensor copy and the sum over cosets
+hold for the indicated finite groups. The image comparison needs a
+nonzero intertwiner and multiplicity one. The projection identity
+needs a split subgroup embedding. The geometric cell comparison and
+the identification of the special type remain open. For induction
+the full compact bijection requires a unique invariant slice. The
+change of measure uses an existing lift with that density. For the
+projection estimate the fixed vector is obtained in a real Hilbert
+space. The concentration calculation requires a strict peak and
+translated linear observations with a common value at the limit.
+These hypotheses still have to be supplied in the application.
 
 K862A, K862B and K862C cover the [matrix span](joseph/matrix-image.md)
 for [#868](https://github.com/jiajunma/unipotentrepn/issues/868),
