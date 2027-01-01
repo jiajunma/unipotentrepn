@@ -749,7 +749,7 @@ For $D^*$ every even part has even multiplicity. The even total size gives an ev
 Since $\kappa$ is also even, the two formulas agree for every complex input of type $D^*$. Its printed position may therefore stand.
 For example, if the complex orbit of type $C^*$ has row lengths $[2]$, taking $\kappa=2$ directly gives $[4,2]$, which already satisfies the symplectic condition.
 The original grouping gives $[4,1,1]$. This input has no signed diagram of type $C^*$. Whenever a signed diagram of quaternionic type exists,
-both $c_1(\mathcal O')$ and $\kappa$ are even, and the two groupings give the same column lengths.
+both $c_1(\mathcal O')$ and $\kappa$ are even, and the two groupings give the same column lengths. The [note on Lemma 10.3](BMSZ_JAMS_10_3.pdf) derives $\delta_0=\mathcal O(1)$ for good quaternionic descents and explains the uses in Theorems 10.2 and 10.9.
 
 In the odd branch with $\delta_0<0$ in (9.37), put $t=(1-\delta_0)/2$.
 Truncation still removes $(t,t)$. Since $c_2-c_3=2$ and $c_1-c_2=2(t-1)$, the successive increments are

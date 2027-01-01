@@ -1,0 +1,103 @@
+% Standalone study note. Run pdflatex twice. Page numbers refer to the JAMS edition.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[margin=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193348}
+\definecolor{link}{HTML}{155874}
+\hypersetup{pdftitle={When can delta zero be odd in Lemma 10.3?},
+  pdfsubject={Construction and unitarity, JAMS 10.1090/jams/1082, Sections 9.6 and 10},
+  colorlinks=true,urlcolor=link,linkcolor=ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\topic}[1]{\par\addvspace{8pt}\noindent{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\AC}{\operatorname{AC}}
+\newcommand{\SYD}{\operatorname{SYD}}
+\begin{document}
+{\small\itshape Construction and unitarity\hfill
+\upshape\href{https://doi.org/10.1090/jams/1082}{JAMS, pp.\ 67--74}\par}
+{\color{ink}\hrule height .6pt}
+\medskip
+{\LARGE\bfseries\color{ink}When can $\delta_0$ be odd in Lemma 10.3?\par}
+\smallskip
+For $\star'=C^*$, Lemma~10.3 allows odd $\delta_0$. The signed diagrams in
+Theorem~10.9 force even $\delta_0$. This is why we move $C^*$ only in the
+complex orbit tables after (9.35).
+
+\topic{Which type enters the table}
+In (9.33)--(9.35) the type is $\star'$, common to $\OO'$ and
+$\OO''$. Thus $\star'=C^*$ means $\star=D^*$ in Definition~10.1.
+For either quaternionic type, the size condition for a good descent
+and Lemma~4.4 give $\OO'$ by deleting the first column of $\OO$. Hence
+\[
+ \kappa=|\mathsf s|-|\mathsf s'|=\mathbf c_1(\OO),\qquad
+ \delta_0=\kappa-\mathbf c_1(\OO')
+          =\mathbf c_1(\OO)-\mathbf c_2(\OO)=\OO(1).
+\]
+This counts the rows of length one. The parity rules before (9.10)
+allow an odd count for $\star=D^*$. For $\star=C^*$ the count is even.
+
+\topic{Induction for $\star'=C^*$}
+By [CM93, Theorem~7.3.3], add two boxes to each of the first
+$\kappa$ rows of $\OO'$, padding with zeros, then take the symplectic
+collapse. Here $\kappa\ge\mathbf c_1(\OO')$. All old rows grow by two
+and the $\delta_0$ new rows have length two. Every odd length still has
+even multiplicity, so the collapse changes nothing. The first three
+columns are $(\kappa,\kappa,\mathbf c_1(\OO'))$ for either parity.
+Deleting the first column recovers $\OO$, as required by Lemma~10.3.
+
+\topic{Where the first table fails}
+For $m\ge1$ take $\mathsf s=(D^*,m+1,m+1)$,
+$\mathsf s'=(C^*,2m,0)$ and $\OO=[2m+1,1]$ in row notation.
+Deleting the first column gives $\OO'=[2m]$ of size $|\mathsf s'|$,
+so the descent is good. We have $\kappa=2\ge\mathbf c_2(\OO')=1$
+and $\delta_0=1$.
+\[
+\begin{array}{lcc}
+ & \text{proposed }\OO'' & \text{after deleting the first column}\\[2pt]
+ \text{Second table on p.\ 68} & [2m+2,2]   & [2m+1,1]\\
+ \text{First table on p.\ 68}  & [2m+2,1,1] & [2m+1]
+\end{array}
+\]
+The first table leaves one box too few. Lemma~4.4 adds it back in
+the ordinary descent, which still gives $\OO$. The size condition for
+a \emph{good} descent in Definition~10.1 fails.
+
+\topic{Where evenness is available}
+If $\SYD_{\mathsf s'}(\OO')\ne\varnothing$, Definition~9.1 makes
+every row multiplicity even in both quaternionic types. Thus
+$\mathbf c_1(\OO')$ is even. Since $\kappa$ is even by \S9.6,
+so is $\delta_0$. In Theorem~10.9, Lemma~10.10 identifies the
+descended orbit and Proposition~4.10 gives
+$\AC(\boldsymbol{\tau}')\ne0$, so such a diagram exists.
+
+In Theorem~10.2, $\OO'$-boundedness alone gives no such guarantee.
+If the signed set is empty, (9.12) and the direct sum before (4.8)
+give $\AC_{\OO'}(\pi')=0$. By Theorem~8.17 and (10.2), all three
+cycles at $\OO$ then vanish without using the doubling argument.
+
+\topic{Decision for p.\ 68}
+Move only $C^*$ to the second complex table. For $D^*$ the total
+size is even and every even part has even multiplicity, so the number
+of rows is even and the tables agree. Keep the type lists in
+(9.36)--(9.37). One could retain the printed grouping by restricting
+the $C^*$ formulas to even $\delta_0$. The proof of Lemma~10.3
+would then have to drop \textquotedblleft which is reproduced in Section~9.6''
+and rely directly on [CM93, \S7.3] for the omitted case.
+
+\medskip
+{\color{ink}\hrule height .4pt}
+{\small
+\textbf{Python comparison.}
+The \href{https://github.com/jiajunma/unipotentrepn/blob/e8dfe94ed1b641704cbb895992a6bf193d2372e1/combunipotent/tool.py#L229-L255}{original Barbasch--Vogan type table}
+maps \texttt{CS} to $C$ and \texttt{DS} to $D$.
+In \texttt{standalone.py}, \href{https://github.com/jiajunma/unipotentrepn/blob/fbcce506f01ba995b38aca0f26ea4db1096c3e60/standalone.py#L1764-L1782}{\texttt{bv\_dual}}
+calls \texttt{dualBVW}, while
+\href{https://github.com/jiajunma/unipotentrepn/blob/fbcce506f01ba995b38aca0f26ea4db1096c3e60/standalone.py#L1833-L1859}{\texttt{compute\_AC}}
+uses the \href{https://github.com/jiajunma/unipotentrepn/blob/fbcce506f01ba995b38aca0f26ea4db1096c3e60/standalone.py#L1646-L1730}{lifts (9.31)--(9.32)}
+for $B,C,D,\widetilde C$. Neither calculation tests the complex induction in (9.33).\par}
+\end{document}

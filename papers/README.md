@@ -27,6 +27,7 @@ The [four-page correction sheet](BMSZ_JAMS_correction.pdf) gives the proposed ch
 | Sections 4, 6, 8 and 9 | [Keep the adjoint and central character. Track the polarization and the two vacuum characters.](BMSZ_JAMS_review.pdf#page=3) |
 | Lemma 6.8 through Theorem 7.12 | [Correct the joint estimate and separate the two convergence bounds.](BMSZ_JAMS_review.pdf#page=4) [The boundary example leaves the abstract identity (7.7) open outside the corrected range.](BMSZ_JAMS_review.pdf#page=5) |
 | Sections 8 and 9 | [Correct the filtration and define the signed truncation directly.](BMSZ_JAMS_review.pdf#page=6) [Move only $C^*$ after (9.35) and retain the signed lists.](BMSZ_JAMS_review.pdf#page=7) |
+| (9.35) and Lemma 10.3 | [When can $\delta_0$ be odd?](BMSZ_JAMS_10_3.pdf) The complex case $\star'=C^*$ allows odd values. The signed diagrams in Theorem 10.9 force even values. [LaTeX](BMSZ_JAMS_10_3.tex) |
 | Lemma 10.4 through Lemma 10.8 | [Keep the equality in 10.4 and specify the summand for injectivity.](BMSZ_JAMS_review.pdf#page=7) [Use (4.18) for general fibers and positivity to separate the determinant choices.](BMSZ_JAMS_review.pdf#page=8) |
 | Section 11 | [Restrict Lemma 11.10. Retain its use in 11.13 and the notation defined on the left of (11.24).](BMSZ_JAMS_review.pdf#page=9) |
 | Theorem 12.5 and Appendix A | [Specify the second tensor action and retain the recursion.](BMSZ_JAMS_review.pdf#page=10) [Only the index of the stabilizer and a nonnegative kernel dimension are needed in the appendix.](BMSZ_JAMS_review.pdf#page=12) |
