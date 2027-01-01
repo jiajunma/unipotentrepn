@@ -1,0 +1,79 @@
+{
+  "id": "KLVOpenComparison",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/extensions.md §E3",
+  "statement": "The ordinary and dual extensions have the equivariant analytic tests (K43), retaining the actual stabilizer group.",
+  "stmt_deps": [
+    "KLVOrbitModules"
+  ],
+  "proof_deps": [
+    "KLVStandardCoherent",
+    "KLVOperatorDuality",
+    "KLVNormalTransfer",
+    "KLVSpencer",
+    "KLVProjectiveTest",
+    "KLVProjectiveDual",
+    "KLVCrossingTest",
+    "KLVDualCochains"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/extensions.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/extensions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Define $j_\\dagger N_L=\\mathcal D_X j_+ N_{L^\\vee}$\nusing (K31). By O4 it too is a strongly equivariant\nmodule. On the open complement of $B$ both extensions\ngive the normal derivative module by F2 and O2.\nWe have\n$$\n \\begin{aligned}\n     \\mathrm{DR}_X(j_+ N_L)&\\simeq Rj_* L[e],\\\\\n     \\mathrm{DR}_X(j_\\dagger N_L)&\\simeq j_! L[e].\n \\end{aligned}                                                     \\tag{K43}\n$$\nIndeed by (K39) and F6 the ordinary test of every\nterm on the right in (K42) is a direct image from\n$W$ with no support condition, passing through $O$.\nThus its costalk restriction to $B$ is zero by\nopen adjunction. For the other calculation use\nthe retract (K42) for $L^\\vee$, apply operator\nduality and (K38), then (K39) and the second part\nof (K41). The result on every term has zero stalks\non $B$ by proper base change. Both vanishings pass\nto retracts. On $X\\setminus B$ the closed comparison\n(K39) and O2 give the required system shifted by $e$.\nThe two canonical adjunction maps are therefore\nisomorphisms by the support triangles of T1.",
+      "uses": [
+        "KLVStandardCoherent",
+        "KLVOperatorDuality",
+        "KLVNormalTransfer",
+        "KLVSpencer",
+        "KLVProjectiveTest",
+        "KLVProjectiveDual",
+        "KLVCrossingTest",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These last identifications retain the full actions.\nFor detail, for a strongly equivariant module the\nlinearization on $H\\times X$ intertwines the two\noperator pullbacks by action and projection.\nIt already intertwines the fibre operators by\ncovariance. Differentiating in the group coordinate\nadds a fundamental field on the action side and\nthe derivative of the linearization on the other.\nThese are equal by strong equivariance. This\nverifies the remaining operator generators.\nIn left notation projection is exterior product\nwith ordinary functions. Its analytic test is the\nsmooth pullback shifted by $\\dim H$. To check it,\nresolve in the second coordinate by O1 and in\nthe first by O2. After tensoring with analytic\nfunctions contract the first-coordinate forms in\nsmall balls, by radial integration with holomorphic\nparameters. The natural pullback comparison uses\nthe constant functions in this factor. It is an\nisomorphism on those induced terms and hence\non the complex. Action is the same calculation\nafter the product automorphism. This gives the\nlinearizations of the tests with the composition\nlaw by pullback. The closed normal test uses the\nnatural map (K39), compatible with these product\ncharts by its construction. Equivalently the\nKoszul complex for the normal equations leaves\ntheir quotient on the test of the right transfer,\nwith derivative strings eliminated. Thus the\nleading local system carries exactly its prescribed\nlinearization. The two adjunction maps proving\n(K43) are canonical from this restriction, so\nthey intertwine all components. No summand choice\nin (K42) enters these maps.",
+      "uses": [
+        "KLVStandardCoherent",
+        "KLVOperatorDuality",
+        "KLVNormalTransfer",
+        "KLVSpencer",
+        "KLVProjectiveTest",
+        "KLVProjectiveDual",
+        "KLVCrossingTest",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

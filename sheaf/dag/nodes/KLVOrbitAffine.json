@@ -1,0 +1,70 @@
+{
+  "id": "KLVOrbitAffine",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/extensions.md §E1",
+  "statement": "Each compact complex orbit inclusion in the flag and its powered frame space is an affine morphism.",
+  "stmt_deps": [
+    "KLVOrbitModules"
+  ],
+  "proof_deps": [
+    "KLVRealSupport",
+    "CasianF2",
+    "CasianF3",
+    "KLVGradedTransport",
+    "KLVFrameLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/extensions.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/extensions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Each orbit inclusion $j:O\\to X$ is an affine morphism.\nFirst work on $Y$. Send $y$ to $(y,\\theta y)$ in the\nproduct of flags and use the diagonal complex group\norbits there. Such an orbit is affine **over the first\nflag**, by the translated opposite charts of F2 in\nthe flag calculation. Over each\nchart it is a product with a Borel orbit, an affine\nspace. Indeed at a Weyl representative the common\npositive letters give the unipotent stabilizer. Multiply\nthe other positive root groups in a fixed order then\nthe common groups. Solving in increasing height gives\nunique regular coordinates on the unipotent radical,\nand the first factors give the quotient. The quotient\ndescription is algebraic, for instance using the local\nétale sections of the orbit map as in M4 and descending\nthese coordinates. An affine scheme over the first flag\nmaps affinely to the separated product over that flag\nby the closed graph and affine base change. The inclusion\nof the product orbit is therefore affine.",
+      "uses": [
+        "KLVRealSupport",
+        "CasianF2",
+        "CasianF3",
+        "KLVGradedTransport",
+        "KLVFrameLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A product orbit meeting this graph is preserved by\n$(y_1,y_2)\\mapsto(\\theta y_2,\\theta y_1)$. Its fixed\nlocus is precisely the intersection with the graph.\nAs in U1 every $J$-orbit there is open and closed.\nIndeed the fixed tangent is the image of the fixed\nLie algebra under the simultaneous action by averaging,\nand the central kernel has no effect. A union of such\ncomponents is closed also algebraically, by density\nof an orbit in its algebraic closure in the ordinary\ntopology. Thus each inclusion into $Y$ is affine by\nbase change and closed immersion. Pull back by the\ntorsor, using R2. This proves the assertion.",
+      "uses": [
+        "KLVRealSupport",
+        "CasianF2",
+        "CasianF3",
+        "KLVGradedTransport",
+        "KLVFrameLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

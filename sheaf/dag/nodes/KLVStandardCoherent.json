@@ -1,0 +1,93 @@
+{
+  "id": "KLVStandardCoherent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/extensions.md §E2",
+  "statement": "The ordinary extension of a homogeneous system is the strongly equivariant coherent operator module of E2 in degree zero. It is a retract of the projective pushes in (K42).",
+  "stmt_deps": [
+    "KLVOrbitModules"
+  ],
+  "proof_deps": [
+    "KLVOrbitAffine",
+    "KLVNormalTransfer",
+    "KLVTraceSummand",
+    "KLVTransferComposition",
+    "KLVCrossingTest",
+    "KLVAlteration",
+    "KLVGradedTransport",
+    "CasianD4"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/extensions.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/extensions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a finite homogeneous system $L$ on $O$ let $N_L$\ndenote its canonical right module, that is, its\nalgebraic flat bundle tensored with $\\omega_O$.\nWe claim $j_+N_L$ is coherent and concentrated in\ndegree zero. Write $B=\\overline O\\setminus O$ and\nfactor $j$ as the closed inclusion in $X\\setminus B$\nfollowed by that open inclusion. F2 gives the\nnormal derivative module on the open complement.\nIts ordinary direct image has no higher terms.\nOn the preimage of an affine chart of $X$ filter\nby normal order, equivalently by the powers of\nthe ideal killing a section. Successive quotients\nare quasi-coherent on the part of $O$ in this\nchart, which is affine by E1. Thus they have no\nhigher cohomology. Filtered unions commute with\nthis cohomology by the finite affine chart calculation\nof D4. This proves the assertion about degrees,\nand identifies the result with the ordinary push\nof those normal derivatives. It gives the\nalgebraic group linearization by the product\nchart argument of D4. For the closed part the\ndifferential follows from (K30) on the kernel\nof the equations and the commutator on normal\nderivatives, and for the open part by restriction.\nThus the result is strongly equivariant.",
+      "uses": [
+        "KLVOrbitAffine",
+        "KLVNormalTransfer",
+        "KLVTraceSummand",
+        "KLVTransferComposition",
+        "KLVCrossingTest",
+        "KLVAlteration",
+        "KLVGradedTransport",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To prove coherence and the boundary calculation,\nchoose a finite étale cover $V\\to O$ from M4 on\nwhich the system is trivial. The finite push of\nthe canonical right module contains $N_L$ as\nsummand, using as many copies as necessary.\nIndeed over the component cover the regular\nfinite representation contains all irreducibles\nand the projections descend with their flat\nconnections. Work component by component.\nApply G4 to the closure of the orbit component\nwith the function field extension from the\nchosen cover component. Prescribe the reduced\ninverse image of its boundary to be crossing by\nthe last argument there. This gives a smooth\nsource $\\bar W$ projective over that closure,\nand projective over $X$ by composition. With\n$f:\\bar W\\to X$ the resulting map, the preimage\n$W$ of $O$ is the complement of the crossing\ndivisor. Indeed distinct components of the smooth\norbit are closed in it. Over $O$ the map factors\nthrough $V$ by normalization. Equivalently,\nelements integral over a chart of $O$ have\nregular pullback in the chosen field on its\nsmooth inverse image, by normality. The map\n$W\\to V$ is generically finite projective, by\nthe closed graph over $O$ and base change.\nThe dimension of $\\bar W$ is $e=\\dim O$.",
+      "uses": [
+        "KLVOrbitAffine",
+        "KLVNormalTransfer",
+        "KLVTraceSummand",
+        "KLVTransferComposition",
+        "KLVCrossingTest",
+        "KLVAlteration",
+        "KLVGradedTransport",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By F5 and the finite summand above, $N_L$ is a\nretract of the sum of these pushes from $W$ to\n$O$. F1 gives, with $u:W\\hookrightarrow\\bar W$,\n$$\n       j_+N_L\\quad\\text{a retract of}\\quad\n                       \\bigoplus f_+ u_+\\omega_W .                 \\tag{K42}\n$$\nThe isomorphisms for composition here use the actual\nmaps $W\\to X$. Coherence follows from F6 and F1\nby taking the induced summand on cohomology. The\nretract need only be taken in ordinary operator\ncomplexes. In particular no equivariant resolution\nof singularities or equivariant lift of a\ntopological projection has been used.",
+      "uses": [
+        "KLVOrbitAffine",
+        "KLVNormalTransfer",
+        "KLVTraceSummand",
+        "KLVTransferComposition",
+        "KLVCrossingTest",
+        "KLVAlteration",
+        "KLVGradedTransport",
+        "CasianD4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

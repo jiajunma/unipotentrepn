@@ -1,0 +1,93 @@
+{
+  "id": "KLVRegularPairs",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/extensions.md §E5",
+  "statement": "At regular integral-antidominant scalar parameters (K46) identifies the ordinary extensions and their unique simple submodules with E and B(1) on the actual primed pairs. Rule (K47) is injective and sends products of simples to the matching simples.",
+  "stmt_deps": [
+    "KLVOrbitModules"
+  ],
+  "proof_deps": [
+    "KLVSimpleComparison",
+    "KLVOpenComparison",
+    "KLVFrameDescent",
+    "KLVStandardCoherent",
+    "CasianNormalModule",
+    "CasianLocalization",
+    "KLVNormalizedBasis",
+    "KLVProductColumns"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/extensions.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/extensions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the $\\mathcal D_t$-module obtained from the\nordinary extension in E2 by (K30) and O5 and\ndenote it by $\\mathcal I_R(\\gamma,q)$. The simple\nsubmodule of E4 gives $\\mathcal L_R(\\gamma,q)$.\nHere $\\gamma$ is the paper parameter and $L$ is\n(K11)–(K12). In particular the ordinary extension\non $Y$ is obtained by the normal derivative\nconstruction in L5 followed by ordinary direct\nimage across its boundary. Indeed in local\nframes that operation tensors the normal strings\nby all Laurent powers with the stated Euler\nweights. Taking the chosen weight commutes with\nthe open equalizers by exactness. The affine\ninclusion argument E1 applies also downstairs.\n\nAt a regular $q$ antidominant for $R$ on the\nintegral roots, put\n$$\n I_R(\\gamma,q)=\\Gamma(Y,\\mathcal I_R(\\gamma,q)),\\qquad\n L_R(\\gamma,q)=\\Gamma(Y,\\mathcal L_R(\\gamma,q)).\n$$\nThese are admissible finitely generated pairs by\nL4. The latter are nonzero, are precisely the\nsimples in the specified sector, without repetitions,\nand each is the unique simple submodule of the\nrespective former one. Indeed O5 and L4 are exact\nequivalences for the exact scalar block. A simple\nin the generalized block has exact character\nby central nilpotence and simplicity, so the\nsame list exhausts it. All subobjects of these\nexact-character modules still have exact\ncharacter.",
+      "uses": [
+        "KLVSimpleComparison",
+        "KLVOpenComparison",
+        "KLVFrameDescent",
+        "KLVStandardCoherent",
+        "CasianNormalModule",
+        "CasianLocalization",
+        "KLVNormalizedBasis",
+        "KLVProductColumns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the Grothendieck group at this point take\nthe alternating stalk test of the equivariant\nde Rham object on $X$, with the shift sign\n$(-1)^{\\dim O}$ at an orbit $O$, resolving the\nactual stabilizer characters. This is well\ndefined by E4 and the equality of the simple\nlists in the two blocks, or by taking simple\nfactors first. It identifies\n$$\n             [I_R(\\gamma,q)]\\longmapsto E_\\gamma,\\qquad\n             [L_R(\\gamma,q)]\\longmapsto B_\\gamma(1).              \\tag{K46}\n$$\nIndeed for the latter this is (K9) at one by\nE4. For the former (K43) gives the ordinary\ndirect extension. It has the same class as\nthe zero extension. Conjugate topological\nduality exchanges them and fixes each simple\nperverse equivariant object by T4 and the\nfinite group metric of M5. Both belong to\nthe heart by E3–E4. More explicitly, take a\nseries on the operator side and apply the\nexact test. Its factors are the equivariant\nmiddle extensions, so dualization gives the\nsame sum for the other extension. The zero\nextension has just the indicated leading\nstalk with that sign. This proves (K46).\nThe unitriangular matrix of M5 at one shows\nthe test is an isomorphism and the ordinary\nextensions give a second basis.",
+      "uses": [
+        "KLVSimpleComparison",
+        "KLVOpenComparison",
+        "KLVFrameDescent",
+        "KLVStandardCoherent",
+        "CasianNormalModule",
+        "CasianLocalization",
+        "KLVNormalizedBasis",
+        "KLVProductColumns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular at corresponding regular points\nantidominant for the two restricted systems and\nthe ambient system, the rule\n$$\n        [I_{R_b}(b,q_b)]\\otimes[I_{R_g}(g,q_g)]\n            \\longmapsto [I_R(\\Phi_z(b,g),q)]                     \\tag{K47}\n$$\nis injective and sends the two simple classes\nto the corresponding simple class. Use U6\nand (K46), with $(q_b,q_g)=z^{-1}q$. This is\nthe geometric change of basis on the actual\npairs. The identification of the ordinary\nextensions with **the particular standard\nparameters of (4.4)** and the action on their\ncoherent families will use the rank-one and\ninduction calculations.",
+      "uses": [
+        "KLVSimpleComparison",
+        "KLVOpenComparison",
+        "KLVFrameDescent",
+        "KLVStandardCoherent",
+        "CasianNormalModule",
+        "CasianLocalization",
+        "KLVNormalizedBasis",
+        "KLVProductColumns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "KLVSimpleComparison",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/extensions.md §E4",
+  "statement": "The image of (K44) is the unique simple equivariant submodule of the ordinary extension. All simples arise exactly once. The de Rham test is exact into the perverse heart and carries every such simple to its middle extension.",
+  "stmt_deps": [
+    "KLVOrbitModules"
+  ],
+  "proof_deps": [
+    "KLVOpenComparison",
+    "KLVConormalLength",
+    "KLVOperatorDuality",
+    "KLVNormalTransfer",
+    "KLVHeart",
+    "KLVConstructible",
+    "KLVStandardCoherent"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/extensions.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/extensions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For $L$ an irreducible equivariant system, consider\nthe map\n$$\n                    j_\\dagger N_L\\longrightarrow j_+N_L          \\tag{K44}\n$$\nextending the identity off $B$. This map exists\nuniquely by ordinary restriction adjunction for\nthe open complement since E2 identified the\ntarget as the direct extension. In particular\nit is equivariant. That adjunction shows the\ntarget has no submodule supported on $B$, and\nO4 gives the dual assertion for quotients of\nthe source. The image $M_L$ is therefore simple\nin the equivariant category. Any nonzero submodule\nmeets the open and restricts there to the whole\nsimple homogeneous module by O3 and F2. Its\nquotient is then zero by the second assertion.\nThe same reasoning shows it is the unique simple\nsubmodule of $j_+N_L$.\n\nEvery simple is obtained in this way. Take a\nmaximal orbit in its support, remove the rest\nof the support, and project its nonzero leading\nsystem to an irreducible equivariant quotient\nby O3. Open adjunction gives a nonzero map from\nthe simple module to the corresponding ordinary\nextension. For this assertion one may remove\nalso the other maximal components. The ordinary\nextension is unchanged, since away from the\nboundary of the chosen orbit its support on\nthe complement of the orbit is empty. The\nsimple injects and must be $M_L$. Different\norbits or different irreducible systems give\ndifferent modules by support and restriction.\nThis reasoning keeps any central character of\nthe action on the homogeneous system, with the\ndual character used inside $j_\\dagger$.",
+      "uses": [
+        "KLVOpenComparison",
+        "KLVConormalLength",
+        "KLVOperatorDuality",
+        "KLVNormalTransfer",
+        "KLVHeart",
+        "KLVConstructible",
+        "KLVStandardCoherent"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We claim that the test of $M_L$ is precisely\n$\\operatorname{IC}(L)$ and the test is exact\ninto the perverse heart on the entire equivariant\ncategory. Induct on the dimension of the support.\nThe kernel $K$ and cokernel $Q$ of (K44) are\nsupported on $B$. By the induction hypothesis\nand O3 their tests are perverse supported there.\nThis includes the initial case of an empty\nboundary. On $X\\setminus B$ the image test is\nthe given shifted system on its closed orbit.\nOn $B$, with inclusion $i$, the two short exact\nsequences of (K44) give\n$$\n \\begin{aligned}\n     i^*\\mathrm{DR}(M_L)&\\simeq i^*\\mathrm{DR}(K)[1],\\\\\n     i^!\\mathrm{DR}(M_L)&\\simeq i^!\\mathrm{DR}(Q)[-1]\n \\end{aligned}                                                     \\tag{K45}\n$$\nby (K43). The terms before the shifts on the\nright are perverse on $B$ by closed support.\nThus both strict tests of T4 hold and they\nidentify the image test with the middle\nextension. In particular it is constructible,\nalso seen from the two triangles and T2.\nThe result for modules with this support\ndimension follows by a composition series,\nsince a triangle whose two outer terms are\nin the heart gives an extension there. The\nlong exact sequence of perverse layers now\nproves exactness. The proof works for systems\npermuted on disconnected components since the\ntwo tests and the uniqueness statement are\nequivariant by E3 and T4.",
+      "uses": [
+        "KLVOpenComparison",
+        "KLVConormalLength",
+        "KLVOperatorDuality",
+        "KLVNormalTransfer",
+        "KLVHeart",
+        "KLVConstructible",
+        "KLVStandardCoherent"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

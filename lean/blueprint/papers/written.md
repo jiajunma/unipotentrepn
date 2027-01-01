@@ -448,6 +448,8 @@ For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective
 
 [Direct images of operators](klv/image.md) give the [analytic comparison](../../../sheaf/dag/nodes/KLVProjectiveTest.json), [trace summand](../../../sheaf/dag/nodes/KLVTraceSummand.json) and [crossing calculation](../../../sheaf/dag/nodes/KLVCrossingTest.json) for [#758](https://github.com/jiajunma/unipotentrepn/issues/758).
 
+[The two regular bases](klv/extensions.md) identify [the simple operators](../../../sheaf/dag/nodes/KLVSimpleComparison.json) with middle extensions and give [the regular pair comparison](../../../sheaf/dag/nodes/KLVRegularPairs.json) for [#758](https://github.com/jiajunma/unipotentrepn/issues/758).
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).
