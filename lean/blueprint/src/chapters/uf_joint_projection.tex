@@ -1,0 +1,108 @@
+\chapter{Simultaneous approximation of fixed projections}
+\label{chap:uf_joint_projection}
+
+Let $R,S$ be unitary actions of a group $K$ on real Hilbert spaces $E,F$. Write
+$A:E\to X$ and $B:F\to Y$ for continuous real linear tests with values in normed
+spaces. All convex hulls are over the reals.
+
+\begin{definition}[The diagonal and its output]
+  \label{def:ujp_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.pairedOrbitAction, BMSZ.Theory.Paper.JAMS.pairedOrbitOutput}
+  \leanok
+  On the Hilbert sum put $D(k)(x,y)=(R(k)x,S(k)y)$. The output of a pair is
+  $(Ax,By)$ in the ordinary product.
+\end{definition}
+
+\begin{lemma}[Real restriction]
+  \label{thm:ujp_real}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_real, BMSZ.Theory.Paper.JAMS.paired_orbit_real_action}
+  \leanok
+  \uses{def:ujp_pair}
+  A complex unitary group action gives real linear isometry equivalences with the
+  same values on every vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict scalars on the underlying equivalences and retain the original norm
+  identity. Verify the homomorphism laws on each vector.
+\end{proof}
+
+\begin{lemma}[The diagonal homomorphism]
+  \label{thm:ujp_action}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_apply, BMSZ.Theory.Paper.JAMS.paired_orbit_coordinates, BMSZ.Theory.Paper.JAMS.paired_orbit_one}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_mul, BMSZ.Theory.Paper.JAMS.paired_orbit_action}
+  \leanok
+  \uses{def:ujp_pair}
+  The diagonal transformations give an action by linear isometry equivalences of the
+  Hilbert sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the product of the two given equivalences with the Hilbert sum norm. The
+  identity and product equations hold on both coordinates.
+\end{proof}
+
+\begin{lemma}[The two fixed spaces]
+  \label{thm:ujp_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_fixed_iff, BMSZ.Theory.Paper.JAMS.paired_orbit_fixed_fst, BMSZ.Theory.Paper.JAMS.paired_orbit_fixed_snd}
+  \leanok
+  \uses{thm:ujp_action}
+  A pair is fixed by the diagonal action exactly when both entries are individually
+  fixed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the fixed-space test at each group element and read the two coordinates.
+  Conversely use both equations to recover equality of pairs.
+\end{proof}
+
+\begin{lemma}[Orthogonal characterization]
+  \label{thm:ujp_orthogonal}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_projection, BMSZ.Theory.Paper.JAMS.paired_orbit_residual_inner, BMSZ.Theory.Paper.JAMS.paired_orbit_orthogonal}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_hull}
+  \leanok
+  \uses{thm:ujp_fixed}
+  The fixed projections $P,Q$ are continuous real linear maps. The difference
+  $(x,y)-(Px,Qy)$ is orthogonal to every fixed pair. A fixed vector with orthogonal
+  residual lies in the closed convex hull of the input orbit.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The fixed subspace is closed, hence complete. Take its orthogonal projection and
+  use the orbit hull theorem. In the Hilbert sum the inner product is the sum of the
+  two coordinate inner products, each zero on a fixed test. For the last assertion
+  use uniqueness of the orthogonal projection and the same hull theorem.
+\end{proof}
+
+\begin{theorem}[One convex combination for the two projections]
+  \label{thm:ujp_hull}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_together, BMSZ.Theory.Paper.JAMS.paired_orbit_output, BMSZ.Theory.Paper.JAMS.paired_orbit_read}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_range, BMSZ.Theory.Paper.JAMS.paired_orbit_tests, BMSZ.Theory.Paper.JAMS.paired_orbit_simultaneous}
+  \leanok
+  \uses{thm:ujp_orthogonal,thm:ujp_action}
+  One pair of fixed projections works for every $x,y$, with $(APx,BQy)$ in the
+  closed convex hull of $\{(AR(k)x,BS(k)y):k\in K\}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The projected pair is fixed and has orthogonal residual. Apply the diagonal hull
+  statement. The continuous linear output maps each translate to the displayed pair
+  of tests. It sends closure into closure of the image and preserves convex
+  combinations with their original coefficients.
+\end{proof}
+
+\begin{theorem}[A common scalar and a linear vector test]
+  \label{thm:ujp_linear}
+  \lean{BMSZ.Theory.Paper.JAMS.paired_orbit_linear_input}
+  \leanok
+  \uses{thm:ujp_hull}
+  Fix $x$ and take a continuous real linear map $C:W\to F$. There are a single value
+  $a$ and a continuous real linear $L:W\to Y$ with fixed witnesses and with $(a,Lw)$
+  in the corresponding joint hull at $x,Cw$ for all $w$. The required scalar
+  normalization and tail estimates remain separate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $a=APx$ and $L=BQC$. The fixed vectors are $Px$ and $QCw$. Apply the
+  simultaneous assertion to these inputs.
+\end{proof}

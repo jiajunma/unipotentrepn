@@ -78,3 +78,5 @@ With left invariance this gives a left Haar measure. Identifying the
 actual group chart, the identity for each parabolic element, the
 radical determinant and the projected section operators is still
 required. No splitting or quotient of the covering kernel is used.
+
+The [modular character comparison](modulus-comparison.md) transports the chart factor to any Haar choice and gives the Iwasawa test.

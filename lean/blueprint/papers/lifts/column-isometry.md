@@ -62,3 +62,5 @@ They supply the Hilbert space model for the fixed projection.
 The simultaneous convex approximation of the two components, the
 positive normalization and application to the prescribed unitary
 action and nonzero projection are still separate steps.
+
+The [diagonal projection argument](simultaneous-projection.md) supplies common convex coefficients after a pair of continuous evaluations.

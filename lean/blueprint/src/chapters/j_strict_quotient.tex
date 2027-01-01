@@ -1,0 +1,125 @@
+\chapter{Supported operators on the strict quotient}
+\label{chap:j_strict_quotient}
+
+Let $G$ be finite. Work over $\mathbf C$ with a finite-dimensional simple
+representation $S$ on $Z$, a representation $P$ on $V$, and an injective intertwiner
+$i:Z\to V$. Let $q:V\to U$ have section $f$ and choose a linear left inverse $p$ of
+$i$. The two splittings need no equivariance.
+
+\begin{definition}[Restriction and supported columns]
+  \label{def:jsq_maps}
+  \lean{BMSZ.Counting.JInduction.supportedSpan, BMSZ.Counting.JInduction.supportedRestriction, BMSZ.Counting.JInduction.supportedMap}
+  \lean{BMSZ.Counting.JInduction.supportedColumn}
+  \leanok
+  For elements $c_j$ of the group algebra set $W=\sum_jI_{c_j}$, the sum of their
+  original left spans. Write $D(r)=pP(r)f$ and use its restriction to $W$. For
+  $T:U\to Z$ put $L(T)=\mathcal L_S(Tqi)$ for the normalized matrix lift.
+\end{definition}
+
+\begin{lemma}[Uniqueness on a factored operator]
+  \label{thm:jsq_restrict}
+  \lean{BMSZ.Counting.JInduction.supported_restriction_apply, BMSZ.Counting.JInduction.supported_map_apply, BMSZ.Counting.JInduction.supported_choice}
+  \leanok
+  \uses{def:jsq_maps}
+  Restriction evaluates by $D(r)u=p(P(r)f(u))$ also on $W$. If $P(r)=iTq$ then
+  $D(r)=T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the linear compositions. Evaluate at $f(u)$, apply $p$ and cancel $qf$ and
+  $pi$.
+\end{proof}
+
+\begin{lemma}[A translated row]
+  \label{thm:jsq_translate}
+  \lean{BMSZ.Counting.JInduction.supported_translate_action, BMSZ.Counting.JInduction.supported_translate_value, BMSZ.Counting.JInduction.supported_translate_factor}
+  \leanok
+  \uses{thm:jsq_restrict}
+  Suppose $P(c_j)x=\ell_j(qx)i(v_j)$. Then $P([g]c_j)x=\ell_j(qx)i(S(g)v_j)$ and
+  $D([g]c_j)u=\ell_j(u)S(g)v_j$. Thus the translated operator factors through $q$
+  and $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Act first by $c_j$, take the scalar out and use equivariance of $i$. Restriction
+  gives the claimed formula by cancellation of the chosen splittings.
+\end{proof}
+
+\begin{theorem}[Factorization throughout the supported sum]
+  \label{thm:jsq_span}
+  \lean{BMSZ.Counting.JInduction.supported_factor_add, BMSZ.Counting.JInduction.supported_factor_zero, BMSZ.Counting.JInduction.supported_factor_smul}
+  \lean{BMSZ.Counting.JInduction.supported_principal_factor, BMSZ.Counting.JInduction.supported_subspace_test, BMSZ.Counting.JInduction.supported_map_factor}
+  \lean{BMSZ.Counting.JInduction.supported_map_independent, BMSZ.Counting.JInduction.supported_map_kernel}
+  \leanok
+  \uses{thm:jsq_translate,thm:jsq_restrict}
+  A predicate stable under zero, addition and scalar multiplication holds on $W$
+  exactly when it holds on each $I_{c_j}$. Under the row equations, $P(r)=iD(r)q$
+  for every $r\in W$. On $W$ the map $D$ is independent of the chosen splittings.
+  Its kernel consists exactly of the elements acting trivially on $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The truth set of the predicate is a subspace, so use the least upper bound
+  property. At any input the factorization is a linear equation in $r$. It holds for
+  zero, sums and scalar multiples, hence on each original span by the translate
+  formula, and then on their sum. Uniqueness gives independence. Factorization gives
+  one kernel inclusion and the restriction formula gives the reverse.
+\end{proof}
+
+\begin{lemma}[The explicit linear section]
+  \label{thm:jsq_section}
+  \lean{BMSZ.Counting.JInduction.supported_column_add, BMSZ.Counting.JInduction.supported_column_smul, BMSZ.Counting.JInduction.supported_column_linear}
+  \lean{BMSZ.Counting.JInduction.supported_row_reconstruct, BMSZ.Counting.JInduction.supported_column_realizes, BMSZ.Counting.JInduction.supported_column_retract}
+  \lean{BMSZ.Counting.JInduction.supported_span_section}
+  \leanok
+  \uses{thm:jsq_restrict,thm:jsq_span}
+  For a finite list assume also that every $v_j$ is nonzero and
+  $u=\sum_j\ell_j(u)u_j$ for every $u\in U$. Then $L$ is linear with values in $W$,
+  $P(L(T))=iTq$ and $D(L(T))=T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Composition and the matrix lift preserve addition and scalars. Pull the
+  reconstruction back through $q$. Apply the supported row sum with rows $\ell_jq$
+  to obtain membership and the ambient action. Uniqueness gives the inverse
+  identity. An empty reconstruction forces $U=0$.
+\end{proof}
+
+\begin{lemma}[Linear descent and splitting]
+  \label{thm:jsq_split}
+  \lean{BMSZ.Counting.JInduction.supported_linear_descent, BMSZ.Counting.JInduction.supported_linear_section, BMSZ.Counting.JInduction.supported_linear_surjective}
+  \lean{BMSZ.Counting.JInduction.supported_linear_residual, BMSZ.Counting.JInduction.supported_linear_unique}
+  \leanok
+  \uses{def:jsq_maps}
+  A linear map $d$ with section $s$ descends through any subspace of its kernel. The
+  section followed by the quotient projection is a section of the descended map.
+  Each such split map is onto with injective section and $x-s(dx)$ is in the kernel.
+  If $x=s(y)+z$ with $z$ in the kernel then $y=dx$ and $z=x-s(dx)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the universal property of the quotient and evaluate on representatives. For
+  the decomposition write $x=s(dx)+(x-s(dx))$. The difference is killed by $d$.
+  Applying $d$ determines the first component and subtraction determines the second.
+\end{proof}
+
+\begin{theorem}[The restriction on the strict quotient]
+  \label{thm:jsq_quotient}
+  \lean{BMSZ.Counting.JInduction.supported_strict_inclusion, BMSZ.Counting.JInduction.supported_quotient_kernel, BMSZ.Counting.JInduction.supported_quotient_explicit}
+  \lean{BMSZ.Counting.JInduction.supported_quotient_section}
+  \leanok
+  \uses{thm:jsq_section,thm:jsq_split,thm:jsq_span}
+  For any subspace $W_0\subseteq W$ acting trivially on $V$, the map
+  $W/W_0\to\operatorname{Hom}(U,Z)$ induced by $D$ has section $T\mapsto[L(T)]$. A
+  class is in its kernel exactly when its representative annihilates $V$. Every
+  class splits uniquely into a lifted column and a kernel class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The supported kernel calculation gives the required inclusion for descent. Descend
+  the section and evaluate on representatives. Take the restricted column and
+  subtract its lift from the class. The difference lies in the kernel, the sum
+  reconstructs the class by cancellation and both coordinates are forced by the
+  preceding lemma. Equality of $W_0$ with the whole ambient annihilator is not
+  required.
+\end{proof}

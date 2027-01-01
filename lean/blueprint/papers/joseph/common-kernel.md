@@ -72,3 +72,5 @@ has empty domain. It concerns generators of left ideals, independently
 of the number of vectors needed after taking a quotient. Identification
 of the actual basal rows with this coordinate system and the geometric
 kernel remains in [#721](https://github.com/jiajunma/unipotentrepn/issues/721).
+
+The [supported restriction](supported-quotient.md) descends to a strict quotient when the rows act as prescribed on the entire ambient space.

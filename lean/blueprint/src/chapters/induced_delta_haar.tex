@@ -1,0 +1,122 @@
+\chapter{The determinant and the Iwasawa modulus}
+\label{chap:induced_delta_haar}
+
+Use right pushforward of a left Haar measure. Let $N$ be the real finite-dimensional
+radical coordinate space. In a Levi-first chart $q:L\times N\to P$ write $Z$ for the
+measurable coordinate multiplication on $N$.
+
+\begin{definition}[The full factor and the half factor]
+  \label{def:idh_delta}
+  \lean{BMSZ.Theory.LeviExtension.leviDetFactor, BMSZ.Theory.LeviExtension.leviHalfFactor}
+  \leanok
+  For a real linear automorphism $C$ define $d(C)=|\det_{\mathbf R}C|$ as a finite
+  nonnegative number and $h(C)=\sqrt{d(C)}$ as a real number.
+\end{definition}
+
+\begin{lemma}[The absolute determinant]
+  \label{thm:idh_full}
+  \lean{BMSZ.Theory.LeviExtension.levi_det_value, BMSZ.Theory.LeviExtension.levi_det_extended, BMSZ.Theory.LeviExtension.levi_det_pos}
+  \lean{BMSZ.Theory.LeviExtension.levi_det_one, BMSZ.Theory.LeviExtension.levi_det_comp, BMSZ.Theory.LeviExtension.levi_det_inv}
+  \leanok
+  \uses{def:idh_delta}
+  The real value of $d$ is the absolute determinant and its extended nonnegative
+  value is the radical Jacobian. The factor is positive, takes value one at the
+  identity, multiplies under composition and inverts under inversion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real absolute value is nonnegative. The determinant is a unit, so it is
+  nonzero. Apply the determinant identities for the identity, composition and
+  inverse, and take absolute values. This includes dimension zero.
+\end{proof}
+
+\begin{lemma}[Positive normalization]
+  \label{thm:idh_half}
+  \lean{BMSZ.Theory.LeviExtension.levi_half_pos, BMSZ.Theory.LeviExtension.levi_half_square, BMSZ.Theory.LeviExtension.levi_half_comp}
+  \lean{BMSZ.Theory.LeviExtension.levi_half_inv}
+  \leanok
+  \uses{thm:idh_full}
+  The positive scalar $h(C)$ squares to $d(C)$, multiplies under composition and
+  inverts under inversion.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use positivity and the square root identities for products and inverses of
+  nonnegative real numbers.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the full factor]
+  \label{thm:idh_character}
+  \lean{BMSZ.Theory.LeviExtension.levi_measure_scale, BMSZ.Theory.LeviExtension.levi_measure_jacobian, BMSZ.Theory.LeviExtension.levi_character_of_map}
+  \lean{BMSZ.Theory.LeviExtension.levi_character_of_jacobian}
+  \leanok
+  \uses{thm:idh_full}
+  Let $P$ be a locally compact Hausdorff group with Borel structure and left Haar
+  measure $m$. If right translation by $p$ sends $m$ to the radical Jacobian times
+  $m$, then the modular character at $p$ is $d(C)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The scalar action on measures agrees for a finite nonnegative number and its
+  extended value by evaluation on sets. The Haar scalar factor of the translated
+  measure relative to $m$ is the modular character. Substituting the given equality
+  and the scalar factor of $m$ relative to itself gives $d(C)$.
+\end{proof}
+
+\begin{lemma}[Changing Haar normalization]
+  \label{thm:idh_change}
+  \lean{BMSZ.Theory.LeviExtension.levi_character_map, BMSZ.Theory.LeviExtension.levi_character_test}
+  \leanok
+  \uses{thm:idh_character}
+  When $P$ is second countable, right translation pushes any left Haar measure to
+  the modular character times that measure. The same scalar multiplies the integral
+  of any nonnegative measurable test after translation.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply uniqueness of Haar measure with the Haar scalar factor and then the
+  integration formula for a pushforward and a multiple of a measure.
+\end{proof}
+
+\begin{theorem}[The chart computes the character]
+  \label{thm:idh_chart}
+  \lean{BMSZ.Theory.LeviExtension.levi_chart_character, BMSZ.Theory.LeviExtension.levi_chart_character_of_coordinates, BMSZ.Theory.LeviExtension.levi_chart_any_haar}
+  \leanok
+  \uses{thm:idh_character,thm:idh_change}
+  Suppose the Levi measure is right invariant, the fibre has additive Haar measure
+  and the right translations of $Z$ preserve it. Let the chart measure be left Haar,
+  with right translation by $p$ represented by $(l,X)\mapsto(ll_0,Z(C^{-1}X,a))$.
+  Then the character at $p$ is $d(C)$ for every Haar normalization. For a
+  homeomorphic chart the left coordinate law with Levi Haar measure and measure-
+  preserving fibre translations suffices for the Haar hypothesis under the stated
+  countability assumptions.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The chart pushforward computation gives the real radical Jacobian and the
+  character comparison identifies it. The Haar assertion follows from the left
+  translation calculation and transport of local finiteness and positivity. Use the
+  change of normalization formula.
+\end{proof}
+
+\begin{theorem}[The exact Iwasawa test]
+  \label{thm:idh_input}
+  \lean{BMSZ.Theory.LeviExtension.levi_subgroup_test, BMSZ.Theory.LeviExtension.levi_chart_iwasawa_modulus, BMSZ.Theory.LeviExtension.levi_intrinsic_iwasawa_modulus}
+  \lean{BMSZ.Theory.LeviExtension.levi_chart_subgroup_character, BMSZ.Theory.LeviExtension.levi_chart_iwasawa_any_haar, BMSZ.Theory.LeviExtension.levi_delta_restriction}
+  \leanok
+  \uses{thm:idh_chart,thm:idh_change}
+  For a subgroup of the ambient group let $\delta$ agree there with the determinant
+  factors of the right chart identities. The chart measure satisfies the Iwasawa
+  modulus hypothesis. When the chart also gives Haar measure as above, the same
+  assertion holds for every Haar choice. The restriction of $\delta$ is then a
+  positive character. Actual chart and determinant identifications for each
+  classical parabolic remain open.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For any subgroup element insert the right coordinate formula in the nonnegative
+  test identity. The extended value of $\delta$ is exactly its factor. For another
+  Haar choice use the intrinsic character comparison and the corresponding integral
+  identity. Positivity, multiplication and inverse laws follow from the modular
+  character.
+\end{proof}
