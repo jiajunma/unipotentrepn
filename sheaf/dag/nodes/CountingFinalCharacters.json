@@ -1,0 +1,98 @@
+{
+  "id": "CountingFinalCharacters",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H11",
+  "statement": "For every dominant point (H2) identifies the surviving simple labels with the final tuples of H1. For ordered points and for linear groups the map of C-4.3 itself works.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CountingSurvivorFinal",
+    "CountingOrderedLifts",
+    "CountingMarkedFamilies",
+    "CountingOrdinaryInduction",
+    "CountingOrdinaryParity",
+    "JosephFiniteModules",
+    "KLVAscentSections",
+    "CasianCompactReplacement",
+    "CountingFlagLabels",
+    "CountingLeadingDescent",
+    "CountingTheorem41"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/klv/compact.md",
+      "lean/blueprint/papers/klv/image.md",
+      "lean/blueprint/papers/klv/families.md",
+      "lean/blueprint/papers/klv/standards.md",
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "For general dominant $\\nu$ order the real and\nimaginary parts as in H10 and break remaining\nties by the original positive system. The resulting\n$w$ of H1 exists and is unique by simple transitivity\non chambers. All positive roots integral at $\\nu$\ngo to positive roots. Indeed a nonzero integral\npairing is positive by (3.3), and zero pairings\nwere preserved by the tie rule. Integrality is\nconstant on a coset. Thus $q\\mapsto wq$ identifies\nthe regular dominant points in the two cosets.\nPrecomposition (H2) preserves the tensor equations\nsince the weight multisets are Weyl invariant.\nIt is a bijection of simple bases by regular\nevaluation and H4, also if $w$ does not stabilize\n$\\Lambda$. It preserves the value at the specified\npoint. H9–H10 now prove the corrected rule at\nevery dominant point. In particular the identity\nsuffices at every ordered point, also on covers.\n\nWe prove the stronger unmodified rule for linear\ngroups. Each imaginary coroot has integral pairing\nwith $\\lambda$. Indeed the coroot circle in the\ncompact torus has period dividing $2\\pi$ in a\nfaithful finite-dimensional realization by the\nintegral strings of the complex triple. Hence\n$d\\Gamma_\\nu$ pairs integrally with it, and so\ndoes $\\delta$, by the imaginary root system\nand its compact root sum. For a real letter the\nrotation has period dividing $2\\pi$ for the\nsame reason. These two period properties are\nall that is needed here.",
+      "uses": [
+        "CountingSurvivorFinal",
+        "CountingOrderedLifts",
+        "CountingMarkedFamilies",
+        "CountingOrdinaryInduction",
+        "CountingOrdinaryParity",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Pass between the two physical chambers\n$\\xi\\Delta^+$ and $\\xi w^{-1}\\Delta^+$ by a\nminimal gallery. Only nonintegral roots are\nreversed. No imaginary sign changes. Keep the\nphysical weight and $\\Gamma_\\nu$ fixed, so at\nthe other end the new label is\n$$\n       (H,\\xi w^{-1},\\ z\\longmapsto\\Gamma_{w^{-1}z}).\n                                                               \\tag{H8}\n$$\nWe show this gives the label in (H2) by comparing\nordinary sections at regular $q,wq$. For a complex\nchange use Z6 from the point side. Its scalar\n$b$ is nonintegral whichever side is the point,\nso all coefficients used there are nonzero.\nThe partial comparison of H5 applies.\n\nFor a real change work in the quotient line with\nthe letters $e,f,h_0,D,X,Y$ of W2 for the old\nsimple $\\beta$ in the **negative** system, and\nput $b=\\langle\\xi q,\\beta^\\vee\\rangle$ using the\nfixed physical parameter. On the two real flags\nthe flat type $\\sigma$ is identical by (H5),\nsince $p$ is unchanged. Use the same old\n$h_0=[e,f]$ in both calculations. The ordinary\nsections on the open line are algebraic sections\non the rotation torus modulo its stabilizer.\nEvaluation at the chosen flag identifies weight\n$j$ of $D$ with the $e^{i\\pi j}$-space of\n$\\sigma(r_\\beta)$, for $j\\in\\mathbf Z$. Indeed\nevaluation determines a weight section by the\ntorus action, and the indicated condition is\nexactly descent through the stabilizer, including\nany shortening of the period. The image of a\nsection of weight $j$ under $X,Y$ is read at\nthe next weights $j+2,j-2$ in these same spaces.",
+      "uses": [
+        "KLVAscentSections",
+        "CountingOrdinaryInduction",
+        "CasianCompactReplacement",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At the old flag $h_0$ acts on values by $b+1$\nand $e$ by zero. At the opposite flag the\ncorresponding values are $b-1$ and zero for\n$h_0,f$. The relations $h_0=-X-Y$,\n$-2ie=D+X-Y$, $2if=D-X+Y$ give the coefficients\n$$\n \\begin{array}{c|cc}\n     &X&Y\\\\ \\hline\n \\text{old}&-(b+1+j)/2&-(b+1-j)/2\\\\\n \\text{new}& (1-b+j)/2&(1-b-j)/2 .\n \\end{array}\n$$\nAll are nonzero. Map the first model to the\nsecond by the scalars\n$$\n          u_{j+2}/u_j=(b-1-j)/(b+1+j).\n$$\nThis intertwines both letters by substitution.\nTake $u_0=u_1=1$. The ratio at $-1$ is one\nand the ratio at $-j-2$ is the reciprocal of\nthat at $j$, so $u_{-j}=u_j$. Elements of $T$\npreserve or reverse $j$ and act by the same\n$\\sigma$ at the two chosen flags. Thus the\nmap respects them as well as rotations. The\nunipotent kernel and the Levi center act the\nsame by the calculation over the partial orbit\nin Z6. More explicitly, on this line the\nparabolic radical lies in every flag radical,\nand on the common base normal factor the action\nis identical. The partial stabilizer is generated\nby rotations and the flag stabilizer by H7.\nConsequently the fibre map extends by the\ncommuting partial derivatives of Z6 to the\nordinary direct images, giving isomorphic\nsections.\n\nThese comparisons give isomorphic ordinary\nstandards at the two ends, so their unique simple\nsubmodules agree. Regular evaluation proves (H8)\nfor (H2), as claimed. Since its imaginary system\nand actual $F$ were preserved, the original map\nin C-4.3 follows in this range.",
+      "uses": [
+        "CasianCompactReplacement",
+        "CountingLeadingDescent",
+        "CountingOrdinaryInduction",
+        "CountingMarkedFamilies",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

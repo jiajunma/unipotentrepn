@@ -24,6 +24,7 @@ alongside these proofs and keep the historical workspaces paused.
 |---|---|---|---|---|
 | SHEAF | P0 | [#811](https://github.com/jiajunma/unipotentrepn/issues/811) | Migrate the complete BMSZ formalization project to SHEAF | [#829](https://github.com/jiajunma/unipotentrepn/issues/829) |
 | SHPROD | P0 | [#841](https://github.com/jiajunma/unipotentrepn/issues/841) | Start SHEAF formalization on key theorems and complete written proofs | [#816](https://github.com/jiajunma/unipotentrepn/issues/816) |
+| SHNOTE | P0 | [#845](https://github.com/jiajunma/unipotentrepn/issues/845) | Supply written statements for Lean results outside the blueprint | [#818](https://github.com/jiajunma/unipotentrepn/issues/818) |
 | M01 | P0 | [#812](https://github.com/jiajunma/unipotentrepn/issues/812) | Freeze proof production and archive active workspaces | — |
 | M02 | P0 | [#813](https://github.com/jiajunma/unipotentrepn/issues/813) | Inventory mathematical sources, Lean declarations and evidence | [#812](https://github.com/jiajunma/unipotentrepn/issues/812) |
 | M03 | P0 | [#814](https://github.com/jiajunma/unipotentrepn/issues/814) | Preserve the existing SHEAF graph and contribution history | [#812](https://github.com/jiajunma/unipotentrepn/issues/812) |

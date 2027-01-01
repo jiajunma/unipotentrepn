@@ -1,0 +1,292 @@
+\chapter{The exact expansion and the leading terms of the linear blocks}
+\label{chap:ordered_linear_blocks}
+
+In the split trace calculation (S6), order the chosen eigenvalues within each linear
+block by decreasing absolute value. The sign of a real eigenvalue and the choice of
+its reciprocal are independent data. The following calculation works with the
+resulting logarithms and keeps the labels of equal blocks.
+
+\begin{definition}[The individual block]
+  \label{def:olb_block}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.raySign, BMSZ.Counting.Continuation.AV.Packet.rayFactor, BMSZ.Counting.Continuation.AV.Packet.rayCorrection}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayPairs, BMSZ.Counting.Continuation.AV.Packet.rayBlock, BMSZ.Counting.Continuation.AV.Packet.rayRest}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayBlockLog}
+  \leanok
+  Write $\sigma(s)$ for the real sign attached to a bit. For two entries
+  $x=\sigma(s)e^u$ and $y=\sigma(r)e^v$ take $|x-y|/\sqrt{|xy|}$. Its correction
+  factor is $|\sigma(s)-\sigma(r)e^{v-u}|$. Over the strict pairs of block positions
+  use the products of the factors and corrections, and the sum of the half
+  differences of the logarithms.
+\end{definition}
+
+\begin{lemma}[The normalized difference and its limit]
+  \label{lem:olb_pair}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_bit, BMSZ.Counting.Continuation.AV.Packet.ray_squared, BMSZ.Counting.Continuation.AV.Packet.ray_geometric}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_extract, BMSZ.Counting.Continuation.AV.Packet.ray_numerator, BMSZ.Counting.Continuation.AV.Packet.ray_mean}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_factor, BMSZ.Counting.Continuation.AV.Packet.ray_reverse, BMSZ.Counting.Continuation.AV.Packet.ray_ratio}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_correction, BMSZ.Counting.Continuation.AV.Packet.ray_pair_index, BMSZ.Counting.Continuation.AV.Packet.ray_block_factor}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_rest}
+  \leanok
+  \uses{def:olb_block}
+  Each normalized difference is the correction times $\exp((u-v)/2)$. The product of
+  corrections tends to one if every earlier logarithm minus every later one tends to
+  positive infinity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The denominator is $\exp((u+v)/2)$ because the two signs have absolute value one.
+  Factor $\exp u$ out of the absolute difference. As each reversed difference tends
+  to negative infinity its exponential tends to zero. Continuity of absolute value
+  and the finite product rule give the limit, including an empty block of pairs.
+\end{proof}
+
+\begin{lemma}[The string of a block]
+  \label{lem:olb_positions}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_following, BMSZ.Counting.Continuation.AV.Packet.ray_earlier, BMSZ.Counting.Continuation.AV.Packet.ray_upper}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_lower, BMSZ.Counting.Continuation.AV.Packet.ray_cardinal, BMSZ.Counting.Continuation.AV.Packet.ray_balance}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_grid, BMSZ.Counting.Continuation.AV.Packet.ray_first, BMSZ.Counting.Continuation.AV.Packet.ray_second}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_grid_difference, BMSZ.Counting.Continuation.AV.Packet.ray_grid_log, BMSZ.Counting.Continuation.AV.Packet.ray_grid_value}
+  \leanok
+  \uses{lem:olb_pair}
+  For $k+1$ positions numbered from zero the logarithm extracted from the product is
+  $\sum_{j=0}^{k}(k-2j)u_j/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Rewrite the sum over strict pairs as a double sum with the strict order indicator.
+  Position $j$ occurs $k-j$ times as first member and $j$ times as second member.
+  Subtract the two endpoint sums and divide by two.
+\end{proof}
+
+\begin{definition}[Placements, reciprocal choices and block order]
+  \label{def:olb_place}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.raySlots, BMSZ.Counting.Continuation.AV.Packet.rayEntry, BMSZ.Counting.Continuation.AV.Packet.rayHeight}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayFlip, BMSZ.Counting.Continuation.AV.Packet.rayExponent, BMSZ.Counting.Continuation.AV.Packet.rayIndex}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayArguments, BMSZ.Counting.Continuation.AV.Packet.raySigns, BMSZ.Counting.Continuation.AV.Packet.rayOrder}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayFactors, BMSZ.Counting.Continuation.AV.Packet.rayRemainder}
+  \leanok
+  A block labelled $z$ has positions $0,\ldots,k_z$. A placement $e$ bijects axes
+  with the disjoint union of positions. The doubled entry is $k_z-2j$ and its height
+  is the absolute value. A reciprocal bit multiplies the logarithm on its axis and
+  the assigned doubled exponent by the same sign. We retain the real sign on the
+  original axis. The order condition requires all earlier minus later signed
+  logarithms in each block to tend to positive infinity along the path.
+\end{definition}
+
+\begin{lemma}[Common norm and canonical reciprocal choices]
+  \label{lem:olb_norm}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_at_index, BMSZ.Counting.Continuation.AV.Packet.ray_slots_distinct, BMSZ.Counting.Continuation.AV.Packet.ray_entry_at}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_entry_order, BMSZ.Counting.Continuation.AV.Packet.ray_cast_absolute, BMSZ.Counting.Continuation.AV.Packet.ray_height}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_coefficient, BMSZ.Counting.Continuation.AV.Packet.ray_square_entry, BMSZ.Counting.Continuation.AV.Packet.ray_flip_negative}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_flip_positive, BMSZ.Counting.Continuation.AV.Packet.ray_flip_value, BMSZ.Counting.Continuation.AV.Packet.ray_maximal}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_selected_height, BMSZ.Counting.Continuation.AV.Packet.ray_permuted, BMSZ.Counting.Continuation.AV.Packet.ray_fixed_norm}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_common_norm, BMSZ.Counting.Continuation.AV.Packet.ray_zero_entry}
+  \leanok
+  \uses{def:olb_place}
+  Every placement and reciprocal choice has the same squared norm. If one placement
+  matches the given heights $A_i$, choosing reciprocals precisely at its negative
+  entries realizes the exponent $A$. Every assignment at $A$ must match the heights,
+  and a zero entry is unaffected by either reciprocal choice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the placement at the inverse image of a position. The absolute value of
+  the integer string entry agrees with the real height. The reciprocal sign has
+  square one. Reindex the sum of squares by the placement. Taking the opposite sign
+  at each negative entry produces the required exponent. Conversely take absolute
+  values at a leading term.
+\end{proof}
+
+\begin{lemma}[Attainment with strict ordering of the chosen logarithms]
+  \label{lem:olb_order}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_undo, BMSZ.Counting.Continuation.AV.Packet.ray_lead_value, BMSZ.Counting.Continuation.AV.Packet.ray_lead_position}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_strict_position, BMSZ.Counting.Continuation.AV.Packet.ray_upward, BMSZ.Counting.Continuation.AV.Packet.ray_up_gap}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_signed_difference, BMSZ.Counting.Continuation.AV.Packet.ray_signed_gap, BMSZ.Counting.Continuation.AV.Packet.ray_order}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_order_exists, BMSZ.Counting.Continuation.AV.Packet.ray_order_natural}
+  \leanok
+  \uses{lem:olb_norm,def:qtp_axis}
+  Every choice attaining the height vector satisfies the block order along the path
+  with that vector as its quadratic coefficient. A matching of the heights thus
+  gives an ordered leading choice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply the height by the reciprocal sign once more. The result in the block is
+  exactly $k_z-2j$. This strictly decreases within that block. Each signed
+  difference along the path therefore has positive quadratic coefficient, which
+  dominates the linear term for every $b$. This includes two axes whose absolute
+  heights coincide.
+\end{proof}
+
+\begin{theorem}[All normalized block products on the path]
+  \label{thm:olb_factor}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_slot_sum, BMSZ.Counting.Continuation.AV.Packet.ray_reindex, BMSZ.Counting.Continuation.AV.Packet.ray_position_log}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_one_log, BMSZ.Counting.Continuation.AV.Packet.ray_all_logs, BMSZ.Counting.Continuation.AV.Packet.ray_path_log}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_block_product, BMSZ.Counting.Continuation.AV.Packet.ray_path_product, BMSZ.Counting.Continuation.AV.Packet.ray_one_rest}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_remainder, BMSZ.Counting.Continuation.AV.Packet.ray_leading_rest, BMSZ.Counting.Continuation.AV.Packet.ray_complex_rest}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_weighted, BMSZ.Counting.Continuation.AV.Packet.ray_rewrite}
+  \leanok
+  \uses{lem:olb_positions,lem:olb_order}
+  The product of all the factors is $\exp L_x$ times the product of the corrections,
+  with $x$ the assigned doubled exponent. On any ordered assignment the corrections
+  tend to one. The same expansion holds with a complex coefficient times a sign
+  word, and the rescaled coefficient tends to that weighted word.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sum the block logarithms using the position formula. Move the reciprocal signs
+  from the chosen logarithms to the assigned exponents and reindex on the original
+  axes. The exponential of the sum is the product of the exponentials. Use the
+  finite product limit over the blocks and the complex embedding.
+\end{proof}
+
+\begin{definition}[Signed and unsigned labels]
+  \label{def:olb_labels}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayMask, BMSZ.Counting.Continuation.AV.Packet.rayMarked, BMSZ.Counting.Continuation.AV.Packet.rayLabels}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.raySize, BMSZ.Counting.Continuation.AV.Packet.rayMark, BMSZ.Counting.Continuation.AV.Packet.rayInclusion}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.raySupport}
+  \leanok
+  For each size index take a separate copy for each occurrence, with multiplicities
+  $m$ on signed labels and $l$ on unsigned labels. Their disjoint union indexes all
+  blocks. Mark the signed summand and take as its support the axes with marked
+  image. Include each position in a signed string into the corresponding labelled
+  block.
+\end{definition}
+
+\begin{lemma}[Recover the signed string positions from a leading term]
+  \label{lem:olb_support}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mask_mem, BMSZ.Counting.Continuation.AV.Packet.ray_mark_image, BMSZ.Counting.Continuation.AV.Packet.ray_mark_inverse}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mark_equiv, BMSZ.Counting.Continuation.AV.Packet.ray_inclusion_mark, BMSZ.Counting.Continuation.AV.Packet.ray_inclusion_entry}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_inclusion_injective, BMSZ.Counting.Continuation.AV.Packet.ray_inclusion_preimage, BMSZ.Counting.Continuation.AV.Packet.ray_inclusion_unique}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_inclusion_equiv, BMSZ.Counting.Continuation.AV.Packet.ray_support_mem, BMSZ.Counting.Continuation.AV.Packet.ray_support_lift}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_support_read, BMSZ.Counting.Continuation.AV.Packet.ray_support_equiv, BMSZ.Counting.Continuation.AV.Packet.ray_support_match}
+  \leanok
+  \uses{def:olb_labels,lem:olb_norm}
+  The restriction of a placement to its marked axes identifies them bijectively with
+  the positions of the signed strings. At a leading term this bijection preserves
+  the prescribed heights.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the placement and its inverse to the marked parts. The inclusion of the
+  signed strings has just these positions as image. Reading the first summand
+  recovers both the block size and the copy, and then the position is unique.
+  Compose the two bijections and use the height identity at the leading term.
+\end{proof}
+
+\begin{lemma}[The inducing character in the original coordinates]
+  \label{lem:olb_word}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mask_word, BMSZ.Counting.Continuation.AV.Packet.ray_mask_entry, BMSZ.Counting.Continuation.AV.Packet.ray_slot_product}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mask_term, BMSZ.Counting.Continuation.AV.Packet.ray_signs}
+  \leanok
+  \uses{def:olb_labels}
+  The product over blocks of the determinant sign on just the signed labels is the
+  sign word on the marked axes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Insert one at every unmarked axis. Reindex the product by the inverse placement
+  and then take the product in each block. Each factor uses exactly that block
+  label.
+\end{proof}
+
+\begin{lemma}[Removing the absolute values in order]
+  \label{lem:olb_positive}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_bit_cast, BMSZ.Counting.Continuation.AV.Packet.ray_pair_bit, BMSZ.Counting.Continuation.AV.Packet.ray_reduced}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_reduced_abs, BMSZ.Counting.Continuation.AV.Packet.ray_small, BMSZ.Counting.Continuation.AV.Packet.ray_reduced_nonneg}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_ordered_correction, BMSZ.Counting.Continuation.AV.Packet.ray_sign_positive, BMSZ.Counting.Continuation.AV.Packet.ray_sign_negative}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_orient, BMSZ.Counting.Continuation.AV.Packet.ray_ordered_factor}
+  \leanok
+  \uses{lem:olb_pair}
+  For $u\ge v$ the correction equals $1-\sigma(s)\sigma(r)e^{v-u}$. Equivalently the
+  normalized factor is $-\sigma(s)(y-x)/\exp((u+v)/2)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply inside the absolute value by the first sign. The product of signs is one
+  or minus one, and $0<e^{v-u}\le1$, so the resulting expression is nonnegative.
+  Equivalently the sign on the larger absolute value fixes the orientation of the
+  difference. The formulas still hold at equality.
+\end{proof}
+
+\begin{definition}[An oriented determinant for one block]
+  \label{def:olb_alternant}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayEigen, BMSZ.Counting.Continuation.AV.Packet.rayOrientation, BMSZ.Counting.Continuation.AV.Packet.rayMeanLog}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayWeight, BMSZ.Counting.Continuation.AV.Packet.rayPowerLog}
+  \leanok
+  Take the Vandermonde matrix of the actual signed eigenvalues. The orientation is
+  the product over strict pairs of minus the earlier sign. The mean logarithm is the
+  sum of the half sums in each pair. The permutation weight includes the sign of the
+  permutation and the powers of the signs of the selected entries. The logarithm in
+  each determinant monomial uses the column numbers as powers.
+\end{definition}
+
+\begin{theorem}[The exact exponential expansion]
+  \label{thm:olb_expand}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_strict_product, BMSZ.Counting.Continuation.AV.Packet.ray_vandermonde, BMSZ.Counting.Continuation.AV.Packet.ray_monomial}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_permutation_product, BMSZ.Counting.Continuation.AV.Packet.ray_mean_product, BMSZ.Counting.Continuation.AV.Packet.ray_determinant}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_oriented_block, BMSZ.Counting.Continuation.AV.Packet.ray_expansion}
+  \leanok
+  \uses{lem:olb_positive,def:olb_alternant}
+  If the logarithms decrease weakly, the block is the sum over permutations of the
+  orientation times the permutation weight times the exponential of the monomial
+  logarithm minus the mean logarithm.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Convert the product over pairs to the nested strict intervals in the Vandermonde
+  determinant formula. Multiply the oriented differences and combine the geometric
+  denominators. Expand the determinant, writing each signed power as its sign power
+  times an exponential. Collect the exponents and distribute the common orientation
+  and denominator.
+\end{proof}
+
+\begin{definition}[Frequencies of the simultaneous expansion]
+  \label{def:olb_modes}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayMode, BMSZ.Counting.Continuation.AV.Packet.rayFrequency, BMSZ.Counting.Continuation.AV.Packet.rayPairing}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayModeSign, BMSZ.Counting.Continuation.AV.Packet.rayProfile, BMSZ.Counting.Continuation.AV.Packet.rayPlaced}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayModeCoefficient, BMSZ.Counting.Continuation.AV.Packet.rayModeSum}
+  \leanok
+  A term selects one permutation per block. The actual frequency at position $j$ of
+  a block of size $k+1$ is $\pi^{-1}(j)-k/2$. Place it on the original axis and
+  multiply by the reciprocal sign. Pair this vector with the independent logarithms
+  by the ordinary scalar product. Sum the resulting exponentials with their signed
+  determinant coefficients.
+\end{definition}
+
+\begin{lemma}[Centering each determinant monomial]
+  \label{lem:olb_center}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mean_pair, BMSZ.Counting.Continuation.AV.Packet.ray_mean_count, BMSZ.Counting.Continuation.AV.Packet.ray_mean_both}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mean_total, BMSZ.Counting.Continuation.AV.Packet.ray_mean_permute, BMSZ.Counting.Continuation.AV.Packet.ray_mean_center}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_frequency_at, BMSZ.Counting.Continuation.AV.Packet.ray_mean_string, BMSZ.Counting.Continuation.AV.Packet.ray_mode_block}
+  \leanok
+  \uses{thm:olb_expand,def:olb_modes}
+  The exponent after division by the denominator is the scalar product with the
+  indicated permuted string of frequencies.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An index occurs in exactly $k$ pairs, so the denominator contributes $k/2$ at each
+  index. Reindex this constant list by the permutation used in the numerator and
+  subtract. Transport the result back to the original positions by the inverse
+  permutation.
+\end{proof}
+
+\begin{theorem}[A finite exponential polynomial in independent logarithms]
+  \label{thm:olb_exact}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_profile_index, BMSZ.Counting.Continuation.AV.Packet.ray_mode_index, BMSZ.Counting.Continuation.AV.Packet.ray_mode_term}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mode_pairing, BMSZ.Counting.Continuation.AV.Packet.ray_mode_product, BMSZ.Counting.Continuation.AV.Packet.ray_mode_expand}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mode_exact}
+  \leanok
+  \uses{lem:olb_center,def:olb_place}
+  On the ordered chamber the product of normalized differences over all blocks
+  equals the full simultaneous exponential polynomial in the original logarithms.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read each assigned frequency at the inverse image of its position. Reindex the sum
+  of the block pairings and move the reciprocal signs onto the frequencies. For each
+  family of permutations combine the coefficients and the exponential factors
+  separately, then distribute the product of the finite sums over the dependent
+  family of permutations.
+\end{proof}

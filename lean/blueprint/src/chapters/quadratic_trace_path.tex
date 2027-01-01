@@ -1,0 +1,146 @@
+\chapter{A simultaneous limit for the leading trace rows}
+\label{chap:quadratic_trace_path}
+
+For the separation step of A-2.3, C-2.20 and C-9.5, first allow an arbitrary finite
+trace expansion with coefficients tending to limits. We use one path for all members
+of the proposed family. This avoids a successive choice of limits depending on a
+member or on a sign.
+
+\begin{definition}[A quadratic path in the logarithms]
+  \label{def:qtp_axis}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.axisPath, BMSZ.Counting.Continuation.AV.Packet.axisLog, BMSZ.Counting.Continuation.AV.Packet.axisRatio}
+  \leanok
+  For two real vectors $a,b$ on a finite set define $u_i(t)=2(t^2a_i+t b_i)$. For a
+  doubled exponent $x$, write $L_x(t)=\sum_i x_i u_i(t)/2$ and use the ratio
+  $\exp(L_x-L_a)$.
+\end{definition}
+
+\begin{lemma}[Deep points including tied heights]
+  \label{lem:qtp_chamber}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_positive, BMSZ.Counting.Continuation.AV.Packet.ray_axis, BMSZ.Counting.Continuation.AV.Packet.ray_difference}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_separated}
+  \leanok
+  \uses{def:qtp_axis}
+  A nonnegative entry of $a$ with positive entry of $b$ gives a logarithm tending to
+  $+\infty$. A pair of weakly decreasing entries of $a$ with strictly decreasing
+  entries of $b$ gives a gap tending to $+\infty$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With nonnegative quadratic coefficient the positive linear term eventually exceeds
+  each threshold. Apply this also to the difference vector using the exact
+  subtraction formula for $u$.
+\end{proof}
+
+\begin{lemma}[An equal norm comparison]
+  \label{lem:qtp_gap}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_witness, BMSZ.Counting.Continuation.AV.Packet.ray_distance, BMSZ.Counting.Continuation.AV.Packet.ray_identity}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_gap, BMSZ.Counting.Continuation.AV.Packet.ray_term, BMSZ.Counting.Continuation.AV.Packet.ray_log}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_slope, BMSZ.Counting.Continuation.AV.Packet.ray_quadratic, BMSZ.Counting.Continuation.AV.Packet.ray_escape}
+  \leanok
+  \uses{def:qtp_axis}
+  If $\sum_i x_i^2=\sum_i a_i^2$ and $x\ne a$, then $L_x-L_a$ tends to $-\infty$,
+  for every $b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  One difference is nonzero, so the sum of squared differences is positive.
+  Expanding it and using equality of the norms gives $\sum_i(x_i-
+  a_i)a_i=-\sum_i(x_i-a_i)^2/2$. This is the quadratic coefficient in the difference
+  of the two logarithms. The remaining term is $t\sum_i(x_i-a_i)b_i$. For large
+  positive $t$ the negative quadratic term dominates that linear term and every
+  fixed bound.
+\end{proof}
+
+\begin{definition}[The leading terms and their row]
+  \label{def:qtp_rows}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.topAssignments, BMSZ.Counting.Continuation.AV.Packet.topRow}
+  \leanok
+  For each parameter keep exactly the assignments with exponent $a$. The leading row
+  is the residual test value times the sum over these assignments of their weights
+  times their sign monomials.
+\end{definition}
+
+\begin{lemma}[Take the limit of the tested expression]
+  \label{lem:qtp_limit}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_vanish, BMSZ.Counting.Continuation.AV.Packet.ray_equal, BMSZ.Counting.Continuation.AV.Packet.ray_select}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_cast, BMSZ.Counting.Continuation.AV.Packet.ray_product, BMSZ.Counting.Continuation.AV.Packet.ray_sum}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_normalize, BMSZ.Counting.Continuation.AV.Packet.ray_rescale, BMSZ.Counting.Continuation.AV.Packet.ray_deep}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_leading, BMSZ.Counting.Continuation.AV.Packet.ray_sign}
+  \leanok
+  \uses{lem:qtp_gap,def:qtp_rows}
+  Suppose each exponent has the same norm as $a$ and each coefficient tends to a
+  finite complex value. Suppose the original test agrees eventually with this sum of
+  exponentials times the residual function. At exponent $a$ assume the limiting
+  coefficients are the indicated weighted sign monomials. After multiplication by
+  $\exp(-L_a)$ the limit is exactly the leading row.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The exponential ratio is one on the selected terms and tends to zero elsewhere by
+  the gap estimate. Pass to complex values and multiply by the converging
+  coefficients. Take the limit under the finite sum and rewrite the indicator as the
+  filter selecting the leading terms. The rescaling and the eventual identity allow
+  the same conclusion for the original test.
+\end{proof}
+
+\begin{lemma}[From independent limits to independent columns]
+  \label{lem:qtp_reflect}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_tests, BMSZ.Counting.Continuation.AV.Packet.ray_pull, BMSZ.Counting.Continuation.AV.Packet.ray_reflect}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_scale}
+  \leanok
+  A finite family of vectors is independent if a common family of linear tests on it
+  converges pointwise to independent scalar functions. The tests may be multiplied
+  by a common scalar depending on the test point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate a linear relation by every test. The resulting relation of scalar
+  functions persists in the limit by linearity and finiteness of the family.
+  Independence of the limiting functions forces each scalar of the original relation
+  to vanish. Scaling each test preserves its linearity.
+\end{proof}
+
+\begin{lemma}[The two labels of a limiting row]
+  \label{lem:qtp_columns}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_projection, BMSZ.Counting.Continuation.AV.Packet.ray_row, BMSZ.Counting.Continuation.AV.Packet.ray_at}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_columns, BMSZ.Counting.Continuation.AV.Packet.ray_family, BMSZ.Counting.Continuation.AV.Packet.ray_spectrum}
+  \leanok
+  \uses{lem:qtp_limit,lem:qtp_reflect}
+  Assume each leading set is nonempty. For one parameter let all leading weights be
+  its fixed nonzero scalar times positive integral multiplicities. Each leading sign
+  subset must match the doubled heights of the signed strings with multiplicities.
+  If the signed allocation together with the residual label determines the parameter
+  and the residual test functions are independent, the original columns are
+  independent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project against the word of one selected subset. Positivity of the integral
+  multiplicities makes the coefficient nonzero. Matching the entries on a common
+  subset recovers the signed strings, so this projection separates different
+  allocations. Independence of the residual functions separates the remaining
+  labels. Apply the preceding reflection to the scaled tests.
+\end{proof}
+
+\begin{theorem}[Composition series in the same test family]
+  \label{thm:qtp_application}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_intrinsic, BMSZ.Counting.Continuation.AV.Packet.ray_equiv, BMSZ.Counting.Continuation.AV.Packet.ray_fibre}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_diagonal_fibre}
+  \leanok
+  \uses{lem:qtp_columns}
+  Apply this criterion to the trace sums along simultaneous finite composition
+  series. Use a common approximation of the residual tests by the ordered actions on
+  pairwise inequivalent simple residual pairs. This proves independence of the
+  composition columns. Under the sector hypotheses, nonvanishing, the rank and
+  overlap bounds and the stated geometric count, the inducing parameters then map
+  bijectively to the specified simple classes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The residual approximation yields independent functions by the finite window
+  separation argument. Additivity identifies the tested column with the sum of the
+  tests on the simple factors. Apply the preceding result, then use the reduction
+  criterion with the supplied counting and support hypotheses. The argument also
+  applies when the approximation is given on every diagonal coordinate.
+\end{proof}

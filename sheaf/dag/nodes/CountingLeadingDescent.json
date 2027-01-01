@@ -1,0 +1,110 @@
+{
+  "id": "CountingLeadingDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H7",
+  "statement": "At a simple singular wall a simple family has eigenvalue −1 exactly in the compact imaginary, negative-image complex or parity real cases of H7.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "KLVPartialFibre",
+    "CasianCompactReplacement",
+    "CasianF4",
+    "CountingLineWall",
+    "CountingArbitraryExtension",
+    "CountingMarkedFamilies",
+    "CasianF2",
+    "CasianNormalModule",
+    "CountingOrdinaryParity",
+    "CountingOrdinaryInduction"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/klv/compact.md",
+      "lean/blueprint/papers/klv/image.md",
+      "lean/blueprint/papers/klv/families.md",
+      "lean/blueprint/papers/klv/standards.md",
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "Let $S$ be the partial orbit and work over it first.\nThe projective image of the partial stabilizer is\ncomputed by projecting $\\mathfrak k$ in the\nparabolic on its rank-one quotient. The fixed\nletters are the compact imaginary letters and\nthe diagonals for pairs present together, as in\nR3. The torus contributes\nthe restriction of the simple root to the compact\nCartan. The full group normalizes its connected\nimage. Consequently the four possibilities at\nthe chosen flag are as follows.\n\n* For a compact imaginary letter the image is\n  transitive on the line. For a noncompact\n  imaginary letter the image of the identity\n  component is diagonal and the chosen flag an\n  endpoint. A disconnected group can join the\n  two endpoints but they still have dimension zero.\n* For a complex letter the image of the identity\n  component is a Borel. The flag is its fixed\n  point when $\\theta a$ is positive in $P$,\n  since then both $\\beta,\\theta\\beta$ occur in\n  the parabolic. Otherwise the opposite letter\n  contributes with its mate and the flag belongs\n  to the affine orbit. In both cases the full\n  group preserves the unique fixed point.\n* For a real letter the fixed line in the\n  rank-one algebra is the rotation direction\n  of W2. Its two eigendirections are the fixed\n  points, and our real flag is in the complementary\n  punctured line.",
+      "uses": [
+        "KLVPartialFibre",
+        "CasianCompactReplacement",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A simple normalized module descends exactly when\nits fibre orbit is dense in the projective line\nand the normalized flat system there extends as\na constant system along the line. To see necessity\nrestrict a simple pullback over its leading partial\norbit. For sufficiency it is enough to have the\nextension equivariantly from the partial orbit.\nTake its simple extension on the base by the\nordinary push and socle proof of H3–H4. On a\npartial flag the same F2 charts use opposite\nradical coordinates outside the Levi, by normality\nof that radical and projection from full charts.\nOnly the bound (H4) and absence of subobjects\non the boundary are needed here. Neither uses\naffineness of the partial orbit inclusion. The\nleading partial object is simple since a proper\nsubobject pulls back to one on the dense fibre\norbit. Pullback to $Y$ is simple by H6 and\nagrees on the leading orbit, so uniqueness of\nsimple extension gives the claim. These comparisons\nuse the **flat** type in (H5). For a dense fibre\norbit the normal space is pulled back from the\nbase. The determinant in (18) is therefore exactly\nthe one already used for that base.",
+      "uses": [
+        "CountingLineWall",
+        "CountingArbitraryExtension",
+        "CountingMarkedFamilies",
+        "CasianF2",
+        "CasianNormalModule"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the equivariant extension test in detail.\nOn the partial stabilizer Lie algebra the required\nflat differential is the scalar of the Levi center,\nzero on the derived algebra and radical. The\nnormalized scalar on the flag stabilizer is its\nrestriction, by (H6) and (18). For the affine\norbit any point is reached uniquely by the\ntranslations, which lift in the partial stabilizer\nby the exponential of the fixed sum of the two\nroot letters. The other letter is in the radical,\nso the sum is nilpotent. At a full projective\norbit use the connected compact-root group with\nits two root unipotents. In both cases extend\nthe type by trivial transport along these groups.\nFor precision, in the complex case use the kernel\nof the projective action and the lifted translations.\nThe stabilizer of the original flag and this\ntranslation group generate the partial stabilizer\nby transitivity. A conjugate of a translation by\nthe flag stabilizer is another translation modulo\nthe connected kernel with zero central differential\non the discrepancy. Indeed both lifts have the\nsame rank-one projection after scaling the\nparameter and lie in the product of the rank-one\ngroup and parabolic radical. Their discrepancy\nlies in the radical, and the intersection of that\nradical with the stabilizer is connected unipotent\nby exponential coordinates. It acts trivially.\nThis proves the multiplication rule. In the compact\nimaginary case the rank-one group is normalized\nby the flag stabilizer modulo the same radical\nby Levi projection. Its intersection with that\nstabilizer is its connected Borel, which acts\ntrivially at zero coroot twist. These constructions\nare algebraic, using the translation coordinate\nor the two line charts with root group sections.\nThe same proof gives the extension at the fixed\npoint in the complex case since the two stabilizers\nthere coincide.",
+      "uses": [
+        "CasianF4",
+        "KLVPartialFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the real case the lifted rotation torus is\ntransitive on the punctured line. The full partial\nstabilizer is generated by it and the real flag\nstabilizer. Modulo the connected unipotent kernel,\nthe latter acts on rotations through $T$ by the\nsign $a(t)$ of W2. Their intersection in the\nlifted group is generated by the lifted $r_a$,\nsince exactly the multiples of $\\pi$ stabilize the\nline. The normalized type therefore extends with\ntrivial rotation action precisely when it is\ntrivial on this intersection. The product formula\njust given proves sufficiency, with algebraicity\nby taking local roots of the coordinate on the\npunctured line. Necessity follows from zero\ndifferential on the connected rotation torus.\nThis argument includes the kernel of the temporary\nfundamental cover.\n\nEvaluate the normalized type on this generator.\nEquation (H5) at $q$ differs from its value at\n$\\nu$ by $(-1)^h$, and the normalization line\ncontributes $(-1)^{h-1}$ by the rank-one strings.\nAt $\\nu$ the value equals $\\sigma_P(r_a)$ since\nimaginary roots are orthogonal to $a$, $p(-P)=-p(P)$\nand integral root characters take signs there.\nThe normalized value is thus $-\\sigma_P(r_a)$.\nSince $a$ is simple both in $P$ and in $D^+$, one\nhas $e_P(a)=0$. This proves that the real descent\ntest is precisely parity. An eigenspace for $1$\nin the normalized test is either zero or the\nentire space, as in H2.",
+      "uses": [
+        "CasianCompactReplacement",
+        "CountingOrdinaryParity",
+        "CountingLineWall",
+        "CountingMarkedFamilies"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Together H6 and this test give the complete list\nof $s B_\\gamma=-B_\\gamma$ at these simple walls.\nIt consists of compact imaginary roots, complex\nroots with $\\theta a$ negative in $P$, and real\nparity roots.",
+      "uses": [
+        "CountingLineWall",
+        "CountingOrdinaryInduction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

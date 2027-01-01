@@ -279,6 +279,7 @@ are three different measures of progress.
 | [#786](https://github.com/jiajunma/unipotentrepn/issues/786) | Written argument | [P1–P4](counting/parity.md) give C-2.4–7 for the group itself and all ten rows. The SHEAF statements retain the distinction between C-2.5 on the general group and the verified matrix or abstract-data results. No change in Lean scope. |
 | [#743](https://github.com/jiajunma/unipotentrepn/issues/743) | Written argument | [Q1–Q4](joseph/equal-degree.md) prove the analogues of (4.16) and C-4.18 using additional simple moves filtered by the common annihilator dimension, including all exceptional factors. This leaves the prescribed restricted list in C-4.18 unchanged. No new Lean verification. |
 | [#821](https://github.com/jiajunma/unipotentrepn/issues/821) | Written argument | [F1–F8](counting/conventions.md) cover the stated reading entries. In particular the second proof of (3.9) uses the individual regular block and T5 in K1. No dependency on C-3.6 is needed in C-3.7. The existing Lean scopes are unchanged. |
+| [#735](https://github.com/jiajunma/unipotentrepn/issues/735) | Written argument | [C-4.3](casian/final.md) and [CountingFinalCharacters](../../../sheaf/dag/nodes/CountingFinalCharacters.json) give the corrected bijection by ordinary regular sections, descent along one simple root, and triangularity. The unmodified sign assertion fails on covers in H12. The Lean comparison remains open. |
 | [#415](https://github.com/jiajunma/unipotentrepn/issues/415), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) and [#347](https://github.com/jiajunma/unipotentrepn/issues/347) | Natural-language proof | [Y1–Y8](ac/minors.md) obtain the parabolic support and classes at arbitrary depth on a finite lattice. The exceptional chart adjoins one divided coordinate. This omits the incidence and completion steps of the first proof. |
 | [#406](https://github.com/jiajunma/unipotentrepn/issues/406) | Natural-language proof | [AI1–AI6](ac/type-induction.md) prove the full real parabolic formula for joint bounded type A modules and the signed support criterion in the unitary case. [L1–L4](parabolic/linear.md) give the SHEAF comparison with the actual normalized pair, including the cover, specialization and annihilator bound. A2 now records the conversion between kernel and generator signs. No change to Lean status. |
 | [#407](https://github.com/jiajunma/unipotentrepn/issues/407) | Natural-language proof | [AH1–AH7](ac/hom.md) prove the full algebraic unitary step, the central shift, one admissible line on each good orbit, and the A08 obstruction. Smooth identification remains separate. |
@@ -2400,6 +2401,10 @@ kind, statement specification, projection owner, type hash and axioms.
 | K846B | f3d929c749 | 27 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931647, record check 4931692. |
 | K846C | f3d929c749 | 38 | 42 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931648, record check 4931692. |
 | K846D | f3d929c749 | 32 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931649, record check 4931692. |
+| K847A | 0c81861abb | 62 | 62 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4933111, record check 4934246. |
+| K847B | 0c81861abb | 45 | 46 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4933134, record check 4934246. |
+| K847C | 0c81861abb | 78 | 97 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4933932, record check 4934246. |
+| K847D | 0c81861abb | 106 | 131 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4934200, record check 4934246. |
 | BR1A | e5b963d97b | 22 | 71 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4932084, record check 4932134. |
 | BR1B | ce93b5ddcd | 292 | 848 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4932361, record check 4932394. |
 
@@ -2424,6 +2429,27 @@ found all 71 targets pending. Fresh replay checked 49 theorems, 18
 definitions and four constructors against their exact owners with no
 source differences and only the permitted axioms. This check preserves
 the hypotheses of the individual declarations.
+
+K847A through K847D cover [signed strata and ordered traces](https://github.com/jiajunma/unipotentrepn/issues/841)
+at `0c81861abb6e16e234af0ad18639d0c4ff0a78ee`. Job 4932402 built and audited the root. Job 4934194
+checked the same library with five new chapters, totaling 162,375 declarations,
+119,552 theorems and 16,693 modules. Reader checked 65,155 distinct
+names in 734 chapters. Job 4934292 checked the library export. Jobs 4934195
+and 4934301 checked the routes and tooling with the template pinned at this
+revision. The four fresh replays matched the project and used only the
+allowed axioms. This batch has no separate statement specifications.
+
+* K847A and K847B give signed orbit charts and read generic component
+  ranks on principal primes. The coefficient calculation requires a finite
+  lattice with the stated actions and local coefficient rule. The application
+  to the concrete covariant lattice in A-9.5 remains open.
+* K847C and K847D separate ordered traces along a quadratic path and
+  assemble the linear blocks and equivalence classes. The actual character
+  expansion and the passage from these tests to the induced modules
+  of A-2.3, C-2.20 and C-9.5 remain open.
+* Job 4934308 matched all 279 Kimi proof bodies. Kimi supplied 180 ordinary
+  statements and Codex 99 key statements. The source comparisons include
+  adjustments outside proof bodies in 18 modules.
 
 K846A through K846D cover [finite trace and signed block tests](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `f3d929c7494d2b81f7a8d22dc0f38bbbb2390544`. Job 4931520 built and audited the root. Job 4931639

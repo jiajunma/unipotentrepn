@@ -1,0 +1,38 @@
+{
+  "id": "CountingFinalData",
+  "kind": "definition",
+  "source": "lean/blueprint/papers/casian/final.md",
+  "statement": "Use the pair category of §4 with the entire compact\ngroup. Work at a stable Cartan $H=T A_s$ and up to\nreal conjugacy as in L1. A marked parameter\n$(H,\\xi,\\Gamma)$ has physical positive system\n$P=\\xi\\Delta^+$, imaginary subsystem $I$ with\npositive part $I^+$, real subsystem $D$ with positive\npart $D^+$, and $\\lambda=\\xi\\nu$. Use (4.2) for\n$\\delta(P)$ and L1 for $p(P)$ as a character of $T$.\nFor a real root $a$ write $r_a$ for rotation by\n$\\pi$ in the rank-one group, with the convention of\n[W2](cross.md). Use additive notation for tensoring\na type by a character. Put\n$$\n       \\sigma_P=\\Gamma_\\nu|_T+p(P),\\qquad\n       e_P(a)=\\langle\\rho(P)-\\rho(D^+),a^\\vee\\rangle .\n                                                               \\tag{H1}\n$$\nCall a singular real root a parity root if the\neigenvalues of $\\sigma_P(r_a)$ all equal\n$-(-1)^{e_P(a)}$.\n\nAn ordinary final character of infinitesimal\ncharacter $W\\nu$ consists, up to real conjugacy,\nof $H$, $I^+$ and an irreducible $H$-type $F$.\nRecover $\\lambda=dF-\\delta(I^+)$ in the given\ninfinitesimal orbit. Require\n\n* $\\lambda$ nonnegative on the positive imaginary\n  coroots,\n* each simple root of $I^+$ singular at $\\lambda$\n  noncompact,\n* no singular real parity root, using $F$ for\n  $\\Gamma_\\nu$ in (H1) and any system extending\n  $I^+$.\n\nA point is called ordered here if on every positive\ncoroot its pairing is zero or has positive real\npart or has zero real part and positive imaginary\npart. In particular the positive singular roots\nare a standard parabolic subsystem's positives.\nFor a dominant point in (3.3), choose $w$ with\n$w\\nu$ ordered and carrying the positive roots\nvanishing at $\\nu$ to positive roots. On the\nsimple coherent family $B$ attached by (4.4) to\na surviving label use the label of\n$$\n        (wB)(z)=B(w^{-1}z)\\quad(z\\in w\\Lambda)\n                                                               \\tag{H2}\n$$\nin the new coset. Apply the displayed map in\nC-4.3 there, evaluating at $w\\nu$. This is the\ncorrection. The change in (H2) is a change on\n**simple families**. It is not prescribed to be\nthe cross action on standards.",
+  "stmt_deps": [
+    "CountingFlagParameters",
+    "CasianF4",
+    "CountingFlagLabels",
+    "CasianCompactReplacement"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
