@@ -18,6 +18,36 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_intertwining_arguments_on_induction_proofs(self):
+        req = request(module="CombUnipotent.JInduction.JGenerateImage",
+                      prompt="Use f : A.IntertwiningMap (P.comp φ).")
+        got = guided(req, self.filter)
+        self.assertIn("intertwiners", got["guidance"])
+        self.assertIn("IntertwiningMap.isIntertwining X Y F g v", got["prompt"])
+        self.assertIn("IntertwiningMap.mem_ker X Y F v", got["prompt"])
+        self.assertNotIn("multiplicities", got["guidance"])
+        self.assertIn("intertwiners", guided(dict(req, prompt="S : Subrepresentation P"),
+                                             self.filter)["guidance"])
+        for other in (dict(req, role="statement"), dict(req, prompt="Unrelated."),
+                      dict(req, module="CombUnipotent.AC.SeedMatch")):
+            self.assertNotIn("intertwiners", guided(other, self.filter)["guidance"])
+
+    def test_induction_multiplicity_hints_preserve_attempts(self):
+        req = request(module="CombUnipotent.JInduction.JGenerateSource",
+                      prompt="finrank ℂ (A.IntertwiningMap B) = 1")
+        got = guided(req, self.filter)
+        self.assertIn("multiplicities", got["guidance"])
+        self.assertIn("intertwiners", got["guidance"])
+        self.assertIn("finrank_eq_one_iff_of_ne_zero' v hv", got["prompt"])
+        self.assertNotIn("Module.finrank_eq_one", got["prompt"])
+        self.assertNotIn("multiplicities", guided(dict(req, role="statement"),
+                                                self.filter)["guidance"])
+        self.assertNotIn("multiplicities", guided(dict(req, module="CombUnipotent.JInductionX"),
+                                                self.filter)["guidance"])
+        for field in ("goal", "role", "kimi_attempt", "previous_attempt"):
+            self.assertEqual(req[field], got[field])
+        self.assertTrue(got["prompt"].endswith(req["prompt"]))
+
     def test_pinned_coordinate_api_is_scoped(self):
         req = request(module="CombUnipotent.CountingProof.HOneQSum",
                       prompt="Use Finsupp.finset_sum_apply.")

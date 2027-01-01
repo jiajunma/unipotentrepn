@@ -2455,6 +2455,37 @@ the hypotheses of the individual declarations.
 | K859A | 5f2dd67ec5 | 18 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942356, record check 4942435. |
 | K859B | 5f2dd67ec5 | 21 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942358, record check 4942435. |
 | K859C | 5f2dd67ec5 | 24 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942355, record check 4942435. |
+| K860A | cb81468cd3 | 16 | 16 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942560, record check 4942632. |
+| K860B | cb81468cd3 | 17 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942564, record check 4942632. |
+| K860C | cb81468cd3 | 15 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942559, record check 4942632. |
+
+K860A, K860B and K860C cover [principal spans](joseph/coset-basis.md),
+[the differential of a factored section](parabolic/section-derivative.md)
+and [a finite-dimensional image at fixed radius](lifts/fixed-image.md)
+at `cb81468cd32fc720ac9f34123da2aa5cb345e96b` for [#865](https://github.com/jiajunma/unipotentrepn/issues/865),
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4942410 passed the root build, strict coverage, the audit of 164,632
+declarations in 17,642 modules, Reader with 66,699 distinct names in
+762 chapters and the downstream test. Job 4942597 compared the frozen
+inputs with the integrated sources. All 50 targets passed fresh replay
+with only the permitted axioms. The replay checks type hashes without
+separate statement specifications.
+
+Controller 4941981 preserved all 147 predecessors of the new 48
+modules. Job 4942279 verified that comparison. Job 4942552 matched
+all 45 Kimi proof bodies and 30 ordinary statements. The role ledger
+retains 46 proof and 30 statement attempts. Codex supplied 15 key
+statements and five definitions.
+
+Both principal span equalities hold for the specified coset basis,
+including arbitrary assignments of integral rows. Identification
+with the coherent basis remains open. The differential formula
+assumes the given realization, the Levi law, a local factorization,
+continuity and the specified derivative limits. The fixed-radius
+bound needs a common finite-dimensional approximation on the entire
+cone. Construction of the actual models and the remaining analytic
+estimates are separate tasks.
 
 K859A, K859B and K859C cover [ambient right types](joseph/coset-types.md),
 [the operator law](parabolic/evaluation-law.md) and

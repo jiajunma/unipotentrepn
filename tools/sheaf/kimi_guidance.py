@@ -109,6 +109,21 @@ COORDINATES = (
      "if its arguments are determined by the goal. These pinned API facts override "
      "abbreviated or older spellings in the mathematical outline."),
 )
+INTERTWINERS = (
+    ("intertwiners", "In this Mathlib version use IntertwiningMap.isIntertwining X Y F g v "
+     "with both representations explicit. The field F.isIntertwining' g gives equality "
+     "of linear maps. Use IntertwiningMap.mem_ker X Y F v and "
+     "IntertwiningMap.mem_range X Y F v with the same argument order. For equality of "
+     "subrepresentations use mutual inclusion, or apply Subrepresentation.ext and "
+     "then Submodule.ext before introducing a vector. For coercions F.toLinearMap v "
+     "and F v, use change or exact to expose definitional equality."),
+)
+MULTIPLICITIES = (
+    ("multiplicities", "Use finrank_eq_one_iff_of_ne_zero' v hv at the root namespace "
+     "for scalar multiples. In finite dimension finrank_zero_iff_forall_zero gives "
+     "vanishing of every vector. LinearMap.finrank_le_finrank_of_injective takes the "
+     "injectivity proof directly, with the map implicit."),
+)
 RIGHT_TYPES = (
     ("right-types", "Preserve projection names literally. For a resolution S, the action "
      "at the label l is written S.action l. Keep multiplicity statements in the given "
@@ -155,7 +170,12 @@ def guided(request, sensitive):
             and "[Fintype " in text):
         rules = _finite_rules(text) + rules
     if request["role"] == "proof":
-        if module.startswith(("CombUnipotent.AC.Seed", "CombUnipotent.AC.Augment")):
+        if module.startswith("CombUnipotent.JInduction."):
+            if "IntertwiningMap" in text or "Subrepresentation" in text:
+                rules = INTERTWINERS + rules
+            if "finrank" in text:
+                rules = MULTIPLICITIES + rules
+        elif module.startswith(("CombUnipotent.AC.Seed", "CombUnipotent.AC.Augment")):
             rules = PAIR + rules
             if (module.startswith("CombUnipotent.AC.Augment") and "matrixLie Q" in text
                     and ("action.fibre" in text or "action.D" in text)):
