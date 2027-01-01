@@ -1,0 +1,139 @@
+\chapter{Transport of the canonical bases and the right components}
+\label{chap:e8_transport}
+
+Let $e:W\to W^{\prime}$ be a group isomorphism, with a bijection $f$ of the simple
+indices for which $e(s_i)=s^{\prime}_{f(i)}$. Write $e_*$ for reindexing of the
+standard coordinates. We first work over the common Laurent ring. For the component
+and character statements the two groups are finite. These are the regular modules
+used in E8.
+
+\begin{lemma}[Generators and the longest element]
+  \label{lem:e8t_coord}
+  \lean{BMSZ.Counting.Hecke.transport_coord, BMSZ.Counting.Hecke.transport_symm_simple, BMSZ.Counting.Hecke.transport_longest}
+  \leanok
+  The coordinate of $e_*v$ at $e(x)$ equals that of $v$ at $x$. The inverse
+  identification respects the simple generators. A longest element $b$ maps to a
+  longest element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The first assertion is evaluation along the inverse bijection. Apply the given
+  formula to $f^{-1}(j)$ and cancel $e$ for the second. Write an arbitrary element
+  of the target as $e(u)$. Length preservation identifies the target equality for
+  $e(u)e(b)$ with $\ell(ub)+\ell(u)=\ell(b)$.
+\end{proof}
+
+\begin{theorem}[Canonical Laurent entries]
+  \label{thm:e8t_column}
+  \lean{BMSZ.Counting.Hecke.transport_zero_outside, BMSZ.Counting.Hecke.transport_strict, BMSZ.Counting.Hecke.transport_isColumn}
+  \lean{BMSZ.Counting.Hecke.transport_canonical, BMSZ.Counting.Hecke.transport_canonical_entry, BMSZ.Counting.Hecke.transport_atOne}
+  \lean{BMSZ.Counting.Hecke.transport_complexColumn, BMSZ.Counting.Hecke.transport_complexSign, BMSZ.Counting.Hecke.transport_complexDual}
+  \leanok
+  \uses{lem:e8t_coord}
+  Transport preserves the column conditions at $y$ and carries the canonical column
+  to the one at $e(y)$. The Laurent entries, their values at one, complex columns
+  $T$, signs and signed dual columns $c$ agree at the corresponding indices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The bar comparison gives invariance of the transported column. Reading at $e(y)$
+  gives leading coefficient one. At every other index $e(x)$ the off-diagonal
+  strictness follows from injectivity. Order reflection gives vanishing outside the
+  prescribed interval. Apply uniqueness and read off the coefficients. Specialize at
+  one and cast into $\mathbb C$. Length preservation identifies the signs and
+  multiplication by the matched longest elements identifies the two indices in the
+  formula for $c$.
+\end{proof}
+
+\begin{lemma}[The two regular matrices]
+  \label{lem:e8t_regular}
+  \lean{BMSZ.Counting.Hecke.transport_regularOperator, BMSZ.Counting.Hecke.transport_columnDot, BMSZ.Counting.Hecke.transport_simple_entry}
+  \lean{BMSZ.Counting.Hecke.transport_column_entry}
+  \leanok
+  \uses{thm:e8t_column}
+  For $R(p,q)u(x)=u(p^{-1}xq)$ the regular actions on the two function spaces agree
+  after reindexing. Both matrices in the $T$ and $c$ bases coincide under the same
+  reindexing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Preservation of inverse and product identifies the evaluations. Reindexing the
+  finite sum preserves the bilinear dot product. The entries from $i$ to $j$ are
+  obtained by pairing the translate of the $i$th vector against the $j$th vector of
+  the other basis. Apply the two column identities.
+\end{proof}
+
+\begin{lemma}[Transport of paths]
+  \label{lem:e8t_paths}
+  \lean{BMSZ.Counting.Hecke.transport_simple_edge, BMSZ.Counting.Hecke.transport_path, BMSZ.Counting.Hecke.transport_path_back}
+  \lean{BMSZ.Counting.Hecke.transport_reach_iff, BMSZ.Counting.Hecke.transport_both_iff, BMSZ.Counting.Hecke.transport_double_iff}
+  \leanok
+  \uses{lem:e8t_coord,lem:e8t_regular}
+  For the $c$ basis, the product edges, reachability, paths for the separate factors
+  and membership in the double cells all agree in both directions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Send the two coordinates of a witness through $e$. Conversely choose preimages of
+  both coordinates. Matrix equality preserves nonvanishing. Transport a path by
+  induction from its empty initial path. Use the inverse identification for the
+  converse. Apply the mixed-path equivalence for the separate factors and take
+  mutual reachability for the cell statement.
+\end{proof}
+
+\begin{theorem}[Signed transport of the entire double cell]
+  \label{thm:e8t_reverse}
+  \lean{BMSZ.Counting.Hecke.transport_longest_both, BMSZ.Counting.Hecke.transport_longest_double, BMSZ.Counting.Hecke.transport_double_image}
+  \leanok
+  \uses{lem:e8t_paths}
+  An index $i$ reaches $j$ exactly when $e(bj)$ reaches $e(bi)$. The map $x\mapsto
+  e(bx)$ sends the entire cell at $i$ onto the one at $e(bi)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compose the longest-element reversal in the first regular module with transport of
+  paths. Apply the equivalence in both directions for cell membership. Every vertex
+  in the target has preimage $b e^{-1}(x^{\prime})$, since $b^2=1$.
+\end{proof}
+
+\begin{lemma}[The right trace on a transported cell]
+  \label{lem:e8t_trace}
+  \lean{BMSZ.Counting.Hecke.transport_rightDiagonal, BMSZ.Counting.Hecke.transport_rightCell_character, BMSZ.Counting.Hecke.transport_longest_character}
+  \lean{BMSZ.Counting.Hecke.transport_pull_character}
+  \leanok
+  \uses{lem:e8t_regular,lem:e8t_paths}
+  Write $\chi_o$ for the right character of the regular component at $o$. Then
+  $\chi^{\prime}_{e(o)}(e(g))=\chi_o(g)$ and
+  $\chi^{\prime}_{e(bo)}(e(g))=\epsilon(g)\chi_o(g)$ for the length sign $\epsilon$.
+  Pullback of a test character at $g^{-1}$ evaluates it at $e(g)^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The diagonal at each index is either the original entry at $(1,g)$ or zero,
+  according to membership in the component. Both the entry and membership are
+  preserved. Sum over the reindexed coordinates. Apply the longest-element character
+  comparison in the source for the second equality. The last assertion follows by
+  evaluation and preservation of inverse.
+\end{proof}
+
+\begin{theorem}[Transport of right multiplicities and their order]
+  \label{thm:e8t_mult}
+  \lean{BMSZ.Counting.Hecke.transport_cellMultiplicity, BMSZ.Counting.Hecke.transport_longest_multiplicity, BMSZ.Counting.Hecke.transport_constituent_order}
+  \lean{BMSZ.Counting.Hecke.transport_sign_order}
+  \leanok
+  \uses{lem:e8t_trace,thm:e8t_reverse}
+  For a finite-dimensional complex test representation $X^{\prime}$ of the target,
+  the multiplicity of $e^*X^{\prime}$ at $o$ equals that of $X^{\prime}$ at $e(o)$
+  and of $\epsilon^{\prime}\otimes X^{\prime}$ at $e(bo)$. The order witnessed by
+  two occurring right types on reachable cells is preserved by ordinary transport
+  and reversed by signed transport.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Cast the dimensions into $\mathbb C$ and reindex the mean of the product of the
+  component character and the test character at the inverse. Each factor matches.
+  Apply the longest-element formula on the target group for the signed version.
+  Transport both witnessing vertices and their path, using the multiplicities for
+  occurrence. In the reverse direction take preimages of both vertices. Use sign
+  reversal in the target group for the reversed relation.
+\end{proof}

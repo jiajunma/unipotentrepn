@@ -428,8 +428,9 @@ with the projective basis uses the preceding geometric steps.
 The [component quotient](cell-quotient.md) computes the character on
 the right factor. The [constituent calculation](constituents.md)
 proves sign reversal for the relation witnessed by nonzero
-intertwiner dimensions on reachable components. It still requires
-the comparison with the integral Weyl data at the application.
+intertwiner dimensions on reachable components. The [Coxeter comparison](transport.md)
+and [signed label map](labels.md) identify these relations across
+matched systems. The geometric comparison is still required.
 
 Let $\epsilon$ be the linear automorphism of the Hecke
 algebra with $\epsilon(H_s)=-H_s^{-1}$. It sends

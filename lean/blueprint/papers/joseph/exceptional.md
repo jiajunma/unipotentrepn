@@ -456,6 +456,12 @@ on the number or arrangement of irreducible factors.
 
 ## E8. The unique dual cell
 
+The [basis comparison](transport.md) transports the right component
+characters and the two regular actions. The [label comparison](labels.md)
+identifies the entire sets of right constituents by simple character
+exhaustion. The following argument also uses the ambient and descent
+comparisons.
+
 Identify the two integral Coxeter systems as in C-3.38.
 The identification preserves length by the minimal-word
 definition, the reflections by conjugacy of the simple

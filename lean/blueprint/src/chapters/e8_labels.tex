@@ -1,0 +1,117 @@
+\chapter{Sign and the entire family of resolution labels}
+\label{chap:e8_labels}
+
+Let two finite Coxeter groups be identified by $e$ carrying the simple generators
+bijectively to one another. Let $S,T$ be complex resolutions of the regular
+characters with labels $L,L^{\prime}$ and simple modules $X_i,Y_j$. No map between
+the label sets is part of the data.
+
+\begin{definition}[Transport with a multiplicative character]
+  \label{def:e8l_across}
+  \lean{BMSZ.Counting.Hecke.twistAcross}
+  \leanok
+  For a multiplicative character $\lambda$ on the first group, put
+  $A(X)=(e^{-1})^*(\lambda\otimes X)$ on the original complex vector space.
+\end{definition}
+
+\begin{lemma}[Preservation of simplicity]
+  \label{lem:e8l_simple}
+  \lean{BMSZ.Counting.Hecke.twistAcross_character, BMSZ.Counting.Hecke.twistAcross_pair, BMSZ.Counting.Hecke.twistAcross_end}
+  \lean{BMSZ.Counting.Hecke.twistAcross_simple}
+  \leanok
+  \uses{def:e8l_across}
+  At $e(g)$ the character of $A(X)$ is $\lambda(g)\chi_X(g)$. The endomorphism
+  spaces of $A(X)$ and $X$ have equal dimension. In particular $A(X)$ is simple for
+  simple $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the action to get the character identity. Multiply its values at $e(g)$
+  and its inverse. The two scalar factors cancel by multiplicativity. Reindex the
+  intertwiner average by $e$ and use injectivity of the complex cast on dimensions.
+  For simple $X$ the dimension is one, so the converse of the complex endomorphism
+  criterion proves simplicity.
+\end{proof}
+
+\begin{lemma}[Existence and uniqueness of the target label]
+  \label{lem:e8l_unique}
+  \lean{BMSZ.Counting.Hecke.twist_label_unique}
+  \leanok
+  \uses{lem:e8l_simple}
+  For every $i$ there is precisely one $j$ with the character of $A(X_i)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The transformed module is simple. Exhaustion for the target resolution supplies a
+  label and distinctness of the simple characters proves uniqueness.
+\end{proof}
+
+\begin{definition}[The transported label]
+  \label{def:e8l_map}
+  \lean{BMSZ.Counting.Hecke.twistLabel}
+  \leanok
+  \uses{lem:e8l_unique}
+  Use the unique label just obtained for the image of $i$. Write $\sigma$ for the
+  map in the case of the length sign.
+\end{definition}
+
+\begin{theorem}[The two length signs give inverse bijections]
+  \label{thm:e8l_bijection}
+  \lean{BMSZ.Counting.Hecke.twistLabel_spec, BMSZ.Counting.Hecke.twistLabel_character, BMSZ.Counting.Hecke.twistLabel_inverse}
+  \lean{BMSZ.Counting.Hecke.identified_length_signs, BMSZ.Counting.Hecke.signed_label_left, BMSZ.Counting.Hecke.signed_label_right}
+  \lean{BMSZ.Counting.Hecke.signed_label_bijective, BMSZ.Counting.Hecke.signed_label_involutive}
+  \leanok
+  \uses{def:e8l_map}
+  The character at the transported label evaluated at $e(g)$ is
+  $\lambda(g)\chi_{X_i}(g)$. The map $\sigma$ for length sign is bijective, with
+  inverse the reverse construction. For identity transport on one system and one
+  resolution the map is involutive.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate the defining character identity. The reverse transport applied to the
+  image multiplies the original character by the two successive character factors.
+  Length is preserved, so for the two length signs this is the square of a sign,
+  hence one. Distinct characters distinguish the original indices. Repeat with the
+  inverse identification for the other composite. With identity transport the two
+  maps coincide.
+\end{proof}
+
+\begin{theorem}[A bijection of all occurring labels]
+  \label{thm:e8l_family}
+  \lean{BMSZ.Counting.Hecke.signed_label_pull_character, BMSZ.Counting.Hecke.cellMultiplicity_of_character, BMSZ.Counting.Hecke.signed_label_cellMultiplicity}
+  \lean{BMSZ.Counting.Hecke.signed_label_multiplicity, BMSZ.Counting.Hecke.signed_label_occurs, BMSZ.Counting.Hecke.signed_family_equiv}
+  \leanok
+  \uses{thm:e8l_bijection}
+  For a longest element $b$ put $d(o)=e(bo)$. On the signed regular components, the
+  multiplicity at $o$ of label $i$ equals that of $\sigma i$ at $d(o)$. The entire
+  sets of occurring resolution labels at these indices are equivalent by $\sigma$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The pullback of the target character equals that of the sign twist of $X_i$. Equal
+  test characters have equal multiplicities by the averaging formula. Apply
+  transport to the target component at $e(bo)$ and the longest-element multiplicity
+  formula on the source. The resolution reads the same intertwiner dimension.
+  Restrict the bijection to the nonzero multiplicities. The inverse preserves the
+  condition by the same equality.
+\end{proof}
+
+\begin{theorem}[Reversal on labels and on orders read from them]
+  \label{thm:e8l_order}
+  \lean{BMSZ.Counting.Hecke.longest_transport_surjective, BMSZ.Counting.Hecke.signed_label_forward, BMSZ.Counting.Hecke.signed_label_backward}
+  \lean{BMSZ.Counting.Hecke.signed_label_order, BMSZ.Counting.Hecke.signed_family_order}
+  \leanok
+  \uses{thm:e8l_family}
+  The occurrence relation for $i,j$ is equivalent to that for $\sigma j,\sigma i$ on
+  the target. Thus any two partially ordered sets whose label maps read the relation
+  in this convention give the same reversed comparison.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For witnesses $x,y$ take $d(y),d(x)$. The multiplicities are unchanged and the
+  path is reversed. Conversely write the target witnesses this way using
+  $d^{-1}(z)=be^{-1}(z)$, and read both equivalences backwards. Substitute these
+  relations in the two order comparisons. The argument uses no choice of a special
+  label.
+\end{proof}
