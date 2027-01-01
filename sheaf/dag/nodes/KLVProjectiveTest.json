@@ -1,0 +1,102 @@
+{
+  "id": "KLVProjectiveTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/image.md §F4",
+  "statement": "For a projective map analytic de Rham after operator push agrees functorially with analytic push after the test by (K39)–(K40).",
+  "stmt_deps": [
+    "KLVTransfer"
+  ],
+  "proof_deps": [
+    "KLVTransferComposition",
+    "KLVOperatorResolution",
+    "KLVSpencer",
+    "KLVNormalTransfer",
+    "KLVProjectiveDual",
+    "KLVDualCochains",
+    "CasianD4"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed. On smooth varieties take quasi-coherent algebraic operator modules. For a finite orbit action use strong algebraic equivariance and the linearized ample lines of O1.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/image.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/image.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a projective $f$ as in F1 there is a natural\nisomorphism\n$$\n            \\mathrm{DR}_T(f_+ N)\\ \\longrightarrow\\\n                        R f^{\\rm an}_*\\mathrm{DR}_S N .           \\tag{K39}\n$$\nHere are details of the comparison, including the\npassage from algebraic to analytic sections. There\nis a natural map in this direction using restriction\nfrom algebraic opens, the projection formula **map**\npulling the last tensor in (K31) inside the image,\nand\n$$\n a^{-1}P_f\\otimes^L_{(f^{\\rm an})^{-1}a^{-1}D_T}\n             (f^{\\rm an})^{-1}\\mathcal O_{T^{\\rm an}}\n            \\longrightarrow \\mathcal O_{S^{\\rm an}}.\n$$\nOn functions the last map is multiplication after\npullback and on operators it first applies the\noperator to the function. The left operator\ncompatibility is the chain rule. These maps can\nbe taken on free resolutions followed by the\nadjunction to the derived image, so are natural\non complexes of operator modules. On $I_SE$,\n(K33) reduces (K39) to\n$$\n       (Rf_*E)^{\\rm an,L}\\ \\longrightarrow\\\n                               R f^{\\rm an}_* E^{\\rm an},         \\tag{K40}\n$$\nwhere the superscript on the left denotes derived\nextension of algebraic functions to analytic ones\nafter inverse image. It is enough to prove (K40)\nfor vector bundles. As in F3, use the uniform local\nbounds of O1, the upper bound on the algebraic\nimage by charts, and a finite upper bound on analytic\ndirect image. For the last bound, the fibres\nare compact subsets of a finite-dimensional smooth\nmanifold. Sheaf cohomology on these spaces is\nbounded by the dimension using arbitrarily fine\nlocally finite covers of bounded order and the\ncover resolution argument of T1. For example on\na compact subset restrict open stars of successive\nsubdivisions in coordinate cubes and combine a\nfinite chart cover, yielding a uniform finite order\non the chosen relatively compact region. Proper\nbase change for sheaves gives the same bound\nlocally for the image. This justifies passage from\ninduced terms to bounded coherent complexes in (K39).",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "KLVNormalTransfer",
+        "KLVProjectiveDual",
+        "KLVDualCochains",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We prove (K40). For a smooth closed embedding\nuse coordinate Koszul resolutions as in F2.\nThe independent equations are still coordinates\nanalytically by the inverse function theorem.\nTheir Koszul complex resolves the analytic\nextension with no higher terms. The same is true\nfor the push of a bundle by local trivialization.\nWe can thus work on $T\\times\\mathbf P^k$ and resolve\nthe pushed coherent sheaf by sums of line twists\non an affine chart of $T$. To compute derived\nanalytic extension, these are locally free\nresolutions. No flatness of analytic functions is\nneeded. Both analytification and push here have\nfinite amplitude on bounded coherent complexes or\non their analytically extended resolutions. For\nthe boundedness of derived extension use the\ncommutative diagonal argument of O1 for the smooth\nbase and product. Thus it suffices to check the\ntwists.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "KLVNormalTransfer",
+        "KLVProjectiveDual",
+        "KLVDualCochains",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Over a small polydisc in $T^{\\rm an}$, intersections\nof standard projective charts are products of discs,\naffine lines and punctured affine lines, with the\ntwist trivial there. The holomorphic functions on\nthese products are acyclic. We include the analytic\nargument. Resolve by smooth $(0,j)$-forms, which\nare fine by partitions of unity. On a smaller disc\none solves $\\partial_{\\bar z} u=g$ by applying the\nCauchy kernel $1/(\\pi z)$ to a cutoff of $g$.\nThe identity follows by integration by parts off\na circle and taking its limit. It holds smoothly\nin the other parameters by differentiating the\ntranslated data under the locally integrable\nkernel. For the entire one-coordinate domain\nexhaust it by closed concentric discs or annuli\nincreasing into their successors. Take cutoff\nsolutions valid on each compact set. Modify the\nnext solution by subtracting a Taylor or Laurent\npolynomial approximating its difference from\nthe already chosen one on the preceding, slightly\nsmaller compact set. The difference is holomorphic\nin this variable where both solve the equation,\nso Cauchy estimates on intermediate circles give\nthe approximation uniformly with derivatives\nof order up to the stage number on an increasing\ncompact exhaustion in the parameters. Use error\n$2^{-j}$ at stage $j$, keeping one compact set\nof margin. The modified solutions converge smoothly\non compacts to a solution, preserving holomorphic\ndependence in any earlier variables. For a closed\npositive-degree form eliminate a chosen $d\\bar z$\nby this solution on its coefficients and subtract\nthe full differential of the primitive. The remaining\nform has no such factor and is holomorphic in this\nvariable by closedness. Repeat. The same argument\non small products proves local exactness of the\nresolution used above. This gives the acyclicity.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "KLVNormalTransfer",
+        "KLVProjectiveDual",
+        "KLVDualCochains",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently the analytic image on each such disc\nis computed by the same projective chart complex,\nnow with convergent Laurent series and holomorphic\nbase coefficients. Split the terms by which of\nthe homogeneous exponents are negative, counting\nthe twist in their fixed total. Each subseries is\nnormally convergent on compact subannuli by the\nmultiple Cauchy formula. It extends across each\nnewly allowed zero with nonnegative exponent.\nThis follows by taking a larger circle for that\nvariable in the same formula. Thus the contracting\ninsertion of a nonnegative index in D4 also works\non these subseries, including on changing the\naffine chart used to read the homogeneous powers.\nOnly the finite monomial spaces of F3 remain.\nTheir coefficients are precisely analytic extension\nof the algebraic free base modules. This proves\n(K40) on stalks, hence (K39). In particular the\ncomparison is compatible with the map to an open\nrestriction, a property we will use to identify\nordinary direct extensions.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "KLVNormalTransfer",
+        "KLVProjectiveDual",
+        "KLVDualCochains",
+        "CasianD4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "KLVProjectiveDual",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/image.md §F3",
+  "statement": "Projective operator push commutes with operator duality via (K37)–(K38) for a fixed factorization. The comparison respects restriction to open base charts.",
+  "stmt_deps": [
+    "KLVTransfer"
+  ],
+  "proof_deps": [
+    "KLVTransferComposition",
+    "KLVNormalTransfer",
+    "KLVOperatorResolution",
+    "KLVSpencer",
+    "CasianD4"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed. On smooth varieties take quasi-coherent algebraic operator modules. For a finite orbit action use strong algebraic equivariance and the linearized ample lines of O1.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/image.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/image.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $p:T\\times\\mathbf P^k\\to T$ and abbreviate the\ntwo operator sheaves by $D$ on the product and $D_T$\non $T$. Denote by $W$ the right product module\n$D_T\\boxtimes\\omega_{\\mathbf P^k}$, with its commuting\nleft $D_T$-action. After removing $\\omega_T[m]$\nthe desired identification $\\mathcal D_T p_+=\np_+\\mathcal D_{T\\times\\mathbf P^k}$ is the map\n$$\n Rp_* R\\mathcal Hom_{D^{\\rm op}}(N,W)[k]\\ \\longrightarrow\\\n             R\\mathcal Hom_{D_T^{\\rm op}}(p_+N,D_T).              \\tag{K37}\n$$\nFor the source formula, $P_p$ in (K32) is $D_T$\nwith the function module in the projective\nvariables. Converting the product Hom of (K31)\nto a right module and tensoring with $P_p$ keeps\nthe volume conversion in the $T$ variables and\ntensors the left projective action with the\nright top forms in the projective variables.\nIn product coordinates this is\n$\\omega_{\\mathbf P^k}\\otimes^L_{D_{\\mathbf P^k}}$\non the left projective action, with the $D_T$\noperators carried along. One can verify it by\nthe coordinate Spencer complex, whose derivatives\nin these variables transpose with minus signs\nunder (K30). Move this derived tensor inside Hom\nby O1 on its finite free terms. The product operator\nring in the second argument becomes exactly $W$.\nThis proves the source formula with its remaining\nshift $[k]$.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a trace $p_+ W[k]\\to D_T$. Indeed the\nrelative complex here is the algebraic de Rham\ncomplex on projective space shifted by $2k$,\nwith coefficient $D_T$. In degree zero after push\nuse the coefficient of the top Laurent class on\nthe projective chart cover. In the affine coordinates\n$z_i$ this is the coefficient of\n$\\prod z_i^{-1}\\, dz_1\\wedge\\cdots\\wedge dz_k$.\nIt vanishes on derivatives, since a derivative\ncannot produce exponent $-1$ in its differentiated\nvariable. It vanishes on chart boundaries by the\ntop monomial computation of D4. There is no\nhigher degree and this gives a bimodule trace.\nApply the push functor to evaluation of maps into\n$W$ and follow by this trace to define (K37).\nEquivalently use relative derived Hom into $W$,\nthe evaluation pairing after tensor with $P_p$\nand cup product of the chart resolutions over\n$T$. This construction is natural also for maps\nof induced modules involving differentiation.\nThe pairing uses the differential on $P_p$, so\none is not treating such a map as an\n$\\mathcal O$-linear map of its generators.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $N=I_{T\\times\\mathbf P^k} E$ the comparison is\nthe ordinary pairing of $Rp_*E$ with\n$Rp_*(E^\\vee\\otimes\\omega_{\\mathbf P^k})[k]$\nfollowed by the coefficient trace, extended to\noperators on $T$. In fact a right-linear map on\n$N$ is evaluated on $E\\otimes 1$. Its image in the\nrelative complex for $W$ is the top-form term with\nthat coefficient, by the last augmentation of\nthe Spencer resolution. This gives exactly\nmultiplication and the trace above. This pairing is\nperfect. It suffices first to take $E=\\mathcal O(j)$.\nThe chart calculation of D4 leaves the nonnegative\nmonomials and the all-negative Laurent monomials.\nA surviving exponent vector $a$ on one side pairs\nonly with $(-1-a_i)_i$ on the other and the entry\nis one. The corresponding degrees sum to $k$.\nThe contracting chart homotopies work over the\naffine coordinate ring on $T$, proving the derived\nduality on a base chart. For a general bundle take\na resolution by sums of line twists over this\nchart by clearing denominators. The kernels are\nlocally free as the preceding surjections are\nlocally split. Truncating sufficiently far proves\nthe isomorphism in each fixed degree. In detail\nthe last kernel moved arbitrarily far to the\nleft has push in an interval of width at most $k$\nmoved to the left, and its dual on the smooth base\nmoves arbitrarily far to the right since the\nbase has finite local homological dimension by\nthe diagonal calculation of O1. The same holds\nfor the pushed dual on the other side. This proves\nthe pairing claim for induced terms.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally use a resolution by these induced terms\nfor any coherent $N$. The same truncation argument\napplies, since the amplitude bounds in O1 and F1\nare uniform on the relevant base chart, including\nfor the last coherent kernel. Cones and truncations\ngive (K37) on bounded coherent complexes. By\nfactoring a projective map as a closed embedding\nand this projection, F1–F2 give\n$$\n                        \\mathcal D_T f_+\\simeq f_+\\mathcal D_S.   \\tag{K38}\n$$\nFix one such factorization when using the comparison.\nAll constructions restrict to smaller opens in $T$.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVNormalTransfer",
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "CasianD4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

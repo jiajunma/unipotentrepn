@@ -1,0 +1,81 @@
+{
+  "id": "KLVNormalTransfer",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/image.md §F2",
+  "statement": "A smooth closed inclusion gives the normal derivative equivalence on supported modules, is exact, commutes with the operator dual by (K34)–(K35) and identifies its canonical module with supported residues as in (K36).",
+  "stmt_deps": [
+    "KLVTransfer"
+  ],
+  "proof_deps": [
+    "KLVTransferComposition",
+    "KLVOperatorResolution",
+    "KLVConormalLength",
+    "KLVSpencer",
+    "CasianD1"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed. On smooth varieties take quasi-coherent algebraic operator modules. For a finite orbit action use strong algebraic equivariance and the linearized ample lines of O1.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/image.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/image.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a smooth closed subspace $i:S\\hookrightarrow T$\nof codimension $c$, $P_i$ is the quotient of $D_T$\nby the right ideal $I D_T$ along $S$, where $I$\nis the equation ideal. In coordinates $u,z$ along\nand normal to the subspace it is free over the left\n$D_S$ on the normal derivatives on the right. This\nis normal ordering and (K32). Thus $i_+$ is exact\nand is the extension by normal derivative strings,\ninverse to taking the kernel of the equations on\nmodules supported there, as in O3. This does not\nrequire an equivariant action. The calculation on\nsections is unchanged for bounded complexes with\nsupported cohomologies by truncation. In particular\na closed embedding followed by restriction to a\nsmaller open in the target gives the corresponding\nnormal derivative calculation on that open.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVOperatorResolution",
+        "KLVConormalLength",
+        "KLVSpencer",
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a natural identification\n$$\n                     \\mathcal D_T i_+ N=i_+\\mathcal D_S N           \\tag{K34}\n$$\nfor bounded coherent complexes. Here and below an\nidentification of complexes is in the derived category.\nResolve $P_i$ as a right target module by the Koszul\ncomplex of left multiplication by the $z_j$. It\nresolves by the order basis over functions. The\ndual complex has only degree $c$ with left module\n$D_T/D_T I$ and with the top dual wedge of the\nequations. As left target and right source module\nthe result is\n$$\n R\\mathcal Hom_{D_T^{\\rm op}}(P_i,D_T)\n        \\simeq(\\omega_S\\otimes P_i\\otimes\n                    \\omega_T^{-1})[-c].                          \\tag{K35}\n$$\nThe exterior line is $\\det N_{S/T}=\\omega_S\\otimes\n\\omega_T^{-1}|_S$. The two tensor factors use the\nrespective side changes of O1. To check the\noperator actions in local volume, a function on\n$S$ acts by a lift on the right and a coordinate\nderivative acts by right multiplication by its\ntangent lift commuting with the $z_j$. This follows\nby lifting the left action on the Koszul complex.\nIt agrees with the two transpositions on the right\nof (K35). The generator is the class of $1$ times\nthe dual wedge. Replacing $z$ by $A z$ changes the\ndual wedge by $\\det(A|_S)^{-1}$, exactly the ratio\nof the two volume changes. For a varying matrix\nthe derivative of this factor is also forced by\nthe right commutator. In a tangent lift changed to\nhold $Az$ fixed the additional normal field has\nlinear matrix $-A^{-1}\\partial A$ and hence gives\n$\\operatorname{tr}(A^{-1}\\partial A)$ modulo\n$D_T I$ by commuting the equations to the right.\nThus the chart identifications glue with the\nstated actions. Apply tensor–Hom adjunction in\n(K32), verified first on local finite free\nsource terms of O1. Substituting (K35) and\nusing $m-c=n$ gives (K34).",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVOperatorResolution",
+        "KLVConormalLength",
+        "KLVSpencer",
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For later use there is also a natural residue\nidentification\n$$\n                i_+\\omega_S\\simeq R\\Gamma_S(\\omega_T)[c] .        \\tag{K36}\n$$\nHere $R\\Gamma_S$ denotes the **sheaf** complex of\nsections supported in $S$. The alternating\nlocalization complex in $z$ has cohomology only\nin degree $c$. It is the direct limit of the\ncochain Koszul complexes of $z_j^a$ with the\ntransition on each exterior coordinate given\nby multiplication by its $z_j$. Exactness below\nthe top follows by regularity of these powers.\nThe joint kernel in top degree is given by\n$$\n              \\frac{\\eta\\wedge dz_1\\wedge\\cdots\\wedge dz_c}\n                        {z_1\\cdots z_c},\n$$\nwith $\\eta$ a lifted form of top degree on $S$.\nIndeed in the quotients by $(z_j^a)$ the kernel\nis the product $\\prod z_j^{a-1}$ times the\ncoefficient modulo the $z_j$, by successive\ndivision. The transition is injective there and\non the quotients by the same regular sequence\ncalculation. Under a change of equations the\nKoszul map at the first power introduces the\ninverse determinant in the fraction, canceling\nthe normal wedge. To see this independently of\nthe powers, the degree-$c$ map from\n$\\mathcal Ext^c_{\\mathcal O_T}(\\mathcal O_S,\\omega_T)$\nto the supported cohomology is induced by inclusion\nof sections killed by $I$ into sections killed by\nsome power. The powers $(z_j^a)$ are cofinal with\nthe powers of $I$, so this is just the first\nKoszul map above. The tangential action is that of\n$\\omega_S$ by (K30). The supported module is\ntherefore the claimed normal extension by the\nkernel calculation.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVOperatorResolution",
+        "KLVConormalLength",
+        "KLVSpencer",
+        "CasianD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

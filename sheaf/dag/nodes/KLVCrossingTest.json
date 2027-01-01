@@ -1,0 +1,81 @@
+{
+  "id": "KLVCrossingTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/image.md §F6",
+  "statement": "For the complement of a crossing divisor the localized canonical right module is coherent. Its de Rham test and that of its operator dual give respectively ordinary and zero extensions with the full dimension shift as in (K41).",
+  "stmt_deps": [
+    "KLVTransfer"
+  ],
+  "proof_deps": [
+    "KLVTransferComposition",
+    "KLVSpencer",
+    "KLVOperatorResolution",
+    "CasianD1",
+    "KLVDualCochains"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed. On smooth varieties take quasi-coherent algebraic operator modules. For a finite orbit action use strong algebraic equivariance and the linearized ample lines of O1.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/image.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/image.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On a smooth $S$ take a reduced divisor $D$ which\nin smooth local coordinates has equation\n$z_1\\cdots z_b=0$, and put $u:S\\setminus D\\to S$.\nThen $u_+\\omega_{S\\setminus D}=\\omega_S(*D)$\nis coherent over operators and\n$$\n \\begin{split}\n \\mathrm{DR}_S\\big(\\omega_S(*D)\\big)\n                 &=Ru_*\\mathbf C[\\dim S],\\\\\n \\mathrm{DR}_S\\big(\\mathcal D_S(\\omega_S(*D))\\big)\n                 &=u_!\\mathbf C[\\dim S].                         \\tag{K41}\n \\end{split}\n$$\nOn the right use the analytic open inclusion.\nThe equalities are the natural restriction and\nextension identifications on the open, with zero\nadditional boundary data. The same check applies\nin étale coordinates since the local resolutions\nand their analytifications pull to those charts.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVSpencer",
+        "KLVOperatorResolution",
+        "CasianD1",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Indeed (K32) for the open is ordinary localization\nas the complement is locally principal. In left\nconvention the generator in one crossing coordinate\nis $z^{-1}$, with relation $(z\\partial+1)z^{-1}=0$.\nThe quotient by this relation has independent\nterms given by function multiples of the generator\nand positive derivatives with coefficients on\n$z=0$. Reduce a factor $z$ on a derivative by the\ncommutator and check independence by highest pole.\nFor all $b$ variables perform this division\nsuccessively, using the ordinary derivative relation\nin the remaining variables. Equivalently apply the\none-variable localization and relation successively\non functions already localized in the earlier\nvariables, where the next coordinate stays regular.\nThis gives the module with these commuting\nrelations. More explicitly its filtered free\nresolution is the Koszul complex of the relations\nacting on the right of free left operators.\nTheir symbols $z_i\\xi_i$ for $i\\le b$ and\n$\\xi_i$ for $i>b$ are a regular sequence, by\ndivision in disjoint variables in the local\ncoordinates and separation as in D1. In the\nlocalized-function filtration by total extra pole\norder the same symbol presentation follows by\ntaking successive principal parts in each coordinate.\nIt can be checked degree by degree after completion\nby grouping the Laurent monomials according to\ntheir negative exponents. Each degree piece is\nfinite over functions and a zero quotient after\ncompletion is zero by Nakayama. This verifies\nthe presentation and resolution. The dual has\nthe transposed relations $z_i\\partial_i$ and the\nremaining ordinary derivatives, up to units and\nsigns, again in degree zero.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVSpencer",
+        "KLVOperatorResolution",
+        "CasianD1",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the de Rham test, convert these resolutions\nby (K30) and tensor with analytic functions.\nIn each crossing variable the first complex has\ndifferential $z\\partial$ on convergent series,\nup to sign, in degrees $-1,0$. Its kernel and\ncokernel are the constant term in this variable.\nOn the open the corresponding de Rham classes\nare the horizontal section $1$ and the logarithmic\nform $dz/z$. In detail the generator $z^{-1}$\ntimes $dz$ gives the latter in degree zero.\nIn the relation slot the comparison with the\nordinary resolution on the punctured disc uses\n$z\\partial+1=\\partial z$, giving the former.\nIntegration round a circle gives $2\\pi i$ on\nthe logarithmic class. Hence restriction to the\npunctured disc cochains is an isomorphism.\nFor the dual complex the differential is\n$z\\partial+1$, invertible on such germs by\ndivision of the degree-$j$ coefficient by $j+1$.\nIn noncrossing variables ordinary differentiation\ncontracts to the constants in degree $-1$.\nAll divisions and primitives converge on smaller\npolydiscs and commute in distinct variables.\nThis proves the first identification by restriction\nto products of punctured discs, and the second\nby zero stalks on the divisor and adjunction\nfor the open inclusion. The case $b=0$ is O2.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVSpencer",
+        "KLVOperatorResolution",
+        "CasianD1",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "KLVTransferComposition",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/image.md §F1",
+  "statement": "The operator direct images compose. Projective ones take bounded coherent complexes to bounded coherent complexes and obey (K33) on induced terms.",
+  "stmt_deps": [
+    "KLVTransfer"
+  ],
+  "proof_deps": [
+    "KLVOperatorResolution",
+    "KLVSpencer",
+    "CasianD4"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed. On smooth varieties take quasi-coherent algebraic operator modules. For a finite orbit action use strong algebraic equivariance and the linearized ample lines of O1.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/image.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/image.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $f:S\\to T$ be an algebraic map between smooth complex\nquasi-projective spaces of dimensions $n,m$. Use right\nmodules as in O1. Write\n$$\n P_f=\\mathcal O_S\\otimes_{f^{-1}\\mathcal O_T} f^{-1}D_T,\\qquad\n f_+N=Rf_*(N\\otimes^L_{D_S}P_f).                                 \\tag{K32}\n$$\nThe right action on $P_f$ is multiplication. The left\n$D_S$-action differentiates a coefficient and also\ntakes the differential of the map. In coordinates $t_i$\non $T$, a vector field $v$ on $S$ adds the terms\n$v(f^*t_i)\\otimes \\partial_{t_i}P$ on $1\\otimes P$.\nThe chain rule gives independence of coordinates\nand the operator relations. In (K32) one may use\nalternating affine chart complexes as in D4.\nFor a complex of operators the terms after transfer\nare quasi-coherent over functions locally on induced\nresolutions, with the arrows linear over the pulled\nback ring of target operators. Affine intersections\nare acyclic for the underlying terms.",
+      "uses": [
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These direct images compose. If the next map is\n$g:T\\to V$, the tensor of $P_f$ with $f^{-1}P_g$\nover $f^{-1}D_T$ is $P_{gf}$ by substitution and\nthe chain rule. There are no higher terms here,\nsince as right module the first is induced from\nfunctions and the second is locally free, possibly\nof infinite rank, over $\\mathcal O_T$. Explicitly\nresolve the first coefficient over $f^{-1}\\mathcal O_T$\nand induce, using its flat extension to operators.\nFor the projection formula moving this tensor\nthrough $Rf_*$ one can use, on an affine chart\nof $T$, the left Spencer resolution of $P_g$.\nThe proof in O2 works with a locally free\ncoefficient of arbitrary rank, using left actions\ninstead of right. In target coordinates it is\na finite complex of sums of copies of $D_T$\nas left modules, after also choosing tangent\nbases. On an affine preimage cover the formula\nholds term by term for free modules. Direct sums\ncommute with the finite chart calculation and with\nthe filtered resolutions by induced terms, or with\na direct sum of copies of the chart complex before\ntaking cohomology. This proves the projection\nformula for this tensor. All its maps are the\nnatural maps and so preserve the last right action.\nTaking the iterated chart complexes proves the\ncomposition assertion, including restriction to opens.",
+      "uses": [
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a projective $f$, (K32) takes bounded coherent\ncomplexes to bounded coherent complexes. On a term\n$I_SE$ it gives\n$$\n                         (Rf_* E)\\otimes D_T,                     \\tag{K33}\n$$\nthe tensor over target functions. This follows from\n(K32) and the chart calculation with the free\norder basis. The cohomology of $Rf_*E$ is coherent\nby factoring through projective space and using\nD4 over the affine base ring, and $D_T$ is flat\nover functions. Resolve as in O1 and use the\nspectral sequence by resolution degree. The\nvertical chart length is bounded on each chart\nof the target, so in each total degree only\nfinitely many terms enter. Boundedness below\nfor (K32) follows from the uniform local bound\nin O1 and left exactness of push. This also\njustifies using bounded above induced resolutions\nby truncation.",
+      "uses": [
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "CasianD4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

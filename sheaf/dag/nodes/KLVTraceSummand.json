@@ -1,0 +1,70 @@
+{
+  "id": "KLVTraceSummand",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/image.md §F5",
+  "statement": "For a dominant generically finite projective map of smooth irreducible spaces, the target canonical right module is a direct summand of the push of the source canonical module.",
+  "stmt_deps": [
+    "KLVTransfer"
+  ],
+  "proof_deps": [
+    "KLVProjectiveDual",
+    "KLVNormalTransfer",
+    "KLVTransferComposition",
+    "KLVSpencer",
+    "KLVGradedTransport"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed. On smooth varieties take quasi-coherent algebraic operator modules. For a finite orbit action use strong algebraic equivariance and the linearized ample lines of O1.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/image.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/image.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Suppose $g:W\\to V$ is projective dominant and\ngenerically finite between smooth irreducible spaces\nof the same dimension. Then $\\omega_V$ is a direct\nsummand of $g_+\\omega_W$ **as an operator complex**.\nEmbed $W$ over $V$ in $V\\times\\mathbf P^k$. Its\ncodimension is $k$. Apply (K36), forget support,\nand follow with the top trace of F3, with $\\omega_V$\nin the base variables. This gives a map\n$g_+\\omega_W\\to\\omega_V$.\n\nOn a dense open $g$ is finite étale. Indeed make the\nseparable field generators finite with invertible\ndiscriminant by clearing denominators, and discard\nthe images of the remaining lower-dimensional\nclosed subsets by properness. There (K32) is just\nthe finite push of the canonical right bundle,\nsince the lifted coordinate derivatives identify\nthe two tangent bases. The trace just constructed\nis nonzero there. After étale splitting, a sheet\nis a section in the relative projective space.\nOn a projective affine chart with coordinates\n$z_i$ it has equations $z_i-c_i$. The top-form\nfraction of F2 maps to the class of\n$\\prod_i dz_i/(z_i-c_i)$ in the projective top\ncohomology, times the base volume. To see this\nuse the chart at the section and the $k$ opens\n$Z_i-c_i Z_0\\ne0$ covering its complement. The\nsupported Čech fraction maps to just that fraction\non the full intersection, up to the ordering sign.\nThe coordinates $Z_0,Z_i-c_i Z_0$ form another\nhomogeneous basis. The top Laurent class is\nnonzero in this basis by F3. The trace is an\nisomorphism there in top degree and terms\ninvolving $dc_i$ vanish against the base volume.\nThe calculation may also be done after taking\nthe residue on a fibre. Étale base change here\ncommutes with the chart and Spencer calculations\nby flatness and the unique lifts of derivatives.",
+      "uses": [
+        "KLVProjectiveDual",
+        "KLVNormalTransfer",
+        "KLVTransferComposition",
+        "KLVSpencer",
+        "KLVGradedTransport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Dualization using (K38) and O2 gives a nonzero map\nin the other direction over this open, extending\nover $V$ as a map into the complex. Their composite\nis nonzero. In fact on the finite étale open the\npush, in left convention, is a finite permutation\nconnection. Trivialize it on a connected finite\nétale refinement by ordering the sheets and taking\none connected component. This component is a\ntorsor for the permutations preserving it, since\nthe full permutation group is simply transitive\non each ordering fibre and components are disjoint.\nThe permutations act transitively on the original\nsheets by connectedness of the inverse image of\nthe open in $W$. Maps of the trivial connections\nhave constant entries, so the only maps to and\nfrom the trivial summand are multiples of summation\nand diagonal inclusion by descent. Their nonzero\nmultiples compose nontrivially in characteristic\nzero. Finally the endomorphisms of $\\omega_V$ in\ndegree zero are constant scalars by (K30) and\nconnectedness. Dividing by the composite gives\nthe claimed retract on all of $V$. This argument\ndoes not require a choice of sign for the trace.",
+      "uses": [
+        "KLVProjectiveDual",
+        "KLVNormalTransfer",
+        "KLVTransferComposition",
+        "KLVSpencer",
+        "KLVGradedTransport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
