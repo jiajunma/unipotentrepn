@@ -67,3 +67,7 @@ finite subgroup one may take $q$ to be an equivariant retraction by
 averaging. The identification of the particular projection supplied
 by the integral cell and the kernel on the lower cells still requires
 the comparisons of L9 and L10.
+
+The [tensor comparison](tensor-image.md) supplies an equivariant
+retraction for finite groups and identifies both actions on the
+extended matrix space.

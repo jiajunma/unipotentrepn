@@ -1,0 +1,107 @@
+\chapter{Common weights for a compact projection}
+\label{chap:uf_simultaneous}
+
+This step keeps a real mass and a vector in the same closed convex hull. Unless
+otherwise indicated $V$ is real normed and $p:V\to\mathbb R$ is continuous,
+subadditive and homogeneous for nonnegative real scalars.
+
+\begin{definition}[The residual set and the simultaneous mean]
+  \label{def:umean_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.compactResidual, BMSZ.Theory.Paper.JAMS.compactMean}
+  \leanok
+  Put $D(p,u,C,E)=\{(d,z):p(z-du)\le dC+E\}$. Given weights $t_k$ and vectors $x_k$,
+  a simultaneous mean at mass $c$ with value $y$ means that $(c,cy)$ lies in the
+  closed real convex hull of the pairs $(t_k,t_kx_k)$.
+\end{definition}
+
+\begin{lemma}[A common residual inequality]
+  \label{thm:umean_pass}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_residual_closed, BMSZ.Theory.Paper.JAMS.compact_residual_split, BMSZ.Theory.Paper.JAMS.compact_residual_scalar}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_residual_convex, BMSZ.Theory.Paper.JAMS.compact_residual_limit}
+  \leanok
+  \uses{def:umean_pair}
+  The set $D$ is closed and convex. If it contains all pairs $(t_k,t_k x_k)$ then
+  every simultaneous mean satisfies $p(cy-cu)\le cC+E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Continuity gives closedness. For two pairs the residual of a convex combination is
+  the same combination of residuals. Apply subadditivity and homogeneity, then
+  combine the two bounds using that the coefficients sum to one. The convex hull and
+  then its closure stay in $D$.
+\end{proof}
+
+\begin{lemma}[The test and norm bounds]
+  \label{thm:umean_test}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_mean_test, BMSZ.Theory.Paper.JAMS.compact_mean_norm_smul, BMSZ.Theory.Paper.JAMS.compact_mean_norm}
+  \leanok
+  \uses{thm:umean_pass}
+  Assume $c>0$ and $t_k\ge0$. If $p(x_k)\le p(w)$, a simultaneous mean has $p(y)\le
+  p(w)$. If $\|x_k\|\le\|w\|$, it has $\|y\|\le\|w\|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the common inequality with $u=0$, $C=p(w)$ and $E=0$. Homogeneity gives the
+  required hypotheses at nonnegative weights. Cancel $c$. Apply this also to the
+  norm using $\|t v\|=t\|v\|$ for nonnegative $t$.
+\end{proof}
+
+\begin{theorem}[Controlling the approximation error]
+  \label{thm:umean_error}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_mean_near, BMSZ.Theory.Paper.JAMS.compact_mean_far, BMSZ.Theory.Paper.JAMS.compact_mean_mass}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_mean_error}
+  \leanok
+  \uses{thm:umean_pass}
+  Assume $c>0$, $t_k\ge0$ and $\|x_k\|\le\|w\|$. Suppose $\|x_k-w\|\le\|w\|/4$ on
+  $O$ and $t_k\le e$ off $O$, with $0\le8e\le c$. A simultaneous mean then satisfies
+  $\|y-w\|\le\|w\|/2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On $O$ the norm of the residual is at most $t_k\|w\|/4$. Elsewhere it is at most
+  $2e\|w\|$ by the triangle inequality. The sum of these bounds works everywhere.
+  Apply the common inequality to the norm to get $c\|y-w\|\le c\|w\|/4+2e\|w\|\le
+  c\|w\|/2$. Cancel only $c$, so this also works at $w=0$.
+\end{proof}
+
+\begin{theorem}[A single finite-dimensional image]
+  \label{thm:umean_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_mean_image, BMSZ.Theory.Paper.JAMS.compact_type_evaluation, BMSZ.Theory.Paper.JAMS.compact_type_real}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_type_fixed_image, BMSZ.Theory.Paper.JAMS.compact_mean_finite_types}
+  \leanok
+  \uses{thm:umean_test,thm:umean_error}
+  Let $j:W\to V$ be a real linear isometry. Suppose every $z$ on the cone $L(z)\le
+  R\|z\|$ has a simultaneous mean $Bz$ satisfying the orbit bounds above with
+  $w=jz$. A common finite-dimensional real space containing all $Bz$ gives the
+  fixed-image criterion. For a complex Hilbert space and a compact action with
+  finite types it suffices to have $c Bz=A_z v$ for every $z$, with $v$ fixed in one
+  finite-dimensional complex representation and $A_z$ equivariant and complex
+  linear.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two preceding bounds give $\|Bz-jz\|\le\|z\|/2$ and $p(Bz)\le p(jz)$. Finite
+  types gives one finite-dimensional complex subspace containing every evaluation
+  $A_z v$. Since $c$ is nonzero it also contains $Bz$. Its restriction of scalars is
+  finite-dimensional over the reals by transitivity.
+\end{proof}
+
+\begin{theorem}[The weighted test along the compact action]
+  \label{thm:umean_action}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_test_nonnegative_smul, BMSZ.Theory.Paper.JAMS.compact_test_on_compact, BMSZ.Theory.Paper.JAMS.compact_mean_unitary}
+  \leanok
+  \uses{thm:umean_finite}
+  Use a given unitary action $U$ and the weighted compact test with a contractive
+  operator, symmetric submultiplicative height at least one, nonnegative exponent
+  and height one on the compact subgroup. Assume finite types for the restricted
+  action. Under the simultaneous mean, concentration, small translation and
+  evaluation hypotheses just stated with $x_k=U(k)jz$, the fixed-image criterion
+  holds for that test.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The test is homogeneous also at zero. The weighted translation inequality at
+  height one gives the test bound, and unitarity gives the norm bound. The test is
+  continuous and subadditive. Apply the finite-dimensional image assertion to the
+  given evaluations and common weights.
+\end{proof}

@@ -334,7 +334,8 @@ induction step from a multiplicity-one occurrence on restriction.
 It also identifies the actual subrepresentation realizing the
 conclusion. The [matrix calculation](matrix-image.md) identifies
 the action matrices on this generated simple constituent and
-their restrictions along the copy of the input type.
+their restrictions along the copy of the input type. The [tensor comparison](tensor-image.md)
+keeps both actions, including the inverse in the right action.
 
 Let $a(\sigma)$ denote the first symmetric degree as in (3.14).
 The fixed complement of the integral coroot space contributes

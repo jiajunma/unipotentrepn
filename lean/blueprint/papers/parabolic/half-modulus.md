@@ -40,3 +40,6 @@ These arguments retain the lift, modulus and orbit derivatives as
 actual limit hypotheses. Identifying $\lambda$ with the adjoint
 trace, providing the local curves and computing the weak cycle
 remain separate.
+
+When the modulus is an absolute determinant the
+[trace calculation](modulus-trace.md) supplies its derivative at one.

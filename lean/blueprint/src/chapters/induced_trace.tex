@@ -1,0 +1,64 @@
+\chapter{The trace on the real nilradical}
+\label{chap:induced_trace}
+
+Consider a real matrix curve $M(t)$ on a finite index set with $M(0)=1$. Assume the
+derivatives of the entries at zero exist and form the matrix $A$. Use the complex
+scalar inclusion for the section calculation.
+
+\begin{lemma}[Determinant and trace after extending scalars]
+  \label{thm:itrace_matrix}
+  \lean{BMSZ.Theory.LeviExtension.section_matrix_one, BMSZ.Theory.LeviExtension.section_matrix_trace, BMSZ.Theory.LeviExtension.section_matrix_det}
+  \lean{BMSZ.Theory.LeviExtension.section_det_one}
+  \leanok
+  The complex embedding of the matrix at zero is the identity. It carries
+  determinant and trace to the embedded determinant and trace. In particular the
+  complex determinant starts at one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The matrix ring map preserves one and determinant. Apply the scalar map to the sum
+  of diagonal entries to compare traces. Evaluate the determinant at the identity.
+\end{proof}
+
+\begin{theorem}[Derivative of the absolute determinant]
+  \label{thm:itrace_diff}
+  \lean{BMSZ.Theory.LeviExtension.section_matrix_derivative, BMSZ.Theory.LeviExtension.section_det_positive, BMSZ.Theory.LeviExtension.section_complex_jet}
+  \lean{BMSZ.Theory.LeviExtension.section_det_jet, BMSZ.Theory.LeviExtension.section_abs_det_jet}
+  \leanok
+  \uses{thm:itrace_matrix}
+  The embedded determinant has derivative $\operatorname{tr} A$ at zero. The section
+  difference quotient with base one has limit $\operatorname{tr} A$ for both the
+  embedded determinant and the embedded absolute determinant.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each embedded entry has the embedded derivative. Apply the Jacobi calculation at
+  the identity to these complex entries and use the preceding comparisons. The
+  derivative gives the limit on the punctured neighbourhood with the real inverse
+  parameter acting on the complex difference. This action agrees with multiplication
+  by the embedded inverse. Continuity and the value one at zero make the real
+  determinant positive near zero. Use eventual equality there. The empty matrix has
+  determinant one and trace zero.
+\end{proof}
+
+\begin{theorem}[Half trace and scalar twist in the inverted section]
+  \label{thm:itrace_section}
+  \lean{BMSZ.Theory.LeviExtension.section_trace_jet, BMSZ.Theory.LeviExtension.invertedValue_half_trace, BMSZ.Theory.LeviExtension.invertedValue_twist_trace}
+  \leanok
+  \uses{thm:itrace_diff}
+  In the factored evaluation formula suppose the given parabolic modulus agrees with
+  $|\det M(t)|$ on a punctured neighbourhood. Keep the given section realization,
+  Levi law, local factorization, continuity and orbit and compact derivatives. For
+  base value $v$ and unnormalized Levi derivative $w$ the normalized term is
+  $w+(\operatorname{tr} A/2)v$. When the unnormalized curve is instead a scalar
+  twist of a curve with derivative $w$, with scalar base one and derivative
+  $\gamma$, the term is $w+\gamma v+(\operatorname{tr} A/2)v$. Add the compact
+  derivative in either case.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Replace the absolute determinant by the modulus in the preceding limit. Apply the
+  half-modulus rule for the normalized evaluation. In the twisted case apply the
+  scalar product rule to the coefficient first, then substitute the new derivative
+  into the same half-modulus rule.
+\end{proof}

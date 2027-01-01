@@ -1,0 +1,76 @@
+\chapter{Matrices on the generated constituent}
+\label{chap:j_matrix_image}
+
+Let $G,H$ be groups. Write $S$ for a complex representation of $G$ on a finite-
+dimensional space $Z$. Use complex vector spaces $U,V$ and linear maps $a:U\to Z$
+and $q:V\to U$. The following image assertion uses no choice of a cell basis.
+
+\begin{theorem}[The full endomorphism algebra]
+  \label{thm:jmat_all}
+  \lean{BMSZ.Counting.JInduction.action_matrix_surjective, BMSZ.Counting.JInduction.action_matrix_in_span}
+  \leanok
+  If $S$ is simple then the image of $\mathbb C[G]$ is $\operatorname{End}_{\mathbb
+  C}(Z)$. For every endomorphism $X$, the map $Xa$ is in the span of the $S(g)a$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On the associated simple group algebra module apply the density theorem over the
+  algebraically closed field to a finite basis. The linear operators commuting with
+  the scalar commutant are all endomorphisms. For the second assertion use induction
+  on the resulting linear combinations of group operators. Group elements give
+  generators, and composition with $a$ preserves addition and scalar multiplication.
+\end{proof}
+
+\begin{theorem}[Restriction of the action matrices]
+  \label{thm:jmat_orbit}
+  \lean{BMSZ.Counting.JInduction.linear_extension_to_matrix, BMSZ.Counting.JInduction.action_matrix_restriction, BMSZ.Counting.JInduction.action_matrix_orbit_span}
+  \leanok
+  \uses{thm:jmat_all}
+  If $a$ is injective, any $T:U\to Z$ extends to $X:Z\to Z$ with $Xa=T$. If $S$ is
+  simple, such an $X$ comes from the group algebra and the translates of $a$ span
+  $\operatorname{Hom}_{\mathbb C}(U,Z)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take a linear left inverse $b$ of $a$ and set $X=Tb$. Then $Xa=T$. Use the
+  preceding surjectivity and the assertion about the span. This includes $U=0$.
+\end{proof}
+
+\begin{theorem}[Extension by a projection]
+  \label{thm:jmat_kernel}
+  \lean{BMSZ.Counting.JInduction.matrix_projector_residual, BMSZ.Counting.JInduction.matrix_composite_kernel, BMSZ.Counting.JInduction.matrix_kernel_factor}
+  \lean{BMSZ.Counting.JInduction.matrix_extension_injective, BMSZ.Counting.JInduction.action_matrix_extended}
+  \leanok
+  \uses{thm:jmat_orbit}
+  If $qf=1_U$, precomposition with $q$ is injective. It has image the maps killing
+  $\ker q$. Hence for simple $S$ and injective $a$, the maps $S(r)aq$ with
+  $r\in\mathbb C[G]$ are precisely the maps $L:V\to Z$ killing $\ker q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compose with $f$ to detect equality. A composite through $q$ kills $\ker q$.
+  Conversely, $x-f(qx)$ belongs to that kernel, so $L=Lf q$. Apply the preceding
+  extension to $T=Lf$.
+\end{proof}
+
+\begin{theorem}[The actual generated representation]
+  \label{thm:jmat_given}
+  \lean{BMSZ.Counting.JInduction.generated_matrix_injective, BMSZ.Counting.JInduction.generated_matrix_image, BMSZ.Counting.JInduction.generated_matrix_span}
+  \lean{BMSZ.Counting.JInduction.generated_matrix_transfer}
+  \leanok
+  \uses{thm:jmat_orbit,thm:jmat_kernel}
+  Let $\varphi:H\to G$ with $G$ finite. Take finite-dimensional complex
+  representations $A$ of $H$ on $U$ and $P$ of $G$ on $V$, with $A$ simple. Suppose
+  the space of maps from $A$ into the restriction of $P$ has dimension one. For a
+  nonzero such map $f$ take $S$ to be the subrepresentation it generates and $a$ its
+  restriction of codomain. Then $a$ is injective, the translates of $a$ span all
+  maps from $U$ into this actual subspace and any $q$ with $qf=1_U$ gives precisely
+  the extended image just described.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The nonzero map from the simple source is injective. Passing to the generated
+  subspace preserves this property. Multiplicity one makes the generated
+  representation simple by the generated span theorem. Apply the preceding two
+  results to this $S$ and $a$.
+\end{proof}

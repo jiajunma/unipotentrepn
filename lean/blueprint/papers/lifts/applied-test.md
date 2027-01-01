@@ -25,3 +25,6 @@ single approximation at radius one suffices, giving exponent zero.
 The approximation at each radius remains to be constructed from
 the full compact action. These implications are conditional on that
 input and the given unitary realization.
+
+The [simultaneous estimates](simultaneous.md) reduce the common
+finite image to a joint approximation and evaluations of compact intertwiners.
