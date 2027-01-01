@@ -438,6 +438,8 @@ For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective
 
 [Frames and integral lines](klv/frames.md) derive the stabilizer action, descent and the [bar-compatible operator](../../../sheaf/dag/nodes/KLVIntegralOperator.json) for [#758](https://github.com/jiajunma/unipotentrepn/issues/758). The [dimension formula](../../../sheaf/dag/nodes/KLVOrbitDimension.json) uses the involution of the marked roots.
 
+[Nonintegral changes](klv/nonintegral.md) compute [the determinant correspondence](../../../sheaf/dag/nodes/KLVNonintegralOperator.json) on the primed symbols for [#758](https://github.com/jiajunma/unipotentrepn/issues/758), including the two rotation periods and the action of an inverting component.
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

@@ -1,0 +1,72 @@
+{
+  "id": "KLVNonintegralOperator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/nonintegral.md §S4",
+  "statement": "The two-period case gives the paired matrix (K22), with the same paper labels and extending rule at the new system. With S1–S3 this gives invertible bar-compatible changes for all nonintegral lines of §6.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "KLVOrdinaryChange",
+    "KLVDeterminantImage",
+    "KLVRotationPeriod",
+    "KLVFrameLabels",
+    "KLVIntegralOperator",
+    "KLVGradedTransport",
+    "KLVNormalizedBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/nonintegral.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/nonintegral.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In the paired case of S2 use $l',h'$ for the symbols\nwith the same paper labels in $R'$. The endpoint is\nnow on the opposite line, and these two labels are\nagain paired. The matrix is\n$$\n T_\\alpha l=h'-v^{-1}l',\\qquad\n T_\\alpha h=(1-v^{-2})l'+v^{-1}h'.                              \\tag{K22}\n$$\nHere is the complete calculation. At an endpoint input\nthe first line is fixed, and gives one point for each\noutput except that same line. This gives the first\ncolumn. For an open input assume the system extends\nover $w=0$. At output $u=0$ the determinant fixes the\nnonzero coordinate $u$ of the input, and the varying\n$w\\ne0$ has trivial multiplier. This gives\n$(-v)^{-2}(v^2-1)$. At output $w=0$ the varying\ncoordinate has nontrivial multiplier, giving zero.\nAt an open output the affine line is punctured twice\nas in S3, but now one puncture has trivial multiplier.\nFilling that puncture gives a punctured line with\nnontrivial monodromy and zero compact cohomology.\nThus the sole contribution is from the filled point\nin compact degree one, weight zero. It gives\n$(-v)^{-1}(-1)=v^{-1}$. Interchanging $u,w$ proves\nthe other case.",
+      "uses": [
+        "KLVOrdinaryChange",
+        "KLVDeterminantImage",
+        "KLVRotationPeriod",
+        "KLVFrameLabels",
+        "KLVIntegralOperator",
+        "KLVGradedTransport",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the opposite endpoint the common Cartan character\nbefore the shift is unchanged by the determinant\nidentification, as in S3. The shift subtracts\n$\\xi\\alpha$, exactly the change of $\\delta_R$ at a\nnoncompact imaginary root, and $p_y$ is unchanged.\nOn the open orbit $a_\\alpha=1$ so there is no exchange\nsign and the original character at the opposite real\nchoice is unchanged. In the terms joining the two\norbits the common $T_+=T$ centralizes the triple, so\nthe comparison is by the same restriction, with\nthe partial torus value fixed. In the original eigenbasis with the\nold endpoint $w=0$, the old differential on $D$ is\n$\\tau$, and the new one on the **same** $D$ is\n$\\tau-2$ by subtracting the physical root. They\ngive the same value at angle $\\pi$. Thus (K21)\nagain pairs the new open character with precisely\nthe opposite endpoint. This verifies the characters\nin both columns. In particular the two matrices for\nthe consecutive reverse changes are inverse by\nmultiplication. Together with S1–S3 this proves the\nbar-compatible change for all nonintegral roots in\nthe ten rows.",
+      "uses": [
+        "KLVOrdinaryChange",
+        "KLVDeterminantImage",
+        "KLVRotationPeriod",
+        "KLVFrameLabels",
+        "KLVIntegralOperator",
+        "KLVGradedTransport",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

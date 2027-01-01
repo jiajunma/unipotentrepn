@@ -1,0 +1,85 @@
+{
+  "id": "KLVOrdinaryChange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/nonintegral.md §S3",
+  "statement": "In the complex and ordinary real nonintegral cases the determinant calculation sends each symbol to the symbol with the same paper label for the opposite marking of the line. In the real case the compact degree-one exchange sign cancels the change of twist.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "KLVDeterminantImage",
+    "KLVRotationPeriod",
+    "KLVFrameLabels",
+    "KLVGradedTransport",
+    "KLVIntegralOperator",
+    "KLVCompactWeights",
+    "KLVHarmonic"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/nonintegral.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/nonintegral.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $T_\\alpha$ denote the map from the first symbol space\nto the second furnished by S1. In the complex case the\ntwo fibre positions are interchanged, with the **same**\npaper label. In the real case of period $2\\pi$ the\nopen position goes to the open position, also with\nthe same label. All these coefficients are one.\n\nIndeed in the complex case a point contributes to an\nopposite open position by a point, and the open position\ncontributes to the opposite point by an affine line.\nThe factors in S1 give one in both cases. The only\nother possible contribution is from the open position\nto the open position. The input affine chart loses\none point, and the determinant condition makes the\nscalar have a simple pole at that point in a regular\nframe along the chart. The system on the affine chart\nin that frame is constant, so the punctured chart\nhas a nontrivial multiplier and gives zero by R5.\nFor the nonzero terms use representatives with the\nopposite marked lines and the common Cartan. At the\nfixed first line the two right torus coordinates are\nrelated by $s$ as in S1. Before the last integral\nshift the outgoing character on this Cartan is the\nsame $\\sigma$. The affine top class gives no sign.\nThe shift by $\\alpha$ at the opposite line subtracts\n$\\xi\\alpha$ on the original Cartan. This is exactly\n(K12). The imaginary terms stay fixed and $p_y$\nloses the restriction of $\\xi\\alpha$ when a positive\npair is broken, or gains that of $-\\xi\\alpha$ when\na pair is formed.",
+      "uses": [
+        "KLVDeterminantImage",
+        "KLVRotationPeriod",
+        "KLVFrameLabels",
+        "KLVGradedTransport",
+        "KLVIntegralOperator",
+        "KLVCompactWeights",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a real input of the ordinary period there are no\nendpoints with a label. At an open output the determinant\ncondition gives an affine line punctured at the two\neigenlines. The multipliers there are those of (K20)\nwith neither trivial, and the multiplier at infinity\nis $-1$. Its only compact cohomology is one-dimensional\nin degree one and weight one. In fact degree zero\nvanishes by noncompactness, degree two by orientation\nand absence of invariants. The compact Euler number is\n$-1$ by cutting the thrice punctured sphere into cells,\nsince on each cell a local system is constant. For the\nweight take the finite cyclic cover of the punctured line\nkilling the multipliers. It is algebraic, obtained by\nextracting a common root of a product of powers of the\ntwo linear coordinates. Complete it at each missing\npoint. Locally extracting a root of the unit gives\nbranches with parameter the requisite root of the\nuniformizer, by dividing both exponents by their gcd.\nThis is a smooth projective curve, equivalently the\nnormalization of the projective closure. Finiteness\nof this normalization also follows by bounding the\nintegral elements in the dual of a free basis of\nintegral elements under the nondegenerate field trace\non each affine coordinate line. The selected character\ndoes not occur in the functions on the added points\nsince it is nontrivial on every inertia group. H5 and\nH1 now give weight one. With S1 the total contribution\nis one. The graded transport used here and below is\n(K8). On a punctured-line piece one can lift the\nratio of the two coordinates by a root to the rotation\ntorus and the remaining scalar by another root to the\nright torus. These are finite étale power covers there.\nOn the affine unipotent pieces the lift uses the\ntranslation and the same scalar rule.",
+      "uses": [
+        "KLVDeterminantImage",
+        "KLVRotationPeriod",
+        "KLVFrameLabels",
+        "KLVGradedTransport",
+        "KLVIntegralOperator",
+        "KLVCompactWeights",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It remains to compute the character for an element\nexchanging the eigenlines. Take the output at the\nopposite real choice $m y$ and the input at $y$.\nAn element of the open compact Cartan fixes this\nopposite pair of lines. Use its compensating frame\ncoordinates as in S1. On the affine test the input\nline $y$ is fixed. An element of $T_+$ acts on the\ntest by the identity and on the coefficient by its\nvalue at this line. An exchanging element acts by an\ninvolution on the affine test with this unique fixed\npoint and exchanges the two punctures. Its action\non compact degree one is **minus** its value on the\nfixed fibre. To prove the sign divide by that scalar.\nThe square acts trivially since it acts trivially at\none point on the connected rank-one system. On the\nfree part the two eigensystems of the two-sheet push\nto the quotient have equal rank and hence equal compact\nEuler number by a cell decomposition. The fixed point\ncontributes one to the alternating trace. Only degree\none occurs, proving the sign. Therefore before the\nlast shift the character read on the original physical\nCartan is $\\sigma\\otimes a_\\alpha$. The shift subtracts\n$\\xi\\alpha$ and cancels exactly this sign. Formula\n(K12) is unchanged because a real root contributes\nto neither imaginary correction nor determinant.\nThis proves the claim without dropping an inverting\ncomponent.",
+      "uses": [
+        "KLVDeterminantImage",
+        "KLVRotationPeriod",
+        "KLVFrameLabels",
+        "KLVGradedTransport",
+        "KLVIntegralOperator",
+        "KLVCompactWeights",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

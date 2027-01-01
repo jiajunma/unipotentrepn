@@ -1,0 +1,93 @@
+{
+  "id": "KLVDeterminantImage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/nonintegral.md §S1",
+  "statement": "At a nonintegral simple root, the two-column correspondence (K19) has clean extension over parallel lines. On a middle extension it gives a conjugate self-dual split object and its bar-fixed graded character by compact fibre tests.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "KLVPartialFibre",
+    "KLVFrameLabels",
+    "KLVIntegralOperator",
+    "KLVHeart",
+    "KLVDualCochains",
+    "KLVGradedTests",
+    "KLVStrictStalk",
+    "KLVDecomposition",
+    "KLVNormalizedBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/nonintegral.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/nonintegral.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Suppose $\\tau=\\langle q+\\rho_R,\\alpha^\\vee\\rangle$ is\nnonintegral. Write $s=s_\\alpha$. In (K13) form\n$$\n W=\\{(x,x')\\in X\\times_Z X:\\det(x,x')=1\\},\\qquad\n                      p_1,p_2:W\\to X .\n$$\nBoth maps are smooth affine-line bundles. For example the\nsolutions for $x'$ differ by a multiple of $x$, with\nalgebraic sections when one coordinate is nonzero. Right\nmultiplication by $a$ on the first frame is accompanied by\nright multiplication by $s(a)$ on the second. Indeed at a\nfirst frame $gN$ the second frames are\n$g\\exp(z e_\\alpha)\\dot s N$ with the opposite representative\nchosen to give determinant one. Commuting $a$ past the\nroot element rescales $z$ and commuting it past $\\dot s$\ngives $s(a)$. Thus in old torus coordinates the new twist\nis $s t$ modulo integral characters. Specifically\n$t'=q+\\rho_{R'}=t-\\alpha$ in the fixed abstract coordinates,\nso the twist in old frame coordinates is\n$s t'=s t+\\alpha$. Use this last integral shift in (K11).\nThe same argument identifies the required kernel and deck\nvalues on the two sides, since $s$ fixes central elements\nand the extra shift is a root of the matrix group.",
+      "uses": [
+        "KLVPartialFibre",
+        "KLVFrameLabels",
+        "KLVIntegralOperator",
+        "KLVHeart",
+        "KLVDualCochains",
+        "KLVGradedTests",
+        "KLVStrictStalk",
+        "KLVDecomposition",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a middle extension $B$ on $X$ take\n$$\n                         p_{2!}p_1^*B[1].                         \\tag{K19}\n$$\nCompactify $W$ over $x'$ by all first lines in $V$. The\nmissing section consists of the line of $x'$ itself.\nThe extension of $p_1^*B[1]$ there has zero stalk and\ncostalk, and is a middle extension. To check this even\nover a singularity of $B$, trivialize $V$ locally over $Z$.\nUse as independent coordinates the first line with a\nregular nonzero section $w$, the nonzero coordinate of the\nsecond frame along $w$, and $z=\\det(w,x')$. Shrink near\nthe missing section and complete $w$ by a volume mate.\nThen $x=w/z$ off that section. Along the scaling variable\nthe linearization of $B$ identifies this pullback with\nthe exterior product of its restriction at $w$ and the\nrank-one system in $z$ of multiplier $\\exp(-2\\pi i\\tau)$,\ntimes the constant system in the extra coordinate. This\nfollows first after the power cover by equivariance, then\nby descent with its scalar kernel action. The punctured\ndisc cochains are the two-term complex with differential\nmultiplier minus one, hence vanish. The same applies to\nthe dual. The external product calculation or product\nboxes of T1 now prove the two vanishings, and T4 gives\nthe assertion about the extension.",
+      "uses": [
+        "KLVPartialFibre",
+        "KLVFrameLabels",
+        "KLVIntegralOperator",
+        "KLVHeart",
+        "KLVDualCochains",
+        "KLVGradedTests",
+        "KLVStrictStalk",
+        "KLVDecomposition",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently (K19) is a projective image of that middle\nextension, and is isomorphic to its conjugate dual with\nits linearization. On the open correspondence the leading\nsystem is pulled from the finite algebraic cover of the\ninput orbit. Thus M3 and P8 apply on the compactification.\nIt follows as in R5 that (K19) splits with semisimple\nlayers and has bar-fixed character. Its graded stalk\ntests are computed by compact cohomology on the affine\nline. Indeed the term on the missing section is zero,\nso M2 on this partition gives the graded identification.\nOver each piece on the line we can use the input object\nwith its original grading by the smooth pullback rule.\nThis proves bar compatibility once the following tests\nare used linearly on the symbols $E$. As before, from\nan input piece of fibre-orbit dimension $i$ to an output\nof dimension $j$ multiply the ordinary graded compact\nEuler contribution by $(-v)^{j-i-1}$, with $i$ the\ndimension **before** deleting the line of $x'$.",
+      "uses": [
+        "KLVPartialFibre",
+        "KLVFrameLabels",
+        "KLVIntegralOperator",
+        "KLVHeart",
+        "KLVDualCochains",
+        "KLVGradedTests",
+        "KLVStrictStalk",
+        "KLVDecomposition",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "KLVRotationPeriod",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/nonintegral.md §S2",
+  "statement": "The two loops give (K20)–(K21). Nonintegral real lines with rotation period 2π have no labelled endpoint. The only other real case is the genuine metaplectic long root, with exactly one extending endpoint per open character.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "KLVPartialFibre",
+    "KLVPrimitiveFrame",
+    "KLVFrameLabels",
+    "CountingLemma66",
+    "CountingProposition613",
+    "CountingCartanPeriods",
+    "CasianCompactReplacement"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/nonintegral.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/nonintegral.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The nonintegral possibilities in §6 have\n$\\tau\\in\\mathbf Z+\\tfrac12$ by T2. A compact imaginary\nline cannot occur with a label. Indeed the compact\nrank-one action would give integral coroot differential,\nsince the compact rank-one algebra integrates from\n$\\mathrm{SU}(2)$ and the circle closes at $2\\pi$.\nHere one can use the symmetric power integration of R1\non a faithful representation of $J$, with the real\ncompact circle mapping into its compact form by\nexponentiation. The same period test excludes a\nnoncompact imaginary endpoint whenever its rotation\ncloses at $2\\pi$.",
+      "uses": [
+        "KLVPartialFibre",
+        "KLVPrimitiveFrame",
+        "KLVFrameLabels",
+        "CountingLemma66",
+        "CountingProposition613",
+        "CountingCartanPeriods",
+        "CasianCompactReplacement"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the sole exception to this last period\nin the given groups is the genuine metaplectic line\nof a real long root, including its two imaginary ends.\nIn the matrix groups closure follows in the elementary\nrank-one matrices since $\\exp(2\\pi k)$ acts as the\nidentity in every integral string of R1. The determinant\ncover in unitary type splits on this path since the\nrank-one group has determinant one. In the symplectic\ncase use the compact determinant description T3. At a\nnoncompact imaginary flag, the coroot circle maps into\nthe diagonal of $\\mathrm U(n)$ after compact conjugacy.\nThe two-coordinate coroots have even total winding and\nthe single-coordinate coroots have odd total winding.\nIndeed the compact torus acts by the choice of one line\nfrom each opposite pair on the defining unitary space.\nFor a coroot fixed by $\\theta$ the rotated compact\nsubtorus here can also be read directly from the\ntwo-dimensional strings. A two-coordinate coroot has\ntwo nonzero unit weights up to signs on this space, and\na long coroot has one. To see that the nonzero weights\nhave this count regardless of the split directions,\nthe symplectic space restricts on the compact group to\nthe defining unitary space plus its dual. The two lists\nof nonzero weights in the full space consist respectively\nof two opposite pairs and one opposite pair. This gives\nthe asserted parity. The real representatives are on\nthe same rotation circle by R3. For the exceptional\nline $a_\\alpha=1$ since the long root is twice the\naxis character and the split compact scalar is a sign.\nThus each endpoint is a separate orbit.",
+      "uses": [
+        "KLVPartialFibre",
+        "KLVPrimitiveFrame",
+        "KLVFrameLabels",
+        "CountingLemma66",
+        "CountingProposition613",
+        "CountingCartanPeriods",
+        "CasianCompactReplacement"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a real representative choose coordinates $(u,w)$\nin the volume plane in which the rotation has weights\n$1,-1$, and write $\\lambda_u,\\lambda_w$ for the multipliers\naround $u=0,w=0$ on the open system. On the plane\nwith both entries nonzero the pullback is a rank-one\nsystem with\n$$\n \\lambda_u\\lambda_w=\\exp(2\\pi i\\tau)=-1,\\qquad\n \\lambda_u/\\lambda_w=\\sigma(\\exp(2\\pi k)).\n                                                                    \\tag{K20}\n$$\nThese are the simultaneous scaling and rotation loops.\nMore precisely, rotating through $\\pi$ and compensating\nby the inverse scalar traces a negative loop in $w$\nand gives\n$$\n                  \\lambda_w^{-1}=\\sigma(r)e^{-i\\pi\\tau}.\n                                                                    \\tag{K21}\n$$\nFor the opposite compensation the positive loop in $u$\ngives $\\lambda_u=\\sigma(r)e^{i\\pi\\tau}$. Hence for\nperiod $2\\pi$ both multipliers are nontrivial. In the\nexceptional case $\\sigma(\\exp(2\\pi k))=-1$ and they\nare $1,-1$ in some order. There is a unique endpoint\nacross which the system extends. This uses the actual\nvalue $\\sigma(r)=i$ or $-i$. For example at $w=0$\nthe test is $\\sigma(r)=e^{i\\pi\\tau}$, precisely the\ncondition for extending to $T_+ C$ with differential\n$\\tau$ on this circle. The two values are interchanged\nat the other endpoint. Conversely an endpoint system\nextends along the affine complement of the other\nendpoint with a unique open character by the same\nintersection test and $T_+=T$. The extension has\nfinite monodromy and is equivariant, by extending\nover the trivial puncture or using this character.\nThis pairs each such open label $h$ with an endpoint\nlabel $l$.",
+      "uses": [
+        "KLVPartialFibre",
+        "KLVPrimitiveFrame",
+        "KLVFrameLabels",
+        "CountingLemma66",
+        "CountingProposition613",
+        "CountingCartanPeriods",
+        "CasianCompactReplacement"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
