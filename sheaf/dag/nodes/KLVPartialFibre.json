@@ -1,0 +1,98 @@
+{
+  "id": "KLVPartialFibre",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/frames.md §R3",
+  "statement": "Each partial frame has the volume two-plane model (K13). The projective fibre has a transitive, Borel or torus action up to components, with exactly the Cartans, rotation, intersection and exchange described in R3.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "KLVPrimitiveFrame",
+    "KLVFrameLabels",
+    "CasianF2",
+    "CasianF3",
+    "CasianF4",
+    "CasianCompactReplacement",
+    "CasianB1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/frames.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $\\alpha$ be simple for $R$, $P$ the corresponding minimal\nenlargement of the Borel and $U$ its unipotent radical. Write\n$Z=\\widehat G/(U\\cdot\\mathrm{SL}_2)$ for the frame space of\nthe partial flag. Its torus is $A/\\alpha^\\vee(\\mathbf C^\\times)$.\nThere are maps\n$$\n X\\xrightarrow{b}X_\\alpha=\\mathbf P(V)\\xrightarrow{\\pi} Z,\\qquad\n                 X=V\\setminus 0,                                \\tag{K13}\n$$\nwhere $V$ is a two-plane bundle with volume over $Z$.\nIndeed the fibre group over $Z$ modulo $U$ is the rank-one\ngroup of R1, and its quotient by its positive unipotent\nsubgroup is the first nonzero column. The transition maps\nact by determinant-one matrices. To construct the charts,\nmultiply the negative root groups outside the Levi,\nthen use a lift of the quotient torus. The first factors\nare the open cell of the partial flag. This follows also\nby projecting the chart of F2, putting the negative simple\nletter last by normality of the opposite radical. Its\nsaturation is open by the local sections of the flag map,\nor by the double coset test with the opposite parabolic.\nThe inverse on this open cell is obtained from the graph\nof the parabolic as in F2, using a grading element with\nexactly this Levi as zero space. A lift of the quotient\ntorus exists since the coroot is primitive. Translate the\ncharts to cover the base. This constructs $Z$ as a torus\ntorsor over a projective partial flag variety, and the\nmaps of (K13) algebraically. For projectivity one may take\nthe image of $Y$ in the Grassmannian of parabolic\nsubalgebras. Its stabilizer is $P$ by the root and double\ncoset test, and the preceding charts identify the image.\nThe scaling on $V$ is right multiplication by the coroot.",
+      "uses": [
+        "KLVPrimitiveFrame",
+        "KLVFrameLabels",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4",
+        "CasianCompactReplacement",
+        "CasianB1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We describe the fibre orbits over a fixed partial flag.\nThe variable torus of $Z$ does not affect the following\nprojective action since one can compensate a torus\ndisplacement by a $d$-th root. Choose a stable Cartan\nat $y$ by F3 and use physical roots for this computation.\nThe Lie algebra of the partial stabilizer acts through\nthe fixed letters of $\\mathfrak k$ lying in $\\mathfrak p$.\nA root pair contributes its fixed diagonal just when both\nletters lie in the parabolic. In the rank-one quotient\nonly the two simple letters and the Cartan can contribute.",
+      "uses": [
+        "KLVPrimitiveFrame",
+        "KLVFrameLabels",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4",
+        "CasianCompactReplacement",
+        "CasianB1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* If $\\alpha$ is compact imaginary the image is the\n  whole projective rank-one group. If it is noncompact\n  imaginary the connected image is the diagonal torus.\n* If $\\alpha$ is complex, its restriction to the compact\n  Lie Cartan is nonzero, since otherwise it would be real.\n  Exactly one of $\\theta\\alpha,-\\theta\\alpha$ is positive.\n  The image is an upper Borel for $\\theta\\alpha>0$ and\n  a lower Borel for $\\theta\\alpha<0$. The normalizer\n  preserves its unique fixed line. Thus there is one\n  point $l$ and its affine complement $h$. The former\n  is at the positive choice $\\theta\\alpha>0$. Opposite\n  lines of the marked Cartan give representatives of\n  both and their compact Cartan is the same.\n* At a real root use W2. The connected image is the\n  torus with generator $D$. The real flag lies in the\n  punctured line between its two eigenlines, and these\n  eigenlines are the noncompact imaginary flags of W2.\n  Conversely in the noncompact imaginary case the\n  punctured line gives the real choice. To see the\n  latter assertion directly, take compact coroot $D$\n  and opposite noncompact letters $X,Y$ normalized by\n  real conjugation $\\bar X=Y$ and $[X,Y]=D$ with\n  $\\bar D=-D$. The sign follows from positivity of\n  the Cartan form on the noncompact part, by pairing\n  the bracket with $D$. The real split generator\n  $-X-Y$ and the compact generator $iD$ give exactly\n  the two bases of W2.",
+      "uses": [
+        "KLVPrimitiveFrame",
+        "KLVFrameLabels",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4",
+        "CasianCompactReplacement",
+        "CasianB1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the last case at the real representative set\n$$\n  a_\\alpha=\\alpha|_T,\\quad T_+=\\ker a_\\alpha,\\quad\n  C=\\exp(\\mathbf R k),\\quad m=\\exp(\\pi k/2),\\quad r=m^2,\n$$\nwith the lifts specified by the Lie algebra paths.\nFor an endpoint the compact Cartan is $T_+ C$ and\n$T_+\\cap C=\\langle r\\rangle$. Indeed the circle is\ntransitive on the open projective orbit after\ncomplexification. Every partial stabilizer element is\nthen a product of an element of that torus and an\nelement stabilizing the real flag. The latter group\nis given by F4. Its connected unipotent radical has\ntrivial image in the normalizer of a torus. Its Cartan\nacts in the rank-one plane projectively by the sign\n$a_\\alpha$. The elements with value $-1$ exchange\nthe two eigenlines and the others centralize the\nrank-one group. The circle fixes the real line\nprojectively exactly at multiples of $\\pi$ by the\ntwo-dimensional calculation, and these elements\ncentralize the original Cartan. These facts prove the\nassertions, using the compact parts in the commuting\ntorus products. More explicitly, for the endpoint\nstabilizer one can first remove the unipotent part\nby projection to the common Levi. An element in the\nkernel belongs to $U$, and those fixing the endpoint\nCartan among these are trivial by root weights. The\nlift of the compact product is therefore the full\ncompact centralizer, with the stated intersection.\nIn the lifted groups the same argument retains every\ncentral kernel element. In the complex case the\npartial group is already the point stabilizer. Its\nunipotent radical supplies the translations, so the\ncommon Cartan accounts for all component comparisons.",
+      "uses": [
+        "KLVPrimitiveFrame",
+        "KLVFrameLabels",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4",
+        "CasianCompactReplacement",
+        "CasianB1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

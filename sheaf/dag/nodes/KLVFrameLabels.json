@@ -1,0 +1,78 @@
+{
+  "id": "KLVFrameLabels",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/frames.md §R2",
+  "statement": "The characters (K11) of the prescribed sector are all the simple equivariant systems over the marked flags. Formula (K12) identifies them with the full v4 labels for any choice of R, with unchanged graded tests on simultaneous translation.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "KLVPrimitiveFrame",
+    "CountingLemma66",
+    "CountingProposition613",
+    "CountingFlagLabels",
+    "CasianF1",
+    "CasianF4",
+    "KLVGradedTransport",
+    "KLVNormalizedBasis",
+    "CountingAnalyticTensors"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/frames.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Fix $q$ in the marked coset, $t=q+\\rho_R$ and a positive\ninteger $d$ with $dt$ a character of $A$. One can use the\nsame even multiple throughout by the coordinate residue\ncalculation T2. Act on $X$ by\n$$\n     (j,a)x=j x a^{-d},\\qquad (j,a)\\in\\widehat J\\times A.\n$$\nThere is one orbit over each $J$-orbit in $Y$. Write\n$\\tau_y:\\widehat J_y\\to A$ for the action on the right\ntorsor over $y$. Its restriction to the lifted compact\nCartan is evaluation in the marked torus. The stabilizer\nat $x$ over $y$ is given by $a^d=\\tau_y(j)$. On it use\n$$\n                   \\chi_x(j,a)=\\sigma(j)\\,a^{-dt}.                \\tag{K11}\n$$\nHere $\\sigma$ is a character of the actual compact Cartan\n$T$, of differential $\\xi t$ on its Lie algebra. Extend\nalgebraically over its complexification and trivially on\nthe unipotent part of $J_y$ as in F4. At all these Cartans\nthe compact groups in question are abelian by T3. Thus\n(K11) has zero differential and gives a finite component\ncharacter. Conversely require on the subgroup projecting\nto the identity of $J$ the value $a^{-dt}$. Multiplying\nby $a^{dt}$ now gives a representation factoring through\n$J_y$ with the prescribed differential. The projections\nare surjective because the torus power map and the finite\ncover are. This proves by F4 and M4 the bijection with\nsimple systems. Impose the actual primed condition on\n$\\sigma$ throughout. The kernel values persist in every\nstalk of the middle extension by uniqueness of its\nlinearization. The same statement holds on the central\ndeck subgroup acting trivially on the base. Along a\nright change of frame $x\\mapsto xh$ a loop in $h$ has\nmultiplier $\\exp(2\\pi i\\langle t,\\lambda\\rangle)$ for\nwinding $\\lambda$, by lifting $a=h^{-1/d}$.",
+      "uses": [
+        "KLVPrimitiveFrame",
+        "CountingLemma66",
+        "CountingProposition613",
+        "CountingFlagLabels",
+        "CasianF1",
+        "CasianF4",
+        "KLVGradedTransport",
+        "KLVNormalizedBasis",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We specify how to keep the paper labels fixed when the\nsystem $R$ varies. Write $R_0$ for the positive roots of\nv4 and $\\delta_R$ for (4.2) with $\\xi R$. Set, additively,\n$$\n \\sigma_R=\\Gamma_q|_T+\\delta_R-\\delta_{R_0}+p_y,\\qquad\n p_y=\\det(\\mathfrak k\\cap\\mathfrak n_y)|_T .                      \\tag{K12}\n$$\nThe difference of the deltas is an integral sum of roots\nby reversing opposite pairs. It is evaluated on the whole\n$T$ through the matrix group. The determinant equals\nthe character of L1. In fact the fixed part of the positive\nroot spaces consists of the compact imaginary letters and\none diagonal for each complex pair of positive letters\nexchanged by $\\theta$. The restrictions of the two letters\nto $T$ agree. Thus the differential and the inverse of\n(K12) are exactly those of L1, after changing positive\nsystem. The formula uses no choice of a square root on a\ncomponent. For $q\\mapsto q+\\lambda$ in the coset it adds\n$\\xi\\lambda$ to $\\sigma_R$. This preserves (K11), since\non the stabilizer $a^{d\\lambda}=\\tau_y(j)^\\lambda$.\nIn particular the graded orbit basis and its bar are\nunchanged by these simultaneous translations. The same\ncalculation on $\\widehat J_y$ allows temporary twists by\nany character of $A$ if its full action over the kernel\nis kept. All orbit dimensions in M5 on $X$ exceed those\non $Y$ by the same $\\dim A$.",
+      "uses": [
+        "KLVPrimitiveFrame",
+        "CountingLemma66",
+        "CountingProposition613",
+        "CountingFlagLabels",
+        "CasianF1",
+        "CasianF4",
+        "KLVGradedTransport",
+        "KLVNormalizedBasis",
+        "CountingAnalyticTensors"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

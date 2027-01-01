@@ -1,0 +1,69 @@
+{
+  "id": "KLVPrimitiveFrame",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/frames.md §R1",
+  "statement": "The frame torsor is algebraic and quasi-projective. Every coroot is primitive in the chosen torus and the rank-one groups are SL₂.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "CasianF1",
+    "CasianF2",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/frames.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $R$ be a positive system in the abstract Cartan. A flag $y$\nwith a marking $\\xi$ has positive roots $\\xi R$. Write $G_c$\nfor the connected **complex** matrix group (6.1), and $J$ for\nthe algebraic group of F1 acting on the flag variety $Y$.\nUse the given homomorphism to $G_c$, including in the two\ncovering cases. Take $\\widehat G=G_c$ except that for an odd\northogonal group with roots take its spin cover. Put\n$\\widehat J=J\\times_{G_c}\\widehat G$. Write $N$ for the positive\nmaximal unipotent group, $A$ for the abstract torus of\n$\\widehat G$ and\n$$\n              X=\\widehat G/N\\longrightarrow Y.\n$$\nThis is a right $A$-torsor. On the opposite affine charts of F2\nthe lifts are the products of negative root elements. They and\ntheir translates give algebraic sections. Thus one may equally\nconstruct $X$ by gluing the products with $A$. It is\nquasi-projective, being a product over $Y$ of punctured lines\nassociated to a character basis of $A$.",
+      "uses": [
+        "CasianF1",
+        "CasianF2",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details on the only extra cover needed in this\nconstruction. Use the Clifford relations $u^2=(u,u)$ for\nthe complex symmetric space. The ordered square-free monomials\nin an orthonormal basis are a basis by commuting, and by acting\non the exterior algebra with exterior multiplication plus\ncontraction and comparing top terms. An even product of unit\nvectors acts on the space by the product of their reflections\nby the relations. Every special isometry is obtained this way.\nFor a unit vector and its image either their difference is\nnonisotropic and its reflection matches them, or their sum\nis nonisotropic and one uses it and a second reflection to\nadjust the sign. Continue on the orthogonal complement. The\nkernel consists of the scalars $1,-1$, by commuting with\neach basis vector and using reversal of products. Conversely\nthese equations on an even Clifford element, namely reversal\nequal to inverse and conjugation preserving the vector space\nwith determinant one, characterize this group by the same\nlifting and kernel calculation. This is an algebraic double\ncover. On the open sets of the successive reflection choices\nthe lifts are regular on adjoining square roots of units.\nThey exhaust both sheets and give local étale products.\nRoot unipotents lift by exponentiating the corresponding\nbivectors, since the conjugation differential on bivectors\nis the skew algebra isomorphism by the relations. These\nbivectors act nilpotently in the Clifford representation for\nroot vectors, since a sufficiently high power would shift\nthe eigenvalues of a diagonal bivector beyond its\nfinite spectrum.",
+      "uses": [
+        "CasianF1",
+        "CasianF2",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In coordinate orthogonal planes a rotation of angle $z$ lifts\nto $\\cos(z/2)+u v\\sin(z/2)$ for an ordered orthonormal pair\n$u,v$ with the rotation sign chosen accordingly. Distinct\nplanes commute. Thus the torus over the diagonal torus is\nconnected and its cocharacters in the matrix coordinates\nare the integer vectors of even sum. Indeed on each plane\nthe multiplicative parameter in the lift is squared downstairs,\nand the kernel for the product of these plane lifts consists\nof sign vectors of product one. This proves the description\nalgebraically as well. The root groups and this torus\ngenerate the cover by F2 and inclusion of the kernel,\nso the cover is connected. In particular $2e_i$ is primitive\nthere. The other coroots in this row, and every coroot in\nthe remaining rows, are primitive by their entries $1$ or\n$-1$. For each simple $\\alpha$ the rank-one subgroup is\ntherefore $\\mathrm{SL}_2$. In detail, the triple acts in a\nfaithful linear representation by sums of integral highest\nweight strings. They integrate by the symmetric powers\nof the two-dimensional representation, agree with the\nexponential on the two elementary root groups and hence\nmap into $\\widehat G$. The only possible nonidentity kernel\nis $-1$, which is excluded by primitivity. This argument\nalso applies to the lifted action by left multiplication\nin the Clifford algebra.",
+      "uses": [
+        "CasianF1",
+        "CasianF2",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

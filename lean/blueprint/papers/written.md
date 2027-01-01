@@ -436,6 +436,8 @@ For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective
 
 [M1–M5](klv/graded.md) prove that maps of projective images preserve the [decreasing filtration on compact tests](../../../sheaf/dag/nodes/KLVGradedTests.json). This gives the [normalized basis](../../../sheaf/dag/nodes/KLVNormalizedBasis.json) with a strict degree bound at the boundary, retaining components even when the ordinary splitting has no chosen equivariance.
 
+[Frames and integral lines](klv/frames.md) derive the stabilizer action, descent and the [bar-compatible operator](../../../sheaf/dag/nodes/KLVIntegralOperator.json) for [#758](https://github.com/jiajunma/unipotentrepn/issues/758). The [dimension formula](../../../sheaf/dag/nodes/KLVOrbitDimension.json) uses the involution of the marked roots.
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

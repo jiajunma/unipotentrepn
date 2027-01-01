@@ -1,0 +1,97 @@
+{
+  "id": "KLVIntegralOperator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/frames.md §R5",
+  "statement": "The compact tests along integral partial lines give the operator Uα of R5 including (K16). It commutes with bar.",
+  "stmt_deps": [
+    "KLVFrames"
+  ],
+  "proof_deps": [
+    "KLVIntegralDescent",
+    "KLVGradedTransport",
+    "KLVGradedTests",
+    "KLVCompactWeights",
+    "KLVHeart",
+    "KLVWeakLefschetz",
+    "KLVStrictStalk",
+    "KLVDecomposition",
+    "KLVDualCochains",
+    "KLVNormalizedBasis"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/frames.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On the symbols after R4 take the graded compact fibre\ntest followed by pullback and shift $[1]$. Denote the\noperator by $U_\\alpha$. Its matrix is as follows. Each\nletter denotes the corresponding $E$ of M5, $h$ is open\non the line and $l$ is at a point. Only matched labels\noccur. Unmatched open labels go to zero.\n\nFor a compact imaginary line the multiplier is\n$-(v+v^{-1})$. For a complex line,\n$$\n      U_\\alpha l=h-v^{-1}l,\\qquad U_\\alpha h=l-vh .\n$$\nFor two separate endpoints put $L=l_1+l_2$. Then\n$$\n U_\\alpha l_i=h-v^{-1}L,\\qquad\n U_\\alpha h=(1-v^{-2})L+(v^{-1}-v)h .\n$$\nFor exchanged endpoints and the two open characters,\n$$\n \\begin{aligned}\n U_\\alpha l &=h_++h_--2v^{-1}l,\\\\\n U_\\alpha h_\\pm &=(1-v^{-2})l-vh_\\pm+v^{-1} h_\\mp .\n \\end{aligned}                                                    \\tag{K16}\n$$",
+      "uses": [
+        "KLVIntegralDescent",
+        "KLVGradedTransport",
+        "KLVGradedTests",
+        "KLVCompactWeights",
+        "KLVHeart",
+        "KLVWeakLefschetz",
+        "KLVStrictStalk",
+        "KLVDecomposition",
+        "KLVDualCochains",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are the computations including the meaning of the\noperator on an arbitrary character. In a fibre stratum of\ndimension $i$, for output stratum of dimension $j$, multiply\nthe ordinary graded compact Euler test by\n$(-v)^{j-i-1}$. This is (K9) with the common base dimension\ncanceled and the shift included. The point, affine line and\nprojective line have tests $1,v^2,1+v^2$ by the two sphere\nclasses and the point sequence of H5. In the punctured line\na nontrivial finite monodromy gives zero by lifting to a\npower cover, since its deck rotations act trivially on\nthe two compact cohomologies. For trivial monodromy the\ntop class has weight two and trivial action. The other\nclass is the quotient of the two weight-zero endpoint\nclasses by their diagonal, in degree one, so it carries\nthe exchange sign. Thus for exchanged endpoints the\npush from $h_\\pm$ has test $v^2 \\chi_\\pm-\\chi_\\mp$\non the partial stabilizer, for the two extending\ncharacters $\\chi_\\pm$. The push from $l$ is\n$\\chi_++\\chi_-$ by the two-point induction. Both\nrestrict to the same endpoint character, which explains\nthe coefficient $-2v^{-1}$. These calculations give\nall displayed formulas.",
+      "uses": [
+        "KLVIntegralDescent",
+        "KLVGradedTransport",
+        "KLVGradedTests",
+        "KLVCompactWeights",
+        "KLVHeart",
+        "KLVWeakLefschetz",
+        "KLVStrictStalk",
+        "KLVDecomposition",
+        "KLVDualCochains",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an equivariant middle extension $B$, the result is\nthe character of\n$$\n                       \\pi^*\\pi_* B[1]                            \\tag{K17}\n$$\non $X_\\alpha$, identifying the descended $B$ by R4.\nIn fact M2 permits the partition of the fibre test\ninto the indicated strata. Apply M4 on each, lifting\nto the translations on an affine orbit and to a power\ncover of the rotation torus on a punctured orbit.\nFor the full projective line the two usual charts\nand their point decomposition use the elementary\nunipotents and the opposite representative, with\nthe top and bottom action as above since projective\nautomorphisms preserve orientation. On the punctured\norbit inversions also lift to a power cover after\nchoosing a root of the constant scalar, and on the\naffine orbit changes of lift act on the top class\nby degree one. M4 gives the stated stabilizer\ncalculation even on stalk complexes. Proper base\nchange now gives (K17). Its projective push is\nsplit with semisimple layers by M3 and P8, taking\na summand of a composite projective image from a\nsmooth source. To see directly that a summand\nhas this property, take its idempotent on the\nsplit object. It is triangular by T4. The projection\nonto its diagonal images and inclusion from these\nimages are inverse up to a strictly triangular\nerror on each image, hence invertible there by a\nfinite geometric series. Smooth shifted pullback\npreserves the splitting and the middle extensions\nby T4–T5, with semisimple leading systems since the\nlinearizations give finite component representations.\nThe same conclusion follows by pulling a middle\nextension through the projective bundle charts.\nConjugate duality commutes with the proper image\nand smooth normalized pullback by T1 and orientation.\nConsequently (K17) has bar-fixed character by M5.\nAs the $B_\\gamma$ form a basis, $U_\\alpha$ commutes\nwith bar.",
+      "uses": [
+        "KLVIntegralDescent",
+        "KLVGradedTransport",
+        "KLVGradedTests",
+        "KLVCompactWeights",
+        "KLVHeart",
+        "KLVWeakLefschetz",
+        "KLVStrictStalk",
+        "KLVDecomposition",
+        "KLVDualCochains",
+        "KLVNormalizedBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
