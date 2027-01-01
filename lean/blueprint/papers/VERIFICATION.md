@@ -2383,6 +2383,31 @@ kind, statement specification, projection owner, type hash and axioms.
 | K846B | f3d929c749 | 27 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931647, record check 4931692. |
 | K846C | f3d929c749 | 38 | 42 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931648, record check 4931692. |
 | K846D | f3d929c749 | 32 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931649, record check 4931692. |
+| K847A | 0c81861abb | 62 | 62 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4933111, record check 4934246. |
+| K847B | 0c81861abb | 45 | 46 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4933134, record check 4934246. |
+| K847C | 0c81861abb | 78 | 97 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4933932, record check 4934246. |
+| K847D | 0c81861abb | 106 | 131 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4934200, record check 4934246. |
+
+K847A through K847D cover [signed strata and ordered traces](https://github.com/jiajunma/unipotentrepn/issues/841)
+at `0c81861abb6e16e234af0ad18639d0c4ff0a78ee`. Job 4932402 built and audited the root. Job 4934194
+checked the same library with five new chapters, totaling 162,375 declarations,
+119,552 theorems and 16,693 modules. Reader checked 65,155 distinct
+names in 734 chapters. Job 4934292 checked the library export. Jobs 4934195
+and 4934301 checked the routes and tooling with the template pinned at this
+revision. The four fresh replays matched the project and used only the
+allowed axioms. This batch has no separate statement specifications.
+
+* K847A and K847B give signed orbit charts and read generic component
+  ranks on principal primes. The coefficient calculation requires a finite
+  lattice with the stated actions and local coefficient rule. The application
+  to the concrete covariant lattice in A-9.5 remains open.
+* K847C and K847D separate ordered traces along a quadratic path and
+  assemble the linear blocks and equivalence classes. The actual character
+  expansion and the passage from these tests to the induced modules
+  of A-2.3, C-2.20 and C-9.5 remain open.
+* Job 4934308 matched all 279 Kimi proof bodies. Kimi supplied 180 ordinary
+  statements and Codex 99 key statements. The source comparisons include
+  adjustments outside proof bodies in 18 modules.
 
 K846A through K846D cover [finite trace and signed block tests](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `f3d929c7494d2b81f7a8d22dc0f38bbbb2390544`. Job 4931520 built and audited the root. Job 4931639
