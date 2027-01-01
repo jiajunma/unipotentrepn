@@ -1,4 +1,4 @@
-# SHEAF dispatch for the parabolic induction library
+# SHEAF dispatch for the project library
 
 The #799 and #793 workspaces use the XMU version of SHEAF with its library-fragment
 backend. [ac_wave.py](ac_wave.py) connects the library tasks to SHEAF's
@@ -10,7 +10,8 @@ pass and terminates. It does not start sessions on the login node.
 
 The private SHEAF checkout must provide `xmu_library`, `xmu_jobs`,
 `xmu_progress`, `xmu_routing` and the XMU branch of `dispatch.py`.
-In an idle private checkout, copy the adapter to `tools/ac_wave.py`.
+In an idle private checkout, copy [the adapter](ac_wave.py) and
+[the reviewed guidance](kimi_guidance.py) to `tools/` with their original names.
 Inside the XMU branch of `tools/dispatch.py`, before its call to `xmu.main`,
 use this entry point.
 
@@ -19,6 +20,31 @@ if sys.argv[1:2] == ["ac-wave"]:
     import ac_wave
     return ac_wave.main(sys.argv[2:])
 ```
+
+In `xmu_library.next_request`, immediately after `req.update(meta)` and
+before constructing any retry note, include this hook.
+
+```python
+    from kimi_guidance import guided
+    req = guided(req, models.SENSITIVE)
+```
+
+The hook uses the result of role selection. Its short instructions change
+the prompt and its digest. They leave the goal identity, previous attempt
+and retry count unchanged. The request records which instructions were sent
+and a digest of their exact text. A long task retains its full statement and
+proof plan. Hints fit in the remaining space, reserving room for the
+diagnostic on a retry. Review the complete prompt after adding the
+diagnostic. Use the original statement checklist and receipt format.
+
+After a CPU check, distinguish a mathematical gap, an unavailable import and
+a failure of the candidate on its stated goal. Record the reviewed diagnostic
+for the failed task. Add a short reusable instruction only after checking
+the relevant API and the actual failure. Keep it specific to the role and,
+where needed, the module family. Do not include another task's code, raw
+logs, private paths or service data. Review the next plan and its digest.
+Stop at the first successful translation. Keep the four-attempt limit per
+unchanged goal and role across instruction revisions.
 
 Keep the current project [statement checklist](../formal_geyser/KIMI_STATEMENTS.md)
 in the private SHEAF tools directory. Changes to the tool files change the
