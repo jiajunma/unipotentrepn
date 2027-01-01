@@ -1,0 +1,77 @@
+{
+  "id": "KLVNormalizedBasis",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/graded.md §M5",
+  "statement": "The Bδ form a basis satisfying the negative-power bound (K10). Bar fixing this basis is triangular on Eδ. A split object with semisimple layers that is isomorphic equivariantly to its conjugate dual has bar-invariant character. The strict bound and bar determine the normalized vectors uniquely.",
+  "stmt_deps": [
+    "KLVCharacter"
+  ],
+  "proof_deps": [
+    "KLVStrictStalk",
+    "KLVGradedTransport",
+    "KLVGradedTests",
+    "KLVHeart",
+    "KLVDecomposition"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/graded.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/graded.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Suppose there are finitely many orbits, including all the\ncharacters of the stabilizer components under consideration.\nAn orbit of a disconnected group is treated as one label\nspace with the full stabilizer acting on the chosen fibre.\nFixing a sector is allowed if all the constructions preserve\nit. Write $\\gamma=(O,L)$ for a simple equivariant system,\n$d_\\gamma=\\dim O$, and use a free\n$\\mathbf Z[v,v^{-1}]$-module with symbols $E_\\gamma$.\nFor any equivariant object of M2 define its character by\nthe coefficient at $\\delta$ of dimension $e$,\n$$\n \\sum_{j,a}(-1)^{j+e}v^{a+e}\n       [L_\\delta:\\operatorname{gr}^{a} H^j(A_{x_\\delta})].\n \\tag{K9}\n$$\nHere the brackets mean multiplicity for the full stabilizer,\nand the associated graded is for the decreasing filtration\nof M1. Use M4 for equivariance on it. The shift $[b]$\nmultiplies (K9) by $(-v)^{-b}$ by M2.\nPut $B_\\gamma=\\operatorname{ch}(\\operatorname{IC}(L))$.\nThen\n$$\n B_\\gamma=E_\\gamma+\n    \\sum_{\\delta\\ \\text{on the boundary}}\n                    v^{-1}\\mathbf Z[v^{-1}] E_\\delta\n \\tag{K10}\n$$\nin the sense of a coefficient condition, by M3.\nFinite unitriangular elimination therefore makes these\na basis. Define the bar by fixing them and sending\n$v$ to $v^{-1}$ on coefficients. Thus it is an involution\nand on $E_\\gamma$ has leading term $E_\\gamma$ with\ncorrections only on the boundary.",
+      "uses": [
+        "KLVStrictStalk",
+        "KLVGradedTransport",
+        "KLVGradedTests",
+        "KLVHeart",
+        "KLVDecomposition"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let the equivariant object have a splitting into shifted\nsemisimple perverse layers as an ordinary complex.\nThen its character is the sum of the characters of\nits equivariant perverse layers times $(-v)^i$ for\nlayer $i$. To see this, a semisimple perverse layer\nsplits by its supports by T4, grouping the supports\npermuted by the acting group. On each group of supports\nthe restriction to its dense orbits determines the\nsystem and its linearization uniquely. The component\nrepresentations split by finite averaging. Use the\nresulting ordinary splitting of the complex on the\nwhole space. By M2 it induces an isomorphism on all\ngraded tests. A stabilizer action in this splitting\nis triangular in the layer indices by orthogonality\nin T4, with diagonal given by the action on the\nperverse layers. Thus multiplicities on the graded\ntest are the sums of the multiplicities on the diagonal.\nNo equivariant splitting in the derived category is needed.\n\nIn particular the character of such an object is bar fixed\nwhen it is isomorphic equivariantly to its conjugate\ntopological dual. Indeed the conjugate dual fixes each\nsimple perverse object by T4 and the invariant positive\nmetric of each finite stabilizer module. It exchanges\nlayers $i$ and $-i$. Their multiplicities therefore\nagree, which is the required symmetry of Laurent coefficients.\nFor this argument complex conjugation is applied only\nto the ordinary local system. It does not have to preserve\na chosen splitting of mixed structures.",
+      "uses": [
+        "KLVStrictStalk",
+        "KLVGradedTransport",
+        "KLVGradedTests",
+        "KLVHeart",
+        "KLVDecomposition"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally (K10) and bar invariance determine each vector\nwithout knowledge of the closure order once the bar is\nknown. Two solutions with the same prescribed leading\nterm and with all other coefficients strictly negative\nin powers of $v$ have difference supported entirely in\n$v^{-1}\\mathbf Z[v^{-1}]$. A maximal dimension in that\ndifference has its coefficient fixed by $v\\mapsto v^{-1}$\nby triangularity. The coefficient is zero. Descend on\nthe finite set.",
+      "uses": [
+        "KLVStrictStalk",
+        "KLVGradedTransport",
+        "KLVGradedTests",
+        "KLVHeart",
+        "KLVDecomposition"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

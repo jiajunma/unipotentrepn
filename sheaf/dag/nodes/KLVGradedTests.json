@@ -1,0 +1,66 @@
+{
+  "id": "KLVGradedTests",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/graded.md §M2",
+  "statement": "The filtration is intrinsic for finite sums of shifts and retracts of these projective images. Test degrees are at most cohomological degree. Smooth shifted pullback, projective direct image, compact support sequences and finite invariants have the indicated graded rules.",
+  "stmt_deps": [
+    "KLVTestGrading"
+  ],
+  "proof_deps": [
+    "KLVMapDegree",
+    "KLVStrict",
+    "KLVCompactWeights",
+    "KLVDualCochains",
+    "KLVConstructible"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/graded.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/graded.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Allow finite sums and arbitrary retracts of the preceding\nimages. On each test take the induced filtration by\nnormalized degrees $\\ge a$, using the inclusion into\none such sum. The projection induces the same filtration,\nbecause both maps preserve it on the retract realization.\nExplicitly the image of the idempotent on a filtration\nstep is its image intersected with that step. A map of\nretracts extends to a map of the sums by composing with\nthe projections and inclusions, so preserves these filtrations.\nIn particular the identity between two realizations has\na filtered inverse. Thus the associated graded tests are\nintrinsic and additive on direct sums. Use a variable $v$\nto record degree one. All tests have finite dimensional\ncohomology by T2.\n\nUse also shifts $A[b]$, testing $H_c^{j+b}(T,h^*A)$\nwith its degrees **decreased by $b$**. Then degree is\nstill at most $j$. The proof of M1 works for these shifts\nwith $n+b$ replacing $n$ in the test, but care is needed\nin (K7) because a shifted object has oppositely shifted\ndual. Explicitly a map $A[b]\\to B[c]$ has kernel in\ndegree $n+m+b-c$ in locally finite homology. The normalized\noutput minus input degree is $l+n+m+b-c\\ge0$.\nIndeed the degree on the dual test before intersection\nis $m+j+c$ and after it is $n+j+b$. Thus the preceding\nretract argument includes all shifts.",
+      "uses": [
+        "KLVMapDegree",
+        "KLVStrict",
+        "KLVCompactWeights",
+        "KLVDualCochains",
+        "KLVConstructible"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a proper projective image of one of these objects the\nsame graded test rule holds by taking the fibre product\nof $T$ with the domain of the projective map. For smooth\npullback with shift by the relative dimension it holds\nby the same base change, since the source stays smooth\nand its dimension increases by that amount. In each case\nthe filtered maps giving the retract are still the maps\non the corresponding tests. On a test partitioned into\nfinitely many locally closed pieces use the compact support\nexact sequences of T1. On the original smooth-source\npresentation these sequences split **by degree**, by H3\nand H5 with a common normalization. Taking associated\ngraded maps of the idempotent gives exact sequences on\nits summands as well. For finite covers and finite group\nsymmetries the same rule applies to pullback, trace and\ninvariants. On a finite étale cover use the pullback\nidentification with invariants. It is graded by functoriality\nfor proper maps and averaging, and one can take a finite\nGalois refinement by ordering the sheets.",
+      "uses": [
+        "KLVMapDegree",
+        "KLVStrict",
+        "KLVCompactWeights",
+        "KLVDualCochains",
+        "KLVConstructible"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
