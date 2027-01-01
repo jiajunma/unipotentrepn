@@ -1,0 +1,72 @@
+{
+  "id": "CountingLinearStandards",
+  "kind": "statement",
+  "source": "Counting v4 (9.4)–(9.5), lean/blueprint/src/chapters/written_induction.tex lines 580–621",
+  "statement": "There is a common strict test point. On the entire linear primed space in the required residue the marked standard families form a basis and have values (K61) at this test, also in the cover.",
+  "stmt_deps": [
+    "CountingLeviCartan"
+  ],
+  "proof_deps": [
+    "CountingMarkedLevi",
+    "CountingInducedBlocks",
+    "KLVStandardInduction",
+    "KLVRegularPairs",
+    "KLVCoherentFlags",
+    "CountingTheorem41",
+    "CasianLocalization"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Section 9 with the relevant choices there, including the small dual orbit of type I in the quaternionic cases with a nonzero bad part. Read the GL factor in its defining coordinates and pull back on both routes by (I7).",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=60",
+      "papers/BMSZ_JEMS_correction.tex#L260",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We spell out the scope of the regular standard\nbasis used here. Take $\\nu_b$ positive strictly\ndecreasing with last entry larger than all positive\nstrictly decreasing good entries, in the two\nprescribed cosets. Use just the inequalities on\nexisting coordinates. Such a point exists by adding\narbitrary integers. The point is strict for the\nambient group and both isometry factors. Its\nlinear list $a^{-1}\\nu_b$ is strictly decreasing\nalso when the last sign is negative. The signed\ninclusion sends each positive linear root to a\npositive root. In the changed case it sends\n$e_i-e_m$ to $e_i+e_m$ for $i<m$ and leaves\nall other differences fixed.",
+      "uses": [
+        "CountingMarkedLevi"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $G'_b$ the residue used here need not be\nthe one for a separate application of the\ntype A packet count. Only the single flag\nconstruction is needed. To see explicitly why\nit applies, the coset is a common scalar list\nplus $\\mathbf Z^m$, and all differences are\nintegral. Changing the scalar residue by $c$\nis tensoring by $|\\det_{\\mathbf C} x|^c$, with\nthe determinant on the complex defining space\nof the real form. It is trivial on the compact\ngroup and has complexified differential $c$\ntimes trace. On the real group this uses the\nordinary absolute real determinant. On the\nquaternionic group the complex determinant is\npositive, with the same derivative after\ncomplexification. The inverse twist is obtained\nby negating $c$. Thus the change transports\nthe block, commutes with all lattice tensors,\nand shifts the Cartan character with no change\nof imaginary system. It commutes with ordinary\nnormalized induction by restriction, since the\nradical has determinant one. For the cover add\nthe genuine character already described. Therefore\n(K48), (K61) and regular evaluation give spanning\nby the marked standard families on this linear\nspace too, with the same normalizations. They give\nspanning on the good and small groups directly.",
+      "uses": [
+        "CountingInducedBlocks",
+        "KLVStandardInduction",
+        "KLVRegularPairs",
+        "KLVCoherentFlags",
+        "CountingTheorem41",
+        "CasianLocalization"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

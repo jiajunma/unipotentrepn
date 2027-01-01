@@ -1,0 +1,73 @@
+{
+  "id": "CountingInducedLabels",
+  "kind": "statement",
+  "source": "Counting v4 (9.4)–(9.5), lean/blueprint/src/chapters/written_induction.tex lines 623–667",
+  "statement": "The split centralizers, including their components and covering signs, identify on both routes. The small induced label is the transported linear triple. The ambient induced label is its gluing by (6.25) to the good triple.",
+  "stmt_deps": [
+    "CountingLeviCartan"
+  ],
+  "proof_deps": [
+    "CountingLinearStandards",
+    "CountingMarkedLevi",
+    "CasianF3",
+    "CasianF4",
+    "CountingLemma611",
+    "CountingLemma612"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Section 9 with the relevant choices there, including the small dual orbit of type I in the quaternionic cases with a nonzero bad part. Read the GL factor in its defining coordinates and pull back on both routes by (I7).",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=60",
+      "papers/BMSZ_JEMS_correction.tex#L260",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Fix a marked linear Cartan and a marked good\nCartan. By a compact-stable realization we mean\none preserved by the chosen Cartan involution.\nUse such Cartans in the Levi and a compatible\nambient decomposition. This is possible by F3\nand the orthogonal sum construction of the\ncompact model. The positive split part of the\nlinear Cartan contains the scalar dilation. For\n$m>0$ its weights on the double and the middle\nare $1,-1,0$. A commuting matrix preserves the\nthree spaces, the second action is forced by\nthe first, and the middle action is independent\nsubject to its own form and determinant.\nConsequently the centralizer of the full\npositive split part is the product of the\nlinear and good split centralizers with exactly\nthe given kernel. In $G_b$ only the zero\nspace or the fixed line remains in the middle.\nFor $M$ a lift of a matrix commuting with this\nsplit part still commutes with it, since the\ncommutator sign is continuous and equal to one\nat the identity. These are equalities of full\ncentralizers.",
+      "uses": [
+        "CountingLinearStandards",
+        "CountingMarkedLevi",
+        "CasianF3",
+        "CasianF4",
+        "CountingLemma611"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every root outside the corresponding Levi is\nnonzero on the dilation. Thus the imaginary\nroots, their positive signs and their compact\nparts are precisely those of the inner data.\nFor the small label take the linear marking\ncomposed with $a^{-1}$ in the Cartan, and the\nlinear character evaluated at $a^{-1}\\nu_b$,\nextended by the residual scalar. For the\nambient label concatenate this marking with\nthe good marking and descend the two characters.\nThe differential condition follows because the\nimaginary shifts add and (I7) carries the\nweight to the stated one. The increments follow\nby the same transport on the integral lattice.\nThis gives actual triples. The two actions on\nthe hyperbolic halves are the given linear\naction and its contragredient. They are also the\nactions in the matching of C-6.11, including\nthe change of form. By C-6.12 the ambient\ntriple is exactly the image of the small and\ngood triples in (6.25).",
+      "uses": [
+        "CountingMarkedLevi",
+        "CountingLemma611",
+        "CountingLemma612",
+        "CountingLinearStandards"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

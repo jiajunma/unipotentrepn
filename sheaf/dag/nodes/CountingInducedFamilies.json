@@ -1,0 +1,71 @@
+{
+  "id": "CountingInducedFamilies",
+  "kind": "statement",
+  "source": "Counting v4 (9.4)–(9.5), lean/blueprint/src/chapters/written_induction.tex lines 532–576",
+  "statement": "The pointwise rules of Section 9.3 give maps on coherent spaces with the stated Cartan identifications.",
+  "stmt_deps": [
+    "CountingLeviCartan"
+  ],
+  "proof_deps": [
+    "CountingInducedBlocks",
+    "CompactSectionAction",
+    "PairInducedGerm",
+    "CountingMarkedLevi",
+    "CountingTheorem41",
+    "CasianF1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Section 9 with the relevant choices there, including the small dual orbit of type I in the quaternionic cases with a nonzero bad part. Read the GL factor in its defining coordinates and pull back on both routes by (I7).",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=60",
+      "papers/BMSZ_JEMS_correction.tex#L260",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the tensor equations let $D$ be any finite\nmatrix tensor allowed in C-4.1. Tensoring outside\nis equivalent to putting its restriction inside with\nthe full parabolic action. On compact sections the\nidentity sends\n$$\n             F(k)\\otimes v\\longmapsto\n                      F(k)\\otimes D(k^{-1})v .\n$$\nThe inverse uses $D(k)$, and both preserve regular\nmatrix coefficients and the prescribed compact\ncovariance. For a Lie letter $Y$ decompose\n$\\operatorname{Ad}(k^{-1})Y=T+Z$ into compact\nand parabolic parts. The compact differentiation\nof the second value along $k\\exp(-tT)$ contributes\n$D_*(T)$, the internal parabolic action contributes\n$D_*(Z)$, and the sum on $D(k^{-1})v$ is\n$D(k^{-1})D_*(Y)v$. This checks the full action.\nHere (N1) with a parabolic fibre action follows by\nthe same Lie differentiation of the germ, now\nretaining the radical on the finite tensor factor.",
+      "uses": [
+        "CountingInducedBlocks",
+        "CompactSectionAction",
+        "PairInducedGerm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Filter $D$ by decreasing dilation grades, with the\nhighest grades forming the first subspaces. The\nradical raises the grades and the Levi preserves\nthem. The section functor with these fibres is\nexact by compact averaging as in N1. Its quotients\nare therefore ordinary inductions with the successive\nLevi tensors. These tensors are allowed on the factors.\nIndeed the complex matrix group of the Levi maps\nby $x,(x^{-1})^t$ on the two halves, together with\nthe residual matrix on the middle. Its finite rational\nrepresentations split into exterior products by\ncomplete reducibility and isotypic decomposition.\nTheir compact restrictions use the actual matrix\nprojection, so no covering sector changes. Their\nCartan weights, counted with multiplicity, are\nprecisely the restrictions of the weights of $D$.\nIf a weight is $(\\beta_b,\\beta_g)$, the resulting\nincrements are $a^{-1}\\beta_b,\\beta_g$ by (I7).\nThe two factor equations therefore give the equation\nat $(\\nu_b,\\nu_g)$ for $I$. Omitting the residual\ntensor gives the equation at $\\nu_b$ for $I_b$.\nThis proves coherence on both routes without\nany regularity restriction.",
+      "uses": [
+        "CountingMarkedLevi",
+        "CountingInducedBlocks",
+        "CountingTheorem41",
+        "CasianF1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
