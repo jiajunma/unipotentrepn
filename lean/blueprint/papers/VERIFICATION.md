@@ -2430,6 +2430,37 @@ definitions and four constructors against their exact owners with no
 source differences and only the permitted axioms. This check preserves
 the hypotheses of the individual declarations.
 | K848A | abeb0e3abb | 71 | 88 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4934864, record check 4934942. |
+| K849A | 7c4474af3c | 66 | 76 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935076, record check 4935138. |
+| K849B | 7c4474af3c | 6 | 232 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935077, record check 4935138. |
+| K849C | 7c4474af3c | 8 | 289 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935078, record check 4935138. |
+
+K849A through K849C cover [the two regular actions](https://github.com/jiajunma/unipotentrepn/issues/847),
+[the longest element](https://github.com/jiajunma/unipotentrepn/issues/849) and
+[the Coxeter and polynomial libraries](https://github.com/jiajunma/unipotentrepn/issues/846)
+at `7c4474af3cdf4e606508703fe66cf2236f4a2b80`. Job 4934943 built and audited the root. Job 4935160 checked the
+integration with K848, including 163,606 declarations and 120,627 theorems in
+16,844 modules. Reader checked 65,840 distinct names in 738 chapters.
+Jobs 4935133 and 4935220 compared the same fresh replays before and after
+integration. All 597 selected targets matched. The interval order is a
+registered instance and the twelve projection checks matched their parents.
+Only the allowed axioms occur. No separate statement specifications are
+attached to this batch.
+
+* K849A proves the equivalence of the strong orders, finite longest element
+  reversal, the normalized left and right actions and the semilinear bar.
+  Under a group isomorphism matching simple systems, the actions and the
+  two polynomial families transport. The geometric identification, the
+  Jantzen comparison in C-3.7 and the categorical implications in C-3.21
+  and C-3.38 remain open. The bar-fixed basis is tracked in #854.
+* K849B covers the [OpenAI implementation](../../CombUnipotent/KazhdanLusztig/README.md)
+  of strong exchange, the regular matrices and the polynomial normalization.
+  K849C covers the [Tau Ceti implementation](../../CombUnipotent/TauCeti/README.md)
+  of parabolics, strong order and longest element duality. The source
+  manifests and licenses accompany the local ports. These proofs retain
+  their upstream attribution.
+* Job 4935146 matched all 65 new Kimi proof bodies. Kimi supplied 41
+  ordinary statements and Codex 24 key statements. Twelve files have
+  adjustments outside the proof bodies.
 
 K848A covers [tests on the linear factors](https://github.com/jiajunma/unipotentrepn/issues/841)
 and the generic rank formula for the covariant lattice at `abeb0e3abb2a935e6447baa6bb99cb2280f45180`.
