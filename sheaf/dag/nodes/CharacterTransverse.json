@@ -1,0 +1,56 @@
+{
+  "id": "CharacterTransverse",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/limit.md §L3",
+  "statement": "On each nilpotent slice the trace family modulo rapid errors takes the form (L5). The transverse functionals satisfy (L6) uniformly in the scaling interval.",
+  "stmt_deps": [
+    "CharacterOrbitCycle"
+  ],
+  "proof_deps": [
+    "RealNilpotentSlice",
+    "CharacterShrinkingTest"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 286,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/limit.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/limit.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use test supports inside boxes in (L3), shrinking\nthe inner box whenever necessary. Write\n$$\n                 R f(z)=\\int f(\\Psi(Y,z))J(Y,z)\\,dY.\n$$\nThere are distributions $D_h$ on a neighbourhood\nof zero in $Z$ with a fixed polynomial bound in\n$h^{-1}$, such that\n$$\n                  L_h(f)=D_h(R f)+O(h^\\infty).                  \\tag{L5}\n$$\nChoose a nonnegative smooth bump $\\rho(Y)$ of\nintegral one. For a test $b$ on the transverse box\nput $s b(\\Psi(Y,z))=\\rho(Y)b(z)/J(Y,z)$ and take\n$D_h(b)=L_h(s b)$. In zero tangent dimension use\nmass one.\n\nTo prove (L5) it suffices to treat $R f=0$.\nIn chart coordinates $fJ$ is then a sum of\n$Y$ derivatives of compact tests. In the first\nvariable subtract a fixed bump of integral one\ntimes the integral in that variable. Integrate\nthe difference from the left endpoint to obtain\na compact primitive. Repeat for the second\nvariable on the remaining integral, multiplying\nthe primitive by the first bump, and continue.\nThe final remainder vanishes. All operations are\ncontinuous on compact supports with room in the\nbox. Each coordinate field $\\partial_{Y_i}$ is\na smooth linear combination of fundamental fields,\nby the logarithmic derivative of $\\exp Y$. Write\na derivative $\\partial_{Y_i} u/J$ as the ambient\ndivergence of $(u/J)\\partial_{Y_i}$ in volume\n$J\\,dY\\,dz$. Since each fundamental field has\nzero divergence it is now a sum of fundamental\nderivatives of compact tests. Apply (T4) and its\ndifferentiated version. This proves (L5) without\nany assumption on normal derivatives of $L_h$.",
+      "uses": [
+        "RealNilpotentSlice",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $1/2\\le a\\le1$ combine (L4) with (T4) to get\n$$\n          D_{ah}(b)=a^{-d}D_h(b\\circ\\delta_a)+O(h^\\infty)\n                                                                  \\tag{L6}\n$$\nfor tests with the indicated pullback still in\nthe box. Indeed $R((s b)\\circ P_a)=a^{-d}b\\circ\\delta_a$.\nTake the original supports sufficiently small to\npermit both pullbacks on this compact parameter\ninterval. All errors above are uniform in the\nfinite-seminorm sense of T3. In particular this\nrule can be iterated **after** multiplying the\npulled test by a smaller fixed cutoff. The part\nremoved in that operation will be estimated on\nan annulus, separately below.",
+      "uses": [
+        "RealNilpotentSlice",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

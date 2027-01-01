@@ -151,6 +151,23 @@ See [The two-step formula with integer coefficients and the endpoint](../lean/bl
 In Counting §10.5, use the selected shapes for the paintings and the pair for $\wp=\emptyset$ for the bounds, as in
 [the JEMS reading of (2.12)](BMSZ_review_decisions.pdf#page=3). In type $B$ this gives $c_1(\imath)=r_2/2$.
 In nonempty type $D$ it gives $c_1(\jmath)=(r_2-1)/2$. The empty type $D$ tail is $d$.
+
+In type $D$ on JEMS p. 96, change the boundary $r$ to $c$ precisely when all three conditions hold.
+
+$$
+\begin{aligned}
+&r_2=r_3>0,\\
+&\mathcal P(i,1)\in\{r,d\}\quad\text{for all }c_1(\jmath)<i\le c_1(\imath),\\
+&\bigl(\mathcal P(c_1(\jmath)+1,1),\mathcal P(c_1(\jmath)+1,2)\bigr)=(r,c).
+\end{aligned}
+$$
+
+Only the middle condition changes. When $r_2=r_3>0$, the pair $(2,3)$ is balanced, so
+$c_2(\imath_\wp)=(r_3+1)/2=c_1(\jmath)+1$ and $c_1(\imath_\wp)=c_1(\imath)$.
+This gives the interval in case $D$(a) on JEMS p. 94. In the first row of this interval, the box to
+the left of $c$ contains $r$ or $d$. Deleting every $d$ leaves a Young diagram, so the box contains
+$r$. This explains why the printed boundary pair stays the same.
+
 The following tests concern the alternative reading in which the bounds use the selected shapes as well.
 On that reading the length differs from $k$ by exactly
 $\mathbf 1_{(2,3)\in\wp}(r_2-r_3)/2$ boxes. When the pair is selected, these are extra boxes.

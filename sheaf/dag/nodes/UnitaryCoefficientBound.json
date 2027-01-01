@@ -1,0 +1,53 @@
+{
+  "id": "UnitaryCoefficientBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/quotient.md §D3",
+  "statement": "The integrated bound (D4) holds for D_N and D_N*D_N on the entire smaller Hilbert space, uniformly in the vectors.",
+  "stmt_deps": [
+    "UnitaryTraceStep"
+  ],
+  "proof_deps": [
+    "UnitaryTraceMajorant",
+    "UnitaryTraceIntegral",
+    "ACAP1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/quotient.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/quotient.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For nonnegative bi-compact functions the integral\nagainst $\\varphi$ of a convolution is the product of\nthe integrals, by inserting a compact average and\n(D1), with Tonelli throughout. In particular the\nintegrals for $D_N$ and $D_N*D_N$ are $C_0$ and\n$C_0^2$. The convolution is finite everywhere since\n$D_N$ is square integrable by the radial bound in\n(UT4) and $N>\\rho_1$ in noncompact rank.\n\nFor either kernel $D$ and bounded compactly supported\nmeasurable $f$ with $|f|\\le D$ let $T=\\sigma(f)^*\\sigma(f)$.\nFor each test vector $v$ and integer $m\\ge1$ the estimate\nof D1 gives\n$$\n     0\\le (T^m v,v)\\le C_v\n               \\left(\\int D\\varphi\\right)^{2m}.\n$$\nExpand the convolutions, take absolute values and use\nsymmetry of $D$. For unit $v$ repeated Cauchy–Schwarz\nbounds $(Tv,v)$ by $(T^{2^j}v,v)^{1/2^j}$. Letting\n$j$ grow removes $C_v$. Density then yields\n$\\|\\sigma(f)\\|\\le\\int D\\varphi$. Choose the phase of\n$f$ to cancel that of a coefficient on increasing\ncompact sets. Monotone convergence proves for arbitrary\nHilbert vectors\n$$\n   \\int_H D(h)|(\\sigma(h)v,w)|\\,dh\n             \\le\\left(\\int D\\varphi\\right)\\|v\\|\\,\\|w\\|.         \\tag{D4}\n$$\nThus for a function dominated by a multiple of $D$\none can define its integrated operator weakly by\nabsolutely convergent coefficients. The same estimate\napplies to the resulting operator norm.",
+      "uses": [
+        "UnitaryTraceMajorant",
+        "UnitaryTraceIntegral",
+        "ACAP1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

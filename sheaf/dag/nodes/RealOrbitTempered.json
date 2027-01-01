@@ -1,0 +1,59 @@
+{
+  "id": "RealOrbitTempered",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/limit.md §L5",
+  "statement": "The Kirillov measure of any nilpotent orbit, extended by zero, is finite on ambient compact sets and tempered.",
+  "stmt_deps": [
+    "RealKirillovDensity"
+  ],
+  "proof_deps": [
+    "RealNilpotentSlice",
+    "RealNilpotentStrata",
+    "CharacterTransverse"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 286,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/limit.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/limit.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We first verify local finiteness in the **ambient**\nspace for (L2) on any nilpotent orbit $S'$ of\ndimension $2D'$. It suffices to proceed by decreasing\ndimension through its boundary, with the result\nknown on the orbit itself and away from its closure.\nUse L2 and L3 at a stratum $S$ of dimension $2d$\nin this boundary. Shrink so that every nilpotent\npoint off $z=0$ here has dimension strictly larger\nthan $2d$. This is possible by finiteness and the\nfrontier property of L1. On the punctured chart\nthe distribution given by integration on $S'$\nsatisfies (L5) without errors by the divergence\nargument. Write $E$ for its transverse measure.\nIt is positive by the choice of $s$. For tests\naway from zero it satisfies exactly\n$$\n E(b)=r E(Tb)+r E(A b),\\qquad\n r=2^{d-D'}<1,\\qquad A b=(1-\\eta)(b\\circ\\delta_{1/2}).           \\tag{L9}\n$$\nIn fact pulling the ambient test back by $P_{1/2}$\nmultiplies its integral by $2^{D'}$ and (L5)\ncontributes $2^d$. The box and $\\eta$ are as in\nL4, small enough that the uncut pullbacks fit\ninside a larger chart.",
+      "uses": [
+        "RealNilpotentSlice",
+        "RealNilpotentStrata",
+        "CharacterTransverse"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $b$ supported off zero the term $T^j b$\nis zero for all large $j$, because $\\delta_{2^{-j}}$\ncontracts the fixed box. All $A T^j b$ are supported\nin one compact annulus and have supremum at most\n$\\|b\\|_\\infty$. The geometric sum in (L9) gives\na uniform mass bound for tests in the punctured\ninner box. Pulling back by (L5) and exhausting\nthe complement of $z=0$ there proves local finiteness\nsince $S'$ itself misses $z=0$. This proves the\nassertion by induction. The measure on $S'$ is\ntempered. Its mass on a ball of radius $R>0$ is\n$R^{D'}$ times that on the unit ball, by (L2).",
+      "uses": [
+        "RealNilpotentSlice",
+        "RealNilpotentStrata",
+        "CharacterTransverse"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

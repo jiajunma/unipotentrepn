@@ -1,0 +1,58 @@
+{
+  "id": "JAMSPropositionA5",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W3",
+  "statement": "A-A.5. The H-saturation of the transverse regular locus is open dense and every H-orbit in it is open. For fixed transverse S the conjugacy criterion is congruence on its kernel.",
+  "stmt_deps": [
+    "RealPlaneEntry"
+  ],
+  "proof_deps": [
+    "JAMSPropositionA4",
+    "RealFormFrames"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use (W3) to put $S$ in the transverse slice. Write\n$L=\\ker S$ and fix any real projection $p:E'\\to L$.\nIn a further shear with $CN=0$ we have $NR=0$ by\nadjointness. Then the change of the form is\n$l(w,z)-\\epsilon l(z,w)$ where $l(w,z)=D(CSw,z)$.\nSpecify\n$$\n                   l(w,z)=\\tfrac12 t(pw-w,z+pz).\n$$\nThis vanishes for $w\\in L$, and $\\operatorname{im}S$\nmisses $\\operatorname{im}N$, so such $C$ exists by\nperfection and extension. Expanding gives the new\ncorner $t(pw,pz)$. The same argument applied to a\ndifference permits any change zero on $L\\times L$.\n\nFor necessity under a general conjugation over $N$,\nlet the diagonal maps be $f,g,h$ on $E,V_0,E'$ with\n$D(fv,hw)=D(v,w)$. For $w\\in L$ write $v_w$ for the\nmiddle coordinate of the image of $(0,0,w)$. Comparing\nthe middle coordinate after applying $X'$ gives\n$Nv_w+S'hw=0$. Transversality of $S'$ implies\n$hw\\in\\ker S'$. Using also the inverse gives equality\nof the transported kernels. The first coordinate is\n$A'v_w+T'hw=fTw$. Pair with $hz$ for $z\\in L$ to kill\n$A'v_w$, giving $t'(hw,hz)=t(w,z)$. Conversely at\nfixed $S$ extend a congruence on $L$ by identity on\nthe chosen complement. Use its dual inverse on $E$\nand identity on $V_0$. This preserves $S$ and $A$.\nApply the difference shear to finish. This proves\nA.5(b) and independence of extension in (A.8).",
+      "uses": [
+        "JAMSPropositionA4",
+        "RealFormFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The first shear to the fixed slice can be chosen\nlinearly in the leading entry by fixing complements\nfor the factorization through $N$. For each leading\nentry it translates the corner by a fixed form, and\nthe restriction from all corners to forms on $L$ is\nonto by a real projection. Over the maximal leading\nlocus the transverse kernels vary continuously by\nthe minor charts. Regularity on them therefore cuts\nout an open set with dense fibres by W1. Together\nwith W2 this gives density in the whole space, by\nfirst intersecting any open box in the leading\nvariables and then in the corner. On the resulting\nset both the plane inertia of W2 and the kernel\ninertia of the changed corner are locally constant.\nEquality of those data suffices for conjugacy.\nFirst match the transverse leading entries by W2,\nwhich preserves the restricted inertia by necessity\nabove, then use the fixed-entry criterion. That\ncriterion also shows independence of normalization.\nThus this is exactly the saturation in A.5(a) and\nevery orbit there is open.",
+      "uses": [
+        "JAMSPropositionA4",
+        "RealFormFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

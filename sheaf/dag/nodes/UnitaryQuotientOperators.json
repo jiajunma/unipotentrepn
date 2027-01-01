@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryQuotientOperators",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/quotient.md §D4",
+  "statement": "The maps qₐ are trace class with fixed Schwartz seminorm estimates and satisfy (D5). For a Schwartz kernel B the sums (D6) converge in the indicated norms and satisfy (D7) for any of the given product expansions.",
+  "stmt_deps": [
+    "UnitaryTraceStep"
+  ],
+  "proof_deps": [
+    "UnitaryCoefficientBound",
+    "UnitaryTraceMajorant",
+    "ACAP3",
+    "ACAP5",
+    "CharacterTypeGrowth",
+    "SchwartzFourier"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/quotient.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/quotient.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $a$ Schwartz in the oscillator set\n$q_a v=[a\\otimes v]\\in\\mathcal P$ initially on the\ntest space. By (UT5), D1 and (D4) it extends to a\nbounded map $\\mathcal H\\to\\mathcal P$ with bound a\nfixed Schwartz seminorm in $a$. It satisfies\n$$\n q_{\\omega(h)a}=q_a\\sigma(h^{-1}),\\qquad\n \\pi(g)q_a=q_{\\omega(g)a},\\qquad\n q_a^*q_b=\\int_H(\\omega(h)b,a)\\sigma(h)\\,dh .                   \\tag{D5}\n$$\nThe first two identities follow on the dense tests\nfrom the balanced construction, the third from (UT5)\nwith absolute convergence on all vectors. Here the\nfactor of the product acting by $\\omega$ is indicated\nby the group variable. Use the compact Laplacian of\n$K_H$ in T1. By differentiating the first formula\non finite vectors,\n$q_a D_{K_H}^j=q_{D_{K_H}^j a}$ on them, with the\noperator on the right in the oscillator. The latter\nmap has operator norm bounded by another Schwartz\nseminorm by smooth covariance. As $D_{K_H}^{-j}$ on\n$\\mathcal H$ is trace class for $j$ large by T1,\n$q_a$ is trace class between Hilbert spaces with a\nSchwartz seminorm bound. In particular it is\nHilbert–Schmidt.",
+      "uses": [
+        "UnitaryCoefficientBound",
+        "UnitaryTraceMajorant",
+        "ACAP3",
+        "ACAP5",
+        "CharacterTypeGrowth"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an operator $B$ on $\\mathcal L$ with Schwartz kernel\nput\n$$\n  B=\\sum_\\nu b_\\nu a_\\nu^*,\\qquad\n  \\mathcal Q(B)=\\sum_\\nu q_{b_\\nu}q_{a_\\nu}^*,\\qquad\n  f_B(h)=\\operatorname{Tr}_{\\mathcal L}(\\omega(h)B),            \\tag{D6}\n$$\nwhere $b a^*$ sends $x$ to $(x,a)b$. Use an expansion\nabsolutely summable for each product of Schwartz\nseminorms of the two factors. Here is an elementary\nconstruction with bounds. In each variable translate\na fixed smooth partition of unity on unit cubes,\nobtained by dividing a compact bump by the sum of\nits integer translates. Expand each cut kernel on a\nlarger translated periodic box in a double Fourier\nseries. Multiply the separate exponentials by\ntranslated cutoffs equal to one on the smaller\nsupport and supported inside the larger box. In the\ntwo cube indices and the two Fourier indices the\ncoefficients decrease faster than every inverse\npower by the Schwartz bounds and integration by\nparts, with each estimate controlled by a fixed\nkernel seminorm. The cut exponentials have polynomial\nseminorm growth. This proves the required summability\nand continuity, including convergence of the operator\nseries and the second series in trace norm. It also\nproves that the trace of a Schwartz kernel is its\ndiagonal integral by passing from a single product.",
+      "uses": [
+        "UnitaryCoefficientBound",
+        "UnitaryTraceMajorant",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To check independence and the trace identity, for a\nsingle product use (D5) and cyclicity. For the sum\nwe have $f_B(h)=\\sum_\\nu(\\omega(h)b_\\nu,a_\\nu)$,\nbounded absolutely by $D_N(h)$ times a kernel\nseminorm. By the trace norm bound on $q$ and (D4) on\ncoefficients,\n$$\n     \\sigma(f_B)=\\sum_\\nu q_{a_\\nu}^*q_{b_\\nu},\\qquad\n     \\operatorname{Tr}_{\\mathcal P}\\mathcal Q(B)\n           =\\operatorname{Tr}_{\\mathcal H}\\sigma(f_B).         \\tag{D7}\n$$\nThe integral on the left is weak and the sum on the\nright trace norm convergent. The following identity\nalso proves independence of $\\mathcal Q(B)$ itself.",
+      "uses": [
+        "UnitaryTraceMajorant",
+        "UnitaryCoefficientBound"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

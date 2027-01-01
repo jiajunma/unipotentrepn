@@ -1,0 +1,65 @@
+{
+  "id": "UnitaryQuotientTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/quotient.md §D5",
+  "statement": "The operator 𝒬(B) is independent of the expansion. If a finite measure F on G satisfies the weak identity (D8) then (D9) holds with equality of trace class operators on the quotient and equality of the two traces.",
+  "stmt_deps": [
+    "UnitaryTraceStep"
+  ],
+  "proof_deps": [
+    "UnitaryQuotientOperators",
+    "UnitaryCoefficientBound",
+    "UnitaryTraceMajorant",
+    "ACAP2",
+    "ACAP3"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/quotient.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/quotient.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $F$ be a finite complex measure on $G$.\nSuppose $B$ as in D4 satisfies\non Schwartz vectors\n$$\n   \\omega(F)=\\int_H\\omega(r) B\\omega(r)^{-1}\\,dr               \\tag{D8}\n$$\nin the weak sense. For the right side, absolute\nconvergence against Schwartz vectors follows from\nD1 applied twice and square integrability of $D_N$.\nWe claim the precise trace identity\n$$\n      \\pi(F)=\\mathcal Q(B),\\qquad\n      \\operatorname{Tr}\\pi(F)=\\operatorname{Tr}\\sigma(f_B).   \\tag{D9}\n$$\n\nTest $\\mathcal Q(B)$ between $q_c v$ and $q_d w$\nwith $c,d$ Schwartz and $v,w$ in the dense test space.\nBy (D5) the term for $b a^*$ is\n$$\n \\int_{H^2}(\\omega(h)c,a)(\\omega(l)b,d)\n                         (\\sigma(lh)v,w)\\,dh\\,dl .\n$$\nFor the product of weak integrals take first compact\ncutoffs in both variables. Removing them successively\ngives the product by weak convergence in each variable\nwith the other held fixed, and gives this double\nintegral by domination with\n$D_N(h)D_N(l)|(\\sigma(lh)v,w)|$ times seminorms.\nThe integral is bounded by (D4) for $D_N*D_N$, also\nafter summing the seminorm bounds in (D6). Substitute\n$r=h^{-1}$ and $s=lh$, with product Haar unchanged by\nunimodularity. The inner integral in $r$, summed over\nthe products, is\n$$\n       \\int_H(\\omega(s)\\omega(r)B\\omega(r)^{-1} c,d)\\,dr .\n$$\nIt depends only on $B$, proving the independence in\nD4 even without (D8), by density of these tensors in\nthe quotient.",
+      "uses": [
+        "UnitaryQuotientOperators",
+        "UnitaryCoefficientBound",
+        "UnitaryTraceMajorant"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Under (D8) this becomes $(\\omega(s)\\omega(F)c,d)$.\nIntegrating it against $(\\sigma(s)v,w)$ gives exactly\n$(\\pi(F)q_c v,q_d w)$ by (UT5). To justify this last\ninterchange, in the joint estimate of (UT4)–(UT5)\nbound $2\\sum_{i,j}\\min(u_i,v_j)$ by $2r\\sum_j v_j$,\nwhere $v_j$ are the large positive singular logarithms.\nThe term $-n\\sum_j v_j$ absorbs this bound since\n$2r\\le n$. Thus $D_N(s)$ times seminorms is a majorant\nuniform in $g$. Now (D4) gives absolute convergence. Density proves the operator equality\nand (D7) proves the trace assertion.",
+      "uses": [
+        "ACAP2",
+        "ACAP3",
+        "UnitaryCoefficientBound",
+        "UnitaryQuotientOperators"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

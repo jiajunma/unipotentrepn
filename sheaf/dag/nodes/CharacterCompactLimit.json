@@ -1,0 +1,74 @@
+{
+  "id": "CharacterCompactLimit",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/limit.md §L5",
+  "statement": "The leading limit (L1) holds on all compact smooth symbols, with no additional contribution on the boundary.",
+  "stmt_deps": [
+    "CharacterOrbitCycle"
+  ],
+  "proof_deps": [
+    "RealNilpotentStrata",
+    "RealOrbitTempered",
+    "CharacterIsolatedOrbit",
+    "CharacterTransverse",
+    "CharacterParametrix",
+    "CharacterShrinkingTest"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 286,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/limit.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/limit.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We prove existence of the orbit expansion needed in\nthe induction rule. Work in the setting of T1–T7 and\nwith the Fourier sign of (T3). For a nonzero action\nlet $D$ be the largest half dimension of an orbit in\n$\\Sigma$. We will prove\n$$\n       h^D L_h\\ \\longrightarrow\\\n          \\sum_{\\dim S=2D,\\ S\\subset\\Sigma} c_S\\beta_S,\n       \\qquad c_S>0                                           \\tag{L1}\n$$\non Schwartz tests. On the right a full $G$-orbit is\nused once, with the canonical measure on all of its\ncomponents. For the zero action the distribution and\ncycle are zero.",
+      "uses": [
+        "RealNilpotentStrata",
+        "RealOrbitTempered",
+        "CharacterIsolatedOrbit",
+        "CharacterTransverse",
+        "CharacterParametrix",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now let $\\mu$ be the right side of (L1) with\ncoefficients supplied by L4. The formula is\nalready proved locally on the open complement of\nthe lower dimensional orbits in $\\Sigma$. Take\nsuch a lower orbit $S$ of dimension $2d$ in\ndecreasing order. Off $z=0$ the assertion holds\nin our chart by induction. The transverse measure\n$E(b)=\\mu(s b)$ is finite on compact sets by\nthe preceding argument. Equations (L5) and (L9)\nhold for it on the full inner chart with $D'=D$,\nby invariance and homogeneity. For $E_h=h^D D_h$\nsubtract (L9) from (L6) to obtain with $F_h=E_h-E$\n$$\n F_{h/2}(b)=r F_h(T b)+r F_h(A b)+O(h^\\infty).\n$$\nThe second term tends to zero, uniformly for the\ntests $T^j b$ in place of $b$. Indeed $A T^j b$\nare bounded in all derivatives on one compact\nannulus. Convergence of distributions is uniform\non such a family, by equicontinuity as in T3 and\nprecompactness in the smooth topology from successive\nuniform derivative bounds on a compact set. One\ncan obtain the latter by diagonal extraction on\na countable dense set for all derivatives and the\nmean value theorem. The last error is uniform too.",
+      "uses": [
+        "CharacterTransverse",
+        "CharacterShrinkingTest",
+        "RealOrbitTempered",
+        "CharacterIsolatedOrbit"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Iterate to a fixed interval of larger scales as\nin L4. All the error terms and annulus terms are\nbounded by a constant times the corresponding\ngeometric factor $r^j$. Each of the first finitely\nmany tends to zero, and the remaining sum can\nbe made uniformly small. The last evaluation\non that fixed interval is bounded times $r^j$\nwith $j\\to\\infty$. This proves $F_h(b)\\to0$.\nSubstitution in (L5) gives (L1) locally also\non this stratum. Thus the limit on compact\ntests includes no extra boundary mass.",
+      "uses": [
+        "CharacterTransverse",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

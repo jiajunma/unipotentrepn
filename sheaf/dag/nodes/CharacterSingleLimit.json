@@ -1,0 +1,74 @@
+{
+  "id": "CharacterSingleLimit",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/limit.md §L6",
+  "statement": "For each given action the leading character expansion (L1), (L10) holds on Schwartz tests in any chart tangent to the identity. For a nonzero action the exponent and all orbit coefficients are determined uniquely.",
+  "stmt_deps": [
+    "CharacterOrbitCycle"
+  ],
+  "proof_deps": [
+    "CharacterCompactLimit",
+    "CharacterShrinkingTest",
+    "RealOrbitTempered",
+    "SchwartzFourier",
+    "CharacterFrequencySupport",
+    "CharacterIsolatedOrbit",
+    "RealNilpotentStrata"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/limit.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/limit.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We record why the local limits give (L1) on\nSchwartz tests. For $R\\ge1$ and $u$ supported\nin a fixed compact annulus,\n$$\n                  L_h(u(\\,\\cdot\\,/R))=L_{h/R}(u)\n$$\nexactly by (T3). The distributions $s^D L_s$\nfor $0<s\\le1$ are bounded by a fixed finite\nderivative seminorm on this annulus by T3 and\nL5. Indeed apply the Baire argument of T3 to\nthe pointwise bounded family. Choose a smooth\nunit ball cutoff, write one as this cutoff plus\nthe telescoping differences of its successive\ndyadic enlargements, and apply to $f$. On the\nannulus with $R=2^j$ the bound for $h^D L_h$\nis $R^D$ times this seminorm on $u$, a fixed\nannular cutoff times $f(R\\,\\cdot)$. Thus any\ninverse power of $R$ is available by taking\nsufficiently many Schwartz weights. The sum\nconverges uniformly in $h$, giving (L1) on all\nSchwartz functions, with equicontinuity. The\nconvergence is uniform for bounded Schwartz\nfamilies by the same truncation and precompactness.\nIt also applies to tests converging in Schwartz\ntopology.",
+      "uses": [
+        "CharacterCompactLimit",
+        "CharacterShrinkingTest",
+        "RealOrbitTempered"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In ordinary exponential coordinates with a\ntest density $\\chi(Y)\\phi(Y/h)b(Y)\\,dY$, divide\nthe trace by $h^{m-D}$. Apply (L1) to the Fourier\ntransform with exponential $e^{i\\xi(X)}$ of\n$\\phi(X)b(hX)$. Extend $b$ smoothly with bounded\nderivatives off the cutoff support. These functions\nconverge in Schwartz topology to $b(0)\\phi(X)$\nby the product rule and rapid tails. We obtain\n$$\n         b(0)\\sum_S c_S\n          \\int_S\\!\\int e^{i\\xi(X)}\\phi(X)\\,dX\\,d\\beta_S(\\xi).\n                                                               \\tag{L10}\n$$\nThe inner transform is taken first. In particular\nfor a Haar density in exponential coordinates\n$b(0)\\,dX$ is its tangent measure. Multiplying\nby the square root of the exponential Jacobian\nor by a smooth weight with value one at zero\nleaves the formula unchanged.\n\nFor another smooth chart tangent to the identity,\nsubstitute in the density before transforming.\nOn a sufficiently small support both coordinate\nnorms are comparable and all fixed derivatives\nare bounded. The rescaled change has first\nderivatives uniformly bounded and derivatives\nof order $j\\ge2$ bounded by $C_j h^{j-1}$.\nThe rescaled composition thus converges in\nSchwartz seminorms by convergence on bounded\nsets and the same rapid tails. The Jacobian\ntends to one. A different linear differential\njust transports the tangent density and the\ndual coordinates. This proves the formula\nalso for the Cayley coordinates used below.",
+      "uses": [
+        "CharacterCompactLimit",
+        "SchwartzFourier",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The leading character cycle is the sum of the\norbits in (L1) with these coefficients, using\n(A.1) and (L2). Indeed (L10) is the leading\nhomogeneous character expansion, and it is nonzero\nsince a nonzero action has a nonempty support\nand positive constants by T7 and L4. Its degree\nand coefficients are unique. Fourier inversion\nrecovers the right side of (L1) and the orbits\nare disjoint with positive measures. A second\nnonzero leading limit at a different degree\nis impossible on a test with nonzero coefficient.\nNo bound on the dimension of an induced\nrepresentation has entered the argument.",
+      "uses": [
+        "CharacterFrequencySupport",
+        "CharacterIsolatedOrbit",
+        "RealNilpotentStrata",
+        "RealOrbitTempered",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

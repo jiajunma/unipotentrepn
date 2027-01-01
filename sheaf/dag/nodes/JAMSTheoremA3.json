@@ -1,0 +1,62 @@
+{
+  "id": "JAMSTheoremA3",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/induction.md §M6",
+  "statement": "A-A.3 with the general degree correction. For the given inducing action with cycle ∑ c_S S, normalized induction has cycle ∑ c_S ∑ |F_S(x_O)| O over induced full real orbits, with no change for covers. In a single P-orbit intersection the coefficient multiplier is precisely the index of A.2.",
+  "stmt_deps": [
+    "RealInducedFlags"
+  ],
+  "proof_deps": [
+    "CharacterInductionLimit",
+    "RealInducedDegree",
+    "RealParabolicChart",
+    "CharacterSingleLimit",
+    "RealNilpotentStrata"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Use G with real parabolic P=MU and the entire specified Levi including components. Use the induced group only for the section trace. For the geometric statements take a nilpotent real Levi orbit S of dimension 2d, b=dim U.",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/induction.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For normalized induction\nfrom a given action $\\sigma$ of $M$ with wavefront cycle\n$\\sum_S c_S S$ in the convention (L2), the answer is\n$$\n \\sum_S c_S \\sum_{\\substack{O:\\ \\dim O=2(d+b)\\\\\n                          F_S(x_O)\\ne\\varnothing}}\n                 |F_S(x_O)|\\,O,\\qquad x_O\\in O.                 \\tag{M2}\n$$\nHere $O$ runs through full real $G$-orbits. Only top $S$\noccur on the input. No existence theorem for a smooth\nrealization or equivalence of categories is used.\n\nAt a top point $z=\\eta+v$ of the standard slice every\nvertical tangent is $[B,z]$ with $B\\in\\mathfrak p$\nby (M3). Every tangent $[X,z]$ to the orbit is reached,\nby varying the flag with the compact part of $X$ and\nusing the remaining parabolic variation in the fibre.\nThe differential of $q$ is therefore an isomorphism\nthere by dimension. On two vertical tangents the\nKirillov form is\n$$\n            \\langle z,[B,B']\\rangle\n              =\\langle\\eta,[\\bar B,\\bar B']\\rangle,\n$$\nwhere the bars denote Levi projection. Its restriction\nis pulled back from the Levi orbit. In particular a\npure $r\\in\\mathfrak u$ pairs to zero with the vertical\nspace. Its pairing with a flag tangent represented by\n$X\\in\\mathfrak k$ is, in the order flag first,\n$\\omega_z([X,z],r)=\\langle X,r\\rangle$, by writing\n$r=[B,z]$ and using invariance.",
+      "uses": [
+        "CharacterInductionLimit",
+        "RealInducedDegree",
+        "RealParabolicChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a basis of flag directions, tangents to $S$ and\nradical directions, the top exterior power divided by\nthe factorial must therefore use all $b$ flag-radical\npairs. The remaining factor is the divided top power\non $S$. In absolute value the first factor is the\nproduct of the dual densities $dB\\,dv$. This proves\n$q^*\\beta_O=(\\mathrm{M9})$ by (L2), since\n$(2\\pi)^{-d-b}=(2\\pi)^{-d}(2\\pi)^{-b}$, also at all\nother flags by compact translation. The complement\nis null by M3 on each fibre. On the top set integrate\non injective charts with a partition of unity, or\nuse disjoint measurable pieces from a countable chart\ncover. Every point contributes exactly $|F_S(x)|$\ntimes by change of variables, independent of the\nrepresentative $x$ by equivariance.\n\nThis proves (M2), the corrected form of Theorem A.3,\nfor every given inducing action in the stated range.\nIt is the leading character cycle since M2–M3 give\nat least one top orbit per nonempty input and L4\ngives positive coefficients, so the limit is nonzero\nfor a nonzero action. The leading expansion in\nphysical variables follows as in L6, using the\nuniform estimates of M5. For the zero action both\nsides vanish. For $P=G$ the flag is a point and\nthe same calculation gives the identity. With one\n$P$-orbit in each intersection (M4) gives exactly\nthe index of Definition A.2. This proof of the\ninduction formula has not used an associated-cycle\ncomparison.",
+      "uses": [
+        "RealInducedDegree",
+        "CharacterInductionLimit",
+        "CharacterSingleLimit",
+        "RealNilpotentStrata"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

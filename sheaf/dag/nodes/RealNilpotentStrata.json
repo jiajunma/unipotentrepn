@@ -1,0 +1,73 @@
+{
+  "id": "RealNilpotentStrata",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/limit.md §L1",
+  "statement": "The nilpotent set is a finite union of real connected orbits with strict dimension drop at their boundaries. Each point has a real triple. The orbit densities are invariant, homogeneous of degree half the orbit dimension under positive dilation.",
+  "stmt_deps": [
+    "RealKirillovDensity"
+  ],
+  "proof_deps": [
+    "JosephDimension",
+    "JosephOrbitSeparation",
+    "JosephLeviTriple",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 286,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/limit.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/limit.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Identify with $\\mathfrak g_0$ by (A.1), suppressing\n$i$. The real nilpotent set consists of finitely many\nconnected adjoint orbits. Each is open and closed\nin the real part of its complex connected orbit.\nIndeed the latter is smooth of real dimension the\ncomplex dimension, by conjugation and an averaged\ncoordinate chart as in T1, now with a real involution.\nThe brackets of the real Lie algebra give its full\ntangent by taking real parts. The real connected\norbits are therefore relatively open and the\ncomplement of each is open too.",
+      "uses": [
+        "JosephDimension",
+        "JosephOrbitSeparation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For finiteness here are details of the elementary\nreal algebraic fact used. A set cut out by finitely\nmany polynomial equalities and strict inequalities\nand Boolean operations in real affine space has\nfinitely many connected components. One can partition\nspace into finitely many connected sign sets for a\ngiven polynomial list, by induction on the number of\nvariables. Use the last as the polynomial variable.\nPartition the base first by the degrees including\nidentically zero. For each such choice take the\nproduct of the nonzero polynomials. Refine by the\nbranches of Euclidean division of this product by\nits derivative and subsequent remainders. Each branch\ninvolves only polynomial sign tests on the base,\nby clearing the already nonzero denominators. There\nare finitely many by degree decrease. Intersect\nthese tests with the degree tests for each possible\nproduct, using the induction hypothesis for their\ncommon list. On a resulting connected piece the\nmonic square-free part has continuous coefficients\nand constant degree. Its distinct real roots are\ncontinuous in increasing order and their number is\nlocally constant, by separation of the simple roots.\nFor each original nonzero factor membership of\neach root is locally constant too. In disjoint\nsmall disks around the distinct complex roots,\nthe numbers of roots of that factor counted with\nmultiplicities stay constant by continuity, and\nno new distinct product root can enter a disk.\nUse the graphs and intervening open intervals.\nThese pieces are connected by the product\nparametrizations of the intervals, including the\ntwo unbounded ones. All signs are fixed there.\nA constant product uses just the whole vertical\nline. The induction starts at a point. Apply this\nto the real points of each locally closed complex\norbit in the finite list of O2. It also follows\nfrom O1 that the boundary of each real orbit is\na union of strictly smaller dimensional orbits.",
+      "uses": [
+        "JosephDimension",
+        "JosephOrbitSeparation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every real nilpotent $e$ has a real triple $(e,H,F)$\nwith $[H,e]=2e$, $[e,F]=H$, $[H,F]=-2F$.\nFor $e=0$ use the zero triple. For nonzero $e$ start\nwith a complex triple by O2.\nAll possible $H$ are exactly the affine space\n$$\n             H+(\\ker\\operatorname{ad}e\\cap\n                                  \\operatorname{im}\\operatorname{ad}e).\n$$\nThe inclusion follows from the equations. The\ndirection consists precisely of the highest\nvectors of strictly positive weights in the triple\ndecomposition. Conjugating by their exponentials\nin increasing weight reaches every element of this\naffine space. At weight $j$ the correction to $H$\nis $-j$ times the vector used, and all extra\nchanges have larger weight. The space is stable\nunder real conjugation so averaging gives a real\n$H$. For this $H$ the element $F$ is unique since\nthere is no weight $-2$ in $\\ker\\operatorname{ad} e$.\nThus $F$ is real. In particular positive dilations\npreserve each connected nilpotent orbit.",
+      "uses": [
+        "JosephLeviTriple",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On a real orbit set\n$$\n \\omega_x([A,x],[B,x])=\\langle x,[A,B]\\rangle,\\qquad\n              \\beta_S=(2\\pi)^{-d}|\\omega^d/d!|,\\quad\n                     2d=\\dim S.                               \\tag{L2}\n$$\nInvariance and nondegeneracy of the given pairing\ngive a well-defined invariant nondegenerate form\non the tangent, with closedness by the Jacobi\nidentity on infinitesimal action fields. This\nalso proves even dimension. The absolute volume\nis invariant under the whole group, including\ncomponent permutations. At a point take mass one.\nUnder $x\\mapsto ax$, $a>0$, the form pulls back\nto $a\\omega$ by the displayed formula. Thus the\ndensity pulls back to $a^d\\beta_S$.",
+      "uses": [
+        "JosephOrbitSeparation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "JAMSRealSignedInduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W8",
+  "statement": "A-A.4–7. In the signed indices (9.8) the induced real orbits and full degrees are exactly the terms of (9.36)–(9.37) corrected by A06. Formula (W8) determines all long rows and the stated complement gives length three.",
+  "stmt_deps": [
+    "RealPlaneEntry",
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "JAMSRealSignedStrings",
+    "RealPlaneTop",
+    "JAMSPropositionA6",
+    "RealFormFrames",
+    "RealPlaneDegree",
+    "JAMSPropositionA7",
+    "RealInducedDimension"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In (W4) the maps satisfy $B(Qv,w)=-B(v,Mw)$, by\nskewness and the pairing of $A,S$. For $n\\ge0$,\n$$\n Q_{n+2}^X(x,y)=Q_n^N(Mx,My),\\qquad\n X^{n+3}x=0\\ \\Longleftrightarrow\\ N^{n+1}Mx=0,                 \\tag{W8}\n$$\nby (W4), since $F\\cap\\operatorname{im}N=0$ and the\nscalar in (W7) changes sign. For $n\\ge1$ the map\n$M$ covers the old kernel modulo $H_0$ by W4.\nThis last space lies in the radical of $Q_n^N$.\nThus all old lengths at least two are lengthened\nby two with their signs unchanged. For $n=0$ the\nlength-three pair is the inertia on\n$H_0\\cap F^\\perp$, equivalently on the orthogonal\ncomplement of $V_S$ in $H_0/R_0$.\n\nFor $k\\ge u$ all old length-one rows are therefore\nlengthened to three. The new length-one pair is\nzero unless $a=1$, when it is $(1,1)$ by the split\nplane in W5. The new length-two pair is exactly\nthe inertia of $\\alpha(-\\dot\\epsilon)t(w,Jz)$ on\n$L$. Indeed lift the corner to vectors in $E'$\nfrom $L$. They are killed by $X^2$ and\n$Q_1^X$ restricts to that form. Its rank\n$k-u-a$ is the entire number of length-two\nrows by (W5), so both indices agree. Thus with\n$\\delta_0=k-u\\ge0$ the pair of size $\\delta_0-a$\nis balanced for $B,D,C^*$, arbitrary for $C$\nand its cover, and has both entries even for\n$D^*$. Every listed pair occurs exactly once\nby W1 and W6.",
+      "uses": [
+        "JAMSRealSignedStrings",
+        "RealPlaneTop",
+        "JAMSPropositionA6",
+        "RealFormFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $k<u$ put $A=V_S$. In length one (W7)\non $\\ker X=E\\oplus F$ gives exactly the pair\non $A$. For $b_0=0$ the length-three pair is\nobtained by subtracting this pair from the old\nlength-one pair, and no length-two row appears.\nFor $b_0=1$ the quotient of $K_1$ by the radical\nof $C_1$ is the split symmetric plane of W5.\nIts form gives the length-two inertia $(1,1)$\nby definition of $C_1$ and (W7), since\n$\\epsilon=-1$ and $J^2=1$. The plane $A$ has\none null line. Pairing it off as in W1 shows\nthat the pair lost from length three equals the\npair on $A$ plus $(1,1)$. In both cases the\nlength-one pair is arbitrary for $B,D$, has\nboth entries even for $C^*$, and is balanced\nfor $C$, its cover and $D^*$. The available\npairs are exactly those with the indicated\nsubtraction possible, by the subframe and\nnull-line constructions in W1. They give\ndifferent orbits by W6.\n\nThis is precisely (9.36) and the corrected (9.37).\nFor negative odd $\\delta_0$ in the last line of\n(9.37) the pair removed is $(t,t)$,\n$t=(1-\\delta_0)/2$, the new length-two pair is\n$(1,1)$ and the new length-one pair is\n$(t-1,t-1)$. The coefficient remains two. The\ncomplex shape for the real input follows from\n(W5). More generally the same complex shape\ncalculation without the real form works just\nwith $B$, using ordinary complex elimination in\nW1 and the same open rank conditions in W2–W4.\nThus the complex collapse uses $\\epsilon$ and\nthe signed split uses $\\dot\\epsilon$, as required\nby A06. Equation (W6) supplies the coefficient\nof each actual output in (M2).",
+      "uses": [
+        "JAMSRealSignedStrings",
+        "RealPlaneTop",
+        "RealPlaneDegree",
+        "JAMSPropositionA7",
+        "RealFormFrames",
+        "RealInducedDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

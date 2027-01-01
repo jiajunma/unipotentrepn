@@ -1,0 +1,71 @@
+{
+  "id": "CharacterWordIdeal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/dimension.md §P1",
+  "statement": "Each N_h has a half-integral expansion on the chart. The order spaces are invariant R-modules with (P2), and 𝒥 is a proper two-sided ideal of F⊗𝒰 containing F⊗I.",
+  "stmt_deps": [
+    "CharacterWordOrder"
+  ],
+  "proof_deps": [
+    "CharacterIsolatedOrbit",
+    "CharacterWeightedNorm",
+    "CharacterLocalProduct",
+    "CharacterShrinkingTest",
+    "CharacterLeadingPositive"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Take a nonzero unitary action with smooth compact-finite vectors. Fix a connected orbit S relatively open in Σ, of dimension 2d. A test along S means a compact symbol on any chart on which Σ is just the orbit.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/dimension.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/dimension.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use $F=\\mathbf C((h))$, $R=\\mathbf C[[h]]$,\nand the word filtration $\\mathcal U_n$. Consider\n$A\\in F\\otimes\\mathcal U_n$. It acts on a local test\n$Q_h(f)$ by a finite sum of words in $dU$ with Laurent\ncoefficients. We use the notation $A Q_h(f)$ for\nthis product, interpreting estimates to any finite order\nby truncation. In detail, choose a fixed basis of the\nword space. T2–T4 bound each basis operator on the\ntest in trace norm by a fixed inverse power of $h$.\nThus truncating the coefficients above any sufficiently\nlarge index leaves every coefficient under discussion\nunchanged to the required order. Only in calculations\nwith a fixed order do we evaluate the truncations as\nactual operators. No convergence of a formal series at\npositive $h$ is needed.\n\nPut\n$$\n      N_h(A,f)=h^d\\|A Q_h(f)\\|_{\\rm HS}^2 .\n$$\nBy T4 and L4 this expression has a Laurent asymptotic\nexpansion in powers of $h^{1/2}$ for $f$ supported\nin each isolated chart at $S$. Indeed the adjoint of a\nreal Lie letter is its negative on smooth vectors and\nthe smoothing products have the trace calculus of T2.\nThe trace of the product with its adjoint therefore\nreduces to the symbol expansions, with disjoint\nsupports giving rapid errors. The lower order bound\nis uniform on the chart for a fixed lower valuation\nof the coefficients. The expansion also applies to\nthe polarized expression\n$h^d\\operatorname{tr}((A Q_h(f))^* B Q_h(g))$.",
+      "uses": [
+        "CharacterIsolatedOrbit",
+        "CharacterWeightedNorm",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any integer $j$ let $\\mathcal F_n^j$ consist of\nthe $A$ with $N_h(A,f)=O(h^{j/2})$ on all such tests\nalong $S$. This is an $R$-module, with\n$$\n        h\\mathcal F_n^j=\\mathcal F_n^{j+4}.\n                                                               \\tag{P2}\n$$\nFor this equality it is important that $N_h$ uses\nthe squared norm. Membership is uniform on bounded\nfamilies of tests on a fixed chart by the expansion\nand vanishing of earlier coefficients. The spaces\nare invariant under the connected adjoint group\nby (T4) and unitarity. They are also invariant under\neach infinitesimal adjoint letter. To see this even\non formal words, the derivatives of the finitely many\nadjoint matrices on $\\mathcal U_n$ lie in their\ncomplex linear span as group elements vary, by\nfinite dimensionality. Use the very same constant\nlinear combinations on the Laurent coefficients.",
+      "uses": [
+        "CharacterShrinkingTest",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $\\mathcal J$ consist of words of every finite\ndegree of order $O(h^\\infty)$ in this sense.\nThis is a proper two-sided ideal of $F\\otimes\\mathcal U$\ncontaining $F\\otimes I$. First, multiplication by\na Laurent scalar preserves it and the inclusion\nof $I$ follows from T2. The unit is excluded by\n(L8) and (T8) on a nonzero test on the orbit.\nTo multiply on the right by one Lie letter expand\nthat letter on $Q_h(f)$ by T4. After multiplication\non the left by the fixed word with Laurent\ncoefficients the remainder may be made arbitrarily\nsmall in Hilbert–Schmidt norm, since differentiated\nremainders have the same property with only a\nfixed power loss. Each retained term is rapidly\nsmall by definition. Left multiplication now\nfollows by commuting the letter to the right and\nusing the infinitesimal invariance just proved.\nThis establishes the ideal assertion.",
+      "uses": [
+        "CharacterWeightedNorm",
+        "CharacterIsolatedOrbit",
+        "CharacterLeadingPositive",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "JAMSRealSignedStrings",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W7",
+  "statement": "A-9.1. The indices (W7) classify the full real orbits. Equations (9.1)–(9.9) with the fourth condition on the form identify them with the signed compact orbits of D1, in the imaginary raising convention.",
+  "stmt_deps": [
+    "RealKirillovDensity",
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "RealNilpotentStrata",
+    "JosephFiniteModules",
+    "RealFormFrames",
+    "ACC1",
+    "ACD1"
+  ],
+  "bmsz": {
+    "scope": "JAMS §9.1. Real classical spaces and the six groups of the signed diagram section, including their full compact preimages. Use the trace pairing for (A.1).",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/primitive.tex",
+      "lean/blueprint/src/chapters/real_orbits.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We describe the orbits in the coordinates of (9.8).\nFor a real skew nilpotent $X$ write $A_{n+1}(X)$\nfor the two inertia indices on $\\ker X^{n+1}$ of\n$$\n Q_n^X(v,w)=(-1)^{\\lfloor n/2\\rfloor}\n        \\alpha(\\dot\\epsilon(-1)^n) B(X^n v,Jw).\n                                                                  \\tag{W7}\n$$\nThese are Hermitian by W1. Take a real triple by L1\nand use its complex finite-dimensional strings.\nFor clarity, in an irreducible string a highest\nweight vector of weight $n$ and its successive\nlowerings have raising coefficients $j(n-j+1)$\nin the unscaled lowering basis, by the brackets.\nTermination gives $n\\ge0$ integral and the string\nis the symmetric power of the standard two-space.\nComplete reducibility follows by compact form\naveraging as in the finite module argument. Thus on\n$V$ the summands are $D_{n+1}\\otimes\\mathrm{St}_{n+1}$\nwith $D_{n+1}$ the spaces of intertwining maps.\nThe zero element uses trivial strings only.",
+      "uses": [
+        "RealNilpotentStrata",
+        "JosephFiniteModules",
+        "RealFormFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The standard two-space has real structure conjugation,\n$L$ with rows $(0,1),(-1,0)$, and alternating form\nwith the same matrix, giving positive $B(Lv,Jv)$.\nOn the $n$-th symmetric power restrict its tensor\nform and multiply both the form and the operator\nby $(-1)^{\\lfloor n/2\\rfloor}$ relative to the\ntensor powers. The positive metric is then the\nrestricted tensor metric. Invariance is immediate\non tensors. Any invariant pairing on two strings\nis a homomorphism to the dual, hence zero on different\nlengths and a scalar multiple of this pairing on\nequal lengths, by the highest line and the lowering\nbasis. Thus the fourth condition of (9.1) gives uniqueness\nup to positive scalar. It is required since multiplication\nby $i$ would preserve the first three conditions.\nWe also obtain the orthogonal splitting of $B$ into tensor products. The induced real\nstructure on the multiplicity space sends an\nintertwiner $f$ to $J f J_{\\rm St}^{-1}$, because\nthe triple is real. Its square is $J^2$ and the\nbilinear symmetry there is $\\epsilon(-1)^n$.",
+      "uses": [
+        "RealFormFrames",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On a shorter summand the $n$-th power is zero.\nOn a longer string the image by $X^n$ of the kernel\nin question is zero or in the highest line, which\npairs only with the lowest line outside that kernel.\nOn length $n+1$ only the lowest generator\n$z=e_2^n$ contributes and $X^nz=n!e_1^n$. Since\n$L_{\\rm St}z=(-1)^{\\lfloor n/2\\rfloor}e_1^n$,\n(W7) on these generators is the Hermitian form of\nW1 on the multiplicity space times\n$n!\\,B_{\\rm St}(L_{\\rm St}z,J_{\\rm St}z)>0$.\nThis proves the real classification. The indices\nclassify each multiplicity space by W1, and matching\nthem gives an isometry intertwining $J$ and $X$.\nConversely an intertwiner preserves (W7).",
+      "uses": [
+        "RealFormFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To compare with (9.5), on a multiplicity space take\n$L_D$ equal to $\\alpha(\\dot\\epsilon(-1)^n)$ times\nthe sign operator of the Hermitian form in the\nnormalized frames of W1. It commutes with $J_D$\nsince in the exchanged case conjugation of $i$ and\ninterchange of the signs compensate. It preserves\nthe bilinear form and gives the required positive\nmetric. The tensor $L_D\\otimes L_{\\rm St}$ therefore\nimplements negative transpose on the triple. On\nthe ambient space this compact structure can be\nidentified with the specified one by a real isometry.\nIn fact diagonalize $L/\\alpha(\\dot\\epsilon)$, which\nis self-adjoint for the ambient signature form\n$\\alpha(\\dot\\epsilon) B(v,Jw)$ and is its sign\noperator by positivity. The frames of W1 on its\ndefinite spaces match any two choices. This also\nshows uniqueness up to the actual compact group\nwhen the compatible triple is specified by its\nmultiplicity forms and operators.",
+      "uses": [
+        "RealFormFrames",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The standard string signature is\n$(\\lceil(n+1)/2\\rceil,\\lfloor(n+1)/2\\rfloor)$,\nby the eigenvalues $i,-i$ on the standard two-space\nand the displayed tensor sign. Tensoring gives the\nalternating signature count (9.9). At each length\nthe compact matrix of (9.2) has bottom at\n$(e_1+i e_2)^n$, with $L_{\\rm St}$ eigenvalue\n$(-1)^{\\lfloor n/2\\rfloor}i^n$, equal to one or\n$i$ according to parity. Thus on the lengths with\nfree signs the bottom indices are exactly (W7).\nOn the others both indices must be equal by W1\nand D1.\nConversely all the permitted pairs in D1 occur by\nthe frames of W1 and these tensor products. Their\nsignature fixes the ambient real and compact spaces\nas above. For (9.3) the same argument without $J,L$\nuses complex symmetric or alternating forms on the\nmultiplicity spaces, unique at the allowed sizes\nby diagonal or paired elimination. For (9.5) a\ncompatible homomorphism has these tensor structures\nby division by the standard operators on the\nintertwiner spaces. The matching of the definite\nframes therefore gives compact conjugacy. Under\n(A.1) with the trace pairing the imaginary raising\nelement in (9.2) is $iX$. This proves the orbit\nbijection in the stated conventions, without a\nclaim about characteristic cycles of representations.",
+      "uses": [
+        "ACD1",
+        "RealFormFrames",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
