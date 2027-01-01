@@ -1,0 +1,58 @@
+\chapter{The test for powers of the real trace peak}
+\label{chap:uf_peak_action}
+
+Let $D$ be an action of the full compact group by complex linear isometries with
+finite orthonormal basis $(e_i)_{i\in I}$. Suppose every $k\mapsto D(k)e_i$ is
+continuous. We construct the finite test used in the fixed-operator argument. The
+subsequent translation estimate and positive frequency bound are separate.
+
+\begin{lemma}[Unitary coordinates of the action]
+  \label{thm:ufpa_matrix}
+  \lean{BMSZ.Theory.Paper.JAMS.orbit_matrix_one, BMSZ.Theory.Paper.JAMS.orbit_matrix_mul, BMSZ.Theory.Paper.JAMS.orbit_matrix_adjoint}
+  \lean{BMSZ.Theory.Paper.JAMS.orbit_matrix_entry, BMSZ.Theory.Paper.JAMS.orbit_unitary_matrix}
+  \leanok
+  The matrix $T(k)$ in this basis is a continuous unitary matrix action. Its entries
+  are $\langle e_i,D(k)e_j\rangle$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identity and product rules follow by taking the matrix of the identity map and
+  of a composition. The matrix of each isometry is unitary, so its adjoint equals
+  its inverse, which is $T(k^{-1})$. The basis coordinate formula gives the entry
+  and its continuity by the orbit hypotheses.
+\end{proof}
+
+\begin{lemma}[Trace and normalization]
+  \label{thm:ufpa_trace}
+  \lean{BMSZ.Theory.Paper.JAMS.orbit_trace_coefficient, BMSZ.Theory.Paper.JAMS.peak_scalar_coercion, BMSZ.Theory.Paper.JAMS.peak_conjugate_normalization}
+  \leanok
+  \uses{thm:ufpa_matrix}
+  The trace $z(k)=\mathrm{tr}(D(k))$ is a finite coefficient. For complex $z$ and
+  natural $n$ the complex image of $1/2+\operatorname{Re}(z)/(2n)$ equals
+  $1/2+((2n)^{-1}/2)(z+\bar z)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The trace in coordinates is the sum of diagonal entries. The complex embedding of
+  the real quotient gives $(2n)^{-1}$ times the image of the real part. The sum
+  $z+\bar z$ is the embedding of the real product $2\operatorname{Re}(z)$.
+  Distribute the embedding and cancel the two against the half. No cancellation at
+  $n=0$ is needed.
+\end{proof}
+
+\begin{theorem}[One test at every natural power]
+  \label{thm:ufpa_test}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_coefficient, BMSZ.Theory.Paper.JAMS.unitaryPeak_powers, BMSZ.Theory.Paper.JAMS.unitaryPeak_inverse_test}
+  \leanok
+  \uses{thm:ufpa_trace}
+  Let $n=|I|>0$. The embedded real trace peak $b$ and each power $b^m$ are finite
+  coefficients. For each $m$ there is a finite unitary matrix action $R$, a row $a$
+  and a column $v$, independent of $k$, with $aR(k^{-1})v=b(k)^m$ for all $k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the sum of the trace coefficient and its conjugate, scale by $(2n)^{-1}/2$
+  and add the constant one half. The trace formula and normalization identify the
+  result with the embedded peak. Take tensor powers, starting with the trivial line.
+  Evaluate at the inverse and use inversion invariance of $b$.
+\end{proof}

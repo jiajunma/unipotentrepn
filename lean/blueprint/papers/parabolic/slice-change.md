@@ -56,3 +56,5 @@ retains the full group and has no extra integral hypothesis. It
 still requires the particular subgroups, the orbit model, the
 measurability of the compact lift and the algebraic slice hypotheses.
 No differentiability of this lift follows from measurability.
+
+The [closed slice construction](haar-slice.md) uses the actual compact fibre, with joint measurability from second countability and continuous factors from the closed graph.

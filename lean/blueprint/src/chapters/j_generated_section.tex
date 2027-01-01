@@ -1,0 +1,41 @@
+\chapter{The section on the generated simple summand}
+\label{chap:j_generated_section}
+
+Let $\varphi:H\to G$ be a homomorphism of finite groups. Take complex
+representations $A$ of $H$ on $U$ and $P$ of $G$ on $V$. Let $f:U\to V$ be a nonzero
+$H$-map and let $Z$ be the actual $G$-span of its image.
+
+\begin{lemma}[A split pair with the prescribed inclusion]
+  \label{thm:jsect_pair}
+  \lean{BMSZ.Counting.JInduction.nonzero_restriction_domain, BMSZ.Counting.JInduction.retraction_after_post, BMSZ.Counting.JInduction.generated_split_pair}
+  \leanok
+  If $A$ is simple there are $H$-maps $a:U\to Z$ and $q:Z\to U$ with $ia=f$ and
+  $qa=1$, where $i$ is the actual inclusion. In finite dimension $r=\dim U>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The postcomposition criterion for the containment of $Z$ in itself gives $a$.
+  Finite group semisimplicity gives a subgroup retraction of $f$ since $f$ is
+  injective by simplicity. Compose the retraction with the restricted inclusion.
+  Evaluating on $U$ proves the two identities. If $U$ were zero, the original map
+  would vanish.
+\end{proof}
+
+\begin{theorem}[The explicit section and both actions]
+  \label{thm:jsect_generated}
+  \lean{BMSZ.Counting.JInduction.equivariant_block_section, BMSZ.Counting.JInduction.generated_block_section}
+  \leanok
+  \uses{thm:jsect_pair}
+  Assume both spaces finite dimensional, $A$ simple and
+  $\dim\operatorname{Hom}_H(U,V)=1$. For any compatible coordinates $e:C\times H\to
+  G$ let $m=\dim Z$ and $N=|C|$. With the above $a,q$, evaluation and the normalized
+  section for $s=m/(Nr)$ intertwine both actions, $EJ_s=1$, the image of $J_s$
+  complements $\ker E$, and the kernel dimension is $Nr^2-rm$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On a simple target combine the normalized section and kernel calculation with the
+  two transport identities for these maps. The generated constituent theorem gives
+  simplicity of $Z$ by multiplicity one. Apply the resulting statement with the
+  split pair and positive source dimension just obtained.
+\end{proof}

@@ -1,0 +1,88 @@
+\chapter{Both actions on the induced matrix block}
+\label{chap:j_block_transport}
+
+Let $H,G$ be groups and $\varphi:H\to G$ a homomorphism. Use a bijection $e:C\times
+H\to G$ with $e(c,t)=d_c\varphi(t)$ and $d_c=e(c,1)$. Let $A$ be a complex
+representation of $H$ on $U$ and $S$ one of $G$ on $Z$.
+
+\begin{definition}[Coordinate transport]
+  \label{def:jtr_maps}
+  \lean{BMSZ.Counting.JInduction.blockDest, BMSZ.Counting.JInduction.blockEntry, BMSZ.Counting.JInduction.blockTransport}
+  \leanok
+  Write $(u_g(c),b_g(c))=e^{-1}(gd_c)$. For $x=(g,h)$ define a linear operator on
+  families of endomorphisms of $U$ by $(R_xB)_a=A(b_{g^{-1}}(a)^{-1})
+  B_{u_{g^{-1}}(a)}A(h^{-1})$.
+\end{definition}
+
+\begin{lemma}[Composition and reindexing]
+  \label{thm:jtr_pair}
+  \lean{BMSZ.Counting.JInduction.block_coordinate, BMSZ.Counting.JInduction.block_coordinate_product, BMSZ.Counting.JInduction.block_coordinate_mul}
+  \lean{BMSZ.Counting.JInduction.block_coordinate_one, BMSZ.Counting.JInduction.block_coordinate_inv, BMSZ.Counting.JInduction.block_dest_bijective}
+  \lean{BMSZ.Counting.JInduction.block_dest_sum}
+  \leanok
+  \uses{def:jtr_maps}
+  We have $ge(c,t)=e(u_g(c),b_g(c)t)$. Thus $u_{gg_1}$ for the product of $g$ and
+  $g_1$ is the composite of the two permutations and its subgroup entry is
+  $b_g(u_{g_1}(c))b_{g_1}(c)$. In particular $u_g$ preserves finite sums over $C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the coordinate formula to $gd_c$ and multiply by $\varphi(t)$. Apply this
+  twice and compare both entries by injectivity. At the identity the entries are
+  $c,1$, so $u_{g^{-1}}$ is inverse to $u_g$ and $b_{g^{-1}}(u_g(c))=b_g(c)^{-1}$.
+  Reindex sums by this bijection.
+\end{proof}
+
+\begin{theorem}[The two-sided action]
+  \label{thm:jtr_both}
+  \lean{BMSZ.Counting.JInduction.blockTransport_apply, BMSZ.Counting.JInduction.blockTransport_source, BMSZ.Counting.JInduction.blockTransport_one}
+  \lean{BMSZ.Counting.JInduction.blockTransport_comp_apply, BMSZ.Counting.JInduction.blockTransport_mul, BMSZ.Counting.JInduction.blockTransport_representation}
+  \leanok
+  \uses{thm:jtr_pair}
+  The operators $R_x$ form a representation of $G\times H$. At index $u_g(c)$ the
+  value is $A(b_g(c))B_c A(h^{-1})$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the inverse-coordinate formula at the displayed index. The identity is
+  immediate. In a composite the left factors multiply in the order of the two
+  subgroup entries and the right factors in inverse order. The product formula and
+  surjectivity of the index permutation prove equality at every component.
+\end{proof}
+
+\begin{theorem}[Equivariance of evaluation and restriction]
+  \label{thm:jtr_split}
+  \lean{BMSZ.Counting.JInduction.blockTransport_left_term, BMSZ.Counting.JInduction.blockTransport_evaluate, BMSZ.Counting.JInduction.block_inverse_factor}
+  \lean{BMSZ.Counting.JInduction.blockTransport_right_term, BMSZ.Counting.JInduction.blockTransport_restrict, BMSZ.Counting.JInduction.blockTransport_projection}
+  \lean{BMSZ.Counting.JInduction.blockTransport_kernel}
+  \leanok
+  \uses{thm:jtr_both}
+  For subgroup intertwiners $a:U\to Z$ and $q:Z\to U$, put $L_xT=S(g)T A(h^{-1})$.
+  The translated evaluation $E(B)=\sum_c S(d_c)aB_c$ for finite $C$ and the family
+  $J_s(T)_c=s q S(d_c^{-1})T$ satisfy $ER_x=L_xE$ and $J_s L_x=R_xJ_s$. Thus $J_sE$
+  commutes with the action and $\ker E$ is stable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Reindex the sum by $u_g$. Commute the subgroup action past $a$ and use
+  $gd_c=d_{u_g(c)}\varphi(b_g(c))$. For restriction use
+  $d_{u_g(c)}^{-1}g=\varphi(b_g(c))d_c^{-1}$ and commute the subgroup action past
+  $q$. Compose the identities and apply the first to a vector in the kernel.
+\end{proof}
+
+\begin{lemma}[Change of representatives]
+  \label{thm:jtr_reps}
+  \lean{BMSZ.Counting.JInduction.block_switch_inverse, BMSZ.Counting.JInduction.block_switch_term, BMSZ.Counting.JInduction.block_switch_evaluate}
+  \lean{BMSZ.Counting.JInduction.block_switch_restrict}
+  \leanok
+  \uses{thm:jtr_split}
+  Under $d_c\mapsto d_c\varphi(w_c)$ the invertible coordinate change $B_c\mapsto
+  A(w_c^{-1})B_c$ preserves evaluation and carries the old restriction to the new
+  one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left multiplication by $A(w_c)$ inverts the change. Pass the extra factor through
+  $a$ to cancel it in evaluation. Under inversion of the representative the extra
+  inverse factor appears on the left and passes through $q$ in the restriction.
+\end{proof}

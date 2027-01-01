@@ -58,6 +58,41 @@ class GuidanceTests(unittest.TestCase):
                           dict(prompt="Continuous f"), dict(prompt="∑ i, a i")):
                 self.assertNotIn("finite_continuity", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_complex_embedding_in_conjugate_sum(self):
+        for text in ("Complex.add_conj z", "z + conj z = ↑(2 * z.re)"):
+            req = request(module="CombUnipotent.Unitary.UFExample", prompt=text)
+            for attempt in (req, dict(req, kimi_attempt=1, previous_attempt=None)):
+                got = guided(attempt, self.filter)
+                self.assertIn("conjugate_cast", got["guidance"])
+                self.assertIn("↑(2 * z.re)", got["prompt"])
+                self.assertIn("Complex.ofReal_mul", got["prompt"])
+                self.assertEqual(attempt["goal"], got["goal"])
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                          dict(prompt="conj z"), dict(prompt="Complex.re z")):
+                self.assertNotIn("conjugate_cast", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_applied_lambda_in_a_matrix_action(self):
+        req = request(module="CombUnipotent.Unitary.UFAction",
+                      prompt="unitaryMatrixAction (fun k => T k)")
+        got = guided(req, self.filter)
+        self.assertIn("applied_function", got["guidance"])
+        self.assertIn("dsimp only", got["prompt"])
+        for patch in (dict(prompt="matrixTest"), dict(prompt="fun x => x"),
+                      dict(role="statement"), dict(module="CombUnipotent.Other")):
+            self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_joint_measurability_on_induction_subgroups(self):
+        for text in ("MeasurableMul₂ K", "OrbitModel Q", "orbit_slice_decomposition R"):
+            req = request(module="CombUnipotent.LeviExtension.InducedExample", prompt=text)
+            got = guided(req, self.filter)
+            self.assertIn("subgroup_measure", got["guidance"])
+            self.assertIn("SecondCountableTopology", got["prompt"])
+            self.assertIn("MeasurableMul₂ K", got["prompt"])
+            self.assertIn("inferInstanceAs (SecondCountableTopology ↥(K : Set G))", got["prompt"])
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                          dict(prompt="Measurable f")):
+                self.assertNotIn("subgroup_measure", guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_real_cross_term_position_in_complex_norm_expansion(self):
         req = request(module="CombUnipotent.Unitary.UFExample", prompt="norm_add_sq (𝕜 := ℂ)")
         got = guided(req, self.filter)

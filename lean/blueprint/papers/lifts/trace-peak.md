@@ -53,3 +53,5 @@ Adding a trivial line gives a faithful action on a nonzero space in
 that case as well. The choice of a faithful finite-dimensional action,
 the realization of powers as complex coefficients and the translation
 estimate are separate inputs to the approximation.
+
+For each power a [finite coefficient](matrix-test.md) gives the test on the entire compact group, including its components.

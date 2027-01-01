@@ -1,0 +1,86 @@
+\chapter{Finite unitary matrix coefficients on the full group}
+\label{chap:uf_matrix_coefficients}
+
+Take a group $K$ with a topology. The constructions use all elements of $K$ and
+allow arbitrary finite complex coordinate spaces.
+
+\begin{definition}[An action and its row evaluations]
+  \label{def:ufmc_action}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryMatrixAction, BMSZ.Theory.Paper.JAMS.matrixTest, BMSZ.Theory.Paper.JAMS.finiteUnitaryCoefficient}
+  \leanok
+  A unitary matrix action on a finite index set $I$ satisfies $T(1)=1$,
+  $T(gh)=T(g)T(h)$ and $T(k^{-1})=T(k)^*$, with continuous entries. Put
+  $E(a,M,v)=\sum_i a_i\sum_j M_{ij}v_j$. A finite unitary coefficient is a function
+  $k\mapsto E(a,T(k),v)$ for some such $I,T$ and fixed row and column $a,v$.
+\end{definition}
+
+\begin{lemma}[Entries, constants and scalar multiples]
+  \label{thm:ufmc_entries}
+  \lean{BMSZ.Theory.Paper.JAMS.matrix_action_unitary, BMSZ.Theory.Paper.JAMS.finite_coefficient_const, BMSZ.Theory.Paper.JAMS.matrix_test_scale}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_coefficient_scale, BMSZ.Theory.Paper.JAMS.finite_coefficient_entry}
+  \leanok
+  \uses{def:ufmc_action}
+  Both products of $T(k)$ and its adjoint are the identity. Every entry and every
+  complex constant is a finite coefficient. Scaling a row scales its coefficient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the product law at $k,k^{-1}$ in both orders. Select one row and one
+  column by the corresponding coordinate indicators. The trivial action on a line
+  gives the constant using that scalar as the row and one as the column. Distribute
+  any scalar on the row over the outer sum.
+\end{proof}
+
+\begin{lemma}[Direct sums and traces]
+  \label{thm:ufmc_add}
+  \lean{BMSZ.Theory.Paper.JAMS.matrix_action_sum, BMSZ.Theory.Paper.JAMS.matrix_test_sum, BMSZ.Theory.Paper.JAMS.finite_coefficient_add}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_coefficient_sum, BMSZ.Theory.Paper.JAMS.finite_coefficient_trace}
+  \leanok
+  \uses{thm:ufmc_entries}
+  The block diagonal action is unitary and its evaluation on the joined rows and
+  columns is the sum of the evaluations. Finite sums of coefficients and traces of
+  unitary matrix actions are coefficients.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the laws in the two diagonal blocks. Entries off the diagonal are constantly
+  zero. Split the inner and outer sums over the two sets of indices. Both mixed
+  terms vanish. Induct on the finite set, starting at the constant zero, then sum
+  the diagonal entries for the trace.
+\end{proof}
+
+\begin{lemma}[Tensor products and powers]
+  \label{thm:ufmc_mul}
+  \lean{BMSZ.Theory.Paper.JAMS.matrix_action_tensor, BMSZ.Theory.Paper.JAMS.matrix_product_sum, BMSZ.Theory.Paper.JAMS.matrix_test_tensor_inner}
+  \lean{BMSZ.Theory.Paper.JAMS.matrix_test_tensor, BMSZ.Theory.Paper.JAMS.finite_coefficient_mul, BMSZ.Theory.Paper.JAMS.finite_coefficient_pow}
+  \leanok
+  \uses{thm:ufmc_entries}
+  The Kronecker product action is unitary and evaluation on the tensor rows and
+  columns is the product of the two evaluations. Products and all natural powers of
+  finite coefficients are coefficients.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Kronecker product respects identities, multiplication and adjoints. Each new
+  matrix entry is a continuous product. For fixed output indices $(i,j)$ expand the
+  product of the two inner sums by distributivity. Its term at $(s,t)$ is
+  $T_{is}R_{jt}v_sw_t$ after commuting scalars. The outer sums factor by the same
+  identity with factors $a_i$ and $b_j$. Induction begins with the constant one at
+  exponent zero.
+\end{proof}
+
+\begin{lemma}[The conjugate representation]
+  \label{thm:ufmc_conj}
+  \lean{BMSZ.Theory.Paper.JAMS.matrix_conj_one, BMSZ.Theory.Paper.JAMS.matrix_test_conj, BMSZ.Theory.Paper.JAMS.matrix_action_conj}
+  \lean{BMSZ.Theory.Paper.JAMS.finite_coefficient_conj}
+  \leanok
+  \uses{def:ufmc_action}
+  Conjugating all entries of the action, row and column gives another finite unitary
+  coefficient whose value is the complex conjugate of the original one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Entrywise conjugation fixes the identity matrix, preserves products, commutes with
+  the adjoint and preserves continuity. Move conjugation past the two finite sums
+  and the scalar products in the row evaluation.
+\end{proof}

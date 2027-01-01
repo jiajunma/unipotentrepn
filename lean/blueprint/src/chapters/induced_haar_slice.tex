@@ -1,0 +1,99 @@
+\chapter{A closed parabolic slice and its Haar measure}
+\label{chap:induced_haar_slice}
+
+Let $G$ be a topological group, $Q,K$ subgroups and $K$ compact. Use a flag map $p$
+with fibres $Qx$ and surjective restriction to $K$. Put $H=Q\cap K$ inside $K$.
+Suppose $S\subset Q$ is closed in $G$ and meets every coset $sH$ in $Q$ once. We
+retain the modulus and measure assumptions below.
+
+\begin{lemma}[The compact factor and its graph]
+  \label{thm:ihs_graph}
+  \lean{BMSZ.Theory.LeviExtension.slice_subgroup_choice, BMSZ.Theory.LeviExtension.slice_factor_value, BMSZ.Theory.LeviExtension.slice_graph_iff}
+  \lean{BMSZ.Theory.LeviExtension.slice_graph}
+  \leanok
+  There are $q:G\to Q$, $c:G\to K$ with $x=q(x)c(x)$, $q(x)\in S$. For any such pair
+  $q(x)=xc(x)^{-1}$ and the graph of $c$ is the preimage of $S$ under $(x,k)\mapsto
+  xk^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First choose $x=ak$ by the flag criterion. Write $a=sh$ with $s\in S$ and $h\in
+  H$, then take $q(x)=s$, $c(x)=hk$. Cancel $c(x)$ to find the ratio. If $xk^{-1}\in
+  S$, compare $(xk^{-1})k$ with $q(x)c(x)$. The two elements of $S$ differ on the
+  right by an element of $H$, so are equal. Cancellation gives $c(x)=k$. The
+  converse follows from the ratio.
+\end{proof}
+
+\begin{lemma}[Continuity of both selectors]
+  \label{thm:ihs_continuous}
+  \lean{BMSZ.Theory.LeviExtension.slice_ratio_continuous, BMSZ.Theory.LeviExtension.slice_compact_continuous, BMSZ.Theory.LeviExtension.slice_parabolic_continuous}
+  \lean{BMSZ.Theory.LeviExtension.slice_compact_translate_continuous, BMSZ.Theory.LeviExtension.slice_compact_translate_measurable, BMSZ.Theory.LeviExtension.slice_continuous_pair}
+  \leanok
+  \uses{thm:ihs_graph}
+  The chosen factors are continuous. For each $g$ the map $T_g:k\mapsto c(kg)$ is
+  continuous and hence measurable with the Borel structures.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The ratio is continuous by the group operations. Its preimage of the closed slice
+  gives a closed graph with compact target. Projection of the intersection with
+  $G\times F$ for closed $F\subset K$ now proves continuity of $c$. The ratio
+  formula for $q$ proves continuity into the subgroup topology. Compose $c$ with the
+  continuous inclusion followed by right translation.
+\end{proof}
+
+\begin{lemma}[The actual compact fibre]
+  \label{thm:ihs_fibre}
+  \lean{BMSZ.Theory.LeviExtension.slice_fibre_range, BMSZ.Theory.LeviExtension.slice_fibre_closed, BMSZ.Theory.LeviExtension.slice_fibre_compact}
+  \lean{BMSZ.Theory.LeviExtension.compact_fibre_probability, BMSZ.Theory.LeviExtension.slice_fibre_probability}
+  \leanok
+  For a Hausdorff flag space the subgroup of $K$ cut out by $Q$ is compact. Its
+  inclusion has range exactly those $k\in K$ lying in $Q$. With the Borel structure
+  this subgroup admits a left invariant probability measure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The flag criterion realizes $Q$ as the preimage of the closed point $p(1)$. Pull
+  back along the inclusion of $K$ to get a closed subset of a compact space. The
+  inclusion has the stated range by definition. Normalize left Haar measure on the
+  whole compact group to obtain mass one, also for the trivial group.
+\end{proof}
+
+\begin{lemma}[The prescribed decomposition from Haar data]
+  \label{thm:ihs_orbit}
+  \lean{BMSZ.Theory.LeviExtension.slice_haar_decomposition}
+  \leanok
+  \uses{thm:ihs_continuous,thm:ihs_fibre}
+  Suppose $S$ is stable under conjugation by $H$. Use a second countable locally
+  compact Hausdorff group with the flag data, parabolic modulus identity for left
+  Haar measure, and positive bi-invariant Haar measures on $G,K$ with finite mass on
+  $K$. A factorization in $SK$ with continuous $c$ gives a normalized decomposition
+  with these factors, multiplier $\delta|_Q$ and bijective maps $T_g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Form the orbit model by the flag change of variables with the given measures and
+  modulus. Second countability descends to $K$, so the Borel structure on $K\times
+  K$ is the product measurable structure. Multiplication is jointly measurable. Use
+  the invariant probability on $H$ and the measurable subgroup inclusion to supply
+  the entire compact fibre of the orbit integral. The translated compact factor is
+  measurable. Apply the prescribed slice change of variables, whose bijectivity uses
+  conjugation stability and uniqueness.
+\end{proof}
+
+\begin{theorem}[The normalized compact change of variables]
+  \label{thm:ihs_normalized}
+  \lean{BMSZ.Theory.LeviExtension.slice_translation_homeomorphism, BMSZ.Theory.LeviExtension.closed_slice_normalized_decomposition, BMSZ.Theory.LeviExtension.closed_slice_integral}
+  \leanok
+  \uses{thm:ihs_continuous,thm:ihs_orbit}
+  Under these Haar and slice hypotheses the decomposition has continuous factors,
+  $q(G)\subset S$, and each $T_g$ is a homeomorphism of $K$. For every continuous
+  real $f$ we have $\int_K\delta(q(kg))f(T_gk)\,dk=\int_K f(k)\,dk$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the continuous pair constructed above in the prescribed decomposition. Each
+  continuous bijection from the compact group to itself is a homeomorphism since the
+  target is Hausdorff. Substitute the prescribed multiplier into the Jacobian
+  identity of the decomposition.
+\end{proof}

@@ -45,3 +45,5 @@ $\dim\ker E=Nr^2-rm$. In particular the subtraction is exact in
 the natural numbers. For $r=0$, independently of this normalization
 both $W$ and $D$ are zero. The equivariance, choice of coordinates
 and geometric interpretation require separate comparisons.
+
+Both [group actions](block-transport.md) respect the splitting. The [generated summand](generated-splitting.md) needs a nonzero simple type of multiplicity one and compatible coset coordinates.

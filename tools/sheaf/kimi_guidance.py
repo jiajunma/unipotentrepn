@@ -109,6 +109,28 @@ COORDINATES = (
      "if its arguments are determined by the goal. These pinned API facts override "
      "abbreviated or older spellings in the mathematical outline."),
 )
+CONJ_CAST = (
+    ("conjugate_cast", "Complex.add_conj z gives z + conj z = ↑(2 * z.re), "
+     "with a real product inside the cast. Rewrite by Complex.add_conj first. "
+     "Use push_cast or Complex.ofReal_mul and Complex.ofReal_ofNat before ring. "
+     "The product of the casts is not definitionally the cast of the product."),
+)
+SUBGROUP_MEASURE = (
+    ("subgroup_measure", "On a Borel subgroup K use continuous_subtype_val.measurable "
+     "for the inclusion. MeasurableMul₂ K requires joint measurability on the "
+     "product measurable space. Check SecondCountableTopology on the ambient "
+     "topological group or the subgroup, or an explicit MeasurableMul₂ instance. "
+     "Compactness alone does not supply this instance. For K : Subgroup G "
+     "and a second countable G, if instance search stalls use "
+     "inferInstanceAs (SecondCountableTopology ↥(K : Set G)) to supply "
+     "SecondCountableTopology K."),
+)
+APPLIED_FUNCTION = (
+    ("applied_function", "When a rewrite cannot find a term inside an applied "
+     "lambda, expose the application first. Use change with the evaluated "
+     "expression or dsimp only before rewriting. Retain the chosen dependent "
+     "indices and instances."),
+)
 CONTINUOUS_SUM = (
     ("finite_continuity", "Use continuous_finsetSum s with an explicit finite set and "
      "a proof of continuity at each index in s. For a full sum take Finset.univ. "
@@ -198,7 +220,15 @@ def guided(request, sensitive):
             and "[Fintype " in text):
         rules = _finite_rules(text) + rules
     if request["role"] == "proof":
+        if (module.startswith("CombUnipotent.LeviExtension.Induced") and
+                any(k in text for k in ("MeasurableMul₂", "OrbitModel", "orbit_slice_decomposition",
+                                       "SecondCountableTopology"))):
+            rules = SUBGROUP_MEASURE + rules
         if module.startswith("CombUnipotent.Unitary.UF"):
+            if "fun " in text and ("unitaryMatrixAction" in text or "matrixTest" in text):
+                rules = APPLIED_FUNCTION + rules
+            if "Complex.add_conj" in text or ("conj " in text and ".re" in text):
+                rules = CONJ_CAST + rules
             if ("Continuous" in text and ("∑" in text or "Finset.sum" in text)):
                 rules = CONTINUOUS_SUM + rules
             if "norm_add_sq" in text and ("ℂ" in text or "Complex.re" in text):
