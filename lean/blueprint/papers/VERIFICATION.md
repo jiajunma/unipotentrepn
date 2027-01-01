@@ -2434,6 +2434,28 @@ the hypotheses of the individual declarations.
 | K849A | 7c4474af3c | 66 | 76 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935076, record check 4935138. |
 | K849B | 7c4474af3c | 6 | 232 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935077, record check 4935138. |
 | K849C | 7c4474af3c | 8 | 289 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935078, record check 4935138. |
+| K850A | d3d4bb3114 | 57 | 63 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935117, record check 4935162. |
+
+K850A covers [the zero-dimensional seed](ac/seed.md) at
+`d3d4bb311439619b958125ae7e16f319efb515e2` for
+[the full compact action](https://github.com/jiajunma/unipotentrepn/issues/851).
+Job 4935013 built and audited the proof sources. Job 4935360 checked the
+combined root with 163,682 declarations in 16,901 modules. Reader checked
+65,903 distinct names in 739 chapters. Jobs 4935159 and 4935362 compared
+the same 63 fresh targets before and after integration. The records agree,
+use only the allowed axioms and have no separate statement specifications.
+Job 4935167 matched 54 Kimi proofs and their unchanged files. Kimi supplied
+40 ordinary statements and Codex supplied 14 key statements.
+
+Every simple pair on the zero-dimensional space is a labelled line and
+is automatically admissible and finitely generated. At the zero ideal the
+sector determines the class. The ordinary covers have one class and the
+odd metaplectic covers have two, with one in the genuine sector. Other
+ideals have no class. The proof uses the full cover on the algebraic
+pair. For a positive-dimensional space the zero-orbit component
+calculation in [PG2](ac/good-pairs.md#pg2-the-two-base-tests-on-arbitrary-pairs)
+remains separate, as do the invariant form and its realization on the
+specified real group. A-2.1, A-2.4 and A-3.16 retain their open inputs.
 
 K849A through K849C cover [the two regular actions](https://github.com/jiajunma/unipotentrepn/issues/847),
 [the longest element](https://github.com/jiajunma/unipotentrepn/issues/849) and
