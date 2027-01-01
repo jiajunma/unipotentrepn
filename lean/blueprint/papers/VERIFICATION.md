@@ -2458,6 +2458,40 @@ the hypotheses of the individual declarations.
 | K860A | cb81468cd3 | 16 | 16 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942560, record check 4942632. |
 | K860B | cb81468cd3 | 17 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942564, record check 4942632. |
 | K860C | cb81468cd3 | 15 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942559, record check 4942632. |
+| K861A | ca57239dac | 30 | 30 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942882, record check 4942917. |
+| K861B | ca57239dac | 13 | 13 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942885, record check 4942917. |
+| K861C | ca57239dac | 9 | 9 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942883, record check 4942917. |
+
+K861A, K861B and K861C cover the [generated constituent](joseph/generated.md)
+for [#867](https://github.com/jiajunma/unipotentrepn/issues/867),
+the [half-modulus derivative](parabolic/half-modulus.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+the [weighted projection criterion](lifts/applied-test.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809) at
+`ca57239dac62afef7bc70c7d11e35585b436b2aa`. Job 4942773 passed strict coverage, the library build,
+the audit of 164,687 declarations in 17,694 modules, Reader with 66,751
+distinct names in 765 chapters and the downstream test. All 52
+declarations passed fresh replay and the frozen source comparison
+in job 4942913 with only the allowed axioms. The checks compare type
+hashes without separate statement specifications.
+
+Controller 4942558 finished 247 nodes. Job 4942759 checked the 195
+predecessors and exported 52 new modules. Job 4942869 checked every
+published Kimi body. The 51 proofs took 68 proof attempts and the
+26 ordinary statements took 26 statement attempts. Codex supplied
+25 key statements and one definition. Four additional proof attempts
+on `JGenerateCorestrict` in 4942367 remain exhausted. They are
+excluded from verified totals. The [postcomposition criterion](joseph/post-range.md)
+proves a general image theorem using cancellation and a linear section.
+
+The polynomial application gives `IsJ` for the specified injective
+embeddings and simple input of multiplicity one at first occurrence.
+Identification of the geometric cell and its special type remains open.
+The normalized differential assumes the model and the specified limits
+for the modulus, Levi and compact factors and the orbit. The weighted
+estimate assumes a given irreducible unitary action with a nonzero
+contractive test and the finite-image approximation. It gives a
+dyadic alternative. It does not yet exclude the bad sequence.
 
 K860A, K860B and K860C cover [principal spans](joseph/coset-basis.md),
 [the differential of a factored section](parabolic/section-derivative.md)

@@ -28,6 +28,34 @@ Review each failure before a retry. A successful body ends translation
 for that role. After a fourth failure the next step is a review of the
 statement and all four translations.
 
+## An exhausted proof in the generated span argument
+
+In controller 4942367, the key statement `JGenerateCorestrict` in
+[#867](https://github.com/jiajunma/unipotentrepn/issues/867) received
+four Kimi proof deliveries. The proof goal digest was
+`9b2c93030e6e9a64e3aa96f0c6384c968d767f4e5f30c5402f0539aa48a5acf2`.
+
+| Attempt | Slurm job | Outcome |
+|---|---|---:|---|
+| 1 | 4942394 | compile_failed |
+| 2 | 4942408 | compile_failed |
+| 3 | 4942426 | compile_failed |
+| 4 | 4942431 | compile_failed |
+
+The review found an elaboration problem with the explicit representation
+arguments of the pointwise intertwining equation. No original delivery
+passed review job 4942462 and no fifth proof was requested. The project's
+[proof guidance](../tools/sheaf/kimi_guidance.py) now specifies the argument
+order. The four attempts remain charged to this role and goal. They have no
+entry in the verified proof table.
+
+The [replacement argument](../lean/blueprint/papers/joseph/post-range.md)
+identifies the entire image of postcomposition by an arbitrary injective
+intertwiner. A linear left inverse gives the factor and cancellation proves
+equivariance. Controller 4942558 proved these two facts and the image
+criterion, then applied the criterion to inclusions. K861A records the
+resulting checked declarations.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

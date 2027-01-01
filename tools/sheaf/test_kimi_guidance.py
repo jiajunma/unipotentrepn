@@ -18,6 +18,28 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_real_division_on_initial_proofs_and_retries(self):
+        for mod in ("CombUnipotent.Unitary.UFTestHeight",
+                    "CombUnipotent.LeviExtension.InducedModHalf"):
+            for n in (1, 3):
+                req = request(module=mod, prompt="For real x, show x / b ≤ y / d.",
+                              kimi_attempt=n, previous_attempt=None if n == 1 else "prior")
+                got = guided(req, self.filter)
+                self.assertIn("positive_division", got["guidance"])
+                self.assertIn("div_le_div_iff₀ hb hd", got["prompt"])
+                self.assertIn("a * d ≤ c * b", got["prompt"])
+                self.assertTrue(got["prompt"].endswith(req["prompt"]))
+                for field in ("goal", "role", "kimi_attempt", "previous_attempt"):
+                    self.assertEqual(req[field], got[field])
+
+    def test_real_division_scope(self):
+        req = request(module="CombUnipotent.Unitary.UFTestHeight",
+                      prompt="Use the real lemma div_le_div_iff with positive denominators.")
+        self.assertIn("positive_division", guided(req, self.filter)["guidance"])
+        for other in (dict(req, role="statement"), dict(req, prompt="Use orthogonality."),
+                      dict(req, module="CombUnipotent.CountingProof.HOneRow")):
+            self.assertNotIn("positive_division", guided(other, self.filter)["guidance"])
+
     def test_intertwining_arguments_on_induction_proofs(self):
         req = request(module="CombUnipotent.JInduction.JGenerateImage",
                       prompt="Use f : A.IntertwiningMap (P.comp φ).")

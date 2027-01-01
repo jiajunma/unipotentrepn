@@ -109,6 +109,12 @@ COORDINATES = (
      "if its arguments are determined by the goal. These pinned API facts override "
      "abbreviated or older spellings in the mathematical outline."),
 )
+POSITIVE_DIVISION = (
+    ("positive_division", "For real quotients with hb : 0 < b and hd : 0 < d, "
+     "div_le_div_iff₀ hb hd rewrites a / b ≤ c / d to a * d ≤ c * b. "
+     "For one positive denominator use div_le_iff₀ hb or le_div_iff₀ hb. "
+     "Keep the subscript zero in this Mathlib version. Check positivity first."),
+)
 INTERTWINERS = (
     ("intertwiners", "In this Mathlib version use IntertwiningMap.isIntertwining X Y F g v "
      "with both representations explicit. The field F.isIntertwining' g gives equality "
@@ -170,6 +176,9 @@ def guided(request, sensitive):
             and "[Fintype " in text):
         rules = _finite_rules(text) + rules
     if request["role"] == "proof":
+        if (module.startswith(("CombUnipotent.Unitary.UF", "CombUnipotent.LeviExtension.Induced"))
+                and any(k in text for k in (" / ", "div_le", "le_div", "div_lt", "lt_div"))):
+            rules = POSITIVE_DIVISION + rules
         if module.startswith("CombUnipotent.JInduction."):
             if "IntertwiningMap" in text or "Subrepresentation" in text:
                 rules = INTERTWINERS + rules
