@@ -96,3 +96,5 @@ generated representation is simple, and the simple input is nonzero.
 They require no identification of a module with its algebraic dual.
 The group algebra coordinate lift and comparison with the geometric
 cell quotient remain separate parts of the application.
+
+The [normalized section](split-block.md) splits evaluation and gives its exact nullity when the subgroup type has positive dimension.

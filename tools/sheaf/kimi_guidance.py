@@ -109,6 +109,17 @@ COORDINATES = (
      "if its arguments are determined by the goal. These pinned API facts override "
      "abbreviated or older spellings in the mathematical outline."),
 )
+CONTINUOUS_SUM = (
+    ("finite_continuity", "Use continuous_finsetSum s with an explicit finite set and "
+     "a proof of continuity at each index in s. For a full sum take Finset.univ. "
+     "Use ∑ i ∈ s, f i. The pinned library uses a capital S in the lemma name."),
+)
+NORM_EXPANSION = (
+    ("norm_expansion", "norm_add_sq (𝕜 := ℂ) x y gives ‖x‖ ^ 2 + "
+     "2 * RCLike.re (inner ℂ x y) + ‖y‖ ^ 2 in this order. Keep the middle term "
+     "when using change. After simplifying the real part and unit norms, collect "
+     "the two scalar terms by ring or linarith."),
+)
 POSITIVE_DIVISION = (
     ("positive_division", "For real quotients with hb : 0 < b and hd : 0 < d, "
      "div_le_div_iff₀ hb hd rewrites a / b ≤ c / d to a * d ≤ c * b. "
@@ -187,6 +198,11 @@ def guided(request, sensitive):
             and "[Fintype " in text):
         rules = _finite_rules(text) + rules
     if request["role"] == "proof":
+        if module.startswith("CombUnipotent.Unitary.UF"):
+            if ("Continuous" in text and ("∑" in text or "Finset.sum" in text)):
+                rules = CONTINUOUS_SUM + rules
+            if "norm_add_sq" in text and ("ℂ" in text or "Complex.re" in text):
+                rules = NORM_EXPANSION + rules
         if (module.startswith(("CombUnipotent.Unitary.UF", "CombUnipotent.LeviExtension.Induced"))
                 and any(k in text for k in (" / ", "div_le", "le_div", "div_lt", "lt_div"))):
             rules = POSITIVE_DIVISION + rules

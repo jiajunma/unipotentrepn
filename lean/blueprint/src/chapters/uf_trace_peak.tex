@@ -1,0 +1,115 @@
+\chapter{A strict peak from a faithful action}
+\label{chap:uf_trace_peak}
+
+Let $D$ be an action of a group $K$ by complex linear isometries on an inner product
+space $V$. We use the full group, including all components. A continuous orbit map
+is needed only at each of the indicated vectors.
+
+\begin{definition}[A function of finitely many vectors]
+  \label{def:upeakt}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak}
+  \leanok
+  For a finite family $v_i$ indexed by $I$ with $n=|I|$ set
+  $b(k)=\sum_i\|v_i+D(k)v_i\|^2/(4n)$. Division by zero gives zero for the empty
+  family.
+\end{definition}
+
+\begin{lemma}[Squared displacement and the defect]
+  \label{thm:upeakt_defect}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_nonneg, BMSZ.Theory.Paper.JAMS.unitaryPeak_term, BMSZ.Theory.Paper.JAMS.unitaryPeak_sum}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_displacement, BMSZ.Theory.Paper.JAMS.unitaryPeak_le_one}
+  \leanok
+  \uses{def:upeakt}
+  The function $b$ is nonnegative. For a family of unit vectors the two sums of
+  squared norms of $v_i\pm D(k)v_i$ add to $4n$. If the family is nonempty,
+  $4n(1-b(k))=\sum_i\|v_i-D(k)v_i\|^2$, so $b(k)\le1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use nonnegativity of squares. For two unit vectors the opposite cross terms in the
+  two expansions cancel and the four squared norms add to four. Sum these
+  identities, using norm preservation. For $n>0$ cancel $4n$ in the product with $b$
+  and use nonnegativity of squared displacement.
+\end{proof}
+
+\begin{lemma}[A continuous function on the parameter space]
+  \label{thm:upeakt_energy}
+  \lean{BMSZ.Theory.Paper.JAMS.continuous_family_energy}
+  \leanok
+  For continuous maps $f_i:X\to V$ indexed by a finite set $S$, the function
+  $x\mapsto\sum_{i\in S}\|f_i(x)\|^2$ is continuous, including for $S$ empty.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose each map with the norm and the square and take the finite sum.
+\end{proof}
+
+\begin{lemma}[The equality set and inversion]
+  \label{thm:upeakt_stabilizer}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_zero_sum, BMSZ.Theory.Paper.JAMS.unitaryPeak_eq_one, BMSZ.Theory.Paper.JAMS.unitaryPeak_one}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_inverse_norm, BMSZ.Theory.Paper.JAMS.unitaryPeak_inv}
+  \leanok
+  \uses{thm:upeakt_defect,thm:upeakt_energy}
+  For a nonempty family of unit vectors, $b(k)=1$ if and only if $D(k)v_i=v_i$ for
+  all $i$. In particular $b(1)=1$. For any finite family, $b(k^{-1})=b(k)$ and $b$
+  is continuous if all the orbit maps of its vectors are continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A sum of nonnegative terms is zero precisely when every summand vanishes. Apply
+  this to the displacement formula and then take the identity. For inversion apply
+  the isometry $D(k)$ to each sum vector for $k^{-1}$ and commute the two summands.
+  Continuity follows from finite summation, norm and division by a constant.
+\end{proof}
+
+\begin{theorem}[Strict inequality away from the identity]
+  \label{thm:upeakt_strict}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_basis_fixed, BMSZ.Theory.Paper.JAMS.unitaryPeak_strict}
+  \leanok
+  \uses{thm:upeakt_stabilizer}
+  For a faithful action an element fixing an orthonormal basis is the identity. If
+  this basis is nonempty, its peak is strictly below one at every other group
+  element.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The underlying linear maps agree on a basis and so agree everywhere. Therefore the
+  two isometries coincide and faithfulness gives equality of group elements. Combine
+  the bound and the stabilizer criterion.
+\end{proof}
+
+\begin{theorem}[The coefficient in trace form]
+  \label{thm:upeakt_trace}
+  \lean{BMSZ.Theory.Paper.JAMS.sum_sq_norm_of_add, BMSZ.Theory.Paper.JAMS.unitaryPeak_sum_re, BMSZ.Theory.Paper.JAMS.unitaryPeak_trace_re}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_trace}
+  \leanok
+  \uses{def:upeakt}
+  For finite families $x_i,y_i$ the sum of squared norms of their sums is
+  $\sum_i\|x_i\|^2+2\sum_i\operatorname{Re}\langle x_i,y_i\rangle+\sum_i\|y_i\|^2$.
+  For a nonempty orthonormal basis,
+  $b(k)=1/2+\operatorname{Re}\operatorname{tr}D(k)/(2n)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the square and sum the three terms separately. The two outer sums each
+  equal $n$ for the basis and its translates. In an orthonormal basis the sum of
+  these matrix coefficients is the trace. Pass the real part through the finite sum
+  and divide by $4n$.
+\end{proof}
+
+\begin{theorem}[A common power for the open cover]
+  \label{thm:upeakt_power}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_power_cover}
+  \leanok
+  \uses{thm:upeakt_strict,thm:upeakt_defect}
+  For a compact topological group with the faithful action, a nonempty orthonormal
+  basis with continuous orbit maps and an open identity neighbourhood $O$, there are
+  $0\le a<r<1$, a finite $D_0\subset K$ and an integer $m>0$ with $b\le a$ off $O$,
+  every $k$ satisfying $b(h^{-1}k)>r$ for some $h\in D_0$, and $8|D_0|a^m\le r^m$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the finite cover and power selection theorem with the continuous nonnegative
+  function above. The stabilizer criterion at one and the strict inequality
+  elsewhere give its peak hypotheses.
+\end{proof}

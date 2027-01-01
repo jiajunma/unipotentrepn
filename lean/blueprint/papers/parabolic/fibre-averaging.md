@@ -57,3 +57,5 @@ the flag and Haar hypotheses is given by the project theorem
 Jacobian for every compact test. Neither the particular real
 decomposition nor the construction of its modulus and Haar data
 is assumed to follow from the formal calculation.
+
+The [chosen slice](slice-change.md) supplies a normalized decomposition without an additional change-of-variables assumption under the stated orbit and measure hypotheses.

@@ -1,0 +1,102 @@
+\chapter{The change of variables on the chosen slice}
+\label{chap:induced_slice_change}
+
+Use an orbit model for a group $G$, subgroups $Q,K$, projection $p$, positive
+multiplier $\delta$ and a measure $\mu$ on $K$. Let $j:H\to K$ have image $K\cap Q$.
+When integrating over the fibre, use a measurable $j$, the given measurable
+operations and a left invariant probability on $H$, with $\mu$ s-finite and left
+invariant.
+
+\begin{lemma}[The flag and compact fibre]
+  \label{thm:ilift_data}
+  \lean{BMSZ.Theory.LeviExtension.orbit_factor_flag, BMSZ.Theory.LeviExtension.orbit_lift_member, BMSZ.Theory.LeviExtension.orbit_lift_same}
+  \lean{BMSZ.Theory.LeviExtension.orbit_lift_weight, BMSZ.Theory.LeviExtension.orbit_lift_density}
+  \leanok
+  The orbit model supplies the flag. For $g\in G$ any two lifts $T,B$ of $k\mapsto
+  p(kg)$ have $T(k)B(k)^{-1}\in j(H)$. The weight $\delta(kg)$, and the associated
+  nonnegative extended density for a change with this weight, are invariant under
+  left translation by $j(H)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the flag fields of the orbit model. The flag equality puts the ratio in $Q$
+  and it already lies in $K$. Every $j(h)$ lies in $Q$, so covariance and the value
+  one on $K$ give $\delta(j(h)kg)=\delta(kg)$. Substitute this into the density
+  formula.
+\end{proof}
+
+\begin{theorem}[A change with the given compact map]
+  \label{thm:ilift_change}
+  \lean{BMSZ.Theory.LeviExtension.orbit_lift_push, BMSZ.Theory.LeviExtension.orbit_lift_change, BMSZ.Theory.LeviExtension.orbit_lift_quasi}
+  \leanok
+  \uses{thm:ilift_data}
+  Suppose $T:K\to K$ is measurable with $p(T(k))=p(kg)$ and $T(j(h)k)=j(h)T(k)$. For
+  any change of variables supplied at $g$ with this flag and weight, its density
+  times $\mu$ pushes forward to $\mu$ under $T$ as well. There is a change with map
+  $T$ and weight $\delta(kg)$. In particular the inverse image by $T$ of a null set
+  is null.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the compact fibre integral theorem with the first change as the reference
+  lift. Its Jacobian is measurable and positive. The preceding properties of the
+  density and ratio give the pushforward. Now take the witness from the orbit model
+  and keep its weight while using $T$ as the map. Apply the null set property of a
+  positive change.
+\end{proof}
+
+\begin{lemma}[Real tests and complex pairing]
+  \label{thm:ilift_tests}
+  \lean{BMSZ.Theory.LeviExtension.orbit_lift_integral, BMSZ.Theory.LeviExtension.orbit_lift_pairing}
+  \leanok
+  \uses{thm:ilift_change}
+  For measurable real $f$ one has $\int_K \delta(kg) f(T(k))\,d\mu=\int_K f\,d\mu$.
+  For measurable complex $u,v$ and multipliers with $\rho(k)\sigma(k)=\delta(kg)$
+  the bilinear pairing of the translates $\rho(u\circ T),\sigma(v\circ T)$ equals
+  that of $u,v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the change just constructed. Substitute its map and weight into the real
+  integral identity and the complex pairing identity, respectively.
+\end{proof}
+
+\begin{lemma}[Normalization with the prescribed factors]
+  \label{thm:ilift_jac}
+  \lean{BMSZ.Theory.LeviExtension.orbit_factor_projection, BMSZ.Theory.LeviExtension.orbit_factor_modulus, BMSZ.Theory.LeviExtension.orbit_factor_equivariance}
+  \lean{BMSZ.Theory.LeviExtension.orbit_factor_jacobian}
+  \leanok
+  \uses{thm:ilift_tests}
+  Let $x=q(x)c(x)$ with $q(x)\in Q$, $c(x)\in K$. Then $p(c(x))=p(x)$ and
+  $\delta(q(x))=\delta(x)$. Suppose $c(hx)=hc(x)$ for $h\in K\cap Q$ and $k\mapsto
+  c(kg)$ is measurable for every $g$. Then these maps are equivariant and the real
+  integral formula holds with $T(k)=c(kg)$ and weight $\delta(q(kg))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the flag identity and covariance of the multiplier at $q(x)$. Each $j(h)$ is
+  in the intersection, so the equivariance of $c$ gives that of $T$. Use the real
+  test identity and substitute the computed weight.
+\end{proof}
+
+\begin{theorem}[A normalized decomposition using this slice]
+  \label{thm:ilift_chosen}
+  \lean{BMSZ.Theory.LeviExtension.orbit_factor_character, BMSZ.Theory.LeviExtension.prescribed_decomposition, BMSZ.Theory.LeviExtension.orbit_slice_equivariant}
+  \lean{BMSZ.Theory.LeviExtension.orbit_slice_bijective, BMSZ.Theory.LeviExtension.orbit_slice_decomposition}
+  \leanok
+  \uses{thm:ilift_data,thm:ilift_jac}
+  The multiplier restricts to a positive character of $Q$. With the Borel structure
+  on $K$, the prescribed equivariant factors give a normalized decomposition with
+  that character. In particular assume $q(x)$ lies in a subset of $Q$ stable under
+  conjugation by $K\cap Q$, any two of whose elements $s,t$ with $s^{-1}t\in K$ are
+  equal. Under the same factorization and measurability hypotheses the normalized
+  decomposition then exists and each $k\mapsto c(kg)$ is bijective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Covariance gives multiplicativity and the unit is in $K$. Use positivity from the
+  model and the normalized integral for continuous tests, which are measurable. For
+  the specified slice the uniqueness calculation gives equivariance and the flag
+  bijection theorem applies to every right translate. Use the decomposition just
+  constructed.
+\end{proof}

@@ -43,6 +43,31 @@ class GuidanceTests(unittest.TestCase):
                       dict(req, module="CombUnipotent.Unitary.UF")):
             self.assertNotIn("simple_module", guided(other, self.filter)["guidance"])
 
+    def test_continuity_of_finite_sums(self):
+        for role_number in (1, 3):
+            req = request(module="CombUnipotent.Unitary.UFExample",
+                          prompt="Continuous (fun t => ∑ i ∈ s, g i t)",
+                          kimi_attempt=role_number, previous_attempt=None if role_number == 1 else "old")
+            got = guided(req, self.filter)
+            self.assertIn("finite_continuity", got["guidance"])
+            self.assertIn("continuous_finsetSum s", got["prompt"])
+            self.assertTrue(got["prompt"].endswith(req["prompt"]))
+            for key in ("goal", "kimi_attempt", "previous_attempt"):
+                self.assertEqual(got[key], req[key])
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                          dict(prompt="Continuous f"), dict(prompt="∑ i, a i")):
+                self.assertNotIn("finite_continuity", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_real_cross_term_position_in_complex_norm_expansion(self):
+        req = request(module="CombUnipotent.Unitary.UFExample", prompt="norm_add_sq (𝕜 := ℂ)")
+        got = guided(req, self.filter)
+        self.assertIn("norm_expansion", got["guidance"])
+        self.assertIn("‖x‖ ^ 2 + 2 * RCLike.re (inner ℂ x y) + ‖y‖ ^ 2", got["prompt"])
+        self.assertIn("ring or linarith", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt="norm_add_sq (𝕜 := ℝ)"), dict(prompt="Complex.re z")):
+            self.assertNotIn("norm_expansion", guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_real_division_on_initial_proofs_and_retries(self):
         for mod in ("CombUnipotent.Unitary.UFTestHeight",
                     "CombUnipotent.LeviExtension.InducedModHalf"):

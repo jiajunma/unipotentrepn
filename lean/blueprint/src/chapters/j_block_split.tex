@@ -1,0 +1,86 @@
+\chapter{An explicit section of the induced matrix operator}
+\label{chap:j_block_split}
+
+Use a complex representation $S$ of $G$ on $Z$ and linear maps $a:U\to Z$, $q:Z\to
+U$. The family of operators is indexed by $C$, with representatives $d_c\in G$.
+Write $W=\prod_c\operatorname{End}(U)$ and $D=\operatorname{Hom}(U,Z)$.
+
+\begin{definition}[The coset sum and restrictions]
+  \label{def:jblk_maps}
+  \lean{BMSZ.Counting.JInduction.blockEvaluate, BMSZ.Counting.JInduction.blockRestrict}
+  \leanok
+  For $s\in\mathbb C$ let $J_s(T)_c=s q S(d_c^{-1})T$ on $D$. For finite $C$ set
+  $E(B)=\sum_c S(d_c)aB_c$ on $W$. These are linear maps.
+\end{definition}
+
+\begin{lemma}[Composition through the conjugation sum]
+  \label{thm:jblk_total}
+  \lean{BMSZ.Counting.JInduction.blockEvaluate_apply, BMSZ.Counting.JInduction.blockRestrict_apply, BMSZ.Counting.JInduction.blockEvaluate_term}
+  \lean{BMSZ.Counting.JInduction.blockEvaluate_restrict, BMSZ.Counting.JInduction.blockEvaluate_scalar}
+  \leanok
+  \uses{def:jblk_maps}
+  For $x\in U$ the evaluation gives $\sum_c S(d_c)a(B_c x)$ and the restriction at
+  $c$ gives $s q S(d_c^{-1})T x$. Thus $E J_s(T)x=s(\sum_c S(d_c)aq S(d_c^{-1})) T
+  x$. If the sum in parentheses is $t$ times the identity with $st=1$, then $E
+  J_s=1_D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate each map using projection, composition and scalar multiplication. In the
+  composite move $s$ through $a$ and $S(d_c)$ in each term, then past the finite
+  sum. Substitute the scalar formula and cancel $st$.
+\end{proof}
+
+\begin{theorem}[A normalized right inverse on the entire block]
+  \label{thm:jblk_section}
+  \lean{BMSZ.Counting.JInduction.block_card_ne_zero, BMSZ.Counting.JInduction.block_target_dimension, BMSZ.Counting.JInduction.block_scalar_cancel}
+  \lean{BMSZ.Counting.JInduction.block_normalization, BMSZ.Counting.JInduction.block_right_inverse}
+  \leanok
+  \uses{thm:jblk_total}
+  For a homomorphism $\varphi:H\to G$ of finite groups and coset coordinates
+  $e:C\times H\simeq G$ take $d_c=e(c,1)$, with $e(c,h)=d_c\varphi(h)$. Suppose $S$
+  is simple, $a,q$ intertwine the subgroup actions and $qa=1_U$. Assume finite
+  dimensions $r=\dim U>0$ and $m=\dim Z$. Then $N=|C|>0$ and $r\le m$. For
+  $s=m/(Nr)$ the section satisfies $E J_s=1_D$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The inverse coordinates of the identity give an element of $C$. A left inverse
+  makes $a$ injective, proving the dimension bound. Thus $m,N,r$ are nonzero as
+  complex numbers and $(m/(Nr))(Nr/m)=1$. Apply the coset projection identity and
+  the preceding composite formula.
+\end{proof}
+
+\begin{lemma}[The two complementary summands]
+  \label{thm:jblk_complement}
+  \lean{BMSZ.Counting.JInduction.block_split_maps, BMSZ.Counting.JInduction.block_split_idempotent, BMSZ.Counting.JInduction.block_split_disjoint}
+  \lean{BMSZ.Counting.JInduction.block_split_sup, BMSZ.Counting.JInduction.block_split_complement}
+  \leanok
+  If complex linear maps $F:X\to Y$, $J:Y\to X$ satisfy $FJ=1$, then $F$ is onto,
+  $J$ is injective and $JF$ is idempotent. The range of $J$ and kernel of $F$ are
+  complementary in $X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $Jy$ as a preimage and apply $F$ to detect equality in the domain of $J$. The
+  middle two factors in $JFJF$ cancel. If $Jy$ is in the kernel then $y=0$. Write
+  any $x$ as $JFx+(x-JFx)$ in the respective spaces.
+\end{proof}
+
+\begin{theorem}[Exact kernel dimension and the splitting]
+  \label{thm:jblk_dimension}
+  \lean{BMSZ.Counting.JInduction.block_source_dimension, BMSZ.Counting.JInduction.block_kernel_add, BMSZ.Counting.JInduction.block_kernel_dimension}
+  \lean{BMSZ.Counting.JInduction.block_split}
+  \leanok
+  \uses{thm:jblk_section,thm:jblk_complement}
+  For finite-dimensional spaces and finite $C$, $\dim W=Nr^2$. For any surjection
+  $F:W\to D$ one has $rm+\dim\ker F=Nr^2$ and $\dim\ker F=Nr^2-rm$. Under the
+  hypotheses of the normalized right inverse, $E$ is onto, $J_s$ is injective, its
+  range complements $\ker E$, and the displayed formula holds for $\ker E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the dimensions of finite products and of spaces of linear maps. The range of a
+  surjection is all of $D$, of dimension $rm$, so rank and nullity give the equality
+  and justify the subtraction. Apply the previous two results to the explicit maps.
+\end{proof}

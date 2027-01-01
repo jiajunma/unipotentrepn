@@ -37,3 +37,5 @@ test vectors, and their values on the fixed projection agree. The
 finite-dimensional realization of the coefficient, the peak function
 from a faithful compact representation, and the choice of $O$ giving
 the required translation bound must still be supplied.
+
+A [faithful finite-dimensional action](trace-peak.md) gives a strict peak by the normalized real trace.
