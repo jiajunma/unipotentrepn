@@ -495,6 +495,8 @@ For A-A.1–3 see [the real degree and section trace](wavefront/induction.md) ([
 
 For A-A.4–7 and A-9.1 see [real planes and primitive signs](wavefront/planes.md) ([#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#709](https://github.com/jiajunma/unipotentrepn/issues/709)). W5 handles every point of the flag fibre and realizes its possible second flag by a real reflection. This proves the one-index condition in these groups. W7–W8 apply the string normalization and give the corrected signed lists in (9.36)–(9.37). This real cycle calculation is independent of the algebraic section proof of (9.38).
 
+For the analytic part of [#765](https://github.com/jiajunma/unipotentrepn/issues/765), [D1–D6](wavefront/quotient.md) give the Hilbert space estimate (D4) for the single and double integrals and the character identity (D9) on each integral quotient. The argument applies to the covers and to equal adjacent widths. The operator test (D8) and the real orbit it detects are separate steps.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.

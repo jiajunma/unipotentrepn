@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryTraceMajorant",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/quotient.md §D1",
+  "statement": "The positive flag integral φ satisfies (D1)–(D2). It majorizes each test coefficient up to a vector-dependent constant, and D_N bounds the smaller oscillator coefficients with fixed Schwartz seminorms.",
+  "stmt_deps": [
+    "UnitaryTraceStep"
+  ],
+  "proof_deps": [
+    "ACAP1",
+    "ACAP2",
+    "RealParabolicChart",
+    "ACAP3"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/quotient.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/quotient.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "On $H$ put $r$ equal to the smaller signature entry of\n$W$, let $u_1\\ge\\cdots\\ge u_r\\ge0$ be its Cartan coordinates\nand put $\\rho_j=n-2j+1$. For any real $l\\ge0$ define\n$$\n                 D_l(h)=\\prod_{j=1}^r (\\cosh u_j)^{-l}.\n$$\nIn an orthonormal signed basis write $P(h)$ for the\npositive-to-positive block. Its singular values are\nthe $\\cosh u_j$ and additional ones, by the two compact\nfactors and the hyperbolic blocks. Thus\n$D_l(h)=|\\det P(h)|^{-l}$. In particular it is symmetric\nunder inversion. By the squeeze estimate of (UT4)–(UT5)\nthe coefficient of $\\omega(1,h)$ between Schwartz\nvectors is bounded by $D_N(h)$ times a product of fixed\nSchwartz seminorms.",
+      "uses": [
+        "ACAP1",
+        "ACAP2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take an orthonormal Witt basis with outer isotropic\nlines paired to one. This means orthonormal for the\nauxiliary positive metric. Use the maximal isotropic\nflag of successive initial vectors. Write $t(h)$ for\nthe logarithms of the positive diagonal entries in\ntriangular factorization $h=\\kappa a_t n_+$ with the\ncompact centralizer absorbed into $\\kappa$. The\nintervening definite block has diagonal identity in\n$a_t$. The compact group is transitive on these flags.\nIndeed an isotropic plane projects injectively to\nboth signed summands and the two projected Gram\nmatrices agree. Orthogonalizing the projected flag\nand extending the frames gives compact transport.\nUpper triangular isometries of the flag have diagonal\nmoduli $e^{t_i}$ with reciprocal opposites and a\nunitary definite block, which gives the factorization.\nThe first $j$ column volume of $h$ is\n$\\exp(t_1+\\cdots+t_j)$ by the triangular form. Hence\n$t$ is continuous, left compact invariant, and\n$t(gp)=t(g)+t(p)$ for a flag stabilizer element $p$.",
+      "uses": [
+        "ACAP1",
+        "RealParabolicChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "With $\\lambda_j=k'$ for every $j$, define\n$$\n \\varphi(h)=\\int_{K_H}\n              \\exp\\langle \\lambda-\\rho,t(hc)\\rangle\\,dc .\n$$\nIt is positive, bi-compact, inversion symmetric by the\nCartan form of the inverse, and\n$$\n        \\int_{K_H}\\varphi(h c l)\\,dc\n                    =\\varphi(h)\\varphi(l).                    \\tag{D1}\n$$\nIndeed in the inner flag integral factor $l c'$ into\ncompact and triangular parts. Use additivity and absorb\nthe compact factor by right invariance of $dc$.\nMoreover\n$$\n         \\varphi(h)\\ \\ge C\\exp\\langle\\lambda-\\rho,u\\rangle\n                                                               \\tag{D2}\n$$\nwith fixed $C>0$. Take $h=a_u$. On a fixed compact\nneighbourhood of one of positive measure all leading\nminors of $c$ of sizes through $r$ have absolute value\nat least $1/2$. The first $j$ column volume after $a_u$\nis at least $e^{u_1+\\cdots+u_j}/2$ by that minor and\nat most $e^{u_1+\\cdots+u_j}$ by the exterior norm.\nThus $t_j(a_u c)-u_j$ stays bounded, giving (D2).\nBy (UT4), every coefficient between test vectors is\nbounded by a constant depending on them times $\\varphi$,\nsince the spare factor $e^{-\\sum u_i}$ absorbs the\npolynomial. For $r=0$ take $\\varphi=D_l=1$.",
+      "uses": [
+        "ACAP1",
+        "ACAP3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

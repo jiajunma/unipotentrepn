@@ -1,0 +1,55 @@
+{
+  "id": "UnitaryTraceTail",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/quotient.md §D6",
+  "statement": "The smaller trace norm estimate (D10) holds for tests dominated with their compact derivatives as stated, including f_B.",
+  "stmt_deps": [
+    "UnitaryTraceStep"
+  ],
+  "proof_deps": [
+    "UnitaryCoefficientBound",
+    "UnitaryQuotientOperators",
+    "CharacterTypeGrowth",
+    "UnitaryTraceMajorant"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/quotient.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/quotient.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For later use, let $f$ be smooth on $H$ with its\nderivatives through order $2j$ under left compact\ntranslations bounded by $A D_N$, where $j$ is so large\nthat $D_{K_H}^{-j}$ on $\\mathcal H$ is trace class.\nThen\n$$\n          \\|\\sigma(f)\\|_1\\le C A .                             \\tag{D10}\n$$\nIndeed by (D4) each differentiated function gives a\nbounded weak operator with norm at most a constant\ntimes $A$. Pair with compact-finite vectors, change\nvariables by left compact multiplication and move\nthe derivatives to the function. The derivative\nidentities follow by dominated convergence, using\nleft compact invariance of $D_N$ and (D4). Applying\nthe inverse compact power proves (D10) by density.\nThe derivatives of $f_B$ have such bounds since the\ncompact Lie letters may be put on the outside\nSchwartz vector and the sum in (D6) has the stated\nseminorm control. This permits the character test\nin (D9) to be localized with an actual trace norm\nestimate on the discarded part.",
+      "uses": [
+        "UnitaryCoefficientBound",
+        "UnitaryQuotientOperators",
+        "CharacterTypeGrowth",
+        "UnitaryTraceMajorant"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
