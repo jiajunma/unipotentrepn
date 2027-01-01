@@ -85,3 +85,5 @@ section. No faithfulness hypothesis on either action occurs. The actual
 basal row formulas, strict vanishing, the comparison with polynomial
 evaluation and the two actions on the quotient remain part of
 [#721](https://github.com/jiajunma/unipotentrepn/issues/721).
+
+The [homogeneous power tests](power-column.md) detect the restricted column and identify the test kernel on any split quotient.

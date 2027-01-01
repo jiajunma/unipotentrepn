@@ -60,3 +60,5 @@ The actual chart, both coordinate identities for each flag and
 the evaluation of this real determinant on the specified classical
 groups remain to be supplied. The comparison alone does not construct
 the induced module or prove its associated cycle formula.
+
+The [moving Gram projections](projector-flag.md) supply the quotient target for a full stabilizer with compact representatives.

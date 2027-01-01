@@ -1,0 +1,99 @@
+\chapter{Reading a supported column on pure powers}
+\label{chap:j_power_column}
+
+For issue \#875 in Counting (3.17), let $E$ be a complex vector space. Use the
+actual function space $V_d=\operatorname{Powers.space}(\top,d)$ for any natural
+degree $d$.
+
+\begin{definition}[Power inputs and tests]
+  \label{def:jpc_map}
+  \lean{BMSZ.Counting.JInduction.homogeneousInput, BMSZ.Counting.JInduction.powerRead, BMSZ.Counting.JInduction.powerColumn}
+  \leanok
+  Let $b_\nu(x)=\nu(x)^d$ for $\nu\in E^*$. Write $\Phi(A)(\nu,x)=(A b_\nu)(x)$ for
+  $A\in\operatorname{End}(V_d)$. With maps $q:V_d\to U$, $i:Z\to V_d$ put
+  $\Phi_{i,q}(T)=\Phi(iTq)$ for $T:U\to Z$.
+\end{definition}
+
+\begin{lemma}[All degrees]
+  \label{thm:jpc_span}
+  \lean{BMSZ.Counting.JInduction.homogeneous_input_apply, BMSZ.Counting.JInduction.homogeneous_input_degree_zero, BMSZ.Counting.JInduction.homogeneous_input_range}
+  \lean{BMSZ.Counting.JInduction.homogeneous_inputs_span}
+  \leanok
+  \uses{def:jpc_map}
+  The inputs $b_\nu$ belong to $V_d$ and span it. At degree zero each input is the
+  constant one, also at $x=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On forgetting the subtype, the input family is exactly the defining family of
+  powers. Map the span along the inclusion and use its injectivity. Evaluation is
+  the defining power, so use the zeroth power identity when $d=0$.
+\end{proof}
+
+\begin{theorem}[The full operator is determined]
+  \label{thm:jpc_read}
+  \lean{BMSZ.Counting.JInduction.power_read_apply, BMSZ.Counting.JInduction.power_read_add, BMSZ.Counting.JInduction.power_read_smul}
+  \lean{BMSZ.Counting.JInduction.power_read_zero, BMSZ.Counting.JInduction.power_read_pure_zero, BMSZ.Counting.JInduction.power_read_kills_space}
+  \lean{BMSZ.Counting.JInduction.power_read_zero_iff, BMSZ.Counting.JInduction.power_read_linear, BMSZ.Counting.JInduction.power_read_injective}
+  \leanok
+  \uses{thm:jpc_span}
+  The assignment $\Phi$ is complex linear and injective. In particular all tests
+  vanish precisely on the zero operator.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate each sum and scalar multiple on $b_\nu$ and then at $x$. Vanishing gives
+  the zero function on every input by function extensionality, hence zero in the
+  subtype. Linearity and the spanning result imply vanishing on all vectors. Apply
+  this to a difference.
+\end{proof}
+
+\begin{lemma}[Detecting a factored action]
+  \label{thm:jpc_columns}
+  \lean{BMSZ.Counting.JInduction.power_column_apply, BMSZ.Counting.JInduction.power_column_operator, BMSZ.Counting.JInduction.power_column_cancel}
+  \lean{BMSZ.Counting.JInduction.power_column_injective, BMSZ.Counting.JInduction.power_column_zero, BMSZ.Counting.JInduction.power_column_kernel}
+  \leanok
+  \uses{thm:jpc_read}
+  If $q$ has a linear right inverse and $i$ is injective, $\Phi_{i,q}(T)$ determines
+  $T$ and vanishes exactly at zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equality gives equality on the whole homogeneous space by the operator test.
+  Evaluate the two composites at the lift of any $u\in U$ and cancel $i$. The zero
+  test follows by comparison with the zero column.
+\end{proof}
+
+\begin{lemma}[Pure tensors and the full image]
+  \label{thm:jpc_tensor}
+  \lean{BMSZ.Counting.JInduction.power_column_tensor, BMSZ.Counting.JInduction.power_tensor_injective, BMSZ.Counting.JInduction.power_tensor_range}
+  \leanok
+  \uses{thm:jpc_columns}
+  For the tensor identification $Z\otimes U^*\simeq\operatorname{Hom}(U,Z)$ of the
+  given representations with finite-dimensional $U$, the test of $z\otimes\ell$ is
+  $\ell(qb_\nu)i(z)(x)$. The tensor test is injective under the same hypotheses and
+  has the full column image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the elementary tensor formula and evaluate the scalar multiple at $x$.
+  Injectivity follows from that of the two maps and equality of ranges follows from
+  surjectivity of the tensor equivalence.
+\end{proof}
+
+\begin{theorem}[The split quotient test]
+  \label{thm:jpc_quotient}
+  \lean{BMSZ.Counting.JInduction.power_quotient_equal, BMSZ.Counting.JInduction.power_quotient_zero, BMSZ.Counting.JInduction.power_quotient_range}
+  \lean{BMSZ.Counting.JInduction.power_quotient_image}
+  \leanok
+  \uses{thm:jpc_columns,thm:jpc_tensor}
+  With the same hypotheses let $D:X\to\operatorname{Hom}(U,Z)$ have a section. The
+  test $x\mapsto\Phi_{i,q}(Dx)$ has the tensor image and the same kernel and fibres
+  as $D$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The section realizes every column and the tensor equivalence supplies the other
+  range equality. Cancel the column test for equality and use its zero criterion for
+  the kernel. This leaves identification of the geometric kernel separate.
+\end{proof}

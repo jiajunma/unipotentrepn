@@ -1,0 +1,100 @@
+\chapter{Reading the two projected columns}
+\label{chap:uf_projected_read}
+
+For JAMS A-2.1, issue \#809, let $T$ be a finite unitary matrix action of $K$, $U$
+its given unitary action on the complex Hilbert space $V$, and $E_V$ the Hilbert sum
+of copies of $V$ indexed by the columns of $T$.
+
+\begin{definition}[Reading and inserting columns]
+  \label{def:ufpr_eval}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead, BMSZ.Theory.Paper.JAMS.hilbertInput}
+  \leanok
+  Write $e_v(x)=\sum_i v_i x_i$ and $j_a(w)=(a_iw)_i$ for evaluation and the rank-
+  one input on the Hilbert sum.
+\end{definition}
+
+\begin{lemma}[Continuous linear tests]
+  \label{thm:ufpr_cont}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_add, BMSZ.Theory.Paper.JAMS.hilbertRead_smul, BMSZ.Theory.Paper.JAMS.hilbertRead_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_complex, BMSZ.Theory.Paper.JAMS.hilbertRead_real, BMSZ.Theory.Paper.JAMS.hilbertRead_re}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertInput_add, BMSZ.Theory.Paper.JAMS.hilbertInput_smul, BMSZ.Theory.Paper.JAMS.hilbertInput_continuous}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertInput_complex, BMSZ.Theory.Paper.JAMS.hilbertInput_real}
+  \leanok
+  \uses{def:ufpr_eval}
+  Both maps are continuous complex linear and hence real linear. On scalar columns
+  the real part of evaluation is continuous real linear.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the finite sum and coordinate projections for evaluation and the product
+  topology for the input. Distribution of scalars and commutation of scalar actions
+  give complex linearity. Restrict scalars and compose with the real part.
+\end{proof}
+
+\begin{lemma}[Evaluation along the orbit]
+  \label{thm:ufpr_action}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_action, BMSZ.Theory.Paper.JAMS.hilbertRead_action_apply, BMSZ.Theory.Paper.JAMS.hilbertRead_row}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_translated_input}
+  \leanok
+  \uses{def:ufpr_eval}
+  The real restriction $R$ of the unitary column action satisfies
+  $e_v(R(k)x)=U(k)e_{T(k^{-1})v}(x)$. Thus $e_v(R(k)j_a(w))=d(k)U(k)w$ where
+  $d(k)=\sum_i a_i(T(k^{-1})v)_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the column representation to real scalars. Apply the column evaluation
+  identity on the underlying tuple, then the rank-one evaluation formula and complex
+  linearity of $U(k)$.
+\end{proof}
+
+\begin{lemma}[Finite span of the output orbit]
+  \label{thm:ufpr_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_fixed, BMSZ.Theory.Paper.JAMS.hilbertRead_fixed_orbit, BMSZ.Theory.Paper.JAMS.hilbertRead_span}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_fixed_span}
+  \leanok
+  \uses{thm:ufpr_action}
+  For fixed $x$ and every $k$, $U(k)e_v(x)=e_{T(k)v}(x)$ belongs to the complex span
+  of the entries of $x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the evaluation identity for $k^{-1}$ on a fixed vector and apply $U(k)$. Each
+  term of the evaluation belongs to the stated span.
+\end{proof}
+
+\begin{lemma}[Simultaneous real projection]
+  \label{thm:ufpr_pair}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_vector_value, BMSZ.Theory.Paper.JAMS.hilbertRead_scalar_value, BMSZ.Theory.Paper.JAMS.hilbertRead_joint_hull}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_projection, BMSZ.Theory.Paper.JAMS.hilbertRead_real_pair}
+  \leanok
+  \uses{thm:ufpr_cont,thm:ufpr_action}
+  If $d(k)=b(k)$ is real, a single real $c$ and continuous real linear map $L$
+  satisfy $(c,Lw)\in\overline{\operatorname{conv}_{\mathbf R}}\{(b(k),b(k)U(k)w):
+  k\in K\}$ for every $w$. Both coordinates come from evaluation of fixed columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the trivial action on the scalar value space with input $j_a(1)$ and the given
+  action with input $j_a(w)$. Take real parts in the first evaluation. Apply the
+  simultaneous projection theorem with the indicated continuous maps and use the
+  same $k$ in both coordinates. The scalar input and projection are independent of
+  $w$.
+\end{proof}
+
+\begin{theorem}[One operator for all inputs]
+  \label{thm:ufpr_orbits}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertRead_finite_outputs, BMSZ.Theory.Paper.JAMS.hilbertRead_common_operator, BMSZ.Theory.Paper.JAMS.hilbertRead_finite_coefficient}
+  \leanok
+  \uses{thm:ufpr_pair,thm:ufpr_fixed}
+  For any finite unitary coefficient $f$ with $f(k^{-1})=b(k)$ real, such $c,L$
+  exist with a single finite column type and action realizing the orbit identity and
+  finite span for every $Lw$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a realization of $f$. Use its row and column in the joint projection. For
+  each $w$ use the fixed column producing $Lw$ and the preceding orbit test. The
+  scalar may vanish, including for an empty column type. The lower bound and
+  normalization require separate hypotheses.
+\end{proof}

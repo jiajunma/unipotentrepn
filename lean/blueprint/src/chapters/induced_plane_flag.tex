@@ -1,0 +1,119 @@
+\chapter{A flag in a product of matrix spaces}
+\label{chap:induced_plane_flag}
+
+For JAMS A-9.5, issue \#689, let $r$ be a continuous representation of the full
+group $J$ on the finite complex defining space. Use independent frames $E_j$ of the
+planes, with sizes depending on $j$.
+
+\begin{definition}[Gram projections and the actual flag]
+  \label{def:ipf_maps}
+  \lean{BMSZ.Theory.LeviExtension.planeRange, BMSZ.Theory.LeviExtension.planeProject, BMSZ.Theory.LeviExtension.movingPlanes}
+  \lean{BMSZ.Theory.LeviExtension.movingFlagPoint}
+  \leanok
+  Write $W(A)$ for the range on columns and $D_A=A(A^\dagger A)^{-1}A^\dagger$.
+  Define the tuple $p_0(g)=(D_{r(g^{-1})E_j})_j$ and let $p$ be the same map with
+  target the range of $p_0$.
+\end{definition}
+
+\begin{lemma}[Projection identities]
+  \label{thm:ipf_gram}
+  \lean{BMSZ.Theory.LeviExtension.plane_gram_positive, BMSZ.Theory.LeviExtension.plane_gram_unit, BMSZ.Theory.LeviExtension.plane_project_adjoint}
+  \lean{BMSZ.Theory.LeviExtension.plane_project_frame, BMSZ.Theory.LeviExtension.plane_project_mem, BMSZ.Theory.LeviExtension.plane_project_fixed}
+  \lean{BMSZ.Theory.LeviExtension.plane_project_fixed_iff, BMSZ.Theory.LeviExtension.plane_project_range}
+  \leanok
+  \uses{def:ipf_maps}
+  For an independent frame $A$ its Gram matrix is positive definite with invertible
+  determinant. The operator $D_A$ is self-adjoint, fixes $A$ and has both image and
+  fixed space equal to $W(A)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The Gram quadratic form is the squared norm of $Ax$. Take adjoints through the
+  inverse and cancel the Gram matrix in $D_A A$. Every projected vector is in the
+  range of the leftmost factor, and every vector $Ax$ is fixed. This also handles
+  the empty frame.
+\end{proof}
+
+\begin{lemma}[Recognition of a plane]
+  \label{thm:ipf_recover}
+  \lean{BMSZ.Theory.LeviExtension.plane_project_absorb, BMSZ.Theory.LeviExtension.plane_project_idempotent, BMSZ.Theory.LeviExtension.plane_project_eq}
+  \lean{BMSZ.Theory.LeviExtension.plane_project_eq_iff}
+  \leanok
+  \uses{thm:ipf_gram}
+  For two independent frames, $D_A=D_B$ if and only if $W(A)=W(B)$. Each $D_A$ is
+  idempotent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If $W(B)\subseteq W(A)$ then $D_AD_B=D_B$ by the fixed-space test. Use this for
+  $A=B$ and in both orders for equal planes. Taking adjoints of one of the two
+  identities identifies the projections. Their ranges give the converse.
+\end{proof}
+
+\begin{lemma}[The relative action]
+  \label{thm:ipf_group}
+  \lean{BMSZ.Theory.LeviExtension.plane_range_product, BMSZ.Theory.LeviExtension.plane_group_cancel, BMSZ.Theory.LeviExtension.plane_group_injective}
+  \lean{BMSZ.Theory.LeviExtension.plane_moving_injective, BMSZ.Theory.LeviExtension.plane_image_move, BMSZ.Theory.LeviExtension.plane_image_inverse}
+  \lean{BMSZ.Theory.LeviExtension.plane_moving_stabilizer, BMSZ.Theory.LeviExtension.plane_moving_coordinate}
+  \leanok
+  \uses{thm:ipf_recover}
+  Moving a frame by $r(g^{-1})$ preserves independence. Its two projections at $a,b$
+  are equal precisely when $r(ab^{-1})$ preserves the original plane.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inverse matrix identity gives injectivity. The range of a product is the image
+  of the second range under the first matrix. Apply the injective range transport by
+  $r(a)$ to both moving planes, and use the preceding comparison.
+\end{proof}
+
+\begin{lemma}[The actual stabilizer]
+  \label{thm:ipf_quotient}
+  \lean{BMSZ.Theory.LeviExtension.plane_tuple_quotient, BMSZ.Theory.LeviExtension.plane_flag_quotient}
+  \leanok
+  \uses{thm:ipf_group}
+  If $P$ is the full stabilizer of all the planes, $p(a)=p(b)$ precisely when
+  $ab^{-1}\in P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equality of tuples is equality at every index. Apply the relative action test and
+  the defining membership of $P$. The target subtype preserves equality, including
+  for covers and an empty list of planes.
+\end{proof}
+
+\begin{lemma}[Continuity of the moving tuple]
+  \label{thm:ipf_cont}
+  \lean{BMSZ.Theory.LeviExtension.plane_gram_inverse_continuous_at, BMSZ.Theory.LeviExtension.plane_projection_continuous, BMSZ.Theory.LeviExtension.plane_moving_continuous}
+  \lean{BMSZ.Theory.LeviExtension.plane_tuple_continuous, BMSZ.Theory.LeviExtension.plane_flag_continuous}
+  \leanok
+  \uses{thm:ipf_gram,thm:ipf_group}
+  The Gram projection is continuous on a continuous family of independent frames.
+  Both the moving tuple and its corestriction are continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant is a unit at each point, so matrix inversion is continuous there
+  by scalar inversion and the adjugate formula. Apply continuity of multiplication
+  and adjoint. Use inversion on $J$, product continuity in the index and continuity
+  into the range.
+\end{proof}
+
+\begin{theorem}[The compact flag]
+  \label{thm:ipf_flag}
+  \lean{BMSZ.Theory.LeviExtension.plane_flag_factor, BMSZ.Theory.LeviExtension.plane_flag_surjective, BMSZ.Theory.LeviExtension.plane_flag_compact}
+  \lean{BMSZ.Theory.LeviExtension.plane_iwasawa_flag}
+  \leanok
+  \uses{thm:ipf_quotient,thm:ipf_cont}
+  For a continuous homomorphism $i:K\to J$ and $J=P i(K)$, the map $p\circ i$ is
+  onto and its target is compact if $K$ is compact. With a continuous positive
+  multiplier equal to one on $i(K)$ and left covariant under $P$, this gives the
+  Iwasawa flag.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $g=t i(k)$ with $t\in P$, the quotient identity gives $p(g)=p(i(k))$. Take a
+  representative of each point in the target. Use surjectivity and continuity to
+  transfer compactness. Use the four stated multiplier hypotheses for the remaining
+  flag fields. The actual factorization and multiplier are separate inputs.
+\end{proof}

@@ -1,0 +1,62 @@
+\chapter{The Verma element on Cartan functions}
+\label{chap:j_verma_action}
+
+Use the coherent family system and Verma basis of Counting (3.10) and (3.17), with
+the hypotheses of the existing Cartan matrix and numerator in issue \#875. Write $W$
+for the finite Weyl group and $S_d$ for its homogeneous action.
+
+\begin{definition}[The Verma element]
+  \label{def:jva_map}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.vermaElement}
+  \leanok
+  With basis $(b_w)_{w\in W}$ let $a$ be the linear map to the complex group algebra
+  sending $b_w$ to the unit singleton $[w]$.
+\end{definition}
+
+\begin{lemma}[Action on all Cartan functions]
+  \label{thm:jva_matrix}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_element_basis, BMSZ.Counting.Continuation.AV.Standards.verma_element_expansion, BMSZ.Counting.Continuation.AV.Standards.verma_element_matrix_basis}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_element_matrix, BMSZ.Counting.Continuation.AV.Standards.verma_element_matrix_apply}
+  \leanok
+  \uses{def:jva_map}
+  For a coherent family $z$, $a(z)=\sum_w\alpha_w(z)[w]$ in its Verma coordinates.
+  Its action on all Cartan functions is the given matrix of $z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand in the Verma basis and apply the linear map. On each basis vector use the
+  action of the singleton and the formula for the Verma matrix. The two linear maps
+  of $z$ therefore coincide. Evaluate both on any Cartan function.
+\end{proof}
+
+\begin{lemma}[Restriction to homogeneous inputs]
+  \label{thm:jva_power}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_restricted_action, BMSZ.Counting.Continuation.AV.Standards.verma_restricted_single, BMSZ.Counting.Continuation.AV.Standards.verma_power_translate}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_action_homogeneous, BMSZ.Counting.Continuation.AV.Standards.verma_action_power}
+  \leanok
+  \uses{thm:jva_matrix}
+  The inclusion intertwines the homogeneous and full Weyl actions. In particular
+  $S_d(a(z))$ acts after inclusion by the matrix of $z$, also on the powers $\nu^d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On group elements this follows from restriction, hence also on singletons and pure
+  powers. The corresponding group algebra module map preserves scalar multiplication
+  by $a(z)$. Apply the full matrix comparison at $z$.
+\end{proof}
+
+\begin{theorem}[The given simple family]
+  \label{thm:jva_sum}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_action_numerator, BMSZ.Counting.Continuation.AV.Standards.verma_action_read, BMSZ.Counting.Continuation.AV.Standards.verma_action_sum}
+  \leanok
+  \uses{thm:jva_power}
+  At the coherent family of the specified simple indexed by $u$, the pure power test
+  is the existing numerator. Its value at $x$ is the sum of the Verma coefficients
+  times $(w\nu)(x)^d$ over $w\in W$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the homogeneous action identity and unfold the numerator of the given simple.
+  Evaluate the resulting Cartan function using the Verma coefficient formula. No
+  identification of the individual basal rows or of the geometric kernel is used.
+\end{proof}

@@ -59,3 +59,5 @@ Hilbert column spaces in (F8) now only requires the evaluation maps
 and the rank-one inputs. Real-valued scalar tests, positive
 normalization, the uniform tail estimate and the hypotheses on the
 specified group representation and projection remain separate.
+
+The [rank-one evaluations](projected-evaluation.md) now apply this pair of projections to both Hilbert column spaces.
