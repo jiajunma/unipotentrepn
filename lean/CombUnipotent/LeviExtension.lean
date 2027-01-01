@@ -2062,3 +2062,4 @@ import CombUnipotent.LeviExtension.ChartLayerSigned
 import CombUnipotent.LeviExtension.SliceComponentSum
 import CombUnipotent.LeviExtension.SliceFamilyLive
 import CombUnipotent.LeviExtension.SliceFamilyPrime
+import CombUnipotent.LeviExtension.SliceLatticeRank
