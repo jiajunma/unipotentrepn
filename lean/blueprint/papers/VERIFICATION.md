@@ -2439,6 +2439,40 @@ the hypotheses of the individual declarations.
 | K851B | d33b69c411 | 103 | 109 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935625, record check 4935686. |
 | K852A | c7d6fa0a9d | 55 | 59 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935932, record check 4939243. |
 | K852B | c7d6fa0a9d | 50 | 58 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935933, record check 4939243. |
+| K853A | a329822725 | 48 | 53 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4939408, record check 4939547. |
+| K853B | a329822725 | 35 | 38 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4939422, record check 4939547. |
+| K853C | a329822725 | 24 | 31 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4939451, record check 4939547. |
+
+K853A through K853C cover [the right components](joseph/cell-quotient.md),
+[their constituents](joseph/constituents.md) and the first part of the
+[augmentation packet](ac/augmentation.md) at
+`a3298227250dbbd993bba64d32d2dc7269c7453d` for
+[#857](https://github.com/jiajunma/unipotentrepn/issues/857),
+[#858](https://github.com/jiajunma/unipotentrepn/issues/858) and
+[#852](https://github.com/jiajunma/unipotentrepn/issues/852).
+The integrated sources in job 4939285 passed the root build, strict
+coverage, audit of 164,148 declarations in 17,252 modules, Reader
+with 66,289 distinct names in 746 chapters and the downstream test.
+Job 4939498 compared the frozen inputs with these sources.
+All 122 targets passed fresh replay with only the allowed axioms.
+The ledger has type hashes and no separate statement specifications.
+Job 4939426 matched 101 Kimi proofs to their submitted bodies. Two
+files, AugmentFactor and AugmentBound, have local reducibility
+attributes before the statement. Kimi supplied 76 ordinary statements
+and Codex supplied 25 key statements.
+
+For finite Coxeter systems the right character of the translated
+component is the sign times the original character. This identifies
+the multiplicities and reverses the relation witnessed by occurrences
+on reachable double cells. Matching the geometric and ambient cells
+of C-3.21 and C-3.38 remains open.
+
+For a fixed compact cover and sector, membership at the augmentation
+ideal is equivalent to zero Lie action, finite dimension, compact
+simplicity and the given full kernel action. Commutation on the image
+gives a scalar character. The construction and classification of the
+corresponding lines, the identification of the ideal in the application
+and unitarity require further work.
 
 K852A and K852B cover [signed inversion](joseph/inversion.md) and
 [the two regular bases](joseph/double-cells.md) at
