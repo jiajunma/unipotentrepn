@@ -94,6 +94,8 @@ class GuidanceTests(unittest.TestCase):
         got = guided(req, self.filter)
         self.assertEqual(got["guidance"][0], "project-lemmas")
         self.assertIn("simple_sum cs i F", got["prompt"])
+        self.assertIn("Equiv.sum_comp e F", got["prompt"])
+        self.assertIn("Equiv.Perm.sum_comp", got["prompt"])
         self.assertNotIn("cancellation", got["guidance"])
         self.assertEqual(got["goal"], req["goal"])
         for other in (request(module=module, role="statement"), request(),

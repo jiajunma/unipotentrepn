@@ -1,0 +1,342 @@
+\chapter{The canonical basis and the two simple products}
+\label{chap:h1_columns}
+
+Continue with $e_y=H_y$, $L_s$, $R_s$ and the Laurent parameter $d=v^{-1}-v$ from
+the product calculation. The group may be infinite. The support of a vector and each
+Bruhat lower interval are finite. The identity element supplies the base case even
+if the simple set is empty.
+
+\begin{definition}[Columns, shifted operators and the correction]
+  \label{def:h1v_column}
+  \lean{BMSZ.Counting.Hecke.IsColumn, BMSZ.Counting.Hecke.StrictPowers, BMSZ.Counting.Hecke.correction}
+  \lean{BMSZ.Counting.Hecke.descentSet, BMSZ.Counting.Hecke.shifted}
+  \leanok
+  A column at $x$ is a bar-fixed vector $f$ with $f(x)=1$, supported on $z\le x$,
+  with $f(z)$ having strictly positive exponents for $z\ne x$. This last condition
+  means every coefficient of exponent at most zero vanishes. Let $D_s=L_s+v$. For
+  $E_s(x)=\{z\le x:sz<z\}$ and a family $F$, define $U_s(x,f,F)=\sum_{z\in
+  E_s(x)}([v]f(z))F_z$.
+\end{definition}
+
+\begin{lemma}[Powers, shifts and inversion]
+  \label{lem:h1v_powers}
+  \lean{BMSZ.Counting.Hecke.strictPowers_zero, BMSZ.Counting.Hecke.strictPowers_sub, BMSZ.Counting.Hecke.scalar_one_coeff}
+  \lean{BMSZ.Counting.Hecke.strictPowers_fixed, BMSZ.Counting.Hecke.monomial_coeff, BMSZ.Counting.Hecke.monomial_positive}
+  \lean{BMSZ.Counting.Hecke.monomial_negative}
+  \leanok
+  \uses{def:h1v_column}
+  Strict powers are stable under subtraction. A strict Laurent polynomial fixed by
+  inversion is zero. Shifting by $v^m$ reads the old coefficient at $n-m$. A
+  positive unit shift of a polynomial has strict powers. Shifting a strict
+  polynomial down one step leaves no negative powers and has constant coefficient
+  the old coefficient at one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute coefficients in the finitely supported function on the integers. Zero and
+  one have the claimed coefficients by the empty support and the singleton at zero.
+  Subtract coefficients pointwise. In a fixed strict polynomial the positive
+  coefficients equal negative ones and hence vanish. Multiplication by a monomial
+  uses just its single exponent in the convolution, giving the two shift assertions.
+\end{proof}
+
+\begin{lemma}[Evaluating finite linear combinations]
+  \label{lem:h1v_expansion}
+  \lean{BMSZ.Counting.Hecke.standard_entry, BMSZ.Counting.Hecke.regular_expand, BMSZ.Counting.Hecke.regular_sum_entry}
+  \lean{BMSZ.Counting.Hecke.regular_sum_coeff, BMSZ.Counting.Hecke.regular_zsmul_coeff, BMSZ.Counting.Hecke.bar_neg}
+  \lean{BMSZ.Counting.Hecke.bar_sub, BMSZ.Counting.Hecke.bar_zsmul, BMSZ.Counting.Hecke.bar_finite}
+  \lean{BMSZ.Counting.Hecke.bar_expand, BMSZ.Counting.Hecke.bar_diagonal}
+  \leanok
+  \uses{def:h1v_column}
+  The standard vector has the Kronecker coefficients. A regular vector is the finite
+  sum of its entries times the corresponding standard vectors. Entries and their
+  Laurent coefficients commute with finite sums and integral multiples. Bar respects
+  differences, integral multiples and finite sums. The bar of the expansion inverts
+  each scalar and the bar of a standard vector has diagonal one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use singleton evaluation and sum over the support. Evaluation is additive at each
+  of the two function levels. Use bar additivity to obtain the integral identities
+  and induction on the finite set for sums. Semilinearity gives the inverted
+  coefficients. The diagonal of the standard bar follows from the reduced-word
+  inverse expansion.
+\end{proof}
+
+\begin{lemma}[Maximal coefficients]
+  \label{lem:h1v_top}
+  \lean{BMSZ.Counting.Hecke.regular_maximal, BMSZ.Counting.Hecke.bar_maximal, BMSZ.Counting.Hecke.bar_strict_zero}
+  \leanok
+  \uses{lem:h1v_powers,lem:h1v_expansion}
+  A nonzero vector has a support index of maximal length. At every such index the
+  coefficient of its bar is the inverse-variable substitution of the original
+  coefficient. A bar-fixed vector all of whose entries have strict powers is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Maximize length on the nonempty finite support. A different support index
+  contributing to the bar at this point would lie strictly above it in Bruhat order
+  and have greater length. Thus the diagonal term is the only contribution. For a
+  fixed vector with strict powers this term vanishes by inversion, contradicting
+  support membership.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the column]
+  \label{thm:h1v_unique}
+  \lean{BMSZ.Counting.Hecke.column_sub_strict, BMSZ.Counting.Hecke.canonical_unique}
+  \leanok
+  \uses{lem:h1v_top,def:h1v_column}
+  Two columns at the same index coincide.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract them. The common diagonal cancels, all other differences have strict
+  powers and the difference is fixed by bar. Apply the maximal coefficient result.
+\end{proof}
+
+\begin{lemma}[Entries of a column]
+  \label{lem:h1v_entries}
+  \lean{BMSZ.Counting.Hecke.column_negative, BMSZ.Counting.Hecke.column_constant, BMSZ.Counting.Hecke.column_above}
+  \lean{BMSZ.Counting.Hecke.mem_descentSet, BMSZ.Counting.Hecke.descentSet_le, BMSZ.Counting.Hecke.descentSet_lt}
+  \lean{BMSZ.Counting.Hecke.simple_ascent_bruhat}
+  \leanok
+  \uses{def:h1v_column,lem:h1v_powers}
+  The entries of a column at $x$ have no negative powers and their constant terms
+  are the Kronecker coefficients at $x$. Entries above its length vanish. An ascent
+  $x<s x$ is a Bruhat increase. Members of $E_s(x)$ have length at most that of $x$,
+  strictly smaller in this ascent case.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the diagonal, strict powers elsewhere and Bruhat support. A simple ascent is
+  an increasing reflection step. Membership in the filtered lower interval gives
+  both its comparison and descent. Equality of lengths would force the member to
+  equal $x$, contradicting ascent in the strict case.
+\end{proof}
+
+\section{Construction by a simple ascent}
+\label{sec:h1v_build}
+
+\begin{lemma}[Two rows of the shifted operator]
+  \label{lem:h1v_shift}
+  \lean{BMSZ.Counting.Hecke.shifted_apply, BMSZ.Counting.Hecke.actLeft_entry, BMSZ.Counting.Hecke.shifted_descent}
+  \lean{BMSZ.Counting.Hecke.shifted_ascent, BMSZ.Counting.Hecke.bar_shifted, BMSZ.Counting.Hecke.shifted_squared}
+  \leanok
+  \uses{def:h1v_column}
+  The operator $D_s$ commutes with bar and satisfies $D_s^2=(v+v^{-1})D_s$. Its row
+  at $z$ is $f(sz)+v^{-1}f(z)$ when $sz<z$ and $f(sz)+vf(z)$ otherwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The row of $L_s$ reads $f(sz)$ and adds $d f(z)$ on a descent. Add $v f(z)$ and
+  use the value of $d$. For bar combine the inverse simple operator $L_s-d$ with the
+  inverted scalar. Expand the square with $L_s^2=1+dL_s$.
+\end{proof}
+
+\begin{lemma}[The leading term and lower coefficients]
+  \label{lem:h1v_shifted}
+  \lean{BMSZ.Counting.Hecke.shifted_support, BMSZ.Counting.Hecke.shifted_diagonal, BMSZ.Counting.Hecke.shifted_strict_input}
+  \lean{BMSZ.Counting.Hecke.shifted_upper_coeff, BMSZ.Counting.Hecke.shifted_lower_coeff, BMSZ.Counting.Hecke.shifted_nonpositive}
+  \leanok
+  \uses{lem:h1v_entries,lem:h1v_shift,lem:h1v_powers}
+  If $x<s x=y$ and $f$ is a column at $x$, then $D_s f$ is supported on the lower
+  set of $y$ with coefficient one there. Away from $y$ its entries have no negative
+  powers. Their constant terms are $[v]f(z)$ on $E_s(x)$ and zero otherwise.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If either $z$ or $sz$ lies below $x$, the ascent comparison and the lifting
+  property place $z$ below $y$. At $y$ the reflected entry is the original diagonal
+  and $f(y)=0$. Away from $y$, $sz\ne x$, so the reflected term has strict powers.
+  On an ascent the other term has positive shift. On a descent the original entry is
+  off the diagonal, and the downward shift supplies precisely its coefficient of
+  exponent one at the constant position.
+\end{proof}
+
+\begin{lemma}[Subtracting the correction]
+  \label{lem:h1v_subtract}
+  \lean{BMSZ.Counting.Hecke.correction_bar, BMSZ.Counting.Hecke.correction_constant, BMSZ.Counting.Hecke.correction_negative}
+  \lean{BMSZ.Counting.Hecke.correction_nonpositive, BMSZ.Counting.Hecke.correction_support, BMSZ.Counting.Hecke.correction_diagonal}
+  \lean{BMSZ.Counting.Hecke.correction_cancels, BMSZ.Counting.Hecke.column_ascent, BMSZ.Counting.Hecke.column_lift}
+  \leanok
+  \uses{lem:h1v_shifted,lem:h1v_expansion,lem:h1v_entries}
+  If columns $F_z$ are available on $E_s(x)$ in the preceding ascent, then $D_s
+  f-U_s(x,f,F)$ is a column at $s x$. Thus columns at shorter indices suffice for
+  this step.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The correction is a sum of integer multiples of fixed columns, hence fixed. Each
+  summand is supported below $x$, so the new leading entry is unchanged. No negative
+  power occurs. Only the diagonal of $F_z$ contributes to the constant term at $z$.
+  Subtracting removes the constant terms calculated above and leaves strict powers
+  away from the new diagonal. All required indices for the correction have length
+  strictly less than that of $x$.
+\end{proof}
+
+\begin{theorem}[Existence in all lengths]
+  \label{thm:h1v_exists}
+  \lean{BMSZ.Counting.Hecke.isColumn_one, BMSZ.Counting.Hecke.canonical_exists, BMSZ.Counting.Hecke.canonical_existsUnique}
+  \leanok
+  \uses{lem:h1v_subtract,thm:h1v_unique}
+  For every $y$ there exists a unique column at $y$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The standard vector at one is a column. Otherwise take a left descent $s$ of $y$.
+  Then $x=sy$ is shorter and $sx=y$. Strong induction gives a column at $x$ and at
+  each of the still shorter correction indices. The preceding subtraction produces a
+  column at $y$. Apply uniqueness.
+\end{proof}
+
+\section{Multiplication on columns}
+\label{sec:h1v_products}
+
+\begin{definition}[Canonical vectors and the right correction]
+  \label{def:h1v_family}
+  \lean{BMSZ.Counting.Hecke.canonical, BMSZ.Counting.Hecke.rightCorrection, BMSZ.Counting.Hecke.rightDescentSet}
+  \leanok
+  \uses{thm:h1v_exists}
+  Write $C_x$ for the unique column at $x$. For the right product put
+  $U^r_s(x)=\sum_{z\le x,\ zs<z}([v]C_x(z))C_z$. On the left write
+  $U_s(x)=U_s(x,C_x,C)$.
+\end{definition}
+
+\begin{lemma}[The ascent identity]
+  \label{lem:h1v_canonical}
+  \lean{BMSZ.Counting.Hecke.canonical_spec, BMSZ.Counting.Hecke.canonical_fixed, BMSZ.Counting.Hecke.canonical_diagonal}
+  \lean{BMSZ.Counting.Hecke.canonical_support, BMSZ.Counting.Hecke.canonical_strict, BMSZ.Counting.Hecke.canonical_eq_of_column}
+  \lean{BMSZ.Counting.Hecke.canonical_one, BMSZ.Counting.Hecke.canonical_on_descentSet, BMSZ.Counting.Hecke.canonical_raised}
+  \lean{BMSZ.Counting.Hecke.canonical_ascent}
+  \leanok
+  \uses{def:h1v_family,lem:h1v_subtract}
+  The vectors $C_x$ satisfy the defining conditions, and every column at $x$ equals
+  $C_x$. We have $C_1=H_1$ and, for $x<s x$, $D_s C_x=C_{s x}+U_s(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the specification of the unique choice. The identity vector satisfies the
+  specification at one. The construction in the existence proof applies with all
+  shorter columns taken from $C$. Its result $D_s C_x-U_s(x)$ must equal $C_{s x}$.
+\end{proof}
+
+\begin{lemma}[Simple columns]
+  \label{lem:h1v_simple}
+  \lean{BMSZ.Counting.Hecke.descentSet_one, BMSZ.Counting.Hecke.correction_one, BMSZ.Counting.Hecke.canonical_simple}
+  \lean{BMSZ.Counting.Hecke.canonical_simple_product, BMSZ.Counting.Hecke.simple_raises_one}
+  \leanok
+  \uses{lem:h1v_canonical,thm:h1p_associative,lem:h1p_unit}
+  We have $C_s=H_s+vH_1$ and left multiplication by $C_s$ acts by $D_s$. In
+  particular its action on an ascending index is the preceding sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  There is no descent below or at one, so the ascent calculation at one has empty
+  correction. Apply the unit, distributivity and the action of $H_s$ on an arbitrary
+  regular vector.
+\end{proof}
+
+\begin{theorem}[The left formula in (H)]
+  \label{thm:h1v_left}
+  \lean{BMSZ.Counting.Hecke.correction_shifted, BMSZ.Counting.Hecke.canonical_descent_step, BMSZ.Counting.Hecke.canonical_descent}
+  \lean{BMSZ.Counting.Hecke.canonical_left}
+  \leanok
+  \uses{lem:h1v_simple,lem:h1v_shift}
+  For every simple $s$, multiplication gives $C_s C_x=C_{s x}+U_s(x)$ if
+  $\ell(x)<\ell(s x)$, and $C_s C_x=(v+v^{-1})C_x$ otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The quadratic relation gives $D_s^2=(v+v^{-1})D_s$. In the second case $y=s x$ is
+  shorter and $C_x=D_s C_y-U_s(y)$. Every term in $U_s(y)$ has the same descent and
+  smaller length than $x$. Strong induction makes the correction an eigenvector with
+  the required scalar, including the empty sum. Apply $D_s$ once more and factor.
+  The first case was proved above.
+\end{proof}
+
+\begin{lemma}[Independence over the Laurent ring]
+  \label{lem:h1v_independent}
+  \lean{BMSZ.Counting.Hecke.column_linearCombination, BMSZ.Counting.Hecke.column_maximal, BMSZ.Counting.Hecke.canonical_independent}
+  \leanok
+  \uses{lem:h1v_canonical,lem:h1v_expansion}
+  The $C_x$ are linearly independent over the coefficient ring.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand a finite linear combination entry by entry. For a nonzero family of
+  coefficients choose a support index $z$ of maximal length. A contributing column
+  at $z$ has index at least $z$ in Bruhat order. The length bound forces equality.
+  Its diagonal entry is one, so the combination has nonzero entry at $z$.
+\end{proof}
+
+\begin{theorem}[The canonical basis]
+  \label{thm:h1v_basis}
+  \lean{BMSZ.Counting.Hecke.canonical_tail_support, BMSZ.Counting.Hecke.regular_mem_of_support, BMSZ.Counting.Hecke.canonical_span_step}
+  \lean{BMSZ.Counting.Hecke.canonical_standard_mem, BMSZ.Counting.Hecke.canonical_span, BMSZ.Counting.Hecke.canonical_basis}
+  \leanok
+  \uses{lem:h1v_independent,lem:h1v_expansion}
+  The family $(C_x)_{x\in W}$ is a basis of the finitely supported regular module.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract $C_x$ from $H_x$. Every nonzero entry of the difference is strictly
+  shorter than $x$ by triangularity. Strong induction puts the corresponding
+  standard vectors in the span of the columns. Expand the difference as a finite sum
+  and add $C_x$ back. All standard vectors thus belong to the span, which is the
+  entire module. Use independence to obtain the basis.
+\end{proof}
+
+\section{Reversal of products}
+\label{sec:h1v_right}
+
+\begin{lemma}[Inversion and bar]
+  \label{lem:h1v_invbar}
+  \lean{BMSZ.Counting.Hecke.bruhat_inverse, BMSZ.Counting.Hecke.bruhat_inverse_iff, BMSZ.Counting.Hecke.invertIndex_simple}
+  \lean{BMSZ.Counting.Hecke.bar_simple_standard, BMSZ.Counting.Hecke.invertIndex_bar_simple, BMSZ.Counting.Hecke.invertIndex_bar_left}
+  \lean{BMSZ.Counting.Hecke.invertIndex_bar}
+  \leanok
+  \uses{thm:h1p_star,lem:h1p_induction}
+  Inversion preserves and reflects Bruhat order. Linear inversion $I$ sends $H_x$ to
+  $H_{x^{-1}}$ and commutes with bar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invert each reflection edge, conjugating its reflection and using length
+  preservation. Pass to paths and apply inversion twice. Check the operations on the
+  identity and simple generators. In a left simple step, inversion takes the left
+  factor to the right. Multiplicativity of bar there gives the step. Additivity and
+  semilinearity extend the identity to all finite linear combinations.
+\end{proof}
+
+\begin{lemma}[Reversal of canonical indices]
+  \label{lem:h1v_inv}
+  \lean{BMSZ.Counting.Hecke.canonical_inverse, BMSZ.Counting.Hecke.canonical_inverse_entry, BMSZ.Counting.Hecke.invertIndex_column_support}
+  \lean{BMSZ.Counting.Hecke.invertIndex_column_strict, BMSZ.Counting.Hecke.canonical_inverse_simple}
+  \leanok
+  \uses{lem:h1v_invbar,lem:h1v_canonical}
+  We have $I C_x=C_{x^{-1}}$ and $I C_s=C_s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Entries are reindexed by inversion. This carries the support bound, the leading
+  entry and the strict condition to the conditions at the inverse. Commutation with
+  bar supplies fixedness. Apply uniqueness and use $s^{-1}=s$.
+\end{proof}
+
+\begin{theorem}[The right formula in (H)]
+  \label{thm:h1v_right}
+  \lean{BMSZ.Counting.Hecke.mem_rightDescentSet, BMSZ.Counting.Hecke.left_length_inverse, BMSZ.Counting.Hecke.inverse_mem_descentSet}
+  \lean{BMSZ.Counting.Hecke.inverse_correction_term, BMSZ.Counting.Hecke.inverse_correction, BMSZ.Counting.Hecke.canonical_flip}
+  \lean{BMSZ.Counting.Hecke.canonical_right}
+  \leanok
+  \uses{lem:h1v_inv,thm:h1v_left,thm:h1p_star}
+  For every simple $s$, $C_x C_s=C_{x s}+U^r_s(x)$ if $\ell(x)<\ell(x s)$, and $C_x
+  C_s=(v+v^{-1})C_x$ otherwise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply inversion to the left formula at $x^{-1}$. It reverses products and fixes
+  $C_s$. Length preservation carries the two cases to the right cases. The bijection
+  $z\mapsto z^{-1}$ identifies the two finite sets in the corrections, respecting
+  each coefficient by the entry formula. Reindex the sum.
+\end{proof}

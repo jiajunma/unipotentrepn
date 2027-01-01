@@ -57,7 +57,9 @@ HECKE_NAMES = (
     ("project-lemmas", "A project lemma in BMSZ.Counting.Hecke that starts with "
      "cs is applied as lemmaName cs. Use dot notation only for actual declarations "
      "in the receiver's namespace. In particular write simple_sum cs i F. For "
-     "a reindexing use Equiv.sum_comp with the summand as a function."),
+     "a sum over a finite type use Equiv.sum_comp e F. Avoid e.sum_comp when "
+     "e is a permutation, since Lean can select Equiv.Perm.sum_comp and expect "
+     "an extra Finset. Pass the summand F as a function."),
 )
 CANCELLATION = (
     ("cancellation", "The group element in cs.simple_mul_simple_cancel_left is "

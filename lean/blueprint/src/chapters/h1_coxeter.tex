@@ -277,9 +277,7 @@ hypothesis identifying a particular geometric reflection group is made here.
   \lean{OAI.KLInvariance.BruhatLE, OAI.KLInvariance.BruhatStep, OAI.KLInvariance.Interval}
   \lean{OAI.KLInvariance.NormalizedKL, OAI.KLInvariance.NormalizedKL.casesOn, OAI.KLInvariance.NormalizedKL.recOn}
   \lean{OAI.KLInvariance.PolynomialFamilies, OAI.KLInvariance.intervalOrder, OAI.KLInvariance.klFamilies}
-  \lean{OAI.KLInvariance.klPolynomial, OAI.KLInvariance.rankDifference, OAI.KLInvariance.NormalizedKL.P_degree}
-  \lean{OAI.KLInvariance.NormalizedKL.P_diagonal, OAI.KLInvariance.NormalizedKL.P_zero, OAI.KLInvariance.NormalizedKL.R_diagonal}
-  \lean{OAI.KLInvariance.NormalizedKL.R_recursion, OAI.KLInvariance.NormalizedKL.R_zero, OAI.KLInvariance.NormalizedKL.reciprocity}
+  \lean{OAI.KLInvariance.klPolynomial, OAI.KLInvariance.rankDifference}
   \lean{OAI.KLInvariance.rPolynomial, OAI.KLInvariance.lowerSimple, OAI.KLInvariance.upperSimple}
   \leanok
   Take the reflexive transitive closure of strict left reflection steps. The
@@ -291,6 +289,29 @@ hypothesis identifying a particular geometric reflection group is made here.
   difference, and the interval reciprocity sum. The selected polynomials are
   specified by these conditions once existence and uniqueness are proved.
 \end{definition}
+
+\begin{lemma}[Laws of a normalized pair]
+  \label{lem:h1o_laws}
+  \lean{OAI.KLInvariance.NormalizedKL.P_degree, OAI.KLInvariance.NormalizedKL.P_diagonal, OAI.KLInvariance.NormalizedKL.P_zero}
+  \lean{OAI.KLInvariance.NormalizedKL.R_diagonal, OAI.KLInvariance.NormalizedKL.R_recursion, OAI.KLInvariance.NormalizedKL.R_zero}
+  \lean{OAI.KLInvariance.NormalizedKL.reciprocity}
+  \leanok
+  \uses{def:h1o_interval}
+  Suppose $(R,P)$ satisfies the normalization conditions. Both families are one
+  on the diagonal and vanish unless $x\le y$. If $sy$ is shorter than $y$, then
+  $R_{x,y}=R_{sx,sy}$ when $sx$ is shorter than $x$. In the other case
+  $R_{x,y}=(X-1)R_{x,sy}+X R_{sx,sy}$. For $x<y$ twice the natural degree
+  of $P_{x,y}$ is less than $d=\ell(y)-\ell(x)$. For $x\le y$ the reflection
+  of $P_{x,y}$ in degree $d$ equals $\sum_{x\le z\le y} R_{x,z}P_{z,y}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project the two diagonal fields and the two support fields from the given
+  normalization. Evaluate its recurrence on the supplied descent and split
+  according to the length of $sx$. Apply the degree field to the strict pair
+  and the reciprocity field to the interval. These projections require a
+  normalized pair as input. Existence is proved separately.
+\end{proof}
 
 \begin{lemma}[Monotonicity and finite lower sets]
   \label{lem:h1o_finite}

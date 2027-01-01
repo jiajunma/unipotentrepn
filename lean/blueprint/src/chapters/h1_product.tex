@@ -1,0 +1,140 @@
+\chapter{The product and the trace in H1}
+\label{chap:h1_product}
+
+Work in the regular module for any Coxeter system over the integral Laurent ring in
+$v$. Write $e_x=H_x$, $e=e_1$, $d=v^{-1}-v$. Let $L_s$ and $R_s$ be the two simple
+operators with parameter $d$. All expansions in the standard basis have finite
+support.
+
+\begin{definition}[Multiplication, pairing and trace]
+  \label{def:h1p_algebra}
+  \lean{BMSZ.Counting.Hecke.pairing, BMSZ.Counting.Hecke.product, BMSZ.Counting.Hecke.trace}
+  \leanok
+  Let $A(e_w)$ be the regular endomorphism of a reduced left word for $w$ and extend
+  linearly. Put $fg=A(f)g$, $B(e_w,g)=g(w)$ and $\tau(f)=f(1)$. Extend $B$ by
+  linearity.
+\end{definition}
+
+\begin{lemma}[Generation and equality of operators]
+  \label{lem:h1p_induction}
+  \lean{BMSZ.Counting.Hecke.regular_induction, BMSZ.Counting.Hecke.multiplier_ext}
+  \leanok
+  \uses{def:h1p_algebra}
+  A vector property holding at zero and $e$, stable under addition, scalar
+  multiplication and all $L_s$, holds everywhere. Endomorphisms commuting with all
+  $R_s$ agree if they agree at $e$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the left letters of a reduced word to $e$ to obtain its standard vector.
+  Include the empty word, then expand any vector in the standard basis. For the
+  second claim move each right letter past each endomorphism and compare on $e$.
+  Right words also give all standard vectors.
+\end{proof}
+
+\begin{lemma}[Regular multiplication commutes with the opposite action]
+  \label{lem:h1p_commute}
+  \lean{BMSZ.Counting.Hecke.product_standard, BMSZ.Counting.Hecke.standard_commute_right, BMSZ.Counting.Hecke.product_commute_right}
+  \lean{BMSZ.Counting.Hecke.product_actRight}
+  \leanok
+  \uses{def:h1p_algebra}
+  On $e_w$ the multiplier is the reduced-word operator. Every $A(f)$ commutes with
+  every $R_s$, so $f(R_sg)=R_s(fg)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the linear extension at the indicated basis vector. Commute each simple
+  left factor past the simple right factor and extend by finite linear combinations.
+\end{proof}
+
+\begin{lemma}[Two unit identities]
+  \label{lem:h1p_unit}
+  \lean{BMSZ.Counting.Hecke.standard_product_one, BMSZ.Counting.Hecke.product_one, BMSZ.Counting.Hecke.product_one_operator}
+  \lean{BMSZ.Counting.Hecke.one_product, BMSZ.Counting.Hecke.actLeft_one, BMSZ.Counting.Hecke.actRight_one}
+  \leanok
+  \uses{lem:h1p_commute}
+  We have $e_w e=e_w$, $fe=f$, $A(e)=1$, $ef=f$ and $L_s e=R_s e=e_s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The reduced operator gives its designated column on $e$. Extend by linearity. At
+  the empty word the operator is the identity. The simple actions at the unit take
+  the length-increasing branch.
+\end{proof}
+
+\begin{theorem}[Associativity and the simple actions]
+  \label{thm:h1p_associative}
+  \lean{BMSZ.Counting.Hecke.product_operator, BMSZ.Counting.Hecke.product_assoc, BMSZ.Counting.Hecke.product_actLeft}
+  \lean{BMSZ.Counting.Hecke.product_simple_left, BMSZ.Counting.Hecke.product_simple_right, BMSZ.Counting.Hecke.product_cross}
+  \lean{BMSZ.Counting.Hecke.product_leftInv}
+  \leanok
+  \uses{lem:h1p_induction,lem:h1p_commute,lem:h1p_unit}
+  The identity $A(fg)=A(f)A(g)$ gives associativity. We have $e_s f=L_s f$, $f
+  e_s=R_s f$, $(R_s f)g=f(L_s g)$, and multiplication on the left by $L_s$ or
+  $L_s-d$ commutes with taking the product on the right.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Both multipliers in the first identity commute with each simple right factor and
+  give $fg$ at $e$. Compare them there and evaluate on a third vector. The same
+  comparison identifies $A(L_s f)$ with $L_s A(f)$. At $f=e$ this gives the left
+  simple rule. Move $R_s$ through $A(f)$ to obtain the right rule. Associate the
+  middle simple factor in the two ways. For the inverse operator use linearity to
+  subtract $d$.
+\end{proof}
+
+\begin{theorem}[The two involutions and multiplication]
+  \label{thm:h1p_star}
+  \lean{BMSZ.Counting.Hecke.invertIndex_coeff, BMSZ.Counting.Hecke.invertIndex_square, BMSZ.Counting.Hecke.invertIndex_right}
+  \lean{BMSZ.Counting.Hecke.invertIndex_product, BMSZ.Counting.Hecke.bar_product}
+  \leanok
+  \uses{thm:h1p_associative,lem:h1p_induction}
+  Write $I$ for inversion of indices. It interchanges the left and right simple
+  actions, has square one and reverses products. The semilinear bar preserves
+  products.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Inversion reads the coefficient at the inverse index. Invert twice and use the
+  simple intertwining identity for the other side. Fix $g$ and induct on $f$ for
+  $I(fg)=I(g)I(f)$. At a left simple step the right operator passes through the left
+  multiplier by $I(g)$. For bar the same step uses $L_s-d$ in place of $L_s$ after
+  applying bar. Both identities hold at the unit and zero, distribute over sums and
+  transform the scalar on both sides in the same way.
+\end{proof}
+
+\begin{lemma}[Adjoints for the standard form]
+  \label{lem:h1p_orthogonal}
+  \lean{BMSZ.Counting.Hecke.pairing_standard, BMSZ.Counting.Hecke.pairing_delta, BMSZ.Counting.Hecke.pairing_standard_right}
+  \lean{BMSZ.Counting.Hecke.pairing_one, BMSZ.Counting.Hecke.pairing_comm, BMSZ.Counting.Hecke.pairing_invertIndex}
+  \lean{BMSZ.Counting.Hecke.pairing_left_standard, BMSZ.Counting.Hecke.pairing_left, BMSZ.Counting.Hecke.pairing_right}
+  \leanok
+  \uses{def:h1p_algebra,thm:h1p_star}
+  The standard basis is orthonormal for $B$. Pairing with a standard vector in
+  either slot extracts its coordinate. The form is symmetric, and $I$, $L_s$ and
+  $R_s$ are self-adjoint.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the form on two basis vectors and interchange the indices. Finite
+  expansion gives symmetry. Inversion can be moved to the opposite index. For a
+  standard vector $e_x$, both sides of the left adjoint identity equal $g(sx)$ plus
+  $d g(x)$ on a descent. Extend by linearity. Conjugate by the self-adjoint
+  inversion to obtain the right adjoint identity.
+\end{proof}
+
+\begin{theorem}[The trace formula]
+  \label{thm:h1p_trace}
+  \lean{BMSZ.Counting.Hecke.pairing_trace, BMSZ.Counting.Hecke.trace_product}
+  \leanok
+  \uses{lem:h1p_induction,thm:h1p_associative,lem:h1p_orthogonal}
+  For every pair of regular vectors $\tau(I(f)g)=B(f,g)$ and $\tau(fg)=\tau(gf)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  At $f=e$ use the unit law. In the induction step for $L_s f$, transfer the
+  resulting right operator on $I(f)$ across the product. Apply the induction
+  hypothesis at $L_sg$ and then self-adjointness. The linear steps follow by
+  distributivity. Replace $f$ by $I(f)$ and use symmetry and self-adjointness of
+  inversion to conclude.
+\end{proof}
