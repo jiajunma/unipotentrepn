@@ -1,0 +1,277 @@
+\chapter{Simple pairs on the zero-dimensional space}
+\label{chap:zero_seed}
+
+Let $Q$ have underlying complex space $V=0$. Keep the full compact cover $G$ with
+matrix projection $\pi$ and vacuum character $\omega$. The calculation concerns the
+seed of the good parity construction. A zero orbit on a larger space and a compact
+group of real rank zero require additional arguments. No positive form is assumed
+here.
+
+\begin{definition}[Characters of the cover]
+  \label{def:zd_label}
+  \lean{BMSZ.AC.PacketDescent.Seed.Label, BMSZ.AC.PacketDescent.Seed.inverseVacuum, BMSZ.AC.PacketDescent.Seed.scalar}
+  \leanok
+  Put $\delta(g)=\omega(g^{-1})$. A label is a function $a:G\to\mathbb C$ equal to
+  $1$ or $\delta$. Coincident functions give just one label. Set $T_a(g)z=a(g)z$.
+\end{definition}
+
+\begin{lemma}[Trivial projection and differential]
+  \label{lem:zd_matrix}
+  \lean{BMSZ.AC.PacketDescent.Seed.matrix_zero, BMSZ.AC.PacketDescent.Seed.projection_one, BMSZ.AC.PacketDescent.Seed.lie_zero}
+  \leanok
+  Every endomorphism of $V$ is zero. The projection of every element of $G$ is the
+  identity, and the Lie action on every pair vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  All maps to $V$ coincide pointwise. The matrix Lie algebra is a subspace of the
+  zero space, so every linear action factors through zero.
+\end{proof}
+
+\begin{lemma}[Scalar actions]
+  \label{lem:zd_character}
+  \lean{BMSZ.AC.PacketDescent.Seed.inverseVacuum_mul, BMSZ.AC.PacketDescent.Seed.inverseVacuum_cancel, BMSZ.AC.PacketDescent.Seed.label_one}
+  \lean{BMSZ.AC.PacketDescent.Seed.label_mul, BMSZ.AC.PacketDescent.Seed.scalar_apply, BMSZ.AC.PacketDescent.Seed.scalar_mul}
+  \lean{BMSZ.AC.PacketDescent.Seed.scalar_one, BMSZ.AC.PacketDescent.Seed.exists_scalar_action}
+  \leanok
+  \uses{def:zd_label}
+  The function $\delta$ is multiplicative and $\delta(g)\omega(g)=1$. Each label is
+  multiplicative and unital. The operators $T_a$ define a monoid homomorphism on
+  $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the vacuum to the inverse of a product and commute the two scalars. Apply it
+  to $g^{-1}g$ for cancellation. In each of the two label cases, evaluation on a
+  scalar gives the two operator identities.
+\end{proof}
+
+\begin{lemma}[Rationality and the pair identities]
+  \label{lem:zd_action}
+  \lean{BMSZ.AC.PacketDescent.Seed.scalar_rational, BMSZ.AC.PacketDescent.Seed.exists_action}
+  \leanok
+  \uses{lem:zd_character,lem:zd_matrix}
+  For each label there is a pair action on $\mathbb C$ with compact operators $T_a$
+  and Lie action zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $z\in\mathbb C$ write $\omega(g)T_a(g)z=A+\omega(g)B$. Use the constant
+  polynomials $(A,B)=(0,z)$ for the trivial label and $(z,0)$ for $\delta$. The Lie
+  bracket and covariance are zero identities. The only compact tangent is zero. The
+  constant identity curve also has constant vacuum and line action, with zero
+  derivatives.
+\end{proof}
+
+\begin{definition}[The labelled line]
+  \label{def:zd_line}
+  \lean{BMSZ.AC.PacketDescent.Seed.line}
+  \leanok
+  \uses{lem:zd_action}
+  Write $L_a$ for the algebraic pair on $\mathbb C$ with the action just
+  constructed.
+\end{definition}
+
+\begin{lemma}[Properties of the line]
+  \label{lem:zd_simple}
+  \lean{BMSZ.AC.PacketDescent.Seed.line_action, BMSZ.AC.PacketDescent.Seed.line_sector, BMSZ.AC.PacketDescent.Seed.line_simple}
+  \lean{BMSZ.AC.PacketDescent.Seed.line_generated, BMSZ.AC.PacketDescent.Seed.line_admissible}
+  \leanok
+  \uses{def:zd_line}
+  Each $L_a$ is simple, admissible and finitely generated. Its compact action is
+  multiplication by $a(g)$ on the entire group, in particular on the kernel.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A nonzero invariant complex subspace contains some $z\ne0$, hence every $(w/z)z$.
+  The singleton $\{1\}$ generates. For each finite-dimensional compact test module
+  the intertwining space is a subspace of a finite-dimensional space of linear maps.
+  The action on the kernel follows by evaluating the defining operators.
+\end{proof}
+
+\section{Exhaustion on the full compact group}
+\label{sec:zd_exhaustion}
+
+\begin{lemma}[A simultaneous eigenvector]
+  \label{lem:zd_eigen}
+  \lean{BMSZ.AC.PacketDescent.Seed.compact_expansion, BMSZ.AC.PacketDescent.Seed.compact_difference, BMSZ.AC.PacketDescent.Seed.exists_eigenvector}
+  \leanok
+  \uses{lem:zd_matrix,lem:zd_character}
+  For each vector $x$ in a pair $M$ there are $u,v$ with $K(g)x=\delta(g)u+v$ for
+  all $g$. Every nonzero pair contains a nonzero simultaneous eigenvector for some
+  label.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the rationality identity the polynomial coefficients are constant since
+  $\pi(g)=1$. Multiply by $\delta(g)$. For any $h$, subtract the expansions at $gh$
+  and $g$ to see that $K(h)x-x$ transforms by $\delta$. Choose $x\ne0$. Either some
+  such difference is nonzero or $x$ itself transforms trivially.
+\end{proof}
+
+\begin{lemma}[From a vector to a pair isomorphism]
+  \label{lem:zd_cyclic}
+  \lean{BMSZ.AC.PacketDescent.Seed.eigen_span, BMSZ.AC.PacketDescent.Seed.eigen_surjective, BMSZ.AC.PacketDescent.Seed.same_of_eigenvector}
+  \leanok
+  \uses{lem:zd_eigen,lem:zd_simple}
+  In a simple pair $M$, a nonzero simultaneous eigenvector $x$ of label $a$ gives an
+  isomorphism $L_a\to M$ via $z\mapsto zx$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The span is stable under all compact elements and under the zero Lie action.
+  Simplicity gives surjectivity. Since $x\ne0$ the map is injective. The eigenvector
+  identity and the vanishing Lie operators show that the map intertwines both
+  actions.
+\end{proof}
+
+\begin{theorem}[Classification of simple pairs]
+  \label{thm:zd_classification}
+  \lean{BMSZ.AC.PacketDescent.Seed.line_same_iff, BMSZ.AC.PacketDescent.Seed.classification, BMSZ.AC.PacketDescent.Seed.automatic}
+  \leanok
+  \uses{lem:zd_cyclic,lem:zd_simple}
+  Two labelled lines are isomorphic if and only if their labels agree. For each
+  simple pair $M$ there is a unique $a$ with $L_a\simeq M$. In particular $M$ is
+  admissible and finitely generated.
+\end{theorem}
+\begin{proof}
+  \leanok
+  An isomorphism sends $1$ to a nonzero scalar. Test compact equivariance there for
+  every $g$ and cancel this scalar. Conversely equal labels give the same line.
+  Apply the eigenvector and span results for existence. Compose isomorphisms to
+  compare two labels, then transport admissibility and finite generation from the
+  line.
+\end{proof}
+
+\section{Annihilators and sectors}
+\label{sec:zd_ideal}
+
+\begin{lemma}[The scalar enveloping algebra]
+  \label{lem:zd_ideal}
+  \lean{BMSZ.AC.PacketDescent.Seed.enveloping_scalar, BMSZ.AC.PacketDescent.Seed.ann_eq_bot, BMSZ.AC.PacketDescent.Seed.ideal_eq_bot}
+  \lean{BMSZ.AC.PacketDescent.Seed.line_member}
+  \leanok
+  \uses{lem:zd_matrix,lem:zd_simple}
+  Every element of the enveloping algebra is a scalar. A nonzero pair has zero
+  annihilator. Consequently packet membership forces the specified ideal to be zero,
+  and $L_a$ belongs to the packet at zero in sector $a$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of the scalar map is a subalgebra containing all Lie generators since
+  they vanish. These generate the enveloping algebra. A scalar annihilating a
+  nonzero vector vanishes. Combine this with simplicity and the compact,
+  admissibility and generation properties of the line.
+\end{proof}
+
+\begin{lemma}[Detection of a sector]
+  \label{lem:zd_sector}
+  \lean{BMSZ.AC.PacketDescent.Seed.sector_unique, BMSZ.AC.PacketDescent.Seed.packet_character}
+  \leanok
+  \uses{thm:zd_classification,lem:zd_matrix}
+  A nonzero pair has at most one prescribed sector. Every packet member is
+  isomorphic to a line whose label is its sector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The kernel is the entire group. At each group element compare the scalar actions
+  on a fixed nonzero vector. Classification and equivariance of the isomorphism now
+  identify the given sector with the character of the line.
+\end{proof}
+
+\begin{theorem}[The actual packet quotient]
+  \label{thm:zd_packet}
+  \lean{BMSZ.AC.PacketDescent.Seed.packet_nonempty_iff, BMSZ.AC.PacketDescent.Seed.packet_same, BMSZ.AC.PacketDescent.Seed.packet_subsingleton}
+  \lean{BMSZ.AC.PacketDescent.Seed.unique_iff}
+  \leanok
+  \uses{lem:zd_ideal,lem:zd_sector}
+  For an ideal $I$ and a function $\chi:G\to\mathbb C$, the packet quotient is
+  nonempty if and only if $I=0$ and $\chi\in\{1,\delta\}$. In that case it contains
+  exactly one class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the annihilator and sector tests to a representative. Conversely take the
+  corresponding line. Any two members are isomorphic to the same line, so the
+  quotient is a subsingleton, and a chosen member gives its unique class when
+  nonempty.
+\end{proof}
+
+\begin{definition}[Classes with their sectors]
+  \label{def:zd_union}
+  \lean{BMSZ.AC.PacketDescent.Seed.Sectors, BMSZ.AC.PacketDescent.Seed.classOf, BMSZ.AC.PacketDescent.Seed.ordinary}
+  \lean{BMSZ.AC.PacketDescent.Seed.sheetLabel, BMSZ.AC.PacketDescent.Seed.twisted}
+  \leanok
+  \uses{lem:zd_ideal}
+  Let $\mathcal P$ be the disjoint union of the packet quotients at $I=0$ over all
+  functions $\chi$. Send a label $a$ to the class of $L_a$ with first coordinate
+  $a$. Let the two Boolean values select the ordinary label $1$ and the twisted
+  label $\delta$, respectively.
+\end{definition}
+
+\begin{theorem}[Parametrization across the full kernel]
+  \label{thm:zd_union}
+  \lean{BMSZ.AC.PacketDescent.Seed.classOf_injective, BMSZ.AC.PacketDescent.Seed.classOf_surjective, BMSZ.AC.PacketDescent.Seed.classOf_bijective}
+  \leanok
+  \uses{def:zd_union,thm:zd_packet}
+  The map from labels to $\mathcal P$ is bijective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Project an equality to its first coordinate for injectivity. Given a class, its
+  sector is an allowed label by the nonempty criterion. At this sector the quotient
+  is a subsingleton, so the class agrees with the image of that label.
+\end{proof}
+
+\begin{lemma}[Tests on the vacuum]
+  \label{lem:zd_vacuum}
+  \lean{BMSZ.AC.PacketDescent.Seed.ordinary_vacuum, BMSZ.AC.PacketDescent.Seed.genuine_distinct, BMSZ.AC.PacketDescent.Seed.vacuum_square}
+  \lean{BMSZ.AC.PacketDescent.Seed.inverse_eq_vacuum}
+  \leanok
+  \uses{lem:zd_matrix,lem:zd_character}
+  For a polynomial vacuum we have $\delta=1$. An involution $c$ with $\omega(c)=-1$
+  gives $\delta\ne1$. For a classical cover $\omega^2=1$ and $\delta=\omega$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Polynomial expressions in the projection are constant with their value at the
+  identity. Apply this first to the vacuum when polynomial and then to its square
+  for a classical cover. Use cancellation for the inverse. At $c$ the inverse vacuum
+  has value $-1$ since $c^{-1}=c$.
+\end{proof}
+
+\begin{lemma}[Coincident and distinct labels]
+  \label{lem:zd_labels}
+  \lean{BMSZ.AC.PacketDescent.Seed.label_exhaustion, BMSZ.AC.PacketDescent.Seed.only_ordinary, BMSZ.AC.PacketDescent.Seed.sheets_injective}
+  \lean{BMSZ.AC.PacketDescent.Seed.sheets_onto}
+  \leanok
+  \uses{def:zd_union}
+  The Boolean choices exhaust the labels. They are injective if $\delta\ne1$. If
+  $\delta=1$ every label is ordinary.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The defining disjunction gives exhaustivity and the coincident case. Equality
+  between the images of the two different choices would give $\delta=1$.
+\end{proof}
+
+\begin{theorem}[Ordinary and odd metaplectic covers]
+  \label{thm:zd_covers}
+  \lean{BMSZ.AC.PacketDescent.Seed.ordinary_label, BMSZ.AC.PacketDescent.Seed.ordinary_classification, BMSZ.AC.PacketDescent.Seed.metaplectic_sign}
+  \lean{BMSZ.AC.PacketDescent.Seed.metaplectic_distinct, BMSZ.AC.PacketDescent.Seed.metaplectic_classification, BMSZ.AC.PacketDescent.Seed.unique_genuine_iff}
+  \leanok
+  \uses{lem:zd_vacuum,lem:zd_labels,thm:zd_union,thm:zd_packet}
+  For the ordinary covers and every integral power there is one class in $\mathcal
+  P$. For the metaplectic cover and any odd integral power the two Boolean choices
+  give a bijection with $\mathcal P$. The genuine vacuum sector has exactly one
+  class at $I=0$ and none at any other ideal.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The ordinary vacuum is polynomial in the matrix entries. For an odd power the
+  metaplectic deck transformation has square one and vacuum value $-1$. The tests on
+  the vacuum therefore distinguish the two labels in the metaplectic case and
+  identify them in the ordinary case. Compose the label parametrization with the map
+  to classes. The twisted character equals the vacuum by the square identity, so
+  apply the packet criterion to that sector.
+\end{proof}
