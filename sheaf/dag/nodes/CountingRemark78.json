@@ -1,0 +1,62 @@
+{
+  "id": "CountingRemark78",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/mixed.md §R3",
+  "statement": "C-7.8. In the mixed unitary range the number of maximal real wavefront orbits is (R3), with the stated criterion for a single orbit. In particular it can exceed one on either sector.",
+  "stmt_deps": [
+    "CharacterOrbitCycle"
+  ],
+  "proof_deps": [
+    "UnitaryMixedWavefront",
+    "RealNilpotentStrata",
+    "CountingTheorem215"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 §§2.5, 7.3, including (7.16) and C-7.8. Use real self-adjoint coordinates tr(RA) in the imaginary dual. Retain genuine characters through the Levi phase, and take the entire compact group.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/mixed.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=52"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $m_{a,f}$ count the indices with $(a_i,f_i)=(a,f)$\nin the finite list. For each $a>0$ let $p_a$ be\nthe number of positive primitive signs at that length\nin the good input. The number of distinct maximal\nreal orbits of the output is\n$$\n \\prod_{f>0}(m_{0,f}+1)\n \\prod_{a>0}\n   [x^{p_a}]\\prod_{f\\ge0}(1+x+\\cdots+x^{m_{a,f}}),             \\tag{R3}\n$$\nwith absent factors one and each coefficient extraction\ntaken separately. Indeed R2 groups rows of the output\nby exactly these pairs. At $a>0$ we distribute the\ngiven positive count among the tie blocks. At $a=0$\nall choices of positive count work. The additions\nare balanced pairs of boxes in the signature, so there\nis no further restriction. R2 proves that this list\nis exhaustive.",
+      "uses": [
+        "UnitaryMixedWavefront"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently a single orbit occurs exactly when no\nnew row is introduced and for each nonconstant split\nof a tie at $a>0$ all its input signs agree. For\nthe latter condition, if there are two nonempty\nblocks and both signs occur, some positive entry and\nnegative entry lie in different blocks. Exchanging\nthem changes the list of counts. If there is only\none block or only one sign the counts are forced.\nDistinct maximal orbits have different closures by L1.\nIn particular for a pure bad pair of dual rows\n$(r,r)$ in signature $(r,r)$ the residual group\nhas size zero. Take $r$ odd in the linear sector or\npositive even in the covered sector, so that this is\na paired bad diagram. The unique member has $r+1$\nmaximal real orbits of shape $(2^r)$ by (R3).\nThis proves the possibility asserted in Remark 7.8\non both sectors.",
+      "uses": [
+        "UnitaryMixedWavefront",
+        "RealNilpotentStrata",
+        "CountingTheorem215"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
