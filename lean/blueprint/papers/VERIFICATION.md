@@ -2435,6 +2435,31 @@ the hypotheses of the individual declarations.
 | K849B | 7c4474af3c | 6 | 232 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935077, record check 4935138. |
 | K849C | 7c4474af3c | 8 | 289 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935078, record check 4935138. |
 | K850A | d3d4bb3114 | 57 | 63 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935117, record check 4935162. |
+| K851A | d33b69c411 | 36 | 38 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935624, record check 4935686. |
+| K851B | d33b69c411 | 103 | 109 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935625, record check 4935686. |
+
+K851A and K851B cover [the product and trace](joseph/product.md)
+and [the canonical basis](joseph/canonical.md) at
+`d33b69c411417e1891f4bfb5ee5bed48dc13a77d` for
+[#853](https://github.com/jiajunma/unipotentrepn/issues/853) and
+[#854](https://github.com/jiajunma/unipotentrepn/issues/854).
+Job 4935478 built and audited the proof sources. Job 4935720 checked
+the combined root with 163,851 declarations in 17,040 modules. Reader
+checked 66,050 distinct names in 741 chapters. Jobs 4935684 and
+4935691 compared the same 147 fresh targets before and after the
+merge. All records agree and use only the allowed axioms. There are
+no separate replay statement specifications. Job 4935692 compared
+all 136 Kimi proof bodies with their sources. Two files add a scoped
+Classical opening outside the proof. Kimi supplied 105 ordinary
+statements and Codex supplied 31 key statements.
+
+For an arbitrary Coxeter system the regular module has the unital
+associative product, involutions and standard trace of H1. The unique
+bar-fixed triangular columns form a basis and satisfy both simple
+multiplication rules (H), including empty corrections. These results
+use finite lower intervals. The signed inversion argument for a finite
+system and the comparison with the projective basis and its cells
+are separate tasks.
 
 K850A covers [the zero-dimensional seed](ac/seed.md) at
 `d3d4bb311439619b958125ae7e16f319efb515e2` for
