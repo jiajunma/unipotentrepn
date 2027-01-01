@@ -66,3 +66,5 @@ operator, the uniform tail bounds, the specified unitary action,
 the nonzero projection and the integration statement in
 [#808](https://github.com/jiajunma/unipotentrepn/issues/808) remain
 separate from this real linear assertion.
+
+The [positive normalization](column-mass.md) keeps the scalar projection in its orbit hull and applies the compact power estimate to that same vector.

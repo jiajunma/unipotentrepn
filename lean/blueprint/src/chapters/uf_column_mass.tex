@@ -1,0 +1,119 @@
+\chapter{Positive mass for the projected column operator}
+\label{chap:uf_column_mass}
+
+For issue \#809 in JAMS A-2.1 retain a group $K$ with real isometric actions $R,S$
+on complete real Hilbert spaces $E,F$. Fix $x\in E$ and continuous real linear
+$A:E\to\mathbb R$, $B:F\to W$, $C:W\to F$ for a real normed space $W$.
+
+\begin{lemma}[The scalar orbit witness]
+  \label{thm:ucm_joint}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_projection, BMSZ.Theory.Paper.JAMS.column_mass_joint}
+  \leanok
+  There is a fixed $z$ in the closed convex hull of the orbit of $x$, and a
+  continuous real linear $L:W\to W$, with $Lw$ the evaluation under $B$ of a fixed
+  vector. For all $w$, the pair $(Az,Lw)$ lies in the closed convex hull of
+  $(A(R(k)x),B(S(k)Cw))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The fixed spaces are closed. Take their orthogonal projections $P,Q$. The orbit
+  projection theorem gives the hull membership of $z=Px$. Use $L=BQC$ and the
+  simultaneous projection theorem for the diagonal isometric action. The vector
+  $QCw$ gives the fixed witness.
+\end{proof}
+
+\section{A finite cover}
+\label{sec:ucm_cover}
+
+Let $0\le b(k)\le1$ and $A(R(k)x)=b(k)^m$. Take $0\le a<r$ with $b\le a$ off $O$.
+Assume a finite set $s$ satisfies $\max_{h\in s} b(h^{-1}k)>r$ for every $k$, and
+$8|s|a^m\le r^m$.
+
+\begin{lemma}[Concentration of the scalar mass]
+  \label{thm:ucm_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_translate, BMSZ.Theory.Paper.JAMS.column_mass_translate_orbit, BMSZ.Theory.Paper.JAMS.column_mass_translate_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_bound}
+  \leanok
+  \uses{thm:ucm_joint}
+  The mass $c=Az$ satisfies $0<c\le1$ and $8a^m\le c$. Outside $O$ the weight is at
+  most $a^m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The continuous linear tests $F_h=A R(h^{-1})$ give $b(h^{-1}k)^m$ on the orbit and
+  $c$ at a fixed vector. Sum over the cover to get the lower bound $r^m$ on the
+  orbit and thus on its closed convex hull. An individual test is at most one. Apply
+  the concentration lemma with these tests and use monotonicity off $O$.
+\end{proof}
+
+\begin{lemma}[One normalization for every input]
+  \label{thm:ucm_operator}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_cancel, BMSZ.Theory.Paper.JAMS.column_mass_scale_fixed, BMSZ.Theory.Paper.JAMS.column_mass_mean}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_values, BMSZ.Theory.Paper.JAMS.column_mass_operator}
+  \leanok
+  \uses{thm:ucm_joint,thm:ucm_bound}
+  If $B(S(k)Cw)=b(k)^m Y(k,w)$, then $N=c^{-1}L$ yields a normalized mean of
+  $Y(k,w)$ with weight $b(k)^m$. Each output is the evaluation under $B$ of a fixed
+  vector.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace both components in the joint hull by their given values. The second
+  component $Lw=cNw$ has the required normalization by positivity. Scaling its fixed
+  witness by $c^{-1}$ preserves membership in the fixed subspace and gives $Nw$ by
+  real linearity.
+\end{proof}
+
+\begin{lemma}[Uniform contraction and a local estimate]
+  \label{thm:ucm_estimate}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_norm, BMSZ.Theory.Paper.JAMS.column_mass_test, BMSZ.Theory.Paper.JAMS.column_mass_error}
+  \leanok
+  \uses{thm:ucm_operator}
+  For a unitary action $U$ on a complex Hilbert space use $Y(k,w)=U(k)w$. The mean
+  contracts the norm and every continuous sublinear test bounded on this orbit by
+  its value at $w$. If $\|U(k)w-w\|\le\|w\|/4$ on $O$, then $\|Nw-w\|\le\|w\|/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the closed convex inequalities for normalized means. Isometries give the norm
+  bound. For the difference use the local bound on $O$ and $2a^m\|w\|$ off it. On
+  dividing by $c$, the extra error is at most $\|w\|/4$.
+\end{proof}
+
+\begin{lemma}[Inverse matrix coefficient]
+  \label{thm:ucm_read}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_read, BMSZ.Theory.Paper.JAMS.column_mass_finite, BMSZ.Theory.Paper.JAMS.column_mass_estimates}
+  \leanok
+  \uses{thm:ucm_operator,thm:ucm_estimate}
+  If $b^m$ is an inverse coefficient of a finite unitary matrix action, one obtains
+  a common mass, a real linear operator with the two norm estimates and, for each
+  $w$, a finite column whose span contains the whole orbit of $Nw$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the scalar and vector Hilbert column actions with the same row and evaluation
+  vector. Scalar evaluation followed by real part and vector evaluation give the two
+  required identities on the rank-one inputs. Apply the operator result. A fixed
+  vector column evaluates on each translate by moving the finite evaluation vector,
+  giving the span assertion.
+\end{proof}
+
+\begin{theorem}[Compact trace peak]
+  \label{thm:ucm_peak}
+  \lean{BMSZ.Theory.Paper.JAMS.column_mass_peak_bounds, BMSZ.Theory.Paper.JAMS.column_mass_peak_power, BMSZ.Theory.Paper.JAMS.column_mass_compact}
+  \leanok
+  \uses{thm:ucm_read}
+  For compact $K$ with a faithful finite-dimensional unitary representation, a
+  nonempty orthonormal basis and continuous basis orbits, every open identity
+  neighborhood admits such a normalized operator for a positive power of the trace
+  peak.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use nonnegativity and the unit bound of the peak on unit basis vectors. The power
+  cover theorem supplies the positive exponent and cover constants. Realize the
+  inverse power as a finite unitary coefficient and apply the preceding result.
+  Finite orbit spans for individual outputs still require multiplicity control to
+  give a common finite-dimensional range. The specified action, projection, height
+  bounds and integral in \#808 remain separate.
+\end{proof}

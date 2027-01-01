@@ -1,0 +1,103 @@
+\chapter{The central projection on supported elements}
+\label{chap:j_central_column}
+
+In Counting (3.19) and issue \#876 take a finite group $G$ and a finite-dimensional
+complex simple representation $S$ on $Z$. Write $\rho_S$ for its group algebra
+action and $\mathcal L$ for the normalized matrix lift.
+
+\begin{definition}[The identity column]
+  \label{def:jce_id}
+  \lean{BMSZ.Counting.JInduction.centralColumn}
+  \leanok
+  Put $e=\mathcal L(1_Z)$ in the complex group algebra.
+\end{definition}
+
+\begin{lemma}[A central idempotent]
+  \label{thm:jce_central}
+  \lean{BMSZ.Counting.JInduction.central_column_mul, BMSZ.Counting.JInduction.mul_central_column, BMSZ.Counting.JInduction.central_column_commute}
+  \lean{BMSZ.Counting.JInduction.central_column_action, BMSZ.Counting.JInduction.central_column_idempotent}
+  \leanok
+  \uses{def:jce_id}
+  For every $r$, $er=\mathcal L(\rho_S(r))=re$. In particular $\rho_S(e)=1_Z$ and
+  $e^2=e$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the two-sided lift law with one multiplier equal to the unit and the
+  endomorphism equal to the identity. The simple action on the normalized lift gives
+  $\rho_S(e)=1_Z$. Substitute $r=e$ in the first formula.
+\end{proof}
+
+\section{The supported span}
+\label{sec:jce_span}
+
+Let $P$ act on $V$. Take an intertwiner $i:Z\to V$ with left inverse $p$ and a split
+map $q:V\to U$ with section $f$. Let $W$ be the sum of the left spans of the listed
+elements with the stated rank-one actions on all of $V$. Use $D(w)=p\rho_P(w)f$ and
+$L(T)=\mathcal L(Tqi)$.
+
+\begin{lemma}[The actual central value]
+  \label{thm:jce_section}
+  \lean{BMSZ.Counting.JInduction.central_column_intertwiner, BMSZ.Counting.JInduction.supported_central_restrict, BMSZ.Counting.JInduction.supported_central_section}
+  \leanok
+  \uses{thm:jce_central}
+  For $w\in W$ one has $\rho_S(w)=D(w)qi$ and $ew=L(D(w))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The intertwiner commutes with the full algebra action by linear extension.
+  Evaluate $\rho_P(w)=iD(w)q$ on $i(z)$ and cancel the injective $i$. Apply the
+  formula for central multiplication.
+\end{proof}
+
+\begin{lemma}[The projected representative]
+  \label{thm:jce_recover}
+  \lean{BMSZ.Counting.JInduction.supported_central_mem, BMSZ.Counting.JInduction.supported_central_recover, BMSZ.Counting.JInduction.supported_central_fixed}
+  \lean{BMSZ.Counting.JInduction.supported_central_equal, BMSZ.Counting.JInduction.supported_central_zero, BMSZ.Counting.JInduction.supported_central_null}
+  \leanok
+  \uses{thm:jce_section}
+  With nonzero row vectors and row reconstruction, $ew\in W$, $D(ew)=D(w)$ and
+  $eL(T)=L(T)$. Equality of central values is equivalent to equality of
+  restrictions. The central value vanishes precisely when the ambient action
+  vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The row reconstruction puts $L(T)$ in $W$ and gives $DL=1$. The simple action of
+  $e$ gives the fixed identity on matrix lifts. Recover the restrictions from equal
+  central values and use the section formula for the converse. Compare to zero and
+  apply the factorization on $V$.
+\end{proof}
+
+\begin{lemma}[Descent through a strict subspace]
+  \label{thm:jce_descend}
+  \lean{BMSZ.Counting.JInduction.supported_central_strict, BMSZ.Counting.JInduction.supported_central_descends}
+  \leanok
+  \uses{thm:jce_recover}
+  Let $W_0$ be a subspace of $W$ acting trivially on $V$. Then $eW_0=0$ and central
+  multiplication descends to a map from $W/W_0$ to the group algebra with the same
+  fibres as the descended restriction.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The zero criterion gives the vanishing. Compose the descended restriction with
+  $L$. Apply the section identity on representatives and recover the restriction by
+  its left inverse on this image.
+\end{proof}
+
+\begin{theorem}[Matrix tests and central values]
+  \label{thm:jce_powers}
+  \lean{BMSZ.Counting.JInduction.supported_central_read, BMSZ.Counting.JInduction.supported_power_test_iff, BMSZ.Counting.JInduction.supported_quotient_power_test}
+  \leanok
+  \uses{thm:jce_descend}
+  For the homogeneous ambient space, equality of the actual power tests on supported
+  representatives is equivalent to equality of their central values. The analogous
+  column test on quotient classes has the same fibres as the descended central map.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Substitute $iD(w)q$ for the full ambient action. The power test detects the column
+  by spanning, injectivity of $i$ and surjectivity of $q$. Apply the fibre
+  calculation first on representatives and then on the quotient. Identifying the
+  strict subspace with the full kernel and constructing the basal rows remain open.
+\end{proof}

@@ -77,3 +77,5 @@ left covariance of the specified scalar $\delta$, these are exactly
 the fields of the Iwasawa flag. The actual group factorizations, the
 evaluation of $\delta$ and the section and associated-cycle comparisons
 remain obligations for the classical groups.
+
+The [three matrix levels](three-grades.md) give a coordinate law on the two real skew slices. The application to product measure is proved in words.

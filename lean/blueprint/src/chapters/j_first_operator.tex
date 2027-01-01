@@ -1,0 +1,52 @@
+\chapter{The first nonzero homogeneous operator}
+\label{chap:j_first_operator}
+
+For Counting (3.17) and issue \#876, work with the given Lie data, positive system,
+central character, tensor products and coherent simple family. Retain the root and
+centre and highest character hypotheses. Let $A_e$ be the action of its Verma
+element on the degree $e$ Cartan power space.
+
+\begin{lemma}[Vanishing in degree $e$]
+  \label{thm:jfd_zero}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_degree_function, BMSZ.Counting.Continuation.AV.Standards.verma_degree_test_zero, BMSZ.Counting.Continuation.AV.Standards.verma_degree_operator_zero}
+  \leanok
+  The numerator at every weight is zero precisely when $A_e=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The comparison of the Verma action with the numerator identifies the value at a
+  weight $\nu$ with the underlying function of $A_e b_\nu$. Vanishing at each Cartan
+  element means vanishing of that function. The inputs $b_\nu$ span the space, and
+  conversely the zero operator kills each input.
+\end{proof}
+
+\begin{lemma}[A nonzero value]
+  \label{thm:jfd_point}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_degree_operator_ne, BMSZ.Counting.Continuation.AV.Standards.verma_degree_point_ne}
+  \leanok
+  \uses{thm:jfd_zero}
+  A nonzero operator is equivalent to a nonzero numerator at some weight, or to a
+  nonzero scalar at some weight and some Cartan element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Negate the vanishing equivalence and use function extensionality to detect a
+  nonzero function by one of its values.
+\end{proof}
+
+\begin{theorem}[The first degree]
+  \label{thm:jfd_compare}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_lower_operators, BMSZ.Counting.Continuation.AV.Standards.verma_first_degree_iff, BMSZ.Counting.Continuation.AV.Standards.verma_first_degree_zero}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_first_degree_unique}
+  \leanok
+  \uses{thm:jfd_zero,thm:jfd_point}
+  The given first degree predicate at $d$ is equivalent to $A_d\ne0$ and $A_e=0$ for
+  every $e<d$. At zero only $A_0\ne0$ is needed. At most one degree satisfies this
+  predicate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the two tests at each lower degree and at $d$. There is no smaller natural
+  number than zero. For distinct admissible degrees the smaller operator would have
+  to vanish and be nonzero. Existence and the value of the degree remain separate.
+\end{proof}

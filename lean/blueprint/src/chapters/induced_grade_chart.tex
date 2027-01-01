@@ -1,0 +1,123 @@
+\chapter{Three levels in the parabolic radical}
+\label{chap:induced_grade_chart}
+
+For JAMS A-9.5 and issue \#689 take complex matrices on a finite index set. Regard
+them as real vectors. The application assigns levels $1,0,-1$ to the two isotropic
+blocks and the middle block, with the middle block at level zero.
+
+\begin{definition}[Support and polynomial coordinates]
+  \label{def:igr_chart}
+  \lean{BMSZ.Theory.LeviExtension.radicalGrade, BMSZ.Theory.LeviExtension.radicalSlice, BMSZ.Theory.LeviExtension.radicalBracket}
+  \lean{BMSZ.Theory.LeviExtension.radicalCorner, BMSZ.Theory.LeviExtension.radicalMatrix, BMSZ.Theory.LeviExtension.radicalCorrection}
+  \leanok
+  Write $G_d$ for support in entries with $\ell_i-\ell_j=d$. In a real skew slice
+  impose $C(x)=x$ and $s(x)=-x$ for real linear $C,s$. Put $p(x,y)=(xy-yx)/2$,
+  $q(x,u)=u+x^2/2$ and $n(x,u)=1+x+q(x,u)$. Given real subspaces $X,Z$ with
+  $p(X,X)\subseteq Z$, take the induced correction $X\times X\to Z$.
+\end{definition}
+
+\begin{lemma}[Support arithmetic]
+  \label{thm:igr_support}
+  \lean{BMSZ.Theory.LeviExtension.radical_grade_zero, BMSZ.Theory.LeviExtension.radical_grade_add, BMSZ.Theory.LeviExtension.radical_grade_sub}
+  \lean{BMSZ.Theory.LeviExtension.radical_grade_smul, BMSZ.Theory.LeviExtension.radical_grade_mul, BMSZ.Theory.LeviExtension.radical_grade_high}
+  \lean{BMSZ.Theory.LeviExtension.radical_grade_disjoint, BMSZ.Theory.LeviExtension.radical_grade_unique}
+  \leanok
+  \uses{def:igr_chart}
+  Each support is real linear, $G_dG_e\subseteq G_{d+e}$ and the sum of grades one
+  and two has unique coordinates. For levels in $[-1,1]$ all grades above two
+  vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check linearity entry by entry. A nonzero summand through $k$ requires both
+  differences and they add. The largest possible difference of levels is two. The
+  intersection of grades one and two is zero entry by entry, so two decompositions
+  agree by subtraction.
+\end{proof}
+
+\begin{lemma}[The real correction]
+  \label{thm:igr_real}
+  \lean{BMSZ.Theory.LeviExtension.radical_slice_submodule, BMSZ.Theory.LeviExtension.radical_grade_bracket, BMSZ.Theory.LeviExtension.radical_slice_bracket}
+  \lean{BMSZ.Theory.LeviExtension.radical_slice_correction}
+  \leanok
+  \uses{thm:igr_support}
+  Each real skew slice is a subspace. If $C$ preserves products and $s$ reverses
+  them, the half commutator of two members of the degree one slice belongs to the
+  degree two slice. This supplies the required closure whenever $X$ is contained in
+  the first slice and $Z$ contains the second.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linearity gives the submodule laws. Both products have grade two. Applying $C$
+  fixes both. Applying $s$ reverses their order and the two minus signs cancel. The
+  difference changes sign.
+\end{proof}
+
+\section{The matrix law}
+\label{sec:igr_level_two}
+
+Now assume the level bounds, $x,y\in G_1$ and $u,v\in G_2$.
+
+\begin{lemma}[An injective chart]
+  \label{thm:igr_log}
+  \lean{BMSZ.Theory.LeviExtension.radical_grade_corner, BMSZ.Theory.LeviExtension.radical_grade_zero_12, BMSZ.Theory.LeviExtension.radical_grade_zero_21}
+  \lean{BMSZ.Theory.LeviExtension.radical_grade_zero_22, BMSZ.Theory.LeviExtension.radical_grade_truncate, BMSZ.Theory.LeviExtension.radical_matrix_log}
+  \lean{BMSZ.Theory.LeviExtension.radical_matrix_injective}
+  \leanok
+  \uses{thm:igr_support}
+  The corrected corner belongs to $G_2$. With $A=n(x,u)-1$, one has $A-A^2/2=x+u$,
+  so $n$ is injective on coordinate pairs.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The square $x^2$ lies in $G_2$. Any product of two positive grades with at least
+  one corner term vanishes. Thus $(x+u)(y+v)=xy$ and $A^2=x^2$. Subtract the half
+  square and use uniqueness of the sum.
+\end{proof}
+
+\begin{lemma}[The coordinate law]
+  \label{thm:igr_product}
+  \lean{BMSZ.Theory.LeviExtension.radical_corner_combine, BMSZ.Theory.LeviExtension.radical_matrix_mul, BMSZ.Theory.LeviExtension.radical_matrix_zero}
+  \lean{BMSZ.Theory.LeviExtension.radical_bracket_negative, BMSZ.Theory.LeviExtension.radical_matrix_inverses}
+  \leanok
+  \uses{thm:igr_log}
+  The product is $n(x+y,u+p(x,y)+v)$. The origin is the identity and negation
+  supplies both inverses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The surviving quadratic part is $u+x^2/2+v+y^2/2+xy$. Expanding $(x+y)^2$ writes
+  this as the new corner. Opposite inputs have zero correction in either order, so
+  the formula gives the identity.
+\end{proof}
+
+\begin{lemma}[Form and real structure]
+  \label{thm:igr_form}
+  \lean{BMSZ.Theory.LeviExtension.radical_matrix_real, BMSZ.Theory.LeviExtension.radical_matrix_transpose, BMSZ.Theory.LeviExtension.radical_matrix_form}
+  \leanok
+  \uses{thm:igr_real,thm:igr_product}
+  On the real skew slices assume $C,s$ fix the unit as well. Then $C$ fixes the
+  chart, while $s$ acts by negating both coordinates and hence by taking the
+  inverse.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the maps to the polynomial separately. Reversing the order in the square and
+  changing both signs leaves the square unchanged. Apply the inverse equations.
+\end{proof}
+
+\begin{lemma}[The additive radical layer]
+  \label{thm:igr_layer}
+  \lean{BMSZ.Theory.LeviExtension.radical_layer_matrix, BMSZ.Theory.LeviExtension.radical_layer_injective, BMSZ.Theory.LeviExtension.radical_layer_associative}
+  \leanok
+  \uses{thm:igr_product}
+  For $X\subseteq G_1$, $Z\subseteq G_2$ and the specified closure, the chart is an
+  injective multiplication map on the coordinate layer with base addition and
+  correction $p$. Its multiplication is associative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The components of the layer give exactly the product just computed. Apply
+  injectivity on the underlying matrices followed by subtype extensionality.
+  Associativity follows by applying the chart to the two parenthesizations.
+\end{proof}

@@ -50,3 +50,5 @@ injectivity hypotheses. The actual comparison of the basal elements
 and strict spaces, and the first-degree and geometric assertions of
 [#721](https://github.com/jiajunma/unipotentrepn/issues/721), are still
 required.
+
+The [first nonzero operator](projected-degree.md) detects FirstDegree. The normalized central idempotent also gives the column of every supported element.
