@@ -56,3 +56,5 @@ character is one by the compact character theorem. Multiplicativity
 and invariance under $\theta$ give $d(s)^2=1$ again. This treats a
 compact covering kernel without replacing the ambient action by
 an action of the quotient.
+
+For the radical and the assembled measure see [the triangular translation step](triangular-haar.md), including the direction of the real determinant.

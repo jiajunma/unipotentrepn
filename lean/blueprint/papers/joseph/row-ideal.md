@@ -98,3 +98,5 @@ constituent setting the [intrinsic identity](generated-lift.md)
 identifies this element with the coset assembly. Identifying the
 actual basal rows and the first polynomial quotient of (3.19)
 requires further input in [#721](https://github.com/jiajunma/unipotentrepn/issues/721).
+
+The [common kernel test](common-kernel.md) characterizes support in the sum of the left spans and gives the minimum number of labels under split coordinate hypotheses.

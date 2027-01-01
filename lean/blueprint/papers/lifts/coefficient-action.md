@@ -76,3 +76,5 @@ finite-type criterion. The construction of the Hilbert projection,
 simultaneous convex approximation, strict positivity of its scalar,
 finite multiplicities, the prescribed unitary action and the nonzero
 projection in (UF3) still require their own arguments.
+
+The [unitary column representation](column-isometry.md) puts the operator translate on a finite Hilbert sum, with the same evaluation on the scalar column.

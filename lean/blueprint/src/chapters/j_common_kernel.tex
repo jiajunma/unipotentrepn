@@ -1,0 +1,121 @@
+\chapter{Which columns have the required support?}
+\label{chap:j_common_kernel}
+
+Let $G$ be finite and $S$ a simple representation on a nonzero finite-dimensional
+complex space $Z$. Use the normalized matrix lift $\mathcal L_S$, the individual
+left spans $I_c$ and a finite family $(c_j)_{j\in J}$ in the group algebra. We allow
+repetitions, zero actions and a nonfaithful representation.
+
+\begin{definition}[Joint action map]
+  \label{def:jck_map}
+  \lean{BMSZ.Counting.JInduction.columnSamples}
+  \leanok
+  For any representation on $Z$ let $D:Z\to Z^J$ have components $S(c_j)$. Write
+  $I=\sum_j I_{c_j}$.
+\end{definition}
+
+\begin{lemma}[Common annihilators]
+  \label{thm:jck_need}
+  \lean{BMSZ.Counting.JInduction.column_samples_apply, BMSZ.Counting.JInduction.column_samples_zero, BMSZ.Counting.JInduction.principal_column_annihilates}
+  \lean{BMSZ.Counting.JInduction.joined_columns_annihilate, BMSZ.Counting.JInduction.matrix_lift_kills_common_kernel}
+  \leanok
+  \uses{def:jck_map}
+  The kernel of $D$ is the common kernel of the $S(c_j)$. Every element of $I$ kills
+  that kernel. In particular $\mathcal L_S(B)\in I$ implies $\ker D\subseteq\ker B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test the coordinates of $Dz$. Each element of $I_{c_j}$ is a left multiple of
+  $c_j$, hence annihilates $z$ when $Dz=0$. For fixed $z$ the annihilators form a
+  linear subspace, which therefore contains their sum. Apply recovery of $B$ on the
+  simple module.
+\end{proof}
+
+\begin{lemma}[An explicit factorization]
+  \label{thm:jck_factor}
+  \lean{BMSZ.Counting.JInduction.column_sample_section, BMSZ.Counting.JInduction.column_sample_residual, BMSZ.Counting.JInduction.column_sample_quotient}
+  \lean{BMSZ.Counting.JInduction.column_kernel_factor, BMSZ.Counting.JInduction.column_reconstruct_pi, BMSZ.Counting.JInduction.column_sample_components}
+  \lean{BMSZ.Counting.JInduction.column_action_factor_sum}
+  \leanok
+  \uses{def:jck_map}
+  If $B$ kills $\ker D$, there are endomorphisms $B_j$ of $Z$ with $B=\sum_j
+  B_jS(c_j)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a linear section $r$ of $D$ restricted in its target to its range, by
+  lifting a basis. Since $r(Dz)-z$ belongs to the kernel, $Br(Dz)=Bz$. Extend $Br$
+  linearly from the range to $F:Z^J\to Z$ by extending a basis. Decompose any tuple
+  as a sum of its coordinate insertions and take $B_j$ to be $F$ on the $j$th
+  insertion.
+\end{proof}
+
+\begin{theorem}[Support of the normalized matrix lift]
+  \label{thm:jck_support}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_factor_sum_product, BMSZ.Counting.JInduction.matrix_lift_kernel_expression, BMSZ.Counting.JInduction.column_family_sum_mem}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_support_iff}
+  \leanok
+  \uses{thm:jck_need,thm:jck_factor}
+  The lift of $B$ belongs to $I$ exactly when $B$ kills the common kernel. In that
+  case $\mathcal L_S(B)=\sum_j\mathcal L_S(B_j)c_j$ for suitable $B_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding factorization. The two-sided action on the matrix lift with left
+  multiplier one identifies each term of its linear expansion. This gives the
+  required support. Necessity follows from the common annihilator argument. For an
+  empty family the condition is $B=0$.
+\end{proof}
+
+\begin{theorem}[Support of a whole column space]
+  \label{thm:jck_all}
+  \lean{BMSZ.Counting.JInduction.column_map_separates, BMSZ.Counting.JInduction.column_map_zero, BMSZ.Counting.JInduction.matrix_lift_all_necessary}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_all_sufficient, BMSZ.Counting.JInduction.matrix_lift_all_support_iff, BMSZ.Counting.JInduction.matrix_lift_section_support}
+  \leanok
+  \uses{thm:jck_support}
+  Let $b:Z\to U$ be linear. Every $\mathcal L_S(Tb)$ with $T:U\to Z$ belongs to $I$
+  exactly when $b$ vanishes on $\ker D$. In particular this applies to $b=qi$ for an
+  ambient map $q$ and any $i$ into its domain.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sufficiency follows by composition. Conversely if $Dz=0$ but $b(z)\ne0$, extend
+  the functional taking value one on $b(z)$ and multiply it by a nonzero vector of
+  $Z$. This gives a $T$ for which $Tb$ fails the common kernel condition.
+\end{proof}
+
+\begin{theorem}[A missing coordinate prevents support]
+  \label{thm:jck_coords}
+  \lean{BMSZ.Counting.JInduction.column_label_zero, BMSZ.Counting.JInduction.column_all_labels_suffice, BMSZ.Counting.JInduction.column_basis_section}
+  \lean{BMSZ.Counting.JInduction.column_missing_label, BMSZ.Counting.JInduction.column_missing_label_obstruction, BMSZ.Counting.JInduction.column_labels_necessary}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_labels_iff}
+  \leanok
+  \uses{thm:jck_all}
+  Suppose $b$ has a linear section $a$ and $U$ has a basis $(e_d)_{d\in L}$. Assume
+  $S(c_j)z=(b(z))_{l(j)}v_j$ with $v_j\ne0$. Every column has support exactly when
+  $l:J\to L$ is onto.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each action detects the corresponding coordinate because its vector is nonzero. If
+  every coordinate occurs, $Dz=0$ forces $b(z)=0$. If $d$ is missing, $a(e_d)$ lies
+  in the common kernel but has nonzero image under $b$. Apply the uniform test in
+  both directions.
+\end{proof}
+
+\begin{lemma}[Minimum number of labels]
+  \label{thm:jck_size}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_label_minimum, BMSZ.Counting.JInduction.matrix_lift_label_selection}
+  \leanok
+  \uses{thm:jck_coords}
+  Under these hypotheses a supporting family has at least $|L|$ entries. For a
+  surjective label map a choice of one preimage per label still supports every
+  column. Identifying the actual basal rows with these coordinates remains separate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the cardinality inequality for a surjection. A right inverse of the label map
+  gives a restricted family whose label map is the identity. Apply the same support
+  criterion. This includes the empty basis, when a label map already forces the
+  family to be empty.
+\end{proof}

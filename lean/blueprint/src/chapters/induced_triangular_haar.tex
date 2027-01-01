@@ -1,0 +1,135 @@
+\chapter{The radical and the Levi-first measure}
+\label{chap:induced_triangular_haar}
+
+Use s-finite measures, measurable group laws and measurable coordinate maps. The
+Levi group $L$ is retained with all components and its covering kernel. The radical
+coordinates form a finite-dimensional real space $N$ with additive Haar measure
+$\nu$.
+
+\begin{definition}[One layer and the chart measure]
+  \label{def:irh_chart}
+  \lean{BMSZ.Theory.LeviExtension.radicalLayer, BMSZ.Theory.LeviExtension.radicalJacobian, BMSZ.Theory.LeviExtension.leviChartMeasure}
+  \leanok
+  For lower coordinates $X$ and an additive group $E$, put
+  $(a,u)(x,y)=(B(a,x),u+p(a,x)+y)$. Given a chart $q:L\times N\to P$ and a measure
+  $\mu$ on $L$, put $m=q_*(\mu\times\nu)$. For a real linear automorphism $C$ of $N$
+  write $J(C)=|\det C|$ as a nonnegative extended real number.
+\end{definition}
+
+\begin{lemma}[One additive coordinate]
+  \label{thm:irh_step}
+  \lean{BMSZ.Theory.LeviExtension.radical_shift_measurable, BMSZ.Theory.LeviExtension.radical_additive_base, BMSZ.Theory.LeviExtension.radical_measure_step}
+  \leanok
+  \uses{def:irh_chart}
+  With a translation invariant measure on $E$, either additive translation preserves
+  it. A measurable shift $d(x)$ in that coordinate, together with a measure-
+  preserving transformation on the base $X$, preserves the product measure.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Addition makes the skew product measurable. At fixed $x$ translate the fibre
+  integral by $d(x)$ and then apply invariance on the base, using the skew product
+  theorem for measures.
+\end{proof}
+
+\begin{theorem}[Both translations of a triangular law]
+  \label{thm:irh_double}
+  \lean{BMSZ.Theory.LeviExtension.radical_layer_left, BMSZ.Theory.LeviExtension.radical_layer_swap, BMSZ.Theory.LeviExtension.radical_layer_right}
+  \lean{BMSZ.Theory.LeviExtension.radical_layer_translations}
+  \leanok
+  \uses{thm:irh_step}
+  If both base translations preserve measure and the correction is measurable, both
+  translations of the layer preserve the product measure.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The left translate has shift $u+p(a,x)$. For the right translate commute the
+  additive coordinates to obtain shift $p(x,a)+u$. In both cases the shift depends
+  only on the lower coordinates. Apply the preceding step.
+\end{proof}
+
+\begin{lemma}[The determinant of the inverse change]
+  \label{thm:irh_dilation}
+  \lean{BMSZ.Theory.LeviExtension.radical_inverse_determinant, BMSZ.Theory.LeviExtension.radical_inverse_measure, BMSZ.Theory.LeviExtension.radical_scaled_composition}
+  \lean{BMSZ.Theory.LeviExtension.radical_fibre_scale}
+  \leanok
+  \uses{def:irh_chart}
+  Suppose $Z:N\times N\to N$ has measure-preserving right translations. Then
+  $X\mapsto Z(C^{-1}X,A)$ sends $\nu$ to $J(C)\nu$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The real determinant of the inverse is the reciprocal of the nonzero determinant.
+  The linear change of variables for additive Haar measure gives the forward
+  absolute determinant. The subsequent right translation leaves this multiple
+  unchanged.
+\end{proof}
+
+\begin{lemma}[Product and chart transport]
+  \label{thm:irh_transport}
+  \lean{BMSZ.Theory.LeviExtension.radical_product_scale, BMSZ.Theory.LeviExtension.radical_chart_transport}
+  \leanok
+  \uses{def:irh_chart}
+  The product of a measure-preserving transformation and a transformation scaling
+  the second measure by $c$ scales the product measure by $c$. A measurable
+  equivariant chart carries a scalar pushforward identity to the target.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the product formula for the two pushforwards and take the scalar out of the
+  product. Equivariance exchanges the two composites and the scalar commutes with
+  the final pushforward.
+\end{proof}
+
+\begin{lemma}[Left invariance in Levi-first coordinates]
+  \label{thm:irh_left}
+  \lean{BMSZ.Theory.LeviExtension.radical_levi_shift, BMSZ.Theory.LeviExtension.radical_levi_left, BMSZ.Theory.LeviExtension.levi_chart_left}
+  \lean{BMSZ.Theory.LeviExtension.levi_chart_invariant}
+  \leanok
+  \uses{thm:irh_transport}
+  Let $\mu$ be left invariant and let the measurable law $Z$ have measure-preserving
+  left translations. If every left translation on $P$ is represented under $q$ by
+  $(l,X)\mapsto(l_0l,Z(d(l),X))$ for some measurable $d$, then $m$ is left
+  invariant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map on the fibres is jointly measurable by composition. Each fibre translation
+  preserves $\nu$ and the Levi translation preserves $\mu$. Apply the skew product
+  formula, then transport through $q$.
+\end{proof}
+
+\begin{theorem}[Unnormalized parabolic factor]
+  \label{thm:irh_right}
+  \lean{BMSZ.Theory.LeviExtension.radical_levi_right_measurable, BMSZ.Theory.LeviExtension.radical_levi_right, BMSZ.Theory.LeviExtension.levi_chart_right}
+  \lean{BMSZ.Theory.LeviExtension.levi_chart_right_test}
+  \leanok
+  \uses{thm:irh_dilation,thm:irh_transport}
+  Let $\mu$ be right invariant and let $Z$ be measurable with measure-preserving
+  right translations. If right translation by $p$ on $P$ is represented by
+  $(l,X)\mapsto(ll_0,Z(C^{-1}X,A))$, its pushforward is $J(C)m$. Integration of a
+  nonnegative measurable function after this translation gives the same factor.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The fibre map is measurable and has the indicated factor by the determinant
+  calculation. Combine it with right invariance on the Levi group and transport the
+  result through $q$. Apply the pushforward formula for the integral.
+\end{proof}
+
+\begin{theorem}[Haar property of the chart measure]
+  \label{thm:irh_haar}
+  \lean{BMSZ.Theory.LeviExtension.levi_chart_haar}
+  \leanok
+  \uses{thm:irh_left}
+  In the left-invariant situation, suppose $L$ is second countable with Haar
+  measure, $q$ is a homeomorphism and the spaces have their Borel structures. Then
+  $m$ is left Haar. Establishing the chart and the two translation identities for
+  the specified parabolic is separate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The product measure is finite on compact sets and positive on nonempty open sets.
+  The preimage under $q$ of a compact set is compact, and that of a nonempty open
+  set is nonempty open. Combine both properties with left invariance.
+\end{proof}

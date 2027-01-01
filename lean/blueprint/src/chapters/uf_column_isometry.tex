@@ -1,0 +1,101 @@
+\chapter{A unitary model for translated columns}
+\label{chap:uf_column_isometry}
+
+Let $U$ be a unitary action of the full group $K$ on a complex inner product space
+$V$. Use the finite Hilbert sum $H$ of copies of $V$ indexed by $I$. Write $T$ for a
+finite unitary matrix action. Inner products are conjugate linear in their first
+variable.
+
+\begin{definition}[Mixing and evaluation]
+  \label{def:ufci_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.mixColumns, BMSZ.Theory.Paper.JAMS.hilbertColumnAction, BMSZ.Theory.Paper.JAMS.columnEvaluate}
+  \leanok
+  For a scalar matrix $M$ set $(Q_Mx)_i=\sum_j M_{ji}x_j$. On $H$ put
+  $(R(k)x)_i=U(k)(Q_{T(k^{-1})}x)_i$. For a scalar column $v$ write $E_v(x)=\sum_i
+  v_i x_i$.
+\end{definition}
+
+\begin{lemma}[Order of right multiplication]
+  \label{thm:ufci_mix}
+  \lean{BMSZ.Theory.Paper.JAMS.mixColumns_add, BMSZ.Theory.Paper.JAMS.mixColumns_smul, BMSZ.Theory.Paper.JAMS.mixColumns_one}
+  \lean{BMSZ.Theory.Paper.JAMS.mixColumns_mul, BMSZ.Theory.Paper.JAMS.mixColumns_map}
+  \leanok
+  \uses{def:ufci_columns}
+  Mixing is complex linear, $Q_1=1$ and $Q_{MN}=Q_NQ_M$. Applying a single linear
+  isometry equivalence to every coordinate commutes with mixing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Distribute over the finite sums. For the identity only the diagonal contributes.
+  For a product, expand the middle index, exchange the two finite sums and commute
+  the complex scalar factors. A linear isometry commutes with finite linear
+  combinations.
+\end{proof}
+
+\begin{lemma}[The row contraction]
+  \label{thm:ufci_contraction}
+  \lean{BMSZ.Theory.Paper.JAMS.mixColumns_delta, BMSZ.Theory.Paper.JAMS.mixColumns_inner_term, BMSZ.Theory.Paper.JAMS.mixColumns_inner}
+  \lean{BMSZ.Theory.Paper.JAMS.mixColumns_rotate, BMSZ.Theory.Paper.JAMS.mixColumns_contract, BMSZ.Theory.Paper.JAMS.mixColumns_inner_sum}
+  \leanok
+  \uses{def:ufci_columns}
+  If $MM^*=1$, then $\sum_i\langle (Q_Mx)_i,(Q_My)_i\rangle=\sum_j\langle
+  x_j,y_j\rangle$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The $(l,j)$ entry gives $\sum_i\overline{M_{ji}}M_{li}=\delta_{lj}$. Expand the
+  inner product in the two finite sums, conjugating the first scalar. Interchange
+  the outer sum first with the $j$ sum and then with the $l$ sum. The inner product
+  of $x_j,y_l$ factors out of the $i$ sum, leaving the row contraction. This retains
+  exactly the diagonal terms.
+\end{proof}
+
+\begin{lemma}[Linearity and norm]
+  \label{thm:ufci_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryMatrixAction_inv_mul_adjoint, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_apply, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_add}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertColumnAction_smul, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_inner, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_norm}
+  \leanok
+  \uses{thm:ufci_mix,thm:ufci_contraction}
+  The operators $R(k)$ are complex linear and preserve the Hilbert inner product and
+  norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The coordinate formula gives linearity. For $M=T(k^{-1})$ we have $M^*=T(k)$ and
+  $MM^*=1$. In the sum of inner products first cancel $U(k)$ in each coordinate and
+  then apply the contraction. Recover the norm from the real part on the diagonal.
+\end{proof}
+
+\begin{theorem}[The Hilbert sum representation]
+  \label{thm:ufci_group}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertColumnAction_one, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_mul, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_surjective}
+  \lean{BMSZ.Theory.Paper.JAMS.hilbertColumnAction_equiv, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_representation}
+  \leanok
+  \uses{thm:ufci_unitary,thm:ufci_mix}
+  There is a homomorphism from $K$ into the linear isometry equivalences of $H$
+  whose action is $R$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The identity acts trivially. In $R(gh)$ the inverse reverses the order in $T$, and
+  mixing reverses it again. Move the action of $U(h)$ through the remaining mixing
+  to obtain $R(g)R(h)$. Thus $R(k^{-1})$ gives a preimage for every vector. Form the
+  resulting equivalences and check the two homomorphism laws by evaluation.
+\end{proof}
+
+\begin{theorem}[Evaluation of the translated operator]
+  \label{thm:ufci_evaluate}
+  \lean{BMSZ.Theory.Paper.JAMS.columnEvaluate_mix, BMSZ.Theory.Paper.JAMS.columnEvaluate_map, BMSZ.Theory.Paper.JAMS.hilbertColumnAction_evaluate}
+  \lean{BMSZ.Theory.Paper.JAMS.columnEvaluate_rank_one}
+  \leanok
+  \uses{def:ufci_columns}
+  We have $E_v(R(k)x)=U(k)E_{T(k^{-1})v}(x)$. For $x_i=a_iw$ we have $E_v(x)=(\sum_i
+  a_iv_i)w$. Construction of the simultaneous projection and its positive
+  normalization remains separate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand $E_v(Q_M x)$ and exchange the sums to obtain $E_{Mv}(x)$. Linearity moves
+  $U(k)$ outside evaluation. For a common vector combine the two scalar factors and
+  sum. These calculations hold also for the empty tuple.
+\end{proof}
