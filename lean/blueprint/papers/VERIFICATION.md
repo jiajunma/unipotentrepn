@@ -2470,6 +2470,39 @@ the hypotheses of the individual declarations.
 | K863D | accd3ecf9e | 15 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943398, record check 4943595. |
 | K863E | accd3ecf9e | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943391, record check 4943595. |
 | K863F | accd3ecf9e | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943388, record check 4943595. |
+| K864A | 900c224fed | 20 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944103, record check 4944142. |
+| K864B | 900c224fed | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944099, record check 4944142. |
+| K864C | 900c224fed | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944098, record check 4944142. |
+
+K864A, K864B and K864C cover the [explicit linear section](joseph/split-block.md)
+for [#870](https://github.com/jiajunma/unipotentrepn/issues/870),
+the [chosen decomposition](parabolic/slice-change.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+the [peak and trace formula](lifts/trace-peak.md) before UF3 for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4943834 checked the sources of `900c224fedea2da9904c52493ef983ec9770462b` with strict coverage,
+the library build, Audit on 164,975 declarations in 17,889 modules, Reader
+on 66,951 names in 777 chapters and a downstream test. Fresh workers
+replayed all 59 declarations with only the permitted axioms. Jobs
+4944135 and 4944142 checked source identity and exact replay records.
+
+SHEAF jobs 4943367 and 4943594 supplied this scope. Export 4943993
+matched the earlier selection from 4943830. Audit 4944066 verified 56
+Kimi proofs from 58 proof attempts and 36 ordinary statements on
+their first attempts. Codex supplied 20 key statements and three
+definitions. The [two retired proofs](../../../sheaf/PRODUCTION.md#continuity-and-the-real-trace-of-the-peak)
+remain exhausted and excluded from these counts.
+
+For the section the subgroup source has positive dimension and a
+specified equivariant retraction. The group action and application
+to the generated copy are separate. The normalized decomposition
+assumes a compact orbit model, an invariant fibre probability and a
+stable unique slice with measurable compact translations. The concrete
+induction data and the weak cycle calculation remain open. A finite
+nonempty orthonormal basis for a faithful action with continuous
+orbit maps supplies the strict peak and power selection. The complex
+coefficient, projection estimates and final application still require
+proof on the specified representation.
 
 K863A, K863B, K863C, K863D, K863E and K863F cover the
 [tensor image](joseph/tensor-image.md) for [#869](https://github.com/jiajunma/unipotentrepn/issues/869),

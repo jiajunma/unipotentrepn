@@ -85,6 +85,41 @@ Controller 4943191 applied this calculation after Schur's lemma and retained
 the original projection identity. The separate failed lemma contributes no
 verified declaration.
 
+## Continuity and the real trace of the peak
+
+In 4943367 Kimi supplied two ordinary statements in job 4943396 for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809). Each
+statement passed. Both proof roles reached their limit. Their receipts
+and per-role counts remain unchanged.
+
+| Attempt | UFPeakContinuous | UFPeakReal |
+|---|---|---|
+| 1 | 4943402 used an obsolete sum lemma | 4943402 put the two squared norms together in `change` |
+| 2 | 4943411 used obsolete finite-sum syntax | 4943413 left a scalar equality after simplification |
+| 3 | 4943421 used the same obsolete name | 4943423 repeated the first ordering |
+| 4 | 4943428 looked for a missing projection of `Continuous` | 4943432 still had the two ones separated |
+
+The proof goal digests were
+`3d98abdc5062164be1d26954a43d258c68c2bbe4c3862c72d150635222270f91`
+and
+`ca0c7f9f8f31a12b060fe6fa5bc68a3e879f03ec9b523cb5a0faf645ec17deef`,
+respectively. The [written calculation](../lean/blueprint/papers/lifts/trace-peak.md)
+holds. Neither supported hint for an unchanged delivery resolves these
+errors. We retired both proof requests after four attempts. The
+[project guidance](../tools/sheaf/kimi_guidance.py) gives the current
+`continuous_finsetSum` spelling, the order of terms in `norm_add_sq`
+and the need for scalar arithmetic.
+
+Controller 4943594 preserved the 53 accepted modules. Kimi gave two
+general results for finite families. Job 4943802 proved continuity
+for arbitrary continuous maps on a parameter space. Job 4943803
+proved the expansion for any two families of vectors. The first
+uses no group action and the second needs no normalization.
+The two previously unsent applications kept their original
+statements. The trace and cover results passed in 4943819 and
+4943815. K864C contains the general results and their applications.
+Neither exhausted declaration is imported.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)
