@@ -164,6 +164,52 @@ outside the library. The [guidance](../tools/sheaf/kimi_guidance.py)
 now covers these casts, subgroup instances and evaluation of applied
 functions before rewriting. Job 4944192 passed 27 regression tests.
 
+## Group inverses in the defining height
+
+The compact invariance and product estimates use inversion in the group
+*before* application of the matrix representation. With the matrix
+namespace open, Lean could also resolve the short name to a theorem about
+matrix inverses. No assumption about a matrix inverse is needed at that
+step. The reviewed arguments in [the height comparison](../lean/blueprint/papers/lifts/matrix-height.md)
+use $(gh)^{-1}=h^{-1}g^{-1}$.
+
+Controller 4944592 stopped the product proof after one complete reply.
+In 4944659 the ambiguity persisted with a larger heartbeat limit.
+The right invariance proof had reached four compile failures, in jobs
+4944636, 4944639, 4944653 and 4944667. Review of all four, the signatures
+and the written argument identified the same ambiguous name. The first
+reply was sufficient. The other three remain in the original ledger.
+
+| Node | Role | Original job | Kimi request | Total deliveries |
+| --- | --- | --- | --- | --- |
+| UFHSMul | proof | 4944616 | `f2904089234dee2748fee82d` | 1 |
+| UFHSRight | proof | 4944636 | `602d858a4c11fbe6c09c66b9` | 4 |
+
+In each file the only adjustment is a local notation after the imports
+resolving `mul_inv_rev` to `_root_.mul_inv_rev`. The theorem statement
+and proof retain their exact bytes. Removing the notation and its added
+newline recovers the original candidate. The two SHA-256 pairs are
+
+| Node | Original file | Checked file |
+| --- | --- | --- |
+| UFHSMul | `4f3e786a8f5fb54e723969c23a073e2bc1340a568bb2b4967f4dae6b87846c29` | `1d94f3469d1bceff1a1bab8163891a00ad07543b60cb09d7b6669c2e94cfe7ad` |
+| UFHSRight | `3ea6f720d6727e8d2103960573fd18537be56e81b2ab615b80f8c79e134b5411` | `76144a11229f73879e6fd26eb2032f742c688a08e6dd1b507f2adf3743ce56d6` |
+
+The isolated check 4944688 and audit 4944722 preceded the read-only
+SHEAF run 4944768. Controller 4944793 rechecked both requests and
+scheduled only the downstream left invariance and test nodes. The first
+left invariance attempt received a diagnostic about the two namespaces.
+Its second reply used the qualified group lemma. The new guidance is
+in [SHEAF 1fd9a0aa](https://github.com/jiajunma/SHEAF/commit/1fd9a0aaa69aace425ae303a02e7d562cfe2afb3)
+and [the consumer pin](https://github.com/jiajunma/unipotentrepn/commit/c0dd4369c1d1e3274318a2ae01be1e78a43de5dc).
+
+Accounting check 4944847 included ancestor 4944324, the initial
+controller and the recovery. For UFHSMul it required a single submission,
+a single model reply and the matching fresh compiler event on that
+request. These last two records both carry the event name `candidate`.
+The full history has 224 distinct calls in 122 Kimi jobs. No receipt or
+attempt count was changed.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

@@ -142,6 +142,14 @@ NORM_EXPANSION = (
      "when using change. After simplifying the real part and unit norms, collect "
      "the two scalar terms by ring or linarith."),
 )
+MONOID_MOTIVE = (
+    ("monoid_motive", "MonoidAlgebra.induction_on takes the named argument motive. "
+     "Use induction a using MonoidAlgebra.induction_on with cases of, add, smul "
+     "or bind (motive := fun t : MonoidAlgebra ℂ G => ...) explicitly, replacing "
+     "all occurrences of a in the goal by t. A bare refine with three holes can "
+     "leave the motive unresolved. The argument names P and p are invalid here."),
+)
+
 GROUP_INVERSE = (
     ("group_inverse", "With the Matrix namespace open, qualify _root_.mul_inv_rev for "
      "inversion of a product of group elements. In R ((g * h)⁻¹) the inverse is in "
@@ -240,6 +248,9 @@ def guided(request, sensitive):
         if ("open Matrix" in text and "mul_inv_rev" in text
                 and module.startswith(("CombUnipotent.Unitary.UF", "CombUnipotent.LeviExtension."))):
             rules = GROUP_INVERSE + rules
+        if (module.startswith("CombUnipotent.JInduction.")
+                and "MonoidAlgebra.induction_on" in text):
+            rules = MONOID_MOTIVE + rules
         if module.startswith("CombUnipotent.JInduction.") and "Fintype.sum_prod_type" in text:
             rules = PRODUCT_SUM + rules
         if module.startswith("CombUnipotent.Unitary.UF"):

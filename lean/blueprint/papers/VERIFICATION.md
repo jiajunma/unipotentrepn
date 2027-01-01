@@ -2481,6 +2481,42 @@ the hypotheses of the individual declarations.
 | K866A | 106eabb610 | 28 | 29 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944565, record check 4944672. |
 | K866B | 106eabb610 | 21 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944593, record check 4944672. |
 | K866C | 106eabb610 | 18 | 18 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944594, record check 4944672. |
+| K867A | e2cc97d255 | 28 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944885, record check 4945017. |
+| K867B | e2cc97d255 | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944892, record check 4945017. |
+| K867C | e2cc97d255 | 20 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944886, record check 4945017. |
+
+K867A through K867C cover [the assembled column](joseph/generated-lift.md)
+in [#871](https://github.com/jiajunma/unipotentrepn/issues/871),
+[the actual inverse](parabolic/inverse-jet.md) in
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [the defining height](lifts/matrix-height.md)
+in [#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4944848 checked the sources of `e2cc97d2554ced771c96d690ff2441bd84290a8f` with strict coverage, the
+library build, Audit on 165,260 declarations in 18,104 modules, Reader on
+67,175 names in 788 chapters and a downstream test. The 68 declarations
+passed fresh replay with only the permitted axioms. Jobs 4944970 and
+4945017 checked source identity and the replay records.
+
+SHEAF 4944592 and 4944793 retained the 67 checked nodes of 4944324.
+Export 4944847 matched all parents and covered 122 jobs and 224 requests
+across the three controllers. The new work used 61 jobs and 120 requests.
+Audit 4944871 checked 64 Kimi proofs in 74 deliveries and 45 ordinary
+statements in 46 deliveries. Codex supplied 19 key statements and four
+definitions. The [production record](../../../sheaf/PRODUCTION.md)
+identifies the exact original requests and local group inverse notation
+used for UFHSMul and UFHSRight. The latter kept its four deliveries.
+
+The finite group column now acts on the generated summand and the
+entire target with a simple subgroup type of multiplicity one.
+Individual left spans and the geometric comparison remain separate.
+The actual matrix inverse has the negative jet from the forward jet
+alone. The projected curve, frame, determinant comparison, remaining
+section terms and weak cycle formula are still required. The matrix
+height uses the given monoid homomorphism and the unitary identity on
+the compact image. The compact test still requires the given unitary
+action and projection. Simultaneous approximation, the nonzero image,
+frequency estimates and the positive pairing in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808) remain open.
 
 K866A through K866C cover the [subgroup algebra lift](joseph/subgroup-lift.md)
 for [#871](https://github.com/jiajunma/unipotentrepn/issues/871),

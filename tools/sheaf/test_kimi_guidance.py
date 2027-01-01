@@ -18,6 +18,21 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_monoid_induction_motive_is_scoped_to_group_algebra_proofs(self):
+        req = request(module="CombUnipotent.JInduction.JRowRange",
+                      prompt="Type mismatch at MonoidAlgebra.induction_on a")
+        before = dict(req)
+        got = guided(req, self.filter)
+        self.assertEqual(req, before)
+        self.assertIn("monoid_motive", got["guidance"])
+        self.assertIn("(motive := fun t : MonoidAlgebra", got["prompt"])
+        for field in ("goal", "previous_attempt", "kimi_attempt", "module", "role"):
+            self.assertEqual(req[field], got[field])
+        for extra in (dict(role="statement"), dict(prompt="induction a"),
+                      dict(module="CombUnipotent.JInductionX")):
+            other = guided(dict(req, **extra), self.filter)
+            self.assertNotIn("monoid_motive", other["guidance"])
+
     def test_ambiguous_group_inverse_and_product_reindexing(self):
         for module, text, key, hint in (
             ("Unitary.UFHSLeft", "open Matrix\\nUse mul_inv_rev on g * h.",
