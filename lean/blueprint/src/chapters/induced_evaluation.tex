@@ -1,0 +1,84 @@
+\chapter{The normalized action on section values}
+\label{chap:induced_evaluation}
+
+Use the given normalized sections for the two actions $X,Y$, with full parabolic
+$Q$, modulus $\delta$, selector $s:Q\to H$ and $N(p)=\sqrt{\delta(p)}X(s(p))$. Write
+$f_y$ for the realized section of $y$. There is no multiplicativity assumption on
+the selector.
+
+\begin{definition}[Evaluation and the subspace of values]
+  \label{def:jone_eval}
+  \lean{BMSZ.Theory.LeviExtension.sectionAtOne, BMSZ.Theory.LeviExtension.sectionValues}
+  \leanok
+  Let $E$ be evaluation at one composed with realization, and let $W$ be the range
+  of the resulting linear map.
+\end{definition}
+
+\begin{theorem}[Equivariance on the actual range]
+  \label{thm:jone_values}
+  \lean{BMSZ.Theory.LeviExtension.sectionAtOne_apply, BMSZ.Theory.LeviExtension.sectionAtOne_translate, BMSZ.Theory.LeviExtension.sectionValues_mem}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator_section, BMSZ.Theory.LeviExtension.sectionAtOne_intertwine, BMSZ.Theory.LeviExtension.sectionValues_normalized}
+  \leanok
+  \uses{def:jone_eval}
+  One has $E(y)=f_y(1)$, $f_y(g)=E(Y(g)y)\in W$ and $N(p)f_y(g)=f_y(pg)$. In
+  particular $N(p)E(y)=E(Y(p)y)$ and $N(p)$ preserves $W$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the definition of evaluation and the right translation identity at one.
+  Covariance gives the identity with $N(p)$ at every $g$. Put $g=1$ and use the
+  translated evaluation as a witness for membership in $W$.
+\end{proof}
+
+\begin{theorem}[Identity and product on the subspace of values]
+  \label{thm:jone_group}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator_on_values_one, BMSZ.Theory.LeviExtension.normalizedOperator_on_values_mul, BMSZ.Theory.LeviExtension.normalizedOperator_on_values_inv}
+  \lean{BMSZ.Theory.LeviExtension.normalizedOperator_on_values_right_inv, BMSZ.Theory.LeviExtension.normalizedOperator_values_image}
+  \leanok
+  \uses{thm:jone_values}
+  On $W$, $N(1)$ is the identity and $N(pq)=N(p)N(q)$. The inverse on $W$ is
+  $N(p^{-1})$ and the image of $W$ is all of $W$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write an element of $W$ as $f_y(1)$. Compare evaluation at one and at $1\cdot 1$,
+  then at $(pq)1$ and $p(q1)$. The two inverse identities follow by taking the
+  factors to be mutual inverses. Stability gives one inclusion. The inverse carries
+  a requested target to a preimage in $W$.
+\end{proof}
+
+\begin{theorem}[Removing the normalizing scalar]
+  \label{thm:jone_onto}
+  \lean{BMSZ.Theory.LeviExtension.section_normalization_ne_zero, BMSZ.Theory.LeviExtension.sectionValues_levi, BMSZ.Theory.LeviExtension.levi_on_values_one}
+  \lean{BMSZ.Theory.LeviExtension.levi_on_values_mul, BMSZ.Theory.LeviExtension.leviLaw_of_sectionAtOne_surjective}
+  \leanok
+  \uses{thm:jone_group}
+  The operators $X(s(p))$ preserve $W$ and satisfy the group law there. If
+  evaluation is surjective this gives the Levi law on the whole inducing space.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each normalizing scalar is the square root of a strictly positive real number.
+  Multiply by its inverse to obtain stability. At one the scalar is one. For
+  multiplication, linearity moves the second scalar outside the first operator. The
+  two scalars multiply to the one at $pq$, which can be cancelled. Surjectivity puts
+  every inducing vector in $W$.
+\end{proof}
+
+\begin{theorem}[Descent through the full kernel]
+  \label{thm:jone_descent}
+  \lean{BMSZ.Theory.LeviExtension.inducing_action_equal_of_project, BMSZ.Theory.LeviExtension.inducing_lift_one, BMSZ.Theory.LeviExtension.inducing_lift_mul}
+  \lean{BMSZ.Theory.LeviExtension.leviLaw_of_inducing_quotient}
+  \leanok
+  Let $\pi:H\to L$ and $q:Q\to L$ be group homomorphisms with $\pi s=q$. If
+  $\ker\pi$ acts trivially on $X$ then every choice of lifts gives the Levi law on
+  all of $X$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $\pi(u)=\pi(v)$ then $v^{-1}u$ acts trivially. Apply $X(v)$ and use the
+  representation law to obtain equality of the two operators. The lift of one is in
+  the kernel. The lift $s(pr)$ and the product $s(p)s(r)$ have equal images under
+  $\pi$. Comparing their actions gives multiplication. This proof requires no
+  surjectivity of evaluation.
+\end{proof}

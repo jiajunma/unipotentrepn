@@ -55,3 +55,7 @@ restriction and change of conventions in C3. Surjectivity from
 the algebraic invariant space, comparison of the differentiated
 actions and specialization with the signed multiplicities are
 additional requirements of Proposition 9.5.
+
+For the same realization, the [operator law](../parabolic/evaluation-law.md)
+holds on the subspace of values, and on the entire inducing space
+under descent through the full kernel.

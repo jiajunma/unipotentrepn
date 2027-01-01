@@ -1,0 +1,77 @@
+\chapter{Right multiplicities in the ambient regular module}
+\label{chap:ambient_right_types}
+
+Fix the compatible coordinates $e(c,x)=e(c,1)\varphi(x)$ identifying $C\times H$
+with $G$, for finite $C,H$ and a homomorphism $\varphi:H\to G$. Take a basis $d$ of
+functions on $H$ indexed by $H$ and the translated basis on $G$. Test
+representations of $H$ are finite-dimensional and complex.
+
+\begin{definition}[The ambient right module]
+  \label{def:ambtype_char}
+  \lean{BMSZ.Counting.Hecke.ambientRight, BMSZ.Counting.Hecke.ambientMultiplicity, BMSZ.Counting.Hecke.ambientOrder}
+  \leanok
+  At a vertex $o=(c,i)$ restrict the product component representation to the second
+  factor $H$ and denote this module by $V_o$. Set
+  $m_o(X)=\dim\operatorname{Hom}_H(X,V_o)$. Write $X\preceq_G Y$ if two vertices
+  $o,o^\prime$ have $m_o(X),m_{o^\prime}(Y)$ nonzero and there is a mixed path from
+  $o$ to $o^\prime$.
+\end{definition}
+
+\begin{theorem}[The complete right character]
+  \label{thm:ambtype_trace}
+  \lean{BMSZ.Counting.Hecke.ambient_right_entry, BMSZ.Counting.Hecke.ambient_diagonal, BMSZ.Counting.Hecke.ambientRight_trace}
+  \lean{BMSZ.Counting.Hecke.ambient_copy_trace, BMSZ.Counting.Hecke.ambientRight_character}
+  \leanok
+  \uses{def:ambtype_char}
+  For every $h\in H$, the character of $V_{c,i}$ at $h$ is $|C|$ times that of the
+  integral right component $U_i$ at $h$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The right block at $(1,h)$ is the integral block on each copy. The component of
+  $(c,i)$ contains exactly the copies of the integral component of $i$. Thus the
+  diagonal at $(a,j)$, extended by zero off the component, equals the integral
+  diagonal at $j$. Sum the entries over $j$ on each copy, then sum the same trace
+  over $a\in C$.
+\end{proof}
+
+\begin{theorem}[Occurrences on all copies]
+  \label{thm:ambtype_occurrence}
+  \lean{BMSZ.Counting.Hecke.ambient_copy_nonempty, BMSZ.Counting.Hecke.ambient_card_pos, BMSZ.Counting.Hecke.ambientMultiplicity_mean}
+  \lean{BMSZ.Counting.Hecke.ambient_character_product, BMSZ.Counting.Hecke.ambient_multiplicity, BMSZ.Counting.Hecke.ambient_occurs_iff}
+  \lean{BMSZ.Counting.Hecke.ambient_occurrence_set}
+  \leanok
+  \uses{thm:ambtype_trace}
+  The multiplicity $m_{c,i}(X)$ is $|C|\dim\operatorname{Hom}_H(X,U_i)$. The set of
+  its nonzero indices is the inverse image under the second projection of the
+  integral support of $X$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The inverse image of $1\in G$ under $e$ gives an element of $C$, so $|C|>0$.
+  Multiply the character identity by $\chi_X(h^{-1})$ and take the finite group
+  mean. The factor $|C|$ is constant, and the two means are the complex images of
+  the corresponding intertwiner dimensions. Recover the equality in the natural
+  numbers by injectivity. Positivity of $|C|$ gives the assertion about support.
+\end{proof}
+
+\begin{theorem}[The witness relation and its sign reversal]
+  \label{thm:ambtype_order}
+  \lean{BMSZ.Counting.Hecke.ambient_both_iff, BMSZ.Counting.Hecke.ambient_order_project, BMSZ.Counting.Hecke.ambient_order_lift}
+  \lean{BMSZ.Counting.Hecke.ambient_order_iff, BMSZ.Counting.Hecke.ambient_order_sign}
+  \leanok
+  \uses{thm:ambtype_occurrence}
+  The relation $X\preceq_G Y$ is equivalent to the integral two-witness relation on
+  $X,Y$. For the simple basis of a Coxeter system on $H$ with a chosen longest
+  element it is equivalent to
+  $(Y\otimes\mathrm{sgn})\preceq_G(X\otimes\mathrm{sgn})$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the mixed-path comparison with product paths and the projection and lifting of
+  product paths. This identifies mixed paths between specified copies with integral
+  mixed paths. Project both occurrences of an ambient witness, or choose one copy to
+  lift both occurrences of an integral witness. These are the two implications.
+  Apply the integral sign reversal between the two comparisons for the original and
+  twisted tests.
+\end{proof}

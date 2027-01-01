@@ -50,3 +50,7 @@ must still be obtained from
 [#808](https://github.com/jiajunma/unipotentrepn/issues/808).
 The derivative estimate and the frequency argument in (UF3)–(UF7)
 remain necessary for the full conclusion of #809.
+
+Given fixed-radius bounds, the [dyadic reduction](dyadic-test.md)
+gives either the polynomial estimate or the normalized witnesses
+and the all-vector estimate needed in the limiting argument.
