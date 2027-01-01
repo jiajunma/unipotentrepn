@@ -50,6 +50,10 @@ action also follows from the countable-dimensional argument.
 
 ## F2. From one isotype to an arbitrary dual seminorm
 
+The [weighted compact test](compact-test.md) gives the norm and its
+translation estimates before (UF3) on the given irreducible unitary
+space. The derivative estimate below requires the full (UF3).
+
 This is a use of (UF3) for a prescribed pairing. Let $F,F'$
 be the two given smooth spaces of moderate growth and finite
 length on compact types, paired continuously, invariantly and

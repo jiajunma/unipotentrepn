@@ -1,0 +1,104 @@
+\chapter{The compact projection test before (UF3)}
+\label{chap:uf_compact_test}
+
+Let $U$ be a unitary action of $G$ on a complex Hilbert space $V$, and let $P$ be a
+bounded complex linear operator. Use a real height $H\ge 1$ and exponent $a\ge 0$.
+In the estimates assume $\|Pw\|\le\|w\|$ for all $w$. The intended application has a
+given unitary action and a nonzero orthogonal projection to a compact type. The
+polynomial estimate and the construction of positive forms are further steps.
+
+\begin{definition}[The weighted test and its common kernel]
+  \label{def:uft_test}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestTerm, BMSZ.Theory.Paper.JAMS.compactTestNorm, BMSZ.Theory.Paper.JAMS.compactTestKernel}
+  \leanok
+  Put $q_g(v)=H(g)^{-a}\|PU(g)v\|$, $p(v)=\sup_g q_g(v)$ and
+  $N=\bigcap_g\ker(PU(g))$.
+\end{definition}
+
+\begin{lemma}[Bounds and the supremum]
+  \label{lem:uft_domination}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTest_weight_pos, BMSZ.Theory.Paper.JAMS.compactTest_weight_le, BMSZ.Theory.Paper.JAMS.compactTest_mul_apply}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestTerm_nonneg, BMSZ.Theory.Paper.JAMS.compactTestTerm_le_norm, BMSZ.Theory.Paper.JAMS.compactTestTerm_bddAbove}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestTerm_le, BMSZ.Theory.Paper.JAMS.compactTestNorm_le, BMSZ.Theory.Paper.JAMS.compactTestNorm_nonneg}
+  \leanok
+  \uses{def:uft_test}
+  Each weight is positive and at most one. The translates satisfy
+  $U(gh)v=U(g)U(h)v$. For every $g$ one has $0\le q_g(v)\le p(v)\le\|v\|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bounds on the weights follow from the real power laws for a base at least one.
+  The product identity is the homomorphism law. Contractivity of $P$ and invariance
+  of the norm give $0\le q_g(v)\le\|v\|$. The set of terms is bounded above and
+  contains the term at the identity, so the supremum has the indicated bounds.
+\end{proof}
+
+\begin{theorem}[Absolute homogeneity and the triangle inequality]
+  \label{thm:uft_seminorm}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_add_le, BMSZ.Theory.Paper.JAMS.compactTestNorm_smul}
+  \leanok
+  \uses{lem:uft_domination}
+  The function $p$ satisfies $p(v+w)\le p(v)+p(w)$ and $p(zv)=|z|p(v)$ for
+  $z\in\mathbb C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the triangle inequality to the linear image of $v+w$ and multiply by the
+  nonnegative weight. Each term is bounded by the matching supremum. Taking the
+  supremum gives the inequality. A scalar contributes its absolute value in each
+  term, and this common nonnegative factor comes outside the supremum, including at
+  zero.
+\end{proof}
+
+\begin{theorem}[Translation and height one]
+  \label{thm:uft_translation}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTest_weight_translate, BMSZ.Theory.Paper.JAMS.compactTestTerm_translate, BMSZ.Theory.Paper.JAMS.compactTestNorm_translate}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_height_one}
+  \leanok
+  \uses{lem:uft_domination}
+  If $H(gh)\le H(g)H(h)$ then $H(g)^{-a}\le H(h)^a H(gh)^{-a}$ and $p(U(h)v)\le
+  H(h)^a p(v)$. For symmetric height the last inequality is an equality when
+  $H(h)=1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Raise the height inequality to the nonnegative exponent and divide by the positive
+  product $H(g)^a H(gh)^a$. The group law now bounds the term at $g$ for $U(h)v$ by
+  $H(h)^a q_{gh}(v)$. Bound the latter term by the supremum and take the supremum
+  over $g$. When the height is symmetric and $H(h)=1$, apply the inequality also at
+  $h^{-1}$ to $U(h)v$.
+\end{proof}
+
+\begin{theorem}[The closed invariant common kernel]
+  \label{thm:uft_kernel}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestKernel_mem, BMSZ.Theory.Paper.JAMS.compactTestKernel_closed, BMSZ.Theory.Paper.JAMS.compactTestKernel_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestKernel_ne_top, BMSZ.Theory.Paper.JAMS.compactTestKernel_eq_bot}
+  \leanok
+  \uses{def:uft_test,lem:uft_domination}
+  The subspace $N$ consists of the vectors annihilated by every $PU(g)$. It is
+  closed and invariant. If $P\ne 0$ it is proper, hence zero if every closed
+  invariant subspace is zero or all of $V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Membership is the simultaneous kernel condition. Intersections of closed kernels
+  of continuous linear maps are closed. If $v$ belongs to the intersection then
+  $PU(g)U(h)v=PU(gh)v=0$ for every $g$. If the kernel were all of $V$, the test at
+  $1$ would force $P=0$. Apply the stated irreducibility condition.
+\end{proof}
+
+\begin{theorem}[Separation of vectors by the compact test]
+  \label{thm:uft_norm}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_zero_iff_mem, BMSZ.Theory.Paper.JAMS.compactTestNorm_eq_zero}
+  \leanok
+  \uses{lem:uft_domination,thm:uft_seminorm,thm:uft_kernel}
+  One has $p(v)=0$ exactly when $v\in N$. For $P\ne0$ and irreducible $U$ the
+  compact test is a norm.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each nonnegative term is at most $p(v)$, and the weight is strictly positive.
+  Vanishing of $p$ is therefore equivalent to vanishing of every projected
+  translate, with the reverse implication following by the supremum of zero terms.
+  Apply the kernel result and the seminorm laws.
+\end{proof}

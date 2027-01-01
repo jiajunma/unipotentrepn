@@ -1,0 +1,86 @@
+\chapter{Ambient matrix entries and paths}
+\label{chap:ambient_coset_paths}
+
+Let $H$ be a finite group, $C$ a finite set and $G$ a group. Fix a homomorphism
+$\varphi:H\to G$ and a bijection $e:C\times H\to G$ such that $e(c,x)=r_c\varphi(x)$
+with $r_c=e(c,1)$. Use the coset basis from the preceding calculation for a basis
+$d$ of the functions on $H$ indexed by $H$. The action of $(g,h)$ on functions on
+$G$ evaluates the original function at $g^{-1}z\varphi(h)$.
+
+\begin{theorem}[Computing a translated block]
+  \label{thm:cospath_matrix}
+  \lean{BMSZ.Counting.Hecke.coset_left_factor, BMSZ.Counting.Hecke.coset_move, BMSZ.Counting.Hecke.cosetSlice_action}
+  \lean{BMSZ.Counting.Hecke.ambient_action_block, BMSZ.Counting.Hecke.ambient_action_zero}
+  \leanok
+  Choose $c,k$ with $g^{-1}r_a=e(c,k)$. At target $(a,j)$ the entry from $(c,i)$ for
+  $(g,h)$ equals the integral entry at $j$ from $i$ for $(k^{-1},h)$. Every other
+  source copy contributes zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the coordinates of $g^{-1}r_a$ under $e$. For every $x$ one has
+  $g^{-1}e(a,x)\varphi(h)=e(c,kxh)$ by the homomorphism law. The target slice
+  therefore applies the integral action to the source slice at $c$. Read its
+  $j$-coordinate in $d$. The source basis vector restricts to $d_i$ at $c$ and to
+  zero at every other copy.
+\end{proof}
+
+\begin{theorem}[Realization between any two copies]
+  \label{thm:cospath_realization}
+  \lean{BMSZ.Counting.Hecke.coset_left_choice, BMSZ.Counting.Hecke.ambient_block_realize, BMSZ.Counting.Hecke.ambient_block_project}
+  \leanok
+  \uses{thm:cospath_matrix}
+  For any $c,a,p$ there is $g$ realizing the integral block for $(p,h)$ from copy
+  $c$ to copy $a$ simultaneously for all $h$. Conversely every nonzero ambient entry
+  comes from an integral entry with the same right argument.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $g=r_a\varphi(p)r_c^{-1}$. Its inverse sends $r_a$ to $e(c,p^{-1})$, so the
+  translated block gives the desired entries. Conversely the nonzero entry forces
+  the source copy to be the one given by the coordinates of $g^{-1}r_a$. The block
+  formula gives the integral entry there.
+\end{proof}
+
+\begin{theorem}[Product paths between prescribed copies]
+  \label{thm:cospath_product}
+  \lean{BMSZ.Counting.Hecke.ambient_product_edge_project, BMSZ.Counting.Hecke.ambient_product_edge_lift, BMSZ.Counting.Hecke.ambient_product_edge_iff}
+  \lean{BMSZ.Counting.Hecke.integral_product_identity, BMSZ.Counting.Hecke.ambient_product_path_project, BMSZ.Counting.Hecke.ambient_product_path_lift}
+  \lean{BMSZ.Counting.Hecke.ambient_product_path_iff, BMSZ.Counting.Hecke.ambient_product_cell_iff}
+  \leanok
+  \uses{thm:cospath_realization}
+  For the product action, an edge or a path from $(c,i)$ to $(a,j)$ exists exactly
+  when the corresponding edge or path exists from $i$ to $j$. The cell of $(c,i)$ is
+  the inverse image under the second projection of the cell of $i$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Project a nonzero entry and realize any integral entry between the two specified
+  copies. This gives both implications for edges. Project a path edge by edge. To
+  lift a path use induction on its length, prescribing the copies at the two
+  endpoints. For a path of length zero the identity has integral diagonal entry one,
+  whose lift joins any two copies of the same vertex. For the induction step lift
+  the previous path and then its last edge with matching intermediate copy. Apply
+  both directions of reachability to obtain the cell equality.
+\end{proof}
+
+\begin{theorem}[Left paths and mixed double cells]
+  \label{thm:cospath_left}
+  \lean{BMSZ.Counting.Hecke.ambient_left_edge_project, BMSZ.Counting.Hecke.ambient_left_edge_lift, BMSZ.Counting.Hecke.ambient_left_edge_iff}
+  \lean{BMSZ.Counting.Hecke.integral_left_identity, BMSZ.Counting.Hecke.ambient_left_path_project, BMSZ.Counting.Hecke.ambient_left_path_lift}
+  \lean{BMSZ.Counting.Hecke.ambient_left_path_iff, BMSZ.Counting.Hecke.ambient_left_cell_iff, BMSZ.Counting.Hecke.ambient_double_cell_iff}
+  \leanok
+  \uses{thm:cospath_realization,thm:cospath_product}
+  The same edge, path and cell descriptions hold for the left action alone. Each
+  mixed double cell consists of all copies of the corresponding integral double
+  cell.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the left action put $h=1$ in both directions of the entry comparison. The
+  identity still gives every diagonal entry. Project and lift paths with this fixed
+  right argument, using that diagonal entry in the case of a path of length zero.
+  Mutual reachability gives the left cell. For the last assertion use the
+  equivalence of mixed reachability and product paths on both groups and apply the
+  product result in both directions.
+\end{proof}
