@@ -1,0 +1,93 @@
+{
+  "id": "KLVRealSupport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/uniqueness.md §U1",
+  "statement": "Without a complex descent the real subsystem is standard. Each off-leading row of either bar satisfies (K26) with nonidentity Weyl element and strictly smaller ambient dimension.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVBlockFrames",
+    "KLVOrbitDimension",
+    "KLVNormalizedBasis",
+    "CasianF2",
+    "CasianF3",
+    "CasianF4"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/uniqueness.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/uniqueness.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Write $\\Theta_y$ for the action of $\\theta$ read in\nthe marked Cartan. For now use one ambient flag at\na system $R$. A complex descent means a simple complex\n$\\alpha$ with $\\Theta_y\\alpha<0$. In its absence let\n$J_0$ be the set of real simple roots and let $F$ be\nthe root subsystem they span. Then all roots of $F$\nare real and all other positives are sent to positives.\nIndeed $\\Theta_y$ is minus the identity on the span\nand sends each remaining simple root to a positive\nroot outside that span. Therefore the image of a\npositive root outside has a strictly positive simple\ncoefficient outside the span and cannot be negative.\nIn particular $F$ is exactly the real subsystem.",
+      "uses": [
+        "KLVBlockFrames",
+        "KLVOrbitDimension",
+        "KLVNormalizedBasis",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The partial parabolic $P_F$ of this flag is stable under\n$\\theta$. Its orbit under the compact complex group is\nclosed in the partial flag variety. To see this apply\n$\\theta$ on parabolics of this type. It preserves the\ntype since it fixes one such parabolic and respects\nconjugacy. Its fixed locus is smooth with tangent\nthe fixed subspace. In analytic coordinates centered\nat a fixed point, average the coordinate map with\nits transform by the involution on source and the\nlinear involution on target. The derivative remains\nthe identity, giving linearizing coordinates. On\n$\\mathfrak g/\\mathfrak p$ the fixed space is the\nimage of $\\mathfrak k$ by averaging a representative.\nThus every compact complex orbit in the fixed locus\nis open there, hence also closed. These are algebraic\norbits and the conclusion holds for Zariski closure,\nsince an algebraic orbit is open in its Zariski closure\nand dense there also in the ordinary topology by the\nsmooth open charts and lower dimension of the boundary.",
+      "uses": [
+        "KLVBlockFrames",
+        "KLVOrbitDimension",
+        "KLVNormalizedBasis",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that in any boundary row of the column\nof the ambient bar on $E_y$ the underlying flag can\nbe taken in this same parabolic. This uses M5 and\ncontinuity of the partial projection. For such a\nflag $x$,\n$$\n         \\Theta_x=\\Theta_y w,\\quad w\\in W_F,\\qquad\n   d_y-d_x=\\tfrac12\\big(\\ell_F(w)+\\operatorname{rank}(1-w)\\big),\n                \\quad d_y=\\dim J y.                              \\tag{K26}\n$$\nFor the first assertion choose stable Cartans in the\ntwo flags and take a conjugator in $P_F$ identifying\nboth marked flags and Cartans. Such a conjugator exists\nby the flag description of the Levi quotient and\nunipotent conjugation in the Borels of F2–F3. Its\ninverse times its transform under $\\theta$ normalizes\nthe initial Cartan inside $P_F$. The Weyl part is in\n$W_F$ by the parabolic root decomposition. This gives\nthe formula, since $\\Theta_y$ commutes with $W_F$.\nOn the span of $F$ the new involution is $-w$, and\non its orthogonal complement it is unchanged. Thus\n$w^2=1$, the split dimension drops by the indicated\nrank and the number of positives sent negative drops\nby the indicated length. All positives outside $F$\nstay positive under both maps, since $W_F$ preserves\ntheir set. This proves (K26) by R6.",
+      "uses": [
+        "KLVBlockFrames",
+        "KLVOrbitDimension",
+        "KLVNormalizedBasis",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The same conclusion holds for **every** off-leading\nrow of the tensor bar of C4 on this column, even\nbefore we know whether it lies in the ambient closure.\nIndeed the real systems in the factors are their\nintersections with $F$. They are standard subsystems\nfor the restricted positives. One may take a linear\nfunctional zero on $J_0$ and strictly positive on\nthe other simple roots. Its zero sets cut out exactly\nthese subsystems, and taking a positive expansion in\nthe factor simple roots shows that each is generated\nby the simple zeros. Every remaining positive in that\nfactor is sent positive by C1. Apply the preceding\nclosed-orbit argument in each factor. The two Weyl\nelements, transported by $z$, multiply to a $w\\in W_F$\nand the involution formula holds on the entire Cartan\nby C1. The dimension calculation in the ambient\ngroup uses just that formula. At least one factor\nhas strictly smaller dimension in an off-leading\nrow, so its Weyl element is nonidentity by the factor\ncalculation. The two elements act on independent\nblocks and cannot cancel. Hence (K26) gives strict\nambient decrease for either bar in these columns.",
+      "uses": [
+        "KLVBlockFrames",
+        "KLVOrbitDimension",
+        "KLVNormalizedBasis",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

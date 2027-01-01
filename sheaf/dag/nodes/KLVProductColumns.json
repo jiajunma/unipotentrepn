@@ -1,0 +1,51 @@
+{
+  "id": "KLVProductColumns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/uniqueness.md §U6",
+  "statement": "For every system and each actual copy in (K23) the tensor product of the normalized middle-extension columns maps to the corresponding ambient column. This holds before and after setting v=1.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVBarComparison",
+    "KLVNormalizedBasis",
+    "KLVBlockFrames"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/uniqueness.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/uniqueness.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On each copy the image under (K23) of\n$B_b\\otimes B_g$ is now bar fixed. In its expansion\non all the ambient symbols its leading coefficient\nis one at $\\Phi_z(b,g)$, and every other coefficient\nbelongs to $v^{-1}\\mathbf Z[v^{-1}]$ by (K10) in\nthe two factors. By the uniqueness in M5 it is\nexactly $B_{\\Phi_z(b,g)}$. Thus the **whole** change\nof basis on the primed symbols is block diagonal in\n(K23) with the stated tensor matrices. This includes\nits value at $v=1$. The argument used Laurent\nidentities before specializing. It did not infer a\nbasis statement from the abstract Weyl character.",
+      "uses": [
+        "KLVBarComparison",
+        "KLVNormalizedBasis",
+        "KLVBlockFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

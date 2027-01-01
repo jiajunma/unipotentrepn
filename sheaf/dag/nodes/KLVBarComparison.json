@@ -1,0 +1,89 @@
+{
+  "id": "KLVBarComparison",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/uniqueness.md §U5",
+  "statement": "The two bars agree for every positive system. A putative largest differing row gives a simultaneous product of punctured lines with nontrivial meridians and zero boundary coefficient for each bar.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVIsolatedLetters",
+    "KLVRealSupport",
+    "KLVBlockEndpoints",
+    "KLVPartialFibre",
+    "KLVIntegralDescent",
+    "KLVNormalizedBasis",
+    "KLVHeart",
+    "KLVDualCochains"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/uniqueness.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/uniqueness.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We show that neither bar can have the coefficient in\nU4. First try the ambient bar. A nonzero entry would\nput the row in the closure of the column orbit. Forget\nthe lines in $I$ simultaneously. The fibre is a\nproduct of $|I|$ projective lines, since the simple\nrank-one groups for independent Dynkin components of\nthis Levi commute and the central quotients act\ntrivially on the lines. This follows also by the\nproduct of the two affine charts of each rank-one\nfactor. At the real choices in the source the orbit\nin that fibre is open of dimension $|I|$. At the\nnoncompact imaginary choices in the row its orbit in\nthe fibre is finite. In fact the rank-one projections\nof the stabilizer Lie algebra are the rotation tori\nof R3 and contain the independent generators of all\nof them. For the noncompact imaginary lines they\nare the diagonal tori fixing the points. All other\nletters in the parabolic radical act trivially on\nthe fibre. At the open choice the connected torus\norbit is the product of the punctured lines. It is\npreserved by the full partial stabilizer by uniqueness\nof the open orbit.",
+      "uses": [
+        "KLVIsolatedLetters",
+        "KLVRealSupport",
+        "KLVBlockEndpoints",
+        "KLVPartialFibre",
+        "KLVIntegralDescent",
+        "KLVNormalizedBasis",
+        "KLVHeart",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By (K29) the two projected orbits have the same\ndimension. The row projection lies in the closure\nof the column projection, so they are equal. Indeed\na boundary orbit has strictly smaller dimension,\nalso for finitely many permuted components. Over\nthis common orbit the column closure is the entire\nproduct bundle since the fibre orbit is dense.\nThe portion over this orbit is open in the closure.\nUse local sections of the compact complex group\nover the partial orbit, and local frames of the\nright torus, to test the middle extension there.\nIn each rank-one direction the two boundary\npunctures have mutually inverse nontrivial\nmultipliers by failure of (K15). Here scaling the\nframe causes no ambiguity since the coroot is\nintegral. More explicitly, lift the fibre using\nthe product of the rank-one groups at a source\nrepresentative and hold the other lines fixed.\nThe meridian is the rotation circuit of R4. On\nchanging the other open lines these circuits are\nconjugate by the commuting rotations. In a product\nof punctured discs any two local frame choices\nextending over the discs have ratio of zero winding\nalong each small meridian.",
+      "uses": [
+        "KLVIsolatedLetters",
+        "KLVRealSupport",
+        "KLVBlockEndpoints",
+        "KLVPartialFibre",
+        "KLVIntegralDescent",
+        "KLVNormalizedBasis",
+        "KLVHeart",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently the middle extension on this portion\nhas zero stalks at every boundary. The complex\nof a nontrivial meridian on a punctured disc is\nacyclic and stays so after tensoring with the\nother local factors. The local system is rank\none, so on the product its representation of the\nfundamental group is the product of the individual\ncharacters. The dual has the same vanishing, proving\nthe middle extension assertion by T4. It follows\nthat $B_y$ agrees with $E_y$ on all rows over this\npartial orbit. Every other term of $B_y-E_y$ lies\nover the closed boundary of its projection, which\nis preserved on passing to bar by M5. Applying bar\nto the equality with these remaining terms gives\nzero coefficient at $x$ in $\\overline{E_y}$,\na contradiction.\n\nFor the tensor bar apply exactly this projection\nin each factor with nonempty subset of $I$. The\nfactor dimension difference is the size of that\nsubset by (K26), and every source test fails there\nalso by C3. The preceding argument forces the\ncorresponding factor coefficient to vanish. There\nis at least one such factor. This contradiction\nproves $D_R=0$ for every system.",
+      "uses": [
+        "KLVIsolatedLetters",
+        "KLVRealSupport",
+        "KLVBlockEndpoints",
+        "KLVPartialFibre",
+        "KLVIntegralDescent",
+        "KLVNormalizedBasis",
+        "KLVHeart",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

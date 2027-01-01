@@ -1,0 +1,69 @@
+{
+  "id": "KLVFirstDifference",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/uniqueness.md §U2",
+  "statement": "A smallest differing column across all systems has no complex descent or nonintegral paired rotation. Its integral real letters satisfy the zero or (K27) eigenvalue condition and the parity constraint (K28).",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVRealSupport",
+    "KLVBlockOperators",
+    "KLVIntegralOperator",
+    "KLVNonintegralOperator",
+    "KLVIntegralDescent",
+    "KLVOrdinaryChange"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/uniqueness.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/uniqueness.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For all systems form the semilinear difference $D_R$\nof ambient bar and the transported tensor bar. Suppose\nit is nonzero and take the smallest ambient dimension\n$d$ of a column with\n$$\n                         D_y=D_R E_y\\ne0 .\n$$\nA letter such as $y$ here includes the system label\nat the flag. If there is an integral complex descent,\nR5 expresses $E_y$ as $U_\\alpha E_l+v^{-1}E_l$\nwith $d_l=d-1$. If it is nonintegral, S3 gives $E_y$\nas the change of the lower symbol for the adjacent\nsystem. Both contradict minimality by C4. Therefore\nU1 applies. The leading terms of the two bars cancel,\nand every remaining row satisfies (K26) with $w\\ne1$.\nThis already excludes a column with no real simple\nroots.\n\nConsider a real simple $\\alpha$ in this column.\nIf nonintegral and paired as in S4, apply the reverse\n(K22) to the endpoint on the other side. It produces\n$E_y$ minus $v^{-1}$ times the endpoint on this side.\nBoth endpoints have dimension $d-1$, a contradiction.\nIn the ordinary nonintegral case the change maps\n$D_y$ to the difference column of the same dimension\nin the adjacent system by S3 and C4. In the integral\ncase R5 gives the following alternatives.",
+      "uses": [
+        "KLVRealSupport",
+        "KLVBlockOperators",
+        "KLVIntegralOperator",
+        "KLVNonintegralOperator",
+        "KLVIntegralDescent",
+        "KLVOrdinaryChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* For a nonextending open character,\n  $U_\\alpha D_y=0$.\n* For an extending character with separate endpoints\n  the equation on either lower symbol gives $D_y=0$,\n  which is impossible here.\n* For an extending character with exchanged endpoints\n  let $y^*$ be the other extension. The equation on\n  the lower symbol gives $D_{y^*}=-D_y$, and then\n  (K16) gives\n  $$\n                    U_\\alpha D_y=-(v+v^{-1})D_y .                \\tag{K27}\n  $$\n  In this substitution the lower term is zero and\n  the two upper coefficients are conjugated by bar.\n  In particular it would be incorrect to impose the\n  zero eigenvalue on these columns.\n\nThere is an extra restriction in the last case. For\nevery other **integral** real simple $\\beta$,\n$$\n                   \\langle\\alpha,\\beta^\\vee\\rangle\n                                \\text{ is even}.                  \\tag{K28}\n$$\nIndeed $y^*$ tensors the character by $a_\\alpha$.\nAt $r_\\beta$ this changes (K15) by\n$(-1)^{\\langle\\alpha,\\beta^\\vee\\rangle}$, since its\nrank-one matrix is $\\beta^\\vee(-1)$ and we test by\na root. For an odd integer one extension is therefore\nextending for $\\beta$ and the other is not. If its\nendpoints are separate, the extending column is\nzero. Otherwise the two columns have different\n$U_\\beta$ eigenvalues, zero and $-(v+v^{-1})$.\nEither possibility contradicts their being nonzero\nnegatives of each other in a free Laurent module.",
+      "uses": [
+        "KLVRealSupport",
+        "KLVBlockOperators",
+        "KLVIntegralOperator",
+        "KLVNonintegralOperator",
+        "KLVIntegralDescent",
+        "KLVOrdinaryChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

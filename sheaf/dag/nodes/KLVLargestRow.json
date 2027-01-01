@@ -1,0 +1,72 @@
+{
+  "id": "KLVLargestRow",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/uniqueness.md §U3",
+  "statement": "For a largest row among the first differences the element of (K26) is the longest element of a nonempty subsystem of integral simple imaginary roots. Compact members force (K27), noncompact members force the zero eigenvalue and opposite coefficients at separate endpoints.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVFirstDifference",
+    "KLVRealSupport",
+    "KLVIntegralOperator",
+    "KLVNonintegralOperator",
+    "KLVOrdinaryChange",
+    "KLVRotationPeriod",
+    "CasianF2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/uniqueness.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/uniqueness.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Among all the nonzero entries of these difference\ncolumns of dimension $d$, across all $R$, choose\na row $x$ of largest ambient dimension. For every\n$\\alpha\\in J_0$ the row cannot be a complex ascent,\nthat is, complex with $\\Theta_x\\alpha>0$. At an\nintegral root the coefficient at the higher symbol\nin $U_\\alpha D_y$ would then be the nonzero coefficient\nof this row. There is only one lower symbol matched\nto that higher symbol, and the higher row has zero\ncoefficient by maximality. This contradicts either\neigenvalue of U2. At a nonintegral root S3 gives the\nsame contradiction in the next system, since in\nthis complex fibre it is a permutation raising that\ndimension by one. The new column has dimension $d$\nby U2.\n\nOn $F$ we have $w=-\\Theta_x$ by (K26). Let $I$ be\nthe simple roots in $J_0$ imaginary at $x$. Then $w$\nnegates each member of $I$ and sends every other\nsimple root of $F$ to a positive root outside their\nspan. This uses exactly the absence of a complex\nascent. As in U1 the positive roots made negative\nare precisely $F_I^+$. Therefore $w$ is the longest\nelement of $W_I$. Indeed the longest element there\nhas that inversion set, and the signs of all roots\ndetermine a Weyl chamber, whose Weyl stabilizer is\ntrivial. In particular $I$ is nonempty. Each member\nis integral since an imaginary label with a\nnonintegral pairing would require S2 on that line,\nwhich U2 excluded at the real source.",
+      "uses": [
+        "KLVFirstDifference",
+        "KLVRealSupport",
+        "KLVIntegralOperator",
+        "KLVNonintegralOperator",
+        "KLVOrdinaryChange",
+        "KLVRotationPeriod",
+        "CasianF2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $\\alpha\\in I$ compact at $x$, the scalar in R5\nforces the case (K27) of U2. At a noncompact\n$\\alpha\\in I$ the higher rows are absent. If the\nendpoints are exchanged, the equation on either\nhigher row in (K16) forces the coefficient to be\nzero. If they are separate, the sum of the two\nlower coefficients must be zero by the higher row\nequation. Thus the other endpoint has the opposite\nnonzero coefficient and the lower equation has\neigenvalue zero. In particular at a noncompact\nmember the source is nonextending. These tests\nhold at every largest row in this column.",
+      "uses": [
+        "KLVFirstDifference",
+        "KLVRealSupport",
+        "KLVIntegralOperator",
+        "KLVNonintegralOperator",
+        "KLVOrdinaryChange",
+        "KLVRotationPeriod",
+        "CasianF2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

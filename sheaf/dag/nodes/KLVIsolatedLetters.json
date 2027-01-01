@@ -1,0 +1,89 @@
+{
+  "id": "KLVIsolatedLetters",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/uniqueness.md §U4",
+  "statement": "The imaginary simple roots there are isolated and noncompact. The dimension drops by their number and all their source characters are nonextending.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVLargestRow",
+    "KLVFirstDifference",
+    "KLVRealSupport",
+    "KLVBlockFrames",
+    "KLVBlockOpposites",
+    "KLVOrbitDimension",
+    "CountingCartanPeriods",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/uniqueness.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/uniqueness.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "First, a compact member $\\alpha$ of $I$ can have\nno neighbor in $I$. By (K28) an adjacent edge must\nhave Cartan entry $-2$ in this direction. The only\npossibilities among the given root systems are\nas follows. In type $C$ the long root is twice a\ncoordinate. At the real choice on a single split\naxis its sign $a_\\alpha$ is trivial, also in the\ncover, contradicting the exchange required by\n(K27). For this assertion reality of a single\ncoordinate root means that its axis is split and\nthe compact scalar is a sign, by T3. In type $B$\nthe neighbor $\\beta$ is short. It cannot be compact\nat $x$, since then (K28) in the reverse direction\nwould have the odd entry $-1$. If noncompact, its\ntwo endpoints must be separate by U3. But in the\nreal Cartan for a short letter the two opposite\nreal lines admit simultaneous sign change with\nall other lines fixed. This is a compact isometry\nof determinant one in the full special group and\n$\\beta$ evaluates to $-1$ there. Thus its endpoints\nare exchanged. This eliminates both possibilities.\nThe list follows directly from the simple coordinate\nroots $e_i-e_{i+1}$ with last root $e_n$ or $2e_n$,\nand the single edges in the linear and even orthogonal\ncases.",
+      "uses": [
+        "KLVLargestRow",
+        "KLVFirstDifference",
+        "KLVRealSupport",
+        "KLVBlockFrames",
+        "KLVBlockOpposites",
+        "KLVOrbitDimension",
+        "CountingCartanPeriods",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If an edge remains in $I$, both members are therefore\nnoncompact. Order them $\\alpha,\\beta$ so that\n$\\langle\\beta,\\alpha^\\vee\\rangle$ is odd. Such a\ndirection exists for every edge in the list. Pass\nto the other endpoint at $\\alpha$ in the same column.\nIt still has a nonzero coefficient of the same\ndimension by U3, and its involution is unchanged\nsince the new marking differs by $s_\\alpha$ and\n$\\Theta_x$ fixes $\\alpha$. But now $\\beta$ is compact.\nIndeed in this imaginary subsystem the eigenvalues\nof $\\theta$ on root letters multiply in each\nnonzero root bracket. Along the string from\n$\\beta$ to $s_\\alpha\\beta$ they are multiplied\nby the negative sign of $\\alpha$ an odd number\nof times, using the nonzero successive brackets\nof the rank-one string. This contradicts the\npreceding paragraph. Hence $F_I$ consists of\nindependent rank-one systems, $w=\\prod_{\\alpha\\in I}\ns_\\alpha$ and\n$$\n                            d_y-d_x=|I|.                          \\tag{K29}\n$$",
+      "uses": [
+        "KLVLargestRow",
+        "KLVFirstDifference",
+        "KLVRealSupport",
+        "KLVBlockFrames",
+        "KLVBlockOpposites",
+        "KLVOrbitDimension",
+        "CountingCartanPeriods",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Next every member of $I$ is noncompact at $x$,\nincluding an isolated one. Use a bar actually\nhaving a nonzero coefficient here, which exists\nsince the difference is nonzero. For the ambient\nbar use the common stable parabolic in U1. In its\nLevi quotient the source Cartan has all roots\nreal. At the row the only imaginary roots in that\nLevi are $\\pm I$, because the fixed space on the\nroot span is exactly the span of $I$. The fixed\nCartan dimension has increased by $|I|$. For any\nsuch Levi with $N$ positive roots the fixed Lie\nalgebra dimension in the notation of R6 is\n$$\n              (a-s)+N+c-n .\n$$\nThe involution of the quotient is fixed. Equality\nof the two dimensions therefore gives\n$|I|+c-n=0$, while $c+n=|I|$. Thus $c=0$.\nWhen the nonzero coefficient is in the tensor bar,\nmake this argument in the two factor Levi quotients\nof U1. Every member of $I$ lies in one factor and\nis simple there by C2. The factor Weyl elements in\n(K26) are the products of the corresponding\nreflections by independence of the blocks. Hence\nthe increases, imaginary lists and dimension\nidentities are exactly the same in each factor\nwith its own subset of $I$. Compactness agrees\nby C1. This proves the assertion in either case.\nIn particular U3 now says that the source character\nis nonextending at **every** member of $I$.",
+      "uses": [
+        "KLVLargestRow",
+        "KLVFirstDifference",
+        "KLVRealSupport",
+        "KLVBlockFrames",
+        "KLVBlockOpposites",
+        "KLVOrbitDimension",
+        "CountingCartanPeriods",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
