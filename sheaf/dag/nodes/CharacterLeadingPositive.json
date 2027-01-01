@@ -1,0 +1,67 @@
+{
+  "id": "CharacterLeadingPositive",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/trace.md §T6",
+  "statement": "On every patch with L_h=O(h⁻ᵇ), equation (T8) tests the leading coefficient by a Hilbert–Schmidt square. Every leading limit is a positive measure. All estimates of T3 are rapid on compact symbols off Σ.",
+  "stmt_deps": [
+    "LocalCharacterTest"
+  ],
+  "proof_deps": [
+    "CharacterLocalProduct",
+    "CharacterWeightedNorm",
+    "CharacterShrinkingTest",
+    "CharacterTypeGrowth"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/trace.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here is the property replacing exact unitarity\nfor a given smooth action. On any frequency patch\nwhere $L_h=O(h^{-b})$ as distributions, for $b$\nof either sign and each smooth $f$ supported in\na compact subset of the patch,\n$$\n   \\|Q_h(f)\\|_{\\rm HS}^2\n              =L_h(|f|^2)+O(h^{1-b}).                         \\tag{T8}\n$$\nIn a unitary representation this follows from T4\nby taking the trace. In the weighted norm of T2\nthe adjoint of $U(a)$ is the compression by $P$\nof multiplication by $w(g a^{-1})/w(g)$ followed,\nin operator notation, on the right by right\ntranslation by $a^{-1}$. This follows by changing\nvariables in the inner product. On the small\nexponential chart all derivatives in the logarithm\nof $a$ of this multiplier are uniformly bounded,\nindependently of $g$. This follows from the\nderivative bounds on $w$ and comparison under\nbounded right translation.",
+      "uses": [
+        "CharacterLocalProduct",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Taylor expand this ratio for $a=\\exp hX$.\nUpon integration against $\\overline{\\check f(X)}$\nwe obtain\n$$\n Q_h(f)^*=Q_h(\\bar f)+\n       \\sum_{1\\le|\\alpha|<l} h^{|\\alpha|}\n           M_\\alpha Q_h(c_\\alpha\\partial^\\alpha\\bar f)\n                          +O_{\\rm op}(h^l).\n$$\nHere $M_\\alpha$ are fixed bounded compressed\nmultipliers, with $c_\\alpha$ the constants from\nFourier differentiation. The remainder bound\nuses the integrable $l$-th moment and only local\nboundedness of translation. Multiply this equation\nby $Q_h(f)$ and take traces. The remainder is\narbitrarily small in powers of $h$ by taking $l$\nlarge, since $Q_h(f)$ has a fixed polynomial\ntrace norm bound. If all such Hilbert–Schmidt\nsquares are $O(h^{-B})$, Cauchy–Schwarz for the\ntwo Hilbert–Schmidt factors bounds all the\nnonconstant terms together by $O(h^{1-B})$.\nThe first term gives $L_h(|f|^2)+O(h^{1-b})$\nby (T5) and the assumed local bound. Start with\nthe polynomial estimate of T3, independent of $f$\non the patch. The argument improves $B$ to\n$\\max(b,B-1)$, including on the differentiated\ntests which still have the same support. A finite\niteration proves (T8), uniformly on bounded test\nfamilies.",
+      "uses": [
+        "CharacterLocalProduct",
+        "CharacterShrinkingTest",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently off $\\Sigma$ these operators are\nrapidly small in Hilbert–Schmidt norm. Any fixed\nderivatives on either side have the same property\nby T4, as the remainder may be estimated in trace\nnorm. So does the trace norm itself, by writing\n$Q_h(f)=D_K^{-j}D_K^j Q_h(f)$ and using (T1) for\nthe inverse power with large $j$. Also any leading\ndistributional limit on a patch, after multiplying\nby a real power $h^b$, is nonnegative. Indeed (T8)\ntests its value on $|f|^2$. For a nonnegative\nsmooth test $u$ use the square of\n$\\eta\\sqrt{u+\\epsilon}$ with $\\eta$ a compact\ncutoff equal to one near its support, then take\n$\\epsilon$ to zero. A positive distribution is\na measure, since on a compact set the test is\nbounded in absolute value by its supremum times\na fixed nonnegative cutoff. Equivalently these\nbounds extend the functional by uniform approximation\nto continuous compactly supported tests.",
+      "uses": [
+        "CharacterTypeGrowth",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

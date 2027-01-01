@@ -1,0 +1,64 @@
+{
+  "id": "CharacterShrinkingTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/trace.md §T3",
+  "statement": "The operator norms are bounded and all differentiated trace norms polynomial in h⁻¹ on bounded symbol families. Formula (T4) holds uniformly, with differentiated versions. The patch test is uniform on bounded sets and Σ is closed and invariant under conjugation and positive dilation.",
+  "stmt_deps": [
+    "LocalCharacterTest"
+  ],
+  "proof_deps": [
+    "SchwartzFourier",
+    "CharacterWeightedNorm"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/trace.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix Lebesgue measure $dX$ and dual Lebesgue measure\n$d\\xi$ in dual bases. For a Schwartz function $f$ on\n$\\mathfrak g_0^*$ set, with $m=\\dim G$,\n$$\n \\check f(X)=(2\\pi)^{-m}\\int e^{-i\\xi(X)}f(\\xi)\\,d\\xi,\n \\qquad f(\\xi)=\\int e^{i\\xi(X)}\\check f(X)\\,dX .\n$$\nFor $0<h\\le1$ put\n$$\n Q_h(f)=\\int\\check f(X)\\chi(hX)U(\\exp hX)\\,dX,\\qquad\n L_h(f)=\\operatorname{tr}Q_h(f),                                \\tag{T3}\n$$\nwhere $\\chi$ is real and even, one near zero and\nsmoothly supported inside a fixed exponential chart.\nThis is a density convention. In logarithmic coordinates\nthe density tested against the character is\n$h^{-m}\\check f(Y/h)\\chi(Y)\\,dY$. In particular we\nneed no choice of Haar constant. Fourier inversion in\nthese coordinates follows from the Schwartz inversion\ncalculation by linear change and the indicated scaling.",
+      "uses": [
+        "SchwartzFourier",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use $O(h^\\infty)$ to mean bounded by every positive\npower with its own constant. For a smoothing operator\nwe include estimates after any fixed left and right\nLie derivatives, in operator norm, trace norm and\nabsolute sums of diagonal traces as in T2. On\nSchwartz families the estimates below are bounded by\nfinitely many Schwartz seminorms for each required\norder. On compact symbol or density supports these\nmay be replaced by finitely many uniform derivatives.\nAll such statements include bounded sets of tests.\nThe norm of $Q_h(f)$ is bounded uniformly by a constant\ntimes $\\|\\check f\\|_1$. Derivatives of fixed order and\nabsolute traces cost at most a fixed inverse power\nof $h$ by (T2), changing variables in $L^1$ on the\nchart. Changing the cutoff costs $O(h^\\infty)$ since\nthe difference uses $|X|\\ge c/h$. The same argument\napplies with any fixed number of derivatives in\ncompact auxiliary parameters.",
+      "uses": [
+        "SchwartzFourier",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Taking $\\operatorname{Ad}^*(g)\\xi=\\xi\\circ\\operatorname{Ad}(g^{-1})$,\nwe obtain\n$$\n\\begin{aligned}\n U(g)Q_h(f)U(g)^{-1}\n    &=Q_h(f\\circ\\operatorname{Ad}^*(g^{-1}))+O(h^\\infty),\\\\\n L_{a h}(f)&=L_h(f(a\\,\\cdot))+O(h^\\infty),\\qquad a>0 .\n\\end{aligned}                                                     \\tag{T4}\n$$\nThese are changes of variables, uniformly with $g,a$\nin compact sets, $a$ bounded away from zero. In fact the\nsecond identity is exact with the same physical cutoff.\nThus $L_h$ annihilates infinitesimal adjoint derivatives\nup to rapid errors by differentiating the first identity\nand taking traces. In Hilbert norm $Q_h(f)^*=Q_h(\\bar f)$.\n\nDefine $\\Sigma$ by deleting from the real dual every\nopen patch on which $L_h$ is $O(h^\\infty)$ on compact\nsmooth tests. It suffices to test each fixed function.\nOn a fixed compact support the rescaled functionals\nat any prescribed power of $h$ are pointwise bounded,\nhence equicontinuous. Indeed the closed sets defined\nby a common integer bound cover this complete metrizable\nspace. One has interior by Baire, and taking differences\ngives a bound near zero. This proves the required\nfinite derivative estimate at that power. Partitions\nof unity combine finitely many patches. In particular\n$\\Sigma$ is a closed invariant cone.",
+      "uses": [
+        "SchwartzFourier",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

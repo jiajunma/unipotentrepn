@@ -1,0 +1,77 @@
+{
+  "id": "CharacterTypeGrowth",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/trace.md §T1",
+  "statement": "The annihilator symbol and pair symbol have nilpotent support. The multiplicity in (T1) and the polynomial bound on compact Laplace counts hold for these actions, including non-inner components.",
+  "stmt_deps": [
+    "CharacterAction"
+  ],
+  "proof_deps": [
+    "PBWFilteredBasis",
+    "JosephConeJacobian",
+    "RealPairPolar",
+    "CasianF1",
+    "JosephDimension",
+    "JosephOrbitSeparation"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/trace.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Give the pair $X$ a word filtration from a finite compact\ngenerating space. The associated module is finite over\nthe symmetric algebra of the noncompact tangent space.\nIndeed an infinitesimal compact letter preserves each\nfiltered piece. The support is nilpotent. To see this,\nthe central words invariant under $K$ act by scalars on\na simple pair, by taking an eigenvector on a nonzero\nfinite isotype and then its invariant kernel. Hence each\nsatisfies a monic relation on the finite length pair.\nFor an invariant polynomial on the complex Lie dual\nuse its symmetrization. If components permute the\npolynomials take the coefficients of the product over\nthose components of the linear factors with these\npolynomials as roots. The connected adjoint action\nfixes each polynomial so these homogeneous coefficients\nare invariant under the entire group. The monic\nrelations imply that all positive degree coefficients\nvanish on the support. Thus the original homogeneous\npositive degree invariants vanish there, including\nthe linear central coordinates. The nilcone test is\nD2.\nThe same test applies to the symbol ideal of $I$.",
+      "uses": [
+        "PBWFilteredBasis",
+        "JosephConeJacobian"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There are finitely many complex compact orbits in\nthis nilpotent slice. To check the assertion on a\ncomplex nilpotent orbit use the fixed points of\n$-\\theta$ there, identifying the noncompact dual\nwith the noncompact summand by a form respecting the\nCartan decomposition. If this set is nonempty the\ninvolution preserves the orbit. The fixed locus is\nsmooth. In coordinates at a fixed point average a\nchart with its transform by the involution on the\nsource and its derivative on the target. The result\nis equivariant with the original invertible differential.\nThe fixed tangent space at $x$ is\n$[\\mathfrak k,x]$, by decomposing a bracket into the\ntwo eigenspaces. Thus the orbits of the connected\ncomplexified compact group are open\nthere. More explicitly, the orbit map has\nsurjective differential onto the fixed locus, and\nits constructible image contains an open set in\neach component it dominates. Translating this set\ngives openness at every orbit point. A finite type\nspace has only finitely many disjoint open orbits\nof this kind. The complex nilpotent list is finite\nby the triple argument in the orbit calculation.",
+      "uses": [
+        "RealPairPolar",
+        "CasianF1",
+        "JosephDimension",
+        "JosephOrbitSeparation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a finite equivariant symbol module use powers\nof the radical of its annihilator to reduce to\na reduced support, since some power annihilates\nthe module. We may restrict to the connected compact\ngroup. Restricting any full type $E$ gives an upper\nbound on the dimension of its intertwining space and\npreserves the sum of its constituent dimensions with\nmultiplicities. On each open orbit the sheaf is\nlocally free by generic freeness and translation.\nFor an irreducible compact type $E$, a map from\n$E$ to its sections there is determined by the\nlinear map to one fibre. Take all open orbits at\nonce. The kernel of restriction is a fixed finite\nmodule on the remaining smaller support. Induction\non the number of orbits and exact compact projection\ngive\n$$\n                   [E:X]\\le C\\dim E .                          \\tag{T1}\n$$\nIndeed the filtration and its graded sum have the\nsame compact multiplicities by splitting each\nfinite stage. This argument includes nonreduced\nsymbols and gives one constant for all types.",
+      "uses": [
+        "CasianF1",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $D_K=1-\\sum X_i^2$ in an invariant orthonormal\nbasis of the compact Lie algebra and write $d_E$\nfor its scalar. The sum of $(\\dim E)^2$ for\n$d_E\\le R$ is polynomially bounded. For any finite\nselection take the corresponding compact matrix\ncoefficients. They have this total dimension by\ncompact averaging. On their span the sum of squared\n$L^2$ norms of derivatives of length $j$ is at most\n$R^j$ times squared norm by induction. On finitely\nmany relatively compact coordinate boxes covering\n$K$, bound each first derivative in supremum by\nfinitely many of these $L^2$ norms. Multiply by\na cutoff on a larger box and integrate the mixed\npartial once in each direction from outside the\nsupport, then apply Cauchy–Schwarz. Thus a grid\nof inverse polynomial mesh detects the functions,\nsince a unit function in $L^2$ of probability Haar\nmeasure has supremum at least one. This proves\nthe bound by counting grid points. The finite\ngroup case uses the points themselves.",
+      "uses": [
+        "CasianF1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
