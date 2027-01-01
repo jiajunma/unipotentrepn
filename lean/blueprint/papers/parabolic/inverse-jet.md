@@ -46,3 +46,5 @@ terms. The actual local factorization, its forward derivative, the
 frame comparison with the parabolic modulus and the other vector
 derivatives and continuity assumptions remain necessary. The
 associated-cycle equality is still open.
+
+On the measure side, [the polar criterion](polar-haar.md) gives two-sided Haar measure for an ambient or Levi group satisfying the stated factorization and automorphism hypotheses.

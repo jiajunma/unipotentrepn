@@ -50,3 +50,5 @@ The matrix representation alone supplies no nonzero projection or
 frequency bound. These and the positive pairing of
 [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
 remain separate inputs.
+
+The [finite column action](coefficient-action.md) realizes simultaneous scalar and vector tests for F1 and F2 while retaining the full compact group.

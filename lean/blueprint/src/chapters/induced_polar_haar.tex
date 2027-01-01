@@ -1,0 +1,99 @@
+\chapter{Polar factors and the Haar measures in induction}
+\label{chap:induced_polar_haar}
+
+Let $G$ be a locally compact topological group with the Borel measurable structure,
+$\mu$ a left Haar measure, $\theta$ a continuous automorphism with continuous
+inverse and $K$ a compact subgroup. Write $d$ for the modular character of $G$. We
+apply these criteria separately to the ambient group and to the Levi. The modulus of
+a parabolic subgroup is a different character.
+
+\begin{definition}[Inverted factors]
+  \label{def:iph_inverted}
+  \lean{BMSZ.Theory.LeviExtension.invertedFactors}
+  \leanok
+  Let $S_\theta=\{s\in G:\theta(s)=s^{-1}\}$.
+\end{definition}
+
+\begin{lemma}[Trivial character on the factors]
+  \label{thm:iph_factor}
+  \lean{BMSZ.Theory.LeviExtension.polar_nonnegative_square, BMSZ.Theory.LeviExtension.polar_compact_factor, BMSZ.Theory.LeviExtension.polar_factor_character}
+  \lean{BMSZ.Theory.LeviExtension.polar_inverted_character}
+  \leanok
+  \uses{def:iph_inverted}
+  The modular character is trivial on $K$. If $d(\theta(s)s)=1$ then $d(s)=1$. In
+  particular it is trivial on $S_\theta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use triviality on compact subgroups and invariance of the modular character under
+  continuous automorphisms. Multiplicativity gives $d(s)^2=1$, whence $d(s)=1$ by
+  nonnegativity. For an inverted factor the product inside the character is the
+  identity.
+\end{proof}
+
+\begin{lemma}[Either order of polar factors]
+  \label{thm:iph_global}
+  \lean{BMSZ.Theory.LeviExtension.polar_character_right, BMSZ.Theory.LeviExtension.polar_character_left}
+  \leanok
+  \uses{thm:iph_factor}
+  If every $x$ is a product $sk$ with $s\in S_\theta$ and $k\in K$, then $d(x)=1$
+  for every $x$. The same conclusion holds if every $x$ admits the reverse order
+  $ks$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the factors for the given element and apply multiplicativity in the
+  specified order. Both character values are one.
+\end{proof}
+
+\begin{theorem}[Right translation and inversion]
+  \label{thm:iph_invariance}
+  \lean{BMSZ.Theory.LeviExtension.polar_map_mul_right, BMSZ.Theory.LeviExtension.polar_right_invariant, BMSZ.Theory.LeviExtension.polar_inv_invariant}
+  \lean{BMSZ.Theory.LeviExtension.polar_haar_invariance}
+  \leanok
+  \uses{thm:iph_global}
+  For second countable $G$ with trivial modular character each right translate of
+  $\mu$ is $\mu$. For Hausdorff $G$ inversion preserves it as well. In particular
+  both conclusions apply to a second countable Hausdorff group with the
+  decomposition $G=S_\theta K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The right translate is left Haar with scalar factor the modular character. This
+  scalar is one. Assemble right invariance and apply the inversion theorem for a
+  two-sided Haar measure. Use the character calculation for the decomposition.
+\end{proof}
+
+\begin{lemma}[Residual in matrix coordinates]
+  \label{thm:iph_matrix}
+  \lean{BMSZ.Theory.LeviExtension.polar_matrix_residual, BMSZ.Theory.LeviExtension.polar_matrix_inverted, BMSZ.Theory.LeviExtension.polar_matrix_kernel_character}
+  \leanok
+  \uses{thm:iph_factor}
+  Let $R$ be a homomorphism into the monoid of square complex matrices with
+  $R(\theta(x))R(x)^*=1$. If $R(s)$ is self-adjoint then $R(\theta(s)s)=1$. For
+  faithful $R$ this gives $s\in S_\theta$. When the kernel lies in a compact
+  subgroup $L$, it still gives $d(s)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use self-adjointness in the specified identity, then combine the two factors by
+  multiplicativity. Injectivity gives $\theta(s)s=1$. In the more general case use
+  the compact character theorem on $L$ and then the square argument.
+\end{proof}
+
+\begin{theorem}[Haar invariance with a compact covering kernel]
+  \label{thm:iph_cover}
+  \lean{BMSZ.Theory.LeviExtension.polar_matrix_character, BMSZ.Theory.LeviExtension.polar_matrix_haar_invariance}
+  \leanok
+  \uses{thm:iph_matrix,thm:iph_invariance}
+  Keep the matrix identity and the compact containment of the kernel. If every $x$
+  has a factorization $sk$ with $R(s)$ self-adjoint and $k\in K$, then the modular
+  character is trivial on the original group. For second countable Hausdorff $G$ the
+  Haar measure is right and inversion invariant. The existence of the automorphism
+  and the factorization are hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The residual calculation and the compact restriction give $d(s)=d(k)=1$. Multiply
+  and apply the preceding measure criterion directly on $G$.
+\end{proof}

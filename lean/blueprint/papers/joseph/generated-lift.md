@@ -84,3 +84,5 @@ $m\,\operatorname{tr}_U(b S(g^{-1})T)/|G|$, and the resulting action
 on $v$ is the ambient value of $T(qv)$. These formulas use the same
 choice of retraction. They do not require a splitting of the full
 induced representation or a choice of geometric coordinates.
+
+When the rows of the retraction have the stated ambient realization, the [individual left spans](row-ideal.md) support the intrinsic column before taking the polynomial quotient.

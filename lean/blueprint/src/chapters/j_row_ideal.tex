@@ -1,0 +1,122 @@
+\chapter{Individual left spans in the matrix section}
+\label{chap:j_row_ideal}
+
+Let $G$ be finite. Write $S$ for a complex representation on a finite-dimensional
+space $Z$ and for its action on the group algebra. Put $d=\dim Z$, write $[x]$ for
+the unit singleton at $x$ and use $\mathcal L_S$ for the normalized matrix lift. For
+a vector $w$ and a linear functional $p$ write $wp$ for $z\mapsto p(z)w$.
+
+\begin{definition}[Row and left span]
+  \label{def:jri_row}
+  \lean{BMSZ.Counting.JInduction.leftColumnSpan, BMSZ.Counting.JInduction.rowLift}
+  \leanok
+  Put $I_c=\operatorname{span}_{\mathbf C}\{[x]c:x\in G\}$ for each $c$ in the group
+  algebra and $L_p(w)=\mathcal L_S(wp)$.
+\end{definition}
+
+\begin{lemma}[Extension to group algebra elements]
+  \label{thm:jri_algebra}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_add, BMSZ.Counting.JInduction.matrix_lift_smul, BMSZ.Counting.JInduction.matrix_lift_bimodule}
+  \lean{BMSZ.Counting.JInduction.left_column_translate, BMSZ.Counting.JInduction.left_column_span_eq_range}
+  \leanok
+  \uses{def:jri_row}
+  The lift is complex linear and $a\mathcal L_S(B)c=\mathcal L_S(S(a)B S(c))$ for
+  arbitrary group algebra elements $a,c$. The space $I_c$ is the range of right
+  multiplication by $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply linearity of trace coefficient by coefficient. Each side is separately
+  linear in the two multipliers. On a pair of unit singletons apply left translation
+  followed by right translation. The image of the span of the standard basis under
+  right multiplication is the span of the translates, and the basis spans the whole
+  algebra.
+\end{proof}
+
+\begin{lemma}[Coefficients and translations]
+  \label{thm:jri_coeff}
+  \lean{BMSZ.Counting.JInduction.row_lift_coeff, BMSZ.Counting.JInduction.row_lift_add, BMSZ.Counting.JInduction.row_lift_smul}
+  \lean{BMSZ.Counting.JInduction.row_lift_left, BMSZ.Counting.JInduction.row_lift_right}
+  \leanok
+  \uses{thm:jri_algebra}
+  The column depends complex linearly on $w$. Its coefficient at $x$ is
+  $(d/|G|)p(S(x^{-1})w)$. Its translates are $[x]L_p(w)=L_p(S(x)w)$ and
+  $L_p(w)[x]=L_{pS(x)}(w)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The rank-one operation is linear in the vector, so apply linearity of the lift.
+  Compute the trace of a rank-one map by contraction, then apply left and right
+  translation to its two factors.
+\end{proof}
+
+\begin{theorem}[The principal column lift]
+  \label{thm:jri_principal}
+  \lean{BMSZ.Counting.JInduction.dual_row_normalization, BMSZ.Counting.JInduction.row_pair_product, BMSZ.Counting.JInduction.row_lift_product}
+  \lean{BMSZ.Counting.JInduction.row_lift_mem_left_span, BMSZ.Counting.JInduction.normalized_row_recovers, BMSZ.Counting.JInduction.principal_column_lift}
+  \leanok
+  \uses{thm:jri_algebra,thm:jri_coeff}
+  Let $S(c)=vp$ with $v\ne0$. There exists $\ell$ with $\ell(v)=1$. Every such row
+  gives $L_\ell(w)c=L_p(w)\in I_c$. For simple $S$ we have $S(L_\ell(w))v=w$. These
+  formulas include $p=0$ and $w=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend a functional on the line of $v$ to $Z$. The identity $(w\ell)(vp)=wp$ and
+  the multiplication formula give the product with $c$, independent of the
+  extension. Use the range description for membership and the action of a normalized
+  matrix lift on its own simple representation for recovery.
+\end{proof}
+
+\begin{lemma}[The action on the ambient space]
+  \label{thm:jri_ambient}
+  \lean{BMSZ.Counting.JInduction.column_restrict_rank_one, BMSZ.Counting.JInduction.column_product_on_ambient, BMSZ.Counting.JInduction.row_lift_ambient}
+  \lean{BMSZ.Counting.JInduction.row_lift_supported_ambient}
+  \leanok
+  \uses{thm:jri_principal}
+  Let $S$ be simple, $i:Z\to V$ an intertwining inclusion into $P$, $v\ne0$ and
+  $P(c)=i(v)m$. Then $S(c)=v(mi)$. The column $L_{mi}(w)$ lies in $I_c$ and acts on
+  every $z\in V$ by $m(z)i(w)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use scalar compatibility of the corresponding linear map of group algebra modules.
+  Apply $P(c)$ to $i(x)$ and use injectivity of $i$. Factor the column as the
+  preceding product. Apply $c$ first and then commute the remaining action with $i$
+  and use recovery at $v$.
+\end{proof}
+
+\begin{theorem}[A finite list of actual rows]
+  \label{thm:jri_sum}
+  \lean{BMSZ.Counting.JInduction.column_factor_sum, BMSZ.Counting.JInduction.column_endomorphism_sum, BMSZ.Counting.JInduction.row_lift_factor_sum}
+  \lean{BMSZ.Counting.JInduction.row_lift_each, BMSZ.Counting.JInduction.row_lift_sum_mem, BMSZ.Counting.JInduction.row_lift_sum_action}
+  \lean{BMSZ.Counting.JInduction.supported_matrix_section}
+  \leanok
+  \uses{thm:jri_ambient}
+  For a finite index set suppose $P(c_j)=i(v_j)m_j$ with all $v_j\ne0$. If $q:V\to
+  U$ is $\sum_j u_jm_j$ and $T:U\to Z$, then $\mathcal L_S(Tqi)=\sum_j L_{m_ji}(T
+  u_j)$ with the $j$th term in $I_{c_j}$. The sum belongs to $\sum_j I_{c_j}$ and
+  acts by $iTq$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate the decomposition of $q$ and apply $T$ to obtain the corresponding sum of
+  endomorphisms on restriction through $i$. Pass through the linear lift. Each
+  summand has the stated support and ambient action, so adding gives both
+  conclusions. An empty list forces $q=0$.
+\end{proof}
+
+\begin{theorem}[The two translations before the quotient]
+  \label{thm:jri_translations}
+  \lean{BMSZ.Counting.JInduction.column_section_right_factor, BMSZ.Counting.JInduction.supported_matrix_translation}
+  \leanok
+  \uses{thm:jri_coeff}
+  For $\varphi:H\to G$ let $q$ intertwine $P$ restricted along $\varphi$ with $A$.
+  Then $[k]\mathcal L_S(Tqi)[\varphi(h^{-1})]=\mathcal L_S(S(k)TA(h^{-1})qi)$. The
+  identification of the basal rows and the strict-span quotient remains separate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Right translation composes the input with $S(\varphi(h^{-1}))$. Commute this
+  action through $i$ and $q$ and then apply left translation by $k$.
+\end{proof}

@@ -1,0 +1,132 @@
+\chapter{One finite action for the two compact tests}
+\label{chap:uf_column_action}
+
+Work with the whole group $K$. Let $Z,V$ be complex vector spaces with actions
+$\tau,r$ by linear endomorphisms. In the application $V$ is the given Hilbert space.
+We treat the algebraic part of F1 and the coefficient identity of F2.
+
+\begin{definition}[Column and operator actions]
+  \label{def:ufca_columns}
+  \lean{BMSZ.Theory.Paper.JAMS.matrixRow, BMSZ.Theory.Paper.JAMS.matrixColumnAction, BMSZ.Theory.Paper.JAMS.columnConjugation}
+  \lean{BMSZ.Theory.Paper.JAMS.columnTensor}
+  \leanok
+  Write $\ell_a=\sum_i a_i\operatorname{pr}_i$ on a finite coordinate space and
+  $C(k)x=T(k)x$ for matrix multiplication. Put $L_k A=r(k)A\tau(k^{-1})$ and
+  $A_w(u)=\ell(u)w$ for a linear functional $\ell$ on $Z$.
+\end{definition}
+
+\begin{lemma}[The finite column representation]
+  \label{thm:ufca_action}
+  \lean{BMSZ.Theory.Paper.JAMS.matrixRow_eval, BMSZ.Theory.Paper.JAMS.matrixColumnAction_one, BMSZ.Theory.Paper.JAMS.matrixColumnAction_mul}
+  \lean{BMSZ.Theory.Paper.JAMS.matrixColumnAction_hom, BMSZ.Theory.Paper.JAMS.matrixColumnAction_test, BMSZ.Theory.Paper.JAMS.matrixColumnAction_value}
+  \leanok
+  \uses{def:ufca_columns}
+  For a continuous unitary matrix action $T$, the column maps form an action $\tau$.
+  The scalar $\ell_a(\tau(k)v)$ is the matrix test $\sum_i a_i\sum_j T(k)_{ij}v_j$.
+  In particular a test value at $k^{-1}$ transfers to the column at the same
+  inverse.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiplying a vector by the identity fixes it. Matrix multiplication on columns
+  composes the two linear maps in order, giving the homomorphism laws. Evaluate the
+  sum of projections and then expand each entry of the matrix product with the
+  column.
+\end{proof}
+
+\begin{lemma}[The power coefficient]
+  \label{thm:ufca_peak}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_column_action}
+  \leanok
+  \uses{thm:ufca_action}
+  For a unitary action $D$ with continuous basis orbits on a nonempty finite
+  orthonormal basis, let $b$ be its real peak. For each $m\geq 0$ one unitary matrix
+  witness, its column action, a row and a vector satisfy
+  $\ell_a(\tau(k^{-1})v)=b(k)^m$ for all $k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the inverse power test to the given action. Retain its matrix family and the
+  two coordinates and apply the column construction to the same family.
+\end{proof}
+
+\begin{lemma}[Translation of linear maps]
+  \label{thm:ufca_conjugation}
+  \lean{BMSZ.Theory.Paper.JAMS.columnConjugation_apply, BMSZ.Theory.Paper.JAMS.columnConjugation_add, BMSZ.Theory.Paper.JAMS.columnConjugation_smul}
+  \lean{BMSZ.Theory.Paper.JAMS.columnConjugation_one, BMSZ.Theory.Paper.JAMS.columnConjugation_mul}
+  \leanok
+  \uses{def:ufca_columns}
+  The maps $L_k$ are linear in the operator and satisfy $L_1 A=A$ and
+  $L_{gh}A=L_g(L_h A)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate on a vector and distribute the outer linear map. Both actions take the
+  identity to the identity. For a product use $(gh)^{-1}=h^{-1}g^{-1}$ on the source
+  and use the product law on each side.
+\end{proof}
+
+\begin{lemma}[Identification of the fixed space]
+  \label{thm:ufca_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.column_action_cancel, BMSZ.Theory.Paper.JAMS.columnConjugation_intertwines, BMSZ.Theory.Paper.JAMS.columnConjugation_fixed}
+  \lean{BMSZ.Theory.Paper.JAMS.columnConjugation_iff}
+  \leanok
+  \uses{thm:ufca_conjugation}
+  An operator $A$ is fixed by every $L_k$ precisely when $A\tau(k)=r(k)A$ for every
+  $k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Actions of $k$ and $k^{-1}$ cancel in both orders by the homomorphism laws.
+  Evaluate the fixed equation at $\tau(k)u$ to obtain intertwining. In the other
+  direction apply the intertwining equation at $k^{-1}$ and cancel in the target.
+\end{proof}
+
+\begin{lemma}[The two components]
+  \label{thm:ufca_tensor}
+  \lean{BMSZ.Theory.Paper.JAMS.columnTensor_apply, BMSZ.Theory.Paper.JAMS.columnTensor_add, BMSZ.Theory.Paper.JAMS.columnTensor_smul}
+  \lean{BMSZ.Theory.Paper.JAMS.columnConjugation_trivial, BMSZ.Theory.Paper.JAMS.columnConjugation_tensor, BMSZ.Theory.Paper.JAMS.columnConjugation_pair}
+  \leanok
+  \uses{def:ufca_columns}
+  The map $w\mapsto A_w$ is complex linear. For the trivial scalar action and the
+  given unitary action, if $\ell(\tau(k^{-1})v)$ is the complex image of a real
+  number $t(k)$, the translated functional and rank-one map at $v$ give $t(k)$ and
+  $t(k)r(k)w$ respectively.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate at an arbitrary vector and distribute the scalar or commute two complex
+  scalars. For the two evaluations at $v$, use the identity on scalars and take the
+  common scalar through $r(k)$. The complex image acts by real scaling.
+\end{proof}
+
+\begin{theorem}[Simultaneous power tests]
+  \label{thm:ufca_simultaneous}
+  \lean{BMSZ.Theory.Paper.JAMS.unitaryPeak_simultaneous_translates}
+  \leanok
+  \uses{thm:ufca_peak,thm:ufca_tensor}
+  For every $m\geq 0$ the same finite column representation, row and vector give
+  both evaluations with $t(k)=b(k)^m$, for every group element and every target
+  vector.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the single witness for the power coefficient. Apply the two evaluations to
+  the functional of that row and to the same vector.
+\end{proof}
+
+\begin{theorem}[Fixed image in the finite-type criterion]
+  \label{thm:ufca_image}
+  \lean{BMSZ.Theory.Paper.JAMS.columnConjugation_fixed_image}
+  \leanok
+  \uses{thm:ufca_fixed,thm:ufca_tensor}
+  Assume $P$ takes all maps into the fixed subspace. For $c>0$ and any family $w(z)$
+  set $B(z)=c^{-1}P(A_{w(z)})(v)$. For every $z$ an intertwiner $A$ satisfies $c
+  B(z)=A(v)$. The actual projection, positivity of its scalar and simultaneous
+  convex approximation remain separate.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take $A=P(A_{w(z)})$. It intertwines by the fixed-space characterization. Cancel
+  $c$ with its inverse in the real scalar action.
+\end{proof}
