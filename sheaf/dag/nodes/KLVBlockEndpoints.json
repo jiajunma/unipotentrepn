@@ -1,0 +1,108 @@
+{
+  "id": "KLVBlockEndpoints",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/matching.md §C3",
+  "statement": "The inverse rank-one move from every labelled noncompact imaginary endpoint respects the copy, scalar Cartans and covering maps in (K23). Restrictions to the common subgroup, rotations and exchange give exactly the same incidences including all extensions.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVBlockOpposites",
+    "KLVBlockFrames",
+    "CountingProposition613",
+    "CountingLemma611",
+    "CountingLemma612",
+    "CountingCartanPeriods",
+    "KLVPartialFibre",
+    "KLVIntegralDescent",
+    "KLVRotationPeriod"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/matching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/matching.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "It is useful to prove equality of all the noncompact\nimaginary incidences **starting at the endpoints**.\nIn particular this avoids presupposing that an\nunlabelled Cayley move is compatible with a parity\ncondition.\n\nAt a labelled endpoint use the inverse change of\nCartan of R3 in the rank-one algebra. The resulting\nreal marking and the group of scalar elements\ncentralizing that algebra correspond under (K23).\nHere are the checks for all possible positions of\nthe letter.",
+      "uses": [
+        "KLVBlockOpposites",
+        "KLVBlockFrames",
+        "CountingProposition613",
+        "CountingLemma611",
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "KLVPartialFibre",
+        "KLVIntegralDescent",
+        "KLVRotationPeriod"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On the good block the rank-one algebra acts on the\n  original good space, including its unique zero line\n  for a short letter in $B$. Extend by the identity\n  on the other summand. The bad factor in $B$ has\n  lost its extra line already and the real determinant\n  correction of C-6.11 commutes with its Cartan.\n  The matrices of the two triples are therefore the\n  same on the affected lines. In the linear, unitary,\n  metaplectic and even orthogonal rows this argument\n  uses exactly the original good summand as well.\n* In the bad block where the space has the original\n  form the argument is the same. In $B$ an imaginary\n  letter there cannot be short by the period test.\n  A two-coordinate letter does not use the removed\n  zero line. In the unitary rows the bad block has\n  only hyperbolic pairs, so there is no imaginary\n  letter there. This follows also from the permutation\n  on unitary axes, which would have to fix both\n  indices of a fixed difference.\n* For $C,C^*$ on the bad block an imaginary root\n  is the difference on one exchanged pair, choosing\n  signed lines to put that pair together in a stable\n  half. Indeed no single axis is compact, and equality\n  under the signed involution forces the two positions\n  to be mates. On this half the triple acts by the\n  two-by-two matrices and on the dual by their\n  contragredient. Both choices of the symmetry of\n  the cross pairing have this same action. The\n  quaternionic case is compact by C-6.12. In the\n  real noncompact case the change to two real lines\n  lies in this same two-by-two group, so the half\n  stays stable. This gives the same markings on\n  reversing the form replacement. A choice of\n  half on the other summands has no effect by T4.",
+      "uses": [
+        "KLVBlockOpposites",
+        "KLVBlockFrames",
+        "CountingProposition613",
+        "CountingLemma611",
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "KLVPartialFibre",
+        "KLVIntegralDescent",
+        "KLVRotationPeriod"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The change in a complex group used to identify the\nmarkings is within the rank-one subgroup in each\ncase. It preserves the orientation of every affected\neven orthogonal factor, so the embedding $z$ stays\nfixed. The compact rotation and the covering maps\nagree by their Lie paths and the determinant product\nin T3–T4. In the unitary case with the extra bad\ncover restricted to its identity component the\nrotation in question is on the good summand.\nThis checks the comparison also over that restricted\ndomain. The compact Cartan at the real line maps\nonto the actual one by C-6.12. Testing the single\nphysical root there makes $a_\\alpha$ exactly the\ncorresponding character of the active factor.\nConsequently its kernel is covered by the product\nwith the active kernel. This identifies the possible\nexchange of the two endpoints, including any kernel\nof the Cartan map.",
+      "uses": [
+        "KLVBlockOpposites",
+        "KLVBlockFrames",
+        "CountingProposition613",
+        "CountingLemma611",
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "KLVPartialFibre",
+        "KLVIntegralDescent",
+        "KLVRotationPeriod"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the characters use R4. The extension and restriction\ntest between the real line and an endpoint is equality\non the common $T_+$ with the prescribed circle\ndifferential. Indeed the correction in (K14) agrees\nthere. The determinant of R2 also agrees there between\nthese two lines by the last assertion of R4, both in\nthe full group and in the factor. Thus (K24) preserves\nthe test in both directions. In particular it preserves\nthe value at $r$ by using the endpoint circle. For\nan index-two exchange both extensions are carried to\nthe two extensions, because they differ by the same\n$a_\\alpha$. The test at an open character having\nonly one extending endpoint in S2 uses precisely this\nsame equality with the appropriate differential.\nIn that case the two rotation periods and the primed\nvalues coincide. These arguments account for every\nlabelled incidence. Indeed every extending open label\nhas an endpoint by R4 or S2, and **every** endpoint\non the full side is in one of the copies of (K23).\nThe inverse move just proved stays in that copy.\nHence an unmatched open label is carried to an\nunmatched one as well, independently of whether\nthe underlying real group admits further unlabelled\npartial flags.",
+      "uses": [
+        "KLVBlockOpposites",
+        "KLVBlockFrames",
+        "CountingProposition613",
+        "CountingLemma611",
+        "CountingLemma612",
+        "CountingCartanPeriods",
+        "KLVPartialFibre",
+        "KLVIntegralDescent",
+        "KLVRotationPeriod"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

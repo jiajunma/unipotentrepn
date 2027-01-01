@@ -1,0 +1,73 @@
+{
+  "id": "KLVBlockFrames",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/matching.md §C1",
+  "statement": "The copies give all primed labels exactly once. In each, the full Cartan characters obey (K24) and the involutions on marked weights are the block sum in the indicated coordinates.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "CountingProposition613",
+    "CountingLemma612",
+    "CountingLemma66",
+    "KLVFrameLabels"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/matching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/matching.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Work in the feasible cases of (6.19). Let $U=W_b\\times W_g$.\nUse the identity as block embedding, and in the two\nindex cases of C-6.13 use also a fixed second embedding $z$.\nIn $C^*$ take a single bad sign, and in $D^*$ take one\nsign of each color. Use the identity alone when the\nsecond translate is absent. Below $z$ denotes either\nof the embeddings actually used. Denote by $\\Phi_z$\nthe gluing of (6.25) followed by the cross action of $z$.\nThus the abstract **factor** coordinates of an ambient\n$q$ are $z^{-1}q$, the marking in the ambient space is\nthe glued marking composed with $z^{-1}$, and the\npositive systems $R_f$ on the two factors are the\nrestrictions of $z^{-1}R$ to their roots. A generic\npoint of the chamber restricts to a regular point for\nthese roots, so they are positive systems. For an even orthogonal factor inside type $C$ this\nuses both the sum and the difference families, with\none positive choice for each opposite pair.",
+      "uses": [
+        "CountingProposition613",
+        "CountingLemma612",
+        "CountingLemma66",
+        "KLVFrameLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For every $R$ identify symbols by\n$$\n       E_b\\otimes E_g \\longmapsto E_{\\Phi_z(b,g)}                 \\tag{K23}\n$$\non the indicated copy. These copies together give a\nbijection by C-6.13, including empty sets and rank-zero\nfactors. Use (K12) at each label. On the surjective\nCartan map of C-6.12 one has\n$$\n             \\sigma_R-(\\sigma_b+\\sigma_g)=p_y-p_b-p_g              \\tag{K24}\n$$\nin additive notation, with all terms pulled back to\nthe matching domain. Indeed the difference in (4.5)\nreplaces the two old delta terms by the one for the new\nmarking, and evaluates the two functions at $z^{-1}q$.\nFor any $R$ the imaginary roots are exactly the two lists\nfrom the factors and their compact status agrees. This\nis the proof of C-6.12 on marked lines, which uses only\nthe nonzero split part of each bad axis and the\nreal or quaternionic calculation of the difference\nletter on an exchanged pair. It applies with any\nchoice from each opposite pair. Thus the remaining\ndeltas add as well. This gives (K24) with the actual\ncomponent values, including restriction to the identity\ncomponent of the covered bad Cartan in ordinary odd\nunitary rank. In that case the deck value completes\nthe restriction uniquely by T4.",
+      "uses": [
+        "CountingProposition613",
+        "CountingLemma612",
+        "CountingLemma66",
+        "KLVFrameLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the same coordinates $\\theta$ is the direct sum of\nthe two Cartan involutions transported by $z$, on the\nwhole Cartan. Indeed the scalar comparisons of C-6.12\nidentify both the compact and split directions, also\non the replacement block. There are no assertions\nhere about a direct sum of the ambient Lie algebra\nor an isomorphism of the three varieties.",
+      "uses": [
+        "CountingProposition613",
+        "CountingLemma612",
+        "CountingLemma66",
+        "KLVFrameLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

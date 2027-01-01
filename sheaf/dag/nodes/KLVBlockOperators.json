@@ -1,0 +1,66 @@
+{
+  "id": "KLVBlockOperators",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/matching.md §C4",
+  "statement": "All integral operators and changes across nonintegral walls act as the corresponding factor operators in (K23), with identity for walls outside the two factors. Both the ambient and tensor bars intertwine these operations.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVBlockEndpoints",
+    "KLVIntegralOperator",
+    "KLVNonintegralOperator",
+    "KLVOrdinaryChange",
+    "CountingLemma66"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/matching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/matching.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On each copy (K23), the integral $U_\\alpha$ is the\noperator of the active factor tensored with the\nidentity. This follows term by term from C2–C3 and\nR5, including the exchange sign and both extensions\nat a single endpoint orbit.\n\nFor a nonintegral change from $R$ to $s_\\alpha R$\nthere are three possibilities. A mixed letter is\noutside the two root systems. A long single letter\non the converted bad part of $C,C^*$ is absent in\nthe even orthogonal factor. In both cases the factor\npositive systems are unchanged since just one\nopposite pair changes its sign. An endpoint in the\nexceptional situation of S2 would require a long\nreal rank-one factor of the metaplectic group with\nits two-period action, impossible for either of these\nletters. Hence by S3 the map is the identity in the\npaper labels. Finally the nonintegral long letter\nof the good metaplectic group lies in that factor,\nwith the same simple coroot pairing. S3–S4 and C3\ngive exactly its factor operator. This list exhausts\nthe possibilities by the two coordinate residues,\nincluding the integral status of every short root\nin odd orthogonal type.",
+      "uses": [
+        "KLVBlockEndpoints",
+        "KLVIntegralOperator",
+        "KLVNonintegralOperator",
+        "KLVOrdinaryChange",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each system $R$ take the tensor bar on each\ncopy of (K23), with a single inversion $v\\mapsto v^{-1}$\non scalars. It is well defined on the tensor product\nsince both factors use this same involution. The\ncomparison just proved, R5 and S4 show that these\nbars commute with the integral operators and\nintertwine all the nonintegral changes. The ordinary\nambient bars have the same properties. Equality of\nthe two collections still requires a uniqueness\nargument.",
+      "uses": [
+        "KLVBlockEndpoints",
+        "KLVIntegralOperator",
+        "KLVNonintegralOperator",
+        "KLVOrdinaryChange",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

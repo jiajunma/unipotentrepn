@@ -440,6 +440,8 @@ For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective
 
 [Nonintegral changes](klv/nonintegral.md) compute [the determinant correspondence](../../../sheaf/dag/nodes/KLVNonintegralOperator.json) on the primed symbols for [#758](https://github.com/jiajunma/unipotentrepn/issues/758), including the two rotation periods and the action of an inverting component.
 
+[Matching the operators](klv/matching.md) proves [the block comparison](../../../sheaf/dag/nodes/KLVBlockOperators.json) by starting the rotation calculation at every labelled endpoint. It includes the form replacement and the two orientation translates in [#758](https://github.com/jiajunma/unipotentrepn/issues/758).
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

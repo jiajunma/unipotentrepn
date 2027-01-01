@@ -1,0 +1,53 @@
+{
+  "id": "KLVBlockOpposites",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/matching.md §C2",
+  "statement": "An integral simple reflection belongs to a single factor with the same rank-one data. Complex lines satisfy (K25) compatibly with gluing, and compact imaginary lines have the same multiplier.",
+  "stmt_deps": [
+    "KLVBlockSymbols"
+  ],
+  "proof_deps": [
+    "KLVBlockFrames",
+    "CountingLemma66",
+    "KLVIntegralDescent",
+    "KLVIntegralOperator"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/matching.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/matching.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Forget a simple root $\\alpha$ of $R$. If integral it\nlies in a factor by T2, and it is simple there for\n$R_f$, since a decomposition into two positive factor\nroots would give one in the ambient system. The coroot\npairings agree. In particular $\\tau$ is identical\nbecause both half sums pair to one. The root type\n(real, imaginary or complex), imaginary compactness\nand the sign of a complex image under $\\theta$ agree\nby C1. These conclusions also hold for the nonintegral\nlong root in the good metaplectic factor when it is\nambient simple.\n\nFor a complex integral root, at the two opposite lines\nthe matching rule of R4 is\n$$\n                  \\sigma_h=\\sigma_l-\\tau\\,\\xi_l\\alpha .\n                                                                    \\tag{K25}\n$$\nIndeed the two evaluations of $\\omega$ differ by the\nroot on the lifted Cartan, which descends. The change\nof $p_y$ on replacing the marking $\\xi_l$ by\n$\\xi_l s_\\alpha$ at fixed $R$ is $-\\xi_l\\alpha$.\nThe positive pair containing this letter is removed\nand no other pair changes. The identical change occurs\nin that factor. The markings themselves match by the\nopposite-line description in R3. Hence (K24) takes\n(K25) exactly to the factor rule. This is valid even\nfor the bad short root in $B$. The image of its\nzero line need not have the same real sign as the\nremoved line, but the comparison of the two flags\nuses just the opposite marking and the full scalar\nCartan, which is independent of that sign. On compact\nimaginary lines both operators are the same scalar.",
+      "uses": [
+        "KLVBlockFrames",
+        "CountingLemma66",
+        "KLVIntegralDescent",
+        "KLVIntegralOperator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
