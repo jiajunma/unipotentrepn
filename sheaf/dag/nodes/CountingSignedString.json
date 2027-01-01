@@ -2,7 +2,7 @@
   "id": "CountingSignedString",
   "kind": "statement",
   "source": "lean/blueprint/src/chapters/written_separation.tex",
-  "statement": "At the greatest exponent the sign monomials for different signed multiplicities have disjoint nonempty supports. All leading terms before the inducing signs have positive coefficients apart from the same nonzero filter scalar.",
+  "statement": "At the greatest exponent the sign monomials for different signed multiplicities have disjoint nonempty supports. Before the inducing signs the leading coefficients are positive up to the common filter scalar. The quadratic path after the common nonzero differential test isolates exactly these terms simultaneously, including zero entries and ties.",
   "stmt_deps": [
     "CountingAxis"
   ],
@@ -30,7 +30,7 @@
   "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
   "proof": [
     {
-      "text": "On the indicated chamber (S6) is a finite exponential\npolynomial. In a block of size $k$ and a fixed choice\nof reciprocals order the numbers $\\epsilon_i u_i$\ndecreasingly. Each difference is the larger exponential\nin absolute value times one minus the product of the\ntwo signs times the ratio of the smaller exponential\nto the larger. The largest term has coefficient one\nbefore the inducing sign. Its exponents on this ordered\nlist are\n$$\n                     (k-1)/2,\\ (k-3)/2,\\ldots,(1-k)/2 .\n$$\nEquivalently expand the ordinary Vandermonde determinant\nafter fixing the signs of its factors. Every term\nassigns a permutation of that same string, with its\ncoordinate signs $\\epsilon_i$. Thus the lexicographically\ngreatest possible exponent in the total sum is the\ndecreasing list of \\emph{absolute} string entries\nwith repetitions. It is attained: allocate the entries\nof those strings in order of absolute value to the\nsuccessive $u_i$, choosing the reciprocal for negative\nentries. For a fixed assignment attaining it, the\nterm is the largest term of that assignment. Otherwise\na larger term would exceed the common maximum.\nIts coefficient before the inducing sign is consequently\npositive and independent of all $s_i$. This argument\nalso covers a zero entry and every tie of absolute\nvalues. The differential operators multiply this\ncoefficient by a common nonzero scalar since the good\nand bad coordinates have opposite residues modulo\nintegers, unchanged by negation.",
+      "text": "On the indicated chamber (S6) is a finite exponential\npolynomial. In a block of size $k$ and a fixed choice\nof reciprocals order the numbers $\\epsilon_i u_i$\ndecreasingly. Each difference is the larger exponential\nin absolute value times one minus the product of the\ntwo signs times the ratio of the smaller exponential\nto the larger. The largest term has coefficient one\nbefore the inducing sign. Its exponents on this ordered\nlist are\n$$\n                     (k-1)/2,\\ (k-3)/2,\\ldots,(1-k)/2 .\n$$\nEquivalently expand the ordinary Vandermonde determinant\nafter fixing the signs of its factors. Every term\nassigns a permutation of that same string, with its\ncoordinate signs $\\epsilon_i$. Thus the lexicographically\ngreatest possible exponent in the total sum is the\ndecreasing list of absolute string entries\nwith repetitions. It is attained. Allocate the entries\nof those strings in order of absolute value to the\nsuccessive $u_i$, choosing the reciprocal for negative\nentries. For a fixed assignment attaining it, the\nterm is the largest term of that assignment. Otherwise\na larger term would exceed the common maximum.\nIts coefficient before the inducing sign is consequently\npositive and independent of all $s_i$. This argument\nalso covers a zero entry and every tie of absolute\nvalues. The differential operators multiply this\ncoefficient by a common nonzero scalar since the good\nand bad coordinates have opposite residues modulo\nintegers, unchanged by negation.",
       "uses": [
         "CountingScalarAxis",
         "CountingLemma66",
@@ -39,7 +39,34 @@
       "elementary": false
     },
     {
-      "text": "At this exponent each sign monomial is indexed by\nthe subset of positions assigned to signed blocks.\nThe absolute entries at those positions give exactly\nthe multiset of absolute strings of the signed blocks.\nRecover their sizes from largest to smallest. For\nlargest remaining size $k>1$ count the occurrences\nof $(k-1)/2$ and divide by two, then subtract the\nentire strings of those copies. For $k=1$ count the\nremaining zeros. Hence distinct allocations of numbers\nof signed copies have disjoint monomial supports.\nEach of the supports is nonempty since its contributions\nare positive before the same common scalar. The sign\nmonomials are independent by summing their pairwise\nproducts over the sign group, each unmatched coordinate\ngiving a zero factor.\n\nIn particular the leading coefficient for a fixed assignment cannot cancel internally. The exponents of $u_i$ in an individual determinant are the distinct entries of its string multiplied by the prescribed signs of the logarithms, so a permutation giving any fixed exponent vector is unique. The greatest term before expanding comes by choosing the larger absolute value in each factor. All other choices lower a positive linear combination of the differences on this entire chamber and the first affected exponent in decreasing $u_i$ order decreases. Neither the argument nor the monomial test assumes the blocks have different sizes.",
+      "text": "Here is a single limiting test that works for the\nwhole family. Write $a_i$ for twice the chosen absolute\nentries, in decreasing order allowing equality, and\nfix $b_1>\\cdots>b_r>0$ for the $r$ designated axes.\nUse the logarithms $u_i=2(t^2a_i+t b_i)$. They and\ntheir successive gaps tend to positive infinity, even\nat ties and zero entries. For the empty list use the\nempty sum and product. The order within each block\nis eventually fixed for every reciprocal choice.\nWithin a common sign use the order of the logarithms\nor its reverse, and between opposite signs use their\npositivity. This gives one ordered placement per\nassignment. In particular a placement attaining $a$\nis already in this order, since after multiplying by\nthe reciprocal signs its quadratic coefficients within\neach block are the strictly decreasing doubled entries\nof the block.",
+      "uses": [
+        "CountingScalarAxis",
+        "CountingLemma66",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On this open chamber expand the oriented determinants\nin the independent logarithms before taking the limit.\nFor a term of doubled exponent $x$, the full differential\ntest multiplies the coefficient by\n$\\prod_i\\prod_j((x_i/2)^2-\\lambda_j^2)$.\nThe residual test is constant in these variables.\nEvery determinant permutation has the same multiset\nof absolute entries and hence the same multiplier.\nEvery factor is nonzero by the opposite residues.\nNow divide by $\\exp(\\sum_i a_i u_i/2)$ and restrict\nto the path. For $x\\ne a$ the logarithm of the\nremaining exponential is\n$$\n -\\frac{t^2}{2}\\sum_i(x_i-a_i)^2\n       +t\\sum_i(x_i-a_i)b_i,\n$$\nsince the two squared norms agree. It tends to minus\ninfinity. Thus this normalization retains exactly the\nterms with exponent $a$. The sums are finite and the\ndifferentiation used only the exact chamber identity.",
+      "uses": [
+        "CountingScalarAxis",
+        "CountingLemma66",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At this exponent each sign monomial is indexed by\nthe subset of positions assigned to signed blocks.\nThe absolute entries at those positions give exactly\nthe multiset of absolute strings of the signed blocks.\nRecover their sizes from largest to smallest. For\nlargest remaining size $k>1$ count the occurrences\nof $(k-1)/2$ and divide by two, then subtract the\nentire strings of those copies. For $k=1$ count the\nremaining zeros. Hence distinct allocations of numbers\nof signed copies have disjoint monomial supports.\nEach of the supports is nonempty since its contributions\nare positive before the same common scalar. The sign\nmonomials are independent by summing their pairwise\nproducts over the sign group, each unmatched coordinate\ngiving a zero factor.",
+      "uses": [
+        "CountingScalarAxis",
+        "CountingLemma66",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To use this as a test of distributions, first pair with any residual test of compact support. The resulting finite identity on the open chamber is an identity of smooth functions. Indeed a nonzero value would be detected by a bump of sufficiently small support after taking a real part with suitable phase. Apply the differential test on this open before substituting the path. For all sufficiently large positive $t$ each separation required in the incidence formula holds uniformly over the chosen support. The comparison with the residual eigenvalues follows from boundedness on the compact support of the matrix and its inverse. The displayed finite limit is therefore legitimate even when the residual coefficient is a distribution. It recovers each signed list separately by the sign orthogonality above.",
       "uses": [
         "CountingScalarAxis",
         "CountingLemma66",

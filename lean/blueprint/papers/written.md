@@ -528,6 +528,8 @@ dimension.
 
 [C-4.3](../../../sheaf/dag/nodes/C-4.3.json) needs a sign convention. The [final-character proof](casian/final.md) gives the map printed on p. 29 at ordered weights and for linear groups. At every other weight satisfying (3.3) first reindex the simple family by (H2). H6–H10 recover the precise surviving labels by a projective line calculation, including nonabelian Cartans. H12 gives the obstruction on the genuine metaplectic compact Cartan and checks the applications.
 
+[CountingSignedString](../../../sheaf/dag/nodes/CountingSignedString.json) uses the [quadratic path](../src/chapters/written_separation.tex#L838) on every signed block at once. The differential test takes place on the open chamber before restricting to the path. Compact residual tests justify the limit for distributions even with zero or repeated absolute exponents.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.
