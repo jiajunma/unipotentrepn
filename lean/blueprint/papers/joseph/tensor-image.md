@@ -65,3 +65,6 @@ that the extended matrix space is a copy of $S\boxtimes A^*$ with
 both group actions. No equivariant complement has been prescribed in
 advance. Identifying the geometric cell kernel, the special input
 and its self-duality requires further arguments from L9.
+
+The [sum of projections](coset-projector.md) gives an explicit
+splitting on the induced block in any compatible coset coordinates.

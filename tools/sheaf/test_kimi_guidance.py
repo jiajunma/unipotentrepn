@@ -18,6 +18,31 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_pullback_guidance_is_limited_to_affected_proofs(self):
+        for text in ("(S.comp φ).IntertwiningMap A", "(S.comp φ).dual"):
+            req = request(module="CombUnipotent.JInduction.JTensor", prompt=text)
+            got = guided(req, self.filter)
+            self.assertIn("pullback", got["guidance"])
+            self.assertIn("Representation.IntertwiningMap (S.comp φ) A", got["prompt"])
+            self.assertIn("Representation.dual (S.comp φ)", got["prompt"])
+            self.assertTrue(got["prompt"].endswith(text))
+            for other in (dict(req, role="statement"), dict(req, prompt="S.dual"),
+                          dict(req, module="CombUnipotent.JInductionX")):
+                self.assertNotIn("pullback", guided(other, self.filter)["guidance"])
+
+    def test_simple_module_nontrivial_is_an_explicit_theorem(self):
+        req = request(module="CombUnipotent.JInduction.JProject",
+                      prompt="S.IsIrreducible and Nontrivial S.asModule")
+        for original in (req, dict(req, kimi_attempt=1, previous_attempt=None)):
+            got = guided(original, self.filter)
+            self.assertIn("simple_module", got["guidance"])
+            self.assertIn("IsSimpleModule.nontrivial (MonoidAlgebra ℂ G) S.asModule", got["prompt"])
+            for name in ("goal", "role", "kimi_attempt", "previous_attempt"):
+                self.assertEqual(original[name], got[name])
+        for other in (dict(req, role="statement"), dict(req, prompt="S.asModule"),
+                      dict(req, module="CombUnipotent.Unitary.UF")):
+            self.assertNotIn("simple_module", guided(other, self.filter)["guidance"])
+
     def test_real_division_on_initial_proofs_and_retries(self):
         for mod in ("CombUnipotent.Unitary.UFTestHeight",
                     "CombUnipotent.LeviExtension.InducedModHalf"):

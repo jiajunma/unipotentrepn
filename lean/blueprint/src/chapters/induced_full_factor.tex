@@ -1,0 +1,75 @@
+\chapter{The full compact factor of an induced section}
+\label{chap:induced_full_factor}
+
+Use a flag $p:G\to\Omega$ for subgroups $K,Q$ with the given flag assumptions. In
+particular $p(x)=p(y)$ exactly when $xy^{-1}\in Q$, $p$ maps $K$ onto the flag, and
+$\delta(ax)=\delta(a)\delta(x)$ for $a\in Q$ with $\delta|_K=1$. Write $H=K\cap Q$,
+including all its components.
+
+\begin{lemma}[Choosing the two factors]
+  \label{thm:ifact_choose}
+  \lean{BMSZ.Theory.LeviExtension.flag_slice_exists, BMSZ.Theory.LeviExtension.flag_slice_choose, BMSZ.Theory.LeviExtension.flag_slice_ratio}
+  \lean{BMSZ.Theory.LeviExtension.flag_slice_unique}
+  \leanok
+  If every element of $Q$ lies in $CH$ for $C\subset G$, then $x=q(x)c(x)$ with
+  $q(x)\in C$ and $c(x)\in K$, and the factors may be chosen as functions of $x$.
+  Two factorizations $ak=bl$ have $a^{-1}b\in K$. Thus the factors are unique if
+  $a,b\in C$ and $a^{-1}b\in K$ imply $a=b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take $k$ with $p(k)=p(x)$. Write $xk^{-1}=sh$ with $s\in C$ and $h\in H$ and take
+  $s,hk$ as factors. Choose these for all $x$. For uniqueness use $a^{-1}b=kl^{-1}$
+  and then cancel the common first factor.
+\end{proof}
+
+\begin{lemma}[Transformation of the factors]
+  \label{thm:ifact_equations}
+  \lean{BMSZ.Theory.LeviExtension.flag_slice_left, BMSZ.Theory.LeviExtension.flag_slice_right, BMSZ.Theory.LeviExtension.flag_slice_projection}
+  \lean{BMSZ.Theory.LeviExtension.flag_slice_modulus}
+  \leanok
+  \uses{thm:ifact_choose}
+  Assume the uniqueness condition. If $H$ normalizes $C$, then $q(hx)=hq(x)h^{-1}$
+  and $c(hx)=hc(x)$ for $h\in H$. For $k\in K$ one has $q(xk)=q(x)$ and
+  $c(xk)=c(x)k$. When $C\subset Q$, the factorization alone gives $p(c(x))=p(x)$ and
+  $\delta(q(x))=\delta(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The indicated products are factorizations in the prescribed sets, hence agree with
+  the chosen ones. Use the flag equation for the first factor in $Q$ and the value
+  one of the multiplier on the second factor.
+\end{proof}
+
+\begin{lemma}[Injectivity of an equivariant lift]
+  \label{thm:ifact_inj}
+  \lean{BMSZ.Theory.LeviExtension.flag_right_translate, BMSZ.Theory.LeviExtension.flag_fibre_equation, BMSZ.Theory.LeviExtension.flag_lift_cancel}
+  \lean{BMSZ.Theory.LeviExtension.flag_lift_injective}
+  \leanok
+  Equality of flags is preserved by common right translation. Two elements of $K$
+  with the same flag differ by left multiplication by an element of $H$. If $T:K\to
+  K$ satisfies $p(T(k))=p(kg)$ and $T(hk)=hT(k)$ for $h\in H$, then $T$ is
+  injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The right factors cancel in the flag criterion. If $T(u)=T(v)$ then $h=uv^{-1}$
+  lies in $H$ by this criterion applied to $ug,vg$. Now $T(v)=T(u)=hT(v)$ forces
+  $h=1$.
+\end{proof}
+
+\begin{theorem}[Surjectivity on the whole compact group]
+  \label{thm:ifact_full}
+  \lean{BMSZ.Theory.LeviExtension.flag_lift_preimage, BMSZ.Theory.LeviExtension.flag_lift_surjective, BMSZ.Theory.LeviExtension.flag_slice_bijective}
+  \leanok
+  \uses{thm:ifact_equations,thm:ifact_inj}
+  Every such lift is surjective. With the unique factors above, $C\subset Q$ and $H$
+  normalizing $C$, the map $k\mapsto c(kg)$ is a bijection of $K$ for every $g\in
+  G$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Given $y\in K$ take $k\in K$ with $p(k)=p(yg^{-1})$. Right translation gives
+  $p(T(k))=p(y)$, whence $h=yT(k)^{-1}\in H$ and $T(hk)=y$. Apply this and
+  injectivity to $T(k)=c(kg)$ using the two transformation equations.
+\end{proof}

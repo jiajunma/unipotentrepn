@@ -47,3 +47,7 @@ is the sum of that twist and the half trace.
 The identification of the actual group and pair, the adjoint matrix
 entries and their derivatives, the local splitting and the required
 continuity and orbit limits are inputs to the comparison.
+
+The [compact factor](full-factors.md) is bijective on the full group
+under the slice hypotheses. The [fibre integral](fibre-averaging.md)
+transfers the change of measure from one lift to another.

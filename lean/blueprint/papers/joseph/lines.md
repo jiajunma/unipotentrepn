@@ -336,6 +336,8 @@ conclusion. The [matrix calculation](matrix-image.md) identifies
 the action matrices on this generated simple constituent and
 their restrictions along the copy of the input type. The [tensor comparison](tensor-image.md)
 keeps both actions, including the inverse in the right action.
+The [coset projection formula](coset-projector.md) provides a splitting
+of the resulting map from the induced matrix block.
 
 Let $a(\sigma)$ denote the first symmetric degree as in (3.14).
 The fixed complement of the integral coroot space contributes

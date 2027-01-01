@@ -1,0 +1,95 @@
+\chapter{Projection and simultaneous convex approximation}
+\label{chap:uf_orbit_minimum}
+
+Let $K$ act by real linear isometries $U(k)$ of an inner product space $V$. We
+impose no continuity in the group variable. The scalar and vector tests in the
+application must use the same convex combinations.
+
+\begin{definition}[Fixed space and orbit hull]
+  \label{def:uorbit}
+  \lean{BMSZ.Theory.Paper.JAMS.realOrbitHull, BMSZ.Theory.Paper.JAMS.realFixedSpace}
+  \leanok
+  Write $E$ for the subspace of vectors fixed by every $U(k)$ and $C_x$ for the
+  closure of the real convex hull of the orbit of $x$.
+\end{definition}
+
+\begin{lemma}[Existence of a nearest point]
+  \label{thm:uorbit_min}
+  \lean{BMSZ.Theory.Paper.JAMS.realFixedSpace_mem, BMSZ.Theory.Paper.JAMS.realFixedSpace_closed, BMSZ.Theory.Paper.JAMS.realOrbitHull_self}
+  \lean{BMSZ.Theory.Paper.JAMS.realOrbitHull_convex, BMSZ.Theory.Paper.JAMS.realOrbitHull_minimum}
+  \leanok
+  \uses{def:uorbit}
+  Membership of $z$ in $E$ means $U(k)z=z$ for all $k$. This subspace is closed. The
+  set $C_x$ contains $x$ and is convex. For complete $V$ there is $v\in C_x$ of
+  least norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intersect the closed equalizers of the isometries and the identity. Use the
+  identity element of the group and convexity of the closure. In the complete case
+  apply the nearest point theorem for a nonempty closed convex set to zero.
+\end{proof}
+
+\begin{lemma}[Uniqueness of a minimizer]
+  \label{thm:uorbit_unique}
+  \lean{BMSZ.Theory.Paper.JAMS.real_minimum_separates, BMSZ.Theory.Paper.JAMS.real_minimum_unique}
+  \leanok
+  If $\langle -v,w-v\rangle\le 0$ and $\langle -w,v-w\rangle\le 0$ then $v=w$. In a
+  convex set, a point of the same norm as a point of minimum norm is that point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum of the two left sides is $\|v-w\|^2$. Both minimizers satisfy the
+  variational inequality against every point of the convex set. In particular they
+  satisfy the two inequalities against each other.
+\end{proof}
+
+\begin{lemma}[A fixed minimizer]
+  \label{thm:uorbit_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.closed_hull_image, BMSZ.Theory.Paper.JAMS.real_orbit_map, BMSZ.Theory.Paper.JAMS.realOrbitHull_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.realOrbitHull_minimum_fixed}
+  \leanok
+  \uses{thm:uorbit_min,thm:uorbit_unique}
+  A continuous real linear map takes the closed convex hull into the closed convex
+  hull of the image. Each $U(g)$ preserves the orbit and carries $C_x$ into $C_x$.
+  Every minimizer in $C_x$ belongs to $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linearity preserves convex combinations and continuity gives the inclusion for
+  closures. On the orbit use $U(g)U(k)=U(gk)$. The image of a minimizer has the same
+  norm, so uniqueness fixes that point.
+\end{proof}
+
+\begin{lemma}[Orthogonality to the fixed vectors]
+  \label{thm:uorbit_orth}
+  \lean{BMSZ.Theory.Paper.JAMS.real_orbit_fixed_inner, BMSZ.Theory.Paper.JAMS.real_inner_level_convex, BMSZ.Theory.Paper.JAMS.realOrbitHull_orthogonal}
+  \leanok
+  \uses{def:uorbit}
+  For $z\in E$ the value $\langle U(k)x,z\rangle$ is $\langle x,z\rangle$. The
+  corresponding level set is convex, and $\langle x-v,z\rangle=0$ for all $v\in
+  C_x$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Replace $z$ by $U(k)z$ and use the isometry. The level set is convex by real
+  linearity and closed by continuity. It contains the orbit and hence its closed
+  convex hull.
+\end{proof}
+
+\begin{theorem}[One projection for all coordinates]
+  \label{thm:uorbit_joint}
+  \lean{BMSZ.Theory.Paper.JAMS.realOrbitHull_projection, BMSZ.Theory.Paper.JAMS.realOrbitHull_simultaneous}
+  \leanok
+  \uses{thm:uorbit_min,thm:uorbit_stable,thm:uorbit_orth}
+  In a real Hilbert space the orthogonal projection of $x$ onto $E$ lies in $C_x$.
+  For any continuous real linear $F$ there is $v\in E$ with $x-v$ orthogonal to $E$
+  such that $Fv$ belongs to the closed real convex hull of the $F(U(k)x)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Closedness of $E$ provides completeness of the subspace. The unique minimum in
+  $C_x$ belongs to $E$ and satisfies the orthogonality condition, which
+  characterizes the projection. Apply the closed convex hull inclusion to $F$,
+  including a map with several coordinates.
+\end{proof}

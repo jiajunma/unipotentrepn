@@ -1,0 +1,84 @@
+\chapter{Conjugates of a subgroup projection}
+\label{chap:j_coset_projection}
+
+Let $G,H$ be finite groups and $\varphi:H\to G$ a homomorphism. Fix finite coset
+coordinates $e:C\times H\to G$ bijective with $e(c,h)=d_c\varphi(h)$, where
+$d_c=e(c,1)$. Use complex representations throughout.
+
+\begin{lemma}[Summing a subgroup fixed vector]
+  \label{thm:jproj_count}
+  \lean{BMSZ.Counting.JInduction.full_action_sum_fixed, BMSZ.Counting.JInduction.subgroup_constant_translate, BMSZ.Counting.JInduction.full_action_sum_cosets}
+  \lean{BMSZ.Counting.JInduction.subgroup_order_ne_zero}
+  \leanok
+  For a representation $D$ of $G$ and any vector $v$, the sum of all $D(g)v$ is
+  fixed. If $D(\varphi(h))v=v$ for all $h$ the summand at $e(c,h)$ is $D(d_c)v$ and
+  the full sum is $|H|\sum_cD(d_c)v$ with $|H|\ne 0$ in $\mathbb C$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Left multiplication permutes $G$. Reindex by $e$, use the representation law, and
+  sum first over $H$. Its order is positive since it contains the identity and the
+  field has characteristic zero.
+\end{proof}
+
+\begin{lemma}[Invariance and choice of representatives]
+  \label{thm:jproj_independent}
+  \lean{BMSZ.Counting.JInduction.coset_action_sum_fixed, BMSZ.Counting.JInduction.coset_action_sum_independent}
+  \leanok
+  \uses{thm:jproj_count}
+  For $v$ fixed by the subgroup, $\sum_c D(d_c)v$ is fixed by $G$ and independent of
+  the compatible coordinates on $C\times H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply both sides of either comparison by $|H|$, commute this scalar with the
+  action, use the full sum, and cancel the nonzero scalar.
+\end{proof}
+
+\begin{lemma}[Projection and scalar endomorphisms]
+  \label{thm:jproj_schur}
+  \lean{BMSZ.Counting.JInduction.subgroup_projection_idempotent, BMSZ.Counting.JInduction.subgroup_projection_fixed, BMSZ.Counting.JInduction.simple_conjugation_scalar}
+  \leanok
+  Write $S$ for the representation of $G$ on $Z$ and $A$ for that of $H$ on $U$. If
+  $a:U\to Z$ and $q:Z\to U$ are subgroup intertwiners with $qa=1_U$, then $p=aq$ is
+  an idempotent fixed by subgroup conjugation. For simple finite-dimensional $S$,
+  any endomorphism fixed by all conjugations is scalar. Write $m=\dim Z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The retraction identity gives $p^2=p$. Move the two subgroup operators across
+  $a,q$ and cancel them. Endomorphisms fixed by conjugation commute with the
+  representation. Use the lemma of Schur over $\mathbb C$.
+\end{proof}
+
+\begin{lemma}[The trace of the coset sum]
+  \label{thm:jproj_trace}
+  \lean{BMSZ.Counting.JInduction.projection_trace, BMSZ.Counting.JInduction.group_conjugation_trace, BMSZ.Counting.JInduction.coset_projection_trace}
+  \leanok
+  In finite dimensions $\operatorname{tr}(aq)=r=\dim U$ if $qa=1_U$. Conjugation by
+  any $S(g)$ preserves trace, so the sum $L$ of the conjugates of $aq$ by the
+  $S(d_c)$ has trace $|C|r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use cyclicity first for the rectangular pair $a,q$ and then to cancel the inverse
+  operators. Sum the constant trace over the cosets.
+\end{proof}
+
+\begin{theorem}[The coset projection identity]
+  \label{thm:jproj_sum}
+  \lean{BMSZ.Counting.JInduction.scalar_endomorphism_trace_ratio, BMSZ.Counting.JInduction.coset_scalar_of_trace, BMSZ.Counting.JInduction.coset_projection_sum}
+  \leanok
+  \uses{thm:jproj_independent,thm:jproj_schur,thm:jproj_trace}
+  On every finite-dimensional space, a scalar endomorphism of trace $t$ is
+  $(t/m)1_Z$. The same formula holds for every endomorphism fixed by conjugation
+  when $S$ is simple. With the subgroup intertwiners and retraction above and $U$
+  finite-dimensional, $L=(|C|r/m)1_Z$, including $r=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $m=0$, all vectors are zero and the endomorphisms agree. Otherwise the trace is
+  the scalar times $m$ and division gives the formula. Use the scalar property on a
+  simple representation. The invariance calculation for the conjugation
+  representation applied to $p$ shows that $L$ is fixed. Insert the computed trace.
+\end{proof}

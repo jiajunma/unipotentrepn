@@ -130,6 +130,17 @@ MULTIPLICITIES = (
      "vanishing of every vector. LinearMap.finrank_le_finrank_of_injective takes the "
      "injectivity proof directly, with the map implicit."),
 )
+PULLBACKS = (
+    ("pullback", "Field notation after MonoidHom.comp may resolve to the monoid hom "
+     "namespace. Use Representation.IntertwiningMap (S.comp φ) A and "
+     "Representation.dual (S.comp φ) for pullbacks of representations."),
+)
+SIMPLE_MODULE = (
+    ("simple_module", "IsSimpleModule.nontrivial R M is a theorem with both arguments "
+     "explicit. To obtain Nontrivial S.asModule, first put S.IsIrreducible in the "
+     "instance context, then use IsSimpleModule.nontrivial (MonoidAlgebra ℂ G) "
+     "S.asModule. Transfer to the original space by S.asModuleEquiv if needed."),
+)
 RIGHT_TYPES = (
     ("right-types", "Preserve projection names literally. For a resolution S, the action "
      "at the label l is written S.action l. Keep multiplicity statements in the given "
@@ -182,6 +193,10 @@ def guided(request, sensitive):
         if module.startswith("CombUnipotent.JInduction."):
             if "IntertwiningMap" in text or "Subrepresentation" in text:
                 rules = INTERTWINERS + rules
+            if ".comp " in text and ("IntertwiningMap" in text or "dual" in text):
+                rules = PULLBACKS + rules
+            if "asModule" in text and ("IsIrreducible" in text or "IsSimpleModule" in text):
+                rules = SIMPLE_MODULE + rules
             if "finrank" in text:
                 rules = MULTIPLICITIES + rules
         elif module.startswith(("CombUnipotent.AC.Seed", "CombUnipotent.AC.Augment")):

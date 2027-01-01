@@ -1,0 +1,68 @@
+\chapter{Transporting a Jacobian between lifts}
+\label{chap:induced_fibre_average}
+
+Use groups $H,K$ with the indicated measurable operations and a measurable
+homomorphism $j:H\to K$. Let $\nu$ be a left invariant probability measure on $H$,
+and let $\mu$ be an s-finite left invariant measure on $K$. Integrals here use
+extended nonnegative measurable functions, so the tests may have infinite integral.
+
+\begin{definition}[Average on an entire fibre]
+  \label{def:ifibre}
+  \lean{BMSZ.Theory.LeviExtension.compactFibreAverage}
+  \leanok
+  Put $Af(k)=\int_H f(j(h)^{-1}k)\,d\nu(h)$.
+\end{definition}
+
+\begin{lemma}[Constancy on the fibres]
+  \label{thm:ifibre_meas}
+  \lean{BMSZ.Theory.LeviExtension.compact_fibre_joint, BMSZ.Theory.LeviExtension.compact_fibre_measurable, BMSZ.Theory.LeviExtension.compact_fibre_left}
+  \lean{BMSZ.Theory.LeviExtension.compact_fibre_same}
+  \leanok
+  \uses{def:ifibre}
+  The integrand is jointly measurable and $Af$ is measurable. One has
+  $Af(j(a)k)=Af(k)$ for $a\in H$. In particular $Af(u)=Af(v)$ if $uv^{-1}$ lies in
+  the image of $j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the measurable group operations and the parameter integral theorem. Translate
+  the variable by $a$ on the left. Then $j(ah)^{-1}j(a)k=j(h)^{-1}k$. For the last
+  assertion write $u=j(a)v$.
+\end{proof}
+
+\begin{lemma}[A weighted identity for an equivariant lift]
+  \label{thm:ifibre_average}
+  \lean{BMSZ.Theory.LeviExtension.compact_fibre_product, BMSZ.Theory.LeviExtension.compact_fibre_translate, BMSZ.Theory.LeviExtension.compact_fibre_expand}
+  \lean{BMSZ.Theory.LeviExtension.compact_fibre_tonelli, BMSZ.Theory.LeviExtension.compact_fibre_weighted, BMSZ.Theory.LeviExtension.compact_fibre_integral}
+  \leanok
+  \uses{thm:ifibre_meas}
+  Let $T:K\to K$ and $w:K\to[0,\infty]$ be measurable with $T(j(h)k)=j(h)T(k)$ and
+  $w(j(h)k)=w(k)$. Then $\int_K w(k)Af(T(k))\,d\mu(k)=\int_K w(k)f(T(k))\,d\mu(k)$.
+  In particular $Af$ and $f$ have equal integrals.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The weighted integrand on $K\times H$ is measurable. Take the constant weight at
+  each $k$ inside the average and exchange the two integrations by Tonelli. For each
+  fixed $h$ use left translation by $j(h)^{-1}$ and the two hypotheses. The inner
+  integral is independent of $h$ and $\nu$ has mass one. Use $T$ equal to the
+  identity and $w=1$ for the last assertion.
+\end{proof}
+
+\begin{theorem}[The same measure for a second lift]
+  \label{thm:ifibre_push}
+  \lean{BMSZ.Theory.LeviExtension.compact_weighted_change, BMSZ.Theory.LeviExtension.compact_fibre_transfer, BMSZ.Theory.LeviExtension.compact_fibre_push}
+  \leanok
+  \uses{thm:ifibre_average,thm:ifibre_meas}
+  Under these hypotheses suppose $B:K\to K$ is measurable, $B_*(w\mu)=\mu$, and
+  $T(k)B(k)^{-1}\in j(H)$ for every $k$. Then $\int_K w(k)f(T(k))\,d\mu(k)=\int_K
+  f\,d\mu$ for all such $f$ and $T_*(w\mu)=\mu$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The pushforward with density integrates a test by composing it with the map and
+  multiplying by the density. Replace $f$ on the left by $Af$ using the weighted
+  identity. Constancy gives $Af(T(k))=Af(B(k))$, so the pushforward for $B$ gives
+  the integral of $Af$, which equals the integral of $f$. These tests determine the
+  measure.
+\end{proof}

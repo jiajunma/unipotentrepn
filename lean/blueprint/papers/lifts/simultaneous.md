@@ -68,3 +68,7 @@ yield the two inequalities of the [fixed-image criterion](fixed-image.md)
 by the isometry of $j$. The construction of the simultaneous
 pair, the weights with the required concentration and the small
 translation neighbourhood remain separate inputs here.
+
+The [minimum in the orbit hull](orbit-minimum.md) gives the joint
+approximation under linear evaluation. A [finite cover](concentrated-power.md)
+gives the mass and tail bounds for high powers of a strict peak.

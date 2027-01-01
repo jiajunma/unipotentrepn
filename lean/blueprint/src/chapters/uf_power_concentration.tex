@@ -1,0 +1,70 @@
+\chapter{Concentration of high powers on the compact group}
+\label{chap:uf_power_concentration}
+
+Let $K$ be a compact topological group. Use a continuous function $b:K\to [0,1]$
+with $b(1)=1$ and $b(k)<1$ for $k\ne1$. The estimates use scalar observations of a
+common point of a closed real convex hull.
+
+\begin{lemma}[A finite cover near the peak]
+  \label{thm:upower_cover}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_peak_gap, BMSZ.Theory.Paper.JAMS.compact_peak_open, BMSZ.Theory.Paper.JAMS.compact_peak_cover}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_peak_card}
+  \leanok
+  Given an open neighbourhood $O$ of the identity, there is $0\le a<1$ bounding $b$
+  off $O$. For $r<1$ the open sets $b(h^{-1}k)>r$ cover $K$ as $h$ varies. There is
+  a finite subcover indexed by $D$ of size $N>0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If the compact complement is nonempty take its maximum, which is strictly below
+  one. Otherwise take zero. The translated functions are continuous and one may take
+  $h=k$ to cover $k$. Apply compactness and observe that the subcover contains an
+  index covering one.
+\end{proof}
+
+\begin{lemma}[An exponent and a pointwise lower bound]
+  \label{thm:upower_choice}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_peak_exponent, BMSZ.Theory.Paper.JAMS.compact_peak_choice, BMSZ.Theory.Paper.JAMS.compact_peak_sum}
+  \leanok
+  \uses{thm:upower_cover}
+  Choose $a<r<1$ and such a cover. There is $m>0$ integral with $8Na^m\le r^m$. For
+  each $k$, $r^m\le\sum_{h\in D} b(h^{-1}k)^m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The powers of $a/r$ tend to zero since $0\le a/r<1$. Choose $m>0$ giving the
+  required inequality after multiplication by $r^m$. One of the nonnegative summands
+  is at least $r^m$ by the covering condition.
+\end{proof}
+
+\begin{lemma}[Observations on the closed convex hull]
+  \label{thm:upower_total}
+  \lean{BMSZ.Theory.Paper.JAMS.closed_hull_lower, BMSZ.Theory.Paper.JAMS.closed_hull_upper, BMSZ.Theory.Paper.JAMS.compact_peak_total}
+  \leanok
+  \uses{thm:upower_choice}
+  Let $z$ be in the closed real convex hull of $x_k$. A lower or upper bound on a
+  continuous real linear functional at all $x_k$ holds at $z$. Suppose $F_h$ are
+  such functionals with $F_h(x_k)=b(h^{-1}k)^m$ and $F_h(z)=c$ for $h\in D$. Then
+  $r^m\le Nc$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The appropriate closed half space is convex and contains the generating set. Use
+  the lower bound for the finite sum of the $F_h$ and evaluate at $z$.
+\end{proof}
+
+\begin{theorem}[The mass and the tail]
+  \label{thm:upower_mass}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_peak_mass, BMSZ.Theory.Paper.JAMS.compact_peak_mass_le_one, BMSZ.Theory.Paper.JAMS.compact_peak_tail}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_peak_concentration}
+  \leanok
+  \uses{thm:upower_choice,thm:upower_total}
+  For the preceding choices and observations $0<c\le 1$, $0\le a^m$ and $8a^m\le c$.
+  Off $O$ the weight $b(k)^m$ is at most $a^m$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Combine $8Na^m\le r^m\le Nc$ with $N>0$ and $r>0$. Apply the upper bound one to a
+  single observation in the nonempty cover. Monotonicity of powers of nonnegative
+  numbers proves the tail bound, including $a=0$.
+\end{proof}
