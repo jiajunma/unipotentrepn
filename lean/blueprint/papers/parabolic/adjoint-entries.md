@@ -71,3 +71,5 @@ their derivatives, the nilpotent basis and determinant comparison,
 the compact and inducing derivatives and the continuity required
 by the factored derivative. This calculation alone proves no
 associated-cycle identity.
+
+The [actual inverse curve](inverse-jet.md) has the required derivative from the forward derivative alone.

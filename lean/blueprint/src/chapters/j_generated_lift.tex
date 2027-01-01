@@ -1,0 +1,127 @@
+\chapter{The group algebra column on the generated constituent}
+\label{chap:j_generated_lift}
+
+Let $H,G$ be finite groups with a homomorphism $\varphi:H\to G$. Use a bijection
+$e:C\times H\to G$ satisfying $e(c,h)=d_c\varphi(h)$ with $d_c=e(c,1)$. Let $A,S,P$
+act on complex spaces $U,Z,V$ respectively, the first for $H$ and the others for
+$G$. Write $r=\dim U$, $m=\dim Z$ and $\mathcal L$ for the normalized matrix lift.
+
+\begin{definition}[Translate and add]
+  \label{def:jga_assemble}
+  \lean{BMSZ.Counting.JInduction.cosetAssemble}
+  \leanok
+  For $X_c\in\mathbf C[H]$ define $D(X)=\sum_c[d_c]\varphi_*(X_c)$, with $\varphi_*$
+  the induced algebra map. For $B_c\in\operatorname{End}(U)$ put $D_A(B)=D((\mathcal
+  L_A(B_c))_c)$.
+\end{definition}
+
+\begin{lemma}[Coefficients in the coset coordinates]
+  \label{thm:jga_expand}
+  \lean{BMSZ.Counting.JInduction.coset_push_single, BMSZ.Counting.JInduction.coset_push_translate, BMSZ.Counting.JInduction.coset_lift_action}
+  \lean{BMSZ.Counting.JInduction.cosetAssemble_expand, BMSZ.Counting.JInduction.coset_group_sum}
+  \leanok
+  \uses{def:jga_assemble}
+  The element $D_A(B)$ is the sum over $c,h$ of
+  $(r/|H|)\operatorname{tr}_U(A(h^{-1})B_c)[e(c,h)]$. Under $P$ each pushed subgroup
+  lift acts through $P\circ\varphi$. A sum of a function of $e(c,h)$ can be
+  reindexed by $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map sends $[h]$ to $[\varphi(h)]$. Multiplication by $[d_c]$ gives $[e(c,h)]$.
+  Distribute the two sums. The two actions agree on each singleton, and the
+  bijection gives the change of index.
+\end{proof}
+
+\begin{lemma}[Normalization]
+  \label{thm:jga_normal}
+  \lean{BMSZ.Counting.JInduction.coset_group_cardinality, BMSZ.Counting.JInduction.coset_normalization_product, BMSZ.Counting.JInduction.coset_group_normalization}
+  \leanok
+  For $r>0$ set $w=m/(|C|r)$. Then $(r/|H|)w=m/|G|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bijection gives $|G|=|C||H|$. All three denominators $|C|,|H|,r$ are nonzero,
+  so cancellation is valid even for $m=0$.
+\end{proof}
+
+\begin{lemma}[A section coefficient]
+  \label{thm:jga_terms}
+  \lean{BMSZ.Counting.JInduction.coset_inverse_action, BMSZ.Counting.JInduction.coset_retracted_action, BMSZ.Counting.JInduction.coset_restricted_term}
+  \lean{BMSZ.Counting.JInduction.coset_assembled_coefficient, BMSZ.Counting.JInduction.coset_rectangular_trace, BMSZ.Counting.JInduction.intrinsic_matrix_coefficient}
+  \lean{BMSZ.Counting.JInduction.coset_match_coefficient}
+  \leanok
+  \uses{thm:jga_expand,thm:jga_normal}
+  Take an $H$-map $b:Z\to U$ and any $T:U\to Z$. For $B_c=w b S(d_c^{-1})T$ the
+  scalar at $g=e(c,h)$ is $(m/|G|)\operatorname{tr}_U(bS(g^{-1})T)$, the coefficient
+  of $\mathcal L_S(Tb)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Inverting $d_c\varphi(h)$ puts the subgroup factor first. Move $A(h^{-1})$ through
+  $b$, then extract $w$ from the trace. Apply the normalization formula and cycle
+  the two rectangular maps $S(g^{-1})T$ and $b$.
+\end{proof}
+
+\begin{theorem}[Independence of representatives]
+  \label{thm:jga_intrinsic}
+  \lean{BMSZ.Counting.JInduction.matrix_lift_recover, BMSZ.Counting.JInduction.assembled_matrix_lift, BMSZ.Counting.JInduction.assembled_matrix_change}
+  \leanok
+  \uses{thm:jga_terms}
+  For this family, $D_A(B)=\mathcal L_S(Tb)$ in the group algebra. Changing the
+  representatives or the indexing set leaves the answer unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the assembly, replace each coefficient by the intrinsic one and sum along
+  $e$. This recovers the sum defining the ambient lift. The same expression works
+  for every coordinate system.
+\end{proof}
+
+\begin{lemma}[Action of a family at multiplicity one]
+  \label{thm:jga_family}
+  \lean{BMSZ.Counting.JInduction.matrix_post_apply, BMSZ.Counting.JInduction.coset_subgroup_action, BMSZ.Counting.JInduction.coset_translated_action}
+  \lean{BMSZ.Counting.JInduction.coset_family_action}
+  \leanok
+  \uses{thm:jga_expand}
+  Let $A$ be simple, $f:U\to V$ a nonzero $H$-map of multiplicity one and $q$ an
+  equivariant retraction. Suppose $f=ia$ for $i:Z\to V$ a $G$-map and $a:U\to Z$ an
+  $H$-map. Then $P(D_A(B))v=i\sum_c S(d_c)a B_c qv$ for any family.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each pushed matrix acts as $fB_cq$ by multiplicity one. Substitute $f=ia$ and
+  commute $i$ with the translating action of $d_c$. Sum the identities on $v$.
+\end{proof}
+
+\begin{lemma}[Action on the entire target]
+  \label{thm:jga_action}
+  \lean{BMSZ.Counting.JInduction.assembled_column_action, BMSZ.Counting.JInduction.intrinsic_column_action, BMSZ.Counting.JInduction.intrinsic_column_on_occurrence}
+  \leanok
+  \uses{thm:jga_family,thm:jga_intrinsic}
+  For $S$ simple take $b=qi$ and the normalized section of $T$. Both the assembled
+  and intrinsic lifts act as $iTq$. On $f(u)$ they give $iT(u)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The map $b$ retracts $a$, since $ia=f$ and $qf=1$. The domain has positive
+  dimension. The block right inverse therefore evaluates the normalized family to
+  $T$. Apply the preceding identities and then use $qf=1$.
+\end{proof}
+
+\begin{theorem}[The actual generated column]
+  \label{thm:jga_generated}
+  \lean{BMSZ.Counting.JInduction.generated_matrix_inclusion, BMSZ.Counting.JInduction.generated_matrix_lift}
+  \leanok
+  \uses{thm:jga_action,thm:jga_terms}
+  In finite dimension take $Z$ to be the span of all translates of $f(U)$. There are
+  an actual inclusion $i$ and an equivariant retraction $q$ for $f$ for which the
+  assembly identity, coefficient formula and ambient action above hold
+  simultaneously for every $T:U\to Z$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the inclusion of the generated subrepresentation. Its defining property gives
+  $a$ with $ia=f$. Multiplicity one gives simplicity of the span. Split $f$ by the
+  finite group theorem and apply the preceding formulas with these fixed choices.
+\end{proof}

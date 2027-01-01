@@ -95,3 +95,5 @@ In particular the right input action on matrices uses $x^{-1}$ if
 written as a left action of the second group. Each calculation applies
 to the whole finite group. Identifying the paper's geometric copy
 and converting between Verma and basal coordinates remain separate.
+
+The [generated column](generated-lift.md) assembles these subgroup elements and gives intrinsic coefficients and the action on the ambient representation.

@@ -68,3 +68,5 @@ implies $\|v\|\le (A b^a)R^N p_H(v)$ with the same exponent.
 The inequalities include $a=0$, $v=0$ and the trivial subgroup.
 The initial radius estimate, the simultaneous approximants and the
 particular unitary action remain inputs to the application.
+
+For the [defining height of (UF1)](matrix-height.md), compact invariance on the full group follows from unitarity in the specified matrix coordinates.

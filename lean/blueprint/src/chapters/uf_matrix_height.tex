@@ -1,0 +1,92 @@
+\chapter{The defining height and compact translations}
+\label{chap:uf_matrix_height}
+
+Fix a homomorphism $R:G\to\operatorname{Mat}_{n}(\mathbf C)$ into the multiplicative
+monoid in orthonormal coordinates. The matrix homomorphism may factor through the
+covering map. The unitary action remains on the full group.
+
+\begin{definition}[The height in (UF1)]
+  \label{def:ufhs_height}
+  \lean{BMSZ.Theory.Paper.JAMS.hsMatrixSquare, BMSZ.Theory.Paper.JAMS.definingMatrixHeight}
+  \leanok
+  Put $s(X)=\|X\|_{\mathrm{HS}}^2$ and $H(g)=1+s(R(g))+s(R(g^{-1}))$.
+\end{definition}
+
+\begin{lemma}[Size, inversion and continuity]
+  \label{thm:ufhs_size}
+  \lean{BMSZ.Theory.Paper.JAMS.hsMatrixSquare_nonneg, BMSZ.Theory.Paper.JAMS.hsMatrixSquare_trace, BMSZ.Theory.Paper.JAMS.hsMatrixSquare_identity}
+  \lean{BMSZ.Theory.Paper.JAMS.definingMatrixHeight_one_le, BMSZ.Theory.Paper.JAMS.definingMatrixHeight_one, BMSZ.Theory.Paper.JAMS.definingMatrixHeight_inv}
+  \lean{BMSZ.Theory.Paper.JAMS.definingMatrixHeight_continuous}
+  \leanok
+  \uses{def:ufhs_height}
+  We have $s(X)\ge0$, $s(X)=\operatorname{tr}(XX^*)$ and $s(1)=n$. Thus $H\ge1$,
+  $H(1)=1+2n$ and $H(g^{-1})=H(g)$. For a continuous $R$ on a topological group the
+  height is continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sum of the squared absolute entries is the trace of $XX^*$. Evaluate at one.
+  Inversion exchanges the two terms. Continuity follows from the norm, inversion and
+  addition.
+\end{proof}
+
+\begin{lemma}[The height of a product]
+  \label{thm:ufhs_product}
+  \lean{BMSZ.Theory.Paper.JAMS.hsMatrixSquare_mul_le, BMSZ.Theory.Paper.JAMS.defining_height_arithmetic, BMSZ.Theory.Paper.JAMS.definingMatrixHeight_mul_le}
+  \leanok
+  \uses{thm:ufhs_size}
+  We have $s(XY)\le s(X)s(Y)$ and $H(gh)\le H(g)H(h)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Square the Hilbert--Schmidt norm product estimate. Apply it to the product and the
+  reversed inverse product. For the four nonnegative squares $a,b,c,d$ of
+  $g,g^{-1},h,h^{-1}$, expanding $(1+a+b)(1+c+d)$ leaves $a+b+c+d+ad+bc$ beyond
+  $1+ac+db$.
+\end{proof}
+
+\begin{lemma}[Unitary multiplication on either side]
+  \label{thm:ufhs_unitary}
+  \lean{BMSZ.Theory.Paper.JAMS.hsMatrixSquare_right, BMSZ.Theory.Paper.JAMS.hsMatrixSquare_trace_flip, BMSZ.Theory.Paper.JAMS.hsMatrixSquare_left}
+  \lean{BMSZ.Theory.Paper.JAMS.defining_matrix_inverse, BMSZ.Theory.Paper.JAMS.defining_compact_adjoint, BMSZ.Theory.Paper.JAMS.defining_compact_left_inverse}
+  \leanok
+  \uses{thm:ufhs_size}
+  If $DD^*=1$ then $s(XD)=s(X)$, and if $D^*D=1$ then $s(DX)=s(X)$. For $D=R(i(k))$
+  with a homomorphism $i:K\to G$, the first identity $DD^*=1$ implies
+  $D^*=R(i(k)^{-1})$ and $D^*D=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the first trace as $\operatorname{tr}(XDD^*X^*)$. For left multiplication
+  use $s(X)=\operatorname{tr}(X^*X)$ by cyclicity. Finally $R(g^{-1})R(g)=1$, and a
+  left and a right inverse must coincide.
+\end{proof}
+
+\begin{lemma}[Bi-invariance on the compact image]
+  \label{thm:ufhs_invariant}
+  \lean{BMSZ.Theory.Paper.JAMS.definingMatrixHeight_right, BMSZ.Theory.Paper.JAMS.definingMatrixHeight_left}
+  \leanok
+  \uses{thm:ufhs_unitary}
+  If $R(i(k))R(i(k))^*=1$ for every $k$, then $H(g i(k))=H(g)=H(i(k)g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The direct square is unchanged by right multiplication. The inverse square has
+  left factor $R(i(k^{-1}))$, so is also unchanged. Inversion symmetry gives the
+  other side.
+\end{proof}
+
+\begin{theorem}[The test for this height]
+  \label{thm:ufhs_test}
+  \lean{BMSZ.Theory.Paper.JAMS.compactTestNorm_defining_right}
+  \leanok
+  \uses{thm:ufhs_invariant,thm:ufhs_size}
+  Let $U$ be the specified unitary action, $P$ a contractive complex linear operator
+  and $a\ge0$. Under the compact matrix condition the supremum of $H(g)^{-a}\|P
+  U(g)v\|$ does not change on replacing $v$ by $U(i(k))v$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the right translation theorem for the weighted compact test, using $H\ge1$
+  and right invariance. This uses no normalization of $H$ at one.
+\end{proof}

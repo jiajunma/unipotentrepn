@@ -1,0 +1,101 @@
+\chapter{The inverse of the projected parabolic curve}
+\label{chap:induced_inverse_curve}
+
+Let $F,J$ be curves of complex square matrices with a finite index set. Suppose
+$F(0)=1$ and each entry of $F$ has derivative $U_{ij}$ in the real parameter at
+zero. The second factor need only be a right inverse at zero and locally on a
+punctured neighbourhood.
+
+\begin{definition}[The real difference quotient]
+  \label{def:iiv_difference}
+  \lean{BMSZ.Theory.LeviExtension.factorDifference}
+  \leanok
+  Write $D_F(t)=t^{-1}(F(t)-F(0))$, using real scalar multiplication.
+\end{definition}
+
+\begin{lemma}[The matrix derivative criterion]
+  \label{thm:iiv_entry}
+  \lean{BMSZ.Theory.LeviExtension.factor_entry_limit, BMSZ.Theory.LeviExtension.factor_limit_entry, BMSZ.Theory.LeviExtension.factor_forward_continuous}
+  \lean{BMSZ.Theory.LeviExtension.factor_derivative_criterion, BMSZ.Theory.LeviExtension.factor_difference_limit}
+  \leanok
+  \uses{def:iiv_difference}
+  Matrix convergence is equivalent to convergence at every entry. The curve $F$ is
+  continuous at zero. The given entry derivatives imply $D_F(t)\to U$ as $t\to0$
+  with $t\ne0$. Conversely, at each entry convergence of this difference quotient to
+  the specified value implies the derivative claim.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The topology is the product topology twice. Apply the scalar difference quotient
+  criterion with base point zero at each entry. Take the resulting limits together.
+  Continuity follows entry by entry from differentiability.
+\end{proof}
+
+\begin{lemma}[Continuity of the second factor]
+  \label{thm:iiv_right}
+  \lean{BMSZ.Theory.LeviExtension.factor_inverse_at_zero, BMSZ.Theory.LeviExtension.factor_inverse_continuous_one, BMSZ.Theory.LeviExtension.factor_inverse_limit}
+  \lean{BMSZ.Theory.LeviExtension.factor_right_limit}
+  \leanok
+  \uses{thm:iiv_entry}
+  Inversion is continuous at the identity. Given the local product identity
+  $F(t)J(t)=1$, the inverse of $F$ and $J$ both tend to one at zero. The product
+  identity at zero gives $J(0)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The adjugate formula gives continuity because inversion in the complex field is
+  continuous at the determinant one. Compose with the forward limit. Wherever the
+  product identity holds, the right inverse equals the matrix inverse. At zero
+  substitute $F(0)=1$.
+\end{proof}
+
+\begin{theorem}[The inverse derivative from a local identity]
+  \label{thm:iiv_local}
+  \lean{BMSZ.Theory.LeviExtension.factor_inverse_sub, BMSZ.Theory.LeviExtension.factor_inverse_difference, BMSZ.Theory.LeviExtension.factor_inverse_difference_limit}
+  \lean{BMSZ.Theory.LeviExtension.factor_inverse_derivative}
+  \leanok
+  \uses{thm:iiv_right,thm:iiv_entry}
+  On the punctured neighbourhood $D_J(t)=-D_F(t)J(t)$. The entries of $J$ have
+  derivative $-U$ at zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The identity $AB=1$ yields $B-1=-(A-1)B$ by expanding the right hand side. Apply
+  this to $F(t),J(t)$ and multiply by $t^{-1}$. The product tends to $-U$ by
+  continuity of finite matrix multiplication. Apply the entry criterion.
+\end{proof}
+
+\begin{lemma}[The pointwise matrix inverse]
+  \label{thm:iiv_actual}
+  \lean{BMSZ.Theory.LeviExtension.factor_det_limit, BMSZ.Theory.LeviExtension.factor_inverse_eventual, BMSZ.Theory.LeviExtension.factor_actual_inverse_derivative}
+  \leanok
+  \uses{thm:iiv_local}
+  The determinant of $F$ tends to one. Thus $F(t)F(t)^{-1}=1$ near zero and the
+  entries of the inverse have derivative $-U$ without any global invertibility
+  requirement.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The determinant is continuous, so it is nonzero on a neighbourhood. There the
+  matrix inverse gives a right inverse, also at zero. Apply the local formula.
+\end{proof}
+
+\begin{theorem}[The determinant multiplier and the derivative of a section]
+  \label{thm:iiv_section}
+  \lean{BMSZ.Theory.LeviExtension.section_jet_adjoint_frame_inverse, BMSZ.Theory.LeviExtension.invertedValue_adjoint_frame_inverse}
+  \leanok
+  \uses{thm:iiv_actual}
+  Use the factored section and its given compact and inducing derivatives. Assume
+  the modulus is locally the absolute determinant of the adjoint curve of $F$ in a
+  real orthonormal frame $N$, the original tangent $B$ differs from $U$ by a skew-
+  Hermitian matrix and the required action is continuous. The multiplier jet is
+  $\operatorname{Re}\operatorname{tr}(B D_N)$. The inverted section has the compact
+  derivative, the inducing term and half this scalar times its initial value, with
+  both signs positive in the inverted convention.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the actual inverse for the second curve. Its value at zero is one and the
+  inverse derivative has just been proved. The real frame formula now applies to the
+  multiplier and the full factored derivative.
+\end{proof}
