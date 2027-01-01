@@ -142,6 +142,19 @@ NORM_EXPANSION = (
      "when using change. After simplifying the real part and unit norms, collect "
      "the two scalar terms by ring or linarith."),
 )
+GROUP_INVERSE = (
+    ("group_inverse", "With the Matrix namespace open, qualify _root_.mul_inv_rev for "
+     "inversion of a product of group elements. In R ((g * h)⁻¹) the inverse is in "
+     "the group. Matrix.mul_inv_rev is the separate square-matrix identity."),
+)
+
+PRODUCT_SUM = (
+    ("product_sum", "Instantiate Fintype.sum_prod_type with the function on pairs. "
+     "To reindex using e : C × H ≃ G, start with e.sum_comp w and expand the sum "
+     "on the product by Fintype.sum_prod_type. Avoid a backward rewrite with an "
+     "unspecified function on pairs."),
+)
+
 POSITIVE_DIVISION = (
     ("positive_division", "For real quotients with hb : 0 < b and hd : 0 < d, "
      "div_le_div_iff₀ hb hd rewrites a / b ≤ c / d to a * d ≤ c * b. "
@@ -224,6 +237,11 @@ def guided(request, sensitive):
                 any(k in text for k in ("MeasurableMul₂", "OrbitModel", "orbit_slice_decomposition",
                                        "SecondCountableTopology"))):
             rules = SUBGROUP_MEASURE + rules
+        if ("open Matrix" in text and "mul_inv_rev" in text
+                and module.startswith(("CombUnipotent.Unitary.UF", "CombUnipotent.LeviExtension."))):
+            rules = GROUP_INVERSE + rules
+        if module.startswith("CombUnipotent.JInduction.") and "Fintype.sum_prod_type" in text:
+            rules = PRODUCT_SUM + rules
         if module.startswith("CombUnipotent.Unitary.UF"):
             if "fun " in text and ("unitaryMatrixAction" in text or "matrixTest" in text):
                 rules = APPLIED_FUNCTION + rules

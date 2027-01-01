@@ -18,6 +18,22 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_ambiguous_group_inverse_and_product_reindexing(self):
+        for module, text, key, hint in (
+            ("Unitary.UFHSLeft", "open Matrix\\nUse mul_inv_rev on g * h.",
+             "group_inverse", "_root_.mul_inv_rev"),
+            ("JInduction.JAssembleReindex", "Use Fintype.sum_prod_type to reindex.",
+             "product_sum", "e.sum_comp w"),
+        ):
+            req = request(module="CombUnipotent." + module, prompt=text)
+            got = guided(req, self.filter)
+            self.assertIn(key, got["guidance"])
+            self.assertIn(hint, got["prompt"])
+            self.assertEqual(got["goal"], req["goal"])
+            for extra in (dict(role="statement"), dict(prompt="map_mul"),
+                          dict(module="CombUnipotent.Other")):
+                self.assertNotIn(key, guided(dict(req, **extra), self.filter)["guidance"])
+
     def test_pullback_guidance_is_limited_to_affected_proofs(self):
         for text in ("(S.comp φ).IntertwiningMap A", "(S.comp φ).dual"):
             req = request(module="CombUnipotent.JInduction.JTensor", prompt=text)
