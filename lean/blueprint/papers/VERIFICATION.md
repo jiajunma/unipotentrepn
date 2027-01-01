@@ -2461,6 +2461,40 @@ the hypotheses of the individual declarations.
 | K861A | ca57239dac | 30 | 30 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942882, record check 4942917. |
 | K861B | ca57239dac | 13 | 13 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942885, record check 4942917. |
 | K861C | ca57239dac | 9 | 9 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942883, record check 4942917. |
+| K862A | 24bd614e86 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943018, record check 4943063. |
+| K862B | 24bd614e86 | 12 | 12 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943021, record check 4943063. |
+| K862C | 24bd614e86 | 21 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4943020, record check 4943063. |
+
+K862A, K862B and K862C cover the [matrix span](joseph/matrix-image.md)
+for [#868](https://github.com/jiajunma/unipotentrepn/issues/868),
+the [trace term](parabolic/modulus-trace.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+the [simultaneous approximation](lifts/simultaneous.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809) at
+`24bd614e8688f371ddb2081265a8f47fc1af4ca7`. Job 4942906 passed strict coverage, the library build,
+the audit of 164,737 declarations in 17,741 modules, Reader with 66,799
+distinct names in 768 chapters and the downstream test. All 48
+declarations passed fresh replay with only the allowed axioms.
+Job 4943060 compared the frozen inputs. Job 4943063 generated the
+reviewed records. These checks use type hashes without separate
+statement specifications.
+
+Controller 4942776 finished 294 nodes. Job 4942873 checked the 247
+predecessors and exported 47 new modules. Job 4942947 matched all 46
+published Kimi proofs to their original bodies. They used 49 proof
+attempts. The 25 ordinary statements took 26 attempts. Codex supplied
+21 key statements and two definitions.
+
+The matrix comparison holds on the generated simple summand with
+the given multiplicity one. Its application to
+the geometric cell requires the type and the two actions. For an
+absolute determinant at the identity the normalizing term is one half
+the trace of the derivative matrix. The group model and the indicated
+derivative and continuity hypotheses are still required. The finite
+image estimate uses a simultaneous convex mean, concentrated weights,
+small translations and evaluations of compact intertwiners for one
+finite type. Constructing the inputs and integrating the positive
+pair remain separate steps toward the application.
 
 K861A, K861B and K861C cover the [generated constituent](joseph/generated.md)
 for [#867](https://github.com/jiajunma/unipotentrepn/issues/867),
