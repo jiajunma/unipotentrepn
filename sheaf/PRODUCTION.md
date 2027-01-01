@@ -210,6 +210,53 @@ request. These last two records both carry the event name `candidate`.
 The full history has 224 distinct calls in 122 Kimi jobs. No receipt or
 attempt count was changed.
 
+## Extending an individual matrix column
+
+Controller 4944882 stopped three proof tasks for [#872](https://github.com/jiajunma/unipotentrepn/issues/872)
+after four deliveries per proof. The review covered the three statements,
+their written arguments, every candidate, compiler output and delivery
+receipt. The table records the failed applications of
+`MonoidAlgebra.induction_on`. The supplied arguments did not determine its
+dependent motive. Its name is `motive`.
+
+| Proof attempt | JRowAlgebra | JRowLeft | JRowExtend |
+|---|---|---|---|
+| 1 | 4944891 missing motive | 4944920 missing motive | 4944942 missing motive |
+| 2 | 4944897 missing motive | 4944929 missing motive | 4944953 invalid `p` |
+| 3 | 4944938 missing motive | 4944946 invalid `P` | 4944963 invalid `P` |
+| 4 | 4944952 missing motive | 4944957 missing motive | 4944966 missing motive |
+
+A local name resolution could not supply the missing argument. Audit
+4945001 archived these twelve proof deliveries together with the
+successful ordinary statement of JRowLeft. All thirteen records remain
+in the attribution history. The pre-resume ledger SHA-256 was
+`184a06eb4509b482658e80f9ab1bf711b288aa22b6ce80492cc8d923499242d8`.
+No retired proof received a fifth delivery.
+
+The revised written proof uses
+`Representation.IntertwiningMap.equivLinearMapAsModule` at the two
+intertwiner applications. The image of the standard basis now computes
+the range directly via `Submodule.map_span`. For the remaining extension
+we proved the simultaneous left and right multiplication equation
+JRowSandwich on pairs of basis vectors, then extended in both variables.
+Specializing one multiplier to the unit gives the product formula.
+The supported-column argument uses the range computation. These changes
+affected five waiting tasks without deliveries. The guidance now explains
+both induction syntax and the explicit motive.
+
+Plan 4945029 retained 58 checked nodes, including all 16 AC and 25
+unitarity nodes. On controller 4945035 the first joint proof (4945067)
+left a composition equality. The second (4945074) passed. The controller
+continued through the section of the desired column without reopening
+the retired tasks.
+
+Across both controllers there were 84 distinct jobs carrying 133 distinct
+Kimi requests. The live module ledger counts 73 proof deliveries and
+47 ordinary statements. The difference is exactly the thirteen archived
+deliveries. Export 4945152 counted 73 jobs with a retained request,
+including two mixed batches with one retired member each.
+
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

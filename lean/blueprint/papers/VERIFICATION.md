@@ -2484,6 +2484,42 @@ the hypotheses of the individual declarations.
 | K867A | e2cc97d255 | 28 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944885, record check 4945017. |
 | K867B | e2cc97d255 | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944892, record check 4945017. |
 | K867C | e2cc97d255 | 20 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944886, record check 4945017. |
+| K868A | 266d8c3940 | 30 | 31 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945252, record check 4945314. |
+| K868B | 266d8c3940 | 16 | 16 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945249, record check 4945314. |
+| K868C | 266d8c3940 | 25 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945250, record check 4945314. |
+
+K868A through K868C cover [support in the individual left spans](joseph/row-ideal.md)
+in [#872](https://github.com/jiajunma/unipotentrepn/issues/872),
+[polar decomposition and Haar measure](parabolic/polar-haar.md) in
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [simultaneous column tests](lifts/coefficient-action.md) in
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4945153 checked the sources of `266d8c394094f3d10f4e32096f226b7fd68c483f` with strict coverage,
+the library build, Audit on 165,347 declarations in 18,175 modules,
+Reader on 67,250 names in 791 chapters and a downstream test.
+All 75 declarations passed fresh kernel replay with only the permitted
+axioms. Jobs 4945301 and 4945314 checked source identity and the records.
+
+SHEAF 4945035 retained all 58 verified nodes of 4944882. The two
+controllers used 84 Kimi jobs with 133 unique requests. Export 4945152
+and audit 4945234 matched 68 proofs in 73 deliveries, 47 ordinary
+statements in 47 deliveries, 21 Codex key statements and seven definitions.
+The [production record](../../../sheaf/PRODUCTION.md) accounts for the
+13 archived requests of JRowAlgebra, JRowLeft and JRowExtend.
+The revised argument uses linear maps of modules, the standard basis and
+the simultaneous formula for two-sided multiplication.
+
+A rank-one action on the full representation gives the individual
+support of each column. Actual basal rows and geometric comparison
+remain open. The polar criterion gives two-sided Haar and inversion
+invariance under the stated hypotheses on the group or covering map.
+The actual decompositions, parabolic measure, section maps, derivatives
+and weak cycle formula still require proof. A single finite matrix test
+now gives simultaneous scalar and vector translates. The specified
+unitary action, nonzero projection, approximation and frequency bounds
+remain separate. The positive pairing in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+is still required for the full frequency statement.
 
 K867A through K867C cover [the assembled column](joseph/generated-lift.md)
 in [#871](https://github.com/jiajunma/unipotentrepn/issues/871),
