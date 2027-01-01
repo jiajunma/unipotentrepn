@@ -43,6 +43,8 @@ cell of each irreducible right type and its full multiplicity.
 preorder by reverse inclusion. Under signed transport the
 [ascent collections](joseph/descents.md) correspond by taking
 complementary preimages.
+The [coset coordinates](joseph/coset-basis.md) give the integral
+right action on every copy in the ambient regular model.
 The [comparison with projectives](joseph/lefschetz.md)
 and the application to the integral Weyl group in C-3.21 remain open.
 
@@ -53,6 +55,10 @@ membership at the augmentation ideal for the full compact action.
 When the compact image commutes on each member, the
 [character lines](ac/good-pairs.md) classify the sector quotient.
 Identifying the paper ideal and proving unitarity are separate steps.
+
+For A-9.5, [inversion on actual sections](ac/compact-inverse.md)
+gives a faithful compact restriction in the left translation
+convention. The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.
 

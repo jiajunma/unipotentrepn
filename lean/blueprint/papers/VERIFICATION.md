@@ -2448,6 +2448,34 @@ the hypotheses of the individual declarations.
 | K855B | 4f65fc10d2 | 32 | 32 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940756, record check 4940853. |
 | K856A | 4f4c5a5fd8 | 34 | 35 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940937, record check 4941374. |
 | K856B | 4f4c5a5fd8 | 20 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940938, record check 4941374. |
+| K857A | 78457b51e1 | 20 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4941670, record check 4941940. |
+| K857B | 78457b51e1 | 16 | 17 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4941690, record check 4941940. |
+
+K857A and K857B cover [coset coordinates](joseph/coset-basis.md)
+and [inversion on sections](ac/compact-inverse.md) at
+`78457b51e17f1e6091141af3622e3c5a93619f0e` for [#865](https://github.com/jiajunma/unipotentrepn/issues/865)
+and [#689](https://github.com/jiajunma/unipotentrepn/issues/689).
+Job 4940924 passed the root build, strict coverage, audit of
+164,422 declarations in 17,483 modules, Reader with 66,532 distinct
+names in 754 chapters and the downstream test. Job 4941887
+compared the frozen inputs with the integrated sources.
+All 41 targets passed fresh replay with only the permitted
+axioms. No separate statement specifications were supplied.
+
+SHEAF 4940735 finished the two independent groups before stopping
+on a division lemma in the projection test. Job 4940843 audited
+this closed set of dependencies and the corresponding Kimi receipts.
+Job 4941562 matched all 34 original Kimi proofs and 20 ordinary
+statements. The ledger contains 39 proof and 21 statement attempts.
+Codex supplied 14 key statements and seven definitions.
+
+For Counting, arbitrary coset coordinates give the translated
+basis and all the right blocks. Left and product reachability,
+principal spans and the coherent comparison remain separate.
+For A-9.5, inversion on the given normalized sections gives
+the left convention, a faithful restriction, the overlap law
+and the comparison of compact orbit spans. Surjectivity, the
+differentiated action and the full cycle formula remain open.
 
 K856A and K856B cover [principal spans](joseph/principal.md)
 and [complementary ascent collections](joseph/descents.md) at
