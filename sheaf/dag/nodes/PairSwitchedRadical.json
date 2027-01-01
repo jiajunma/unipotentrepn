@@ -1,0 +1,60 @@
+{
+  "id": "PairSwitchedRadical",
+  "kind": "statement",
+  "source": "Counting v4, p. 63, lean/blueprint/src/chapters/written_induction.tex",
+  "statement": "The switched radical is a system of invariant-density coordinates on N₁/B and the half-moduli differ by the determinant Δ_U in (I5). The degree-two term of log Δ(m(exp X)) on Lie U is positive definite with no lower terms.",
+  "stmt_deps": [
+    "PairParabolicOrder"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACC8m",
+    "PairInducedGerm"
+  ],
+  "bmsz": {
+    "scope": "C-9.4. On the real classical groups in (6.19) and (9.2), their linear and isometry Levi factors and actual compact preimages, take two real flag parabolics with common Levi in a common Cartan decomposition. Use admissible Levi pairs. Class comparisons require finite length of the two actual inductions.",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Put $U=N_1\\cap\\overline N$, $B=N_1\\cap N$, with\n$\\overline N$ the opposite radical. Multiplication\n$U\\times B\\to N_1$ is a polynomial isomorphism.\nIndeed use the weights of the common split centre,\npositive for $P_1$ and sorted according to sign for\n$P$. No such weight is zero for the defining grading\nof $P$ because the Levis agree. At each positive grade\nfor $P_1$ the product in logarithms is the sum of the\ntwo complementary coordinates plus terms already known\nfrom lower grades. This proves the assertion by recursion\nand also gives product Haar density in exponential\ncoordinates. The space $N_1/B$ has invariant density\n$dx$ in the coordinates $x\\in U$. This follows by\nintegrating first on $B$ in the product formula and\nusing the unimodularity of these triangular groups.\nIn particular the vector fields on the quotient from\nleft $N_1$ translation have divergence zero.\nOn $\\mathfrak u=\\operatorname{Lie}U$ put\n$\\Delta_U(l)=|\\det(\\operatorname{Ad}(l)|_{\\mathfrak u})|$.\nThe switched spaces are opposite and dual under the\ntrace pairing, so\n$$\n               \\Delta_{P_1}=\\Delta_P\\,\\Delta_U^2 .          \\tag{I5}\n$$",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "PairInducedGerm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $x=\\exp X$ in $U$, with $x=k(x)m(x)n(x)$\nnear the identity, and set\n$\\phi(X)=\\log\\Delta(m(x))$. Its quadratic term is\npositive definite and the first two terms of degrees\nzero and one vanish. To see this use the unit exterior\nvector $a$ of $\\mathfrak n$, the actual real radical,\nin the exterior power of the adjoint representation.\nUse the compact inner product given by the Cartan\ninvolution, with split gradients self-adjoint. Then\n$\\|\\operatorname{Ad}(x)a\\|=\\Delta(m(x))$ since $N$\nhas determinant one on its Lie algebra. The vector\n$a$ has a single grading weight for $P$ and\n$\\mathfrak u$ lowers this weight strictly. Thus\n$\\phi(X)$ starts with $\\|d\\operatorname{Ad}(X)a\\|^2/2$\nwhere the differential denotes the exterior action.\nVanishing would give $[X,\\mathfrak n]\\subseteq\\mathfrak n$.\nFor nonzero $X$ take the opposite of a nonzero homogeneous\ncomponent by the Cartan involution. Bracketing it with\n$X$ pairs nontrivially against the grading element by\ninvariance and definiteness on opposite components,\nwhile $\\mathfrak n$ pairs to zero. This proves the claim.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "PairInducedGerm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

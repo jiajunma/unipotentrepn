@@ -1,0 +1,77 @@
+{
+  "id": "PairInducedGerm",
+  "kind": "statement",
+  "source": "Counting v4, p. 63, lean/blueprint/src/chapters/written_induction.tex",
+  "statement": "In the common compact picture every projected word is polynomial in the twist parameter. The local covariance law defines the formal germ of each section and Lie differentiation on it is the induced pair action.",
+  "stmt_deps": [
+    "PairParabolicOrder"
+  ],
+  "proof_deps": [
+    "CompactSectionAction",
+    "ACC1",
+    "ACC8m",
+    "PBWFilteredBasis",
+    "CasianF1"
+  ],
+  "bmsz": {
+    "scope": "C-9.4. On the real classical groups in (6.19) and (9.2), their linear and isometry Levi factors and actual compact preimages, take two real flag parabolics with common Levi in a common Cartan decomposition. Use admissible Levi pairs. Class comparisons require finite length of the two actual inductions.",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $P=LN$ and $P_1=LN_1$ be real parabolics with the\nsame Levi and split centre, with the same compact model\n$K$ and $K_L=K\\cap L$. Use a Cartan involution preserving\n$L$ and carrying each radical to its opposite. The\nparabolics here are flag stabilizers in paired frames.\nA compatible positive form can be chosen by declaring\nthe split paired frames orthonormal and using the compact\nmodel on the remaining summand. In the inner linear flags\nuse orthogonal sums of the successive frames. The compact\ntransitivity argument of C1 applies to either flag order.\nUse the full inverse images in the finite covers. The\nunipotent groups have canonical lifts by exponentiating\nstrictly triangular matrices. Put\n$$\n       \\Delta(m)=|\\det(\\operatorname{Ad}(m)|_{\\mathfrak n})|.\n$$",
+      "uses": [
+        "CompactSectionAction",
+        "ACC1",
+        "ACC8m",
+        "PBWFilteredBasis",
+        "CasianF1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the parabolics above, and any admissible Levi pair\n$\\tau$ for which the two normalized induced pairs have\nfinite length. Use $\\Delta=\\Delta_P$ as above and the\nsame twist $\\tau_s=\\tau\\otimes\\Delta^s$ in both\ninductions. This means adding the scalar $s\\,d\\log\\Delta$\non the Lie algebra. It leaves the compact actions unchanged.\nWrite $V$ for their common compact model of finite\nmatrix coefficients on $K$ with right $K_L$ covariance\nthrough $\\tau$. Each isotype is finite dimensional by\nrestriction of that finite compact type to $K_L$ and\nadmissibility. A Lie letter is polynomial of degree at\nmost one in $s$ on this model. Indeed write its translate\nat a compact point in the local product $K L N$ or\n$K L N_1$ and differentiate its compact coordinate and\nthe inverse normalized covariance. Its action on one\nisotype has support in the tensor product with the\nadjoint type, hence a fixed finite list independent of\n$s$. The same finiteness and polynomial assertions follow\nfor every word by composition.",
+      "uses": [
+        "CompactSectionAction",
+        "ACC1",
+        "ACC8m",
+        "PBWFilteredBasis",
+        "CasianF1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We describe precisely the Taylor series used below.\nFor a pair the inverse action of $\\exp Z$ in the Levi,\nnear the identity, means the formal sum of\n$(-d\\tau(Z))^j/j!$. The split scalar and the half\ndeterminant are included separately. Products obey\nthe local group law coefficientwise. For example lift\nthe exponential product to the completed enveloping\nalgebra with positive parameter degrees. Its logarithm\nis primitive since the product is group-like. Primitive\nelements are Lie letters by the PBW filtration and\nadditivity of a primitive polynomial in characteristic\nzero. In a faithful matrix realization of the Lie algebra\nthis gives exactly the Taylor series of the local product\nin exponential coordinates. The cover has the same local\nlaw. Compact directions use the given compact action\nsince the differentials agree on every finite compact\nspan. Thus in the germ along $K$ the rule\n$$\n F_s(kmn)=\\Delta(m)^{-1/2-s}\\tau(m)^{-1}F(k)\n$$\nis unambiguous. Changes of the local $K_L$ section cancel\nby covariance, also for a change by a component. It is\nenough to use coordinates $m$ near the identity and\nthe compact group itself elsewhere. Left differentiation\nof this germ is the germ formed from the induced Lie\naction, since the differentiated covariance is the same\nand the values on $K$ determine it. The corresponding\nrule for $P_1$ keeps $\\Delta^{-s}$ and replaces the\nhalf determinant by $\\Delta_{P_1}^{-1/2}$.",
+      "uses": [
+        "CompactSectionAction",
+        "ACC1",
+        "ACC8m",
+        "PBWFilteredBasis",
+        "CasianF1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

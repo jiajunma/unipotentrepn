@@ -1,0 +1,57 @@
+{
+  "id": "PairGaussianJet",
+  "kind": "statement",
+  "source": "Counting v4, p. 63, lean/blueprint/src/chapters/written_induction.tex",
+  "statement": "With s=h⁻² the rule (I6) has constant term the identity on compact restrictions. At every fixed jet it is a Laurent series with coefficientwise integration by parts and the second normalized covariance, including all compact components.",
+  "stmt_deps": [
+    "PairParabolicOrder"
+  ],
+  "proof_deps": [
+    "PairInducedGerm",
+    "PairSwitchedRadical"
+  ],
+  "bmsz": {
+    "scope": "C-9.4. On the real classical groups in (6.19) and (9.2), their linear and isometry Levi factors and actual compact preimages, take two real flag parabolics with common Levi in a common Cartan decomposition. Use admissible Levi pairs. Class comparisons require finite length of the two actual inductions.",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $h$ be a formal variable, $s=h^{-2}$, and denote\nthe quadratic term by $Q$. Form the map\n$$\n  (A_hF)(k)=\\mathcal I_h\\big(F_s(k\\exp X)\\big).              \\tag{I6}\n$$\nThe functional $\\mathcal I_h$ substitutes $X=hY$ and\nintegrates each coefficient against the normalized\nGaussian with quadratic $Q$. In making this prescription\nremove the factor $\\exp(-Q(Y))$ from the integrand\nfirst. Indeed the scalar $\\exp(-s\\phi(hY))$ contributes\nthat factor times the exponential of a series divisible\nby $h$. Thus each remaining coefficient is polynomial\nin $Y$ with values in a finite vector space, and the\nconstant coefficient in (I6) is $F(k)$. Equivalently\ndiagonalize $Q$ and define the moments recursively by\nintegration by parts, with constant moment one.\nFor jets in additional variables at $k$ take their\ncoefficients before the substitution. Each fixed jet\nhas only finitely many negative powers of $h$, as\neach differentiation introduces at most one extra\nfactor of $s$. On this entire class\n$\\mathcal I_h(\\partial_{X_i} b)=0$ for any integrand\n$b$ including the exponential factor. Indeed after\nscaling this is $h^{-1}$ times the integral of the\nderivative of a polynomial times the Gaussian, coefficient\nby coefficient. This is a formal rule with the same\nnormalizer for all jets. No integral of Levi operators\naway from the identity is required.",
+      "uses": [
+        "PairInducedGerm",
+        "PairSwitchedRadical"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply (I6) to the germ with $k$ replaced by $g$ near\n$K$. It has right infinitesimal $N_1$ invariance.\nIn fact for $v\\in N_1$ near the identity write\n$vx=x'b$ by the product decomposition. The right\n$B$ factor disappears by the original covariance.\nDifferentiating the remaining change of variable on\n$U$ gives a divergence-free field. Its integral vanishes\nby the derivative rule applied to the products with\nthe components of that field. This computation holds\nafter every jet in $g$. For $l\\in L$ use\n$lx=(lxl^{-1})l$. The infinitesimal change in $X$\nis linear with divergence $d\\log\\Delta_U$. Its derivative\ntherefore contributes $-d\\log\\Delta_U$ by the same\nrule. Adding the original inverse covariance gives the\nnew inverse covariance by (I5). For $l\\in K_L$ the\nlinear change preserves $Q$ and density, and the same\nargument with the actual group action gives covariance\non every component. This includes the deck kernel.\nThus the transformed germ is determined by its\nrestriction to $K$ with precisely the $P_1$ law.",
+      "uses": [
+        "PairInducedGerm",
+        "PairSwitchedRadical"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

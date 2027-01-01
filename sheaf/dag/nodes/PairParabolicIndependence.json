@@ -1,0 +1,51 @@
+{
+  "id": "PairParabolicIndependence",
+  "kind": "statement",
+  "source": "Counting v4, p. 63, lean/blueprint/src/chapters/written_induction.tex",
+  "statement": "The two normalized inductions have the same finite projected traces and the same class at the original Levi pair. This applies to singular parameters and all prescribed covering sectors.",
+  "stmt_deps": [
+    "PairParabolicOrder"
+  ],
+  "proof_deps": [
+    "PairGaussianJet",
+    "PairInducedGerm",
+    "PairWindowTrace"
+  ],
+  "bmsz": {
+    "scope": "C-9.4. On the real classical groups in (6.19) and (9.2), their linear and isometry Levi factors and actual compact preimages, take two real flag parabolics with common Levi in a common Cartan decomposition. Use admissible Levi pairs. Class comparisons require finite length of the two actual inductions.",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "This determinant identity does not yet compare the\ntwo traces. In fact $g\\mapsto f(gmg^{-1})$ need not\ndescend to $G/L$ at a fixed $m$. Replacing $g$ by\n$gl$ conjugates $m$ by $l$, and the scalar trace\ncut down by $e_L$ need not be invariant under that\nconjugation. Thus integrating on the quotient at this\npoint would leave a gap in the change of parabolic\nused in (9.4). We give a different proof of the full\nclass equality, including when the input is specified\nonly as a pair.\n\nThe operation commutes with left compact translations\nand left Lie differentiation, the latter by the jet\nrule. Its coefficients on a finite compact type are\nagain in that type in $V$, by compact covariance and\nthe finite left translates. Consequently (I6) is a\nformal intertwiner on each finite compact window with\nconstant term the identity. It commutes with all compact\nprojections and is invertible on each window over\n$\\mathbb C((h))$ by inversion of a finite matrix.\nFor a fixed word one may include the finitely many\nintermediate compact types before restricting to the\ninitial window. Hence the two projected traces (I1)\nagree at $s=h^{-2}$. They are polynomials in $s$, and\nthat substitution is injective, so they agree at $s=0$.\nApply (I1) on the list of actual simple factors of\nboth inductions. This proves equality of the classes\nwith no assumption of irreducibility or regularity.\nIf $U$ is trivial the functional is evaluation and\nthe proof includes the empty radical.",
+      "uses": [
+        "PairGaussianJet",
+        "PairInducedGerm",
+        "PairWindowTrace"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
