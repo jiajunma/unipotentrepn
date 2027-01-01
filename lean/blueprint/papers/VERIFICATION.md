@@ -2452,6 +2452,38 @@ the hypotheses of the individual declarations.
 | K857B | 78457b51e1 | 16 | 17 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4941690, record check 4941940. |
 | K858A | 4e5bd77994 | 23 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942065, record check 4942286. |
 | K858B | 4e5bd77994 | 25 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942077, record check 4942286. |
+| K859A | 5f2dd67ec5 | 18 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942356, record check 4942435. |
+| K859B | 5f2dd67ec5 | 21 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942358, record check 4942435. |
+| K859C | 5f2dd67ec5 | 24 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942355, record check 4942435. |
+
+K859A, K859B and K859C cover [ambient right types](joseph/coset-types.md),
+[the operator law](parabolic/evaluation-law.md) and
+[the dyadic alternative](lifts/dyadic-test.md) at
+`5f2dd67ec57651574a5f38260863e707f2d1db0e` for [#866](https://github.com/jiajunma/unipotentrepn/issues/866),
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4941942 passed the root build, strict coverage, the audit of 164,573
+declarations in 17,594 modules, Reader with 66,649 distinct names in
+759 chapters and the downstream test. Job 4942422 compared the frozen
+inputs with the integrated sources. All 67 targets passed fresh replay
+with only the permitted axioms. The replay checks type hashes without
+separate statement specifications.
+
+Controller 4941440 preserved the preceding 84 nodes from 4940735 and
+4940915. Job 4941866 checked all 147 nodes and compared the parent
+sources. Job 4942363 matched all 60 original Kimi proofs and 37 ordinary
+statements. The ledger retains 64 proof and 38 statement attempts.
+Codex supplied 23 key statements and seven definitions.
+
+For the coset basis the right character and multiplicities scale by
+the number of copies. The two-witness order and its sign reversal
+transfer along this comparison. Identifying the geometric basis
+remains open. On section values the normalized operators satisfy
+the group law. Extension to the whole source needs surjectivity
+of evaluation or the stated descent hypotheses. The weak cycle
+formula remains open. The dyadic alternative assumes estimates at
+every fixed radius. Excluding the normalized witnesses requires
+further analytic input.
 
 K858A and K858B cover [the projection test](lifts/compact-test.md)
 and [coset paths](joseph/coset-basis.md) at

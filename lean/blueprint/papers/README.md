@@ -47,6 +47,8 @@ The [coset coordinates](joseph/coset-basis.md) give the integral
 right action on every copy in the ambient regular model.
 The left and product paths lift between any prescribed copies,
 so the ambient double cell contains all copies of its integral cell.
+The [right multiplicity comparison](joseph/coset-types.md) transfers
+the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
 and the application to the integral Weyl group in C-3.21 remain open.
 
@@ -61,12 +63,16 @@ Identifying the paper ideal and proving unitarity are separate steps.
 For a given irreducible unitary action the [weighted compact
 test](lifts/compact-test.md) is a norm when the operator is a
 nonzero contraction. Its translation bound precedes (UF3).
+Given bounds at each fixed radius, the [dyadic alternative](lifts/dyadic-test.md)
+gives normalized witnesses if the polynomial estimate fails.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
 
 For A-9.5, [inversion on actual sections](ac/compact-inverse.md)
 gives a faithful compact restriction in the left translation
-convention. The full weak cycle formula is open.
+convention. The [operator law](parabolic/evaluation-law.md) holds on
+the section values and extends to the full space under the stated
+surjectivity or descent hypotheses. The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.
 
