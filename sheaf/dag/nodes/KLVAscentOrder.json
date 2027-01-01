@@ -1,0 +1,89 @@
+{
+  "id": "KLVAscentOrder",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/standards.md §Z5",
+  "statement": "The negative marked flag reaches a real inducing order using only simple complex ascents, every crossed coroot pairing avoiding the positive integers. At strict real parameters this realizes every nonpositive tie choice.",
+  "stmt_deps": [
+    "KLVMarkedStandards"
+  ],
+  "proof_deps": [
+    "KLVBasedFamilies",
+    "KLVNonintegralOperator",
+    "CountingFlagLabels",
+    "KLVFrameLabels",
+    "CasianF2",
+    "CasianF3",
+    "CasianF4"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/standards.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/standards.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "There is a chamber convention to fix before comparing\nindividual parameters. In (3.3) the sign of a nonintegral\npairing is unrestricted. One cannot apply a construction\nrequiring the **real** positive chamber at every such\npoint with the original positive roots and no change\nof labels. For instance on reversing a noncompact simple\nimaginary letter of nonintegral pairing, (4.2) changes\nby the full negative root. This follows by subtracting\nthe two half sums. The same Cartan character could not\nhave both differentials. And at a genuine long root\nthe change can mix two standard classes by (K22).\nThis distinction affects the use of (4.4) to label a\nbasis if the chamber is allowed to change silently.\n\nWe keep the marking of (4.2) and use the pair standard\nwith the submodule convention. It is normalized induction\nfrom the centralizer of the positive split part of the\nCartan, with the inducing pair of Z1–Z2 on that centralizer,\nincluding the split character. At a strictly dominant\nreal marking take the radical on which the real\ncontinuous parameter is weakly negative. In transport\nto (3.3) use the same marked chamber as specified below.\nWe prove that this yields the ordinary extension and\nits simple submodule. Even to identify the coherent\nfamilies uniquely it suffices to make the comparison\nat one regular point in the strict real chamber by\nC-4.1. Such points exist simultaneously for the three\ngroups in (6.26).",
+      "uses": [
+        "KLVBasedFamilies",
+        "KLVNonintegralOperator",
+        "CountingFlagLabels",
+        "KLVFrameLabels",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix $\\gamma=(H,\\xi,\\Gamma)$ and a regular $q$\nas in (3.3), dominant there. Work with physical\nroots, relabelling by $\\xi$ when needed. Start at\n$R=-R_0$. Choose a strictly dominant real point\n$\\eta$ for $\\xi R_0$ and a generic point $a$ of\nthe split Lie algebra close to the negative split\nprojection of $\\eta$. Use a positive Weyl and\n$\\theta$-invariant metric to identify real root\ncoordinates and their dual, so the projection of\na weight to the split part is $(\\eta-\\theta\\eta)/2$.\nIn this discussion $\\eta$ is already in the physical\ncoordinates. Use $a$ to order the roots nonzero on\nthe split part, taking $\\beta(a)>0$. Order the\nimaginary roots by the original **negative** imaginary\nsystem. This defines a full positive system $R^P$,\nby a further sufficiently small perturbation along the\ncompact directions. It lies in a parabolic $P$ with\nLevi $L=Z_G(A_s)$, where $A_s$ is the split part of\n$H$. Indeed the sum of the strictly positive eigenspaces\nof $a$ is its radical and $a$ is real split.\nThe opposite is $\\theta P$ and the common Levi\nis the centralizer, including components. For a\nstrict real marking use $\\eta=\\xi q$, allowing an\narbitrary small regular perturbation to decide ties\nin the split projection. This gives the submodule\nnormalization above.",
+      "uses": [
+        "KLVBasedFamilies",
+        "KLVNonintegralOperator",
+        "CountingFlagLabels",
+        "KLVFrameLabels",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A root positive in $\\xi R$ whose $\\theta$-image is\nnegative in $\\xi R$ is still positive in $R^P$.\nIndeed its value against the negative split projection\nis strictly positive. This keeps all real roots.\nThe imaginary signs are unchanged by prescription.\nOf two complex positive letters exchanged by $\\theta$,\nexactly one is made negative in passing to $R^P$.\nThus one can go from the first to the final system\nby simple **complex ascents**. Follow a segment\nbetween interior points with generic endpoints,\ncrossing just one wall at a time. Only roots that\nchange sign are crossed and each is crossed once.\nIts mate has not been and will not be reversed.\nAt the moment of crossing the letter is simple\nand its mate is positive. For each crossed letter\n$\\beta$ the number $b=\\langle\\xi q,\\beta^\\vee\\rangle$\nis not a positive integer, by its original negative\nsign in the paper chamber and (3.3).",
+      "uses": [
+        "KLVBasedFamilies",
+        "KLVNonintegralOperator",
+        "CountingFlagLabels",
+        "KLVFrameLabels",
+        "CasianF2",
+        "CasianF3",
+        "CasianF4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

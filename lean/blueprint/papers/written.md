@@ -454,6 +454,8 @@ For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective
 
 [Compact Cartan induction](klv/compact.md) proves the [moving point calculation](../../../sheaf/dag/nodes/KLVMovingPoint.json) and [full lowest compact type](../../../sheaf/dag/nodes/KLVLowestCompact.json) in the standard of [#758](https://github.com/jiajunma/unipotentrepn/issues/758).
 
+[Real parabolic flags](klv/standards.md) give the [actual standard induction](../../../sheaf/dag/nodes/KLVStandardInduction.json), including its split character. The sign condition (3.3) only controls integral roots. Normalize at a strict real marking and keep that marking for (4.4). This proves the [based injection C-6.14](../../../sheaf/dag/nodes/CountingProposition614.json) and the [specialization C-6.16](../../../sheaf/dag/nodes/CountingProposition616.json) for [#758](https://github.com/jiajunma/unipotentrepn/issues/758) and [#760](https://github.com/jiajunma/unipotentrepn/issues/760).
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

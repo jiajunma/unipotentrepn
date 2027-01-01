@@ -1,0 +1,101 @@
+{
+  "id": "KLVStandardInduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/standards.md §Z7",
+  "statement": "Equation (K61) identifies sections of the ordinary extension with the actual normalized compact-finite standard induction, including its component action and split character.",
+  "stmt_deps": [
+    "KLVMarkedStandards"
+  ],
+  "proof_deps": [
+    "KLVAscentSections",
+    "KLVAscentOrder",
+    "KLVMovingPoint",
+    "KLVFrameLabels",
+    "KLVRealSupport",
+    "KLVGradedTransport",
+    "CasianF3",
+    "CasianF1",
+    "CompactSectionAction",
+    "PairParabolicIndependence"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/standards.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/standards.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "At the final system project to the partial flag of\nthe parabolic in Z5. The orbit of $J$ through\nthat partial flag is open. Indeed\n$\\mathfrak g=\\mathfrak k+\\mathfrak p$, since for\na negative radical letter one can add its transform\nunder $\\theta$ to get a fixed letter. Its full\nstabilizer in $J$ is $J_L$. In fact in the matrix\ngroup an element fixed by $\\theta$ and preserving\n$P$ preserves $\\theta P$ too, so centralizes the\ngrading element. The compact real stabilizer is\n$K_L$. For the algebraic statement the stabilizer\nis closed under compact adjoint in the matrix\nmodel of F1, using self-adjointness of the split\ngrading element and including the adjoint action\nin that model. Polar decomposition in F1 then\nidentifies the stabilizer with the compact\ncomplexification of $K_L$, retaining any kernel.\nThe orbit is affine. It identifies with the\norbit of the semisimple grading element in\nthe Lie algebra. For closedness of this last\norbit use the tuple proof of F3 with the one\nsemisimple element. A limit has the same\ndiagonalizable adjoint with the given eigenvalue\nmultiplicities and lies in the same involution\neigenspace. In the local decomposition by\nthe bracket image and the centralizer, the\ncommuting term must be zero on the derived\nalgebra. Indeed it is a difference of commuting\nsemisimple operators, and has eigenvalues the\nsmall differences of the same fixed finite\nset, hence all zero. The center is fixed.\nLocal uniqueness sends the conjugating\nbracket coordinate to itself under $\\theta$\nas in F3. This proves closedness, and the\nalgebraic orbit identifications use the\nsame local sections as in Z3.",
+      "uses": [
+        "KLVAscentSections",
+        "KLVAscentOrder",
+        "KLVMovingPoint",
+        "KLVFrameLabels",
+        "KLVRealSupport",
+        "KLVGradedTransport",
+        "CasianF3",
+        "CasianF1",
+        "CompactSectionAction",
+        "PairParabolicIndependence"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Over that open orbit the flag bundle is\nthe bundle with fibre the flags of $L$ and\nstructure group $J_L$. The given flag\norbit has fibre exactly the closed compact\nCartan orbit of Z1. This follows by using\nthe stabilizer just computed and the negative\nimaginary system. There are no base normal\nderivatives. In the chosen ordering no\ncomplex pair has both letters positive,\nsince $\\theta$ negates the splitting\nelement. Thus (K12) gives precisely\n$\\Gamma_q|_T-2\\rho_n$ on the fibre, also on\nthe components. The physical scalar is\n$$\n           \\xi q-\\rho_I+\\rho_{\\mathfrak u},\\qquad\n  \\rho_{\\mathfrak u}(Z)=\\tfrac12\n              \\operatorname{tr}(\\operatorname{ad}Z|_{\\mathfrak u})\n                  \\quad (Z\\in\\mathfrak l),\n$$\nwhere $\\mathfrak u$ is the parabolic radical.\nThe last term is central as a Levi functional\nand vanishes on the compact Lie algebra of\nthe Levi. In the real group its normalizing\ncharacter is the positive square root of the\nabsolute determinant on the real radical and\nis one on the entire compact Levi. Thus the\nvertical sections are exactly the pair $D$\nof Z3 with this infinitesimal central shift\nand with the **original** compact action.",
+      "uses": [
+        "KLVAscentSections",
+        "KLVAscentOrder",
+        "KLVMovingPoint",
+        "KLVFrameLabels",
+        "KLVRealSupport",
+        "KLVGradedTransport",
+        "CasianF3",
+        "CasianF1",
+        "CompactSectionAction",
+        "PairParabolicIndependence"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Ordinary direct extension allows sections to\nbe computed on this open base. The same\nproduct calculation as in Z6, now with no\nbase equations, gives the regular functions\n$F:J\\to D$ satisfying $F(kl)=l^{-1}F(k)$ for\n$l\\in J_L$. For the infinite-dimensional\nfibre use the equalizer on a finite affine\nchart cover after pulling to $J$. Tensoring\nwith its coordinate ring commutes with this\nequalizer, so only finite sums of matrix\ncoefficients times fibre vectors are involved.\nThese functions are exactly the compact-finite\nsection model on $K$ by F1. A Lie letter $Z$\nacts at $k$ by decomposing\n$$\n          \\operatorname{Ad}(k^{-1})Z=X+Y+U,\\qquad\n  X\\in\\mathfrak k,\\quad Y\\in\\mathfrak l,\\quad U\\in\\mathfrak u.\n$$\nThe compact term is the negative derivative\nof $F(k\\exp(tX))$ at zero, the last term\nvanishes since every flag radical there\ncontains it, and the middle term acts by\n$D(Y)+\\rho_{\\mathfrak u}(Y)$. These assertions\nfollow from the horizontal and vertical\naction checked in Z6. A change of splitting\nby an element of $\\mathfrak k_L$ cancels\nby the right covariance. Thus the formula\nis exactly normalized induction in the left\ntranslation convention of N1. It uses the\ncompact group including its component and\ncovering actions. A trivial radical gives\nthe original pair. This proves the equality\nof actual modules\n$$\n        I_{-R_0}(\\gamma,q)\n          \\simeq \\operatorname{Ind}_{P}^{G}D                       \\tag{K61}\n$$\nby composing Z6 along Z5. In particular the\nanswer for the specified chamber is independent\nof every tie choice in Z5. A change to another\norder on the same Levi for a calculation of\n**classes** can also be made by (I5)–(I6) of\nthe parabolic chapter.",
+      "uses": [
+        "KLVAscentSections",
+        "KLVAscentOrder",
+        "KLVMovingPoint",
+        "KLVFrameLabels",
+        "KLVRealSupport",
+        "KLVGradedTransport",
+        "CasianF3",
+        "CasianF1",
+        "CompactSectionAction",
+        "PairParabolicIndependence"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
