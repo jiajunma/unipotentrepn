@@ -1,0 +1,61 @@
+{
+  "id": "RealInducedTwoFlags",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/induction.md §M7",
+  "statement": "For a≥2 and b′≥1 in M7 the parabolic is a full normalizer, the Levi orbit S is a single full orbit and the indicated induced real orbit has two flags, each fixed by the entire centralizer.",
+  "stmt_deps": [
+    "RealInducedFlags"
+  ],
+  "proof_deps": [
+    "RealParabolicChart",
+    "RealInducedDegree"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Use G with real parabolic P=MU and the entire specified Levi including components. Use the induced group only for the section trace. For the geometric statements take a nilpotent real Levi orbit S of dimension 2d, b=dim U.",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/induction.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Here is a counterexample to the single-index assertion\nin unrestricted generality. We use real algebraic matrix\ngroups extended by permutation of two isomorphic factors.\nFor any $a\\ge2,b'\\ge1$ let\n$$\n H=\\mathrm{GL}_{2a}(\\mathbb R)\\times\\mathrm{Sp}_{2b'}(\\mathbb R),\n \\quad Q=Q_{a,a}\\times Q_{\\rm Siegel},\n \\quad G=(H\\times H)\\rtimes\\langle s\\rangle,\\quad\n P=(Q\\times Q)\\rtimes\\langle s\\rangle ,\n$$\nwhere $s$ interchanges the copies and $Q$ stabilizes an\n$a$-plane and a Lagrangian. This is a real reductive group\nwith a Cartan involution preserving the interchange,\nan invariant sum of trace pairings and compact polar\ndecomposition. The subgroup is the full parabolic\nnormalizer. In each factor the block Lie algebra preserves\nonly the indicated nonzero proper member of the flag,\nby the diagonal blocks and the whole upper radical.\nThe interchange normalizes both the grading and the\nstandard Levi. Use $A$ for the Levi orbit with regular\nnilpotent, zero on the two successive linear blocks and\nzero on the Siegel Levi. Use $B$ with the two linear\nentries reversed. In the full Levi $M$ of $P$ take the\nsingle orbit\n$$\n                     S=(A\\times B)\\ \\cup\\ (B\\times A).\n$$",
+      "uses": [
+        "RealParabolicChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the linear factor the top orbit for either choice\nhas one block of size $a+1$ and $a-1$ blocks of size\none. To verify this directly, for choice $A$ the image\nis in the $a$-plane and the restriction to the plane\nis regular. If $x^a\\ne0$, its chain of length $a+1$\nalready accounts for all possible rank, so the plane\nis $\\operatorname{im}x$ and is unique. Conversely\non this Jordan shape that plane works. For $B$ the\nplane must be $\\ker x$ by the same rank calculation\non the quotient, and conversely that plane works.\nIn each case $x^a\\ne0$ is open and dense in the\nslice, since the last link can be chosen in the\noff-diagonal block. A real Jordan chain gives the\nsame full linear orbit in both cases.",
+      "uses": [
+        "RealInducedDegree"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the symplectic factor the radical is the space of\nreal symmetric blocks from the dual Lagrangian to\nthe Lagrangian. Invertibility is open dense. The\nLagrangian must then be both image and kernel, and\nconjugacy is precisely congruence of this block by\nthe induced linear change on the Lagrangian. In\nparticular positive and negative definite blocks\ngive distinct real orbits. Take $x=(x_+,x_-)$ with\nthe indicated common linear shape in each copy and\noppositely definite symplectic blocks. This is a top\npoint by the open intersections just proved. There\nare two possible assignments of $A,B$ to these\ncopies. Each gives a unique pair of flags in\n$G/P=(H/Q)^2$. They differ since\n$\\operatorname{im}x_{\\rm lin}\\ne\\ker x_{\\rm lin}$\nwhen $a\\ge2$. No element centralizing $x$ can\ninterchange the copies, since the definiteness\nsigns differ. The remaining centralizer fixes both\nflags by their descriptions as images and kernels.\nHence $|F_S(x)|=2$ and **both indices in (M4) equal\none**. Even equality of the indices does not suffice.",
+      "uses": [
+        "RealInducedDegree"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

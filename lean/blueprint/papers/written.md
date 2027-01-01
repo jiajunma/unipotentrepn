@@ -491,6 +491,8 @@ The two copies of the bad columns in (8.12) come from M3 and P9–P11.
 
 [P1–P8](wavefront/dimension.md) address components of smaller dimension. A [rank bound](../../../sheaf/dag/nodes/CharacterFibreRank.json) for the form in (P4) gives a [proper enveloping quotient](../../../sheaf/dag/nodes/CharacterOrbitDimension.json) with growth bounded by the dimension of each relatively open real wavefront orbit. [At the prescribed half-neutral bound](../../../sheaf/dag/nodes/CharacterHalfNeutralSupport.json) this leaves only the top shape.
 
+For A-A.1–3 see [the real degree and section trace](wavefront/induction.md) ([#709](https://github.com/jiajunma/unipotentrepn/issues/709), [#286](https://github.com/jiajunma/unipotentrepn/issues/286)). The coefficient in the general real reductive setting counts the full flag fibre. In (M4) sum over the parabolic orbits of the intersection. The one-index version of A.2 requires a single orbit. M7–M8 give a family with two fixed flags, both indices one and the actual induced character coefficient two. The coset correction on p. 92 is still needed separately. M4–M6 use the given Levi action and the compact sections, with probability compact measures, the tangent Haar density and the divided Kirillov densities of (L2). No regular character formula is needed.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.
