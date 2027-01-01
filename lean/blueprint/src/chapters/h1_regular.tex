@@ -1,0 +1,343 @@
+\chapter{Regular operators and Coxeter data in H1 and F3}
+\label{chap:h1_regular}
+
+The regular operators and polynomial recurrences use the OpenAI equal-parameter
+files. We specialize the first set of operators to the Laurent parameter of H1. We
+also compare the normalized polynomial families under an isomorphism of Coxeter
+data. The second set of operators uses the ordinary polynomial variable.
+Distinguishing the two quadratic rules fixes the conventions for the comparison.
+
+\section{The regular module}
+\label{sec:h1_regular}
+
+\begin{definition}[The normalized operator convention]
+  \label{def:h1r_space}
+  \lean{OAI.KLInvariance.Hecke.Space, OAI.KLInvariance.Hecke.barBasis, OAI.KLInvariance.Hecke.barLinear}
+  \lean{OAI.KLInvariance.Hecke.basis, OAI.KLInvariance.Hecke.left, OAI.KLInvariance.Hecke.leftInv}
+  \lean{OAI.KLInvariance.Hecke.leftWord, OAI.KLInvariance.Hecke.rTilde, OAI.KLInvariance.Hecke.right}
+  \lean{OAI.KLInvariance.Hecke.rightWord, OAI.KLInvariance.Hecke.standardUnit, OAI.KLInvariance.Hecke.unit}
+  \lean{OAI.KLInvariance.Hecke.wordUnit}
+  \leanok
+  Over a commutative ring use finitely supported functions with basis $H_x$. For
+  parameter $a$ use the simple left and right permutation of indices plus $a$ times
+  the original vector on descents. Multiply these operators along words, and take
+  inverse columns by applying the inverse unit for $x^{-1}$ to $H_1$. Extend the
+  columns linearly. The polynomial version of these entries uses the indicated
+  indeterminate for the parameter.
+\end{definition}
+
+\begin{theorem}[The commuting regular actions]
+  \label{thm:h1r_words}
+  \lean{OAI.KLInvariance.Hecke.barBasis_diagonal, OAI.KLInvariance.Hecke.barBasis_one, OAI.KLInvariance.Hecke.barBasis_simple_mul_ascent}
+  \lean{OAI.KLInvariance.Hecke.barBasis_zero, OAI.KLInvariance.Hecke.barLinear_barBasis, OAI.KLInvariance.Hecke.barLinear_basis}
+  \lean{OAI.KLInvariance.Hecke.barLinear_inverse, OAI.KLInvariance.Hecke.barLinear_left, OAI.KLInvariance.Hecke.barLinear_leftInv}
+  \lean{OAI.KLInvariance.Hecke.commute_rightWord, OAI.KLInvariance.Hecke.commuting_ext, OAI.KLInvariance.Hecke.end_ext}
+  \lean{OAI.KLInvariance.Hecke.leftInv_barBasis, OAI.KLInvariance.Hecke.leftInv_basis, OAI.KLInvariance.Hecke.leftInv_coeff}
+  \lean{OAI.KLInvariance.Hecke.leftInv_mul_left, OAI.KLInvariance.Hecke.leftWord_commute_right, OAI.KLInvariance.Hecke.leftWord_cons}
+  \lean{OAI.KLInvariance.Hecke.leftWord_independent, OAI.KLInvariance.Hecke.leftWord_nil, OAI.KLInvariance.Hecke.leftWord_one}
+  \lean{OAI.KLInvariance.Hecke.left_basis, OAI.KLInvariance.Hecke.left_coeff, OAI.KLInvariance.Hecke.left_mul_leftInv}
+  \lean{OAI.KLInvariance.Hecke.left_quadratic, OAI.KLInvariance.Hecke.left_right_commute, OAI.KLInvariance.Hecke.rTilde_diagonal}
+  \lean{OAI.KLInvariance.Hecke.rTilde_recursion, OAI.KLInvariance.Hecke.rTilde_zero, OAI.KLInvariance.Hecke.rightWord_cons}
+  \lean{OAI.KLInvariance.Hecke.rightWord_nil, OAI.KLInvariance.Hecke.rightWord_one, OAI.KLInvariance.Hecke.right_basis}
+  \lean{OAI.KLInvariance.Hecke.simple_mul_le_ascent, OAI.KLInvariance.Hecke.standardUnit_basis_one, OAI.KLInvariance.Hecke.standardUnit_mul_simple}
+  \lean{OAI.KLInvariance.Hecke.standardUnit_one, OAI.KLInvariance.Hecke.standardUnit_simple_mul, OAI.KLInvariance.Hecke.standardUnit_word}
+  \lean{OAI.KLInvariance.Hecke.wordUnit_independent, OAI.KLInvariance.Hecke.wordUnit_val}
+  \leanok
+  \uses{def:h1r_space,lem:h1o_finite}
+  Left and right simple generators commute with one another across the two sides. A
+  simple operator $L$ satisfies $L^2=1+aL$ with inverse $L-a$. Reduced word
+  operators depend only on the product. The linear matrix of inverse columns has
+  diagonal one and Bruhat support. Its inverse is the corresponding matrix with
+  parameter $-a$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate the two orders of multiplication on $H_x$. In a square with four
+  different indices the descent test in one direction is unchanged across the other.
+  On a collapsed square the simple matrices on the pair coincide. The same two-
+  element calculation gives the quadratic rule and inverse. Commuting with all right
+  operators makes a left operator determined by its value at the unit, since right
+  words there give every standard vector. This proves independence for reduced
+  words. Expand the inverse operators along a reduced expression. Subword comparison
+  gives support and only the full word contributes on the diagonal. The inverse
+  column matrix takes left multiplication to inverse left multiplication. Composing
+  the two parameter choices thus fixes the generating vector and all its translates.
+\end{proof}
+
+\begin{definition}[Specialization to the Laurent ring]
+  \label{def:h1r_h1}
+  \lean{BMSZ.Counting.Hecke.Regular, BMSZ.Counting.Hecke.Scalars, BMSZ.Counting.Hecke.actLeft}
+  \lean{BMSZ.Counting.Hecke.actRight, BMSZ.Counting.Hecke.bar, BMSZ.Counting.Hecke.invertCoeffs}
+  \lean{BMSZ.Counting.Hecke.invertIndex, BMSZ.Counting.Hecke.parameter, BMSZ.Counting.Hecke.pullFamilies}
+  \lean{BMSZ.Counting.Hecke.standard, BMSZ.Counting.Hecke.transport}
+  \leanok
+  Take the integral Laurent ring with parameter $a=v^{-1}-v$. Keep both regular
+  actions and the standard vectors. Use coefficient inversion for $v\mapsto v^{-1}$
+  and follow it by the linear inverse columns to define bar. Use group inversion on
+  indices for the separate linear map $I$. An isomorphism of groups reindexes
+  vectors and pulls a pair of polynomial families back on both indices.
+\end{definition}
+
+\begin{lemma}[H1 on the standard vectors]
+  \label{lem:h1r_simple}
+  \lean{BMSZ.Counting.Hecke.left_right, BMSZ.Counting.Hecke.simple_action, BMSZ.Counting.Hecke.quadratic}
+  \lean{BMSZ.Counting.Hecke.inverse_generator, BMSZ.Counting.Hecke.reduced_multiplication, BMSZ.Counting.Hecke.right_reduced_multiplication}
+  \lean{BMSZ.Counting.Hecke.right_inverse_generator, BMSZ.Counting.Hecke.right_quadratic}
+  \leanok
+  \uses{def:h1r_h1,thm:h1r_words}
+  In H1 the left and right simple rules give $H_{sx}$ and $H_{xs}$ respectively,
+  with the extra summand $(v^{-1}-v)H_x$ precisely for a descent on that side. The
+  two actions commute across the sides. Each side has the stated quadratic relation
+  and subtracting $a$ gives a two-sided inverse. Reduced expressions acting at the
+  unit recover the corresponding standard vectors with the right word convention.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Specialize the regular calculation. For the right quadratic and inverse formulas
+  evaluate the operators on vectors, expand the quadratic relation and subtract the
+  scalar term. For word products act successively at the unit along a reduced
+  expression, and on the right retain the order of right multiplication.
+\end{proof}
+
+\begin{lemma}[Switching sides by inversion]
+  \label{lem:h1r_inversion}
+  \lean{BMSZ.Counting.Hecke.invertIndex_standard, BMSZ.Counting.Hecke.invertIndex_column, BMSZ.Counting.Hecke.invertIndex_left}
+  \lean{BMSZ.Counting.Hecke.invertIndex_leftWord}
+  \leanok
+  \uses{lem:h1r_simple}
+  The linear permutation $I$ sends $H_x$ to $H_{x^{-1}}$ and converts left simple
+  multiplication to right simple multiplication. Both operators use the same list. A
+  reduced right word at the unit gives the basis vector indexed by the inverse word
+  product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Invert the product $sx$ and use length invariance under inversion to match the two
+  descent tests. Extend the resulting identity from the basis by finite linear
+  combinations. Induct on the word, placing the new right factor in the order
+  prescribed by the right operator.
+\end{proof}
+
+\begin{lemma}[Coefficient inversion]
+  \label{lem:h1r_scalar}
+  \lean{BMSZ.Counting.Hecke.parameter_invert, BMSZ.Counting.Hecke.invertCoeffs_add, BMSZ.Counting.Hecke.invertCoeffs_smul}
+  \lean{BMSZ.Counting.Hecke.invertCoeffs_twice, BMSZ.Counting.Hecke.invertCoeffs_zero, BMSZ.Counting.Hecke.invertCoeffs_standard}
+  \lean{BMSZ.Counting.Hecke.invertCoeffs_left, BMSZ.Counting.Hecke.invertCoeffs_leftInv, BMSZ.Counting.Hecke.invertCoeffs_barBasis}
+  \lean{BMSZ.Counting.Hecke.invertCoeffs_barLinear}
+  \leanok
+  \uses{lem:h1r_simple}
+  Inverting Laurent coefficients fixes each standard vector, is additive and
+  semilinear, and squares to the identity. It changes $a$ to $-a$. It exchanges the
+  two parameter choices in the simple operators, their inverses and the linear
+  matrices of inverse columns.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Coefficient inversion preserves addition and products and sends $v^j$ to $v^{-j}$.
+  Apply it to the two terms in the descent rule and to the inverse formula. Along a
+  reduced expression iterate the inverse formula, starting from the fixed unit
+  vector. Extend to the column matrix by linearity on the standard expansion.
+\end{proof}
+
+\begin{theorem}[The semilinear involution of H1]
+  \label{thm:h1r_bar}
+  \lean{BMSZ.Counting.Hecke.bar_add, BMSZ.Counting.Hecke.bar_standard, BMSZ.Counting.Hecke.bar_left}
+  \lean{BMSZ.Counting.Hecke.bar_one, BMSZ.Counting.Hecke.bar_smul, BMSZ.Counting.Hecke.bar_twice}
+  \lean{BMSZ.Counting.Hecke.bar_triangular, BMSZ.Counting.Hecke.bar_zero}
+  \leanok
+  \uses{lem:h1r_scalar,thm:h1r_words}
+  Bar is additive, semilinear for variable inversion and involutive. It fixes the
+  unit, sends $H_x$ to the inverse column for $x^{-1}$ and intertwines a left simple
+  operator with its inverse. A coefficient outside the lower set of $x$ in the bar
+  of $H_x$ vanishes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the linear inverse column matrix to the inverted coefficients. The standard
+  vector and left simple formulas follow from the corresponding matrix identities.
+  In the square move the second coefficient inversion past the first matrix,
+  switching the parameter. The two linear matrices are inverse and the two
+  coefficient inversions cancel. Use the support of the inverse column for the last
+  assertion.
+\end{proof}
+
+\section{Polynomial families}
+\label{sec:h1_regular_poly}
+
+\begin{definition}[Ordinary parameter and proper intervals]
+  \label{def:h1r_ordinary}
+  \lean{OAI.KLInvariance.HeckeQ.barBasis, OAI.KLInvariance.HeckeQ.barLinear, OAI.KLInvariance.HeckeQ.left}
+  \lean{OAI.KLInvariance.HeckeQ.leftInv, OAI.KLInvariance.HeckeQ.leftWord, OAI.KLInvariance.HeckeQ.rValue}
+  \lean{OAI.KLInvariance.HeckeQ.right, OAI.KLInvariance.HeckeQ.rightWord, OAI.KLInvariance.HeckeQ.standardUnit}
+  \lean{OAI.KLInvariance.HeckeQ.unit, OAI.KLInvariance.HeckeQ.wordUnit, OAI.KLInvariance.instDecidableEq_combUnipotent}
+  \lean{OAI.KLInvariance.lowerFinset, OAI.KLInvariance.OrdinaryR.polynomial, OAI.KLInvariance.OrdinaryR.variableUnit}
+  \lean{OAI.KLInvariance.instDecidableEq_combUnipotent_1, OAI.KLInvariance.properIntervalFinset}
+  \leanok
+  For a unit $q$ keep the basis and take the ordinary simple action. It moves a
+  basis vector to the reflected vector on an ascent, and on a descent gives $q$
+  times that vector plus $q-1$ times the original vector. Use its word operators and
+  inverse columns. The ordinary $R$ entries are normalized from these columns. Use
+  the Laurent variable unit, the finite lower set and proper intervals for the
+  polynomial recursion.
+\end{definition}
+
+\begin{lemma}[Inverse kernel in the ordinary convention]
+  \label{lem:h1r_q}
+  \lean{OAI.KLInvariance.HeckeQ.barBasis_diagonal, OAI.KLInvariance.HeckeQ.barBasis_one, OAI.KLInvariance.HeckeQ.barBasis_simple_mul_ascent}
+  \lean{OAI.KLInvariance.HeckeQ.barBasis_zero, OAI.KLInvariance.HeckeQ.barLinear_barBasis, OAI.KLInvariance.HeckeQ.barLinear_basis}
+  \lean{OAI.KLInvariance.HeckeQ.barLinear_inverse, OAI.KLInvariance.HeckeQ.barLinear_left, OAI.KLInvariance.HeckeQ.barLinear_leftInv}
+  \lean{OAI.KLInvariance.HeckeQ.bar_coeff_inverse, OAI.KLInvariance.HeckeQ.commute_rightWord, OAI.KLInvariance.HeckeQ.commuting_ext}
+  \lean{OAI.KLInvariance.HeckeQ.leftInv_apply, OAI.KLInvariance.HeckeQ.leftInv_barBasis, OAI.KLInvariance.HeckeQ.leftInv_basis}
+  \lean{OAI.KLInvariance.HeckeQ.leftInv_coeff, OAI.KLInvariance.HeckeQ.leftInv_mul_left, OAI.KLInvariance.HeckeQ.leftWord_commute_right}
+  \lean{OAI.KLInvariance.HeckeQ.leftWord_cons, OAI.KLInvariance.HeckeQ.leftWord_independent, OAI.KLInvariance.HeckeQ.leftWord_nil}
+  \lean{OAI.KLInvariance.HeckeQ.leftWord_one, OAI.KLInvariance.HeckeQ.left_basis, OAI.KLInvariance.HeckeQ.left_mul_leftInv}
+  \lean{OAI.KLInvariance.HeckeQ.left_quadratic, OAI.KLInvariance.HeckeQ.left_right_commute, OAI.KLInvariance.HeckeQ.rValue_diagonal}
+  \lean{OAI.KLInvariance.HeckeQ.rValue_inverse, OAI.KLInvariance.HeckeQ.rValue_inverse_factor, OAI.KLInvariance.HeckeQ.rValue_recursion}
+  \lean{OAI.KLInvariance.HeckeQ.rValue_zero, OAI.KLInvariance.HeckeQ.rightWord_cons, OAI.KLInvariance.HeckeQ.rightWord_nil}
+  \lean{OAI.KLInvariance.HeckeQ.rightWord_one, OAI.KLInvariance.HeckeQ.right_basis, OAI.KLInvariance.HeckeQ.standardUnit_basis_one}
+  \lean{OAI.KLInvariance.HeckeQ.standardUnit_mul_simple, OAI.KLInvariance.HeckeQ.standardUnit_one, OAI.KLInvariance.HeckeQ.standardUnit_simple_mul}
+  \lean{OAI.KLInvariance.HeckeQ.standardUnit_word, OAI.KLInvariance.HeckeQ.wordUnit_independent, OAI.KLInvariance.HeckeQ.wordUnit_val}
+  \lean{OAI.KLInvariance.eval₂_reflect_unit, OAI.KLInvariance.mem_lowerFinset, OAI.KLInvariance.OrdinaryR.eval_variableUnit}
+  \lean{OAI.KLInvariance.OrdinaryR.polynomial_degree, OAI.KLInvariance.OrdinaryR.polynomial_diagonal, OAI.KLInvariance.OrdinaryR.polynomial_eval}
+  \lean{OAI.KLInvariance.OrdinaryR.polynomial_kernel, OAI.KLInvariance.OrdinaryR.polynomial_kernel_reverse, OAI.KLInvariance.OrdinaryR.polynomial_recursion}
+  \lean{OAI.KLInvariance.OrdinaryR.polynomial_zero, OAI.KLInvariance.OrdinaryR.rValue_polynomial, OAI.KLInvariance.OrdinaryR.toLaurent_polynomial}
+  \lean{OAI.KLInvariance.OrdinaryR.variableUnit_val, OAI.KLInvariance.mem_properIntervalFinset, OAI.KLInvariance.rankDifference_add}
+  \lean{OAI.KLInvariance.reflect_finset_sum, OAI.KLInvariance.sum_proper_eq_sub}
+  \leanok
+  \uses{def:h1r_ordinary,lem:h1o_finite}
+  The ordinary simple operator satisfies $L^2=q+(q-1)L$. The linear inverse column
+  matrices at $q$ and $q^{-1}$ are inverses. The ordinary $R$ entries come from
+  integral polynomials with the left descent recursion, diagonal one and degree at
+  most the rank difference. Convolution of this kernel with its rank reflection in
+  either order gives the identity.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute the simple quadratic on each length pair. The commuting-square and cyclic-
+  vector arguments give well-defined word operators. Move inverse simple actions
+  past the column matrix to obtain the inverse identity. Restrict the coefficient
+  sums to the finite lower set by support. For a left descent at $y$, reduce the $R$
+  entry to the pair $sx,sy$ if $x$ also has that descent. Otherwise combine the
+  entries at $x,sy$ and $sx,sy$ with factors $q-1$ and $q$. Induct on the length of
+  $y$ for polynomiality, evaluation and degree. Apply evaluation in the Laurent
+  variable to the reflected products, then use injectivity of the inclusion of
+  polynomials.
+\end{proof}
+
+\begin{definition}[Degree truncation and interval endpoints]
+  \label{def:h1r_p}
+  \lean{OAI.KLInvariance.CanonicalP.defect, OAI.KLInvariance.CanonicalP.lowPart, OAI.KLInvariance.CanonicalP.polynomial}
+  \lean{OAI.KLInvariance.instDecidableEq_combUnipotent_2, OAI.KLInvariance.intervalBottom, OAI.KLInvariance.intervalTop}
+  \leanok
+  For a positive rank difference $d$ use the terms of degree strictly below $d/2$ to
+  solve a reflection difference. Form the defect from the already constructed
+  entries on shorter intervals. Use the two given endpoints as the bottom and top
+  when comparable.
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness in the ordinary normalization]
+  \label{thm:h1r_polynomials}
+  \lean{OAI.KLInvariance.CanonicalP.coeff_lowPart, OAI.KLInvariance.CanonicalP.defect_full_sum, OAI.KLInvariance.CanonicalP.lowPart_degree}
+  \lean{OAI.KLInvariance.CanonicalP.lowPart_solution, OAI.KLInvariance.CanonicalP.polynomial_degree, OAI.KLInvariance.CanonicalP.polynomial_diagonal}
+  \lean{OAI.KLInvariance.CanonicalP.polynomial_reciprocity, OAI.KLInvariance.CanonicalP.polynomial_recursion, OAI.KLInvariance.CanonicalP.polynomial_strict_degree}
+  \lean{OAI.KLInvariance.CanonicalP.polynomial_zero, OAI.KLInvariance.CanonicalP.reversed_kernel_on_lower, OAI.KLInvariance.CanonicalP.reversed_kernel_on_proper}
+  \lean{OAI.KLInvariance.constructed_normalizedKL, OAI.KLInvariance.exists_bruhat_successor, OAI.KLInvariance.intervalIso_bottom}
+  \lean{OAI.KLInvariance.intervalIso_full_rankDifference, OAI.KLInvariance.intervalIso_rankDifference, OAI.KLInvariance.intervalIso_top}
+  \lean{OAI.KLInvariance.klFamilies_eq_constructed, OAI.KLInvariance.klFamilies_spec, OAI.KLInvariance.klPolynomial_eq_constructed}
+  \lean{OAI.KLInvariance.normalizedKL_existsUnique, OAI.KLInvariance.normalized_interval_sum, OAI.KLInvariance.rPolynomial_eq_constructed}
+  \lean{OAI.KLInvariance.rankDifference_le_of_strictMono, OAI.KLInvariance.low_degree_reflect_eq_self, OAI.KLInvariance.normalizedKL_unique}
+  \lean{OAI.KLInvariance.normalized_P_unique, OAI.KLInvariance.normalized_R_unique}
+  \leanok
+  \uses{lem:h1r_q,def:h1r_p,def:h1o_interval}
+  The normalized pair of polynomial families exists and is unique. On a strict
+  interval of rank difference $d$ the $P$ entry has twice its degree less than $d$.
+  Its rank reflection is the interval sum of $R_{xz}P_{zy}$. An order isomorphism of
+  such intervals carries endpoints to endpoints and preserves the corresponding rank
+  differences.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The left descent recursion determines $R$ by length. For $P$ induct on rank
+  difference and separate the diagonal and the incomparable cases. In the remaining
+  interval subtract the unknown entry from the reflected equation. The inverse
+  kernel relation and reciprocity on shorter intervals make the resulting defect
+  antisymmetric under rank reflection. Matching low coefficients determines the
+  short polynomial, and antisymmetry supplies the remaining coefficients, including
+  a vanishing middle coefficient for even $d$. A short polynomial equal to its
+  reflection is zero, giving uniqueness. For the interval comparison refine a strict
+  inequality by a step of rank one. A strict order map cannot shorten such chains.
+  Apply the bound in both directions and use the order characterization of
+  endpoints.
+\end{proof}
+
+\section{Comparison under an isomorphism of Coxeter data}
+\label{sec:h1_regular_f}
+
+\begin{theorem}[Transport of words and comparisons]
+  \label{thm:h1r_order}
+  \lean{BMSZ.Counting.Hecke.inverse_simple, BMSZ.Counting.Hecke.transport_word, BMSZ.Counting.Hecke.transport_length_le}
+  \lean{BMSZ.Counting.Hecke.transport_length, BMSZ.Counting.Hecke.transport_reduced, BMSZ.Counting.Hecke.transport_reflection}
+  \lean{BMSZ.Counting.Hecke.transport_step, BMSZ.Counting.Hecke.transport_bruhat, BMSZ.Counting.Hecke.transport_bruhat_iff}
+  \lean{BMSZ.Counting.Hecke.transport_descent, BMSZ.Counting.Hecke.transport_rank}
+  \leanok
+  \uses{thm:h1o_compare}
+  Let $e$ be a group isomorphism and $f$ a bijection of simple indices, with
+  $e(s_i)=s'_{f(i)}$. Substitution carries a word product to its image under $e$,
+  preserving length and reducedness. It takes reflections to reflections, increasing
+  steps to increasing steps, and preserves and reflects the strong order. The
+  descent tests and rank differences agree.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induct along a word to compute the image of its product. A shortest word gives an
+  upper bound for the length of the image. The inverse isomorphism with the inverse
+  bijection gives the reverse bound. Apply the length identity to reduced
+  expressions and to each side of a descent test. A conjugate simple reflection
+  remains a conjugate simple reflection, so increasing steps and chains transport.
+  Use the inverse once more for reflection of the order. Subtract the length
+  identities to obtain rank differences.
+\end{proof}
+
+\begin{theorem}[Transport of the two actions and bar]
+  \label{thm:h1r_operators}
+  \lean{BMSZ.Counting.Hecke.transport_standard, BMSZ.Counting.Hecke.transport_left_standard, BMSZ.Counting.Hecke.transport_right_standard}
+  \lean{BMSZ.Counting.Hecke.transport_left, BMSZ.Counting.Hecke.transport_right, BMSZ.Counting.Hecke.transport_leftWord}
+  \lean{BMSZ.Counting.Hecke.transport_rightWord, BMSZ.Counting.Hecke.transport_leftInv, BMSZ.Counting.Hecke.transport_barBasis}
+  \lean{BMSZ.Counting.Hecke.transport_invertCoeffs, BMSZ.Counting.Hecke.transport_bar}
+  \leanok
+  \uses{thm:h1r_order,thm:h1r_bar}
+  Under the preceding hypotheses the linear reindexing along $e$ matches both simple
+  actions, the corresponding word operators, the left inverse generators, inverse
+  columns, coefficient inversion and semilinear bar.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A standard vector goes to the standard vector of its image. Apply the two
+  identical descent tests on each side and extend over finite supports. Induct over
+  words, retaining the order of operator multiplication. Subtract the common
+  parameter to compare inverse operators and apply them along corresponding reduced
+  expressions. Reindexing commutes with pointwise coefficient inversion. Combine
+  this with the inverse column identity on the standard expansion.
+\end{proof}
+
+\begin{theorem}[Transport of the normalized pair]
+  \label{thm:h1r_families}
+  \lean{BMSZ.Counting.Hecke.transport_interval, BMSZ.Counting.Hecke.pull_P_degree, BMSZ.Counting.Hecke.pull_R_recursion}
+  \lean{BMSZ.Counting.Hecke.pull_reciprocity, BMSZ.Counting.Hecke.pull_normalized, BMSZ.Counting.Hecke.transport_families}
+  \lean{BMSZ.Counting.Hecke.transport_polynomials}
+  \leanok
+  \uses{thm:h1r_order,thm:h1r_polynomials}
+  Under the same isomorphism of Coxeter data $R_{e(x),e(y)}$ and $P_{e(x),e(y)}$ for
+  the second system equal $R_{x,y}$ and $P_{x,y}$ for the first, for all indices.
+  This comparison concerns Coxeter data. Identifying the integral reflection systems
+  and the geometric and categorical change of basis in F3 remains open.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Pull the second pair back along the two endpoint maps. Comparison in both
+  directions gives an equivalence on each interval. Reindex its entire reciprocity
+  sum with this equivalence. Length and simple descent preservation give the degree
+  condition and reflection recursion. The diagonal and support conditions follow
+  from injectivity and order comparison. Thus the pulled pair satisfies the defining
+  normalization. Use uniqueness and evaluate the two components.
+\end{proof}

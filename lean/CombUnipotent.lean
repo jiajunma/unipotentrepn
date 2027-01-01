@@ -8565,6 +8565,8 @@ import CombUnipotent.Annihilator.SeriesRaySigns
 import CombUnipotent.Annihilator.SeriesRaySlotsDistinct
 import CombUnipotent.Annihilator.SeriesRaySupportLift
 import CombUnipotent.Annihilator.SeriesRayZeroEntry
+import CombUnipotent.Annihilator.SeriesRayMultiplierNonzero
+import CombUnipotent.Annihilator.SeriesRayTestSeries
 import CombUnipotent.KazhdanLusztig.CanonicalKL
 import CombUnipotent.TauCeti.GroupTheory.Coxeter.LongestElement
 import CombUnipotent.CountingProof.HeckeAction

@@ -9,9 +9,15 @@ from hashlib import sha256
 # Every entry is a complete instruction. Order by relevance within each role.
 STATEMENT = (
     ("binders", "Reuse section binders exactly. Do not introduce a second copy of a "
-     "group, cover, scalar field or structure instance. Include every stated hypothesis."),
+     "group, cover, scalar field or structure instance. Keep all and only the supplied "
+     "hypotheses. A variable in the surrounding section need not occur in this lemma."),
     ("scope", "Use the requested name and binder order. Check the types of projections "
      "and the direction of each map. Return only the signature and required receipt."),
+)
+RECEIPT = (
+    ("receipt", "Keep the literal separator, one space on both sides of |, in the "
+     "required final line KIMI-CHECK name | symbol. Copy the short theorem name and "
+     "one symbol occurring in the signature after that name."),
 )
 PROOF = (
     ("application", "Apply earlier lemmas in binder order, including explicit section "
@@ -25,6 +31,9 @@ PROOF = (
      "apply Finsupp.ext without descending into polynomial coefficients."),
 )
 PAIR = (
+    ("witness", "For surjectivity or an existential goal, defining a candidate with "
+     "let does not supply it. Use refine ⟨a, ?_⟩ with your witness before proving "
+     "the equality, then unfold the map as needed."),
     ("carrier", "A carrier defined as the complex line may still be opaque to instance "
      "search. Give scalars and numerals the type ℂ. For a vector y on that line, use "
      "(show ℂ from y) before division. Use LinearMap.toSpanSingleton ℂ E x with the "
@@ -37,7 +46,20 @@ HECKE = (
     ("operators", "For endomorphism products use mul_apply_eq_comp or change to nested "
      "application. For the left and right comparisons supply both Coxeter systems "
      "before the isomorphism when the lemma mentions both. Distinguish an index "
-     "from its inverse in a right word. Use the specified Laurent parameter."),
+     "from its inverse in a right word. Use the specified Laurent parameter. For "
+     "a difference of operators, evaluate on a vector before rewriting the sum "
+     "or difference. Qualify leftWord and rightWord with OAI.KLInvariance.Hecke "
+     "even in change unless that namespace is open. Before induction on a linear "
+     "map identity, expose both compositions acting on a vector via change. Match "
+     "the last argument of the induction principle to the variable being varied."),
+)
+COLUMNS = (
+    ("coefficients", "In this Lean version Finsupp.single_apply tests the evaluation "
+     "index first. Check the orientation of the requested equality. Prefer a "
+     "sequence of rw steps for Finsupp.smul_apply and AddMonoidAlgebra.coeff_smul_apply "
+     "before zsmul_eq_mul. For h an additive hom use map_zsmul h n f with integer n "
+     "before vector f. A zero finitely supported function may still need "
+     "Finsupp.zero_apply after rewriting a coefficient."),
 )
 LIMIT = 24576
 
@@ -54,11 +76,15 @@ def guided(request, sensitive):
         raise ValueError("guidance already applied")
     module = request["module"]
     rules = STATEMENT if request["role"] == "statement" else PROOF
+    if request["role"] == "statement" and request.get("checklist"):
+        rules = RECEIPT + rules
     if request["role"] == "proof":
         if module.startswith(("CombUnipotent.AC.Seed", "CombUnipotent.AC.Augment")):
             rules = PAIR + rules
         elif module.startswith("CombUnipotent.CountingProof.HOne"):
             rules = HECKE + rules
+            if module.startswith("CombUnipotent.CountingProof.HOneV"):
+                rules = COLUMNS + rules
     limit = LIMIT - (4608 if request.get("previous_attempt") else 0)
     extra = ""
     labels = []

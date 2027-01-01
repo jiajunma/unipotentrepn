@@ -1,0 +1,219 @@
+\chapter{Differentiating the linear block expression}
+\label{chap:ray_test}
+
+For the separation argument in A-2.3, C-2.20 and C-9.5 the test is taken in
+independent real logarithms. Restriction to the path comes last. This calculation
+concerns the explicit finite expression. Identifying it with a character, and
+proving the estimates for the residual factor in that application, remain separate
+tasks.
+
+\section{Locality and eigenvalues}
+\label{sec:dlt_local}
+
+\begin{definition}[Tests on independent axes]
+  \label{def:dlt_ops}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayShift, BMSZ.Counting.Continuation.AV.Packet.rayStep, BMSZ.Counting.Continuation.AV.Packet.raySteps}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayRootValue, BMSZ.Counting.Continuation.AV.Packet.rayEigenvalue, BMSZ.Counting.Continuation.AV.Packet.rayAxisTests}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.raySymbol, BMSZ.Counting.Continuation.AV.Packet.rayTests, BMSZ.Counting.Continuation.AV.Packet.rayTest}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.raySymbolProduct, BMSZ.Counting.Continuation.AV.Packet.rayAtom, BMSZ.Counting.Continuation.AV.Packet.rayExpSum}
+  \leanok
+  On real logarithms $u=(u_i)$ indexed by a finite set, translate the $i$th
+  coordinate by $t$. Apply the second derivative along that line at zero and
+  subtract $z^2 F(u)$. Compose such operations in list order, with the last applied
+  first. For a list $L$ of complex parameters use every pair $(i,z)$ with $z$ in
+  $L$, retaining repetitions. Write $P(v)=\prod_{z\in L}(v^2-z^2)$ and $S(x)=\prod_i
+  P(x_i)$. We use the exponential terms $c\exp\langle x,u\rangle$ with real $x$ and
+  complex $c$, and their finite sums.
+\end{definition}
+
+\begin{lemma}[Locality of the test]
+  \label{lem:dlt_germ}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_shift_at, BMSZ.Counting.Continuation.AV.Packet.ray_shift_zero, BMSZ.Counting.Continuation.AV.Packet.ray_shift_continuous}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_shift_local, BMSZ.Counting.Continuation.AV.Packet.ray_step_local, BMSZ.Counting.Continuation.AV.Packet.ray_step_germ}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_steps_germ, BMSZ.Counting.Continuation.AV.Packet.ray_test_germ}
+  \leanok
+  \uses{def:dlt_ops}
+  If two functions coincide in a neighbourhood of a point, their transforms by any
+  test list agree in a neighbourhood of that point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translation in the chosen coordinate is continuous in the displacement and has the
+  original value at zero. Restrict the local equality to the line and take
+  derivatives twice, using locality each time. The resulting equality at each point
+  in the open neighbourhood gives equality of germs after one step. Induct over the
+  list, starting with the identity.
+\end{proof}
+
+\begin{lemma}[An exponential on a line]
+  \label{lem:dlt_step}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_shift_pairing, BMSZ.Counting.Continuation.AV.Packet.ray_atom_factor, BMSZ.Counting.Continuation.AV.Packet.ray_linear_derivative}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_real_derivative, BMSZ.Counting.Continuation.AV.Packet.ray_complex_derivative, BMSZ.Counting.Continuation.AV.Packet.ray_weighted_derivative}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_atom_derivative, BMSZ.Counting.Continuation.AV.Packet.ray_step_value}
+  \leanok
+  \uses{def:dlt_ops}
+  A step for $(i,z)$ multiplies a single term by $x_i^2-z^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Translation adds $t x_i$ to the pairing. Split the exponential into its value at
+  zero and the factor $\exp(t x_i)$. Differentiate in the real variable, include the
+  result in the complex numbers and keep the coefficient fixed. Repeating gives a
+  factor $x_i^2$ at zero. Subtract the prescribed multiple.
+\end{proof}
+
+\begin{lemma}[A finite sum of exponentials]
+  \label{lem:dlt_finite}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_sum_line, BMSZ.Counting.Continuation.AV.Packet.ray_sum_line_function, BMSZ.Counting.Continuation.AV.Packet.ray_second_line}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_step_sum, BMSZ.Counting.Continuation.AV.Packet.ray_steps_sum, BMSZ.Counting.Continuation.AV.Packet.ray_eigen_nil}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_eigen_cons, BMSZ.Counting.Continuation.AV.Packet.ray_eigen_append}
+  \leanok
+  \uses{lem:dlt_step}
+  For a finite list of steps the transform of a finite exponential sum is the sum
+  with each coefficient multiplied by the product of its own factors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the finite sum to the line. The individual line functions have both
+  derivatives everywhere, so differentiation commutes with the finite sums twice.
+  Distribute the subtraction over that sum. Induct over the list, multiplying the
+  factors and using the empty product for no steps. Concatenation multiplies the two
+  products.
+\end{proof}
+
+\begin{lemma}[Total symbol]
+  \label{lem:dlt_common}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_axis_symbol, BMSZ.Counting.Continuation.AV.Packet.ray_list_symbol, BMSZ.Counting.Continuation.AV.Packet.ray_total_symbol}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_test_sum, BMSZ.Counting.Continuation.AV.Packet.ray_test_common}
+  \leanok
+  \uses{lem:dlt_finite}
+  The full test on a frequency $x$ has eigenvalue $S(x)$. A common value on the
+  summands factors out of the test of their sum.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate one coordinate list using the definition of $P$. Apply the concatenation
+  identity to the list of all axes and convert its product to the finite product
+  over the index type. Factor the common scalar by distributivity. This also covers
+  an empty sum or an empty set of axes.
+\end{proof}
+
+\section{Reference heights and reciprocal choices}
+\label{sec:dlt_heights}
+
+\begin{definition}[Opposite residues and the multiplier]
+  \label{def:dlt_parity}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayOpposite, BMSZ.Counting.Continuation.AV.Packet.rayMultiplier}
+  \leanok
+  For doubled natural reference heights $A_i$ put $M=\prod_i P(A_i/2)$. Call the
+  residues opposite when for every $i$ and every $z$ in $L$ there exists an integer
+  $w$ with $2z=w$ and $A_i-w$ odd.
+\end{definition}
+
+\begin{lemma}[Opposite residues give a nonzero product]
+  \label{lem:dlt_nonzero}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_cast_half, BMSZ.Counting.Continuation.AV.Packet.ray_opposite_positive, BMSZ.Counting.Continuation.AV.Packet.ray_opposite_negative}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_opposite_factor, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_nonzero, BMSZ.Counting.Continuation.AV.Packet.ray_multiplier_nonzero}
+  \leanok
+  \uses{def:dlt_parity}
+  Under the opposite residue condition, $M\ne 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Embed each half height into the complex numbers. Equality with $z$ forces
+  $A_i-w=0$ and equality with $-z$ forces $A_i-w=-2w$. Both contradict oddness.
+  Factor the difference of squares and use the nonzero factors in both products,
+  including the empty products.
+\end{proof}
+
+\begin{lemma}[Invariance of the multiplier]
+  \label{lem:dlt_modes}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_symbol_negative, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_sign, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_absolute}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_symbol_square, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_height, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_position}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_symbol_frequency, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_block, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_slots}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_symbol_original, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_reference, BMSZ.Counting.Continuation.AV.Packet.ray_symbol_placed}
+  \leanok
+  \uses{def:dlt_ops,def:dlt_parity}
+  Assume the reference bijection to block slots identifies $A$ with the doubled slot
+  heights. Then $S(x)=M$ on every frequency obtained by slot placement, block
+  permutations and reciprocal choices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The square in each factor removes the sign at a coordinate. Take absolute values
+  and express a slot frequency by its half height. Reindex first by the placement,
+  then by the permutation in each block. Recombine the slots and use the reference
+  bijection to obtain the product defining $M$.
+\end{proof}
+
+\section{Passing from the chamber to the path}
+\label{sec:dlt_path}
+
+\begin{definition}[The finite polynomial and the trace expression]
+  \label{def:dlt_sum}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayTermIndex, BMSZ.Counting.Continuation.AV.Packet.rayTermSet, BMSZ.Counting.Continuation.AV.Packet.rayTermVector}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayTermCoeff, BMSZ.Counting.Continuation.AV.Packet.rayPolynomial, BMSZ.Counting.Continuation.AV.Packet.rayTrace}
+  \leanok
+  Fix the allowed reciprocal choices for the path and its order, the two families of
+  blocks, a reference placement, coordinate signs and a complex scalar. For each
+  choice and tuple of block permutations take the placed frequency with the product
+  of the scalar and determinant coefficient. Denote the sum of the exponential terms
+  by $F$. Write $R$ for the expression using the original products in the
+  independent logarithms.
+\end{definition}
+
+\begin{lemma}[Strict block inequalities near the path]
+  \label{lem:dlt_open}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_argument_continuous, BMSZ.Counting.Continuation.AV.Packet.ray_order_nearby, BMSZ.Counting.Continuation.AV.Packet.ray_block_nearby}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_chamber_open, BMSZ.Counting.Continuation.AV.Packet.ray_eventual_pair, BMSZ.Counting.Continuation.AV.Packet.ray_eventual_block}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_eventual_chamber}
+  \leanok
+  \uses{def:dlt_sum}
+  For fixed signs and placement satisfying the path order, every sufficiently deep
+  point lies in the open region where all block arguments are strictly decreasing.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each argument is a continuous signed coordinate, so each strict inequality
+  persists in a neighbourhood. The path order gives the eventual inequality for each
+  ordered pair of slots. Take the finite intersection within each block and then
+  across blocks. A block with fewer than two slots gives no constraint.
+\end{proof}
+
+\begin{lemma}[Expanding on a neighbourhood]
+  \label{lem:dlt_poly}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_mode_germ, BMSZ.Counting.Continuation.AV.Packet.ray_eventual_germ, BMSZ.Counting.Continuation.AV.Packet.ray_term_cast}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_term_split, BMSZ.Counting.Continuation.AV.Packet.ray_term_sum, BMSZ.Counting.Continuation.AV.Packet.ray_term_germ}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_terms_germ, BMSZ.Counting.Continuation.AV.Packet.ray_polynomial_value, BMSZ.Counting.Continuation.AV.Packet.ray_trace_value}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_polynomial_germ}
+  \leanok
+  \uses{lem:dlt_open}
+  For all sufficiently large $t$, $R$ and $F$ have the same germ at the point of the
+  path with parameter $t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each allowed choice restrict to the open chamber of the preceding lemma.
+  Expand the ordered factors in their permutation modes and cast the real
+  coefficients into the complex numbers. Distribute the scalar across this sum. The
+  finite product of indexing sets identifies the iterated sum with the sum defining
+  $F$. Intersect the finitely many neighbourhoods and eventual conditions.
+\end{proof}
+
+\begin{theorem}[The tested linear block expression]
+  \label{thm:dlt_trace}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_term_multiplier, BMSZ.Counting.Continuation.AV.Packet.ray_test_polynomial, BMSZ.Counting.Continuation.AV.Packet.ray_test_series}
+  \leanok
+  \uses{lem:dlt_germ,lem:dlt_common,lem:dlt_nonzero,lem:dlt_modes,lem:dlt_poly}
+  Suppose $A_i$ are the reference doubled heights. The full test takes $F$ to $MF$
+  everywhere. For all sufficiently large $t$ the value of the test on $R$ at the
+  path point equals $M$ times the original series at $t$. Under opposite residues
+  this multiplier is nonzero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the common multiplier for all placed frequencies in the finite sum. At each
+  sufficiently deep point locality replaces $R$ by $F$ before applying the test.
+  Substitute the polynomial value and the original trace value on the path. The
+  nonvanishing assertion follows from the parity calculation.
+\end{proof}

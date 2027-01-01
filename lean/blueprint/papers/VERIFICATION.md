@@ -2429,6 +2429,28 @@ found all 71 targets pending. Fresh replay checked 49 theorems, 18
 definitions and four constructors against their exact owners with no
 source differences and only the permitted axioms. This check preserves
 the hypotheses of the individual declarations.
+| K848A | abeb0e3abb | 71 | 88 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4934864, record check 4934942. |
+
+K848A covers [tests on the linear factors](https://github.com/jiajunma/unipotentrepn/issues/841)
+and the generic rank formula for the covariant lattice at `abeb0e3abb2a935e6447baa6bb99cb2280f45180`.
+Job 4934650 built the root and checked coverage. Job 4934995 checked
+the same library with the two new chapters, including 162,501 declarations
+and 119,658 theorems in 16,764 modules. Reader checked 65,243 distinct
+names in 736 chapters. The fresh replay matched all 71 owner environments
+and all 88 declarations. Job 4934935 compared the frozen project with the
+current sources. Only the allowed axioms occur. There are no separate
+statement specifications in this batch.
+
+* In A-9.5 the stable covariant lattice now carries the generic layer sum
+  at each specified principal prime. Its comparison with the filtration
+  on the actual induced pair remains open.
+* In A-2.3, C-2.20 and C-9.5 the ordered expression has a finite exponential
+  expansion near every sufficiently deep path point. The full differential
+  test has a common multiplier, nonzero for opposite residues. Establishing
+  the character identity and residual estimates remains open.
+* Job 4934951 matched all 68 proof bodies to Kimi. Kimi supplied 54
+  ordinary statements and Codex 14 key statements. The source comparison
+  includes one change outside the proof body in the lattice module.
 
 K847A through K847D cover [signed strata and ordered traces](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `0c81861abb6e16e234af0ad18639d0c4ff0a78ee`. Job 4932402 built and audited the root. Job 4934194
