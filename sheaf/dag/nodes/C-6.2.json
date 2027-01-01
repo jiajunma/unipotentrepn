@@ -1,0 +1,90 @@
+{
+  "id": "C-6.2",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/conventions.md §F6",
+  "statement": "C-6.2. In positive even orthogonal dimension there are two orbits of maximal null planes under the special group, exactly one compatible. In D* and even rank every stable half is compatible. The flags of (6.7) correspond bijectively to the Borels for all rows, giving the canonical coordinates (6.8).",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingSplitSpaces",
+    "C-6.1",
+    "CountingPrincipalRows",
+    "ReductiveCompactForm",
+    "CasianF2",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2 and 6. Use the ten original group labels and actual central sectors. Include the empty diagram and zero spaces. Use the reversed top pairing in C04 and the stipulated orientations and covers.",
+    "issue": 821,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/conventions.md",
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/orientation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=41"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/conventions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In type $D,D^*$ let $P$ be a maximal null $n$-plane\nin dimension $2n$. Choose a basis and extend by a\ndual null basis in reverse order as in T1. Its total\nwedge is independent of the choices, since changing\nthe first basis acts by the inverse determinant on\nthe dual and changing dual lifts is triangular with\ndiagonal one. Sending such frames into each other gives\ntransitivity under the full isometry group. The special\ngroup identifies exactly the planes with equal wedge.\nIf $n>0$ exchanging one dual pair reverses that wedge.\nThis gives exactly two special orbits of planes, only\none of which is compatible with the prescribed wedge.\nIn dimension zero there is one plane.\n\nFor $D^*$ and $n$ even take a $j$-stable $P$.\nUse a basis of quaternionic pairs in it. Take ordinary\ndirect-order dual lifts in pairs. Indeed a vector dual\nto the first vector of one pair and pairing to zero\nwith all the others has $j$-image dual to the partner,\nby (6.3) and $j^2=-1$. Making the lifts null by\nsubtracting half the Gram columns preserves this\nproperty. In intrinsic terms the correction map from\nthe lift space into $P$ is characterized by pairing it\nwith the lifts to give half their form. Applying $j$\nto this characterization gives the same map by\nuniqueness. Reversing the order of the $n$ dual lifts\ncontributes $(-1)^{n(n-1)/2}=i^n$. The resulting\nwedge has exactly form (6.5) and pairing one by F5.\nThus **every** such stable plane is compatible.",
+      "uses": [
+        "CountingSplitSpaces",
+        "C-6.1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details for the Borel assertion of C-6.2.\nIn linear type take any complete flag. In alternating\nand symmetric type take a complete flag of subspaces\nin a maximal isotropic space with the stated convention\nin even orthogonal dimension. These exist by splitting\noff hyperbolic planes over $\\mathbf C$. To do so take\nan isotropic line, lift its dual and make it isotropic\nby the half-Gram correction in the symmetric case.\nAn isotropic line exists in a nondegenerate symmetric\nspace of dimension at least two by combining two\northogonal unit vectors with coefficients $1,i$.\nThe adapted paired bases show transitivity in the\nconnected group. In odd orthogonal dimension change\nthe sign of the middle unit vector if needed. In even\ndimension use the wedge condition, and in alternating\ntype every symplectic basis change preserves the top\npower of the form.",
+      "uses": [
+        "CountingSplitSpaces",
+        "CountingPrincipalRows"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The stabilizer is triangular on the frame completed\nby the perpendicular flag. Its diagonal entries are\narbitrary nonzero scalars on the successive flag lines,\ntheir reciprocals on the dual lines and one on the\nmiddle orthogonal line. It is connected and solvable.\nIndeed the diagonal section is a torus and the unit\nupper triangular kernel is connected by the finite\nlogarithm and exponential. For an isometry in the\nkernel the polynomial curve $\\exp(t\\log u)$ preserves\nthe form for integral $t$, hence for all $t$. Its\ndifferentiation gives the required skew condition.\nThe Lie algebra consists of a Cartan and the positive\nroot spaces since the upper entries have weights\n$e_i-e_j$ for $i<j$, also $e_i+e_j$ in the paired\ncases, $2e_i$ in the alternating one and $e_i$ in\nthe odd symmetric one. This is a maximal solvable\nalgebra. Any larger algebra stable under the Cartan\ncontains an opposite root line by diagonal projection,\nhence contains the corresponding simple three-dimensional\nalgebra. Thus the stabilizer is a Borel.",
+      "uses": [
+        "ReductiveCompactForm",
+        "CountingPrincipalRows"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely a connected solvable group in the defining\nrepresentation has an invariant line by triangularization.\nIn the alternating case this suffices to begin the\nisotropic flag. In the symmetric case, if the line is\nnonisotropic it is fixed pointwise and the perpendicular\nis stable. Take an invariant line there. Either it is\nisotropic or the fixed two-plane contains an isotropic\nline. Continue on line perpendicular modulo line.\nAt the final even symmetric plane the connected group\npreserves both null lines, so one can take the compatible\nextension. In linear type continue on the quotient by\nthe line. Hence every Borel is the stabilizer of such\na flag by maximality.",
+      "uses": [
+        "CasianF2",
+        "JosephFiniteModules",
+        "C-6.1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For uniqueness consider the diagonal torus of one\nsuch stabilizer. Its invariant lines in the defining\nrepresentation are coordinate lines, since the\nweights listed on the axes are distinct. Except at the\nlast even symmetric plane the only possible first\ninvariant line of a full allowed flag is the first\naxis. Indeed the upper difference entries move later\npositive axes, and the upper sum entries move each\ndual axis when at least two pairs remain. For one\npair the $2e_1$ or $e_1$ entry moves the dual in\nalternating or odd symmetric type. The middle line is\nnonisotropic. At the final even symmetric plane only\none of the two choices has the required wedge.\nThe same argument applies in the perpendicular quotient,\nwhere all remaining upper root groups still act.\nThe linear case uses just the differences. This proves\nuniqueness, including ranks zero and one. The diagonal\nquotient acts on the successive flag lines, giving\n(6.8). Two identifications by transport differ by a\nstabilizer, which acts trivially on this abelian\nquotient. This proves the required choice independence.",
+      "uses": [
+        "CountingPrincipalRows",
+        "CasianF2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

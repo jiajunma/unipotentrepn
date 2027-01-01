@@ -512,6 +512,20 @@ of the principal-row test, including the orthogonal and toral
 boundaries, then take the central quotient in the covered unitary
 case. Keep (2.2) separate from the weaker test on that quotient.
 
+[Simple reflection moves at constant annihilator dimension](joseph/equal-degree.md)
+prove an extension for C-4.19. Q2–3 rule out arrows between
+different real cells over the same double cell by positivity
+and the spectral radius. Q4 uses the two projected tests on each
+simple letter to prove (4.16) and connectivity for these extra
+moves. C-4.18 still uses only its prescribed smaller list.
+
+[The comparisons in Counting §§2, 3 and 6](counting/conventions.md)
+give C-2.9, C-2.25, C-3.7, C-3.25 and C-6.1, 2, 4, 8 under their
+numbered IDs. F3 obtains (3.9) from the integral Coxeter systems
+without using C-3.6. K1 needs just the root-sign test at one wall
+at a time. F5–8 use the corrected reversed top pairing in every
+dimension.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.

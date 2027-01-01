@@ -1,0 +1,36 @@
+{
+  "id": "CountingEqualDegreeMove",
+  "kind": "definition",
+  "source": "lean/blueprint/papers/joseph/equal-degree.md",
+  "statement": "Write $H=W(\\Lambda)$, $S$ its simple reflections and\n$N$ the number of positive roots of the ambient group. Use\nthe regular simple basis $c_a$ in the highest weight case\nand the regular simple basis $b$ for the given admissible\npairs as in [V1](../casian/tensor.md). The left label of $b$\nis the highest weight left cell of $a$ if the annihilators\nmatch at one dominant regular point, as in C-4.6. For\neither basis element $x$ put\n$$\n   t(x)=\\dim\\operatorname{AV}(\\operatorname{Ann}x(\\eta)),\n   \\qquad A_s=1+s .\n$$\nUse a regular dominant $\\eta$. To compute the move do\nnot test for membership in a cell. Keep\n$$\n    Q_s(x)=\\{ x' : [x'] A_s x\\ne0,\\quad t(x')=t(x) \\}.       \\tag{Q1}\n$$\nLoops may be retained. For a highest weight left cell $L$\ntake all left labels of $Q_s(c_a)$ for one representative\n$a$ of $L$. Denote this set by $Q_s^L(L)$ provisionally.",
+  "stmt_deps": [
+    "CountingRealCells",
+    "CountingFamilyOfCell",
+    "CountingEdgeData"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "Counting v4 Remark 4.19 and (4.16). In every integral type on the space of coherent simple pair classes with the full compact group, and on highest weight families, add the simple moves selected by equality of annihilator dimension. C-4.18 concerns the smaller list of moves under its original exclusions.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/equal-degree.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

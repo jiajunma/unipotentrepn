@@ -1,0 +1,57 @@
+{
+  "id": "C-6.4",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/conventions.md §F7",
+  "statement": "C-6.4. The orbit in C-6.3 is necessarily the fixed dual orbit away from a nonempty very even diagram of D or D*. At that boundary the diagram has two possible dual orientations.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "CountingPrincipalRows",
+    "CountingLemma63",
+    "SpecialOrthogonalOrientation"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2 and 6. Use the ten original group labels and actual central sectors. Include the empty diagram and zero spaces. Use the reversed top pairing in C04 and the stipulated orientations and covers.",
+    "issue": 754,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/conventions.md",
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/orientation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=44"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/conventions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the dual groups of §2 for the rows of (6.1). The Jordan strings\nof P3 give a\nsingle orbit at every allowed shape under the full linear\nor isometry group, by the primitive form classification\nG1.\nIn the linear sign quotient the adjoint action is unchanged.\nFor a symmetric form a primitive multiplicity isometry\nof determinant minus one on an odd length string induces\ndeterminant minus one on the whole space, so can adjust\nthe determinant of a conjugating isometry. If all lengths\nare even, each isometry in the centralizer has determinant\none. On the string filtration it contributes one\ndeterminant of the primitive action per string level and\nthe remaining triangular factor has determinant one.\nThe product over even string lengths is one. Hence in\npositive dimension there are exactly two connected\norbits in that case, and at zero just one. Odd total\ndimension forces an odd length. In C-6.3 the orbit\nchosen by the marked Cartan is therefore the prescribed\norbit except possibly for a nonempty very even diagram\nin $D,D^*$. No uniqueness of a relevant orientation\nis inferred from the diagram alone.",
+      "uses": [
+        "ACG1",
+        "CountingPrincipalRows",
+        "CountingLemma63",
+        "SpecialOrthogonalOrientation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}
