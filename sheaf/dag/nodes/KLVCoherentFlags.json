@@ -1,0 +1,97 @@
+{
+  "id": "KLVCoherentFlags",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/families.md §W1",
+  "statement": "Formula (K48) identifies both bases with coherent families and is an isomorphism with covariance (K49) on changing the positive system.",
+  "stmt_deps": [
+    "KLVFamilyMap"
+  ],
+  "proof_deps": [
+    "KLVRegularPairs",
+    "CasianD4",
+    "CasianScalarRing",
+    "CasianLocalization",
+    "CasianExactSections",
+    "KLVFrameLabels",
+    "CountingAnalyticTensors",
+    "CountingTheorem41",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the notation of E5. For every $\\lambda\\in\\Lambda$ put\n$$\n \\begin{aligned}\n   (A_R E_\\gamma)(\\lambda)\n     &=\\sum_i(-1)^i[H^i(Y,\\mathcal I_R(\\gamma,\\lambda))],\\\\\n   (A_R B_\\gamma(1))(\\lambda)\n     &=\\sum_i(-1)^i[H^i(Y,\\mathcal L_R(\\gamma,\\lambda))].\n \\end{aligned}                                                     \\tag{K48}\n$$\nHere and hereafter use the complex vector space on\nall primed symbols at $v=1$. Both rows give coherent\nfamilies and agree as the indicated single linear map.\nFor finiteness apply D4 and L4 of the flag argument at\neach scalar parameter. The invariant symbol and compact\nsymbol bounds used for admissibility require only the\nscalar and the equivariance conditions. The central\naction on cohomology is the specified one by L2,\nalso for singular weights. Thus these are classes of\nadmissible finitely generated pairs in the prescribed\nblock, with the full group action.",
+      "uses": [
+        "KLVRegularPairs",
+        "CasianD4",
+        "CasianScalarRing",
+        "CasianLocalization",
+        "CasianExactSections",
+        "KLVFrameLabels",
+        "CountingAnalyticTensors",
+        "CountingTheorem41",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a character $\\beta$ of the complex matrix torus,\nwrite $\\mathcal B_\\beta$ for the line bundle of\nfibre character $\\beta$. Tensoring with this line\ntakes the two objects at $\\lambda$ to the corresponding\nones at $\\lambda+\\beta$. Indeed the diagonal Lie\naction changes the vertical weight by $\\beta$ as\nin L3. It is an exact equivalence with inverse twist,\npreserves (K12) with precisely the indicated increment,\nand commutes with normal extension and open push\nby local trivialization, or by restriction and\nadjunction for an equivalence. It therefore also\ntakes the unique simple submodule to the required\none. For a finite tensor from (6.1) take the\ntrivial vector bundle with that action. Its stable\nfiltration by the Borel weight lines at the base\nflag, transported by the complex group, is an\nequivariant bundle filtration with these lines\nas quotients. The tensor filtration is exact over\nfunctions since the bundles split locally, and\nis stable under the diagonal Lie letters and all\ncompact components. Only the successive quotients\nneed scalar vertical actions. The cohomology\nEuler sum therefore satisfies exactly the tensor\nequations, with weight multiplicities. This also\ncovers virtual tensors by linearity. The compact\nvalues of these tensors are the ones through\n$\\iota$ by the analytic weight calculation.",
+      "uses": [
+        "KLVRegularPairs",
+        "CasianD4",
+        "CasianScalarRing",
+        "CasianLocalization",
+        "CasianExactSections",
+        "KLVFrameLabels",
+        "CountingAnalyticTensors",
+        "CountingTheorem41",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a regular antidominant point for $R$ on the\nintegral roots the cohomologies reduce to sections\nby L3 and give (K46). Evaluation is injective\nand onto there by C-4.1. This proves both the\ncompatibility in (K48) and that $A_R$ is an\nisomorphism onto the primed coherent space.\nFor the use of the primed sector take the central\nprojector commuting with tensors or restrict to\nthe indicated simple basis at evaluation.\nEvery necessary regular point exists by adding\nlarge multiples of $-2\\rho_R$.\n\nFor $w\\in W_\\Lambda$ there is a covariance\nformula with the cross action of (4.5),\n$$\n                A_{wR} E_{w\\times\\gamma}\n                          =w(A_R E_\\gamma).                      \\tag{K49}\n$$\nIn fact the marking changes to $\\xi w^{-1}$,\ngiving the same physical flag at the new system.\nThe physical scalar at $\\lambda$ is the old one\nat $w^{-1}\\lambda$. The increment of (4.5)\nis exactly the difference that evaluates\n$\\Gamma$ at $w^{-1}\\lambda$ and replaces its\nreference delta by the new one. The latter\ncancels in (K12), while the physical $p_y$\ndoes not change. Thus the two operators have\nthe same leading label and ordinary extension\nby E5. This proves (K49) at every parameter.\nIt is a formula comparing **different** systems.",
+      "uses": [
+        "KLVRegularPairs",
+        "CasianD4",
+        "CasianScalarRing",
+        "CasianLocalization",
+        "CasianExactSections",
+        "KLVFrameLabels",
+        "CountingAnalyticTensors",
+        "CountingTheorem41",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

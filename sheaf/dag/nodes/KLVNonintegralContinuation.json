@@ -1,0 +1,117 @@
+{
+  "id": "KLVNonintegralContinuation",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/families.md §W5",
+  "statement": "For a nonintegral simple change the two relative derivatives give (K54), carrying the input section test to the output with weight raised by dα. Thus the isomorphisms of families obey (K53).",
+  "stmt_deps": [
+    "KLVFamilyMap"
+  ],
+  "proof_deps": [
+    "KLVAffineImage",
+    "KLVCoherentFlags",
+    "KLVRelativeOperators",
+    "KLVPartialFibre",
+    "KLVFrameDescent",
+    "KLVRegularPairs",
+    "KLVFrameLabels",
+    "KLVNonintegralOperator",
+    "CasianD4",
+    "CountingTheorem41"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We calculate sections of this operator image.\nThe right action of the rank-one group on the\ntwo columns gives operators $E,F,H$ on $P$ by\ndifferentiation along\n$$\n (x,x'+b x),\\qquad (x+b x',x'),\\qquad\n                         (c x,c^{-1} x') .\n$$\nFor $H$ use the logarithmic derivative at\n$c=1$. They satisfy\n$[H,E]=2E,\\ [H,F]=-2F,\\ [E,F]=H$, as follows\nby acting on the two columns and then by the\noperator relations. These are the derivatives\nof right motion of the arguments. They commute\nwith the left Lie and compact actions. With\nrespect to the powered torus on **sections**\nthe action of $a$ uses argument multiplication\nby $a^d$ on the first frame and by $s_\\alpha(a)^d$\non the second. Thus $H$ acts as the coroot\ndifferential of this action divided by $d$.\n\nOn inverse images in $W$ of affine charts in\n$Y$ via the **first** flag projection, $E$\nis locally nilpotent on sections of $P$ and\n$\\ker E$ consists exactly of the sections\nfrom the first frame. Indeed $p_1$ is an affine\ntranslation torsor, with fibre derivative $E$.\nThese assertions in a translation chart are\npolynomial differentiation over the coefficient\nmodule and the assertions glue by a finite\ncover. On these invariant opens $H$ is diagonal\nwith all weights nonintegral. The power kernel\nacts by (K11) since a $d$-th root of unity on\nthe coroot fixes both frames. Consequently the\nweights are congruent to $-\\tau$ modulo integers.\nAll sections are finite sums of weight sections\nby the algebraic torus action.",
+      "uses": [
+        "KLVAffineImage",
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVPartialFibre",
+        "KLVFrameDescent",
+        "KLVRegularPairs",
+        "KLVFrameLabels",
+        "KLVNonintegralOperator",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any vector space $C$ with these three properties\none has\n$$\n       C=\\bigoplus_{a\\ge0}F^a\\ker E,\\qquad\n                F\\text{ injective},\\qquad C/FC=\\ker E             \\tag{K54}\n$$\nwhere the last identification is induced by\ninclusion. For a primitive vector $u$ of weight\n$p$ the identity\n$E F^a u=a(p-a+1)F^{a-1}u$ follows from the\nbrackets. The iterated coefficient of $E^a F^a$\nis nonzero. Thus the largest power in any finite\ndependence is impossible by applying that many\n$E$'s, after separating weights. Conversely for\na weight vector with last nonzero derivative\n$E^a c$, subtract the unique multiple of\n$F^a E^a c$ killing that derivative and continue\ndownwards. This gives the decomposition, and\nboth other assertions follow from the same\nnonvanishing.",
+      "uses": [
+        "KLVAffineImage",
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVPartialFibre",
+        "KLVFrameDescent",
+        "KLVRegularPairs",
+        "KLVFrameLabels",
+        "KLVNonintegralOperator",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By (K50) the relative complex for $p_2$ is\n$$\n                         P\\xrightarrow{F}P\\eta_F\n$$\nin degrees $-1,0$, where $\\eta_F(F)=1$. On the\nabove opens the two terms have no higher\ncohomology. Indeed the frame preimage of an affine\nopen is affine and $p_1$ is affine. The same holds\non intersections. Thus the alternating cover\ncomplex computes the global image cohomology\nby the relative complex, even though the opens\nused are defined by the first projection.\nInclusion of the $E$-kernel times $\\eta_F$ in\ndegree zero is a quasi-isomorphism on this\ncalculation by (K54). This comparison respects\nrestrictions and left Lie and compact actions.\nFor compact action use also the pulled back\ncovers on the product with the acting group as\nin D4. The functional $\\eta_F$ is invariant\nunder left motion and has **weight $d\\alpha$**\nfor the paired right power action on sections.\nIndeed argument multiplication by $a^d$ sends\nthe tangent $F$ to $\\alpha(a)^d F$, by conjugating\nthe negative root vector by $a^{-d}$.",
+      "uses": [
+        "KLVAffineImage",
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVPartialFibre",
+        "KLVFrameDescent",
+        "KLVRegularPairs",
+        "KLVFrameLabels",
+        "KLVNonintegralOperator",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that the weight $-dt$ of the original\nsection complex becomes $-dt+d\\alpha=-dt'$,\nwhere $t'=q+\\rho_{R'}$ is read in the fixed\nabstract coordinates. All other weights shift\nin the same way. The identification is exactly\nthe output convention of S1 and preserves the\ncentral sector. Taking these weight spaces in\nderived global sections is the same as taking\nglobal sections on the flags after O5, because\nthe torsor is affine and taking weights is exact.\nThus the original and output alternating classes\nagree at $q$. By W4 the output class is evaluated\nby $A_{R'} T_\\alpha(1)$ and the input by $A_R$.\nC-4.1 gives (K53). In particular one must use\n(K22) on paired genuine rotations. No permutation\nassumption for those symbols is made in (K54).",
+      "uses": [
+        "KLVAffineImage",
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVPartialFibre",
+        "KLVFrameDescent",
+        "KLVRegularPairs",
+        "KLVFrameLabels",
+        "KLVNonintegralOperator",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

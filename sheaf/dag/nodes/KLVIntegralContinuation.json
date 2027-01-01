@@ -1,0 +1,107 @@
+{
+  "id": "KLVIntegralContinuation",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/families.md §W3",
+  "statement": "The coherent action of an integral simple reflection in system R is exactly 1+Uα(1) in the ordinary basis by (K51)–(K52).",
+  "stmt_deps": [
+    "KLVFamilyMap"
+  ],
+  "proof_deps": [
+    "KLVCoherentFlags",
+    "KLVRelativeOperators",
+    "KLVIntegralDescent",
+    "KLVIntegralOperator",
+    "KLVRegularPairs",
+    "KLVTransferComposition",
+    "CasianD4",
+    "CountingTheorem41"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $\\alpha$ be simple in $R$ and integral. Then\n$$\n                 s_\\alpha A_R=A_R(1+U_\\alpha(1)).                 \\tag{K51}\n$$\nChoose $q$ regular antidominant on the integral\nsystem and put $h=-\\langle q,\\alpha^\\vee\\rangle>0$,\nso $\\tau=1-h$ in R4. We prove the identity on any\ncoherent equivariant module $\\mathcal M$ of this\ntwist, transported to $s_\\alpha q$ by the line\n$\\mathcal B_{h\\alpha}$. This suffices on the\nordinary extensions by W1.\n\nFirst normalize by (K14), writing\n$M^0=\\mathcal M\\otimes\\mathcal B_{-\\tau\\omega}$.\nUse $\\widehat G$ for this temporary twist, so\na line for $\\omega$ is available. By W2 it\nis the model on $Y$ of a module on $X_\\alpha$\nobtained by descending under scaling. Indeed\non $X$ changing the torus weight by $-d$ times\na character implements the line twist by O5.\nIn the coroot direction the new weight is\nzero. In (K13) take direct image under $\\pi$\nand ordinary left pullback under $\\pi$, then\nreturn to the original twist by\n$\\mathcal B_{\\tau\\omega}$. This defines a\nbounded complex with coherent cohomology by\nF1, W2 and smooth pullback. For the last\ncoherence assertion use product charts, where\nthe added constant connection is finitely\npresented. The kernel values after the last\ntwist are the original ones since the central\nactions on the partial line are trivial on\nthe variety and retained on the coefficients.",
+      "uses": [
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVIntegralDescent",
+        "KLVIntegralOperator",
+        "KLVRegularPairs",
+        "KLVTransferComposition",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Its class on (K46) is $U_\\alpha(1)$ of the\noriginal class. In fact the de Rham calculation\nis (K17) by (K39) and W2. For a simple input\nuse E4, R4 and R5. The shift for descending\nunder scaling is undone in pulling back to\nthe original frame space. The assertion for\nevery input follows by additivity, with (K46)\napplied to alternating cohomology of the complex.\n\nIt remains to compute the global sections Euler\nclass of this operation in the original block.\nWrite $\\bar\\pi:Y\\to Y_\\alpha$ for the flag\nprojection and put\n$$\n                 V=\\bar\\pi_* \\mathcal B_{\\tau\\omega}.\n$$\nThis is a homogeneous vector bundle with no higher\nimages, since the line has degree $-\\tau=h-1$\non the projective line. In fact the positive\nweight-one fibre is the tautological line of\nthe two-column model. The sections of its\n$(h-1)$-st dual power are binary forms, with\na fixed central character from the original\nline. Their Borel weights are\n$\\tau\\omega+i\\alpha$ for $0\\le i<h$ by the\ntwo coordinates. The radical of the parabolic\nacts trivially on the fibre bundle over that\nline since it is contained in every flag\nradical there. The relative cotangent line\nhas fibre weight $\\alpha$.",
+      "uses": [
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVIntegralDescent",
+        "KLVIntegralOperator",
+        "KLVRegularPairs",
+        "KLVTransferComposition",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By (K50), the projection formula for the\nbundle $V$ and the vanishing just proved,\nthe desired Euler class is the Euler class\non $Y$ of\n$$\n       \\bar\\pi^*V\\otimes\n              [M^0\\longrightarrow\\Omega^1_{\\bar\\pi}\n                                           \\otimes M^0][1],       \\tag{K52}\n$$\nwhere the unshifted first term is in degree\nzero. To verify the formula one may first do\nboth pushes on a product chart over a partial\nframe. Taking the horizontal weight gives the\nrelative differential on $M^0$. Pulling the\nresult back and twisting by the return line,\nthen taking line cohomology, tensors the\npartial result by $V$. Pushing that tensor\nback inside the first relative complex gives\n(K52). The maps are equivariant and use the\nprojectable Lie action on relative forms from\nW2, so this computes the diagonal pair action.\nThe temporary covering values cancel also on\nthis expression.",
+      "uses": [
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVIntegralDescent",
+        "KLVIntegralOperator",
+        "KLVRegularPairs",
+        "KLVTransferComposition",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Filter $\\bar\\pi^*V$ by its Borel line filtration\nas in W1 in **each term**. The two lists of\ntwists of $\\mathcal M$ after cancellation are\n$i\\alpha$ with $0\\le i<h$ in degree $-1$ and\n$(i+1)\\alpha$ for the same indices in degree\nzero. Each has admissible finite cohomology in\nthe sense of D4, so the hypercohomology Euler\nclass is the difference of these sums even\nthough the relative differential need not\npreserve the filtration. It telescopes to\n$$\n    [R\\Gamma(\\mathcal M\\otimes\\mathcal B_{h\\alpha})]\n                             -[R\\Gamma(\\mathcal M)] .\n$$\nHere brackets on a complex denote the alternating\nsum of its cohomologies. This proves (K51) by\nevaluation injectivity, since $s_\\alpha q=q+h\\alpha$.\nIt includes $h=1$ with a single line in each list.",
+      "uses": [
+        "KLVCoherentFlags",
+        "KLVRelativeOperators",
+        "KLVIntegralDescent",
+        "KLVIntegralOperator",
+        "KLVRegularPairs",
+        "KLVTransferComposition",
+        "CasianD4",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

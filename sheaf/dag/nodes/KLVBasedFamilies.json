@@ -1,0 +1,65 @@
+{
+  "id": "KLVBasedFamilies",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/families.md §W6",
+  "statement": "The map (K55) is independent of R, injective and W_b × W_g equivariant. It preserves the corresponding simple flag families as well as the ordinary extensions.",
+  "stmt_deps": [
+    "KLVFamilyMap"
+  ],
+  "proof_deps": [
+    "KLVIntegralContinuation",
+    "KLVNonintegralContinuation",
+    "KLVCoherentFlags",
+    "KLVBlockOperators",
+    "CountingLemma612",
+    "CountingProposition613",
+    "KLVProductColumns",
+    "KLVNonintegralOperator"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the original block embedding write $P$ for\n(K23) on its first copy at $v=1$. In this paragraph\nit acts on the ordinary symbols. Put\n$$\n       \\varphi_R=A_R P(A_{R_b}\\otimes A_{R_g})^{-1}.              \\tag{K55}\n$$\nThis map is independent of $R$. To check an\nintegral adjacent change, (K49) and (K51) give\n$$\n   A_{s_\\alpha R}\n       =A_R(1+U_\\alpha(1))\\,P_{s_\\alpha}^{-1},\n$$\nwhere $P_s$ permutes the paper symbols by\n$s\\times$. Each factor on the right after\n$A_R$ respects (K23) and agrees on it with\nthe corresponding change in the active factor\ntensored with the identity. For the first one\nuse C4. For the permutation use (4.5) and\nC-6.12. The same argument works when the\nother factor is empty. For a nonintegral change\nuse (K53) on both sides and C4. The maps in\n(K53) are invertible by S3–S4. Thus (K55)\nis unchanged across each wall. All systems are\nconnected by such steps, by following a generic\nline segment between chambers, avoiding\ncodimension-two intersections.\n\nFor $w\\in W_b\\times W_g$ apply (K49) on all\nthree groups and use cross equivariance again.\nIt gives $\\varphi_{wR}=w\\varphi_R w^{-1}$,\nso the map intertwines this entire group,\nincluding its elements outside $W(\\Lambda)$.\nIt is injective by C-6.13 and W1. Moreover\nit takes the product of the two families\n$A_{R_f} B_f(1)$ to $A_R B_{\\Phi_1(b,g)}(1)$\nby U6. This proves the coherent and based\ncomparison for the flag families. For the\npaper take $R=-R_0$, so dominant points in\nthe paper are antidominant on the integral\nroots of this system.",
+      "uses": [
+        "KLVIntegralContinuation",
+        "KLVNonintegralContinuation",
+        "KLVCoherentFlags",
+        "KLVBlockOperators",
+        "CountingLemma612",
+        "CountingProposition613",
+        "KLVProductColumns",
+        "KLVNonintegralOperator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

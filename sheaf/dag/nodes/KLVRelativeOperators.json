@@ -1,0 +1,70 @@
+{
+  "id": "KLVRelativeOperators",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/families.md §W2",
+  "statement": "Ordinary operator pull and smooth push use the shifted test and (K50) with the actual projectable Lie actions. The formulas respect frame weights and strong equivariance.",
+  "stmt_deps": [
+    "KLVFamilyMap"
+  ],
+  "proof_deps": [
+    "KLVTransferComposition",
+    "KLVProjectiveTest",
+    "KLVSpencer",
+    "KLVOpenComparison",
+    "KLVFrameDescent"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We record explicitly how to use (K32) for the maps\nbelow. Use left notation by converting both sides\nwith (K30). For a smooth map $p$ with fibre dimension\n$r$ the ordinary operator pullback on the left uses\nthe pullback of the function module and the chain\nrule. Its analytic test is smooth pullback with\nshift $[r]$ by the product calculation in E3 in\nlocal coordinates. Direct image is computed by\n$$\n               Rp_*\\big(\\Omega_{p}^{\\bullet}\n                                  \\otimes M\\big)[r]              \\tag{K50}\n$$\nwith the relative connection differential. Indeed\nthe transfer on product coordinates is the operator\nring on the base with the ordinary function module\nin the fibre variables. Resolve this last module\nby the left Spencer complex. Tensor and cancel\nthe base volumes in (K30) to get (K50). The base\noperator action uses horizontal lifts. Changing\na lift by a vertical field changes the Lie action\nby the differential anticommutator of contraction\nwith that field. This is the ordinary Cartan\nformula, checked on functions, sections and\none-forms by the Leibniz and curvature-zero rules.\nThus the action on cohomology for a projectable\nfield can also be read by letting the actual field\nact on the coefficients and on relative forms.\nThe relative complexes glue by (K32), and the same\ncalculation with a global vertical difference\ngives the homotopy also on the chart complex.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVProjectiveTest",
+        "KLVSpencer",
+        "KLVOpenComparison",
+        "KLVFrameDescent"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular for equivariant maps the actions on\nthe direct image cohomologies are strong. On the\nrelative complex the derivative of the group acts\nby the projectable fields just described. More\nintrinsically, pull (K32) to the product with the\ngroup, constant in the group variables. This\ncommutes with the image by the affine chart\nresolution and flat pullback, and the action\nidentification is an operator map in all variables\nas in E3. Differentiating it gives the assertion.\nThe same argument identifies the group actions\nin (K39) for such maps. The local projection\ncalculation works with additional frame tori.\nFor a subtorus acting freely with trivial stabilizer\nvalues on the powered action, take invariant\nsections in that direction. This is inverse to\nordinary operator pullback by the weight argument\nof O5 with vertical value zero. One can also take\na specified scalar weight in the remaining torus.\nOn product charts these operations commute with\nrelative forms and images along the other variables\nby exactness of weight spaces. Lie letters are\ncomputed by the same lifts. This describes any\ntwisted partial flag operators used below by\nordinary ones before taking their weights.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVProjectiveTest",
+        "KLVSpencer",
+        "KLVOpenComparison",
+        "KLVFrameDescent"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

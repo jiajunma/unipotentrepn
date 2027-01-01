@@ -1,0 +1,79 @@
+{
+  "id": "KLVAffineImage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/families.md §W4",
+  "statement": "The affine determinant operator has bounded coherent direct image and realizes the analytic calculation (K19) on simple inputs and Tα(1) on classes.",
+  "stmt_deps": [
+    "KLVFamilyMap"
+  ],
+  "proof_deps": [
+    "KLVRelativeOperators",
+    "KLVDeterminantImage",
+    "KLVNonintegralOperator",
+    "KLVCrossingTest",
+    "KLVTransferComposition",
+    "KLVRegularPairs",
+    "KLVProjectiveTest",
+    "KLVOpenComparison"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/families.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a nonintegral simple $\\alpha$ put $R'=s_\\alpha R$.\nWe claim\n$$\n                     A_R=A_{R'} T_\\alpha(1).                      \\tag{K53}\n$$\nThe integral positive systems agree, so use a\nsingle regular $q$ antidominant for both. Work\non $X$ and use left operators. For a module $M$\nat the input take on the space $W$ of S1 its\nordinary operator pullback $P=p_1^* M$. Apply\n$p_{2+}$. This gives a bounded coherent complex\non the output frames and sends the test of\na simple to (K19). Here is the verification\nfor the nonproper part of this assertion.\n\nCompactify as in S1. Near the missing section\nuse the coordinates there, in particular\n$x=w/z$ for the input frame with first-line\nsection $w$ and missing divisor $z=0$. By\nthe Euler argument of O5 in the scaling\ndirection, in these coordinates $P$ is the\nexterior product of a coherent module on the\nfirst-line chart, the ordinary constant connection\nin the extra affine direction and a rank-one\nmodule in $z$ with nonintegral Euler eigenvalue.\nFor example in the old scalar coordinate the\neigenvalue is $-\\tau$ on the chosen weight,\nso in $z$ it is $\\tau$. This local description\nfollows by taking the chosen torus eigenspace\nin a product chart and multiplying by all\nLaurent powers. Taking that eigenspace gives\na coherent module over the other operators\nby the same finite generation argument as\nin O5.",
+      "uses": [
+        "KLVRelativeOperators",
+        "KLVDeterminantImage",
+        "KLVNonintegralOperator",
+        "KLVCrossingTest",
+        "KLVTransferComposition",
+        "KLVRegularPairs",
+        "KLVProjectiveTest",
+        "KLVOpenComparison"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The direct extension is ordinary localization\nsince the inclusion is affine. In one variable\nthe localized module with $z\\partial$ eigenvalue\n$\\tau$ on its generator is the quotient by\nthe single relation $z\\partial-\\tau$. Indeed\ndifferentiating gives every negative power,\nsince no factor $\\tau-j$ vanishes. Normal\nordering as in F6 proves independence. On\nthe analytic test at zero the transposed\ndifferential, up to sign, has diagonal entries\n$j+1+\\tau$ on the nonnegative powers. It has a\nconvergent inverse since these numbers avoid\nzero and grow linearly. Thus that test vanishes\nat the missing section and agrees with ordinary\nextension with zero stalk there. The calculation\nremains valid with a coherent module in the\nother variables by resolving it locally as in\nO1. The coefficientwise inverse converges on\nsmaller polydiscs in all parameters. This proves\ncoherence and the comparison for the open part\nof the compactification. Now apply F1, (K39)\nand W2 to the projective projection. On the\nordinary open the test is the pullback shifted\nby one, so the output at a simple is precisely\n(K19), with its equivariance by the same\nrestriction and action argument as in E3.\nIn particular (K46) on the output computes\n$T_\\alpha(1)$ on the input classes by S1–S4.\nAll statements here use the torus of the output\nidentified by $s_\\alpha$ as in S1.",
+      "uses": [
+        "KLVRelativeOperators",
+        "KLVDeterminantImage",
+        "KLVNonintegralOperator",
+        "KLVCrossingTest",
+        "KLVTransferComposition",
+        "KLVRegularPairs",
+        "KLVProjectiveTest",
+        "KLVOpenComparison"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
