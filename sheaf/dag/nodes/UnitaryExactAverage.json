@@ -1,0 +1,72 @@
+{
+  "id": "UnitaryExactAverage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/weyl.md §E4",
+  "statement": "For each large test the polynomially weighted finite measure (E6) has exact oscillator symbol (E7). The compact symbol (E8) satisfies (D8) and the two actual traces agree in (E9).",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "WeylCayleySymbol",
+    "UnitaryRealMoments",
+    "SchwartzFourier",
+    "WeylKernelLetters",
+    "UnitaryQuotientTrace"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. Assume the output π is nonzero and has a finite length admissible compact-finite pair of smooth vectors. Use the matrix groups for orbit geometry and the indicated genuine actions on covers.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/weyl.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/weyl.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $f$ be smooth with compact support in the open set\nof rank at least $n$ of the real dual of $G$. Rank uses\nthe trace coordinate in E3. It is allowed that the\nsupport misses the image of $\\mu$. Take $t>0$ tending\nto zero and choose tangent Lebesgue measure $dA$ on\nthe Lie algebra. On the Cayley domain put\n$$\n      P(A)=\\det_{\\mathbb R}(1-\\mathcal A/2),\n         \\qquad \\mathcal A(T)=AT .\n$$\nUse the sheet at one near zero and any measurable\nsection elsewhere, obtained from a countable trivializing\ncover by taking successive differences. Write $a(A)$\nfor the scalar of the chosen oscillator lift of $c(A)$.\nPush the following complex measure to $G$ by the chosen\nlift, putting $g_0=\\dim_{\\mathbb R} G$,\n$$\n        dF_t=t^{-g_0}\\check f(A/t)\\,P(A)\\,a(A)^{-1}\\,dA .\n                                                                  \\tag{E6}\n$$\nThe excluded determinant zero set has measure zero by\nthe polynomial test since the matrix Cayley denominator\nis one at zero. Formula (E4) gives\n$|P(A)/a(A)|=|P(A)|^{1/2}$. Thus $F_t$ is finite and\nits mass in absolute value outside any fixed neighbourhood\nof zero in this chart is $O(t^\\infty)$. The polynomial\nfactor is used to ensure this even near a singular\ndenominator.",
+      "uses": [
+        "WeylCayleySymbol",
+        "UnitaryRealMoments"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the convention (T3) let $f_t$ have inverse transform\n$P(tA)\\check f(A)$. This is a fixed finite differential\ncombination, with $f_t=f+O(t)$ in all smooth seminorms\nand $\\operatorname{supp}f_t\\subseteq\\operatorname{supp} f$.\nBy (E4)–(E5) the distribution symbol of $\\omega(F_t)$\nis the **exact** function\n$$\n                       f_t(\\mu(\\sqrt t\\,T)).                   \\tag{E7}\n$$\nIndeed the inverse scalar cancels. After rescaling the\nremaining integrand has integrable majorant\n$|P(tA)\\check f(A)|$ times an arbitrary absolute\nSchwartz test on phase space. Apply Fubini and Fourier\ninversion. This use of the whole Cayley chart ensures\nthere is no small residual symbol on lower rank matrices.",
+      "uses": [
+        "WeylCayleySymbol",
+        "UnitaryRealMoments",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a smooth compactly supported function $\\psi$\non $\\mathcal X^\\times$ with\n$\\int_H\\psi(T h)\\,dh=1$ over the intersection of\n$\\mu(\\mathcal X^\\times)$ with $\\operatorname{supp} f$.\nThis intersection is compact. The rank upper bound is\nclosed and the signature requirement is closed inside\nthe rank stratum by E3. Take a finite cover there by\nthe bundle charts of E3, compactly supported base\ncutoffs summing to one over the intersection, and in\neach group coordinate a smooth compact bump of mass\none. Extend by zero and sum. Use the Haar measure of\nthe matrix group, so the same identity holds on the\ncover. For the empty intersection use zero. Set\n$$\n b_t(T)=\\psi(T) f_t(\\mu(T)),\\quad\n B_t=\\operatorname{Op}(b_t(\\sqrt t\\,\\cdot)),\\qquad\n b_0(T)=\\psi(T) f(\\mu(T)).                                     \\tag{E8}\n$$\nThese unscaled $b_t$ are a bounded smooth family on one\ncompact subset of injections and converge to $b_0$.\nBy E1 the symbol of the weak average (D8) for $B_t$\nis precisely (E7). For the interchange with a Schwartz\ntest note that the integral of $|\\psi(T h)|$ is uniformly\nbounded by the same chart construction. If $T$ is\nnoninjective both sides vanish. Therefore (D8) holds\non all Schwartz vectors, and (D9) gives\n$$\n        \\operatorname{Tr}\\pi(F_t)=\n              \\operatorname{Tr}\\sigma(h\\mapsto\n                     \\operatorname{Tr}(\\omega(h)B_t)).          \\tag{E9}\n$$",
+      "uses": [
+        "UnitaryRealMoments",
+        "WeylKernelLetters",
+        "UnitaryQuotientTrace"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

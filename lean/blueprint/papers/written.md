@@ -497,6 +497,8 @@ For A-A.4–7 and A-9.1 see [real planes and primitive signs](wavefront/planes.m
 
 For the analytic part of [#765](https://github.com/jiajunma/unipotentrepn/issues/765), [D1–D6](wavefront/quotient.md) give the Hilbert space estimate (D4) for the single and double integrals and the character identity (D9) on each integral quotient. The argument applies to the covers and to equal adjacent widths. The operator test (D8) and the real orbit it detects are separate steps.
 
+The analytic comparison in [#765](https://github.com/jiajunma/unipotentrepn/issues/765) continues in [E1–E7](wavefront/weyl.md). The polynomial factor in (E6) preserves the support of the frequency test and realizes (D8) exactly. The two tails are estimated in (E10) and (E11). Equation (E14) uses the actual tensor convention on both groups with all sheets. The two exponents there are computed independently.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.

@@ -1,0 +1,76 @@
+{
+  "id": "UnitarySmallTraceCut",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/weyl.md §E6",
+  "statement": "Outside a fixed neighbourhood of the matrix identity, (E11) holds for all compact derivatives with the uniform D_N bound. The discarded trace on the small group is rapid to every order.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "UnitaryExactAverage",
+    "UnitaryRealMoments",
+    "WeylKernelLetters",
+    "UnitaryQuotientOperators",
+    "UnitaryTraceMajorant",
+    "WeylCayleySymbol",
+    "UnitaryOscillator",
+    "UnitaryTraceTail"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. Assume the output π is nonzero and has a finite length admissible compact-finite pair of smooth vectors. Use the matrix groups for orbit geometry and the indicated genuine actions on covers.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/weyl.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/weyl.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Write\n$g_t(h)=\\operatorname{Tr}(\\omega(h)B_t)$.\nFor $h$ outside the inverse image of any neighbourhood\nof the identity in the matrix group of $W$,\n$$\n                 |D g_t(h)|\\le C_{D,l} t^l D_N(h)             \\tag{E11}\n$$\nfor every $l$ and every fixed word of compact\nderivatives on the left. We prove this uniformly\neven at singular Cayley denominators and at infinity.\n\nLet $R$ be $T\\mapsto Th^{-1}$ on $\\mathcal X$ and use\nan orthonormal real basis $(y_j,Ry_j)$ of its graph in\n$\\mathcal X\\oplus\\mathcal X$ for fixed Euclidean norms.\nFor $T$ in the compact support of (E8) the linear forms\n$\\ell_j(T)=\\Omega((1-R)y_j,T)$ satisfy\n$$\n                    \\sum_j|\\ell_j(T)|^2\\ge c>0.\n$$\nIn fact the square root of the left side is the dual\nnorm of the graph functional\n$(y,Ry)\\mapsto\\Omega(y,(1-R^{-1})T)$.\nIt is at least a fixed positive multiple of\n$\\|T(1-h)\\|/(1+\\|R\\|)$, by taking a unit first\ncoordinate realizing the dual norm before graph\nnormalization. The least singular value of $T$ has\na positive lower bound on this compact set. Also\n$\\|R\\|\\le C\\|h^{-1}\\|=C\\|h\\|$ in signed orthonormal\ncoordinates and $\\|1-h\\|/(1+\\|h\\|)$ is bounded away\nfrom zero on the stated complement. This proves the\nbound also in a fixed neighbourhood of the supports.\nWhen the matrix group is trivial the complement is empty.",
+      "uses": [
+        "UnitaryExactAverage",
+        "UnitaryRealMoments"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $\\mathcal T_h(b)$ be the trace against\n$\\operatorname{Op}(b(\\sqrt t\\,\\cdot))$ as in (E9).\nThe undivided covariance equation used in E2 and\n(E3) give\n$$\n     \\mathcal T_h(\\ell_j b)\n                    =\\frac{t}{2i}\\mathcal T_h(\\partial_{y_j+Ry_j} b).\n                                                                  \\tag{E12}\n$$\nIndeed the multiplication by the linear form before\nscaling contributes $t^{-1/2}$, while the derivative\ncontributes $t^{1/2}$. Write a supported test as\n$\\sum_j\\ell_j(\\ell_j b/\\sum_i\\ell_i^2)$ and apply\n(E12). The new tests have the same support and uniform\nbounds on every fixed number of derivatives. All vectors\nin the graph basis have both coordinates bounded by one.\nIterating gains arbitrary powers of $t$. The starting\nbound is $C t^{-L}D_N(h)$ with a fixed $L$ for bounded\ntest families by D1, the product expansion in D4 and\nscaling in (E1). This proves (E11) for the identity\nderivative.",
+      "uses": [
+        "WeylKernelLetters",
+        "UnitaryQuotientOperators",
+        "UnitaryTraceMajorant",
+        "WeylCayleySymbol"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a compact derivative put the differential of\n$\\omega$ on the right of $B_t$ by cyclically moving\na compact translation before differentiating. It is\na sum of quadratic products of the letters by (UT1).\nBy (E3) each such product gives scaled tests of the\nsame support with a fixed extra polynomial loss. Use\n(E12) again to any desired order. This proves (E11)\nwith derivatives. Consequently cutting the smaller\nintegral of (E9) to a fixed neighbourhood of the\nidentity **in the matrix group**, with all its sheets,\ncosts $O(t^\\infty)$ in trace norm by (D10). The\ncutoff derivatives are supported on the same\ncomplement for a smaller neighbourhood.",
+      "uses": [
+        "UnitaryOscillator",
+        "WeylKernelLetters",
+        "UnitaryTraceTail"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
