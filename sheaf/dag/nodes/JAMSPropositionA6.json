@@ -1,0 +1,54 @@
+{
+  "id": "JAMSPropositionA6",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W6",
+  "statement": "A-A.6. For k≥u the fixed S exists. Kernel congruence classes give exactly the induced real orbits independently of the complement. The index is (A.9).",
+  "stmt_deps": [
+    "RealPlaneEntry"
+  ],
+  "proof_deps": [
+    "RealPlaneDegree",
+    "JAMSPropositionA4",
+    "JAMSPropositionA5",
+    "RealFormFrames"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $k\\ge u$, a transverse maximal $S$ is exactly a\nsurjection to $L_0$, by the perfect pairing with\n$H_0$. Such maps exist by W1. Extend any regular\nform on $\\ker S$ by making a complement radical,\nuniquely by bilinearity. W2 and W3 classify the open\n$H$-orbits exactly by its congruence class, independently\nof the complement. By W4 and W5 passing to full\n$G$-orbits identifies no two of these orbits and\nreaches every induced one. Equation (W6) gives two\nprecisely for $\\epsilon=1$ and $\\dim\\ker S$ odd, as\nin (A.9).",
+      "uses": [
+        "RealPlaneDegree",
+        "JAMSPropositionA4",
+        "JAMSPropositionA5",
+        "RealFormFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

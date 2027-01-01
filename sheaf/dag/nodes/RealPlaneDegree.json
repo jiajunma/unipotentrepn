@@ -1,0 +1,60 @@
+{
+  "id": "RealPlaneDegree",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W5",
+  "statement": "In Appendix A.2 each nonempty top intersection is one P-orbit. The whole centralizer is transitive on all flags in the real fibre, of size 1+a+b₀ as in (W6).",
+  "stmt_deps": [
+    "RealPlaneEntry"
+  ],
+  "proof_deps": [
+    "RealPlaneTop",
+    "RealFormFrames",
+    "RealInducedDegree"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Set $i=0$ for $k\\ge u$ and $i=1$ for $k<u$. Define\n$$\n K_i=\\ker X\\cap\\operatorname{im}X^i,\\qquad\n C_i(X^iv,X^iw)=B(X^iv,w)\\quad(X^iv,X^iw\\in K_i).\n$$\nThe expression is well defined since $\\ker X^i$\nis perpendicular to the image. The form has symmetry\n$\\epsilon(-1)^i$. The subspace $E$ is contained in\n$K_i$ and null for $C_i$. This is immediate for\n$i=0$. For $i=1$ use $A(H_0)=E$ to lift elements\nof $E$ in the middle summand, which is orthogonal\nto $E$. For $i=0$ we have $K_i=E\\oplus R$ and for\n$i=1$ we have $K_i=E\\oplus\\operatorname{rad}F$ by\n$\\operatorname{im}X=(\\ker X)^\\perp$ and (W4).\n\nUnless $a+b_0=1$, these facts recover $E=K_i$\nintrinsically. Otherwise $K_i$ has dimension $k+1$\nand $C_i$ is symmetric. It pairs $E$ nontrivially\nwith the extra direction. For $i=0$ use\n$R\\subset E'$ and perfection of $D$. For $i=1$ a\nnonzero element of $\\operatorname{rad}F$ does not\nbelong to $\\operatorname{im}N$, since $F\\cap R_0=0$.\nAny preimage by $X$ must have a nonzero last\ncoordinate, which pairs with $E$. Thus $C_i$ has\nrank exactly two by the null hyperplane and this\npairing. The radical lies in $E$. It has dimension\n$k-1$, and the two null lines of the nondegenerate\nsymmetric quotient plane give exactly two null\nhyperplanes. Indeed any null hyperplane must project\nto a space of dimension at most one, so contains\nthe radical. Here $J^2=1$ because a real line occurs,\nand both lines are real since one is and $J$ preserves\nthe unordered pair.",
+      "uses": [
+        "RealPlaneTop",
+        "RealFormFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A real centralizing isometry interchanges the two\nhyperplanes. In this split plane choose a real\nnonisotropic vector and lift it to $X^it\\in K_i$\nwith $Jt=t$ by averaging. For $i=0$ reflect in $t$.\nIt commutes with $X$ since $Xt=0$ and the perpendicular\nis stable. For $i=1$ negate the nondegenerate alternating\nplane spanned by $Xt,t$ and fix its perpendicular.\nIndeed $B(Xt,t)\\ne0$ and $X^2t=0$, so both summands\nare stable. On $K_1$ the map is\n$$\n          w\\longmapsto w-\n               2\\,B(w,t)Xt/B(Xt,t)\n$$\nsince $B(w,Xt)=0$. In either case the induced map is\nreflection in the chosen nonisotropic vector. In a\nsplit symmetric plane such a reflection exchanges\nthe null lines, since neither eigenspace is null.\n\nFor **any** other flag over the same $X$ use W4 to\nput its block in the normalized form, and transport\nback. Its plane is a null $k$-space in this very\n$K_i$, since the definitions of $i,K_i,C_i$ use only\n$k,u,X,B$. Conversely the orbit of $E$ under the\ncentralizer consists of flags over $X$. The preceding\nargument exhausts all possibilities and attains them\nby actual isometries, including the second in the\nexception. Hence each intersection is a single\n$P$-orbit by (M4), and\n$$\n        |F_{\\mathcal S}(X)|=[Z_G(X):Z_P(X)]=1+a+b_0 .                      \\tag{W6}\n$$\nA metaplectic cover gives the same equation by full\npreimage. The use of the entire orthogonal group in\nthe reflection case is essential.",
+      "uses": [
+        "RealPlaneTop",
+        "RealFormFrames",
+        "RealInducedDegree"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

@@ -493,6 +493,8 @@ The two copies of the bad columns in (8.12) come from M3 and P9–P11.
 
 For A-A.1–3 see [the real degree and section trace](wavefront/induction.md) ([#709](https://github.com/jiajunma/unipotentrepn/issues/709), [#286](https://github.com/jiajunma/unipotentrepn/issues/286)). The coefficient in the general real reductive setting counts the full flag fibre. In (M4) sum over the parabolic orbits of the intersection. The one-index version of A.2 requires a single orbit. M7–M8 give a family with two fixed flags, both indices one and the actual induced character coefficient two. The coset correction on p. 92 is still needed separately. M4–M6 use the given Levi action and the compact sections, with probability compact measures, the tangent Haar density and the divided Kirillov densities of (L2). No regular character formula is needed.
 
+For A-A.4–7 and A-9.1 see [real planes and primitive signs](wavefront/planes.md) ([#8](https://github.com/jiajunma/unipotentrepn/issues/8), [#709](https://github.com/jiajunma/unipotentrepn/issues/709)). W5 handles every point of the flag fibre and realizes its possible second flag by a real reflection. This proves the one-index condition in these groups. W7–W8 apply the string normalization and give the corrected signed lists in (9.36)–(9.37). This real cycle calculation is independent of the algebraic section proof of (9.38).
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.

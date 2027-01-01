@@ -1,0 +1,35 @@
+{
+  "id": "RealPlaneEntry",
+  "kind": "definition",
+  "source": "lean/blueprint/papers/wavefront/planes.md",
+  "statement": "Use the full real isometry group with complex bilinear\nform $B$ of symmetry $\\epsilon$, antilinear $J$ with\n$J^2=\\epsilon\\dot\\epsilon$ and\n$B(Jv,Jw)=\\overline{B(v,w)}$. All subspaces and maps\ncalled real below are complex subspaces stable by $J$\nand complex linear maps commuting with $J$. Dimensions\nare complex. Use $V=E\\oplus V_0\\oplus E'$ as in (A.2),\n$D=B|_{E\\times E'}$, $k=\\dim E>0$ and the stabilizer $P$\nof $E$. The linear Levi entry is zero and the middle\nentry $N=X_0$ is a fixed real skew nilpotent. Write\n$$\n H_0=\\ker N,\\quad R_0=H_0\\cap\\operatorname{im} N,\\quad\n u=\\dim H_0,\\quad k\\ge\\dim R_0,\\qquad d=(u-k)_+ .               \\tag{W1}\n$$\nUse this positive part also in the injective case.\nThe stabilizer over $N$ is\n$H=(\\mathrm{GL}(E')_J\\times Z_{G_0}(N))\\ltimes U$.\nA block over $N$ is\n$$\n X=\\begin{pmatrix}0&A&T\\\\0&N&S\\\\0&0&0\\end{pmatrix},\n \\quad D(Av,w)=-B(v,Sw),\\quad\n t(w,z)=D(Tw,z)=-\\epsilon\\,t(z,w).                              \\tag{W2}\n$$\nThe formula follows by pairing the three block columns\nand is equivalent to (A.4)–(A.5). Write $L_0$ for any\nreal complement of $\\operatorname{im}N$ in $V_0$.\nA form is regular if it is nondegenerate or is alternating\nof odd dimension with radical of dimension one. Below the\nmap $S$ in (W2) is a block. For the orbit subscript of\n(M1) write $\\mathcal S=\\{0\\}\\times(G_0\\cdot N)$.",
+  "stmt_deps": [
+    "RealInducedFlags",
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
