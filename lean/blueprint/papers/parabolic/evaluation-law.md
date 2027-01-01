@@ -39,3 +39,7 @@ and uses the entire kernel. This supplies the operator law wherever
 the quotient action has been established. Constructing the paper's
 induction, proving the differential comparison and computing the weak
 cycle with its multiplicities remain separate tasks.
+
+The [comparison of derivatives](section-derivative.md) uses the
+operator law at the identity, a local factorization and the
+specified derivative limits.

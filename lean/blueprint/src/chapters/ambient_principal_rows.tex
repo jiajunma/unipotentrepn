@@ -1,0 +1,70 @@
+\chapter{Principal spans in the ambient group}
+\label{chap:ambient_principal_rows}
+
+Let $H,G$ be groups and $e:C\times H\to G$ a bijection. For spans take $C$ and $H$
+finite, a basis $d$ of the complex functions on $H$ indexed by $H$, and its
+translated basis on $G$. For a set $I$ of indices write $D(I)$ for the span of the
+corresponding vectors of $d$.
+
+\begin{definition}[Restriction to all copies]
+  \label{def:cosrow_model}
+  \lean{BMSZ.Counting.Hecke.cosetRows}
+  \leanok
+  Write $R$ for the linear equivalence taking $v$ on $G$ to its family of rows
+  $R(v)_a(x)=v(e(a,x))$. It is the composite of change of coordinates and currying.
+\end{definition}
+
+\begin{lemma}[Independent specification of rows]
+  \label{thm:cosrow_extend}
+  \lean{BMSZ.Counting.Hecke.cosetRows_apply, BMSZ.Counting.Hecke.cosetSlice_rows_inverse, BMSZ.Counting.Hecke.cosetSlice_exists_unique}
+  \leanok
+  \uses{def:cosrow_model}
+  The $a$-row is the coset slice at $a$. Every family of rows occurs for exactly one
+  function on $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the change of coordinates on $(a,x)$. Applying the inverse of $R$ to a
+  family gives the prescribed slices by the inverse law. For uniqueness, equality of
+  all slices gives equality under $R$, which is injective.
+\end{proof}
+
+\begin{theorem}[The span for a set of integral indices]
+  \label{thm:cosrow_span}
+  \lean{BMSZ.Counting.Hecke.coset_basal_slice, BMSZ.Counting.Hecke.coset_basal_of_slices, BMSZ.Counting.Hecke.coset_basal_iff}
+  \lean{BMSZ.Counting.Hecke.cosetRows_basal_mem, BMSZ.Counting.Hecke.cosetRows_basal_inverse, BMSZ.Counting.Hecke.cosetRows_basal}
+  \leanok
+  \uses{thm:cosrow_extend}
+  For any $I\subseteq H$, membership in the span for $C\times I$ is equivalent to
+  $R(v)_a\in D(I)$ for all $a$. Its image under $R$ is the full product $\prod_{a\in
+  C}D(I)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The coefficient at $(a,i)$ equals the $i$-coefficient of the $a$-slice. Vanishing
+  outside $C\times I$ therefore gives vanishing outside $I$ on each slice.
+  Conversely that row condition kills each forbidden coefficient. Use the span
+  criterion in a basis in both directions. For an arbitrary family in the product
+  take the inverse under $R$ and use the criterion once more.
+\end{proof}
+
+\begin{theorem}[Product and left principal spans]
+  \label{thm:cosrow_principal}
+  \lean{BMSZ.Counting.Hecke.ambient_principal_indices, BMSZ.Counting.Hecke.ambient_principal_mem, BMSZ.Counting.Hecke.ambient_principal_span}
+  \lean{BMSZ.Counting.Hecke.ambient_left_principal_indices, BMSZ.Counting.Hecke.ambient_left_principal_mem, BMSZ.Counting.Hecke.ambient_left_principal_span}
+  \leanok
+  \uses{thm:cosrow_span}
+  Assume $e(a,x)=e(a,1)\varphi(x)$ for a homomorphism $\varphi:H\to G$. For either
+  the product action or the left action, let $I$ consist of the indices reachable
+  from $i$ in the corresponding integral model. The indices reachable from $(c,i)$
+  are $C\times I$. The ambient principal span is determined by membership of every
+  row in $D(I)$ and maps onto $\prod_{a\in C}D(I)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For the product action project the paths onto the second coordinate and lift each
+  integral path with specified endpoints. This proves equality of the reachable
+  sets, including the initial vertex. Apply the preceding span equality. For the
+  left action use the left path comparison, which keeps the right factor equal to
+  the identity, and apply the same equality to the resulting left reachable set.
+\end{proof}

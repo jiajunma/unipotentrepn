@@ -329,6 +329,11 @@ identifies the conjugate with the dual, giving $S_D\simeq S_D^*$.
 
 ## L10. Returning to the ambient group
 
+The [generated span argument](generated.md) gives the truncated
+induction step from a multiplicity-one occurrence on restriction.
+It also identifies the actual subrepresentation realizing the
+conclusion.
+
 Let $a(\sigma)$ denote the first symmetric degree as in (3.14).
 The fixed complement of the integral coroot space contributes
 only in degree zero to that first occurrence. Indeed expand the

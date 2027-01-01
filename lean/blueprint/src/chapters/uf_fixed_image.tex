@@ -1,0 +1,79 @@
+\chapter{A single finite-dimensional image at a given radius}
+\label{chap:uf_fixed_image}
+
+Let $j:W\to V$ be a real linear isometry of normed spaces. Let $p:V\to\mathbb R$ be
+a test function and let $L:W\to\mathbb R$ measure the size of the derivatives. These
+spaces need not be complete.
+
+\begin{definition}[Approximation on one cone]
+  \label{def:ufix_image}
+  \lean{BMSZ.Theory.Paper.JAMS.compactApproxAt}
+  \leanok
+  At radius $R$ require a single finite-dimensional real subspace $E\subseteq V$ and
+  a map $B:W\to V$ such that $Bw\in E$, $\|Bw-jw\|\le\|w\|/2$ and $p(Bw)\le p(jw)$
+  whenever $L(w)\le R\|w\|$.
+\end{definition}
+
+\begin{lemma}[Continuity of the test]
+  \label{thm:ufix_continuity}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_test_diff_le, BMSZ.Theory.Paper.JAMS.compact_test_dist_le, BMSZ.Theory.Paper.JAMS.compact_test_continuous}
+  \leanok
+  If $p$ is subadditive and $p(v)\le\|v\|$, then $p$ has Lipschitz constant at most
+  one and is continuous.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $u=(u-v)+v$. Then $p(u)-p(v)\le p(u-v)\le\|u-v\|$. Exchange the vectors to
+  obtain the opposite bound and take the absolute value. This distance bound gives
+  continuity.
+\end{proof}
+
+\begin{lemma}[A lower bound on a unit sphere]
+  \label{thm:ufix_minimum}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_test_positive_unit, BMSZ.Theory.Paper.JAMS.compact_test_sphere_compact, BMSZ.Theory.Paper.JAMS.compact_test_sphere_minimum}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_test_sphere_lower}
+  \leanok
+  Assume $p$ is continuous, nonnegative and vanishes only at zero. For every finite-
+  dimensional real subspace $E$ there is $\mu>0$ such that $p(x)\ge\mu$ on its unit
+  sphere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The sphere is compact in the finite-dimensional space $E$. If nonempty, take a
+  minimum of the restriction of $p$. A minimizing point has norm one, hence is
+  nonzero and has positive test value. If the sphere is empty, take $\mu=1$.
+\end{proof}
+
+\begin{theorem}[The whole finite-dimensional space]
+  \label{thm:ufix_finite}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_image_unit, BMSZ.Theory.Paper.JAMS.compact_test_scale, BMSZ.Theory.Paper.JAMS.compact_test_finite_bound}
+  \leanok
+  \uses{thm:ufix_minimum}
+  Under the same hypotheses, suppose also $p(av)=ap(v)$ for $a>0$. Then some $A>0$
+  satisfies $\|v\|\le A p(v)$ for every $v\in E$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For nonzero $v$ the vector $\|v\|^{-1}v$ has norm one. Apply the lower bound and
+  multiply by $\|v\|$ using homogeneity to get $\mu\|v\|\le p(v)$. Take
+  $A=\mu^{-1}$. Nonnegativity handles zero, including the case $E=0$.
+\end{proof}
+
+\begin{theorem}[Fixed radii and the zero derivative case]
+  \label{thm:ufix_radius}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_image_half, BMSZ.Theory.Paper.JAMS.compact_image_radius_bound, BMSZ.Theory.Paper.JAMS.compact_image_all_radii}
+  \lean{BMSZ.Theory.Paper.JAMS.compact_image_zero_derivatives}
+  \leanok
+  \uses{def:ufix_image,thm:ufix_finite}
+  Under these hypotheses on $p$, approximation at a given radius yields $\|w\|\le C
+  p(jw)$ on the corresponding cone for some $C>0$. Approximation at each $R\ge1$
+  gives the fixed-radius premise of the dyadic alternative. If $L=0$, approximation
+  at radius one suffices for a uniform bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the isometry and the triangle inequality to obtain $\|w\|\le\|Bw\|+\|w\|/2$.
+  The same subspace $E$ applies to all the images in this cone. Thus
+  $\|w\|\le2\|Bw\|\le2A p(Bw)\le2A p(jw)$. Apply this at each required radius. For
+  $L=0$ every vector is eligible at one.
+\end{proof}

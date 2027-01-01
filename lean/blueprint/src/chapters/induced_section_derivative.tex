@@ -1,0 +1,90 @@
+\chapter{Differentiation of factored sections}
+\label{chap:induced_section_derivative}
+
+Use a topological complex vector space, with limits along nonzero real arguments
+tending to zero. In the application let $S$ be a normalized realization of $Y$ in
+sections with values in $X$. Denote its normalized operator by $N(p)$.
+
+\begin{definition}[Difference quotients and inverse evaluation]
+  \label{def:jtwo_jet}
+  \lean{BMSZ.Theory.LeviExtension.sectionSlope, BMSZ.Theory.LeviExtension.sectionJet, BMSZ.Theory.LeviExtension.invertedValue}
+  \leanok
+  Put $D(f,v;t)=t^{-1}(f(t)-v)$ with complex scalar and write $J(f,v,u)$ for
+  convergence of this quotient to $u$. The base value $v$ is prescribed
+  independently. For $k\in K$ take the continuous linear evaluation
+  $F_k(y)=S(y)(k^{-1})$.
+\end{definition}
+
+\begin{lemma}[Limits and linear maps]
+  \label{thm:jtwo_limit}
+  \lean{BMSZ.Theory.LeviExtension.sectionJet_unique, BMSZ.Theory.LeviExtension.sectionJet_congr, BMSZ.Theory.LeviExtension.sectionJet_map}
+  \leanok
+  \uses{def:jtwo_jet}
+  The limit in $J$ is unique in a Hausdorff space. Replacing a curve by one equal on
+  a punctured neighbourhood preserves $J$. A continuous complex linear map takes a
+  triple satisfying $J$ to another such triple.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The punctured real filter at zero is nontrivial, so the Hausdorff limit is unique.
+  Eventual equality of curves gives eventual equality of quotients. Linearity
+  commutes with the subtraction and scalar multiplication in the quotient and
+  continuity passes to its limit.
+\end{proof}
+
+\begin{theorem}[A variable linear operator]
+  \label{thm:jtwo_rule}
+  \lean{BMSZ.Theory.LeviExtension.sectionSlope_operator, BMSZ.Theory.LeviExtension.sectionSlope_pair, BMSZ.Theory.LeviExtension.sectionSlope_moving}
+  \lean{BMSZ.Theory.LeviExtension.sectionJet_operator, BMSZ.Theory.LeviExtension.sectionJet_operator_at_one}
+  \leanok
+  \uses{def:jtwo_jet}
+  Let $A(t)$ be complex linear. Suppose $J(f,v,u)$ and $J(A(\cdot)v,v,b)$, and
+  assume continuity of $(t,w)\mapsto A(t)w$ at $(0,u)$. With continuous addition one
+  has $J(A(\cdot)f(\cdot),v,A(0)u+b)$. If $A(0)u=u$ the limit is $u+b$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Insert $A(t)v$ between $A(t)f(t)$ and $v$. This splits the quotient as
+  $A(t)D(f,v;t)+D(A(\cdot)v,v;t)$. The pair $(t,D(f,v;t))$ tends to $(0,u)$.
+  Composition gives the first limit and addition gives the result. Substitute
+  $A(0)u=u$ in the final case.
+\end{proof}
+
+\begin{lemma}[Local factorization]
+  \label{thm:jtwo_local}
+  \lean{BMSZ.Theory.LeviExtension.invertedValue_apply, BMSZ.Theory.LeviExtension.invertedValue_section, BMSZ.Theory.LeviExtension.invertedValue_factor}
+  \lean{BMSZ.Theory.LeviExtension.invertedValue_factor_eventually}
+  \leanok
+  \uses{def:jtwo_jet}
+  If $k^{-1}g=pck^{-1}$ with $p\in Q,c\in K$, then $F_k(Y(g)y)=N(p)F_{kc^{-1}}(y)$.
+  The identity also holds eventually for curves with this factorization on a
+  punctured neighbourhood.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the inverted section at $k$ by evaluation at $k^{-1}$. Right translation
+  evaluates at $k^{-1}g$. Substitute the factorization and remove $p$ by normalized
+  covariance. The remaining argument $ck^{-1}$ is the inverse of $kc^{-1}$. Apply
+  the identity at each parameter where the factorization holds.
+\end{proof}
+
+\begin{theorem}[Comparison of the two derivatives]
+  \label{thm:jtwo_formula}
+  \lean{BMSZ.Theory.LeviExtension.invertedValue_orbit_jet, BMSZ.Theory.LeviExtension.invertedValue_product_jet, BMSZ.Theory.LeviExtension.invertedValue_derivative}
+  \lean{BMSZ.Theory.LeviExtension.invertedValue_derivative_sign}
+  \leanok
+  \uses{thm:jtwo_limit,thm:jtwo_rule,thm:jtwo_local}
+  Assume the local identity for $g(t),p(t),c(t)$, the Levi operator law and
+  $p(0)=1$. Write $v=F_k(y)$. Assume $J(Y(g(\cdot))y,y,z)$,
+  $J(F_{kc(\cdot)^{-1}}(y),v,u)$ and $J(N(p(\cdot))v,v,b)$ with continuity of
+  $(t,w)\mapsto N(p(t))w$ at $(0,u)$. Then $F_k(z)=u+b$, in particular $F_k(z)=-d+b$
+  when $u=-d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the continuous linear evaluation to the orbit limit. The variable operator
+  rule on the factored side gives $u+b$ since the normalized operator at the
+  identity fixes $u$ by the Levi law. The two quotients agree eventually and have
+  the same base. Use uniqueness in the Hausdorff target and substitute the specified
+  sign in the last case.
+\end{proof}

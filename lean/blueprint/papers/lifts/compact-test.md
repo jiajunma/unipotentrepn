@@ -54,3 +54,7 @@ remain necessary for the full conclusion of #809.
 Given fixed-radius bounds, the [dyadic reduction](dyadic-test.md)
 gives either the polynomial estimate or the normalized witnesses
 and the all-vector estimate needed in the limiting argument.
+
+For a fixed radius, [one finite-dimensional image](fixed-image.md)
+suffices if it approximates the eligible vectors within half
+their norm and does not increase the test.
