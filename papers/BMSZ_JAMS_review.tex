@@ -45,7 +45,7 @@
 \newcommand{\deti}{\det_{\sqrt{-1}}}
 \newcommand{\rk}{\operatorname{rank}}
 \newcommand{\AC}{\operatorname{AC}}
-\newcommand{\pos}[1]{(#1)_+}
+
 \newcommand{\EMS}{\href{https://doi.org/10.4171/JEMS/1609}{[BMSZ]}}
 \begin{document}
 \thispagestyle{plain}
@@ -256,92 +256,92 @@ contributes only rows of length one.
 \hypertarget{audit4}{}\par
 \parthead{Matrix coefficient estimates and their applications}{estimates}
 \noindent
-Put $N=|s|$, $N'=|s'|$, $\nu=\nu_s$ and write $\mu$ for the input
-exponent. Take $c=1$ in the real cases and $c=2$ in the quaternionic
-cases, $a=c/2$, $b=c^2$. For decreasing nonnegative logarithmic
-Cartan coordinates $t_i,r_j$ of $s,s'$ indexed from $0$, put
+For $g,g'$ take decreasing nonnegative logarithmic Cartan coordinates
+$t_i,r_j$, indexed from zero. In the real cases
 \[
-  T=\sum_i t_i,\quad R=\sum_j r_j,\quad I(t)=\sum_i i t_i,\quad
-  M(t,r)=\sum_{i,j}\min(t_i,r_j).
+ \rho_s(t)=\sum_i(\nu_s/2-i)t_i,\qquad
+ \Psi_s(g)=\prod_i\cosh(t_i/2)^{-1}\asymp e^{-\sum_i t_i/2}.
 \]
-Thus $\rho_s(t)=a\nu T-bI(t)$ and
-$\Psi_s(t)=\prod_i\cosh(t_i/2)^{-c}\asymp e^{-aT}$.
+In the quaternionic cases $\rho_s(t)=\sum_i(\nu_s-4i)t_i$ and
+$\Psi_s(g)=\prod_i\cosh(t_i/2)^{-2}\asymp e^{-\sum_i t_i}$.
 
 \loc{Page 36, Lemma 6.8}
-Multiply the right hand side by $e^{bM(t,r)}$, allowing a fixed
-constant in the seminorms. The estimates for either group alone
-are unchanged. For the nonnegative symplectic Cartan parameters
-$w_\ell$ the Schr\"odinger dilation gives
+Multiply the right hand side by $e^{\sum_{i,j}\min(t_i,r_j)}$ in
+the real cases and by $e^{4\sum_{i,j}\min(t_i,r_j)}$ in the
+quaternionic cases. The bounds for either group alone are unchanged.
+For the nonnegative symplectic Cartan coordinates $w_\ell$ the
+Schr\"odinger dilation gives
 \[
  e^{-\sum_\ell w_\ell/2}
  \left|\int u(e^{-w}x)\overline{v(x)}\,dx\right|
  \leq e^{-\sum_\ell w_\ell/2}\|u\|_\infty\|v\|_1 .
 \]
-Take suprema over compact factors. Each pair of coordinates contributes
-$b(|t_i+r_j|+|t_i-r_j|)$ to $\sum_\ell w_\ell$. Including the
-pairings with zero weights gives
-$\sum_\ell w_\ell/2=aN'T+aNR-bM(t,r)$.
+Take suprema over the compact factors. Each pair contributes
+$|t_i+r_j|+|t_i-r_j|=2(t_i+r_j-\min(t_i,r_j))$ to $\sum_\ell w_\ell$.
+Including the zero weights gives in the real cases
+\[
+ \frac12\sum_\ell w_\ell=\frac{|s'|}{2}\sum_i t_i+
+ \frac{|s|}{2}\sum_j r_j-\sum_{i,j}\min(t_i,r_j).
+\]
+In the quaternionic cases each nonzero weight occurs twice, so the
+first two terms double and the last is multiplied by four.
 The vacuum coefficient has modulus
 $\prod_\ell(\cosh w_\ell)^{-1/2}\geq e^{-\sum_\ell w_\ell/2}$.
 Thus on a common ray the ratio to the printed bound grows
 exponentially if both groups are noncompact.
 
-
 \loc{Page 36, Proposition 6.12}
-Keep the quotient assertion. For a $\mu$-bounded input put
+Keep the quotient assertion. If $\pi'$ is $\nu'$-bounded with
+$\nu'>\nu_{s'}-|s|$, replace the
+exponent by $\min\{\nu',|s'|-\nu_s\}$.
+Up to seminorms and a polynomial in $r$, the input coefficient times
+the Haar density is bounded by
+$\Psi_{s'}^{\nu'}(g')e^{\rho_{s'}(r)}$.
+In Lemma 6.8 bound $\min(t_i,r_j)$ by $t_i$ for $i>j$ and by $r_j$
+for $i<j$. Padding the shorter list with zeros, we obtain for the
+absolute integrand the exponential bound
 \[
-      D=\mu+N-\nu_{s'}>0,\qquad L(D)=\pos{2c-D}.
+ \exp\!\left(-\rho_s(t)+\tfrac12\sum_i
+ \big((\nu_s-|s'|)t_i-(\nu'+|s|-\nu_{s'})r_i+2\min(t_i,r_i)\big)\right).
 \]
-Replace the asserted exponent by $N'-\nu-L(D)$.
-In the last estimate of the proof, the absolute integrand, including
-the Haar density, is bounded up to seminorms and a polynomial in $1+R$
-by the exponential of
-\[
- \begin{aligned}
-  &-aN'T-aDR-bI(r)+bM(t,r)\\
-  &\hspace{10mm}\leq -a(N'-L(D))T+bI(t)
-                         -aD\sum_j\pos{r_j-T}.
- \end{aligned}
-\]
-Indeed the input contributes $e^{-a\mu R-\rho_{s'}(r)}$ up to a
-polynomial, and the density contributes at most $Ce^{2\rho_{s'}(r)}$.
-For $i>j$ bound each minimum by $t_i$, and for $i<j$ by $r_j$,
-at total cost $I(t)+I(r)$. On the diagonal use
-$b\min(t_i,r_i)\leq aL(D)t_i+aD\min(r_i,T)$.
-Splitting each integral at $T$ leaves a polynomial in $1+T$.
-Now use $e^{-\rho_s(t)}\ll\Xi_s(t)$ and dominate the polynomial
-by a power of $1+\sum_i t_i^2$, as allowed in Definition 6.5.
-The uniform estimate extends by projective tensor seminorms to the
-completions in (6.8) and descends by quotient seminorms.
+In the quaternionic cases omit the factor $1/2$ and replace $2\min$
+by $4\min$. By (6.4) the summand is affine on $0\leq r_i\leq t_i$
+with values $(\nu_s-|s'|)t_i$ and $-\nu't_i$ at the endpoints.
+For $r_i\geq t_i$ the slope is $\nu_{s'}-|s|-\nu'<0$.
+Thus each integral is bounded by a polynomial in $t_i$ times the
+exponential at the larger endpoint
+value, even when the values agree.
+Use $e^{-\rho_s(t)}\ll\Xi_s(g)$ and
+absorb the polynomial by a power of
+$1+\sum_i t_i^2$ as in Definition 6.5. The estimate extends by
+projective tensor seminorms to the completions in (6.8) and descends
+by quotient seminorms.
 
 \loc{Page 37, proof of Lemma 6.13}
-If $N=0$ and $G_{s'}=\mathrm O(1,1)$, the coefficient on the
+If $|s|=0$ and $G_{s'}=\mathrm O(1,1)$, the coefficient on the
 oscillator line has constant modulus. Use weak containment by
 amenability of this virtually abelian group. Keep (6.10), Definition
 6.14 and the hypotheses of Theorem 6.15.
 
 \loc{Pages 39--40, Proposition 7.4}
-Write $N''=|s''|$ and $E=N'+N''-2\nu$. In addition to $D,E>0$
-assume $D+E>2c$ if both $G_s$ and $G_{s'}$ are noncompact.
-First consider this case. Then $E>L(D)$ and $D>L(E)$. In the first order
-the corrected output exponent exceeds $\nu-N''$. In the reverse
-order use exponent $-\nu$ for the trivial representation and
-$\nu_{\dot s}=\nu_{s'}+N''$. The exponent after integration is
-$N-\nu_{\dot s}-L(E)$, whose sum with $\mu$ exceeds $-N''$ as
-required in Definition 7.2. For (7.8), after absolute values and the
-first integration, the remaining integrand with its Haar density is
-bounded by a polynomial times $e^{-a(E-L(D))T-bI(t)}$.
-This proves absolute convergence and justifies Fubini.
-If $G_{s'}$ is compact we can increase $\mu$ as needed. For compact
-$G_s$ the second assertion is automatic. In the reverse order take
-an arbitrarily large exponent for $1$ to make the loss zero, so
-$D>0$ suffices for the fourth. Absolute convergence then follows
-from the first integration and compactness of the remaining group.
-Since $E$ is a positive even integer, the extra numerical restriction
-is just $D>2$ when $c=2$, $E=2$ and both groups are noncompact.
-It is sufficient for the indicated estimates. Individual inputs may
-admit better bounds. Quotienting
-by the common left kernel gives (7.7).
+If $G_s$ and $G_{s'}$ are both noncompact, assume also
+$\nu'>\nu_s-|s''|$. Since $2\nu_s<|\dot s|=|s'|+|s''|$,
+Proposition 6.12 gives $\min\{\nu',|s'|-\nu_s\}>\nu_s-|s''|$ for
+the second assertion. For the fourth, apply it in the reverse order
+to the trivial representation with exponent $-\nu_s$. Since
+$\nu_{\dot s}=\nu_{s'}+|s''|$, we have
+$\nu'+\min\{-\nu_s,|s|-\nu_{\dot s}\}>-|s''|$ as required in
+Definition 7.2. In (7.8) integrate the absolute value first over
+$G_{s'}$ as in the proof of Proposition 6.12. The remaining factor
+$\Psi_s^{|s''|}$ gives integrability by Lemmas 6.3 and 6.4.
+For compact $G_{s'}$ increase $\nu'$ as needed. For compact $G_s$
+the second assertion is automatic and the trivial representation
+admits arbitrarily large exponents. The remaining integral is then
+over a compact group. Fubini and the common left kernel give (7.7).
+By (6.4), the extra condition
+strengthens the printed hypothesis only
+in quaternionic type with $|\dot s|=2\nu_s+2$ and both groups
+noncompact, since $|\dot s|-2\nu_s$ is positive and even.
 
 \newpage
 \fontsize{10.2}{12.2}\selectfont
@@ -356,23 +356,23 @@ number of copies. The same positive Schwartz function argument then
 applies.
 
 \loc{Pages 45--47 and 72, Lemma 7.11 and Theorems 7.12 and 10.2}
-Retain the first assertion of Lemma 7.11. In the second, with $s_1$
-in place of $s$, assert convergence if $E>L(D)$ and overconvergence
-if $E>L(D)+\nu_{s_1}^+-\nu_{s_1}$. This follows by substituting the
-corrected exponent into Definitions 6.9 and 6.14. Under (7.20), with
-$\kappa=|s_0|/2$, the sufficient conditions for the second step are
+Retain the first assertion of Lemma 7.11. In the second assert
+convergence if $\nu'>\nu_{s_1}-|s''|$ and overconvergence if
+$\nu'>\nu_{s_1}^+-|s''|$. Indeed, Lemma 7.10 gives
+$|s'|-\nu_{s_1}>\nu_{s_1}^+-|s''|$. Apply Proposition 6.12 and
+Definitions 6.9 and 6.14. Unitary twists do not change the bounds.
+By (6.4), (7.20) and $|s''|=|s'|+2\kappa$, the sufficient conditions
+for both steps together are
 \[
-\begin{array}{c|cc|cc}
- \star & D & E &\text{convergence}&\text{overconvergence}\\ \hline
- B &\mu+\kappa+1&2&\mu>-\kappa-1&\mu>-\kappa\\
- C,\Mp,D &\mu+\kappa+1&2&\mu>-\kappa-1&\mu>-\kappa-1\\
- C^* &\mu+\kappa+3&2&\mu>-\kappa-1&\mu>-\kappa\\
- D^* &\mu+\kappa+1&6&\mu>-\kappa-1&\mu>-\kappa-1
+\begin{array}{c|cc}
+ \star & \text{convergence} & \text{overconvergence}\\ \hline
+ B,C^* & \nu'>-\kappa-1 & \nu'>-\kappa\\
+ C,\Mp,D,D^* & \nu'>-\kappa-1 & \nu'>-\kappa-1
 \end{array}
 \]
-Unitary twists do not change the estimates. The hypotheses of Theorems
-7.12 and 10.2 give $\mu>-\kappa-1$. For the smaller $C^*$ term in
-7.12(d), replacing $k$ by $k-2$ gives $D-2>0$ and $E=6$.
+Theorems 7.12 and 10.2 assume $\nu'>-\kappa-1$, where
+$\kappa=|s_0|/2$. For the smaller $C^*$ term in 7.12(d),
+$\nu_{s'}-|s_2|=-\kappa-1$ and $\nu_{s_2}=\nu_{s_1}-2$.
 Keep the quotient $J$ of the full lifts there. Immediately before
 (10.4) replace \emph{over-convergent} by \emph{convergent}. Only
 the quotient map and the cycle bound are needed at this step.
@@ -380,11 +380,11 @@ the quotient map and the cycle bound are needed at this step.
 
 \loc{Page 74, first estimate in the proof of Theorem 10.9}
 For two or more rows, (3.5), (3.10) and (6.4) give
-\[\begin{aligned}
- d'_{\tau'}-\nu_{s'}&=c-r_2(\co)>-r_1(\co)=\nu_{s'}-|s|+c,\\
- D&=d'_{\tau'}+|s|-2\nu_{s'}=r_1(\co)-r_2(\co)+2c\geq 2c.
-\end{aligned}\]
-Hence $L(D)=0$, giving the claimed bound $d'_\tau-\nu_s$.
+\[
+ d'_{\tau'}-\nu_{s'}=|s'|-\nu_s+r_1(\co)-r_2(\co)\geq |s'|-\nu_s.
+\]
+Thus Proposition 6.12 gives the claimed
+exponent $|s'|-\nu_s=d'_\tau-\nu_s$.
 For one row the source is compact and admits arbitrarily large input
 exponents. The initial representations are unchanged.
 
@@ -393,7 +393,7 @@ Take $s=(C^*,2,2)$ and $s'=s''=(D^*,2,2)$. The vacuum characters
 are trivial on the maximal compact subgroups. The Cartan coefficient is positive
 by inversion symmetry and continuity from the identity. It equals
 $F(t,r)=(\cosh(t+r)\cosh(t-r))^{-2}$. For the trivial input
-$\nu=3$, $\nu_{s'}=1$, $\mu=-1$ and $D=E=2$. Up to Haar normalization,
+$\nu_s=3$, $\nu_{s'}=1$ and $\nu'=-1=\nu_s-|s''|$. Up to Haar normalization,
 \[
  \int_0^\infty F(t,r)\sinh(2r)\,dr=\cosh^{-2}t
 \]
@@ -416,11 +416,11 @@ The same trivial input satisfies Lemma 7.11 with $k=4$,
 $\kappa=0$, $s_1=s$ and trivial twist, since $-1>-3$.
 It fails even ordinary second convergence. Theorem 7.12 excludes it.
 
-For the spherical principal series at zero, $\mu=0>-\kappa-1$
+For the spherical principal series at zero, $\nu'=0>-\kappa-1$
 with $\kappa=0$. On $t\leq r\leq t+1$ the factor $\Xi_{s'}(r)$
 is $\gg e^{-r}$, so the average is $\gg e^{-3t}$ as $t\to\infty$.
 Overconvergence requires an exponent strictly greater than
-$\nu_s^+-N''=0$, hence strictly faster exponential decay.
+$\nu_s^+-|s''|=0$, hence strictly faster exponential decay.
 This disproves the second assertion of Lemma 7.11 even under the
 hypotheses of Theorem 7.12.
 
