@@ -80,6 +80,21 @@ dependencies independently of that choice.
 
 ## Make a private native draft
 
+Use [the XMU template at 859e03a](https://github.com/jiajunma/SHEAF/tree/859e03a219a3130de27bf1ed35357051e9636013/template).
+The [release manifest](runtime.json) pins every file installed into a
+draft. The adapter also recognizes the complete
+[earlier release](https://github.com/jiajunma/SHEAF/tree/28301f08566c943d02a349da81c9e0cf21da0a4e/template)
+and applies two compatibility edits in the private copy. It rejects mixed
+installations. Pass the template directory to the draft command with
+`--template` if the checkout is elsewhere.
+
+The current release supports local replay references directly. It also
+caches the Lean interface by file content when several nodes share an
+owner. For this project the private queue permits up to 64 Kimi turns,
+using eight CPU nodes for a full batch. This is an upper bound across
+active work. The earlier release keeps its original dispatch settings.
+Creating a draft schedules no Slurm job and sends no model request.
+
 Choose a fresh absolute path outside the checkout and the template. On XMU
 submit the command on the CPU partition with proxy variables unset.
 

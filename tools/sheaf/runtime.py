@@ -25,7 +25,11 @@ def change(text, original, replacement):
 
 
 def adapt(rel, data):
-    """Treat audited existing declarations as local boundaries, never Mathlib."""
+    """Apply the two compatibility edits only to the earlier pinned release."""
+    if rel == "tools/tasks.py" and b"def rendered_interface(" in data:
+        return data
+    if rel == "tools/dag_queue.py" and b"def reused(" in data:
+        return data
     if rel == "tools/dag_queue.py":
         text = data.decode()
         text = change(text, "    if is_def(d):\n        return has_decl(d)",
@@ -62,14 +66,18 @@ def rendered_interface(source):
 
 def install(template, draft):
     """Copy only reviewed source files. Never import credentials or coordination state."""
+    profile = read(PROFILE)
+    current = profile["files"]
+    previous = dict(current, **profile["previous"]["files"])
+    files = {rel: safe_child(template, rel).read_bytes() for rel in current}
+    actual = {rel: sha(data) for rel, data in files.items()}
+    require(actual == current or actual == previous,
+            "Unknown or mixed SHEAF release. Check sheaf/runtime.json")
     installed = {}
-    for rel, digest in read(PROFILE)["files"].items():
-        source = safe_child(template, rel)
-        data = source.read_bytes()
-        require(sha(data) == digest, f"SHEAF installation changed at {rel}")
+    for rel, data in files.items():
         dest = safe_child(draft, rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        result = adapt(rel, data)
+        result = data if actual == current else adapt(rel, data)
         with dest.open("xb") as f:
             f.write(result)
         dest.chmod(0o700 if dest.suffix in (".sh", ".py") else 0o600)
@@ -183,7 +191,10 @@ def prepare(draft, nodes, targets, *, template=DEFAULT_TEMPLATE, root=ROOT, keys
     draft.mkdir(mode=0o700)
     tools = install(template, draft)
     config = draft / "coord/dispatch.json"
-    config.write_text(encode(dict(read(config), key_theorems=sorted(keys))) + "\n")
+    settings = dict(read(config), key_theorems=sorted(keys))
+    if tools["tools/xmu_jobs.py"] == read(PROFILE)["files"]["tools/xmu_jobs.py"]:
+        settings.update(slots=68, kimi_slots=64, kimi_per_job=64, starts_per_min=64)
+    config.write_text(encode(settings) + "\n")
     tools["coord/dispatch.json"] = sha(config.read_bytes())
     library = copy_library(root, draft)
     require(all(library[p] == v for p, v in sources.items() if p in library),

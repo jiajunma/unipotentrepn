@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -46,6 +47,19 @@ def existing():
 
 
 class RuntimeTest(unittest.TestCase):
+    @unittest.skipUnless(runtime.DEFAULT_TEMPLATE.is_dir(), "Needs a pinned SHEAF template")
+    def test_mixed_tools_are_rejected(self):
+        profile = read(runtime.PROFILE)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in profile["files"]:
+                (root / rel).parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(runtime.DEFAULT_TEMPLATE / rel, root / rel)
+            (root / "tools/tasks.py").write_text("")
+            with self.assertRaisesRegex(ValueError, "Unknown or mixed"):
+                runtime.install(root, root / "output")
+            self.assertFalse((root / "output").exists())
+
     def test_missing_import_and_name(self):
         for update in ({"imports": ["CombUnipotent.Missing.Module"]},
                        {"namespace": "Other"}, {"module": "CombUnipotent/Bad"},
@@ -90,6 +104,12 @@ class RuntimeTest(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             draft = Path(tmp) / "draft"
             result = runtime.prepare(draft, nodes, targets)
+            profile = read(runtime.PROFILE)
+            tools = read(draft / "coord/bmsz.json")["tools"]
+            current = tools["tools/xmu_jobs.py"] == profile["files"]["tools/xmu_jobs.py"]
+            config = read(draft / "coord/dispatch.json")
+            self.assertEqual(config["kimi_slots"], 64 if current else 24)
+            self.assertEqual(config["kimi_per_job"], 64 if current else 12)
             listed = {read(p)["id"] for p in (draft / "coord/tasks").glob("*.json")}
             self.assertEqual(listed,
                              {"s2-New", "s1-Other", "review-Valid", "review-Uniform",
