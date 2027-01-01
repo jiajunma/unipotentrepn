@@ -1,0 +1,53 @@
+{
+  "id": "KLVStrict",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/weights.md §H3",
+  "statement": "The functorial complex splitting by types respects products and gives strictness of the two filtrations. The column rule H3 produces functorial mixed structures and degeneracy at the second page.",
+  "stmt_deps": [
+    "KLVWeights"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/weights.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On a finite dimensional rational vector space $V$ use a finite\nincreasing filtration $W$ and on its complexification a finite\ndecreasing one $F$. They give a mixed Hodge structure if\n$\\operatorname{gr}^W_m$ is a direct sum of types $(p,q)$,\n$p+q=m$, with $F$ given by the first index and conjugation\nexchanging the indices. There is a canonical complex splitting\nwith summands\n$$\n I^{p,q}=F^p\\cap W_m\\cap\n \\left((\\overline F^q\\cap W_m)\n       +\\sum_{j\\ge1}(\\overline F^{q-j}\\cap W_{m-j-1})\\right),\n \\qquad m=p+q .\n$$\nIn fact it lifts the type $(p,q)$ isomorphically. Lift a class\nof that type separately in $F^p$ and in $\\overline F^q$.\nCorrect their difference down weight by weight. On weight\n$m-k$ for $k\\ge1$ the two complementary subspaces are $F^p$\nand $\\overline F^{q-k+1}$, since the indices sum to one\nmore than the weight. Lift their pieces within $W_{m-k}$\nand continue. For uniqueness take the highest surviving\nweight of a difference. In the expression in parentheses\nits component at that weight belongs to the second subspace.\nIndeed terms available by that level all have at least this\nconjugate index and lower terms do not contribute. The\nintersection is zero. This also proves the splitting of\nboth $W$ and $F$ by the indicated indices.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The formula is functorial. It respects tensor products since\non multiplying the parenthesized expressions any deficit\n$j>0$ of conjugate index has a weight drop at least $j+1$.\nDuality follows by the evaluation pairing, or by taking\nannihilators with opposite indices. Maps preserving the\nrational structures and both filtrations are therefore strict,\nmeaning the image of each filtration level is the corresponding\nlevel of the image. Kernels, images and quotients inherit\nthe structures, by taking the indicated complex summands.\nWe use in particular the resulting multiplicative weight\nsplitting over $\\mathbf C$. Images of complex idempotents\ncommuting with this splitting have their weight grading even\nwhen one character is not defined over $\\mathbf Q$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The second rule concerns a first-quadrant double complex in\ncolumns $a$ with a rational model, a complex model identified\nafter scalar extension in cohomology by columnwise comparison,\nand a type filtration on the latter. Suppose column cohomology\nin degree $b$ is pure of weight $b$, with filtered cohomology\ninjecting in the unfiltered one and giving the type filtration.\nAssume the horizontal maps are rational on cohomology and\nrespect the filtration. The column spectral sequence has\n$E_1^{a,b}$ these groups and $E_2^{a,b}$ pure of weight $b$\nby the first rule. The filtered versions still inject there\nand compute induced filtrations by strictness of $d_1$.\nFor $r\\ge2$ the differential has target weight $b-r+1$.\nIt vanishes since it is rational and preserves $F$, hence\nalso its conjugate. Indeed the image of a type $(p,q)$\nwould have both indices at least $p,q$. Injectivity then\ngives the same vanishing on every filtered version, proving\nthe assertion page by page. Thus in total degree $n$ the\nfiltration $W_m$ by images from columns $a\\ge n-m$ and the\nfiltration by $F$ give a mixed Hodge structure. To see the\ninduced $F$ on each graded term, the filtered comparison\non the last page is injective. Descending in the finite\ncolumn filtration in this degree gives injectivity and\nstrictness of the filtered cohomology inclusion with\nrespect to columns. In particular column and filtered\nmorphisms induce morphisms of these structures.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

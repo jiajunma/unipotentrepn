@@ -1,0 +1,77 @@
+{
+  "id": "KLVMapDegree",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/graded.md §M1",
+  "statement": "All morphisms between the indicated projective images preserve the decreasing filtration on every test. More precisely the normalized degree change of the action of the locally finite kernel of weight l is l+n+m, which is nonnegative.",
+  "stmt_deps": [
+    "KLVTestGrading"
+  ],
+  "proof_deps": [
+    "KLVCompactWeights",
+    "KLVStrict",
+    "KLVDualCochains",
+    "KLVConstructible",
+    "KLVDiagonal"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/graded.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/graded.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For projective $f:X\\to Y$, $g:Z\\to Y$ from smooth\nquasi-projective varieties of pure dimensions $n,m$, put\n$$\n       A=f_*\\mathbf C_X[n],\\qquad B=g_*\\mathbf C_Z[m].\n$$\nAs in T2, direct image notation is derived. On\n$H_c^j(T,h^*A)$, for any algebraic $h:T\\to Y$, take the\ncomplex weight splitting of H3 on\n$H_c^{j+n}(X\\times_Y T)$, giving a vector of weight $w$\nthe **normalized degree** $w-n$. This degree is at most\n$j$ by H5.\n\nEvery degree-zero sheaf morphism $A\\to B$ takes the sum\nof normalized degrees $\\ge a$ to the sum of degrees\n$\\ge a$, for every $a$ and every test. Here is the calculation.\nBy T1 and T2,\n$$\n \\operatorname{Hom}(A,B)\n    =H_c^{n+m}(X\\times_Y Z,\\mathbf C)^\\vee\n    =H^{\\rm BM}_{n+m}(X\\times_Y Z,\\mathbf C).\n \\tag{K7}\n$$\nIndeed $B$ is the topological dual of $B$ by orientation,\nand the formula for compact cochains of $A\\otimes B$\nis proper base change and the projection formula. Use\nthe trace on $Z$ with the ordinary cohomological orientation\nand suppress the Tate line for this identification.",
+      "uses": [
+        "KLVCompactWeights",
+        "KLVStrict",
+        "KLVDualCochains",
+        "KLVConstructible",
+        "KLVDiagonal"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a class $u$ on the right its action on the dual test\ntakes a locally finite class of degree $m+j$ on $Z\\times_Y T$,\nforms the exterior product with $u$, intersects the two\n$Z$ coordinates by (K3) and pushes properly to $X\\times_Y T$.\nThe last projection is proper by base change from $g$.\nTo verify that this is the morphism action, pair with a\ncompact cochain on $X\\times_Y T$. In the adjunction\n$\\operatorname{Hom}(A,\\mathbb D B)$ the input cochain\nis pulled to the first coordinate of the fibre product\nand evaluation takes place in the second one. Composition\nof the two evaluations inserts the identity kernel for\nthe constant sheaf on the smooth $Z$ with its orientation\nshift. This kernel is the diagonal Thom class. Indeed its\nrestriction over a coordinate box composes with a compact\ntest by integration over the oriented transverse disc, hence\nis the identity by T1. The relative class is uniquely\ncharacterized by these disc classes, since in degree $2m$\ncohomology supported on the smooth diagonal is degree zero\non it by the normal disc calculation. Pulling this evaluation\nto the two products over $Y$ uses the same relative class\nby naturality of tensor and the Cartesian compact-support\nformula. Thus contraction is exactly the pulled back cap\nproduct followed by that proper push, also on singular\nfibre products. This verifies the description with the\nordinary order of the two inputs. Reversing cochain order\nuses the Koszul sign, which has degree zero.",
+      "uses": [
+        "KLVCompactWeights",
+        "KLVStrict",
+        "KLVDualCochains",
+        "KLVConstructible",
+        "KLVDiagonal"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose $u$ has ordinary homological weight $l$. By H5\n$l\\ge -n-m$. On a dual test of ordinary weight $c$ the\noutput has ordinary weight $c+l+2m$, since (K3) gives\na morphism into a twist by $m$. Thus on the original\ncohomology test the change from input to output in\nnormalized degree is $l+n+m\\ge0$. The arithmetic is\nequivalently obtained by pairing input of weight $w$ with\ndual output of weight $-w'$ and using\n$-w=-w'+l+2m$. This proves the assertion for homogeneous\ncomponents and hence for every morphism. The monotone\nfiltration here uses the splitting of H3 and the direction\n$\\ge a$. It is distinct from the original increasing\nweight filtration.",
+      "uses": [
+        "KLVCompactWeights",
+        "KLVStrict",
+        "KLVDualCochains",
+        "KLVConstructible",
+        "KLVDiagonal"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

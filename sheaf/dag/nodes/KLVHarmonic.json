@@ -1,0 +1,75 @@
+{
+  "id": "KLVHarmonic",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/weights.md §H1",
+  "statement": "On a compact smooth oriented Riemannian manifold harmonic projection realizes cohomology. Integration gives the oriented trace and wedge gives cup product. Weak solutions of the indicated Laplace equations with smooth right side are smooth.",
+  "stmt_deps": [
+    "KLVWeights"
+  ],
+  "proof_deps": [
+    "KLVDualCochains"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/weights.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On a compact oriented Riemannian manifold the integration map\non top forms sends the compact class in an oriented ball to\nits ordinary integral. Indeed the smooth form complex resolves\nthe constant sheaf by the radial homotopy\n$\\int_0^1\\iota_{\\partial_t} H^*(-)\\,dt$ for $H(t,x)=tx$,\nand its terms are soft by cutoff. Integration of an exact\ncompact form is zero by a partition of unity and the\none-variable fundamental theorem. Products of interval bumps\nof integral one give the oriented generator by T1. This also\nidentifies wedge product with cup product, by multiplication\nof the resolutions extending scalar multiplication.",
+      "uses": [
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the metric adjoint $d^*$ obtained by integration by parts,\nand $\\Delta=dd^*+d^*d$. Every cohomology class has a unique\nrepresentative in $\\ker\\Delta$. We give the analytic argument\nto specify the regularity and the use of compactness.\nWrite $H^j$ in this paragraph for the completion in the norms\nof derivatives through order $j$ in finitely many relatively\ncompact charts with cutoffs. Different choices give equivalent\nnorms by the product rule. The form\n$$\n b(u,u)=\\|du\\|^2+\\|d^*u\\|^2\n$$\nsatisfies $b(u,u)+C\\|u\\|^2\\ge c\\|u\\|_{H^1}^2$ for $c>0$.\nFor a covector $\\xi$, exterior multiplication and contraction\nanticommute to $|\\xi|^2$. The principal part of $\\Delta$\nis therefore $-g^{ij}\\partial_i\\partial_j$ times the identity.\nIntegrate once by parts for compact chart support. The principal\nenergy dominates the squared first derivatives. The lower\nterms are bounded by $\\epsilon\\|\\nabla u\\|^2+C_\\epsilon\\|u\\|^2$.\nUse cutoffs whose squares sum to one and absorb their derivative\nterms. The inclusion $H^1\\to L^2$ is compact. Extend each\ncutoff term by zero into a periodic box. Its squared Fourier\ntail beyond radius $R$ is bounded by $C R^{-2}$ times its\nsquared $H^1$ norm. Orthogonality gives this estimate and\nthe product Fejér means approximate continuous periodic\nfunctions uniformly by integrating the positive kernels of\ntotal mass one whose mass outside every fixed neighborhood\ntends to zero. This proves completeness of the Fourier test.",
+      "uses": [
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The weak kernel in $H^1$ of $b$ is finite dimensional since\nits $L^2$ unit ball is relatively compact by the estimate.\nOn the $L^2$ orthogonal complement of that kernel $b$ alone\nis coercive. Otherwise take vectors of $H^1$ norm one with\n$b$ tending to zero. Select an $L^2$ convergent subsequence.\nCauchy–Schwarz for $b$ and the estimate give convergence in\n$H^1$, with limit in the kernel and its complement. For $f$\northogonal to the kernel this gives a weak solution of\n$\\Delta u=f$ by minimizing $b(u,u)-2\\operatorname{Re}(f,u)$\non that complement. A minimizing sequence is Cauchy by the\nparallelogram identity. Varying the limit gives the weak\nequation on the whole space.",
+      "uses": [
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For smooth $f$ the weak solution is smooth. Here are details\nfor the interior estimate. In divergence form the leading\nterm of the weak equation is\n$\\int (A^{ij}\\partial_j u,\\partial_i v)$ with uniformly\npositive coefficient on first derivatives, including the\nmetric density. Integrate lower terms involving derivatives\nof $v$ once so that the new right side $F$ is in $L^2$.\nFor a coordinate difference quotient $D_h$ and an inner\ncutoff $\\chi$ use $v=-D_{-h}(\\chi^2 D_h u)$ for sufficiently\nsmall $h$. This is an allowed $H^1$ test for fixed $h$ by\napproximation. Move the outer difference onto the coefficient\nand derivative. The term with the translated coefficient\ndominates $c\\|\\chi\\nabla D_h u\\|^2$. All other leading terms\nhave either $D_h A$ times $\\nabla u$ or a derivative of the\ncutoff. Together they are bounded by\n$C\\|u\\|_{H^1}(\\|\\chi\\nabla D_h u\\|+\\|u\\|_{H^1})$ on the\nlarger chart. The right side has the same bound with first\nfactor $C\\|F\\|$, using $\\|D_h z\\|\\le\\|\\partial z\\|$\nfrom the interval integral. Absorb to bound the inner second\nderivatives uniformly as difference quotients. Testing against\nsmooth functions and duality of $L^2$ gives the weak derivatives.\nAfter $u\\in H^{m+1}$ one applies this estimate to derivatives\nof order $m$, since commuting past the operator leaves at\nmost $m+1$ derivatives of $u$ with smooth coefficients.\nNested inner charts prove all the local estimates. The\nperiodic box calculation and Cauchy–Schwarz give uniform\nconvergence of derivatives of any fixed order once more than\nhalf the real dimension of extra derivatives are available.",
+      "uses": [
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This argument applies also to the weak kernel. For a closed\nform write it as its kernel projection plus $dd^*u+d^*du$\nusing the solved equation. The last term is closed and\northogonal to every closed form, hence zero. An exact form\nin the kernel is likewise zero. This proves the assertion.",
+      "uses": [
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

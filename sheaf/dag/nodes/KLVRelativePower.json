@@ -1,0 +1,77 @@
+{
+  "id": "KLVRelativePower",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/splitting.md §P2",
+  "statement": "In the induction of P1, the assertions for smaller defects imply all relative power isomorphisms, splitting and semisimplicity of Pᵢ for i nonzero. In particular the two maps at power one fill and detect the whole constant summand on the universal hyperplane.",
+  "stmt_deps": [
+    "KLVProjectiveMap"
+  ],
+  "proof_deps": [
+    "KLVDefect",
+    "KLVAffine",
+    "KLVWeakLefschetz",
+    "KLVLayerSplitting",
+    "KLVHeart"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/splitting.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/splitting.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "If $r=0$ there is nothing to prove about opposite perverse\nindices. Otherwise embed $X$ by $\\eta$ into $\\mathbf P^d$.\nLet $S$ be the dual projective space, let $H$ be the incidence\nhypersurface of $X\\times S$, and\n$g:H\\to Y\\times S$ the induced map. It has smooth projective\nsource of dimension $n+d-1$, a projective bundle over $X$.\nIn the incidence fibre product over $Y\\times S$, over two\ndistinct points of an $f$-fibre the hyperplanes containing\nboth have dimension $d-2$ or form the empty set. Over the\ndiagonal they have dimension $d-1$. Thus the new defect is\nat most $\\max(r-1,0)$. Use all assertions of P1 for $g$.\n\nPut $p:Y\\times S\\to Y$, $B=p^*C[d]$ and\n$A=Rg_*\\mathbf Q_H[n+d-1]$. Restriction $B\\to A[1]$\non layers gives\n$$\n p^*P_j[d]\\longrightarrow Q_{j+1},\n \\qquad Q_a={}^p\\mathcal H^a A .\n$$\nIt is an isomorphism for $j<-1$ and injective for $j=-1$.\nIndeed in the restriction triangle the preceding term is\nthe image with proper supports from the complement of the\nincidence in $X\\times S$, with the smooth dimension shift.\nThat map to $Y\\times S$ is affine. Embed the graph over\n$Y$ by the chosen projective coordinates and take the\ncomplement of the universal relative hyperplane, an affine\nbundle before intersecting the closed graph. Now apply T3.\nThe dual Gysin map is an isomorphism or surjection in the\nopposite indices.",
+      "uses": [
+        "KLVDefect",
+        "KLVAffine",
+        "KLVWeakLefschetz",
+        "KLVLayerSplitting",
+        "KLVHeart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $a>0$ compose the restriction from index $-a-1$ with\n$\\eta^a:Q_{-a}\\to Q_a$ and Gysin to index $a+1$.\nOn $H$ one may use the restriction of $\\eta$ from $X$\nhere. Adding the hyperplane from $S$ makes the class very\nample, with no change on the leading relative operator since\nthe added class preserves the truncation index. The composite\nis the pullback of $\\eta^{a+1}$ on opposite layers of $C$.\nIndeed the incidence equation has class $\\eta$ plus the\nclass from $S$, and one uses T5 and the projection formula.\nAll three maps are isomorphisms. This proves the relative\nclaim except for the power one, and proves semisimplicity\noutside indices $0,\\pm1$ by T5.",
+      "uses": [
+        "KLVDefect",
+        "KLVAffine",
+        "KLVWeakLefschetz",
+        "KLVLayerSplitting",
+        "KLVHeart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To settle power one we identify the whole constant part\nof $Q_0$ along $S$. Use $L=Rp_*[-d]$ as in T5. By splitting\n$A$ and semisimplicity of its layers,\n$$\n [P_0 L A]=[P_0 L Q_0]\n                   +\\sum_{m=1}^d [P_{2m+1}]\n$$\nin the group of finite length objects, where $P_0$ on\na complex means taking its zeroth perverse layer. Negative\nlayers contribute nothing by the upper bound for $L$.\nFor positive layers use $Q_j=p^*P_{j+1}[d]$ by Gysin\nand the product formula in T5. On the other hand projection\n$H\\to X$ with its hyperplane powers from $S$ gives\n$$\n               LA=\\bigoplus_{m=0}^{d-1} C[-1-2m].\n$$\nThis projective bundle formula follows on stalks by T5.\nSince $2d+1>n$ and the powers already proved identify\nthe opposite terms above one, we obtain\n$[P_0 L Q_0]=[P_{-1}]$. The injection from $p^*P_{-1}[d]$\nlands in the sum of the constant simple factors of $Q_0$\nand fills it by T5 and equality of lengths. Dually the\nsurjection to $p^*P_1[d]$ identifies that same direct\nsummand. There are no maps between it and the complementary\nsimple factors. Thus the composite is an isomorphism, which\nis exactly the missing power by the same incidence calculation.\nWe have semisimplicity also for both extreme indices $\\pm1$.\nApply T6. Only semisimplicity at index zero and the global\nassertions remain.",
+      "uses": [
+        "KLVDefect",
+        "KLVAffine",
+        "KLVWeakLefschetz",
+        "KLVLayerSplitting",
+        "KLVHeart"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

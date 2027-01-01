@@ -1,0 +1,60 @@
+{
+  "id": "KLVAffine",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/sheaves.md §T3",
+  "statement": "The affine vanishing characterization holds for each perverse bound. An affine ordinary direct image preserves the upper bound and an affine image with proper supports preserves the lower bound.",
+  "stmt_deps": [
+    "KLVComplex"
+  ],
+  "proof_deps": [
+    "KLVConstructible",
+    "KLVDualCochains",
+    "KLVRootCover"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/sheaves.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/sheaves.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Write $F\\in {}^pD^{\\le0}$ when\n$\\dim\\operatorname{supp}\\mathcal H^q F\\le -q$ for each $q$,\nusing dimension of the closure and ignoring empty supports.\nWrite $F\\in {}^pD^{\\ge0}$ for the dual condition on\n$\\mathbb D F$. Then\n$$\n F\\in{}^p D^{\\le0}\n \\quad\\Longleftrightarrow\\quad\n H^k(V,F)=0\\qquad(k>0,\\ V\\text{ affine open}).\n$$\n\nAn ordinary constructible sheaf with support of dimension\n$d$ on an affine has no cohomology above $d$. Restrict to\nthe closed support and project finitely to affine $d$-space\nas in G3, treating components of smaller dimension by a\ncommon finite projection. Proper base change gives no\nhigher images. On affine space enclose the exceptional\nset for local constancy in a hypersurface made monic in\nthe last variable by a linear change. Ordinary projection\nalong that variable has constructible cohomology sheaves\nin degrees at most one. Indeed compactify the line. At\ninfinity over a small base neighborhood the sheaf is locally\nconstant on the product with a punctured disc, since the\nroots are uniformly bounded. The ordinary direct image\nto the completed line thus commutes with restriction to a\nbase fibre and is constructible. The completed projection\nis proper. On an affine line inject the sheaf modulo its\npunctual kernel into the ordinary direct image sheaf from\nthe unmarked open with punctual cokernel. The only possible\nobstruction to vanishing above degree one for this direct\nimage sheaf is the degree-two cokernel of\n$$\n H^1(\\mathbf A^1\\setminus S,L)\n       \\to\\bigoplus_{s\\in S} L_s/(T_s-1)L_s\n$$\nby the two-row truncation for the derived image. This map is\nonto since the puncture loops are free generators. Assign\narbitrary values on those generators in the bouquet cochain\ncomplex. This proves the projection bound and then the\ndimension bound by induction. Apply the cohomology-sheaf\nspectral sequence for the forward implication.",
+      "uses": [
+        "KLVConstructible",
+        "KLVDualCochains",
+        "KLVRootCover"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely the vanishing passes to $h^*F[-1]$ for a general\nhyperplane in an affine chart. For an affine open $V$ in\nthat chart use the support sequence for $V\\cap h$, whose\ncomplement is principal affine, and T2. Vanishing in degrees\n$k,k+1$ on the complement and on $V$, respectively, gives\nvanishing in degree $k$ on the cut for the shifted complex.\nFor iterations it suffices to keep principal opens, which\nlift from the cut. If\n$a=\\max_q(q+\\dim\\operatorname{supp}\\mathcal H^qF)>0$,\ntake a support of dimension $d$ attaining it and cut $d$\ntimes so a point of its dense stratum survives in the\nchart. General complementary sections meet this stratum\nin a nonempty finite set. For existence use a finite linear\nprojection as in G4 with the excluded subsets and branch\nof smaller dimension, then openness of transverse incidence.\nAfter the shifts the maximum is at most $a$ and the degree\n$a$ sheaf has nonempty finite support. Its sections survive\nin total degree $a$ on the affine cut. There is no incoming\ndifferential, and all outgoing targets have total degree\n$a+1$, zero by the first dimension bound. This contradicts\nthe iterated vanishing.\n\nAn affine map therefore preserves $ {}^pD^{\\le0}$ by ordinary\nderived image. Test over the affine opens of the target.\nConstructibility follows by T1 and T2 by duality. Its\nproper-support image preserves $ {}^pD^{\\ge0}$ by the same\nduality. The dual affine test uses compact cohomology and\nnegative degrees.",
+      "uses": [
+        "KLVConstructible",
+        "KLVDualCochains",
+        "KLVRootCover"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

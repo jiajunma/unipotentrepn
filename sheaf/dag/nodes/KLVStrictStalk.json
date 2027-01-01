@@ -1,0 +1,53 @@
+{
+  "id": "KLVStrictStalk",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/graded.md §M3",
+  "statement": "Middle extensions of homogeneous systems supplied by finite algebraic coverings admit these tests. On the leading orbit their degree is minus its dimension, and on a boundary orbit of dimension e all normalized stalk degrees are strictly below −e.",
+  "stmt_deps": [
+    "KLVTestGrading"
+  ],
+  "proof_deps": [
+    "KLVAlteration",
+    "KLVDecomposition",
+    "KLVHeart",
+    "KLVGradedTests"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/graded.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/graded.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Suppose a local system on a smooth connected orbit $O$\nof dimension $d$ is a summand of a finite algebraic\nétale covering. Its middle extension to the closure,\npushed into the ambient variety, belongs to M2. Indeed\ncompactify the finite cover over a projective closure\nof $O$ by normalization in its function fields. Apply\nG4 and restrict over the given ambient open. This gives\na projective image from a smooth source of dimension $d$.\nOver a smaller dense open it is a finite cover through\nthe chosen one, so its permutation system contains the\ngiven one by the sheet trace. P8 splits this image into\nshifted middle extensions. The required summand is\nunshifted on that open with the normalization $[d]$,\nand T4 identifies it on the closure. Removing the smaller\nexceptional set does not change irreducibility by P8.\nThis argument also applies to a finite disjoint union of\nsmooth components.\n\nAt a point of the leading orbit the normalized degree of\nthe fibre is $-d$, with ordinary cohomological degree\n$-d$. On the finite open this is the weight zero of the\nfinite set before normalization. At every other point\nof that orbit it follows by translating the object and\nusing M2 for the resulting isomorphism. More generally\non an orbit of dimension $e$ in the boundary, each\nnonzero stalk degree $j$ of the middle extension satisfies\n$j<-e$ by T4, when its cohomologies are locally constant\nthere. Every normalized degree there is at most $j$\nby M2. These give the strict inequality used below.",
+      "uses": [
+        "KLVAlteration",
+        "KLVDecomposition",
+        "KLVHeart",
+        "KLVGradedTests"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

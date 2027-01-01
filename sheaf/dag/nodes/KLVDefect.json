@@ -1,0 +1,66 @@
+{
+  "id": "KLVDefect",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/splitting.md §P1",
+  "statement": "The top perverse index is the dimension of the relative square minus n. Opposite indices pair by duality, and after splitting so do opposite global bidegrees. At zero-dimensional image the powers and signs of P1 hold.",
+  "stmt_deps": [
+    "KLVProjectiveMap"
+  ],
+  "proof_deps": [
+    "KLVHeart",
+    "KLVLayerSplitting",
+    "KLVDualCochains",
+    "KLVCompactWeights",
+    "KLVProjectiveSigns"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/splitting.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/splitting.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $f:X\\to Y$ be projective with $X$ smooth projective\nof pure dimension $n$, $Y$ projective, and put\n$$\n C=Rf_*\\mathbf Q_X[n],\\quad P_i={}^p\\mathcal H^i C,\\quad\n H^t=H^{n+t}(X),\\quad\n H_{i,j}=H^j(Y,P_i).\n$$\nUse on $H^t$ the increasing filtration $F_i$ by images of\nperverse truncations through $i$. In this proof $F_i$ denotes\nthis filtration only. Write $\\eta$ for a very ample class\non $X$ and $\\beta$ for the pullback of such a class on $Y$.\nThe assertion includes\n$$\n \\eta^i:P_{-i}\\simeq P_i,\\quad\n C\\simeq\\bigoplus P_i[-i],\\quad P_i\\text{ semisimple}.\n \\tag{K5}\n$$\nThe first isomorphism is for $i\\ge0$. It implies the second\nby T6. In particular $\\operatorname{gr}_i H^{i+j}=H_{i,j}$.\nOn this bigraded space $\\eta$ raises the first index by two\nand $\\beta$ the second by two. Indeed a degree-two map sends\ntruncations to the truncations two places higher and a\nbase class acts already on each truncation. They commute.\nThe assertion also includes the following global conclusions.\n\n* The filtration is by Hodge substructures. The pairing on\n  opposite bidegrees induced by integration is perfect.\n* Each operator gives the power isomorphisms in its own index.\n  For $i,j\\ge0$ the space in $H_{-i,-j}$ killed by both\n  $\\eta^{i+1}$ and $\\beta^{j+1}$ has the positive primitive\n  sign (K1) in degree $k=n-i-j$, with multiplier\n  $\\eta^i\\beta^j$ in place of $\\omega^{n-k}$.",
+      "uses": [
+        "KLVHeart",
+        "KLVLayerSplitting",
+        "KLVDualCochains",
+        "KLVCompactWeights",
+        "KLVProjectiveSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the pairing assertion once the splitting holds, duality\nidentifies the orthogonal of $F_i$ with $F_{-i-1}$ in\ncomplementary total degree. Indeed duality reverses the\ntruncation arrows and indices of layers, commutes with\nproper image and pairs the cohomologies perfectly by T1.\nSplitting gives equality of the annihilators including their\ndimensions. Both operators are self-adjoint under this pairing.\n\nUse induction in lexicographic order on\n$$\n  r=\\dim(X\\times_Y X)-n,\\qquad \\dim f(X).\n$$\nFor a nonempty source $r\\ge0$ by the diagonal. In fact\n$r$ is the largest nonzero perverse index. Partition the\nimage by fibre dimensions $e$ and refine to smooth connected\nstrata. Over one of dimension $s$ the upper bound is\n$2e+s-n$ by T1 and T3, attained by top cohomology of\nthe projective fibre. The latter is dual to top homology,\nwhich is nonzero by the classes in H5. The dimension formula\non the fibre product gives exactly the maximum of these\nbounds. The bound is also at most $n$, and negative degrees\nare controlled by duality. For image of dimension zero\nthe assertion is H2 and ordinary splitting over points.\nDisjoint components and the zero complex are allowed.",
+      "uses": [
+        "KLVHeart",
+        "KLVLayerSplitting",
+        "KLVDualCochains",
+        "KLVCompactWeights",
+        "KLVProjectiveSigns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

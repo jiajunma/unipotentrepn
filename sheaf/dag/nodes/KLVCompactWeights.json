@@ -1,0 +1,88 @@
+{
+  "id": "KLVCompactWeights",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/weights.md §H5",
+  "statement": "Compact cohomology in degree n has functorial weights at most n, with exact support sequences, exterior products and the dual bounds on locally finite homology. Oriented fundamental classes have the stated type. Smooth ordinary cohomology in degree n has weights at least n.",
+  "stmt_deps": [
+    "KLVWeights"
+  ],
+  "proof_deps": [
+    "KLVDescent",
+    "KLVStrict",
+    "KLVProjectiveSigns",
+    "KLVDualCochains",
+    "KLVAlteration"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/weights.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Apply H3 to the forms of H4, using H1 and H2. This gives\nfunctorial mixed structures on projective cohomology, pure\nof weight $n$ in degree $n$ in the smooth case, and of\nweights at most $n$ in that degree in general. Independence\nfollows by a common refinement. The comparison maps preserve\nboth filtrations and are isomorphisms by descent and H3.\n\nFor a closed subset $B\\subset X$ of a projective variety\nuse the cone of restriction shifted by $[-1]$, putting the\ncolumns for $B$ one column **later** than their original\nindices. Use a compatible diagram of covers. The same\ncolumn proof applies. It gives weights at most $n$ on\n$H_c^n(X\\setminus B)$ and the restriction, extension by zero\nand connecting maps of the pair are morphisms. For the\nconnecting map, a column of index $a$ is sent to index\n$a+1$ in degree one higher. Thus its weight is unchanged.\nThe other two assertions follow by the projection to $X$\nand ordinary restriction. For three nested closed supports\nuse the three pair complexes. The cone of the map from the\nouter pair to the smaller pair on the two boundaries cancels\ntwo identical copies of the innermost complex, giving the\nremaining pair with its indicated shift. The projection\nand cancellation use only the identity and horizontal\nrestriction. Equivalently use the short exact sequence\nof relative complexes after replacing a restriction by its\nmapping cylinder, with the duplicated terms in adjoining\ncolumns. This checks the exact compact sequence for a\nclosed subset of any quasi-projective open and its complement,\nincluding the map of extension by zero.",
+      "uses": [
+        "KLVDescent",
+        "KLVStrict",
+        "KLVProjectiveSigns",
+        "KLVDualCochains",
+        "KLVAlteration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For these functoriality statements one may choose the covers\nof $B$ with the relative surjection property over the covers\nof $X$. A specified boundary and a compatible simplex over\n$X$ lift simultaneously, since at every stage one dominates\nthe product of the source matching space with the target\nterm over the target matching space. In a square of pairs\nchoose the two covers over the final ambient space this way.\nAt the last corner first choose the common ambient simplex,\nthen lift on both sides over it. This is again a proper\nsurjective matching problem. The same procedure allows a\ncommon refinement for a pair of such diagrams, and for a\nnested triple take successive relative covers. Thus the\ncone maps agree with the canonical topological maps by the\naugmentations. For different compactifications of one open\nuse the closure of its graph in the product. For a proper\nmap of opens use the same graph construction over the\ncompactified target. There are no extra points above the\ntarget open, by properness of the graph there. This proves\nfunctoriality for proper pullback on compact cohomology.",
+      "uses": [
+        "KLVDescent",
+        "KLVStrict",
+        "KLVProjectiveSigns",
+        "KLVDualCochains",
+        "KLVAlteration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The exterior product is a morphism of mixed structures.\nOn projective varieties take the levelwise product of the\ntwo diagrams. Its matching maps are surjective by the\nfactorwise property. Send columns $a,b$ to column $a+b$ by\npulling to the front $a$-face and the back $b$-face, then\nwedging, with the sign from passing the form degree of the\nfirst factor through $b$ horizontal degrees. The two terms\nat the shared vertex cancel in the alternating differential,\nleaving the product rule. This respects $F$ and the sum\nof columns and agrees with ordinary product by augmentation.\nFor pairs use the same calculation with the two boundary\nfaces and their intersection in extra columns $1,1,2$.\nTheir augmented complex computes the union by the exact\nsequence of the two closed sets, checked on stalks. To\ncompare to the single cone model, take a common relative\nrefinement over a cover of the union. Restriction to its two\npieces and the alternating complex of their intersection\nis the same calculation as the nested pair argument. This\nproves the assertion, and T1 and H3 give the tensor product\nidentification.",
+      "uses": [
+        "KLVDescent",
+        "KLVStrict",
+        "KLVProjectiveSigns",
+        "KLVDualCochains",
+        "KLVAlteration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $H_i^{\\rm BM}(Z)=H_c^i(Z)^\\vee$. It has weights at least\n$-i$. Proper push, open restriction and the connecting maps\non these groups are morphisms by duality. For a smooth $n$-fold\nuse\n$$\n H^k(Z)=H_{2n-k}^{\\rm BM}(Z)(-n)\n \\tag{K2}\n$$\nby oriented duality. The fundamental class has type\n$(-n,-n)$. Indeed on a smooth connected open the top compact\ncohomology is an orientation line. For a smooth projective\ncompactification this follows from the boundary sequence,\nsince a space of dimension less than $n$ has zero compact\ncohomology in degrees $\\ge 2n-1$ by the smooth stratum\nfiltration and T1. In general pull back to the open of a\nsmooth projective alteration and dualize its proper push\nof fundamental classes, which multiplies by the nonzero\ndegree. The same construction yields the oriented class\nof an irreducible variety by restriction to a dense smooth\nopen. Formula (K2) on smooth projective varieties agrees\nwith H2 by the product trace pairing. In general the weights\non $H^k$ of a smooth variety are at least $k$.",
+      "uses": [
+        "KLVDescent",
+        "KLVStrict",
+        "KLVProjectiveSigns",
+        "KLVDualCochains",
+        "KLVAlteration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

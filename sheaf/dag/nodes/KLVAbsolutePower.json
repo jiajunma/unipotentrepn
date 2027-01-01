@@ -1,0 +1,66 @@
+{
+  "id": "KLVAbsolutePower",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/splitting.md §P3",
+  "statement": "In the induction of P1, under the conclusions of P2, the assertions on general sections imply that the global filtration is by Hodge substructures and β has the power isomorphisms on each graded term.",
+  "stmt_deps": [
+    "KLVProjectiveMap"
+  ],
+  "proof_deps": [
+    "KLVRelativePower",
+    "KLVWeakLefschetz",
+    "KLVDefect",
+    "KLVConstructible",
+    "KLVProjectiveSigns"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/splitting.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/splitting.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Cut $Y$ by a general hyperplane $D$ for the chosen class,\nand $X$ by its inverse image $X_D$. One can take the smooth\n$X_D$ and all the transverse cuts of T2 at once. Applied\nalso to the fibre dimension pieces of P1, this gives defect\nat most $r$ and smaller image dimension. Empty sections\ngive zero. By proper base change and T5, restriction on\n$H^t$ preserves the filtration with target $H_D^{t+1}$\nand on the graded terms is\n$$\n             H_{i,j}\\to (H_D)_{i,j+1}.\n$$\nIt is an isomorphism for $j<-1$ and injective for $j=-1$.\nGysin is its transpose. These maps commute with the\nrelative operator, and restriction commutes with the\ntwo cup operations by their definitions.\n\nFirst $F_i H^t$ is a Hodge substructure. Start at the top\nof the filtration. For $i>t$ one has\n$$\n F_{i-1}H^t=F_i H^t\\cap\n             \\operatorname{res}^{-1}(F_{i-1}H_D^{t+1})\n$$\nby the injection just proved. Use induction on the cut and\nholomorphic pullback in H2. This gives every index down\nto $t$. Apply the same argument in degree $-t$ and take\northogonals by P1 to get the remaining indices. Thus cup\noperators have type $(1,1)$ in the associated graded, with\nthe same type tests for restriction and the duality pairing.",
+      "uses": [
+        "KLVRelativePower",
+        "KLVWeakLefschetz",
+        "KLVDefect",
+        "KLVConstructible",
+        "KLVProjectiveSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $j>1$ factor $\\beta^j$ on $H_{i,-j}$ into restriction,\nthe power $j-1$ on the cut and Gysin. All three are\nisomorphisms by T5 and induction. To prove injectivity for\n$j=1$ use the relative strings. The power isomorphisms for\n$\\eta$ give a decomposition into such strings, by splitting\n$H_{-a,b}$ into $\\eta H_{-a-2,b}$ and $\\ker\\eta^{a+1}$\nthere. Indeed the restriction of $\\eta^{a+1}$ to the first\nsummand is an isomorphism onto $H_{a+2,b}$. Transport to\npositive indices by the powers. Since $\\beta$ commutes with\n$\\eta$, its kernel is a sum of the corresponding string\npieces. We need only test a class $x$ of a single type in\n$H_{-a,-1}$ with $\\eta^{a+1}x=\\beta x=0$. On the cut\nthe restriction is doubly primitive of bidegree $(-a,0)$.\nIts pairing with its conjugate multiplied by $\\eta^a$ on\nthe cut is the pairing on $X$ with multiplier\n$\\eta^a\\beta$, hence zero. These are pairings of graded\nterms by restriction and Gysin. The sign assertion on the\ncut forces zero restriction and then $x=0$. By duality\nand the relative power isomorphisms the opposite dimensions\nagree. This proves the absolute assertions on powers.",
+      "uses": [
+        "KLVRelativePower",
+        "KLVWeakLefschetz",
+        "KLVDefect",
+        "KLVConstructible",
+        "KLVProjectiveSigns"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

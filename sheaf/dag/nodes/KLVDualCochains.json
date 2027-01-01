@@ -1,0 +1,58 @@
+{
+  "id": "KLVDualCochains",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/sheaves.md §T1",
+  "statement": "The stalk and compact resolutions give proper base change for proper supports, composition, the projection and product formulas and the compact dual adjunction. Orientation duality of local systems has the real dimension shift.",
+  "stmt_deps": [
+    "KLVComplex"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/sheaves.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/sheaves.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Resolve a sheaf by the product of its stalks as skyscrapers,\nthen iterate on cokernels. The augmentation is exact on stalks.\nThe terms have surjective restrictions and are injective since\nstalks are exact and vector spaces split. Totalize bounded-below\ncomplexes with cochain signs. A map from an acyclic complex to\na bounded-below complex of injectives is null homotopic by\nsuccessively extending maps from the boundaries. This gives\nthe derived Hom calculation, and the cone and the two filtrations\nof a double complex give the long sequences and spectral sequences\nbelow.\n\nFor compact supports use resolutions by sheaves soft on compact\nsets. A section over a compact set extends with support in any\ngiven neighborhood. Indeed the preceding terms have this property.\nA section is represented near the compact by gluing on a finite\nshrinking. Prescribe also zero outside a smaller relatively\ncompact neighborhood and use surjectivity of restriction.\nHere the spaces are locally compact metrizable with countable\nbases. In a short exact sequence with soft kernel, compact\nsections of the quotient lift. Cover the support by finitely\nmany closed pieces with local lifts, including a collar on\nwhich the lift is zero. Extend the difference on the overlap\nwith each new piece using the kernel and subtract it from\nthe next lift before gluing. The same construction over a\ncompact set shows that a quotient of soft sheaves by a soft\nsubsheaf is soft. This proves the resolution rule by dimension\nshifting.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "One can stop after a finite soft resolution. Here are details\nof the dimension bound involved. On a locally closed subset\nof $\\mathbf R^m$ one can refine an open cover to multiplicity\nat most $m+1$. Extend the opens into the ambient space and\ntake vertex stars of a sufficiently fine locally finite\ntriangulation of their union. For this, cover the union by\nmaximal closed dyadic cubes with triple cube inside some\nmember and side at most one, decreasing the side further\nnear the complement so that only finitely many cubes touch\nany compact subset. One may impose side at most a fixed small\nmultiple of the infimum on the cube of the distance to the\ncomplement of the best covering open, capped at one. This\npositive local scale is Lipschitz, so neighboring maximal\nsides have bounded ratio. Subdivide matching faces, then cone\nsuccessively from the centers. The small multiple makes each\nstar lie in a covering open. In the limit of Čech double\ncomplexes with the stalk resolution the positive vertical\ncohomology disappears by local exactness. Shrink a locally\nfinite cover, choose local primitives for the finitely many\nintersections at each point and refine by stars. The\nhorizontal calculation for a flabby sheaf is exact by\nsuccessive extension from overlaps. This proves the bound\n$m$, also for compact subspaces. The relative bound one\nlarger for restriction to a compact follows by the long\nsequence. A finite affine chart cover gives a common finite\nbound. Stop the stalk resolution at the kernel beyond this\nbound. The same relative calculation with a collar gives\nsoftness there.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For $Rf_!$ use sections with support proper over the base.\nIts stalk at $y$ is compact cohomology on $f^{-1}y$ with the\nrestricted complex. Indeed a compact fibre section extends\nwith relatively compact support at chain level and a proper\nsupport missing the fibre misses a neighborhood after restriction\nover a compact neighborhood. The resolutions restrict to soft\nresolutions on the fibre. Thus pullback commutes with $Rf_!$\nin Cartesian squares, and $Rf_!=Rf_*$ for proper $f$.\nSuccessive operations with proper supports compose, since\nproperness of the composite on a closed support gives\nproperness there and on its image for the successive maps.\nThe intermediate terms are soft on compact sets by extension\nover the compact part of the support above each compact test.\nTensoring with a complex from the base commutes with this\nimage by the stalk formula. Projection to one factor now\ngives Künneth on products. For a closed part $i$ and open\ncomplement $j$ use the triangle\n$$\n       j_!j^*F\\to F\\to i_*i^*F\\to j_!j^*F[1]\n$$\nfrom the ordinary stalkwise exact sequence.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Write $\\mathbb D F$ for the complex given on opens $V$ by\nthe vector space dual of $\\Gamma_c(V,I_F)$ for a bounded\nsoft resolution. Compact sections glue by the coequalizer\nof extension by zero from pairwise overlaps to the direct\nsum on a cover. This follows by decomposing over finitely\nmany closed pieces using extension, inducting on the pieces\nalso for the relations. Dualizing gives sheaves. Into such\na dual term the Hom from a sheaf $A$ computes the dual of\n$\\Gamma_c(A\\otimes I)$ for the soft term $I$. Check this on\nextensions by zero of free constant sheaves on opens, then\npresent $A$ by two sums of these using all its local sections.\nTo justify the cokernel calculation, continue the indicated\nfree resolution as far to the left as necessary. Tensor\neach term by $I$. The results are soft by extension by\nzero and finite sums on a compact set. Indeed a section\nof an extension by zero on a compact set is zero near the\npart outside its open. Its support in that compact lies\ninside the open and one can extend there with small support.\nDimension shifting through the kernels and the compact\nsupport bound prove vanishing of higher compact cohomology\nof $A\\otimes I$, for every $A$. This gives exactness of\nthe compact calculation in $A$ and injectivity of the dual\nterms. Consequently\n$$\n R\\operatorname{Hom}(A,\\mathbb D F)\n             =R\\Gamma_c(A\\otimes F)^\\vee .\n$$\nIn particular $\\mathbb D Rf_!=Rf_*\\mathbb D$ by composition\non opens. On an oriented smooth real $m$-manifold,\n$\\mathbb D L=L^\\vee[m]$ for a finite local system. A ball\nhas compact cohomology a line in degree $m$ by successive\nintervals and the endpoint exact sequence, with the\norientation transition. Ordinary cohomology on a box is\nthat of a point by subdivision into smaller boxes and the\ninterval contraction applied one coordinate at a time.\nThese identifications give ordinary biduality there.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

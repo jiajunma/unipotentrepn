@@ -1,0 +1,66 @@
+{
+  "id": "KLVGradedTransport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/graded.md §M4",
+  "statement": "Equivariant systems on homogeneous orbits use the component group of the full stabilizer. Their middle extensions have canonical equivariance. After a finite étale cover lifting a test to the acting group, (K8) and finite invariants compute the graded compact Euler representation with those components.",
+  "stmt_deps": [
+    "KLVTestGrading"
+  ],
+  "proof_deps": [
+    "KLVWeakLefschetz",
+    "KLVHeart",
+    "KLVGradedTests",
+    "KLVCompactWeights",
+    "KLVStrictStalk"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/graded.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/graded.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "We make explicit the role of equivariance. Let an algebraic\ngroup $J'$ act on the variety, with a finite central subgroup\nor finite kernel allowed. A linearization on a local system\nis an isomorphism between its pullbacks by action and\nprojection on $J'\\times O$, the identity over the identity\nelement and satisfying composition. The action map is smooth\nsince $(h,x)\\mapsto(h,hx)$ is an isomorphism. Hence by T4\nand T5 the linearization extends uniquely to the middle\nextension. Its stalks are representations of the component\ngroup of the stabilizer. The connected part acts trivially\non each cohomology group by local constancy. The same\nholds for perverse layers of any equivariant image used\nbelow by functoriality of truncation under smooth pullback.\nOn a transitive orbit an equivariant local system is exactly\na representation of that finite component group. Pull\nback by the orbit map, which has local analytic sections\nby the submersion theorem. The constant system on the\ngroup has descent maps given by the action of the stabilizer,\nlocally constant and thus factoring through the components.\nThese give the finite algebraic cover by the connected\nstabilizer. In the matrix orbits here one can construct\nthat cover by taking local étale sections of the group\nmap. Cut transversely at the identity with complementary\nlinear equations in a smooth affine chart and translate.\nOver overlaps the changes of frame give permutations of\nthe components, so the finite products of the coordinate\nalgebras glue by these permutations. For the last descent\nstatement, on an affine chart with a finite jointly\nsurjective étale family use its faithfully flat direct sum\nof rings. The equalizer with the two pullbacks recovers\nthe module and multiplication. After another such tensor\nthe equalizer contracts by multiplication on the repeated\nring, so the comparison and finite local freeness descend\nby faithful flatness.",
+      "uses": [
+        "KLVWeakLefschetz",
+        "KLVHeart",
+        "KLVGradedTests",
+        "KLVCompactWeights",
+        "KLVStrictStalk"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the compact test of a subspace $T$ of the orbit where\none can lift each point to the group algebraically, the\ngraded cohomology is\n$$\n H_c^*(T)\\otimes H^*(A_x)\n \\tag{K8}\n$$\nwith degrees added, the first factor using ordinary weights.\nIndeed apply the action isomorphism to the map to\n$J'\\times Y$ given by the lift and the fixed point $x$.\nBy M2 smooth pullback followed by the same shift on both\nsides gives a filtered isomorphism on this test. For\nprojection to the fixed point the formula follows on\nthe original sources by product and H5, then on retracts.\nOne can pass first to a finite étale cover admitting\nthe lift and descend the formula by invariants. On\ncohomology the descent is by the stabilizer on the\nfibre, with a qualification for a complex. If a change\nof lift depends on the point, higher-degree maps between\nthe separate cohomologies of the constant complex can\nalso occur. In the Euler calculation use its filtration\nby ordinary cohomology degrees. After splitting the\ncomplex on a point the action is triangular, since\nnegative Ext between sheaves vanishes. Its diagonal\non a connected piece is the constant component action\non each cohomology. The direct sum on the right of\n(K8) by those degrees is also a direct sum of weight\ngradings by the product calculation. Thus on the graded\ntest the trace, or equivalently the virtual representation\nof the finite group, uses exactly those diagonal terms.\nAll the arguments apply to a transitive orbit with\npermuted components, retaining the finite group.",
+      "uses": [
+        "KLVWeakLefschetz",
+        "KLVHeart",
+        "KLVGradedTests",
+        "KLVCompactWeights",
+        "KLVStrictStalk"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

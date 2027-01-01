@@ -1,0 +1,101 @@
+{
+  "id": "KLVDecomposition",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/splitting.md §P8",
+  "statement": "For the projective maps of P1 the entire assertion (K5), duality, filtration and double sign assertions hold. For projective maps from a smooth quasi-projective variety the image of the shifted constant sheaf still splits into shifted semisimple perverse layers.",
+  "stmt_deps": [
+    "KLVProjectiveMap"
+  ],
+  "proof_deps": [
+    "KLVDefect",
+    "KLVRelativePower",
+    "KLVAbsolutePower",
+    "KLVDoublePrimitive",
+    "KLVPointSplitting",
+    "KLVSupportSplitting",
+    "KLVFixedPart",
+    "KLVHeart",
+    "KLVWeakLefschetz",
+    "KLVAlteration",
+    "KLVConstructible"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/splitting.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/splitting.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Take a local system from P6 on a connected smooth stratum\n$S$ of dimension $s$. After shrinking it we can choose a\nsmooth algebraic family of transverse projective cuts by\n$s$ hyperplanes through its moving point $y$. To see this\ntake the incidence of hyperplanes containing $y$ in each\nslot. It is a product of projective bundles over $S$.\nThe open conditions on general cuts in P6 meet this\nincidence since general cuts meet the dense stratum and\nare transverse there. Shrink to a trivializing open and\ntake constant coordinates through one such point in the\nopen conditions, then shrink again. The total inverse\nimages of the cuts in $X$ now form a smooth projective\nfamily $b$ over the shrunken stratum. Smoothness follows\nfrom independence of the differentials in the $X$\nvariables at every common zero. Its degree $n-s$\nlocal system maps by restriction to the local system of\ndegree $n-s$ of $f^{-1}y$. Compose with the projection\nto the summand $\\mathcal H^{-s}(i_S^*P_0)$ given by a\nsplitting of $C$. All maps are maps of local systems by\nbase change. On each fibre the composite is onto by P5\non the cut. Indeed the restriction of the chosen splitting\nshifted by $[-s]$ is a splitting of the sliced layers by\nT5, and P5 works with every such splitting. Contributions\nfrom larger supports in that degree vanish by T4.",
+      "uses": [
+        "KLVDefect",
+        "KLVRelativePower",
+        "KLVAbsolutePower",
+        "KLVDoublePrimitive",
+        "KLVPointSplitting",
+        "KLVSupportSplitting",
+        "KLVFixedPart",
+        "KLVHeart",
+        "KLVWeakLefschetz",
+        "KLVAlteration",
+        "KLVConstructible"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus the desired local system is a quotient of a semisimple\none by P7. Shrinking discarded no monodromy. Every loop\nin the smooth stratum is homotopic to one missing a closed\nalgebraic set of positive codimension, with the basepoint\nkept in the open. Subdivide the loop into coordinate balls\nand move the intermediate vertices and arcs slightly.\nThe bad choices of endpoints of a segment meeting a smooth\npiece of real codimension at least two have measure zero,\nby parameterizing the intersection and the segment parameter\nin the open interval. Use a finite smooth partition and keep\nthe arcs inside the original balls. This proves surjectivity\non fundamental groups. The local system on $S$ is therefore\nsemisimple. T4 gives semisimplicity of its middle extension,\ncompleting (K5) and the induction.",
+      "uses": [
+        "KLVDefect",
+        "KLVRelativePower",
+        "KLVAbsolutePower",
+        "KLVDoublePrimitive",
+        "KLVPointSplitting",
+        "KLVSupportSplitting",
+        "KLVFixedPart",
+        "KLVHeart",
+        "KLVWeakLefschetz",
+        "KLVAlteration",
+        "KLVConstructible"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We will also use splitting and semisimplicity for a projective\nmap from a smooth quasi-projective source over a quasi-projective\nbase. Take a projective graph closure over a projective\ncompactification of the base, then a smooth projective\nalteration by G4. Over the original base the graph closure\nhas acquired no points by properness. The original shifted\nconstant sheaf splits off the image from the alteration\nby the proper degree argument in T2. Restrict (K5) to the\nopen. Each restricted simple either vanishes or is still\nsimple by the strict tests and the preceding surjectivity on\nfundamental groups. A retract of a sum of shifted semisimple\nlayers is such a sum. In fact its endomorphisms are triangular\nby T4, with a nilpotent strictly triangular ideal. An idempotent\n$e$ is conjugate to its diagonal $d$, since\n$ed+(1-e)(1-d)$ is one modulo that ideal and intertwines\n$d$ with $e$. This proves the required version with no\ncompactness assumption on the base.",
+      "uses": [
+        "KLVDefect",
+        "KLVRelativePower",
+        "KLVAbsolutePower",
+        "KLVDoublePrimitive",
+        "KLVPointSplitting",
+        "KLVSupportSplitting",
+        "KLVFixedPart",
+        "KLVHeart",
+        "KLVWeakLefschetz",
+        "KLVAlteration",
+        "KLVConstructible"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

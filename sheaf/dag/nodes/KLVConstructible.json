@@ -1,0 +1,78 @@
+{
+  "id": "KLVConstructible",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/sheaves.md §T2",
+  "statement": "Both images and duals preserve constructibility. Biduality holds. A general hyperplane commutes with duality for shifted restriction, and general fibres have the corresponding shift.",
+  "stmt_deps": [
+    "KLVComplex"
+  ],
+  "proof_deps": [
+    "KLVDualCochains",
+    "KLVAlteration",
+    "KLVRootCover"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/sheaves.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/sheaves.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For the projection dropping the last affine coordinate, partition\nthe base so that the polynomials cutting all strata have constant\ndegrees or vanish identically, and their distinct roots in the\nlast coordinate are disjoint moving points with constant\nmultiplicity and incidence. Use the polynomial Euclidean algorithm\nwith derivatives and pairwise gcds, splitting whenever a leading\ncoefficient vanishes. Refine into smooth pieces by the Jacobian\ncriterion. Locally the roots are sections by simple roots after\nremoving multiplicities. Motions of finitely many points in small\ndisjoint discs are realized by homeomorphisms fixed at their\nboundaries, using a translation times a cutoff with derivative\nnorm of the displacement less than one. Thus the line with\nits marked points is locally trivial over each piece. On the\npunctured part a local system over a contractible parameter\npatch comes from one fibre by parallel transport. Its compact\ncohomology is finite by orientation duality and retraction to\na finite bouquet of circles. On the sections finiteness is\nimmediate. Apply T1 and the ordinary cohomology truncations.\nExtending by zero from locally closed subsets, iterating these\nprojections on affine charts of the graph and using the stratum\ntriangles proves constructibility of $Rf_!F$.",
+      "uses": [
+        "KLVDualCochains",
+        "KLVAlteration",
+        "KLVRootCover"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a smooth dense open $j:U\\to Y$ and local system $L$ on\nit, $Rj_*L$ is constructible too. Use the alteration $a:X\\to Y$\nof G4 with boundary a crossing divisor, writing $b:X_U\\to U$.\nWork on one irreducible component at a time. The unit from\n$L$ to $Rb_*b^*L$ followed by the dual of the unit for\n$L^\\vee$, using orientation duality of the smooth spaces\nof equal dimension and properness, is the generic degree.\nOn a dense open this sums the sheets, and degree-zero maps\nof local systems are determined there. Divide by the degree.\nThus $Rj_*L$ is a summand of $Ra_*Rj'_* b^*L$ with $j'$\nthe crossing complement. The latter extension is calculated\nnear each boundary point by the cochains of a product of\ncircles with commuting monodromies. Cut each circle at a\npoint to get the Koszul complex of the operators $T_i-1$.\nThis calculation is locally constant along the crossing\nstrata. Apply the preceding proper image result. Use this\nargument for a locally closed stratum inside its closure.",
+      "uses": [
+        "KLVDualCochains",
+        "KLVAlteration",
+        "KLVRootCover"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By T1, $\\mathbb D$ of $j_!L$ is the ordinary derived direct\nimage with dual fibre and orientation shift. It preserves\nconstructibility by the finite stratum filtration. The\nevaluation map $F\\to\\mathbb D\\mathbb D F$ is an isomorphism.\nIt suffices to treat $j_!L$ as above, hence by the same\nproper summand argument a crossing pair. The compact\ncohomology of $Rj'_*b^*L$ on a small open polydisc centered\non the boundary vanishes. In one punctured factor compute\nit by restriction from the closed disc to its outer circle.\nThe map is an isomorphism by radial retraction on the punctured\npart. The calculation works with all remaining parameters\nby the commuting circle complexes. Thus the second dual\nhas zero stalk at the boundary and the assertion follows\nby T1 on the open. Now $f^!=\\mathbb D f^*\\mathbb D$ is\nright adjoint to $Rf_!$ by the tensor formula of T1. Dualize\nthe open and closed triangle to obtain the one with $i_*i^!$\nand $Rj_*j^*$. We suppress $R$ on derived operations when\nno individual cohomology sheaf is specified.",
+      "uses": [
+        "KLVDualCochains",
+        "KLVAlteration",
+        "KLVRootCover"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a general hyperplane section $h$ in a projective embedding,\nthe Thom map $h^*F[-2]\\to h^!F$ is an isomorphism for any\nfixed finite list of constructible complexes. Reduce to\nextensions by zero from smooth strata and their duals.\nTake the above alterations on projective closures. Avoid\ntangencies on the smooth pieces, on the sources and on\ntheir crossing intersections. This is possible also for\npullbacks of hyperplanes by a morphism. Partition the\ndomain into smooth pieces mapping submersively to smooth\nlocally closed images. On a dense open of each irreducible\npiece this follows by independence of differentials of a\ntranscendence basis in characteristic zero. Continue on the\ncomplement. Use the incidence dimension argument of G3 on\nthe images. On a transverse section the punctured-disc\ncalculations commute with restriction and the oriented\nnormal disc gives the shift by two. The Thom map is cup\nproduct with the pulled back relative disc class, so is\ncompatible with proper image by the projection formula.\nProper base change and its dual transfer the result to\nthe summand. One can restrict to open subspaces and repeat\non successive general cuts. For general fibres of a map to\na smooth base the same argument works with twice the base\ndimension as shift. Discard images of pieces not dominating\nthe base. In particular a constructible complex and its\ndual can be sliced simultaneously.",
+      "uses": [
+        "KLVDualCochains",
+        "KLVAlteration",
+        "KLVRootCover"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

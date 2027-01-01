@@ -1,0 +1,51 @@
+{
+  "id": "KLVProjectiveImage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/weights.md §H7",
+  "statement": "Ordinary restriction from a smooth open U in smooth projective X to a projective variety over U is strict. Its image equals the image from X and is pure of the indicated degree, with the kernel on X a Hodge substructure.",
+  "stmt_deps": [
+    "KLVWeights"
+  ],
+  "proof_deps": [
+    "KLVDiagonal",
+    "KLVCompactWeights",
+    "KLVStrict"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/weights.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a projective $F$ mapped to a smooth $U$, ordinary\nrestriction $H^k(U)\\to H^k(F)$ preserves these structures.\nIndeed pair against $H_k^{\\rm BM}(F)$. Represent the input\nby (K2), take the exterior product and use (K3) for the\ndiagonal of $U$ with $F\\times U\\to U\\times U$. Push the\nresult on $F$ to a point. The twists cancel. This is exactly\nevaluation on the restricted class by the defining property\nof the diagonal Thom class. For example in the relative\nproduct one first integrates in the second smooth variable\nagainst its oriented disc, which is the identity on the\nfirst variable by T1. This proves the assertion by duality.\n\nIf $U$ is open in smooth projective $X$, then\n$$\n \\operatorname{im}(H^k(X)\\to H^k(F))\n      =\\operatorname{im}(H^k(U)\\to H^k(F)).\n \\tag{K4}\n$$\nTake $X$ of dimension $n$ componentwise. The complement\nsequence on locally finite homology, twisted by $(-n)$,\nand (K2) identify $H^k(X)\\to H^k(U)$ with restriction.\nIts cokernel is a subspace of\n$H_{2n-k-1}^{\\rm BM}(X\\setminus U)(-n)$, of weights at\nleast $k+1$. The target of restriction to $F$ has weights\nat most $k$. Strictness in H3 proves (K4). Moreover any\npart of $H^k(F)$ obtained by restriction from $X$ is pure\nof weight $k$, and its kernel in $H^k(X)$ is a Hodge\nsubstructure. This last assertion will also be used after\ngeneral cuts of the projective source.",
+      "uses": [
+        "KLVDiagonal",
+        "KLVCompactWeights",
+        "KLVStrict"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
