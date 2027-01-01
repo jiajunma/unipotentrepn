@@ -1,0 +1,77 @@
+{
+  "id": "CharacterPairIndependence",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/unitary.md §F4",
+  "statement": "For the real classical groups with their compact components, given actions of T2 with the same simple pair have identical distribution characters. This follows by analyticity of the projected compact-finite coefficients.",
+  "stmt_deps": [
+    "CharacterAction"
+  ],
+  "proof_deps": [
+    "RealPairPolar",
+    "CharacterTypeGrowth",
+    "CharacterWeightedNorm",
+    "CasianF1"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Use simple pairs on the indicated classical groups with their prescribed compact groups.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/unitary.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/unitary.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We record why the result on these concrete unitary\nactions determines the distribution test for any\ngiven action as in T2 with the same simple pair.\nWe need only finite compact matrix entries. The\nargument works for the real classical groups used\nhere with the entire compact group and finite covers.\n\nChoose a real invariant form positive on the noncompact\nCartan summand and negative on the compact summand,\northogonalizing them. Use the Killing form on the\nderived algebra, and a compact-invariant metric with\nthe two indicated signs on the centre, where the\ncomponent action preserves the splitting. Choose\northonormal lists $Y_j,X_i$ in this order with the\nsigns removed. The word\n$C=\\sum Y_j^2-\\sum X_i^2$ is central by invariance\nof the dual tensor and fixed by all components. It\nacts by a scalar on the simple pair by the finite-type\neigenvector argument of T1. Write $U$ for a given\naction in the Hilbert norm of T2.",
+      "uses": [
+        "RealPairPolar",
+        "CharacterTypeGrowth",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a Lie letter $Y$ the form\n$$\n       (dU(Y)v,w)+(v,dU(Y)w)\n$$\non smooth vectors is bounded by $C_Y\\|v\\|\\,\\|w\\|$.\nIt is zero for a unitary action. In the weighted\nmodel differentiate the simultaneous right translations\nin the ambient integral after changing the group\nvariable. The derivative of the translated weight\nis bounded by a constant times the weight by T2.\nDominated convergence follows from the same comparison\non a fixed compact interval of translations. Taking\none vector equal to $dU(Y_j)v$ and summing, then using\n$C$, gives\n$$\n        \\sum_j\\|dU(Y_j)v\\|^2\n        \\le C_1\\left(\\|v\\|^2+\\sum_i\\|dU(X_i)v\\|^2\\right)       \\tag{F7}\n$$\non compact-finite vectors. Indeed the mixed bound is\nabsorbed by half the left side plus a constant times\n$\\|v\\|^2$, and $-\\sum dU(Y_j)^2=-dU(C)-\\sum dU(X_i)^2$.",
+      "uses": [
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On any finite compact span let $R$ bound the square\nroot of the compact Casimir $-\\sum dU(X_i)^2$.\nAll words of length $j$ on it occur in a quotient of\nits tensor product with $j$ copies of the finite\nadjoint module. The compact bound there is $R+jC_2$.\nTo verify this take the norm of the column of all\ncompact derivatives and apply the triangle inequality\nto the sums of the operators on the separate factors.\nUse invariant metrics and exact compact splitting to\npass to a quotient. Thus (F7) and the compact bound\ngive for unit Lie letters an iterated estimate\n$$\n   \\|dU(Z_1)\\cdots dU(Z_j)v\\|\n       \\le C_3^j (1+R+j)^j\\|v\\|\n       \\le e^{1+R}(e C_3)^j j!\\,\\|v\\|.\n$$\nHere $j\\ge1$, using the integral lower bound on\n$\\log(j!)$. For the Taylor remainder at $g\\exp Z$\napply the same bound at order $j$ times the local\noperator bound along $g\\exp(sZ)$ and $\\|Z\\|^j/j!$.\nThis proves real analyticity of the orbit map of\neach compact-finite vector in these charts.",
+      "uses": [
+        "CharacterWeightedNorm",
+        "CasianF1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Identify the two pairs. For any fixed compact-finite\n$v$ and finite isotype projection $P_E$, the functions\n$g\\mapsto P_E U(g)v$ in the same finite-dimensional\nspace have identical Taylor series at one, since\nthe infinitesimal action agrees. They coincide on\nthe identity component by continuation through\noverlapping analytic charts and on each translate\nby a compact element by the full compact action.\nThese translates cover the group. Traces on compact\nbifinite tests coincide by finite rank, and therefore\nall character distributions agree by T2. This proves\nthe independence needed here using only the given\nrealizations. It asserts no existence theorem for\nsmooth actions.",
+      "uses": [
+        "CharacterWeightedNorm",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "UnitaryHistoryWavefront",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/unitary.md §F3",
+  "statement": "Each actual positive good history has just one top real orbit of coefficient one, with primitive signs the generator signs. Its distributional wavefront set is that orbit closure with no other maximal component.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "UnitaryGoodPositive",
+    "CountingGoodUnitaryPairs",
+    "ACAP3",
+    "ACAP5",
+    "CharacterHalfNeutralSupport",
+    "UnitaryTwoLimits",
+    "RealNilpotentStrata",
+    "UnitaryReducedDensity",
+    "CharacterFrequencySupport",
+    "UnitaryPrimitiveStep"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. For the histories in Counting 7.5 take the good unitary signature with successive widths the column sizes of the dual transpose, the ordinary or determinant-covered group and its indicated sector at every stage. Use real primitive Hermitian signs in the imaginary dual.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/unitary.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/positive.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/unitary.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let the column list of the specified large complex\norbit be $(k,c_2,\\ldots,c_a)$. Its rank is $n=N-k$.\nThe preceding list is $(c_2,\\ldots,c_a)$, including\nthe empty list. Both parameters are good with the\nbits $n,N\\bmod 2$ on $G,H$ respectively, by H5.\nEach preceding width is at most the next, including\nequality. The histories of the positive construction\nuse the one-dimensional seed on the specified ordinary\nor covered zero space. By (UT3)–(UT6) and the\npositive quotient argument\nthe resulting Hilbert representations are nonzero with\nthe simple compact-finite pairs of H5. They have the\ninvariant central parameters consisting of the lists\n$\\rho_{c_j}$ and their annihilators have the\ncorresponding complex upper bounds. The same steps\nsupply the dense test spaces and the estimates used\nin D1. Thus P8 and E7 apply to these **actual**\nactions.",
+      "uses": [
+        "UnitaryGoodPositive",
+        "CountingGoodUnitaryPairs",
+        "ACAP3",
+        "ACAP5",
+        "CharacterHalfNeutralSupport",
+        "UnitaryTwoLimits"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The exponents in (E14) are equal. Indeed P8 fixes\nthem as the half dimensions of the two specified\ncomplex orbits. For a complex linear nilpotent the\ncentralizer dimension is the sum of squares of its\ncolumns. A map of one Jordan string into another\ncommuting with the operator is given by the image\nof its generator killed by the source length power,\na space of dimension the minimum of the two lengths.\nSum over ordered pairs of strings by counting their\ncommon columns. Real dimensions on the real form\nequal these complex orbit dimensions by L1.\nSubtracting the two half dimensions gives\n$$\n          d_G-d_H=(N^2-n^2-k^2)/2=nk=m-l.                     \\tag{F5}\n$$\nThis also agrees with the independent determinant\ncalculation (F4).",
+      "uses": [
+        "RealNilpotentStrata",
+        "CharacterHalfNeutralSupport",
+        "UnitaryReducedDensity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At the seed the trace is one on the identity, with\ncoefficient one at zero by (T3). Assume the preceding\ncharacter has exactly the real orbit with its generator\nsigns in the primitive convention of F1, of coefficient\none. For every large symbol $f$ of E4, combine the two\nlimits of (E14) by (F5). Apply (F3) to $b_0$ of (E8).\nThe inner integral is $f(\\xi)$ by the normalization of\n$\\psi$ on the support. F1 and the history rule give\nthe indicated single $\\mathcal O$ on the right.\nConsequently\n$$\n       \\sum_O c_O\\int_O f\\,d\\beta_O\n                        =\\int_{\\mathcal O} f\\,d\\beta_{\\mathcal O}.\n                                                                  \\tag{F6}\n$$\nAll possible terms on the left are supported in the\nopen rank-at-least-$n$ test region as orbit measures,\nsince every top orbit has exactly rank $n$ by P8.\nThey are disjoint smooth orbits with nonzero canonical\nmeasures. Equality on all compact tests in this region\ndetermines each coefficient, by restriction of measures\nto the individual locally closed orbits. This proves\nthe induction with coefficient **one**. It proves also\nthe zero orbit assertion for a single column, where\n$n=0$. By (P11) and T7 the entire wavefront set is\nthe closure of the single orbit, including the origin.\nThe dimension step is needed here even though the\nleading measure itself is already determined by (F6).",
+      "uses": [
+        "CharacterHalfNeutralSupport",
+        "CharacterFrequencySupport",
+        "UnitaryTwoLimits",
+        "UnitaryPrimitiveStep",
+        "UnitaryReducedDensity",
+        "CountingGoodUnitaryPairs",
+        "UnitaryGoodPositive"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
