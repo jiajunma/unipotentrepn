@@ -1,0 +1,83 @@
+\chapter{Complementary ascent sets in the regular model}
+\label{chap:e8_ascents}
+
+Let $e:W\to W^\prime$ identify finite Coxeter systems by matching the simple
+generators along $f:B\to B^\prime$. Use a longest element $b$ with longest image
+$e(b)$ and set $d(u)=e(bu)$. On each side take the signed regular basis.
+
+\begin{definition}[Ascent sets and their collections]
+  \label{def:e8r_ascents}
+  \lean{BMSZ.Counting.Hecke.increasingSet, BMSZ.Counting.Hecke.dualIndices, BMSZ.Counting.Hecke.ascentCollection}
+  \leanok
+  Write $A(u)=\{i\mid\ell(u)<\ell(us_i)\}$, $T(Z)=(f^{-1}Z)^c$, and $\mathcal
+  A(o)=\{A(u)\mid u\in D(o)\}$ for the double cell $D(o)$.
+\end{definition}
+
+\begin{lemma}[Complementation at each vertex]
+  \label{lem:e8r_vertex}
+  \lean{BMSZ.Counting.Hecke.increasingSet_transport, BMSZ.Counting.Hecke.decreasing_iff_not_increasing, BMSZ.Counting.Hecke.longest_increasing_iff}
+  \lean{BMSZ.Counting.Hecke.dual_increasing_iff, BMSZ.Counting.Hecke.dual_increasing_set}
+  \leanok
+  \uses{def:e8r_ascents}
+  For every $u$ one has $f^{-1} A^\prime(d(u))=A(u)^c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Matching generators preserves length and right multiplication by a simple
+  generator. Both $\ell(bu)+\ell(u)$ and $\ell(bus_i)+\ell(us_i)$ equal $\ell(b)$.
+  Thus an increase at $bu$ is equivalent to a decrease at $u$. The simple length
+  dichotomy excludes equality. Apply this argument at each index.
+\end{proof}
+
+\begin{lemma}[The inverse map on subsets]
+  \label{lem:e8r_inverse}
+  \lean{BMSZ.Counting.Hecke.dualIndices_reverse, BMSZ.Counting.Hecke.dualIndices_forward, BMSZ.Counting.Hecke.dualIndices_injective}
+  \lean{BMSZ.Counting.Hecke.dualIndices_bijective}
+  \leanok
+  \uses{def:e8r_ascents}
+  The map $T$ on all subsets is a bijection with inverse given by the same
+  construction for the inverse of $f$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Test membership at an arbitrary index. The two changes of index cancel and the
+  membership condition is negated twice. This proves both inverse identities, also
+  for an empty index set.
+\end{proof}
+
+\begin{theorem}[All ascent sets on a component]
+  \label{thm:e8r_cell}
+  \lean{BMSZ.Counting.Hecke.dual_indices_cell, BMSZ.Counting.Hecke.dual_cell_preimage, BMSZ.Counting.Hecke.dual_collection_to_source}
+  \lean{BMSZ.Counting.Hecke.dual_collection_to_target, BMSZ.Counting.Hecke.dual_ascent_collection, BMSZ.Counting.Hecke.dual_collection_image}
+  \lean{BMSZ.Counting.Hecke.dual_collection_inverse}
+  \leanok
+  \uses{lem:e8r_vertex,lem:e8r_inverse}
+  One has $Z\in\mathcal A^\prime(d(o))$ exactly when $T(Z)\in\mathcal A(o)$. The
+  image of each collection under the appropriate map is the other collection.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The regular transport theorem identifies $D^\prime(d(o))$ with the image of $D(o)$
+  under $d$. Lift a target vertex to this source cell and use
+  $T(A^\prime(d(u)))=A(u)$. Conversely take a source vertex with $A(u)=T(Z)$.
+  Injectivity forces $A^\prime(d(u))=Z$. These two implications and the inverse
+  identities give both image equalities.
+\end{proof}
+
+\begin{theorem}[The component of a transported occurrence]
+  \label{thm:e8r_family}
+  \lean{BMSZ.Counting.Hecke.dual_cell_of_label, BMSZ.Counting.Hecke.dual_cell_label_unique, BMSZ.Counting.Hecke.dual_collection_and_family}
+  \leanok
+  \uses{thm:e8r_cell}
+  The complementary collections come with a signed bijection on the full sets of
+  occurring labels. For each label occurring at $o$, any occurrence of its signed
+  image determines the component $D^\prime(d(o))$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the signed resolution bijection at the same two vertices as in the collection
+  comparison. It gives an occurrence of the transported label at $d(o)$. Regular
+  support for this irreducible label puts every other occurrence in its double cell,
+  and equality of components follows. Determining a cell from the collection alone
+  would additionally require separation.
+\end{proof}

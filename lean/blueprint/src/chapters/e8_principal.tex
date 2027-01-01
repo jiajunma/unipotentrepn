@@ -1,0 +1,125 @@
+\chapter{Principal spans and the quotient of right types}
+\label{chap:e8_principal}
+
+For a finite group $W$ let $(d_i)_{i\in W}$ be a basis of the complex functions on
+$W$. Use the regular action of both factors. Write $U_i$ for the span of the
+vertices reachable from $i$, and $m_i(X)$ for the multiplicity of a finite
+dimensional complex representation $X$ on the right of the double cell at $i$.
+
+\begin{definition}[Spans of occurrences and labels]
+  \label{def:e8p_sum}
+  \lean{BMSZ.Counting.Hecke.rightSpan, BMSZ.Counting.Hecke.labelSpan}
+  \leanok
+  Put $P_X=\sum_{m_i(X)\ne0}U_i$. For a resolution $S$ of the regular character,
+  send a label $l$ to $P_{S(l)}$.
+\end{definition}
+
+\begin{lemma}[The criterion for principal spans]
+  \label{lem:e8p_path}
+  \lean{BMSZ.Counting.Hecke.principalSpan_of_reach, BMSZ.Counting.Hecke.principalSpan_reach, BMSZ.Counting.Hecke.principalSpan_le_iff}
+  \lean{BMSZ.Counting.Hecke.principalSpan_eq_iff}
+  \leanok
+  One has $U_j\subseteq U_i$ exactly when a path leads from $i$ to $j$. Equality is
+  equivalent to membership in the same double cell.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Append a path from $j$ to any of its successors to the given path. Every basis
+  vector spanning $U_j$ thus belongs to $U_i$. Conversely $d_j$ belongs to $U_j$ by
+  reflexivity. Its $j$-coordinate is one, so membership in $U_i$ forces a path to
+  $j$. Apply the criterion in both directions for equality.
+\end{proof}
+
+\begin{lemma}[Recovering occurrences from the span]
+  \label{lem:e8p_occurs}
+  \lean{BMSZ.Counting.Hecke.principalSpan_le_rightSpan, BMSZ.Counting.Hecke.rightSpan_le, BMSZ.Counting.Hecke.principalSpan_of_occurrences}
+  \lean{BMSZ.Counting.Hecke.rightSpan_at, BMSZ.Counting.Hecke.rightSpan_witness, BMSZ.Counting.Hecke.rightSpan_eq_iff}
+  \leanok
+  \uses{def:e8p_sum,lem:e8p_path}
+  Each summand lies in $P_X$, and an upper bound on the summands bounds $P_X$. For
+  irreducible $X$ there is at least one occurrence and $P_X=U_i$ exactly at its
+  occurrences.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The bounds follow from the definition of a sum of subspaces. Regular support gives
+  a nonempty double cell as the occurrence set of $X$. The preceding criterion
+  identifies all its principal spans, hence also their sum. Equality at any further
+  vertex puts it in that same cell.
+\end{proof}
+
+\begin{theorem}[The order on right types]
+  \label{thm:e8p_order}
+  \lean{BMSZ.Counting.Hecke.rightSpan_of_order, BMSZ.Counting.Hecke.right_order_of_span, BMSZ.Counting.Hecke.right_order_iff}
+  \lean{BMSZ.Counting.Hecke.right_order_refl, BMSZ.Counting.Hecke.right_order_trans, BMSZ.Counting.Hecke.right_mutual_iff}
+  \lean{BMSZ.Counting.Hecke.right_common_iff, BMSZ.Counting.Hecke.right_family_iff, BMSZ.Counting.Hecke.right_family_occurrences}
+  \leanok
+  \uses{lem:e8p_occurs,lem:e8p_path}
+  For irreducible $X,Y$ the constituent relation $X\preceq Y$ is equivalent to
+  $P_Y\subseteq P_X$ and is a preorder. Comparison in both directions is equivalent
+  to each of equality of spans, a common occurrence and equality of occurrence sets.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the two occurrences witnessing the constituent relation. The mixed path
+  criterion gives a path for the product action and therefore the inclusion.
+  Conversely choose any occurrence of each representation and use the inclusion to
+  recover a path. Reflexivity and transitivity follow from inclusion. Antisymmetry
+  of inclusion gives equality of spans for mutual comparison. An occurrence of
+  either representation is then an occurrence of the other. Conversely one common
+  occurrence gives equal spans, and the sets are nonempty.
+\end{proof}
+
+\begin{lemma}[Every vertex supports a label]
+  \label{lem:e8p_cover}
+  \lean{BMSZ.Counting.Hecke.rightCell_degree_ne, BMSZ.Counting.Hecke.rightCell_resolution_expansion, BMSZ.Counting.Hecke.label_occurs_at}
+  \leanok
+  For every vertex $i$ at least one simple label in a resolution $S$ has nonzero
+  right multiplicity at $i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The cell contains $i$, so the character of its right representation at the
+  identity is the positive dimension of the space of functions on the cell. Expand
+  the character in the resolution. The coefficients are the right multiplicities. If
+  all vanished, so would the character at the identity.
+\end{proof}
+
+\begin{theorem}[All classes in a resolution]
+  \label{thm:e8p_quotient}
+  \lean{BMSZ.Counting.Hecke.labelSpan_eq_iff, BMSZ.Counting.Hecke.labelSpan_mem_range, BMSZ.Counting.Hecke.principalSpan_mem_range}
+  \lean{BMSZ.Counting.Hecke.labelSpan_range, BMSZ.Counting.Hecke.labelSpan_le_iff, BMSZ.Counting.Hecke.labelSpan_ker_iff}
+  \lean{BMSZ.Counting.Hecke.regular_family_quotient, BMSZ.Counting.Hecke.regular_family_quotient_order}
+  \leanok
+  \uses{lem:e8p_cover,thm:e8p_order}
+  The fibre at $U_i$ consists of the labels occurring at $i$. The quotient of the
+  label set by the kernel of the span map is in bijection with the range of
+  $i\mapsto U_i$. Reverse inclusion reads the constituent relation on
+  representatives.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each label is irreducible, so the occurrence criterion gives its fibre and puts
+  its image in the range of the principal spans. The covering result gives the
+  opposite inclusion. Factor the map by its kernel and identify the ranges. The
+  order criterion identifies its kernel with mutual comparison and gives the
+  asserted relation for the images of any representatives.
+\end{proof}
+
+\begin{theorem}[Signed transport of the whole class]
+  \label{thm:e8p_twist}
+  \lean{BMSZ.Counting.Hecke.signed_labelSpan_le, BMSZ.Counting.Hecke.signed_labelSpan_eq, BMSZ.Counting.Hecke.signed_labelSpan_image}
+  \leanok
+  \uses{thm:e8p_quotient}
+  For the signed comparison of resolutions on the regular bases of two identified
+  finite Coxeter systems, the label bijection reverses inclusion of spans, preserves
+  equality in both directions and carries each class onto the full corresponding
+  class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the order criterion on each side and reverse the constituent relation by
+  signed transport. Apply this to both inclusions to get the equality criterion.
+  This gives containment of classes. For the opposite containment take the inverse
+  image of a label under the bijection and apply the equality criterion backwards.
+\end{proof}

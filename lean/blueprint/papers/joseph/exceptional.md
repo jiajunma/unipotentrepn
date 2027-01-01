@@ -459,7 +459,9 @@ on the number or arrangement of irreducible factors.
 The [basis comparison](transport.md) transports the right component
 characters and the two regular actions. The [label comparison](labels.md)
 identifies the entire sets of right constituents by simple character
-exhaustion. The following argument also uses the ambient and descent
+exhaustion. The [principal spans](principal.md) identify the quotient
+of the resolution labels, and the [ascent sets](descents.md) give the
+complementary collections in the regular model. The following argument also uses the ambient and descent
 comparisons.
 
 Identify the two integral Coxeter systems as in C-3.38.
