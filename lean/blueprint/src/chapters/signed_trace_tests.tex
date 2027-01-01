@@ -1,0 +1,166 @@
+\chapter{Sign projections on simultaneous composition series}
+\label{chap:signed_trace_tests}
+
+The last step of the separation argument for C-2.20 and C-9.5 uses linear tests on
+simple classes. The sign variables record the determinant characters of the real
+blocks. We first separate the two labels in the trace formula and then state
+precisely what else the classification of A-2.3 requires.
+
+\begin{definition}[Normalized sign projection]
+  \label{def:stt_sign}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cubeSign, BMSZ.Counting.Continuation.AV.Packet.cubeWord, BMSZ.Counting.Continuation.AV.Packet.cubeChange}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cubeRead, BMSZ.Counting.Continuation.AV.Packet.cubeTest}
+  \leanok
+  For a Boolean assignment $s$ to a finite set of axes, put $\epsilon_i(s)=-1$ on
+  true entries and $1$ otherwise. For a subset $A$ let $m_A(s)$ be the product of
+  these signs over $A$. We use the reversal of a single entry and the linear
+  operation of averaging $m_A(s)f(s)$ over all assignments. The same formula applies
+  to linear functionals.
+\end{definition}
+
+\begin{lemma}[Change of one sign]
+  \label{lem:stt_change}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_square, BMSZ.Counting.Continuation.AV.Packet.cube_empty, BMSZ.Counting.Continuation.AV.Packet.cube_diagonal}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_involutive, BMSZ.Counting.Continuation.AV.Packet.cube_reverse, BMSZ.Counting.Continuation.AV.Packet.cube_fixed}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_outside, BMSZ.Counting.Continuation.AV.Packet.cube_decompose, BMSZ.Counting.Continuation.AV.Packet.cube_inside}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_sum, BMSZ.Counting.Continuation.AV.Packet.cube_cancel}
+  \leanok
+  \uses{def:stt_sign}
+  Each monomial has square one, including the constant monomial on the empty set. A
+  change at $i$ permutes the cube and multiplies $m_A$ by $-1$ for $i\in A$ and by
+  $1$ otherwise. The sum of an odd function under the change vanishes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two reversals restore every coordinate. Factor out the $i$-th sign when present,
+  leaving a product on which the change acts trivially. Squaring each factor gives
+  one. Reindex the sum by the involution. For an odd summand this negates the sum,
+  hence twice the sum is zero over $\mathbf C$.
+\end{proof}
+
+\begin{lemma}[Orthogonality on the full cube]
+  \label{lem:stt_delta}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_mismatch, BMSZ.Counting.Continuation.AV.Packet.cube_different, BMSZ.Counting.Continuation.AV.Packet.cube_orthogonal}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_count, BMSZ.Counting.Continuation.AV.Packet.cube_self, BMSZ.Counting.Continuation.AV.Packet.cube_other}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_delta}
+  \leanok
+  \uses{lem:stt_change}
+  The normalized projection at $A$ reads $m_B$ as $1$ when $A=B$ and as $0$
+  otherwise. This holds also with no axes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On the diagonal the product is one. The constant assignment witnesses
+  nonemptiness, so the complex cardinal of the cube is nonzero. Off the diagonal
+  choose an index in exactly one of the sets. The product is odd under its reversal.
+\end{proof}
+
+\begin{lemma}[Repeated assignments and linear tests]
+  \label{lem:stt_extract}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_scale, BMSZ.Counting.Continuation.AV.Packet.cube_additive, BMSZ.Counting.Continuation.AV.Packet.cube_extract}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.cube_test, BMSZ.Counting.Continuation.AV.Packet.cube_read_test, BMSZ.Counting.Continuation.AV.Packet.cube_zero}
+  \leanok
+  \uses{lem:stt_delta}
+  For a finite family of subsets $F_k$ with weights $w_k$, the projection of $\sum_k
+  w_k m_{F_k}$ at $A$ is $\sum_{F_k=A}w_k$. In particular it vanishes for an absent
+  subset. Evaluation of a projected linear test has the same rule, with an
+  additional common scalar allowed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Interchange the finite sums and pull out each scalar. The preceding orthogonality
+  formula retains exactly the matching indices. Evaluation at a vector commutes with
+  the scalar multiples and the finite sums of linear maps.
+\end{proof}
+
+\begin{definition}[Projected weight and residual function]
+  \label{def:stt_rows}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probeWeight, BMSZ.Counting.Continuation.AV.Packet.probeMap}
+  \leanok
+  Write $w(A)$ for the sum of the weights of matching assignments. Given linear
+  tests $T_{t,s}$, let $P_A$ be the linear map taking a vector to the function of
+  $t$ obtained by projecting $s\mapsto T_{t,s}$ at $A$.
+\end{definition}
+
+\begin{lemma}[The projected row]
+  \label{lem:stt_values}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_apply, BMSZ.Counting.Continuation.AV.Packet.probe_read, BMSZ.Counting.Continuation.AV.Packet.probe_row}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_miss, BMSZ.Counting.Continuation.AV.Packet.probe_unique, BMSZ.Counting.Continuation.AV.Packet.probe_formula}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_wrong}
+  \leanok
+  \uses{def:stt_rows,lem:stt_extract}
+  Suppose $T_{t,s}(X_i)=\phi_{r_i}(t)\sum_k w_{ik}m_{F_{ik}}(s)$. Then
+  $P_A(X_i)=w_i(A)\phi_{r_i}$. A unique matching assignment contributes its full
+  weight. If $A_j=F_{ik}$ always implies $p_j=p_i$, the projection at $A_j$ vanishes
+  on every column of different label $p_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate at arbitrary $t$ and project the displayed expansion. Factor out the
+  residual value. For a unique match erase the remaining zero terms. For distinct
+  labels every indicator is zero by the implication.
+\end{proof}
+
+\begin{theorem}[Two labels suffice for linear independence]
+  \label{thm:stt_two}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_coordinate, BMSZ.Counting.Continuation.AV.Packet.probe_unscaled, BMSZ.Counting.Continuation.AV.Packet.probe_at}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_nonzero, BMSZ.Counting.Continuation.AV.Packet.probe_vanish, BMSZ.Counting.Continuation.AV.Packet.probe_separate}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_normalize, BMSZ.Counting.Continuation.AV.Packet.probe_dual, BMSZ.Counting.Continuation.AV.Packet.probe_independent}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_family}
+  \leanok
+  \uses{lem:stt_values}
+  Assume the projected formulas above, with $w_i(A_i)\ne0$, and suppose the residual
+  functions $\phi_r$ are linearly independent. If the two labels $(p_i,r_i)$
+  determine $i$, then the columns $X_i$ are linearly independent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Extend the independent residual functions to obtain coordinate functionals on
+  their ambient vector space. Compose the $r_i$ coordinate with $P_{A_i}$. It
+  vanishes at every different column, by either the first label test or the residual
+  coordinate. Its value at $i$ is $w_i(A_i)$. Multiply by the inverse of this scalar
+  to obtain the dual family.
+\end{proof}
+
+\begin{lemma}[Evaluation on the actual simple layers]
+  \label{lem:stt_classes}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_sum, BMSZ.Counting.Continuation.AV.Packet.probe_series, BMSZ.Counting.Continuation.AV.Packet.probe_expansion}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_columns, BMSZ.Counting.Continuation.AV.Packet.probe_intrinsic}
+  \leanok
+  \uses{thm:stt_two}
+  For a finite family of real labels, a linear test on the class of a pair is the
+  sum of its values on the simple entries of any simultaneous composition series.
+  Thus the two-label criterion applies to the actual columns when the expansion
+  holds on these sums, including their repeated entries.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the class as the sum of the basis elements indexed by the composition list.
+  Map this sum term by term. Independence of the class from the chosen filtration
+  lets us use the fixed list in the sign test. Apply the preceding theorem to the
+  resulting equality.
+\end{proof}
+
+\begin{theorem}[From the filtered trace formula to the class bijection]
+  \label{thm:stt_bound}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.probe_equiv, BMSZ.Counting.Continuation.AV.Packet.probe_fibre}
+  \leanok
+  \uses{lem:stt_classes}
+  Let $L$ be the finite parameter set. Use a finite real labelling, the unique
+  maximal ideal over the given central character, generalized central character on
+  each pair, prescribed compact scalars and the upper PBW bound. Assume nonnegative
+  integral ranks additive along the series, detecting every simple in the sector.
+  Every column must have nonempty support and ranks at most one. Two columns with a
+  common simple must have the same support. Under the preceding trace hypotheses, a
+  sector bound of $|L|$ gives simplicity and a bijection onto the sector classes.
+  The geometric wall bound suffices when the ideal lies over the specified shifted
+  character.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The projected tests give independence in the simple class space. The sector bound
+  therefore gives spanning. The multiplicity matrix criterion for overlapping
+  supports applies with the stated ranks and yields the bijection. In the geometric
+  version use the wall count to obtain the sector bound first. All tests use the
+  full compact action.
+\end{proof}

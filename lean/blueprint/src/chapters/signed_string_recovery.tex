@@ -1,0 +1,117 @@
+\chapter{Recovering signed blocks at the leading exponent}
+\label{chap:signed_string_recovery}
+
+This is the multiplicity calculation at the common exponent of (S6). The input
+specifies the surviving assignments, their positions and their weights. We double
+the exponents before taking absolute values, so that the calculation uses integers
+and retains repeated entries and zeros.
+
+\begin{definition}[Absolute strings and labelled positions]
+  \label{def:ssr_data}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.stringEntry, BMSZ.Counting.Continuation.AV.Packet.stringCount, BMSZ.Counting.Continuation.AV.Packet.signedSpectrum}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.axisSpectrum, BMSZ.Counting.Continuation.AV.Packet.signedSlots, BMSZ.Counting.Continuation.AV.Packet.signedEntry}
+  \leanok
+  A block of size $k+1$ has positions $0\le j\le k$ and absolute entries $|k-2j|$.
+  Let $c(k,r)$ count the positions with entry $r$. A signed allocation $m$ indexed
+  by $0\le k<n$ has spectrum $\sum_k m(k)c(k,r)$ at $r<n$. Its positions are triples
+  consisting of the index $k$, a copy number smaller than $m(k)$ and a position in
+  that copy. On a subset of axes, count the occurrences of each entry of the
+  specified common exponent.
+\end{definition}
+
+\begin{lemma}[Triangularity of the string counts]
+  \label{lem:ssr_diagonal}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_entry, BMSZ.Counting.Continuation.AV.Packet.spectrum_first, BMSZ.Counting.Continuation.AV.Packet.spectrum_positive}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_vanish}
+  \leanok
+  \uses{def:ssr_data}
+  No entry of a block indexed by $k$ exceeds $k$. The count at $k$ is positive, and
+  all counts above $k$ are zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $0\le j\le k$ one has $-k\le k-2j\le k$. Position zero has value $k$,
+  including when $k=0$. Filtering the finite range therefore gives the stated
+  nonempty and empty sets.
+\end{proof}
+
+\begin{theorem}[Recovery by the greatest disagreement]
+  \label{thm:ssr_injection}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_split, BMSZ.Counting.Continuation.AV.Packet.spectrum_outside, BMSZ.Counting.Continuation.AV.Packet.spectrum_erase}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_recover, BMSZ.Counting.Continuation.AV.Packet.spectrum_last, BMSZ.Counting.Continuation.AV.Packet.spectrum_injective}
+  \leanok
+  \uses{lem:ssr_diagonal}
+  The spectrum determines every multiplicity in the signed allocation, including the
+  multiplicity of one-dimensional blocks.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For different allocations choose the greatest index $r$ of disagreement. In
+  spectral entry $r$ remove the term with this index. The other terms agree, by
+  equality above $r$ and by triangularity below it. Equality of the spectra cancels
+  the two remainders. Cancel the positive diagonal count to obtain equality at $r$,
+  a contradiction. If there are no indices the two allocations already agree.
+\end{proof}
+
+\begin{lemma}[Transport of the position counts]
+  \label{lem:ssr_positions}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_size, BMSZ.Counting.Continuation.AV.Packet.spectrum_copies, BMSZ.Counting.Continuation.AV.Packet.spectrum_positions}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_axes, BMSZ.Counting.Continuation.AV.Packet.spectrum_reindex, BMSZ.Counting.Continuation.AV.Packet.spectrum_match}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_tally, BMSZ.Counting.Continuation.AV.Packet.spectrum_common, BMSZ.Counting.Continuation.AV.Packet.spectrum_separate}
+  \leanok
+  \uses{thm:ssr_injection}
+  Suppose for each surviving assignment that the subset of signed axes is in
+  bijection with the signed positions and the absolute entries match. If a subset
+  occurs for two parameters, their signed allocations agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write each count as a sum of indicators and transport along the bijection. The sum
+  over the positions of one copy gives its string count. Summing over the copies and
+  then over the lengths gives the signed spectrum. A shared subset gives the same
+  counts in the common exponent, so recovery applies.
+\end{proof}
+
+\begin{lemma}[Noncancellation with repeated monomials]
+  \label{lem:ssr_weight}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_count, BMSZ.Counting.Continuation.AV.Packet.spectrum_scalar, BMSZ.Counting.Continuation.AV.Packet.spectrum_factor}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_weight, BMSZ.Counting.Continuation.AV.Packet.spectrum_choose, BMSZ.Counting.Continuation.AV.Packet.spectrum_nonzero}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_select}
+  \leanok
+  \uses{def:stt_rows,lem:ssr_positions}
+  Suppose the assignments of each parameter form a nonempty finite set. Within each
+  parameter every weight is a common nonzero complex scalar times a positive natural
+  number. One can choose a subset for each parameter with nonzero projected weight,
+  excluding every different signed allocation under the position hypotheses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose one assignment and use its subset. Factor the common scalar out of the sum
+  of matching weights. The remaining integer sum has nonnegative terms and the
+  chosen term is positive. Its complex image is nonzero. The position comparison
+  excludes the other allocations independently of the weights.
+\end{proof}
+
+\begin{theorem}[Classification criterion with the two labels recovered]
+  \label{thm:ssr_classes}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_intrinsic, BMSZ.Counting.Continuation.AV.Packet.spectrum_equiv, BMSZ.Counting.Continuation.AV.Packet.spectrum_fibre}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.spectrum_diagonal_fibre}
+  \leanok
+  \uses{lem:ssr_weight,thm:ott_classes}
+  Suppose the signed allocation and residual parameter together determine the
+  inducing parameter. Assume the expansion on actual composition lists, the common
+  exponent with the preceding positions and weights, and simultaneous approximation
+  of the ordered traces on the indicated simple residual pairs. Then the columns are
+  linearly independent. With the algebraic sector, support and rank tests and the
+  sector or geometric bound from the preceding chapters the pairs give a bijection
+  with the sector classes. For the geometric version common approximation of the
+  diagonal entries as above suffices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the chosen subsets, their nonzero weights and the separation of their signed
+  allocations as the first label test. The residual trace limit gives the second
+  test. Insert these data into the simultaneous class criterion. This deduction
+  keeps the expansion, the approximation, the support tests and the count as
+  hypotheses for the actual inductions.
+\end{proof}

@@ -1,0 +1,91 @@
+\chapter{Simultaneous density and the residual traces}
+\label{chap:finite_trace_windows}
+
+We prove the algebraic separation used after the sign projection. A window in a
+module $V_i$ consists of a finite dimensional complex space $W_i$ and linear maps
+$u_i:W_i\to V_i$, $p_i:V_i\to W_i$ with $p_i u_i=1$. The maps need no equivariance.
+For the application one must still construct the common approximation by actual
+group tests.
+
+\begin{definition}[Compressed action and trace]
+  \label{def:ftw_trace}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.windowAction, BMSZ.Counting.Continuation.AV.Packet.windowTrace}
+  \leanok
+  Use the action of the specified complex algebra $R$ on each fibre. For $a\in R$
+  take the ordinary trace of the endomorphism $p_i d_i(a) u_i$ of $W_i$.
+\end{definition}
+
+\begin{lemma}[Coordinate projection and density]
+  \label{lem:ftw_density}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_cross, BMSZ.Counting.Continuation.AV.Packet.window_diagonal, BMSZ.Counting.Continuation.AV.Packet.window_commute}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_density}
+  \leanok
+  For a finite family of simple $R$-modules with zero homomorphisms between
+  different terms, projection onto a chosen summand agrees with the action of a
+  single element of $R$ on any specified finite set of vectors in the product.
+\end{lemma}
+\begin{proof}
+  \leanok
+  An endomorphism of the product has zero off-diagonal entries by composition with a
+  coordinate inclusion and a coordinate projection. Expand a tuple into its single-
+  coordinate entries. The chosen projection thus commutes with every module
+  endomorphism. Apply Jacobson density on the finite set to this endomorphism over
+  the commutant.
+\end{proof}
+
+\begin{lemma}[Prescribed finite lists on all fibres]
+  \label{lem:ftw_vectors}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_selected, BMSZ.Counting.Continuation.AV.Packet.window_read, BMSZ.Counting.Continuation.AV.Packet.window_image}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_tuple, BMSZ.Counting.Continuation.AV.Packet.window_simple, BMSZ.Counting.Continuation.AV.Packet.window_tower}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_equivalent, BMSZ.Counting.Continuation.AV.Packet.window_vanish, BMSZ.Counting.Continuation.AV.Packet.window_vectors}
+  \leanok
+  \uses{lem:ftw_density}
+  Take pairwise inequivalent simple fibres, and give a finite list of vectors in
+  each. An element of $R$ fixes all listed vectors of one selected fibre and kills
+  all listed vectors of every other fibre.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The fibre action is compatible with complex scalars. A nonzero module map between
+  simple fibres is a complex linear equivalence intertwining the actions, so all
+  cross maps vanish. Insert each vector in its own coordinate and use the preceding
+  result on the finite union of these tuples. Reading the original coordinate gives
+  the assertion.
+\end{proof}
+
+\begin{theorem}[Separation by compressed traces]
+  \label{thm:ftw_trace}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_fix, BMSZ.Counting.Continuation.AV.Packet.window_kill, BMSZ.Counting.Continuation.AV.Packet.window_isolate}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_identity, BMSZ.Counting.Continuation.AV.Packet.window_zero, BMSZ.Counting.Continuation.AV.Packet.window_value}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_detect, BMSZ.Counting.Continuation.AV.Packet.window_positive, BMSZ.Counting.Continuation.AV.Packet.window_dual}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_independent}
+  \leanok
+  \uses{def:ftw_trace,lem:ftw_vectors}
+  On a finite family of pairwise inequivalent simple fibres with nonzero windows,
+  the compressed trace functions on $R$ are linearly independent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose bases of the windows and apply the preceding lemma to their images under
+  $u_i$. By linearity and the retraction identity the resulting compressed
+  endomorphisms are the identity on the chosen window and zero elsewhere. Their
+  traces are the dimension and zero. A positive integer is nonzero over $\mathbf C$,
+  so suitably scaled evaluation at these elements separates every trace.
+\end{proof}
+
+\begin{theorem}[The full joint algebra]
+  \label{thm:ftw_joint}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.window_joint, BMSZ.Counting.Continuation.AV.Packet.window_distinct, BMSZ.Counting.Continuation.AV.Packet.window_pair}
+  \leanok
+  \uses{thm:ftw_trace}
+  For a finite family of inequivalent simple $(\mathfrak g,K)$-modules and nonzero
+  windows the same independence holds on the joint algebra of the enveloping algebra
+  and the full compact group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The joint action has exactly the simultaneous stable subspaces. An equivalence of
+  these fibres intertwines both types of generator, hence is an equivalence of
+  pairs. The previous theorem therefore applies, including all components and any
+  covering kernel.
+\end{proof}

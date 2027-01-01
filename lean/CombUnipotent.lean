@@ -8540,3 +8540,12 @@ import CombUnipotent.Unitary.FrameValueBijective
 import CombUnipotent.Unitary.FrameValueLift
 import CombUnipotent.Unitary.FrameValueLinear
 import CombUnipotent.Unitary.FrameValueUnique
+import CombUnipotent.Annihilator.SeriesProbeUnique
+import CombUnipotent.Annihilator.SeriesSignEmpty
+import CombUnipotent.Annihilator.SeriesSignReadTest
+import CombUnipotent.Annihilator.SeriesSignZero
+import CombUnipotent.Annihilator.SeriesSpectrumDiagonalFibre
+import CombUnipotent.Annihilator.SeriesSpectrumEquiv
+import CombUnipotent.Annihilator.SeriesSpectrumFibre
+import CombUnipotent.Annihilator.SeriesSpectrumIntrinsic
+import CombUnipotent.Annihilator.SeriesWindowSelected

@@ -1,0 +1,128 @@
+\chapter{Ordered operators and simultaneous approximation}
+\label{chap:ordered_trace_tests}
+
+In the residual test the two variables are an enveloping algebra element and an
+element of the compact group. The same word must act on every module. We therefore
+take the span of simultaneous tuples before compressing any operator.
+
+\begin{definition}[The simultaneous ordered span]
+  \label{def:ott_action}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.jointTuple, BMSZ.Counting.Continuation.AV.Packet.orderedTuple, BMSZ.Counting.Continuation.AV.Packet.orderedSpan}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.tupleTrace, BMSZ.Counting.Continuation.AV.Packet.orderedTrace}
+  \leanok
+  For the family $X_i$ take both the tuples of joint actions and the ordered tuples
+  $(d_i(a)U_i(k))_i$. Let $E$ be the complex span of the ordered tuples. Compression
+  followed by trace reads the $i$-th entry of either kind of tuple on its specified
+  window.
+\end{definition}
+
+\begin{lemma}[Reordering simultaneous words]
+  \label{lem:ott_product}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ordered_generator, BMSZ.Counting.Continuation.AV.Packet.ordered_identity, BMSZ.Counting.Continuation.AV.Packet.ordered_product}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ordered_left, BMSZ.Counting.Continuation.AV.Packet.ordered_closed, BMSZ.Counting.Continuation.AV.Packet.ordered_lie}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ordered_compact, BMSZ.Counting.Continuation.AV.Packet.ordered_letter, BMSZ.Counting.Continuation.AV.Packet.ordered_scalar}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ordered_add, BMSZ.Counting.Continuation.AV.Packet.ordered_mul, BMSZ.Counting.Continuation.AV.Packet.ordered_span}
+  \leanok
+  \uses{def:ott_action}
+  All simultaneous joint actions lie in $E$, including the empty word and every
+  compact group element.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Covariance moves $U_i(k)$ through $d_i(b)$ by replacing $b$ with its transform
+  under $k$, independent of $i$. The product of ordered tuples is therefore ordered.
+  Two applications of linearity give multiplicative closure of the span. Both kinds
+  of generators and the identity occur in order. Induction in the free algebra now
+  handles sums, products and scalars.
+\end{proof}
+
+\begin{theorem}[Independence on ordered operators]
+  \label{thm:ott_pair}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ordered_read, BMSZ.Counting.Continuation.AV.Packet.ordered_plus, BMSZ.Counting.Continuation.AV.Packet.ordered_scale}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ordered_zero, BMSZ.Counting.Continuation.AV.Packet.ordered_relation, BMSZ.Counting.Continuation.AV.Packet.ordered_extend}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ordered_joint, BMSZ.Counting.Continuation.AV.Packet.ordered_independent, BMSZ.Counting.Continuation.AV.Packet.ordered_pair}
+  \leanok
+  \uses{lem:ott_product,thm:ftw_joint}
+  For any finite family of pairwise inequivalent simple pairs with nonzero windows
+  the functions $(a,k)\mapsto\operatorname{tr}(p_i d_i(a)U_i(k)u_i)$ are linearly
+  independent.
+\end{theorem}
+\begin{proof}
+  \leanok
+  A fixed linear relation on the ordered tuples is a linear functional on
+  simultaneous tuples, since compression and trace commute with addition and scalar
+  multiplication. Its vanishing on the generators implies vanishing on their span.
+  In particular it vanishes on all joint actions. Independence there forces every
+  coefficient to be zero.
+\end{proof}
+
+\section{The common limit}
+\label{sec:ott_limits}
+
+\begin{lemma}[Transport of linear relations]
+  \label{lem:ott_pass}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.limit_eval, BMSZ.Counting.Continuation.AV.Packet.limit_sum, BMSZ.Counting.Continuation.AV.Packet.limit_zero}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.limit_pass, BMSZ.Counting.Continuation.AV.Packet.limit_relation, BMSZ.Counting.Continuation.AV.Packet.limit_independent}
+  \leanok
+  Let a finite family of complex functions $\phi_i$ be given on a test set. For each
+  argument of another family $f_i$ suppose that a single family of test points makes
+  all $\phi_i$ tend to the corresponding $f_i$ along a nontrivial filter. If the
+  $f_i$ are independent, so are the $\phi_i$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate any relation at the common test points. The finite sum with fixed
+  coefficients converges to the same sum of limits. Since its value was constantly
+  zero and the filter is nontrivial, the limit is zero. Apply independence of the
+  second family.
+\end{proof}
+
+\begin{lemma}[Limits of finite dimensional traces]
+  \label{lem:ott_diagonal}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.limit_diagonal, BMSZ.Counting.Continuation.AV.Packet.limit_trace, BMSZ.Counting.Continuation.AV.Packet.limit_read}
+  \leanok
+  If each diagonal entry in a fixed finite basis converges to the corresponding
+  entry of a given endomorphism, the trace converges to its trace.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write the trace as the sum of these diagonal entries. The index set is finite, so
+  the sum converges term by term. An identity of the test values with the
+  approximating traces transfers the limit to those values.
+\end{proof}
+
+\begin{theorem}[Residual independence by common approximation]
+  \label{thm:ott_residual}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.limit_pair, BMSZ.Counting.Continuation.AV.Packet.limit_approximate, BMSZ.Counting.Continuation.AV.Packet.limit_coordinates}
+  \leanok
+  \uses{thm:ott_pair,lem:ott_pass,lem:ott_diagonal}
+  Suppose the residual test values simultaneously approximate each ordered trace
+  function of the simple pairs above. Then the residual functions are independent.
+  It suffices to express their values at the common tests as traces on the windows
+  with the stated diagonal limits.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the entrywise version first take the finite trace limits. Apply the transport
+  of relations at every ordered tuple, then invoke independence on these tuples.
+\end{proof}
+
+\begin{theorem}[Using residual limits on the signed columns]
+  \label{thm:ott_classes}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.limit_intrinsic, BMSZ.Counting.Continuation.AV.Packet.limit_equiv, BMSZ.Counting.Continuation.AV.Packet.limit_fibre}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.limit_diagonal_fibre}
+  \leanok
+  \uses{thm:ott_residual,thm:stt_bound}
+  Under the two-label trace expansion and the matching weight conditions, either
+  residual approximation gives independence of the actual classes. With the sector,
+  additive rank, shared support, detection and count hypotheses of the sign
+  projection criterion, one obtains the class bijection. In the diagonal version the
+  count is the geometric wall bound.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use residual independence in the projected row criterion, keeping the same
+  composition lists. Apply the sector or geometric form of the rank argument. The
+  only limits taken here are the finite sums specified in the approximation
+  hypotheses.
+\end{proof}
