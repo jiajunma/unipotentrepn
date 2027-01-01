@@ -1,0 +1,101 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438B",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "thm:all_recurrences"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:all_recurrences@prop_10_12_all",
+    "scope": "Declaration DualPart.prop_10_12_all in the group thm:all_recurrences. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/selection.tex#L382",
+      "lean/CombUnipotent/CountingProof/SelectedCM.lean#L72"
+    ]
+  },
+  "id": "CountingSymplecticRecursion",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem prop_10_12_all (h : OrbitInput (x :: dp) (cmLabel b))\n    (hw : w ∈ selections (x :: dp) (cmLabel b)) :\n    Fintype.card (Paintings (x :: dp) (cmLabel b) w) =\n      readCM (decide (0 ∈ primitivePairs (x :: dp) (cmLabel b))) (byTail dp b w.descendCM) := by\n  rw [countsCM_all h hw,countsCM_first h,readCM_selected (cm_orbit_tail h) (cm_selection h hw)]",
+    "declaration": "DualPart.prop_10_12_all",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.SelectedCM",
+    "span": [
+      72,
+      0,
+      76,
+      95,
+      72,
+      8,
+      72,
+      22
+    ],
+    "statement": "theorem prop_10_12_all (h : OrbitInput (x :: dp) (cmLabel b))\n    (hw : w ∈ selections (x :: dp) (cmLabel b)) :\n    Fintype.card (Paintings (x :: dp) (cmLabel b) w) =\n      readCM (decide (0 ∈ primitivePairs (x :: dp) (cmLabel b))) (byTail dp b w.descendCM)"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The bijections preserve the signature and the class. Thus the\n  three lists of exponents agree up to permutation with the special\n  lists, both before and after the specified descents. Products,\n  shifts and sums respect those permutations, giving the claim\n  coefficient by coefficient. Evaluation works over every\n  commutative semiring. For the second assertion use the numerical\n  recurrence and the same permutations on the descended shapes.\n  A singleton $C$ row descends to the empty $D$ diagram, whose\n  only term is in $\\{d\\}$.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/selection.tex#L382",
+  "source": "lean/blueprint/src/chapters/selection.tex#L382",
+  "statement": "[Propositions 10.11 and 10.12]\n\n  For every good-parity orbit and every selection, all three\n  signature polynomials in $B,D$ satisfy the two-row recurrence\n  with shift $r_2-1$. The smaller polynomials use precisely the\n  twice-descended selection. For a nonempty $C,\\widetilde C$ input\n  use the once-descended selection, evaluate at $(1,1)$ and keep\n  all three classes if the first pair is primitive, or only\n  $\\{d\\}$ and $\\{r,c\\}$ otherwise.",
+  "stmt_deps": [
+    "Lean.PBP.same_D_tail",
+    "Lean.DualPart.OddSwap.Exchange.untouched",
+    "Lean.DualPart.OddSwap.Exchange.cut",
+    "Lean.DualPart.OddSwap.Exchange.correction",
+    "Lean.DualPart.OddSwap.Exchange.tail",
+    "Lean.DualPart.pairShiftD_tail",
+    "Lean.DualPart.pairShiftD_class",
+    "Lean.DualPart.SwapB.word_eq",
+    "Lean.DualPart.pairShiftB_tail",
+    "Lean.DualPart.pairShiftB_class",
+    "Lean.DualPart.classified_perm",
+    "Lean.DualPart.byTail_B_perm",
+    "Lean.DualPart.prop_10_11_all_B",
+    "Lean.DualPart.checkRecurrence_B",
+    "Lean.DualPart.bd_empty_D",
+    "Lean.DualPart.b_one_data",
+    "Lean.DualPart.bd_one_B",
+    "Lean.DualPart.bd_double",
+    "Lean.DualPart.bd_step_numbers",
+    "Lean.SignatureCounts.record",
+    "Lean.SignatureCounts.candidates",
+    "Lean.SignatureCounts.combined",
+    "Lean.SignatureCounts.mem_candidates",
+    "Lean.SignatureCounts.Recovers.candidates",
+    "Lean.DualPart.bd_step_member",
+    "Lean.DualPart.bd_step_subperm",
+    "Lean.DualPart.bd_step_perm",
+    "Lean.DualPart.bd_step_recovers",
+    "Lean.DualPart.bd_recovers",
+    "Lean.DualPart.prop_10_11_special",
+    "Lean.DualPart.prop_10_11_polynomial",
+    "Lean.DualPart.prop_11_4_coordinates",
+    "Lean.SignatureCounts.readCM",
+    "Lean.SignatureCounts.readCM_mass",
+    "Lean.SignatureCounts.countsCM",
+    "Lean.SignatureCounts.countsCM_C",
+    "Lean.SignatureCounts.countsCM_M",
+    "Lean.DualPart.signatureTerms_CM",
+    "Lean.DualPart.countsCM_C_coeff",
+    "Lean.DualPart.countsCM_M_coeff",
+    "Lean.DualPart.OddSwap.Exchange.mass",
+    "Lean.DualPart.OddSwap.Exchange.balance",
+    "Lean.DualPart.OddSwap.Exchange.signature",
+    "Lean.DualPart.pairShiftD_signature",
+    "Lean.DualPart.prop_10_2_D",
+    "Lean.DualPart.toSpecial",
+    "CountingSelectionSignature",
+    "CountingSelectionCount",
+    "CountingSelectionSum"
+  ],
+  "target": true
+}

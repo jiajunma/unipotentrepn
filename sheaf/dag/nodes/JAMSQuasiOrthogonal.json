@@ -1,0 +1,97 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438E",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "thm:quasi_bd"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:quasi_bd@prop_11_15",
+    "scope": "Declaration DualPart.prop_11_15 in the group thm:quasi_bd. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/quasi.tex#L137",
+      "lean/CombUnipotent/MYD/BDQuasiImage.lean#L111"
+    ]
+  },
+  "id": "JAMSQuasiOrthogonal",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Proposition 11.15. No finiteness or cardinality assumption on marked diagrams. -/\ntheorem prop_11_15 (h : OrbitInput dp (bdLabel b)) (hn : b = true ∨ dp ≠ [])\n    (hq : Quasi dp (bdLabel b)) :\n    Function.Injective (bdCycle dp b) ∧ Set.range (bdCycle dp b) = DiagramSet dp (bdLabel b) := by\n  constructor\n  · rintro ⟨⟨⟨τ,w⟩,t⟩,e⟩ ⟨⟨⟨σ,v⟩,s⟩,f⟩ he\n    change BDParam dp b τ w at t\n    change BDParam dp b σ v at s\n    obtain ⟨hef,_,hp⟩ := prop_11_12 (t.input h hn) (s.input h hn) (t.type.trans s.type.symm) he\n    have hh := (realize_eq_iff_perm (h.of_ordinary t.type.symm) t.mem\n      (h.of_ordinary s.type.symm) s.mem (bvCols_of_ordinary (t.type.trans s.type.symm) _)).mp hp\n    obtain ⟨rfl,rfl⟩ := lemma_11_13 h hq t s hh\n    exact Prod.ext rfl hef\n  · ext L\n    constructor\n    · rintro ⟨⟨t,e⟩,rfl⟩\n      obtain ⟨E,he,hd⟩ := t.prop.det_singleton h hq e\n      exact ⟨E,hd,congrArg ACResult.realize he.symm⟩\n    · rintro ⟨E,hd,rfl⟩\n      obtain ⟨τ,w,e,t,_,he⟩ := lemma_11_14 h hq hd\n      exact ⟨(⟨(τ,w),t⟩,e),congrArg ACResult.realize he⟩",
+    "declaration": "DualPart.prop_11_15",
+    "kind": "theorem",
+    "module": "CombUnipotent.MYD.BDQuasiImage",
+    "span": [
+      110,
+      0,
+      130,
+      56,
+      111,
+      8,
+      111,
+      18
+    ],
+    "statement": "/-- Proposition 11.15. No finiteness or cardinality assumption on marked diagrams. -/\ntheorem prop_11_15 (h : OrbitInput dp (bdLabel b)) (hn : b = true ∨ dp ≠ [])\n    (hq : Quasi dp (bdLabel b)) :\n    Function.Injective (bdCycle dp b) ∧ Set.range (bdCycle dp b) = DiagramSet dp (bdLabel b)"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Equality in the group permits a permutation of summands since\n  the widths agree. Cancel the determinant by Theorem~\\ref{thm:det_cancel}\n  and apply Lemma~\\ref{lem:quasi_bd_inj}. Lemmas~\\ref{lem:quasi_single}\n  and~\\ref{lem:quasi_bd_onto} give the two inclusions.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/quasi.tex#L137",
+  "source": "lean/blueprint/src/chapters/quasi.tex#L137",
+  "statement": "[Proposition 11.15]\n\n  For a quasi-distinguished input of type $B$ or nonempty\n  type $D$, the map\n  $(\\widehat\\tau,e)\\mapsto\\Delta^e L_{\\widehat\\tau}$ is injective\n  and its image is exactly $\\MYD_\\star(\\mathcal O)$ inside the\n  free abelian group.",
+  "stmt_deps": [
+    "Lean.ACResult.HeadSigns.no_det",
+    "Lean.ACResult.HeadSigns.cancel",
+    "Lean.DualPart.lemma_11_11",
+    "Lean.DualPart.BDInput.epsilon_eq",
+    "Lean.DualPart.det_cancel",
+    "Lean.DualPart.prop_11_12",
+    "Lean.ILS.outerPost",
+    "Lean.ILS.outerPost_twice",
+    "Lean.ILS.innerPreTwist_twice",
+    "Lean.ILS.mark_post",
+    "Lean.ILS.mark_det",
+    "Lean.PBP.stitch",
+    "Lean.PBP.standard_singleton",
+    "Lean.PBP.stitch_cancel",
+    "Lean.DualPart.bd_mid_zero",
+    "Lean.DualPart.BDParam.standard",
+    "Lean.DualPart.BDParam.one_B",
+    "Lean.DualPart.BDParam.last_D",
+    "Lean.DualPart.BDParam.double",
+    "Lean.DualPart.BDParam.cancel",
+    "Lean.DualPart.stitch_recover",
+    "Lean.DualPart.lemma_11_13",
+    "Lean.PBP.last_signed",
+    "Lean.DualPart.HasBDPreimage",
+    "Lean.DualPart.single_signs",
+    "Lean.DualPart.preimage_one_B",
+    "Lean.DualPart.preimage_empty_D",
+    "Lean.DualPart.preimage_tail_D",
+    "Lean.DualPart.preimage_last_D",
+    "Lean.ILS.mark_unsigned",
+    "Lean.DualPart.bd_mark_size",
+    "Lean.DualPart.bd_mark_choice",
+    "Lean.DualPart.unstitch",
+    "Lean.DualPart.bd_preimage_step",
+    "Lean.DualPart.lemma_11_14",
+    "Lean.ACResult.realize_count",
+    "Lean.ACResult.realize_ne_zero",
+    "Lean.ACResult.realize_one",
+    "Lean.ACResult.realize_eq_iff_perm",
+    "Lean.DualPart.base_width",
+    "Lean.DualPart.bv_width_step",
+    "Lean.DualPart.cycle_width",
+    "Lean.DualPart.realize_eq_iff_perm",
+    "Lean.DualPart.integral_cycle",
+    "Lean.DualPart.prop_11_8_integral"
+  ],
+  "target": true
+}

@@ -1,0 +1,73 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438C",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "lem:a_descent"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "lem:a_descent@lemma_12_3",
+    "scope": "Declaration BMSZ.TypeA.lemma_12_3 in the group lem:a_descent. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/type_a.tex#L162",
+      "lean/CombUnipotent/CountingProof/ADescent.lean#L108"
+    ]
+  },
+  "id": "JAMSUnitaryDeletion",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem lemma_12_3 (hg : Good cv μ.colLens) (u : UA μ) :\n    Good (next cv μ.colLens) μ.shiftLeft.colLens ∧ ∃! v : UA μ.shiftLeft, u.Rule v := by\n  rw [shift_cols]\n  exact ⟨hg.step μ.colLens_sorted,u.descend,(u.rule_iff _).mpr rfl,fun v hv ↦ (u.rule_iff v).mp hv⟩",
+    "declaration": "BMSZ.TypeA.lemma_12_3",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.ADescent",
+    "span": [
+      108,
+      0,
+      111,
+      99,
+      108,
+      8,
+      108,
+      18
+    ],
+    "statement": "theorem lemma_12_3 (hg : Good cv μ.colLens) (u : UA μ) :\n    Good (next cv μ.colLens) μ.shiftLeft.colLens ∧ ∃! v : UA μ.shiftLeft, u.Rule v"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "In column $i$ the $r$ boxes are exactly its bottom $a_i$\n  boxes. Discarding the first pair of signed multiplicities\n  shifts this condition by one column. The inverse of\n  Theorem~\\ref{thm:a_signed} gives the unique new painting.\n  Subtracting the first column length from the size gives the\n  stated parity rule.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/type_a.tex#L162",
+  "source": "lean/blueprint/src/chapters/type_a.tex#L162",
+  "statement": "[Construction Lemma 12.3]\n\n  Remove the first column and keep the locations of surviving\n  $r$ boxes. There is exactly one legal way to fill the other\n  boxes with dots and $s$. The new label is the cover just\n  when the old label was linear and the old size was odd.",
+  "stmt_deps": [
+    "Lean.BMSZ.TypeA.Signed",
+    "Lean.BMSZ.TypeA.columns_of_totals",
+    "Lean.BMSZ.TypeA.signedEquiv",
+    "Lean.BMSZ.TypeA.unitaryEquiv",
+    "Lean.BMSZ.TypeA.unitary_value",
+    "Lean.BMSZ.TypeA.AR.core_row",
+    "Lean.BMSZ.TypeA.AR.dots_sum",
+    "Lean.BMSZ.TypeA.AR.d_sum",
+    "Lean.BMSZ.TypeA.first_formula",
+    "Lean.BMSZ.TypeA.unitary_signature",
+    "Lean.BMSZ.TypeA.unitaryFixedEquiv",
+    "Lean.BMSZ.TypeA.eq_7_11",
+    "Lean.BMSZ.TypeA.Paired",
+    "Lean.BMSZ.TypeA.Split",
+    "Lean.BMSZ.TypeA.lemma_7_6",
+    "Lean.BMSZ.TypeA.Paired.split",
+    "Lean.BMSZ.TypeA.Split.unique",
+    "Lean.BMSZ.TypeA.split_iff",
+    "Lean.BMSZ.TypeA.Split.total",
+    "Lean.BMSZ.TypeA.Split.required_good",
+    "Lean.BMSZ.TypeA.cover_odd"
+  ],
+  "target": true
+}

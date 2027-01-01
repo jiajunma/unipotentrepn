@@ -1,0 +1,95 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438D",
+    "hypotheses": [],
+    "issue": 27,
+    "labels": [
+      "thm:hw_source_dual"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:hw_source_dual@source_graph",
+    "scope": "Declaration BMSZ.Howe.SmoothTower.source_graph in the group thm:hw_source_dual. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/real_howe.tex#L2546",
+      "lean/CombUnipotent/Howe/SourceGraph.lean#L32"
+    ]
+  },
+  "id": "HoweSourceGraph",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem source_graph (hX : (P h).SourceOccurs X) :\n    ∃ (hx : tag s.dual w (label X) ∈ pairedSources P h)\n      (hu : tag s.dual w (label a.smoothDual) ∈ sources P s z w),\n      (pairedGraph P h ⟨_,hx⟩).val = (graph P h ⟨_,hu⟩).val := by\n  have su := a.dual_pairing.simple_iff.mp sx\n  have hx := (source_paired P h a.dual_pairing sx su).mp hX\n  exact ⟨hx,paired_graph_value P h a.dual_pairing sx su hx⟩",
+    "declaration": "BMSZ.Howe.SmoothTower.source_graph",
+    "kind": "theorem",
+    "module": "CombUnipotent.Howe.SourceGraph",
+    "span": [
+      32,
+      0,
+      38,
+      59,
+      32,
+      8,
+      32,
+      20
+    ],
+    "statement": "theorem source_graph (hX : (P h).SourceOccurs X) :\n    ∃ (hx : tag s.dual w (label X) ∈ pairedSources P h)\n      (hu : tag s.dual w (label a.smoothDual) ∈ sources P s z w),\n      (pairedGraph P h ⟨_,hx⟩).val = (graph P h ⟨_,hu⟩).val"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Compare the pair with its transpose for biduality. Substitute\n  the constructed partner and its evaluation in the\n  isotypic quotient theorem. The paired targets are precisely the\n  simple quotients of $T(X)$. Finite length gives a simple quotient\n  in the nonzero case, and conversely any such quotient forces\n  nonvanishing. Apply paired uniqueness and the row comparison.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/real_howe.tex#L2546",
+  "source": "lean/blueprint/src/chapters/real_howe.tex#L2546",
+  "statement": "[Howe duality at a simple smooth source]\n\n  For each normalized pair put $T(X)=\\Theta(X^\\vee)$, using the\n  smooth contragredient just constructed. Its smooth bidual is\n  isomorphic to the original source. For each simple $X$,\n  $T(X)$ is Casselman--Wallach and the quotient by the common\n  kernel of all continuous source maps is\n  $T(X)\\widehat\\otimes X$. The following conditions are equivalent.\n  The source occurs, $T(X)$ is nonzero, and a simple paired\n  target exists. Such a target is unique up to isomorphism,\n  with multiplicity one. In every normalized tower the paired\n  graph at the label of $X$ equals the coinvariant graph at the\n  label of $X^\\vee$ on this domain.",
+  "stmt_deps": [
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.partner_quotient",
+    "Lean.BMSZ.Howe.test_integral",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.inverse_height",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_bound",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_pair",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_adjoint",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.detecting_form",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.orbital_separates",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.smooth_partner",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.swapped",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Contragredient.simple_iff",
+    "HoweSimplePartner",
+    "HoweUniquePartner",
+    "Lean.isotypic_projection.0223ed224641710e85f68929",
+    "Lean.smooth_isotypic.2fa64443c8ed357ba064a12d",
+    "Lean.source_isomorphic.a14b089102d7889164cdfdff",
+    "Lean.source_open_iff.ec5b3cf4f3eac9cd41985221",
+    "Lean.BMSZ.Howe.SmoothTower.source_paired",
+    "Lean.BMSZ.Howe.SmoothTower.source_row",
+    "Lean.BMSZ.Howe.SmoothTower.source_paired_unique",
+    "Lean.joint_descent.465b47763989f91dc505c643",
+    "Lean.joint_open_quotient.a56a6408cdf8c18b915815ea",
+    "Lean.quotient_iff_related.3741c9d9100a20af4c5f3d6f",
+    "Lean.BMSZ.Howe.SmoothTower.simple_kernel",
+    "Lean.paired_iff_quotient.c56b649dbeeea48a1fa41b22",
+    "Lean.paired_head.62b91edfde667efff2ca12b3",
+    "Lean.BMSZ.Howe.SmoothTower.paired_corresponds",
+    "Lean.BMSZ.Howe.SmoothTower.paired_row",
+    "Lean.BMSZ.Howe.SmoothTower.paired_domain",
+    "Lean.BMSZ.Howe.SmoothTower.paired_graph_value",
+    "Lean.BMSZ.Theory.GoodCoinvariant.Pair.Paired",
+    "Lean.BMSZ.Theory.GoodCoinvariant.Pair.PairedHowe",
+    "Lean.BMSZ.Theory.GoodCoinvariant.Pair.Slices.evaluate",
+    "Lean.BMSZ.Theory.GoodCoinvariant.Pair.Slices.of_map",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.tensor_detect",
+    "Lean.pairedSlices.2e72c6f28972e5feefc9c4d3",
+    "Lean.paired_nonzero.df315f9b020a2f12f5615dd2",
+    "Lean.paired_multiple.af9ef96bfad6faf9d7f2a242",
+    "Lean.BMSZ.Theory.GoodCoinvariant.Pair.BilateralDegrees.target_iso",
+    "Lean.paired_target.8f46fd93e8d5252d44b42cc8",
+    "Lean.paired_source.77fa3f6e182f6fdc1c1fbaf3",
+    "Lean.paired_multiplicity.8a0aef1f8c7314b0291abbbb",
+    "Lean.paired_howe.8d8f2ab6edf45d45019ad3cc"
+  ],
+  "target": true
+}

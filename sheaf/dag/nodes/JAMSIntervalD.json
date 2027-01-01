@@ -1,0 +1,58 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438F",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "lem:d_interval"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "lem:d_interval@correctD_interval",
+    "scope": "Declaration PBP.correctD_interval in the group lem:d_interval. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/descent.tex#L164",
+      "lean/CombUnipotent/MYD/DException.lean#L44"
+    ]
+  },
+  "id": "JAMSIntervalD",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- In Counting the upper left r is implicit in the interval test. -/\ntheorem correctD_interval (τ : PBP) :\n    τ.correctD ↔ τ.P.shape.colLen 1 = τ.Q.shape.colLen 0 + 1 ∧\n      τ.P.paint (τ.Q.shape.colLen 0) 1 = .c ∧\n      ∀ i < τ.P.shape.colLen 0, τ.Q.shape.colLen 0 ≤ i →\n        τ.P.paint i 0 = .r ∨ τ.P.paint i 0 = .d := by\n  constructor\n  · rintro ⟨hm,_,hc,ha⟩\n    rw [hm, Nat.add_sub_cancel] at hc ha\n    exact ⟨hm,hc,ha⟩\n  · rintro ⟨hm,hc,ha⟩\n    unfold correctD\n    simp only [hm, Nat.add_sub_cancel]\n    refine ⟨trivial,?_,hc,ha⟩\n    have hle := τ.P.shape.colLen_anti 0 1 (by decide)\n    rcases ha _ (by omega) le_rfl with hr|hd\n    · exact hr\n    have h := τ.mono_P (τ.Q.shape.colLen 0) 0 _ 1 le_rfl (by decide)\n      (YoungDiagram.mem_iff_lt_colLen.mpr (by omega))\n    rw [hd,hc] at h\n    exact ((by decide : ¬ DRCSymbol.d.layerOrd ≤ DRCSymbol.c.layerOrd) h).elim",
+    "declaration": "PBP.correctD_interval",
+    "kind": "theorem",
+    "module": "CombUnipotent.MYD.DException",
+    "span": [
+      43,
+      0,
+      63,
+      78,
+      44,
+      8,
+      44,
+      25
+    ],
+    "statement": "/-- In Counting the upper left r is implicit in the interval test. -/\ntheorem correctD_interval (τ : PBP) :\n    τ.correctD ↔ τ.P.shape.colLen 1 = τ.Q.shape.colLen 0 + 1 ∧\n      τ.P.paint (τ.Q.shape.colLen 0) 1 = .c ∧\n      ∀ i < τ.P.shape.colLen 0, τ.Q.shape.colLen 0 ≤ i →\n        τ.P.paint i 0 = .r ∨ τ.P.paint i 0 = .d"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The leading $r$ forces each subsequent letter to be $r,c$ or $d$.\n  Conversely, in the interval test the first letter is at most the\n  adjacent $c$ and hence is $r$. Both rules now change just the same cell.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/descent.tex#L164",
+  "source": "lean/blueprint/src/chapters/descent.tex#L164",
+  "statement": "[The interval in Definition 3.14]\n\n  The new $D$ condition is the printed endpoint condition together\n  with absence of $c$ in the first column below row $b-1$.\n  Without a selected $(2,3)$ branch, the resulting left paint\n  agrees everywhere with the rule in [BMSZb, \\S10.4(a)].",
+  "stmt_deps": [
+    "Lean.PBP.nextShapeP",
+    "Lean.PBP.nextShapeQ",
+    "Lean.PBP.correctB",
+    "Lean.PBP.correctD",
+    "Lean.PBP.nextPaintP",
+    "Lean.PBP.nextPaintQ"
+  ],
+  "target": true
+}

@@ -1,0 +1,70 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438D",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "thm:bd_inverse"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:bd_inverse@prop_3_15_b",
+    "scope": "Declaration DualPart.prop_3_15_b in the group thm:bd_inverse. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/recovery.tex#L433",
+      "lean/CombUnipotent/MYD/BDInverse.lean#L76"
+    ]
+  },
+  "id": "JAMSOrthogonalInverse",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Proposition 3.15(b) for actual descents with either B label or type D. -/\ntheorem prop_3_15_b (ht : Special dp τ) (hs : Special dp σ)\n    (ho : PBP.IsB τ.γ ∨ τ.γ = .D) (he : ordinary τ.γ = ordinary σ.γ)\n    (h : τ.IsDescent υ) (k : σ.IsDescent υ)\n    (hsig : τ.signature = σ.signature) (hep : τ.epsilon = σ.epsilon) : τ = σ :=\n  double_injective_signature ht hs ho he h υ.isDescent_descended k υ.isDescent_descended hsig hep",
+    "declaration": "DualPart.prop_3_15_b",
+    "kind": "theorem",
+    "module": "CombUnipotent.MYD.BDInverse",
+    "span": [
+      75,
+      0,
+      80,
+      97,
+      76,
+      8,
+      76,
+      19
+    ],
+    "statement": "/-- Proposition 3.15(b) for actual descents with either B label or type D. -/\ntheorem prop_3_15_b (ht : Special dp τ) (hs : Special dp σ)\n    (ho : PBP.IsB τ.γ ∨ τ.γ = .D) (he : ordinary τ.γ = ordinary σ.γ)\n    (h : τ.IsDescent υ) (k : σ.IsDescent υ)\n    (hsig : τ.signature = σ.signature) (hep : τ.epsilon = σ.epsilon) : τ = σ"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The shapes depend only on the dual partition and group type.\n  Apply Lemmas~\\ref{lem:undo_D} and~\\ref{lem:undo_B} for the first\n  map. The signature identities of Chapter~\\ref{chap:algorithm_tail}\n  determine the tail signature. Lemma~\\ref{lem:tail_counts} then gives\n  the second assertion. In the empty $D$ case the two excess lists\n  are empty. Equal first descents imply equal second descents.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/recovery.tex#L433",
+  "source": "lean/blueprint/src/chapters/recovery.tex#L433",
+  "statement": "[Proposition 3.15(b) and injectivity in Proposition 11.4]\n\n  On special paintings of a fixed dual partition in type $B$ or $D$,\n  each of the following maps is injective.\n  \\[\n    \\tau\\longmapsto(\\nabla^2\\tau,\\tau_t),\\qquad\n    \\tau\\longmapsto(\\nabla^2\\tau,\\operatorname{Sign}\\tau,\\varepsilon_\\tau),\n    \\qquad\n    \\tau\\longmapsto(\\nabla\\tau,\\operatorname{Sign}\\tau,\\varepsilon_\\tau).\n  \\]\n  Both $B$ labels are taken together.",
+  "stmt_deps": [
+    "Lean.PBP.count_excessB",
+    "Lean.PBP.count_excessD",
+    "Lean.PBP.HasTail.count_c",
+    "Lean.PBP.HasTail.count_d",
+    "Lean.PBP.paperTailSignature_counts",
+    "Lean.PBP.HasTail.perm",
+    "Lean.PBP.HasTail.perm_iff",
+    "Lean.PBP.correctD_recover",
+    "Lean.PBP.excessD_of_correct",
+    "Lean.PBP.excessD_perm",
+    "Lean.PaintedYoungDiagram.col0_eq",
+    "Lean.PBP.double_injective_D",
+    "Lean.PBP.extraB_c",
+    "Lean.PBP.extraB_min",
+    "Lean.PBP.extraB_eq",
+    "Lean.PBP.boundary_recover",
+    "Lean.PBP.first_Q_eq",
+    "Lean.PBP.double_injective_B"
+  ],
+  "target": true
+}

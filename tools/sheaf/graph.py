@@ -10,10 +10,10 @@ from records import (DATA, MODULE, NODE, ROOT, encode, order, read, require,
 DAG = DATA / "dag/nodes"
 HEX = re.compile(r"[0-9a-f]{64}")
 NAME = re.compile(r"[^\s./\\:]+(?:\.[^\s./\\:]+)*")
-FIELDS = {"id", "kind", "source", "statement", "stmt_deps", "proof_deps", "proof",
-          "proof_origin", "mathlib_searches", "mathlib_match", "lean", "bmsz"}
+FIELDS = {"id", "kind", "target", "source", "statement", "stmt_deps", "proof_deps", "proof",
+          "formal", "proof_origin", "mathlib_searches", "mathlib_match", "lean", "bmsz"}
 META = {"scope", "issue", "mode", "hypotheses", "corrections", "sources",
-        "route", "origin_id", "context", "evidence", "review"}
+        "labels", "route", "origin_id", "context", "evidence", "review"}
 
 
 def text(value):
@@ -36,7 +36,7 @@ def module_file(module, root=ROOT):
     return safe_child(root, "lean/" + module.replace(".", "/") + ".lean")
 
 
-def source_hashes(node, root=ROOT):
+def source_hashes(node, root=ROOT, *, known=None):
     """Pin all reviewed local source documents, including corrections and Lean."""
     meta = node["bmsz"]
     paths = {v.split("#")[0] for k in ("sources", "corrections") for v in meta[k]}
@@ -44,6 +44,8 @@ def source_hashes(node, root=ROOT):
         paths.add(str(module_file(node["lean"]["module"], root).relative_to(root)))
     out = {}
     for rel in sorted(paths):
+        if known is not None and rel in known:
+            continue
         path = safe_child(root, rel)
         require(path.is_file(), f"Missing source {rel}")
         out[rel] = sha(path.read_bytes())
@@ -81,15 +83,37 @@ def check_node(d, rev):
                 f"{i} invalid {field}")
     pf, binding = d.get("proof", []), d.get("lean")
     mode = m.get("mode")
-    require(mode in ("seed", "split", "mathlib", "reuse"), f"{i} invalid mode")
+    require(type(d.get("target", False)) is bool, f"{i} has a non-boolean target flag")
+    if d.get("target"):
+        require(d["kind"] == "statement" and mode != "mathlib",
+                f"{i} is not a project theorem")
+    require(mode in ("seed", "split", "mathlib", "reuse", "route"), f"{i} invalid mode")
     require(isinstance(pf, list), f"{i} proof must be a list")
     require(("mathlib_match" in d) == (mode == "mathlib"), f"{i} ambiguous Mathlib leaf")
     require(("lean" in d) == (mode == "reuse"), f"{i} unexpected Lean binding")
+    if "labels" in m:
+        require(mode in {"reuse", "mathlib"} and texts(m["labels"]) and m["labels"],
+                f"{i} invalid blueprint labels")
     if mode == "reuse":
-        require(isinstance(binding, dict) and set(binding) == {"module", "declaration", "statement"}
-                and all(text(x) for x in binding.values()) and MODULE.fullmatch(binding["module"])
+        fields = {"module", "declaration", "statement"}
+        require(isinstance(binding, dict) and set(binding) in (fields, fields | {"code", "kind", "span"})
+                and all(text(binding[k]) for k in fields) and MODULE.fullmatch(binding["module"])
                 and NAME.fullmatch(binding["declaration"]) and text(m.get("evidence"))
                 and text(m.get("review")), f"{i} needs a reviewed library binding")
+        if "code" in binding:
+            require(text(binding["code"]) and binding["statement"] in binding["code"]
+                    and binding["kind"] in {"theorem", "definition", "constructor", "inductive", "opaque"}
+                    and (binding["kind"] == "theorem") == (d["kind"] == "statement")
+                    and isinstance(binding["span"], list) and len(binding["span"]) == 8
+                    and all(type(n) == int and n >= 0 for n in binding["span"]),
+                    f"{i} inconsistent Lean source")
+    if "formal" in d:
+        f = d["formal"]
+        require(mode in {"seed", "split", "route"} and isinstance(f, dict)
+                and set(f) == {"level", "references", "review", "nodes"}
+                and f["level"] in {"complete", "component", "reference"} and text(f["review"])
+                and texts(f["nodes"]) and f["nodes"] and texts(f["references"]) and f["references"],
+                f"{i} invalid formal route")
     if mode in ("split", "mathlib") or "mathlib_searches" in d:
         check_search(d.get("mathlib_searches"), rev)
     if mode == "mathlib":
@@ -97,6 +121,10 @@ def check_node(d, rev):
         require(isinstance(match, dict) and text(match.get("declaration"))
                 and NAME.fullmatch(match["declaration"]) and text(match.get("comparison"))
                 and not d["stmt_deps"], f"{i} incomplete Mathlib comparison")
+    if mode == "route":
+        require(d.get("formal", {}).get("level") == "complete" and not pf and not d["proof_deps"],
+                f"{i} needs a complete reviewed route")
+        return
     if mode in ("seed", "mathlib") or d["kind"] == "definition":
         require(not pf and not d["proof_deps"], f"{i} unexpected proof")
         if d["kind"] == "definition":
@@ -129,21 +157,32 @@ def validate(nodes, rev=None):
             name = node["lean"]["declaration"]
             require(name not in bindings, f"Duplicate library identity {name}")
             bindings[name] = i
-        edges[i] = node["stmt_deps"] + node["proof_deps"]
+        links = node.get("formal", {}).get("nodes", [])
+        require(all(j in nodes and nodes[j]["bmsz"]["mode"] in {"reuse", "mathlib"}
+                    for j in links), f"{i} links to an unknown or unproved declaration")
+        if node.get("formal", {}).get("level") == "complete" and node["kind"] == "statement":
+            require(any(nodes[j]["kind"] == "statement" for j in links),
+                    f"{i} needs a theorem in its formal route")
+        edges[i] = node["stmt_deps"] + node["proof_deps"] + links
     return order(edges)
 
 
-def load(directory=DAG):
+def load(directory=DAG, *, linked=True, catalog=None):
     items = {}
     for path in sorted(directory.glob("*.json")):
         require(not path.is_symlink(), f"Unexpected symlink {path}")
-        items[path.stem] = read(path)
+        d = read(path)
+        if linked or not (d.get("bmsz", {}).get("mode") == "reuse" and "labels" in d["bmsz"]):
+            items[path.stem] = d
+    if linked and directory.resolve() == DAG.resolve():
+        import proofs
+        (catalog or proofs.Catalog()).connect(items)
     validate(items)
     return items
 
 
-def closure(nodes, targets, statement_only=False):
-    """Compute only the requested mathematical closure. Do not follow issue links."""
+def closure(nodes, targets, statement_only=False, *, evidence=True):
+    """Follow the written argument and optionally include separate formal evidence."""
     todo, seen = list(targets), set()
     require(todo and texts(todo), "Supply distinct target IDs")
     while todo:
@@ -155,21 +194,51 @@ def closure(nodes, targets, statement_only=False):
         todo.extend(nodes[i]["stmt_deps"])
         if not statement_only:
             todo.extend(nodes[i]["proof_deps"])
+            if evidence:
+                todo.extend(nodes[i].get("formal", {}).get("nodes", []))
     return sorted(seen)
 
 
+def endpoints(nodes, i):
+    """Only a complete reviewed route can replace a task. References never can."""
+    f = nodes[i].get("formal")
+    return f["nodes"] if f and f["level"] == "complete" else [i]
+
+
 def project(nodes, targets, root=ROOT):
-    """Create native SHEAF records. Select targets independently for each draft."""
+    """Lower complete routes to native statements, leaving conditional goals live."""
     validate(nodes, pin(root))
-    keys = closure(nodes, targets)
+    require(targets and texts(list(targets)), "Supply distinct targets")
     for i in targets:
-        require(nodes[i]["kind"] == "statement" and nodes[i]["bmsz"]["mode"] != "mathlib",
-                f"{i} is not a project theorem")
+        require(i in nodes and nodes[i]["kind"] == "statement"
+                and nodes[i]["bmsz"]["mode"] != "mathlib", f"{i} is not a project theorem")
+
+    def expand(ids):
+        return list(dict.fromkeys(j for i in ids for j in endpoints(nodes, i)))
+
+    todo = expand(targets)
+    native = {i for i in todo if nodes[i]["kind"] == "statement"}
+    require(native, "Empty formal statement selection")
     projected, sources = {}, {}
-    for i in keys:
-        node = nodes[i]
-        projected[i] = dict(node, target=i in targets)
-        sources.update(source_hashes(node, root))
+    while todo:
+        i = todo.pop()
+        if i in projected:
+            continue
+        original = nodes[i]
+        node = dict(original, target=i in native)
+        # A component or reading reference does not add premises to a proof.
+        node.pop("formal", None)
+        for k in ("stmt_deps", "proof_deps"):
+            node[k] = expand(node[k])
+            todo.extend(node[k])
+        if node.get("proof"):
+            node["proof"] = [dict(step, uses=expand(step["uses"])) for step in node["proof"]]
+        projected[i] = node
+        sources.update(source_hashes(node, root, known=sources))
+    for i in closure(nodes, targets, evidence=False):
+        if i not in projected:
+            sources.update(source_hashes(nodes[i], root, known=sources))
+    validate(projected, pin(root))
     return projected, sources
 
 

@@ -1,0 +1,95 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438H",
+    "hypotheses": [],
+    "issue": 27,
+    "labels": [
+      "thm:hw_dual"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:hw_dual@simple_partner",
+    "scope": "Declaration BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.simple_partner in the group thm:hw_dual. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/real_howe.tex#L2515",
+      "lean/CombUnipotent/Howe/SmoothPartner.lean#L41"
+    ]
+  },
+  "id": "HoweSimplePartner",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem CasselmanWallach.simple_partner (a : CasselmanWallach d (operators X)) (s : X.Simple) :\n    ∃ U : Action A.G, ∃ B : Pairing X.V U.V,\n      Contragredient d (operators X) (operators U) B ∧ U.Simple := by\n  obtain ⟨V,B,h⟩ := a.smooth_partner\n  exact ⟨V,B,h,h.simple_iff.mp s⟩",
+    "declaration": "BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.CasselmanWallach.simple_partner",
+    "kind": "theorem",
+    "module": "CombUnipotent.Howe.SmoothPartner",
+    "span": [
+      41,
+      0,
+      45,
+      33,
+      41,
+      8,
+      41,
+      39
+    ],
+    "statement": "theorem CasselmanWallach.simple_partner (a : CasselmanWallach d (operators X)) (s : X.Simple) :\n    ∃ U : Action A.G, ∃ B : Pairing X.V U.V,\n      Contragredient d (operators X) (operators U) B ∧ U.Simple"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Take a continuous form $C$ on $X\\times\\overline X$ whose diagonal\n  is the square of a separating Hilbert norm, as in the Rallis\n  source estimates. On $X$ and $\\overline X\\widehat\\otimes\\mathcal S(D)$\n  define\n  \\[\n    B(x,\\overline y\\otimes f)=\n    \\int_G C(g^{-1}x,\\overline{g^{-1}y}) f(M(g))\\,dg .\n  \\]\n  The matrix height controls both inverse translates. A Schwartz\n  seminorm absorbs their powers and an integrable inverse power.\n  The tensor integral theorem gives joint continuity. Left translation\n  gives the adjoint identity. On the diagonal a nonnegative bump at\n  $M(1)$ gives a positive integral when $x\\ne0$. Divide the second\n  space by its closed radical and apply the compact finite lemma.\n  Apply the transposition theorem for a specified pair to the\n  identity on $X$ to compare two choices. Swapping the variables\n  gives the converse for simplicity.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/real_howe.tex#L2515",
+  "source": "lean/blueprint/src/chapters/real_howe.tex#L2515",
+  "statement": "[Existence and uniqueness of the partner]\n\n  Every $X$, including the zero object, admits a smooth\n  contragredient $U$. Two such partners are identified by a unique\n  pairing-preserving equivariant topological isomorphism.\n  Simplicity is equivalent on the two sides.",
+  "stmt_deps": [
+    "Lean.BMSZ.Howe.Scale.conjugate_direction",
+    "Lean.BMSZ.Howe.Scale.finite_direction",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SmoothModerate.finite_stable",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.adjoint_admissible",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.adjoint_functional",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.invariant_separates",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.opposite_simple",
+    "Lean.BMSZ.Analysis.SectionTen.HarishChandra.length_of_separation",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.opposite_dual",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.radial_continuous",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.radial_add",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.radial_pow",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.compact_steps",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.norm_growth",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.NativeCoordinates.two_norms",
+    "Lean.BMSZ.Howe.LinearPull.change",
+    "Lean.BMSZ.Howe.LinearPull.pull",
+    "Lean.BMSZ.Howe.LinearPull.pull_apply",
+    "Lean.BMSZ.Howe.LinearPull.generator",
+    "Lean.BMSZ.Howe.LinearPull.generator_apply",
+    "Lean.BMSZ.Howe.LinearPull.scalar_derivative",
+    "Lean.BMSZ.Howe.LinearPull.strong",
+    "Lean.BMSZ.Howe.LinearPull.direction",
+    "Lean.BMSZ.Howe.LinearPull.smooth",
+    "Lean.BMSZ.Howe.LinearPull.single_bound",
+    "Lean.BMSZ.Howe.LinearPull.growth",
+    "Lean.BMSZ.Howe.LinearPull.moderate",
+    "Lean.BMSZ.Howe.Tensor.joint_evaluation",
+    "Lean.BMSZ.Howe.Tensor.joint_product",
+    "Lean.BMSZ.Howe.Tensor.product_curve",
+    "Lean.BMSZ.Howe.Tensor.diagonal",
+    "Lean.BMSZ.Howe.Tensor.diagonal_pure",
+    "Lean.BMSZ.Howe.Tensor.separate",
+    "Lean.BMSZ.Howe.Tensor.right_mul",
+    "Lean.BMSZ.Howe.Tensor.diagonal_moderate",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.Matrices",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.Tests",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.translate",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.tests",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.tests_moderate",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.tests_apply",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.evaluation_bound",
+    "Lean.BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.Duality.positive_test"
+  ],
+  "target": true
+}

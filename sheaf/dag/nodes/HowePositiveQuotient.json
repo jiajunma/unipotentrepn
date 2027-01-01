@@ -1,0 +1,62 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "K841D",
+    "hypotheses": [],
+    "issue": 316,
+    "labels": [
+      "thm:pq_simple"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:pq_simple@simple_positive_projection",
+    "scope": "Declaration BMSZ.AC.Model.simple_positive_projection in the group thm:pq_simple. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/positive_howe_quotient.tex#L66",
+      "lean/CombUnipotent/Howe/PositiveActual.lean#L30"
+    ]
+  },
+  "id": "HowePositiveQuotient",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- A positive nonzero projection from any realization of the classical algebraic lift is simple. -/\ntheorem simple_positive_projection [Nontrivial Y]\n    (hs : ClassicalCover s) (ht : ClassicalCover t)\n    (hm : M.Irreducible) (hr : Z.Realizes M T)\n    (N : HC t Y) (p : HC.Projection T N)\n    (C : Analysis.Positive.Form Y) (he : ∀ x y, conj (C y x) = C x y)\n    (hc : ∀ x, x ≠ 0 → 0 < (C x x).re)\n    (hk : ∀ k : t.realCompact, ∀ x y, C (N.K k.val x) (N.K k.val y) = C x y)\n    (hl : ∀ a : real P, ∀ x y, C (N.D (realInclusion P a) x) y + C x (N.D (realInclusion P a) y) = 0) :\n    N.Irreducible := by\n  have hT : T.FiniteLength := Z.finite_on_realization hs ht M hm.length T hr\n  have hf : FiniteTypes N.K := finite_quotient ht hT p.onto p.respects\n  exact Z.irreducible_positive_quotient (Z.algebraic_howe hs ht) hs.sheets ht.sheets hm hr N p.p p.onto p.respects hf C he hc hk hl",
+    "declaration": "BMSZ.AC.Model.simple_positive_projection",
+    "kind": "theorem",
+    "module": "CombUnipotent.Howe.PositiveActual",
+    "span": [
+      29,
+      0,
+      41,
+      131,
+      30,
+      8,
+      30,
+      34
+    ],
+    "statement": "/-- A positive nonzero projection from any realization of the classical algebraic lift is simple. -/\ntheorem simple_positive_projection [Nontrivial Y]\n    (hs : ClassicalCover s) (ht : ClassicalCover t)\n    (hm : M.Irreducible) (hr : Z.Realizes M T)\n    (N : HC t Y) (p : HC.Projection T N)\n    (C : Analysis.Positive.Form Y) (he : ∀ x y, conj (C y x) = C x y)\n    (hc : ∀ x, x ≠ 0 → 0 < (C x x).re)\n    (hk : ∀ k : t.realCompact, ∀ x y, C (N.K k.val x) (N.K k.val y) = C x y)\n    (hl : ∀ a : real P, ∀ x y, C (N.D (realInclusion P a) x) y + C x (N.D (realInclusion P a) y) = 0) :\n    N.Irreducible"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Use finite length of the realized lift and its quotient to obtain finite compact\n  types. The algebraic correspondence gives a proper submodule of the nonzero lift\n  containing every proper submodule. Were both components of the orthogonal\n  splitting proper, their inverse images would be proper and their sum would contain\n  the whole lift by surjectivity. This contradicts the common proper bound. Apply\n  the same argument to the map given by the column equations.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/positive_howe_quotient.tex#L66",
+  "source": "lean/blueprint/src/chapters/positive_howe_quotient.tex#L66",
+  "statement": "[Simplicity of a nonzero positive image]\n\n  Suppose the classical cover hypotheses hold, the source is simple and the full\n  algebraic lift has the specified pair realization. A nonzero quotient carrying a\n  strictly positive invariant Hermitian form with the indicated compact and real\n  differential equations is simple. The same applies to a surjective normalized\n  image satisfying both intertwining equations.",
+  "stmt_deps": [
+    "Lean.BMSZ.AC.PositiveQuotient.saturation",
+    "Lean.BMSZ.AC.PositiveQuotient.finite_inside",
+    "Lean.BMSZ.AC.PositiveQuotient.orthogonal_from_slice",
+    "Lean.BMSZ.AC.PositiveQuotient.decompose",
+    "Lean.BMSZ.AC.PositiveQuotient.real_lie",
+    "Lean.BMSZ.AC.PositiveQuotient.lie_orthogonal",
+    "Lean.BMSZ.AC.PositiveQuotient.real_stable",
+    "Lean.BMSZ.AC.PositiveQuotient.stable_orthogonal",
+    "Lean.BMSZ.AC.PositiveQuotient.invariant_orthogonal",
+    "Lean.BMSZ.AC.PositiveQuotient.invariant_splitting"
+  ],
+  "target": true
+}

@@ -2387,6 +2387,18 @@ kind, statement specification, projection owner, type hash and axioms.
 | K846B | f3d929c749 | 27 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931647, record check 4931692. |
 | K846C | f3d929c749 | 38 | 42 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931648, record check 4931692. |
 | K846D | f3d929c749 | 32 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4931649, record check 4931692. |
+| BR1A | e5b963d97b | 22 | 71 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4932084, record check 4932134. |
+
+For the SHEAF join in [#822](https://github.com/jiajunma/unipotentrepn/issues/822),
+BR1A covers the 71 Reader names missing from the current replay identities.
+These include the question-mark names in the combinatorial algorithms
+and four constructors. The isolated lean4hpc client accepted a question
+mark in a final name component and checked the constructor kind already
+reported by its inspector. The Lean helpers were unchanged. Job 4932080
+found all 71 targets pending. Fresh replay checked 49 theorems, 18
+definitions and four constructors against their exact owners with no
+source differences and only the permitted axioms. This check preserves
+the hypotheses of the individual declarations.
 
 K846A through K846D cover [finite trace and signed block tests](https://github.com/jiajunma/unipotentrepn/issues/841)
 at `f3d929c7494d2b81f7a8d22dc0f38bbbb2390544`. Job 4931520 built and audited the root. Job 4931639

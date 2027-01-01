@@ -1,0 +1,74 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438F",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "thm:cm_inverse"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:cm_inverse@cm_injective",
+    "scope": "Declaration DualPart.cm_injective in the group thm:cm_inverse. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/recovery.tex#L55",
+      "lean/CombUnipotent/MYD/CMImage.lean#L67"
+    ]
+  },
+  "id": "JAMSSymplecticInverse",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem cm_injective (hm : γ = .C ∨ γ = .M) (ht : τ ∈ atSelection dp γ ∅)\n    (hu : υ ∈ atSelection dp γ ∅) (h : τ.IsDescent ρ) (k : υ.IsDescent ρ) : τ = υ := by\n  obtain ⟨hg,hp,hq⟩ := (mem_atSelection _ _ _ _).mp ht\n  obtain ⟨hg',hp',hq'⟩ := (mem_atSelection _ _ _ _).mp hu\n  rcases hm with rfl|rfl\n  · have hs : (shapes dp .C ∅).2.shiftLeft ≤ (shapes dp .C ∅).1 := by\n      rw [← hp,← hq]\n      rintro ⟨i,j⟩ hi\n      exact YoungDiagram.mem_iff_lt_colLen.mpr\n        ((YoungDiagram.mem_iff_lt_colLen.mp (YoungDiagram.mem_shiftLeft.mp hi)).trans_le\n          ((τ.Q_colLen_succ_le_dotScolLen_C hg j).trans\n            (PBP.dotScolLen_le_colLen τ.P τ.mono_P j)))\n    let t : PBPSet .C (shapes dp .C ∅).1 (shapes dp .C ∅).2 := ⟨τ,hg,hp,hq⟩\n    let u : PBPSet .C (shapes dp .C ∅).1 (shapes dp .C ∅).2 := ⟨υ,hg',hp',hq'⟩\n    have he := ((PBP.C_descent t hs).unique h).trans (k.unique (PBP.C_descent u hs))\n    exact congrArg Subtype.val (descentCD_injective hs (a₁ := t) (a₂ := u) (Subtype.ext he))\n  · have he := ((PBP.M_descent hg).unique h).trans (k.unique (PBP.M_descent hg'))\n    exact congrArg Subtype.val (descentMB_injective (shapes dp .M ∅).1 (shapes dp .M ∅).2\n      ⟨τ,hg,hp,hq⟩ ⟨υ,hg',hp',hq'⟩ he)",
+    "declaration": "DualPart.cm_injective",
+    "kind": "theorem",
+    "module": "CombUnipotent.MYD.CMImage",
+    "span": [
+      67,
+      0,
+      85,
+      38,
+      67,
+      8,
+      67,
+      20
+    ],
+    "statement": "theorem cm_injective (hm : γ = .C ∨ γ = .M) (ht : τ ∈ atSelection dp γ ∅)\n    (hu : υ ∈ atSelection dp γ ∅) (h : τ.IsDescent ρ) (k : υ.IsDescent ρ) : τ = υ"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Match the shapes, labels and cell functions of the counting descents\n  with Definition~3.14. The inverse identities give injectivity.\n  In type $C$ the inverse exists if each $s$ in the first left column\n  of $\\rho$ lies within the restored right column. This is automatic\n  for strict inequality. At equality only a bottom $s$ can obstruct\n  the inverse, precisely $x_\\rho=s$. In type $M$ the restored left\n  column contains the first right column. At equality the only\n  obstruction is a $B^-$ label with a bottom right dot or $s$.\n  This again says $x_\\rho=s$ by the extra symbol rule.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/recovery.tex#L55",
+  "source": "lean/blueprint/src/chapters/recovery.tex#L55",
+  "statement": "[Propositions 3.15(a) and 11.16 for $C,M$]\n\n  The descent of paintings on the special shapes is injective. For a\n  nonempty dual partition $(b,\\check{\\mathcal O}')$ and a painting\n  $\\rho$ of the descended type, there is a unique preimage precisely when\n  \\[\n      b=r_1(\\check{\\mathcal O}')\\quad\\Longrightarrow\\quad x_\\rho\\ne s .\n  \\]\n  In type $M$ both labels on the image side are allowed.",
+  "stmt_deps": [
+    "Lean.PBP.HasTail.symbol",
+    "Lean.PBP.HasTail.D_last",
+    "Lean.PBP.HasTail.B_last",
+    "Lean.PBP.HasTail.Bplus",
+    "Lean.PBP.BalancedImage",
+    "Lean.PBP.balanced_image_D",
+    "Lean.PBP.B_label_of_dot",
+    "Lean.PBP.balanced_image_B",
+    "Lean.PBP.balanced_symbol_C",
+    "Lean.PBP.balanced_symbol_M",
+    "Lean.DualPart.cm_tie_shape",
+    "Lean.DualPart.cm_tail",
+    "Lean.DualPart.prop_11_4_image",
+    "Lean.DualPart.prop_11_16_image",
+    "Lean.card_C_eq_card_D_primitive",
+    "Lean.prop_10_8_C_primitive",
+    "Lean.card_C_eq_DD_plus_RC_balanced",
+    "Lean.prop_10_8_C_balanced",
+    "Lean.descent_bijective_primitive",
+    "Lean.prop_10_8_M_primitive",
+    "Lean.descent_image_balanced",
+    "Lean.prop_10_8_M_balanced"
+  ],
+  "target": true
+}

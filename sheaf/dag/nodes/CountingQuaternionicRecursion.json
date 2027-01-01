@@ -1,0 +1,64 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438D",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "thm:qseries"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:qseries@prop_10_13_step",
+    "scope": "Declaration Quaternionic.prop_10_13_step in the group thm:qseries. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/quaternionic.tex#L183",
+      "lean/CombUnipotent/CountingProof/Quaternionic.lean#L321"
+    ]
+  },
+  "id": "CountingQuaternionicRecursion",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Proposition 10.13, general first-pair identity. When a₀ > 0 the\nparameters are 2a₀ = r₂ + 1 and k = b₀ − a₀ = (r₁ − r₂)/2 − 1. -/\ntheorem prop_10_13_step {a b : Fin (n + 1) → ℕ} (hs : Separated a b)\n    (h : a 0 ≤ b 0) (x y : R) :\n    series a b x y =\n      (x * y) ^ (2 * a 0) * nu (b 0 - a 0) x y * series (drop a) (drop b) x y := by\n  let e := doubleDescent hs h\n  unfold series nu\n  rw [← e.symm.sum_comp, Fintype.sum_prod_type, Finset.mul_sum]\n  refine Finset.sum_congr rfl fun σ _ ↦ ?_\n  rw [Finset.mul_sum, Finset.sum_mul]\n  refine Finset.sum_congr rfl fun i _ ↦ ?_\n  have he := doubleDescent_signature hs h (e.symm (σ, i))\n  change (e.symm (σ, i)).p = 2 * a 0 + 2 * (e (e.symm (σ, i))).2.val +\n      (e (e.symm (σ, i))).1.p ∧\n    (e.symm (σ, i)).q = 2 * a 0 + 2 * (b 0 - a 0 - (e (e.symm (σ, i))).2.val) +\n      (e (e.symm (σ, i))).1.q at he\n  simp only [e.apply_symm_apply] at he\n  rw [he.1, he.2, mul_pow, pow_add, pow_add, pow_add, pow_add]\n  simp only [mul_comm, mul_left_comm, mul_assoc]",
+    "declaration": "Quaternionic.prop_10_13_step",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.Quaternionic",
+    "span": [
+      319,
+      0,
+      338,
+      48,
+      321,
+      8,
+      321,
+      23
+    ],
+    "statement": "/-- Proposition 10.13, general first-pair identity. When a₀ > 0 the\nparameters are 2a₀ = r₂ + 1 and k = b₀ − a₀ = (r₁ − r₂)/2 − 1. -/\ntheorem prop_10_13_step {a b : Fin (n + 1) → ℕ} (hs : Separated a b)\n    (h : a 0 ≤ b 0) (x y : R) :\n    series a b x y =\n      (x * y) ^ (2 * a 0) * nu (b 0 - a 0) x y * series (drop a) (drop b) x y"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Sum the monomials over the product in Proposition~\\ref{prop:qdouble}.\n  The terminal sum over empty lists is one. For $D^*$ use\n  Proposition~\\ref{prop:qdescent} and count all signatures.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/quaternionic.tex#L183",
+  "source": "lean/blueprint/src/chapters/quaternionic.tex#L183",
+  "statement": "[Generating functions, BMSZb 10.13 and 10.14]\n\n  Write $f_{a,b}=\\sum_{\\tau}x^{p_\\tau}y^{q_\\tau}$ for type $C^*$\n  and $\\nu_k=\\sum_{u=0}^k x^{2u}y^{2(k-u)}$.\n  For one unpaired row $f_{a,b}=\\nu_{b_0}$.\n  For a full first pair with $a_0\\le b_0$,\n  \\[\n    f_{a,b}=(xy)^{2a_0}\\nu_{b_0-a_0} f_{a',b'}.\n  \\]\n  Here $2a_0=r_2+1$ and $b_0-a_0=(r_1-r_2)/2-1$ in the paper's\n  one-based row indices. The type $D^*$ count is $f_{a,b}(1,1)$.",
+  "stmt_deps": [
+    "Lean.Quaternionic.tail",
+    "Lean.Quaternionic.prepend",
+    "Lean.Quaternionic.doubleDescent",
+    "Lean.Quaternionic.doubleDescent_signature",
+    "CountingQuaternionicInjective",
+    "Lean.Quaternionic.descentD",
+    "Lean.Quaternionic.descentD_r",
+    "Lean.Quaternionic.drop",
+    "Lean.Quaternionic.Separated.rest",
+    "Lean.Quaternionic.Separated.left",
+    "Lean.Quaternionic.descentC",
+    "Lean.Quaternionic.descentC_r"
+  ],
+  "target": true
+}

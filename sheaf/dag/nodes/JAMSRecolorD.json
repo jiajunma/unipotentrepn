@@ -1,0 +1,76 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438F",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "thm:descent_colors"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:descent_colors@lemma_3_12",
+    "scope": "Declaration PBP.lemma_3_12 in the group thm:descent_colors. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/descent.tex#L181",
+      "lean/CombUnipotent/MYD/DescentTotal.lean#L84"
+    ]
+  },
+  "id": "JAMSRecolorD",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem lemma_3_12 (hg : τ.γ = .D) (hc : τ.correctD) :\n    τ.IsDescent (correctD_recolor hg hc).result := by\n  refine ⟨τ.naive_label,τ.naive_P,τ.naive_Q,?_,?_⟩\n  · intro i j _\n    change (if i = τ.P.shape.colLen 1 - 1 ∧ j = 0 then .r else τ.naive.P.paint i j) = _\n    simp only [nextPaintP,hg,hc,true_and,(τ.naive_D hg i j).1]\n  · intro i j _\n    rw [nextPaintQ,hg]\n    exact (τ.naive_D hg i j).2",
+    "declaration": "PBP.lemma_3_12",
+    "kind": "theorem",
+    "module": "CombUnipotent.MYD.DescentTotal",
+    "span": [
+      84,
+      0,
+      92,
+      30,
+      84,
+      8,
+      84,
+      18
+    ],
+    "statement": "theorem lemma_3_12 (hg : τ.γ = .D) (hc : τ.correctD) :\n    τ.IsDescent (correctD_recolor hg hc).result"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "In $B^+$ the boundary of $Q$ is $r$ or $d$, forcing $c$\n  opposite it. There is no dot to its right to turn into $s$.\n  In $D$ the $r$ in the deleted column excludes any further $r$\n  on that row. The $c$ in the next column becomes the new\n  bottom cell. In each case all cells above it have smaller\n  layer than $c$, since $c$ cannot repeat in a column. The new\n  letter is the highest permitted letter below $c$. This\n  preserves monotonicity and all uniqueness requirements.\n  The tests specify every cell.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/descent.tex#L181",
+  "source": "lean/blueprint/src/chapters/descent.tex#L181",
+  "statement": "[The two changes of color, Lemmas 3.10 and 3.12]\n\n  In each exceptional case the modified cell of the naive descent\n  carries $c$ and the new real letter is absent from that row.\n  The corrected descent exists and is unique.",
+  "stmt_deps": [
+    "Lean.PBP.shiftP",
+    "Lean.PBP.shiftQ",
+    "Lean.PBP.naive",
+    "Lean.PBP.naive_label",
+    "Lean.PBP.naive_P",
+    "Lean.PBP.naive_Q",
+    "Lean.PBP.naive_B",
+    "Lean.PBP.naive_M",
+    "Lean.PBP.naive_C",
+    "Lean.PBP.naive_D",
+    "Lean.PBP.Redistribute.eraseS",
+    "Lean.PBP.Redistribute.eraseS_iff",
+    "Lean.PBP.Redistribute.Source.ext",
+    "Lean.PBP.ext_eraseS",
+    "Lean.PBP.IsNaive",
+    "Lean.PBP.isNaive",
+    "Lean.PBP.IsNaive.unique",
+    "JAMSNaiveUnique",
+    "Lean.PBP.nextShapeP",
+    "Lean.PBP.nextShapeQ",
+    "Lean.PBP.correctB",
+    "Lean.PBP.correctD",
+    "Lean.PBP.nextPaintP",
+    "Lean.PBP.nextPaintQ"
+  ],
+  "target": true
+}
