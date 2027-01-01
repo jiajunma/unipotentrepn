@@ -1,0 +1,69 @@
+{
+  "id": "CharacterIsolatedOrbit",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/limit.md §L4",
+  "statement": "On a chart meeting Σ only on the orbit, the transverse family has expansion (L7) to all orders. If the orbit is in Σ the leading term is (L8) with strictly positive constant, the same on all full-group translates.",
+  "stmt_deps": [
+    "CharacterOrbitCycle"
+  ],
+  "proof_deps": [
+    "CharacterTransverse",
+    "CharacterShrinkingTest",
+    "RealNilpotentSlice",
+    "CharacterLeadingPositive"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 286,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/limit.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/limit.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose $\\Sigma$ in this chart is contained in\n$z=0$. We allow also the empty intersection.\nLet $E_h=h^d D_h$. There are constants $c_\\alpha$\ngiving the expansion\n$$\n E_h(b)\\sim\\sum_\\alpha h^{w\\cdot\\alpha}\\,\n                       c_\\alpha\\,\\partial^\\alpha b(0).\n                                                                  \\tag{L7}\n$$\nUse a cutoff equal to one near zero for each\ntest monomial $z^\\alpha/\\alpha!$. Apply (L6).\nChanging the cutoff on the pullback is a rapid\nerror by T3 since its support is off $z=0$.\nAfter dividing by $h^{w\\cdot\\alpha}$, the change\nof the rescaled value from $h$ to $a h$ is\n$O(h^N)$ for every $N$, uniformly for\n$1/2\\le a\\le1$. Sum this estimate on successive\nhalvings, with a last partial step. The values\nconverge to a constant $c_\\alpha$ with error\n$O(h^\\infty)$. Uniformity in the last step\ngives just one constant independent of the\ninitial scale.",
+      "uses": [
+        "CharacterTransverse",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a remainder vanishing through degree $r-1$\nuse $T b=\\eta\\,(b\\circ\\delta_{1/2})$ with\n$\\eta$ a smaller smooth cutoff, equal to one\non half its support box, taking values in $[0,1]$.\nOn functions supported in this box,\n$T^j b=\\eta\\,(b\\circ\\delta_{2^{-j}})$ for\n$j\\ge1$. Each fixed smooth seminorm of $T^j b$\nis $O(2^{-jr})$. For derivatives of order\nless than $r$ use Taylor's theorem at zero on\nthe differentiated function and use the chain\nfactors. For higher derivatives the chain factors\nalready suffice, since $w_i\\ge1$. Derivatives of\nthe exterior cutoff are bounded. Now\n$$\n                E_{h/2}(b)=E_h(T b)+O(h^N)\n$$\nfor every $N$, with error controlled by a fixed\nseminorm for each $N$. Iterate toward a scale in\na fixed interval $[h_0/2,h_0]$ by doubling the\nargument $h$ on the right. The evaluations there\nare bounded by T3. At the $j$-th step the error\nis at most $C_N(2^{j+1}h)^N 2^{-jr}$ in terms\nof the original small scale $h$. Taking $N>r$\nand summing gives $O(h^r)$, as does the evaluation\nat the final scale. A preliminary fixed cutoff\nchanges the result only by rapid errors. Subtract\nthe Taylor monomials through degree $r-1$ to\nobtain (L7) to every order, uniformly on bounded\nfamilies.",
+      "uses": [
+        "CharacterTransverse",
+        "CharacterShrinkingTest",
+        "RealNilpotentSlice"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If all coefficients vanish, (L5) gives rapid\ndecrease on a neighbourhood. Otherwise use the\nleast nonzero weight in (L7). The corresponding\nlimit in (L5), with the power of $h$ adjusted\naccordingly, is a nonzero positive measure by T6.\nIt is supported on $z=0$. Testing on $s b$ with\n$b(0)=0$ must therefore give zero. The monomial\ntests force that weight to be zero and $c_0>0$.\nBy L2 and L3 this proves\n$$\n          h^d L_h(f)\\ \\longrightarrow\\\n                          c_0\\int_S f\\,d\\beta_S                 \\tag{L8}\n$$\non the chart. The constant is unchanged by the\ngroup action by (T4). In particular an orbit open\nin $\\Sigma$ contributes its own full dimension to\nthe asymptotics there.",
+      "uses": [
+        "CharacterLeadingPositive",
+        "RealNilpotentSlice",
+        "CharacterTransverse",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

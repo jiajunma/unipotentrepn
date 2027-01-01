@@ -487,6 +487,8 @@ The two copies of the bad columns in (8.12) come from M3 and P9–P11.
 
 [T1–T7](wavefront/trace.md) construct the [character of the given action](../../../sheaf/dag/nodes/CharacterWeightedNorm.json). The local product expansion gives [the symbol bound](../../../sheaf/dag/nodes/CharacterParametrix.json), [positivity of each leading limit](../../../sheaf/dag/nodes/CharacterLeadingPositive.json) and [the ordinary wavefront test](../../../sheaf/dag/nodes/CharacterFrequencySupport.json) on the same coefficients.
 
+[L1–L6](wavefront/limit.md) prove [ambient compact finiteness of each orbital measure](../../../sheaf/dag/nodes/RealOrbitTempered.json) and [the single-group character limit](../../../sheaf/dag/nodes/CharacterSingleLimit.json) on Schwartz tests. The isolated-orbit calculation works to all orders on its chart. The global limit retains the largest dimension.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.

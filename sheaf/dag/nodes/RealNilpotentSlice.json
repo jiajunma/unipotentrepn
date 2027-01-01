@@ -1,0 +1,56 @@
+{
+  "id": "RealNilpotentSlice",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/limit.md §L2",
+  "statement": "In the coordinates (L3) positive dilation followed by the triple conjugation scales the tangent determinant by a^d and the normal variables by the indicated weights ≥1. Normalized ambient Jacobian restricts to the orbit density.",
+  "stmt_deps": [
+    "RealKirillovDensity"
+  ],
+  "proof_deps": [
+    "RealNilpotentStrata",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 286,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/limit.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/limit.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At a point $e$ of the orbit $S$ write\n$\\mathfrak c=\\ker\\operatorname{ad}e$,\n$Z=\\ker\\operatorname{ad}F$ and choose an\n$H$-stable real complement $\\mathfrak v$ of\n$\\mathfrak c$. The eigenspaces are real by the\ninteger weights. The map\n$$\n      \\Psi(Y,z)=\\operatorname{Ad}(\\exp Y)(e+z),\n                \\quad Y\\in\\mathfrak v,\\quad z\\in Z              \\tag{L3}\n$$\nis a diffeomorphism on a small box about zero.\nIndeed $[\\mathfrak v,e]\\oplus Z=\\mathfrak g_0$\nby the strings of the triple. There $S$ is just\n$z=0$ after shrinking, by local closedness and\nthe orbit chart. For the zero triple this chart\nis the identity with no $Y$ variables.\n\nLet $P_a=a\\operatorname{Ad}(\\exp(-(\\log a)H/2))$,\n$a>0$. It fixes $e$. In (L3) it acts as\n$$\n (Y,z)\\longmapsto (A_aY,\\delta_a z),\\qquad\n A_a=a^{-\\operatorname{ad}H/2}|_{\\mathfrak v},\n \\qquad (\\delta_a z)_j=a^{w_j}z_j,\\quad w_j=1+l_j/2,             \\tag{L4}\n$$\nwhere $z_j$ is a lowest-weight coordinate of\nweight $-l_j$, $l_j\\ge0$. In particular all\nnormal weights are at least one. The tangent determinant at $e$ is $a^d$\nby (L2). The full determinant is $a^m$ by\nunimodularity and $m=\\dim G$, so\n$\\det\\delta_a=a^{m-d}$.",
+      "uses": [
+        "RealNilpotentStrata",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose Lebesgue coordinates so that in (L3)\nambient volume is $J(Y,z)\\,dY\\,dz$ with\n$J(0,0)=1$ and $dY$ at zero giving $\\beta_S$\non the tangent there. One may first normalize\n$dY$ and then $dz$. The determinant calculation\ngives $J(A_aY,\\delta_a z)=J(Y,z)$ on the\ncommon chart. Moreover\n$J(Y,0)\\,dY=\\Psi(-,0)^*\\beta_S$. To verify this\nlast identity, take any smooth test function on\nthe chart. An orbit derivative has integral zero\nagainst $J(Y,0)\\,dY$ if and only if the orbit\nfield has zero divergence for this density.\nThe ambient fundamental field has zero divergence\nfor $J(Y,z)\\,dY\\,dz$. At $z=0$ its normal component\nvanishes, and its normal derivative has trace\nzero. For this last assertion use the normal\nframe transported by $\\exp Y$. Flowing for time\n$t$ changes frame by an element of the stabilizer\nof $e$. Its adjoint determinant has absolute\nvalue one and so does its determinant on the\ntangent by (L2), hence also on the normal quotient.\nThis proves the vanishing. Thus both orbit\ndensities are invariant under the local flows\nand agree at one point, proving equality.",
+      "uses": [
+        "RealNilpotentStrata",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
