@@ -428,6 +428,8 @@ including the two translates when the quaternionic index is two.
 The proof of this representation identity needs no identification
 of individual standard vectors.
 
+For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective covers](klv/domination.md) to obtain a smooth projective source with crossing boundary. The [cohomology tests](klv/sheaves.md) give [affine vanishing](../../../sheaf/dag/nodes/KLVAffine.json) and [weak Lefschetz](../../../sheaf/dag/nodes/KLVWeakLefschetz.json). [Splitting the layers](../../../sheaf/dag/nodes/KLVLayerSplitting.json) requires the relative power isomorphisms.
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

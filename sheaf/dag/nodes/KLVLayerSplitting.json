@@ -1,0 +1,47 @@
+{
+  "id": "KLVLayerSplitting",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/sheaves.md §T6",
+  "statement": "If a degree-two morphism induces isomorphisms by its powers on opposite layers, the bounded complex splits into the shifted layers and every additive cohomological test has those associated graded terms.",
+  "stmt_deps": [
+    "KLVComplex"
+  ],
+  "proof_deps": [
+    "KLVHeart"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/sheaves.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/sheaves.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $C$ be bounded with an operator $e:C\\to C[2]$ such\nthat $e^j:P_{-j} C\\to P_j C$ is an isomorphism for $j>0$.\nThen $C$ splits into the shifted layers. Here is a direct\nargument valid also for ordinary cohomology sheaves. Let\n$-a,a$ be the extreme degrees with $a>0$ and abbreviate\nthe layers to $P_i$. Form an inclusion of the bottom by\ntruncation and a projection onto the top by truncation.\nThe composite through $e^a$, with shifts, is the given\nisomorphism. Thus the bottom has a retraction defined by\n$e^a$ and the top has a section defined by $e^a$. The\ncomposite from bottom to top without $e^a$ is zero.\nSubtract the bottom component from the section of the top\nto make these two splittings orthogonal as inclusion and\nprojection pairs. An inclusion with retraction splits off\nby its cone triangle, since the connecting morphism is\nzero by the retraction. Remove both ends. On the remainder\nproject $e$ back to the remainder. On layers every power\ntested by the shorter Lefschetz identities passes only\nthrough retained degrees, so the identities persist.\nInduction proves the assertion.\n\nApply any additive cohomological functor to the truncations,\nusing all output degrees. Its filtration by the images\nthrough index $i$ has graded terms the functor on $P_i[-i]$.\nThis follows from the splitting and functorial truncation.",
+      "uses": [
+        "KLVHeart"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

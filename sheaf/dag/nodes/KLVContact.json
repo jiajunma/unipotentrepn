@@ -1,0 +1,48 @@
+{
+  "id": "KLVContact",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/domination.md §G1",
+  "statement": "A finite list of effective divisors on a crossing divisor can be ordered locally by divisibility after finitely many smooth projective modifications along pair intersections. The reduced total boundary still has crossings.",
+  "stmt_deps": [
+    "KLVSpaces"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/domination.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/domination.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Let $B$ be smooth with crossing divisor $E=\\bigcup E_i$. A finite\nlist of effective divisors on these components can be made totally\nordered by divisibility **locally at every point**, after blowups\nof intersections of pairs of components. Use total transforms for\nthe list and reduced total transform for $E$.\n\nFor a pair take the integer differences $d_i$ of its two\ncoefficient lists. At any intersection of components with opposite\nstrict signs, blow up their intersection. In the two charts\n$x_i=x_j z$ and $x_j=x_i w$ the old components no longer meet,\nand on the new component the difference is $d_i+d_j$. The other\ncomponents keep their differences. All components are still smooth\nand the equations still have the stated form. A disconnected\ncenter can be taken all at once.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Give an offending pair the ordered score\n$(\\max(|d_i|,|d_j|),\\min(|d_i|,|d_j|))$. Blow up one of highest\nlexicographic score. If a new offending pair arises, the sign of\nthe new component is that of the larger term and its magnitude\nis strictly smaller than that term. Its partner met the old\nlarger component, since the new intersection lies over that\ncomponent. Thus the new score is lower than the previous maximum,\nalso when the partner is the smaller of the original pair.\nEqual magnitudes produce no new offending pair. No old pair\nbecomes incident for the first time. Hence either the maximum\ndecreases or the number attaining it decreases. This terminates\nand eliminates all incomparability for the chosen difference.\nAlready ordered pairs remain ordered by pullback. Repeat on the\nfinite list. At a point, divisibility of local monomials is\nexactly the coordinatewise comparison just obtained.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

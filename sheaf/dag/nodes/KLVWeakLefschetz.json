@@ -1,0 +1,63 @@
+{
+  "id": "KLVWeakLefschetz",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/sheaves.md §T5",
+  "statement": "General hyperplane restriction shifted by minus one commutes with perverse layers, with weak Lefschetz and the section formula on projective spaces and subvarieties. Smooth pullback shifted by relative dimension preserves middle extensions. For a product projection the stated adjunction detects the constant factors of a semisimple object.",
+  "stmt_deps": [
+    "KLVComplex"
+  ],
+  "proof_deps": [
+    "KLVConstructible",
+    "KLVAffine",
+    "KLVHeart",
+    "KLVDualCochains"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/sheaves.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/sheaves.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "By T2, for a general hyperplane $h$ the functor\n$h^*[-1]$ preserves both bounds on a given finite list of\ncomplexes and their truncations. For the upper test the\ndimension of each nonempty section drops by one. For the\nlower test commute duality with that shifted pullback.\nThis proves commutation with layers, including middle\nextension by the strict tests. More generally a smooth\npullback of relative dimension $e$ shifted by $[e]$\npreserves the bounds and middle extension, by product\ncoordinates. For $P$ in the heart on a projective space\nor projective subvariety, the exact sequence for its\nhyperplane complement and the dual affine test give\n$$\n H^j(Y,P)\\to H^{j+1}(D,h^*P[-1])\n$$\nan isomorphism for $j<-1$ and an injection for $j=-1$.\nThe dual map in complementary degrees is Gysin. Restriction\nfollowed by Gysin is cup product by the section class, since\nboth use the relative oriented class of the same normal\ndisc. Multiple transverse cuts give the corresponding\nproduct. We use first Chern classes with this convention.\nOn local nonvanishing frames the changes of logarithms of\nthe transition functions on triple overlaps, divided by\n$2\\pi i$, compute this class. For a zero divisor the local\nargument winds its vanishing order times around its normal\ndisc. This proves both the section formula and additivity\non tensor products.",
+      "uses": [
+        "KLVConstructible",
+        "KLVAffine",
+        "KLVHeart",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $p:Y\\times\\mathbf P^b\\to Y$ the functor $p^*[b]$ on\nthe heart is fully faithful. Indeed\n$Rp_*p^*A=\\bigoplus_{j=0}^b A[-2j]$ via the hyperplane\npowers. Filter projective space by the linear subspaces\nto obtain one compact cell in each even degree. Transverse\nlinear sections give integral one for the last power,\nso the powers are bases. This proves the formula by T1.\nIn degree zero only $j=0$ contributes to adjunction by\northogonality. Simple objects stay simple by the strict\ntests and connectedness of the fibre. For a heart object\n$Q$ on the product set $LQ=Rp_*Q[-b]$. This is left\nadjoint to $p^*[b]$ by orientation and T2, so preserves\nupper bounds. In particular\n$$\n       \\operatorname{Hom}(Q,p^*A[b])\n                 =\\operatorname{Hom}(P_0 LQ,A)\n$$\nfor $A$ in the heart. If $Q$ is semisimple its sum of\nsimple factors from $Y$ is therefore\n$p^*(P_0 LQ)[b]$. Indeed these factors give the stated\nquotient by the product formula, and applying adjunction\nto the complementary sum gives zero. The dual statement\nholds for the subobject.",
+      "uses": [
+        "KLVConstructible",
+        "KLVAffine",
+        "KLVHeart",
+        "KLVDualCochains"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
