@@ -430,6 +430,8 @@ of individual standard vectors.
 
 For [#758](https://github.com/jiajunma/unipotentrepn/issues/758) use [projective covers](klv/domination.md) to obtain a smooth projective source with crossing boundary. The [cohomology tests](klv/sheaves.md) give [affine vanishing](../../../sheaf/dag/nodes/KLVAffine.json) and [weak Lefschetz](../../../sheaf/dag/nodes/KLVWeakLefschetz.json). [Splitting the layers](../../../sheaf/dag/nodes/KLVLayerSplitting.json) requires the relative power isomorphisms.
 
+[H1–H7](klv/weights.md) prove the [projective signs](../../../sheaf/dag/nodes/KLVProjectiveSigns.json), [compact weight bounds](../../../sheaf/dag/nodes/KLVCompactWeights.json) and [restriction identity](../../../sheaf/dag/nodes/KLVProjectiveImage.json) used on the fibres. They include the support and product maps and [refined intersection](../../../sheaf/dag/nodes/KLVDiagonal.json) over a singular base.
+
 [The left-cell labels](counting/labels.md) prove [C-8.3](../../../sheaf/dag/nodes/CountingProposition83.json)
 and [C-8.4](../../../sheaf/dag/nodes/CountingLemma84.json) for
 [#775](https://github.com/jiajunma/unipotentrepn/issues/775).

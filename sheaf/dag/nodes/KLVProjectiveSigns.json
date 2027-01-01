@@ -1,0 +1,73 @@
+{
+  "id": "KLVProjectiveSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/weights.md §H2",
+  "statement": "On a smooth projective variety the holomorphic degree filtration is strict on the form complex. The pure type decomposition is natural. An ample class gives the Lefschetz isomorphisms, primitive decomposition and positive sign (K1).",
+  "stmt_deps": [
+    "KLVWeights"
+  ],
+  "proof_deps": [
+    "KLVHarmonic",
+    "KLVWeakLefschetz"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/weights.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On a smooth projective $n$-fold choose the metric of a\nprojective embedding. Its real form $\\omega$ is locally\n$(i/2\\pi)\\partial\\bar\\partial\\log\\sum |Z_j|^2$ in a\nholomorphic lift. Positivity on the chart follows by strict\nCauchy–Schwarz transverse to the radial line. The changes\nof local primitives are the argument differentials of the\nline transitions divided by $2\\pi$, so the class is the\nhyperplane class of T5. Write $L$ for wedge by $\\omega$\nand $\\Lambda$ for its metric adjoint. In a unitary frame\nthe two act on each real coordinate plane by adjoining its\narea form and removing it, respectively, killing the single\nletters there. Thus $[\\Lambda,L]$ on $k$-forms is $n-k$.",
+      "uses": [
+        "KLVHarmonic",
+        "KLVWeakLefschetz"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The adjoint identities in these conventions are\n$$\n [\\Lambda,\\partial]=i\\bar\\partial^*,\\qquad\n [\\Lambda,\\bar\\partial]=-i\\partial^*.\n$$\nIndeed at any point choose holomorphic coordinates with\nmetric the identity to first order. After a linear change\nthe first derivatives $\\partial_j g_{k\\bar l}$ are symmetric\nin $j,k$ by closedness of $\\omega$. A quadratic coordinate\nchange with those second derivatives cancels them and their\nconjugates. In real orthonormal pairs $x,y$ the commutator\nof contraction by the area with wedge by $dx+i\\,dy$ is\n$\\iota_y-i\\iota_x$. Multiply by\n$(\\partial_x-i\\partial_y)/2$ and take the conjugate for\nthe second identity. All other planes commute. Hence\n$\\Delta=2\\Delta_\\partial=2\\Delta_{\\bar\\partial}$ by\n$\\partial^2=\\bar\\partial^2=0$ and anticommutation.\nThe mixed anticommutators with the opposite adjoint vanish\nby the same identities. Closedness gives commutation of\n$L$ with both differentials, and the adjoint identities give\n$[\\Delta,L]=[\\Delta,\\Lambda]=0$. Harmonic forms therefore\nsplit into types $(p,q)$ with conjugation interchanging the\nindices. The decomposition respects holomorphic pullbacks\nand products, since projection to harmonic representatives\npreserves type. The type filtration $F^a$ is computed by\nforms of holomorphic degree at least $a$. Every class of\nthat type has such a representative, and a closed form in\nthat filtration has harmonic projection in it. If it is exact\nthere is a primitive in the same filtration. In fact the\nhomotopy for $d$ on closed forms of zero harmonic projection\ncan be taken as $2\\bar\\partial^*G$, with $G$ inverse to\n$\\Delta$ off the kernel and zero there. Its anticommutator\nwith $d$ is the complementary projection by H1 and the\nmixed identities.",
+      "uses": [
+        "KLVHarmonic",
+        "KLVWeakLefschetz"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For primitive harmonic $u$ of degree $k$ with $\\Lambda u=0$\none has\n$$\n \\Lambda L^j u=j(n-k-j+1)L^{j-1}u .\n$$\nThis follows by commuting one letter at a time. By adjointness\nthese strings stop exactly after $n-k$ applications and\nthere are no primitives above the middle. Splitting off\nthe strings, or taking the orthogonal complement of the image\nof $L$ in each degree, proves $L^{n-k}:H^k\\to H^{2n-k}$\nis an isomorphism for $k\\le n$ and identifies the primitive\nspace there with the kernel of $L^{n-k+1}$.",
+      "uses": [
+        "KLVHarmonic",
+        "KLVWeakLefschetz"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The positive form on the primitive part of type $(p,q)$ is\n$$\n (-1)^{k(k-1)/2}i^{p-q}\n       \\int u\\wedge\\overline u\\wedge\\omega^{n-k}.\n \\tag{K1}\n$$\nHere is the exterior calculation. Fix the planes contributing\none letter and its type on each, with $a$ letters of type\n$(1,0)$ and $b$ of type $(0,1)$. The remaining $N=n-a-b$\nplanes contribute a square-free monomial in their area forms\nof degree $r=(k-a-b)/2$. Write its coefficient as $c_S$ on\nan $r$-subset. Primitivity gives\n$\\sum_{S\\supset T}c_S=0$ for $|T|<r$, by applying powers of\n$\\Lambda$. For an $(N-r)$-subset $U$, inclusion and exclusion\non its complement gives\n$\\sum_{S\\subset U} c_S=(-1)^r c_{U^c}$. Thus area complement\non this part is $(-1)^r L^{N-2r}/(N-2r)!$.\nOn single letters star gives $-i$ on $dx+i\\,dy$ and $i$ on\nits conjugate, with the permutation sign\n$(-1)^{(a+b)(a+b-1)/2}$ for all their partners. Combining\nthese signs in $u\\wedge *\\overline u$ gives (K1) divided\nby $(n-k)!$. The result is a squared norm. In particular\nthe primitive pairings are nondegenerate on every subspace\ndefined over the reals and decomposed by types. Taking the\ndirect sum of the primitive pairings over strings with the\ncorresponding degree signs gives a polarization on each\nwhole cohomology group preserved by any transport preserving\ncup product, orientation and the ample class.",
+      "uses": [
+        "KLVHarmonic",
+        "KLVWeakLefschetz"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "KLVDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/weights.md §H4",
+  "statement": "Cohomology of a projective target is the cohomology of the alternating total complex of any indicated diagram of smooth projective terms covering the matching spaces. The construction compares to forms after complexification.",
+  "stmt_deps": [
+    "KLVWeights"
+  ],
+  "proof_deps": [
+    "KLVAlteration",
+    "KLVDualCochains",
+    "KLVHarmonic"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/weights.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/weights.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a projective variety $Y$ choose a smooth projective\nsurjection onto it as in G4. At the next level choose one\nonto the fibre square and continue by taking at stage $a$\none onto the projective space of all compatible boundaries\nof $a$-simplices, with their common value in $Y$. Here\n“projective space of boundaries” means the closed subvariety\nof a product given by the face equalities. Use just the face\nmaps, with no degeneracy maps. The construction allows compatible\nchoices for a map between targets. At each stage of the\nsource pull back the chosen target cover along the map from\nthe space of boundaries and dominate that pullback. Two\nchoices have a common refinement by taking both pullbacks\nbefore dominating. The same rule works on finite diagrams\nordered with all arrows going to earlier terms, using a\nsingle compatible boundary at each stage. For a chain or\na pair of parallel maps out of one object it is enough to\nuse the construction for its individual outgoing arrows,\nletting composites be composites.\n\nWe justify that the total cochains of these spaces, with\nalternating face pullback, compute ordinary cohomology of\n$Y$. First take the diagram of all iterated fibre products\nof a single proper surjection. Push the cochains to the base\nas derived sheaves. By T1 at a stalk this is the augmented\ndiagram of powers of a nonempty compact fibre. Inserting\na fixed point contracts its alternating cohomology rows.\nThis proves descent in this case by the first-quadrant\nspectral sequence.",
+      "uses": [
+        "KLVAlteration",
+        "KLVDualCochains",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are details of the passage to successive covers. Use the\nsite of projective varieties with single proper surjections as\ncovers. They compose and are stable by pullback. Work on a\nsmall skeleton and use rational vector sheaves. Sheafification\nis exact, as the kernel and the lifting of a cokernel section\nare local tests on a common refinement. Concretely take matching\nsections modulo equality on a refinement, then repeat once.\nThe first operation makes equality local, the second gives\ngluing by composing the covers. Free sheaves on representables\nhave Hom into a sheaf given by evaluation. Their augmented\nalternating chain complex for our diagram is exact. A finite\ncycle over a test variety can locally be represented by\nactual simplices and face identities. Cone the finite list\nof their faces to a common new vertex over the augmentation,\nlifting each new boundary in increasing dimension after a\nfurther cover. Give the same lift to repeated faces and take\na common refinement for the finite list. The alternating\nboundary of this cone contracts the cycle. In degree zero\none uses the augmentation, with the same construction.",
+      "uses": [
+        "KLVAlteration",
+        "KLVDualCochains",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, this site has enough injectives. To enlarge a\nsheaf, adjoin extensions of every map from a subobject of\na free representable along its inclusion, by the pushout\nof the sum of all such inclusions. The original sheaf embeds\nbecause that sum is monic. Iterate through a regular cardinal\nlarger than the number of all sections and arrows in those\nfixed generators on the skeleton, taking colimits at limits.\nA map from any of their subobjects into the last union\nfactors through an earlier stage. Indeed there are fewer\nsections and compatibility equations than the cofinality,\nand the filtered union at that cofinality is a sheaf by the\nmatching equalizers. The extension property implies injectivity\nby a maximal partial extension. If its domain is proper,\nadjoin the image of a free generator mapping outside the\ndomain, first extending on the inverse image of the domain.\nThe maps agree on that overlap. At a chain take its union\nand sheafify. This proves the assertion.",
+      "uses": [
+        "KLVAlteration",
+        "KLVDualCochains",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the presheaf complex of topological cochains, for example\nthe functorial stalk resolution of T1 with its natural pullback\non germs. Sheafify on this site and take a bounded-below\ninjective resolution. Each injective term satisfies the\nalternating descent calculation just proved, by exactness\nof Hom into it. The comparison from the original cochains\nto evaluated injectives is an objectwise quasi-isomorphism.\nIndeed its cone already satisfies descent for the iterated\nfibre products of a single cover by the first calculation.\nEvery class in the cone is locally zero since sheafification\nis exact. Induct from the lowest possible degree. When lower\ncohomology vanishes everywhere, the edge map in the single\ncover calculation injects cohomology in this degree into\nthat of the first cover. Taking one killing the given class\nproves its vanishing. This verifies the comparison and hence\ndescent for the indicated projective diagrams.",
+      "uses": [
+        "KLVAlteration",
+        "KLVDualCochains",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In place of the stalk resolution on smooth terms one may\nuse forms by H1. Apply the functorial stalk resolution also\nto the form complexes to get a comparison in both directions,\nby pullback and the two cohomology calculations. Ordinary\ncochains over the rationals extend to the complex cohomology\nhere. On smooth projective manifolds this follows, for\ninstance, from finite covers by sufficiently small convex\nmetric balls, whose nonempty intersections contract by\nunique short geodesics. Such balls exist uniformly by the\ninverse function theorem for the geodesic equation and the\npositive Hessian of squared distance near the diagonal.\nFor all projective targets it now follows by the descent\njust proved in each field. Only finitely many levels affect\na given degree and its differentials.",
+      "uses": [
+        "KLVAlteration",
+        "KLVDualCochains",
+        "KLVHarmonic"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}
