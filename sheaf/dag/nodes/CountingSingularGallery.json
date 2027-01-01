@@ -1,0 +1,97 @@
+{
+  "id": "CountingSingularGallery",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H8",
+  "statement": "At a singular simple complex wall the two markings with fixed physical weight and ordinary type have the same ordinary value. At compact imaginary walls that value vanishes. At nonparity real walls the two markings are conjugate and the ordinary family is fixed.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CountingLeadingDescent",
+    "CountingLineWall",
+    "CountingFlagLabels",
+    "CountingArbitraryExtension",
+    "KLVTransferComposition",
+    "CountingOrdinaryParity",
+    "CasianCompactReplacement"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/klv/compact.md",
+      "lean/blueprint/papers/klv/image.md",
+      "lean/blueprint/papers/klv/families.md",
+      "lean/blueprint/papers/klv/standards.md",
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "Keep the physical $\\lambda$ and $F=\\Gamma_\\nu$\nfixed. Two markings at $\\nu$ differing by a\nsingular simple complex reflection give **equal**\nordinary standard values at $\\nu$. To prove this\ntake the member at the point of the complex line\nas the first marking, and use the same abstract\n$q$ on both. Moving from it to the affine member\nchanges the physical increment $\\xi(q-\\nu)$ by\n$h\\beta$. The flat term $p(-P)$ loses $\\beta|_T$.\nImaginary signs stay fixed. In (H6) the new\nfundamental weight is $s_\\beta\\omega$, so the\nnormalizing character changes by $-(h-1)\\beta$.\nThus the two normalized flat labels agree on the\ncommon Cartan and are matched by H7. The\ndifferentials on the partial Levi center are\nalso equal.",
+      "uses": [
+        "CountingLeadingDescent",
+        "CountingLineWall",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At normalized twist write $I_l^0,I_u^0$ for\nthe ordinary extensions at the point and on\nthe affine line. On the bundle over $S$ the\npullback of the common partial object has\nclass $[I_u^0]-[I_l^0]$ using the corresponding\nfibre objects. Indeed on the line the quotient\nof functions with arbitrary poles at the point\nby regular functions is the point module. In a\ncoordinate $z$ there its generator $z^{-1}$\nis killed by $z$, transforms by the normal\ndeterminant and generates all negative powers by\ndifferentiation. The identification is intrinsic\non the kernel and extends uniquely, hence holds\nwith the stabilizer action. Moreover the partial\nobject equals the de Rham push of the point object,\nwith no shift left over, by composition for the\nsection. Apply normal extension and derived open\npush from $S$. These calculations still hold by\n(K32), since ordinary pullback along the smooth\nprojection commutes with the open push by flat\nchart base change and with normal extension by\nthe normal basis. The full orbit pushes have no\nhigher cohomology by H3. The partial push is also\nbounded coherent, being the projective push of\n$I_l^0$. We have proved\n$$\n             [\\pi^*\\pi_+ I_l^0]=[I_u^0]-[I_l^0].\n$$\nReturn the twist and use (H7). It says $sI_l=I_u$\non families, so their evaluations agree at $\\nu$.",
+      "uses": [
+        "CountingArbitraryExtension",
+        "CountingLineWall",
+        "KLVTransferComposition"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a singular simple compact imaginary letter\nthe normalized ordinary extension itself is pulled\nback by H7, since the entire fibre lies in the\norbit. Ordinary open push commutes with pullback\nby the same equalizer. Hence $s I_\\gamma=-I_\\gamma$\nand $I_\\gamma(\\nu)=0$. At a singular simple real\nletter without parity one has $s I_\\gamma=I_\\gamma$.\nIndeed on the punctured line the normalized system\nis obtained by a power map of the rotation torus\nand the representation of its finite kernel. Its\nde Rham cohomology vanishes, since the cover has\nonly the trivial deck type on cohomology. In\nLaurent monomials the differential is multiplication\nby the exponent in the basis $dz/z$, so only\nexponent zero survives. There is no trivial type\nby H7. Compose pushes as above and apply (H7).",
+      "uses": [
+        "CountingLineWall",
+        "CountingLeadingDescent",
+        "CountingOrdinaryParity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We also need the comparison of the **two markings**\nacross that real letter. Put $m=\\exp(\\pi k/2)$\nin the notation of W2, so $m^2=r_a$. It\nrepresents the reflection, preserves the imaginary\npositives pointwise and fixes $\\lambda$. It fixes\nthe isomorphism class of $F$. In fact $p(P)$ is\npreserved, since the simple real reversal does\nnot change the summands of $p$ and $\\theta$\ncommutes with the reflection. On\n$\\sigma=\\sigma_P$ write $A=\\sigma(r_a)$. The\noperator $1+A$ is invertible by failure of parity.\nIt intertwines $\\sigma(t)$ with\n$\\sigma(mtm^{-1})$. For $a(t)=1$ this is\ncommutation. For $a(t)=-1$ the conjugate is\n$r_a t$ and $A\\sigma(t)A=\\sigma(t)$, giving the\nclaim by expansion. Remove $p(P)$ and use the\nfixed split differential to obtain the assertion\nfor $F$. This shows even conjugacy of the two\nmarked labels at this step. All extensions to\nthe coset are forced by the increments (4.2).",
+      "uses": [
+        "CountingOrdinaryParity",
+        "CasianCompactReplacement",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

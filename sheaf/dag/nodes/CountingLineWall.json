@@ -1,0 +1,104 @@
+{
+  "id": "CountingLineWall",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H6",
+  "statement": "On the regular block a reflection in an ambient simple root singular at ν satisfies (H7). Its negative eigenspace has basis exactly the normalized simple pullbacks, returned to the given twist.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CasianF2",
+    "KLVLowestCompact",
+    "JosephFiniteModules",
+    "CountingOrdinaryInduction",
+    "KLVTransferComposition",
+    "KLVRelativeOperators",
+    "CountingMarkedFamilies",
+    "KLVIntegralContinuation",
+    "CasianLocalization"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/klv/compact.md",
+      "lean/blueprint/papers/klv/image.md",
+      "lean/blueprint/papers/klv/families.md",
+      "lean/blueprint/papers/klv/standards.md",
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "Take a singular simple root $a$ of $P$, put\n$\\beta=-a$ simple in $R$ and use the corresponding\nabstract reflection $s$. In this section $q$ is\nregular dominant and\n$$\n         h=-\\langle\\xi q,\\beta^\\vee\\rangle \\in\\mathbf Z_{>0},\n         \\quad \\tau=1-h,\\quad\n         \\langle\\omega,\\beta^\\vee\\rangle=1\n$$\nwith $\\omega$ the fundamental weight in $R$.\nDenote the projection forgetting the simple\nletter by $\\pi:Y\\to Y_\\beta$. Its fibres are\nprojective lines by the root group charts of\nF2 and the two-cell decomposition of the rank-one\nquotient.",
+      "uses": [
+        "CasianF2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here and below for a **temporary** fundamental\nline one can lift $J$ along a central isogeny.\nFor completeness, for each fundamental module\nof the derived algebra take the pairs of an\ninner automorphism and a determinant-one matrix\nimplementing it in that module. Take the fibre\nproduct over the inner group. This is a closed\nalgebraic group by the intertwining equations.\nThe kernel consists of finite scalar groups by\nsimplicity. The identity component maps onto the\ninner group since the differential is onto by\nthe given traceless Lie actions. It is a finite\ncover. Indeed the implementing matrices in\neach projective group are obtained regularly\nby solving the linear intertwining equations of\nconstant nullity one. Normalize one nonzero\nentry locally and adjoin the roots needed to set\nthe determinants to one. The fundamental modules\nexist by the dominant string construction of\nZ4 applied to the derived roots. The highest\nlines are Borel lines of the required weights.\nPull this cover back along $J$ and use the **full**\npreimage. Its kernel acts by a specified scalar\non each line. In particular changing the twist\nby a line and back recovers the original action.\nStrong equivariant modules with trivial extra\nkernel descend by the same finite local products.",
+      "uses": [
+        "KLVLowestCompact",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $M$ be an object at the regular twist (H5)\nand put\n$$\n       M^0=M\\otimes\\mathcal B_{-\\tau\\omega},\\qquad\n       U M=(\\pi^*\\pi_+M^0)\\otimes\\mathcal B_{\\tau\\omega}.\n                                                               \\tag{H6}\n$$\nHere $\\pi_+$ is the relative de Rham image shifted\nby $[1]$ and $\\pi^*$ the ordinary unshifted\npullback on left modules. The twist of $M^0$\nvanishes on the fibre coroot, so H5 applies.\nThese operations have bounded coherent cohomology\nby the induced resolution of F1\non base charts and the product expression for\npullback. They retain strong equivariance by\n(K50). The central kernel acts trivially after\nthe last twist. Consequently all classes after\nthat twist can be read in the regular pair block.",
+      "uses": [
+        "CountingOrdinaryInduction",
+        "KLVTransferComposition",
+        "KLVRelativeOperators"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Under identification by this regular evaluation,\n$$\n                      s-1=[U].                                  \\tag{H7}\n$$\nIndeed it suffices to test the ordinary basis in\nH4. The line in the return twist has degree $h-1$,\nwith no higher images. The Borel weights of its\nfibre sections on the projective line are\n$\\tau\\omega+i\\beta$, $0\\le i<h$, by the binary\nforms calculation. By projection and (K50) the\nEuler class of $UM$ is obtained by tensoring the\ntwo relative terms $M^0,\\Omega^1_\\pi\\otimes M^0$\nin degrees $-1,0$ with the pullback of that bundle\nof sections. This works on all charts and for\nthe diagonal pair action by H5. The cotangent\nhas weight $\\beta$. Filtering by the Borel lines\nin the two terms leaves just the twists $h\\beta$\nand zero with signs $+,-$, respectively. These\ngive evaluation at the reflected $q$ and at $q$\nby H4, since $h\\beta$ belongs to the root lattice.\nThis proves (H7) without a topological comparison.",
+      "uses": [
+        "CountingMarkedFamilies",
+        "KLVIntegralContinuation",
+        "KLVRelativeOperators"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The negative eigenspace is the coordinate span\nof the simples whose normalization $M^0$ is\npulled back. Here are the details. Pullback from\nthe partial flag is exact and fully faithful\nwith image closed under subobjects and quotients.\nOver a product with an affine fibre chart a\nsubobject of the pullback is determined by its\nconstants. Differentiate a polynomial vector to\nextract its top coefficient and descend by\nsubtraction. The constants are intrinsic as\nhorizontal sections and agree on the overlapping\ncharts, by connectedness of the line and the\nLeibniz rule. The same argument on morphisms\nand equivariance proves the assertions. Any\npartial object occurring in (H6) has finite\nlength since its faithful exact pullback followed\nby the return twist does, by L4 and finite length\nof the regular pairs. The kernel action is the\nprescribed one on all factors. Hence the image\nof $s-1$ is contained in the indicated span.\nConversely a pullback gives twice its negative\nunder $U$ by the de Rham cohomology of the line.\nFor instance its two standard affine charts give\nconstants in degree zero and the class $dz/z$\non their intersection in total degree two, with\nno other classes. Projective transformations act\ntrivially on both, the latter by invariance of\nthe trace residue, or by contraction for the\nconnected group. The shift contributes the\nminus signs. Since $\\operatorname{im}(s-1)$\nis the negative eigenspace, the assertion follows.",
+      "uses": [
+        "CasianLocalization",
+        "CountingMarkedFamilies"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

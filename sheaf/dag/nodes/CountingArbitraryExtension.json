@@ -1,0 +1,104 @@
+{
+  "id": "CountingArbitraryExtension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H3",
+  "statement": "For every scalar and every orbit label of L1 the ordinary direct image of the L5 module has no higher terms and is coherent of finite length in the strong equivariant category.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CasianF1",
+    "CasianF2",
+    "KLVOrbitAffine",
+    "CasianNormalModule",
+    "CasianD4",
+    "CasianP1",
+    "CasianD1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/klv/extensions.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "We will use the following algebraic version of the\nregular flag argument. In\nthis section the group need not be classical and\nthe scalar parameter need not be rational.\n\nUse the algebraic compact group $J$ of F1. Each\norbit inclusion in the flag variety $Y$ is affine.\nIndeed in the diagonal orbit of $(y,\\theta y)$ the\nmap to the first flag has affine-space fibres and\nis a product over each of the translated F2 charts,\nby the root elimination of E1. The orbit therefore\nmaps affinely to the product by the graph argument\nof E1. Pull back by $y\\mapsto(y,\\theta y)$ and take\nthe open and closed components forming the orbit.\nFor this last assertion the orbit of the pair is\npreserved by interchange followed by $\\theta$ in\nboth factors. At a fixed point its invariant tangent\nis the image of $\\mathfrak k$ by averaging. The\nfixed set is smooth there, using the average of\nlocal coordinates with their transforms by the\ntangent involution. Hence the $J$-orbits are open\nin it, and closed since the others are open. They\nare algebraically closed there by constructibility\nand ordinary density in their algebraic closures.",
+      "uses": [
+        "CasianF1",
+        "CasianF2",
+        "KLVOrbitAffine"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On an orbit $O$ use an irreducible type $\\sigma$\nof L1 and the homogeneous module of L5, with the\nnormal determinant as in (18). Use normal extension\noff the boundary, then ordinary open push across\nthe boundary. There are no higher pushes. On each\naffine chart the normal order quotients live on an\naffine part of $O$, and cohomology commutes with\nthe filtered union by the finite open calculation\nD4. The result is quasi-coherent over functions\nand strongly equivariant as in L6. We prove\ncoherence over operators without a monodromy\nrestriction.",
+      "uses": [
+        "CasianNormalModule",
+        "CasianD4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In an opposite chart of dimension $n$ the ring is\nthe Weyl algebra by P1 at the fixed scalar. Over\neach component of the orbit in this chart take\nthe function field $L$ of transcendence degree\n$d$ and put $c=n-d$. A section injects into the\nsum of these generic normal modules. Indeed it has\nbounded normal order on the orbit by quasi-compactness,\nthe top symbol is in a vector bundle there and\na section vanishing on the open domain of ordinary\npush is zero. A component of the generic module\nhas the unique expressions\n$$\n                 \\sum_{b,i}\\partial_z^b(f_{bi}v_i),\n                 \\qquad f_{bi}\\in L,                            \\tag{H4}\n$$\nwith $v_i$ a basis of the kernel of the equations\nand $\\partial_z$ a choice of $c$ constant coordinate\ndirections projecting to a basis of the normal space.\nFor instance choose $d$ restrictions $x$ of the\nremaining coordinates giving a separating\ntranscendence basis, so projection is étale near\nthe generic point. Then the equations are locally\n$z_j-z_j(x)$ in étale coordinates, and D1 or the\nnormal-order symbols give (H4).",
+      "uses": [
+        "CasianP1",
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Multiplication by a coordinate commutes to the\nright in (H4), lowering normal order in the\ncommutator. Constant derivatives commute with\n$\\partial_z$. On a coefficient vector a derivative\nin $x$ is a tangent derivative along the graph\nminus a sum of multiples of $\\partial_z$ with\ncoefficients $\\partial_x z_j$. Tangent derivatives\npreserve the kernel, by the commutator with an\nequation, and act there by field derivations plus\nfixed matrices. In these descriptions lift field\ncoefficients independently of $z$ in the étale\nchart. In particular each letter increases normal\norder by at most one and uses only a fixed finite\nlist of rational coefficients and first derivatives\nin $L$.\n\nTake a field basis over $\\mathbf C(x)$ and express\nthe multiplications and the derivatives of basis\nvectors by matrices over $\\mathbf C(x)$. Fix a\nnonzero polynomial $D$ clearing all denominators\nin this finite list. We need a\ndegree bound with slope **independent** of the\ninitial set. For this enlarge $D$ once as follows.",
+      "uses": [
+        "CasianD1",
+        "CasianP1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Localize the ambient chart on a common dense\nprincipal open of each component where its part\nof $O$ is closed smooth, the chosen projection\nis étale and the kernel basis regular. On that\nopen the ambient sections already lie in the\nmodule (H4) with coefficients regular there.\nIndeed use the global constant normal derivatives\non the chart and remove the top order successively\nby the regular inverse of the normal projection\nand the kernel basis. The coefficient ring of this\nprincipal open on the component is a finitely\ngenerated algebra. Include the multiplication\nmatrices of its finitely many generators in the\nlist defining $D$. All possible initial entries\nnow belong to $\\mathbf C[x,1/D]$ in the field\nbasis, increasing $D$ for the unit vector if\nnecessary. Such opens exist by deleting the\nclosed boundary and the degeneracy loci near\neach generic point.\n\nConsequently at length $k$ one may use denominator\n$D^{Ck+C_0}$ with numerator degree and normal order\nat most $Ck+C_0$, for a fixed $C$ and an initial\n$C_0$. Differentiate $P/D^u$ by the quotient rule,\nincreasing the exponent by one and the degree by\nat most $\\deg D$ before multiplying by the fixed\nmatrices. Enlarging the common exponent with its\ncorresponding numerator cost proves the bounds\ninductively. The number of monomials in $x$ and\nnormal derivatives gives growth of degree at most\n$d+c=n$, with a bound on the degree-$n$ coefficient\nindependent of the initial set.",
+      "uses": [
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, in any nonzero finitely generated\nWeyl module with word filtration $F_k M$ on finite\ngenerators the action gives an injection\n$$\n      F_k A_n\\hookrightarrow\n           \\operatorname{Hom}(F_k M,F_{2k} M).\n$$\nIf an operator killed $F_k M$, a commutator with\none letter would kill $F_{k-1}M$. Successive\ncommutators on a nonzero top monomial give a\nnonzero scalar in at most $k$ steps, impossible.\nThe dimension on the left has degree $2n$.\nThe dimensions on the right use the eventual\npolynomial of a finite graded module over the\npolynomial symbol ring. One obtains this polynomial\nby induction on the variables, taking kernel and\ncokernel of multiplication by the last variable\nand summing first differences. Thus the degree\nof growth of a nonzero module is at least $n$,\nand in degree $n$ the leading coefficient is at\nleast $1/n!$ by finite differences. This holds\nfor induced good filtrations too since two finite\ngood filtrations bound each other up to constant\nshifts, by expressing their finite leading generators.\n\nIn a chain of finitely generated submodules of\nthe sections take induced filtrations from the\nlargest. These are good by graded Noetherianity\nand the leading coefficients add. Each strict\nstep costs at least $1/n!$. The uniform bound\nabove bounds every finite chain. Taking finite\nsets of sections successively therefore terminates\nat the entire module, which is finitely generated\nand of finite length. Finite presentations localize\nby P1. This proves coherence and finite length\non all charts, including $n=0$.",
+      "uses": [
+        "CasianP1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
