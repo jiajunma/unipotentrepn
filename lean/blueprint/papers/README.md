@@ -45,6 +45,8 @@ preorder by reverse inclusion. Under signed transport the
 complementary preimages.
 The [coset coordinates](joseph/coset-basis.md) give the integral
 right action on every copy in the ambient regular model.
+The left and product paths lift between any prescribed copies,
+so the ambient double cell contains all copies of its integral cell.
 The [comparison with projectives](joseph/lefschetz.md)
 and the application to the integral Weyl group in C-3.21 remain open.
 
@@ -55,6 +57,12 @@ membership at the augmentation ideal for the full compact action.
 When the compact image commutes on each member, the
 [character lines](ac/good-pairs.md) classify the sector quotient.
 Identifying the paper ideal and proving unitarity are separate steps.
+
+For a given irreducible unitary action the [weighted compact
+test](lifts/compact-test.md) is a norm when the operator is a
+nonzero contraction. Its translation bound precedes (UF3).
+Integration of the positive pair and the polynomial estimate
+are separate steps.
 
 For A-9.5, [inversion on actual sections](ac/compact-inverse.md)
 gives a faithful compact restriction in the left translation

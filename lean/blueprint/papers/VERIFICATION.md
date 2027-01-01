@@ -2450,6 +2450,42 @@ the hypotheses of the individual declarations.
 | K856B | 4f4c5a5fd8 | 20 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940938, record check 4941374. |
 | K857A | 78457b51e1 | 20 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4941670, record check 4941940. |
 | K857B | 78457b51e1 | 16 | 17 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4941690, record check 4941940. |
+| K858A | 4e5bd77994 | 23 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942065, record check 4942286. |
+| K858B | 4e5bd77994 | 25 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4942077, record check 4942286. |
+
+K858A and K858B cover [the projection test](lifts/compact-test.md)
+and [coset paths](joseph/coset-basis.md) at
+`4e5bd7799462eab7a78943d4a7fb46183b9da5ad` for [#809](https://github.com/jiajunma/unipotentrepn/issues/809)
+and [#865](https://github.com/jiajunma/unipotentrepn/issues/865).
+Job 4941506 passed the root build, strict coverage, the audit of
+164,486 declarations in 17,531 modules, Reader with 66,582 distinct
+names in 756 chapters and the downstream test. Job 4942278
+compared the frozen inputs with the integrated sources. All
+50 targets passed fresh replay with only the permitted axioms.
+The independent replay records type hashes without separate
+statement specifications.
+
+Controllers 4940735 and 4940915 supplied this scope. Job 4941083
+checked all 84 nodes and matched the preceding 36 modules with
+the integrated tree. Job 4942205 matched all 47 original Kimi proof
+bodies and 27 ordinary statements. The role ledger records 50
+proof attempts and 29 statement attempts. Codex supplied 20 key
+statements and three definitions.
+
+After four failures on UFTestHeight, the third delivery from
+4940786 was accepted using SHEAF's reviewed local resolution
+of the old division lemma name to `div_le_div_iff₀`. The local
+notation after the import was the only change. The theorem
+statement and proof body are identical. Isolated check 4940829,
+read-only SHEAF check 4940866 and controller 4940915 agreed.
+The four original attempts remain in the count.
+
+For the compact test the action is already unitary and irreducible
+and the bounded linear operator is a nonzero contraction. This gives
+a norm and a translation bound. Integration in #808 and the polynomial
+estimate in #809 remain open. For Counting the left and product
+paths lift between arbitrary copies. The comparison with coherent
+continuation still needs the geometric basis.
 
 K857A and K857B cover [coset coordinates](joseph/coset-basis.md)
 and [inversion on sections](ac/compact-inverse.md) at
