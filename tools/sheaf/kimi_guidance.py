@@ -53,6 +53,18 @@ HECKE = (
      "map identity, expose both compositions acting on a vector via change. Match "
      "the last argument of the induction principle to the variable being varied."),
 )
+HECKE_NAMES = (
+    ("project-lemmas", "A project lemma in BMSZ.Counting.Hecke that starts with "
+     "cs is applied as lemmaName cs. Use dot notation only for actual declarations "
+     "in the receiver's namespace. In particular write simple_sum cs i F. For "
+     "a reindexing use Equiv.sum_comp with the summand as a function."),
+)
+CANCELLATION = (
+    ("cancellation", "The group element in cs.simple_mul_simple_cancel_left is "
+     "implicit. This overrides any example passing the element after i. Use "
+     "cs.simple_mul_simple_cancel_left i or cs.simple_mul_simple_cancel_left "
+     "(w := x) i. A rewrite can infer the element from the nested product."),
+)
 COLUMNS = (
     ("coefficients", "In this Lean version Finsupp.single_apply tests the evaluation "
      "index first. Check the orientation of the requested equality. Prefer a "
@@ -83,8 +95,14 @@ def guided(request, sensitive):
             rules = PAIR + rules
         elif module.startswith("CombUnipotent.CountingProof.HOne"):
             rules = HECKE + rules
-            if module.startswith("CombUnipotent.CountingProof.HOneV"):
+            if module.startswith(("CombUnipotent.CountingProof.HOneV",
+                                  "CombUnipotent.CountingProof.HOneD")):
                 rules = COLUMNS + rules
+            if module.startswith(("CombUnipotent.CountingProof.HOneD",
+                                  "CombUnipotent.CountingProof.HOneW")):
+                rules = HECKE_NAMES + rules
+            if "simple_mul_simple_cancel_left i " in text:
+                rules = CANCELLATION + rules
     limit = LIMIT - (4608 if request.get("previous_attempt") else 0)
     extra = ""
     labels = []

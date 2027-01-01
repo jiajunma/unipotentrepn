@@ -73,6 +73,33 @@ class GuidanceTests(unittest.TestCase):
                     request(module="CombUnipotent.AC.SeedTotalSurj")):
             self.assertNotIn("coefficients", guided(req, self.filter)["guidance"])
 
+    def test_coxeter_cancellation_has_an_implicit_group_element(self):
+        module = "CombUnipotent.CountingProof.HOneVDescent"
+        hint = "cs.simple_mul_simple_cancel_left i x"
+        req = request(module=module, prompt=hint)
+        got = guided(req, self.filter)
+        self.assertEqual(got["guidance"][0], "cancellation")
+        self.assertIn("(w := x) i", got["prompt"])
+        self.assertTrue(got["prompt"].endswith(hint))
+        self.assertEqual(got["goal"], req["goal"])
+        for other in (request(module=module), request(prompt=hint),
+                      request(module=module, role="statement", prompt=hint)):
+            self.assertNotIn("cancellation", guided(other, self.filter)["guidance"])
+        dual = guided(request(module="CombUnipotent.CountingProof.HOneDSign"), self.filter)
+        self.assertIn("coefficients", dual["guidance"])
+
+    def test_use_project_lemmas_with_explicit_coxeter_argument(self):
+        module = "CombUnipotent.CountingProof.HOneDOff"
+        req = request(module=module, prompt="cs.simple_mul_simple_cancel_left (w := x) i")
+        got = guided(req, self.filter)
+        self.assertEqual(got["guidance"][0], "project-lemmas")
+        self.assertIn("simple_sum cs i F", got["prompt"])
+        self.assertNotIn("cancellation", got["guidance"])
+        self.assertEqual(got["goal"], req["goal"])
+        for other in (request(module=module, role="statement"), request(),
+                      request(module="CombUnipotent.CountingProof.HOneVInvEntry")):
+            self.assertNotIn("project-lemmas", guided(other, self.filter)["guidance"])
+
     def test_bytes_and_room_for_retry(self):
         for size in (200, 4800, 6319, 6550, 7100, 7999, 8192):
             req = request(prompt="ℂ" * size)
