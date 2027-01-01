@@ -238,6 +238,10 @@ $\tau$ also applies to the full pair criterion of
 
 ## L9. The first matrix block on a double cell
 
+The [coset matrix calculation](coset-basis.md) identifies the
+regular cell spans and the [ambient right characters](coset-types.md)
+determine which types occur on all copies.
+
 The [regular support computation](support.md) identifies the unique
 double cell carrying a fixed simple right type and calculates its
 multiplicity. The first-degree comparison below also needs the

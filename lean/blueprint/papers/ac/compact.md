@@ -50,6 +50,10 @@ In type $M$ perform the product action on the pullback along (7.11). The common 
 
 ## C3. Compact-finite normalized sections
 
+[Inversion on sections](compact-inverse.md) gives the change of conventions,
+the exact compact overlap law and the comparison of orbit spans for the
+given normalized realization.
+
 Write $D(p)$ for the positive square root of the absolute determinant of $\operatorname{Ad}(p)$ on the real nilradical. We use right translations on functions satisfying $f(pg)=D(p)\sigma(p)f(g)$, where $\sigma$ is the given extension, trivial on the radical. Equivalently $F(g)=f(g^{-1})$ has left translations and
 $$
  F(gp)=D(p)^{-1}\sigma(p)^{-1}F(g).

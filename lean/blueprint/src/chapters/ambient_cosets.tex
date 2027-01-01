@@ -1,0 +1,90 @@
+\chapter{Coset coordinates for the regular action}
+\label{chap:ambient_cosets}
+
+Let $\varphi:H\to G$ be a homomorphism of groups. For the basis calculations take a
+finite set $C$, a finite group $H$ and coordinates $e:C\times H\to G$ which are
+bijective. When using the action we require $e(c,x)=e(c,1)\varphi(x)$.
+
+\begin{definition}[Coordinates and the restricted action]
+  \label{def:ambient_cosets}
+  \lean{BMSZ.Counting.Hecke.cosetMap, BMSZ.Counting.Hecke.ambientAction, BMSZ.Counting.Hecke.cosetSlice}
+  \lean{BMSZ.Counting.Hecke.cosetCoordinates, BMSZ.Counting.Hecke.cosetBasis}
+  \leanok
+  Use the map $(c,x)\mapsto r_c\varphi(x)$ with $r_c$ chosen in the left coset $c$
+  of the image. Restrict the right regular action along $\varphi$. For arbitrary
+  coordinates put $v_c(x)=v(e(c,x))$. For a basis $d$ of complex functions on $H$
+  take the basis $D$ of functions on $G$ whose coordinate map expands each slice in
+  $d$.
+\end{definition}
+
+\begin{theorem}[Existence of coset coordinates]
+  \label{thm:ambient_choice}
+  \lean{BMSZ.Counting.Hecke.cosetMap_class, BMSZ.Counting.Hecke.cosetMap_remainder, BMSZ.Counting.Hecke.cosetMap_injective}
+  \lean{BMSZ.Counting.Hecke.cosetMap_surjective, BMSZ.Counting.Hecke.cosetMap_bijective, BMSZ.Counting.Hecke.cosetMap_representative}
+  \lean{BMSZ.Counting.Hecke.cosetMap_coordinates}
+  \leanok
+  \uses{def:ambient_cosets}
+  The map from the left cosets times $H$ is surjective, and it is bijective if
+  $\varphi$ is injective. In this case it gives coordinates satisfying the required
+  product identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The class of the image recovers $c$ since $\varphi(x)$ lies in the subgroup.
+  Equality of two images with this fixed class gives equality in $H$ by left
+  cancellation and injectivity. For any $g$, choose $c$ its class. Then $r_c^{-1}g$
+  belongs to the image subgroup, so a preimage gives the remaining coordinate. At
+  the identity the value is $r_c$.
+\end{proof}
+
+\begin{lemma}[The right action on each slice]
+  \label{lem:ambient_slice}
+  \lean{BMSZ.Counting.Hecke.ambientAction_apply, BMSZ.Counting.Hecke.coset_integral_apply, BMSZ.Counting.Hecke.coset_product}
+  \lean{BMSZ.Counting.Hecke.cosetSlice_right}
+  \leanok
+  \uses{def:ambient_cosets}
+  For the restricted product action $R$ one has $(R(g,h)v)(x)=v(g^{-1}x\varphi(h))$.
+  Its right factor acts on each slice by $R_H(1,h)$, where $R_H$ is the integral
+  regular action.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the regular operator at the given argument in each group. The coset
+  identity and multiplicativity give $e(c,x)\varphi(h)=e(c,xh)$. Substitute in the
+  evaluation with $g=1$.
+\end{proof}
+
+\begin{lemma}[Reading a single coordinate]
+  \label{lem:ambient_coordinates}
+  \lean{BMSZ.Counting.Hecke.cosetSlice_ext, BMSZ.Counting.Hecke.cosetSlice_surjective, BMSZ.Counting.Hecke.cosetCoordinates_apply}
+  \lean{BMSZ.Counting.Hecke.cosetBasis_repr}
+  \leanok
+  \uses{def:ambient_cosets}
+  All slices can be independently prescribed and determine a unique function. Its
+  coordinate in $D$ at $(c,j)$ is the coordinate of $v_c$ in $d$ at $j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate a prescribed family on the two coordinates of $e^{-1}$ to obtain the
+  function. Surjectivity of $e$ gives uniqueness. The composite linear equivalence
+  first reindexes by $e$, then curries, expands each function in $d$ and uncurries.
+  The basis constructed from this equivalence has precisely these coordinates.
+\end{proof}
+
+\begin{theorem}[All right blocks in the ambient basis]
+  \label{thm:ambient_blocks}
+  \lean{BMSZ.Counting.Hecke.cosetBasis_same, BMSZ.Counting.Hecke.cosetBasis_other, BMSZ.Counting.Hecke.ambient_right_diagonal}
+  \lean{BMSZ.Counting.Hecke.ambient_right_off_diagonal}
+  \leanok
+  \uses{lem:ambient_coordinates,lem:ambient_slice}
+  The $a$-slice of $D_{c,i}$ is $d_i$ if $a=c$ and zero otherwise. The matrix of
+  $R(1,h)$ has the matrix of $R_H(1,h)$ on every diagonal block and zero in every
+  other block.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Compare the coordinates at every $j$ of the indicated slice. The ambient basis
+  gives the Kronecker entry for $(c,i)$ and $(a,j)$. It is zero in a different copy
+  and is the corresponding integral basis entry in the same copy. Apply the right
+  action slice formula and read the output coordinate.
+\end{proof}

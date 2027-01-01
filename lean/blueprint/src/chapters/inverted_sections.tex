@@ -1,0 +1,85 @@
+\chapter{Inversion on actual normalized sections}
+\label{chap:inverted_sections}
+
+Use the given section model for $G=QK$ with Levi action $X$, target $Y$ and modulus
+$\delta$. Write $D(q)=\sqrt{\delta(q)}$ and $\lambda(q)$ for the chosen Levi
+representative. The section functions satisfy $s_y(qg)=D(q)X(\lambda(q))s_y(g)$ and
+$s_{Y(g)y}(a)=s_y(ag)$. No multiplicativity of the representatives is needed.
+
+\begin{definition}[Restriction with inverse argument]
+  \label{def:secinv_inverse}
+  \lean{BMSZ.Theory.LeviExtension.invertedSection, BMSZ.Theory.LeviExtension.invertedCompact}
+  \leanok
+  Set $F_y(a)=s_y(a^{-1})$. Let $r$ be the linear map sending $y$ to the restriction
+  of $F_y$ to $K$.
+\end{definition}
+
+\begin{lemma}[The normalization at the inverse]
+  \label{lem:secinv_modulus}
+  \lean{BMSZ.Theory.LeviExtension.modulus_inverse_product, BMSZ.Theory.LeviExtension.modulus_inverse_value}
+  \leanok
+  The two positive square roots satisfy $D(q)D(q^{-1})=1$ and $D(q^{-1})=D(q)^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The product is $D(qq^{-1})$ by multiplicativity of the square roots. The modulus
+  at the identity and its positive square root both equal one. Uniqueness of the
+  inverse gives the second formula.
+\end{proof}
+
+\begin{theorem}[The normalized action in the left convention]
+  \label{thm:secinv_action}
+  \lean{BMSZ.Theory.LeviExtension.invertedSection_inv, BMSZ.Theory.LeviExtension.invertedSection_translate, BMSZ.Theory.LeviExtension.invertedSection_right}
+  \lean{BMSZ.Theory.LeviExtension.invertedSection_normalized, BMSZ.Theory.LeviExtension.invertedSection_cancel}
+  \leanok
+  \uses{def:secinv_inverse,lem:secinv_modulus}
+  One has $F_y(a^{-1})=s_y(a)$, $F_{Y(g)y}(a)=F_y(g^{-1}a)$ and
+  $F_y(aq)=D(q)^{-1}X(\lambda(q^{-1}))F_y(a)$. On every such value the operator
+  $X(\lambda(q))X(\lambda(q^{-1}))$ is the identity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply inversion twice for the first claim. Apply translation at $a^{-1}$ and use
+  $(g^{-1}a)^{-1}=a^{-1}g$. Covariance at $q^{-1}$ gives the third formula after
+  replacing the square root by its reciprocal. Compute $s_y(qq^{-1}a^{-1})$ by
+  covariance twice. Linearity allows both scalar factors to be taken outside the
+  operators, where their product is one. Cancellation in the group gives the
+  asserted operator identity.
+\end{proof}
+
+\begin{theorem}[Recovering the section from the compact values]
+  \label{thm:secinv_restriction}
+  \lean{BMSZ.Theory.LeviExtension.invertedCompact_apply, BMSZ.Theory.LeviExtension.invertedCompact_recover, BMSZ.Theory.LeviExtension.invertedCompact_extension}
+  \lean{BMSZ.Theory.LeviExtension.invertedCompact_kernel, BMSZ.Theory.LeviExtension.invertedCompact_injective}
+  \leanok
+  \uses{thm:secinv_action}
+  One has $r(y)(k)=F_y(k)$ and $s_y(k)=r(y)(k^{-1})$. Writing $a=q(a)\kappa(a)$ in
+  the given decomposition recovers the full section as
+  $s_y(a)=D(q(a))X(\lambda(q(a)))r(y)(\kappa(a)^{-1})$. In particular $r$ is
+  injective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Evaluate the definition and use double inversion. Substitute the recovered compact
+  value into the section decomposition. A zero restriction forces all compact values
+  to vanish, and hence $y=0$ by separation. Apply this to a difference of two
+  vectors.
+\end{proof}
+
+\begin{theorem}[The overlap and the full compact orbit span]
+  \label{thm:secinv_span}
+  \lean{BMSZ.Theory.LeviExtension.invertedCompact_translate, BMSZ.Theory.LeviExtension.invertedCompact_overlap, BMSZ.Theory.LeviExtension.invertedCompact_span}
+  \leanok
+  \uses{thm:secinv_action,thm:secinv_restriction}
+  For $q\in Q$ and $k\in K$ with equal images and $\delta(q)=1$, one has
+  $r(y)(lk)=X(\lambda(q^{-1}))r(y)(l)$. The image of the compact orbit span of $y$
+  under $r$ is the span of all $l\mapsto r(y)(k^{-1}l)$ for $k\in K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply normalized covariance to $lq$ and simplify the scalar. For the orbit use the
+  translation formula for each $k$ and all $l$ to identify the image of each
+  generator. A linear map takes a span to the span of its image. This uses the whole
+  compact group. The differentiated action and the associated cycle calculation are
+  further comparisons.
+\end{proof}
