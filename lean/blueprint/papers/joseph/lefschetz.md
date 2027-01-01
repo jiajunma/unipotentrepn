@@ -425,6 +425,12 @@ regular induction. The [two regular bases](double-cells.md) then give
 order reversal directly on the complex double cells. Their comparison
 with the projective basis uses the preceding geometric steps.
 
+The [component quotient](cell-quotient.md) computes the character on
+the right factor. The [constituent calculation](constituents.md)
+proves sign reversal for the relation witnessed by nonzero
+intertwiner dimensions on reachable components. It still requires
+the comparison with the integral Weyl data at the application.
+
 Let $\epsilon$ be the linear automorphism of the Hecke
 algebra with $\epsilon(H_s)=-H_s^{-1}$. It sends
 $H_z$ to $(-1)^{\ell z}\overline{H_z}$, as follows

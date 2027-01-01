@@ -10,6 +10,11 @@ Here is the order of proof. At a seed use the line itself. At the first new row 
 
 ## PG2. The two base tests on arbitrary pairs
 
+The [augmentation calculation](augmentation.md) gives the ideal and
+membership criteria on arbitrary pairs. It gives the scalar character
+when the full compact image commutes. Identifying the paper ideal for
+each group and checking the character parameters are separate steps.
+
 For the zero-dimensional space, [the seed classification](seed.md) proves exhaustion directly from rationality on the full cover and identifies the quotient in each sector. The argument below also concerns the zero orbit on a larger space.
 
 Let an arbitrary simple pair be killed by the specified greatest stable ideal. [SR4](single-reduction.md#sr4-central-action-quotient-and-support) gives its bound and [N2](detection.md#n2-detecting-any-nonzero-bounded-module) forces a nonzero coefficient. Thus the empty signed fibre excludes a simple. For the zero orbit the H2 columns give the empty parameters, the allowed single rows of $B,C,C^*$ and $(x,1)$ in $D,D^*$ subject to the dual partition rules. In each case the half-neutral parameter is $\rho$ up to invariant evaluation. The augmentation ideal is stable, contains the central kernel and has scalar quotient, so equals the required ideal by Z1.

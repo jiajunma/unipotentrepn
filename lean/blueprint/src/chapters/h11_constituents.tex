@@ -1,0 +1,127 @@
+\chapter{Sign twist and right constituents}
+\label{chap:h11_constituents}
+
+First consider an arbitrary finite group acting on a finite-dimensional complex
+vector space. The inverse character identity will be used on the cell quotients of a
+finite Coxeter system.
+
+\begin{definition}[An invariant Gram matrix]
+  \label{def:h11f_gram}
+  \lean{BMSZ.Counting.Hecke.actionMatrices, BMSZ.Counting.Hecke.finiteGram}
+  \leanok
+  Write $M(g)$ for the matrix of the action in a finite basis. Define $P=\sum_g
+  M(g)^*M(g)$ with conjugate transpose $*$.
+\end{definition}
+
+\begin{lemma}[Invertibility and invariance]
+  \label{lem:h11f_invariant}
+  \lean{BMSZ.Counting.Hecke.finiteGram_term, BMSZ.Counting.Hecke.group_matrix_unit, BMSZ.Counting.Hecke.actionMatrices_apply}
+  \lean{BMSZ.Counting.Hecke.finiteGram_invariant, BMSZ.Counting.Hecke.matrix_term_positive, BMSZ.Counting.Hecke.finiteGram_adjoint}
+  \lean{BMSZ.Counting.Hecke.finiteGram_positive, BMSZ.Counting.Hecke.finiteGram_unit}
+  \leanok
+  \uses{def:h11f_gram}
+  The matrix $P$ is positive definite and invertible. It satisfies $M(h)^*P M(h)=P$
+  and $M(h)^*P=P M(h^{-1})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each matrix has two-sided inverse $M(g^{-1})$. Its action on a nonzero column is
+  nonzero, so its Gram matrix is positive definite. Sum over the nonempty group and
+  use invertibility of a positive definite matrix. This also applies in dimension
+  zero. Multiplication on both sides reindexes the sum by $g\mapsto gh$. Multiply by
+  the inverse on the right for the second identity.
+\end{proof}
+
+\begin{theorem}[Inverse character of a finite group]
+  \label{thm:h11f_inverse}
+  \lean{BMSZ.Counting.Hecke.trace_unit_intertwine, BMSZ.Counting.Hecke.actionMatrices_trace, BMSZ.Counting.Hecke.matrix_inverse_trace}
+  \lean{BMSZ.Counting.Hecke.finite_character_inverse}
+  \leanok
+  \uses{lem:h11f_invariant}
+  The character at $h^{-1}$ equals the complex conjugate of the character at $h$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The adjoint identity and the invertibility of $P$ give similarity of $M(h)^*$ and
+  $M(h^{-1})$. Taking traces preserves similarity, conjugate transpose conjugates
+  the trace, and the matrix trace equals the operator trace.
+\end{proof}
+
+\begin{theorem}[Real characters of the signed dual cells]
+  \label{thm:h11f_character}
+  \lean{BMSZ.Counting.Hecke.star_complexColumn, BMSZ.Counting.Hecke.star_complexDual, BMSZ.Counting.Hecke.star_paired_term}
+  \lean{BMSZ.Counting.Hecke.star_simple_entry, BMSZ.Counting.Hecke.star_right_diagonal, BMSZ.Counting.Hecke.star_right_character}
+  \lean{BMSZ.Counting.Hecke.simple_character_inverse, BMSZ.Counting.Hecke.longest_cell_character}
+  \leanok
+  \uses{thm:h11q_character,thm:h11f_inverse}
+  Write $V_i$ for the right component of the $c$ basis through $i$. Its character is
+  real and $\chi_{V_{bi}}(g)=e(g)\chi_{V_i}(g)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each coordinate pairing for a translated basis vector is a sum of products of
+  integers mapped to the complex numbers. Conjugation fixes every term, including
+  the zeros outside a cell. Sum to obtain reality. The inverse character identity
+  now eliminates the inverse in the translated right character.
+\end{proof}
+
+\begin{lemma}[The sign homomorphism]
+  \label{lem:h11f_sign}
+  \lean{BMSZ.Counting.Hecke.sign_hom_exists}
+  \leanok
+  The length signs of a Coxeter group define a complex multiplicative character.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The identity has length zero. Length is additive modulo two, which gives
+  preservation of multiplication.
+\end{proof}
+
+\begin{definition}[Multiplicities and the relation on tests]
+  \label{def:h11f_mult}
+  \lean{BMSZ.Counting.Hecke.lengthCharacter, BMSZ.Counting.Hecke.cellMultiplicity, BMSZ.Counting.Hecke.ConstituentOrder}
+  \leanok
+  \uses{lem:h11f_sign}
+  Use this homomorphism for the sign twist. For a test $X$ set $m_i(X)=\dim_{\mathbf
+  C}\operatorname{Hom}_W(X,V_i)$. The constituent relation $X\preceq Y$ asks for
+  indices $i,j$ with both $m_i(X)$ and $m_j(Y)$ nonzero such that $i$ reaches $j$ in
+  the two-sided relation.
+\end{definition}
+
+\begin{theorem}[Intertwiner dimensions under sign]
+  \label{thm:h11f_mult}
+  \lean{BMSZ.Counting.Hecke.lengthCharacter_apply, BMSZ.Counting.Hecke.twist_scalar_cancel, BMSZ.Counting.Hecke.cellMultiplicity_resolution}
+  \lean{BMSZ.Counting.Hecke.cellMultiplicity_mean, BMSZ.Counting.Hecke.lengthCharacter_square, BMSZ.Counting.Hecke.cellMultiplicity_iso}
+  \lean{BMSZ.Counting.Hecke.translated_character_twist, BMSZ.Counting.Hecke.translated_intertwiner_term, BMSZ.Counting.Hecke.longest_cell_multiplicity}
+  \lean{BMSZ.Counting.Hecke.sign_cell_multiplicity, BMSZ.Counting.Hecke.resolution_sign_multiplicity}
+  \leanok
+  \uses{def:h11f_mult,thm:h11f_character}
+  For any finite-dimensional complex test $X$, $m_{bi}(e\otimes X)=m_i(X)$ and
+  $m_i(e\otimes X)=m_{bi}(X)$. In a resolution this gives equality of the
+  corresponding multiplicities for any label whose action is isomorphic to the
+  twist.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The complex cast of $m_i(X)$ is the group mean of $\chi_{V_i}(g)\chi_X(g^{-1})$.
+  In the translated, twisted mean the extra factors are $e(g)$ and $e(g^{-1})$ and
+  their product is one. Use injectivity of the natural number cast and apply the
+  first equality at $bi$ for the second. Resolution multiplicity is the same
+  dimension. Isomorphism of the tests preserves the character mean.
+\end{proof}
+
+\begin{theorem}[Both directions of the constituent relation]
+  \label{thm:h11f_order}
+  \lean{BMSZ.Counting.Hecke.sign_constituent_order}
+  \leanok
+  \uses{thm:h11f_mult}
+  For the signed dual regular basis and finite-dimensional tests, $X\preceq Y$ if
+  and only if $e\otimes Y\preceq e\otimes X$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Given witnesses $i,j$, take $bj,bi$. The multiplicity formula carries both nonzero
+  occurrences across and longest translation reverses the path. Starting with
+  witnesses $k,l$ for the twisted relation, take $bl,bk$ and apply the second
+  multiplicity formula. Neither direction requires a unique cell for a test.
+\end{proof}

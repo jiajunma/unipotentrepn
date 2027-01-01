@@ -1,0 +1,160 @@
+\chapter{The double cell quotient and the right character}
+\label{chap:h11_component}
+
+Let $\rho$ be a complex representation with a basis $d$ indexed by a finite set $I$.
+Write $a(g,i,j)$ for the coefficient at $j$ of $\rho(g)d_i$. The directed edges
+record the nonzero entries for some group element. Fix an index $o$.
+
+\begin{definition}[Coordinates on a component]
+  \label{def:h11q_component}
+  \lean{BMSZ.Counting.Hecke.basedEntry, BMSZ.Counting.Hecke.Component, BMSZ.Counting.Hecke.componentIncl}
+  \lean{BMSZ.Counting.Hecke.componentOperator}
+  \leanok
+  Let $P$ consist of vertices reachable from $o$ and let $D$ be those vertices of
+  $P$ from which $o$ is reachable. Include $D$ into $I$. On $\mathbf C^D$ let $A(g)$
+  send the coordinate vector at $i$ to the function $j\mapsto a(g,i,j)$.
+\end{definition}
+
+\begin{lemma}[Expanding the matrix coefficients]
+  \label{lem:h11q_expand}
+  \lean{BMSZ.Counting.Hecke.basedEntry_one, BMSZ.Counting.Hecke.basedEntry_apply, BMSZ.Counting.Hecke.basedEntry_mul}
+  \lean{BMSZ.Counting.Hecke.componentOperator_basis, BMSZ.Counting.Hecke.componentOperator_entry, BMSZ.Counting.Hecke.componentOperator_apply}
+  \lean{BMSZ.Counting.Hecke.componentOperator_one}
+  \leanok
+  \uses{def:h11q_component}
+  The entries of the identity are Kronecker deltas. The coefficient at $k$ of
+  $\rho(g)\rho(h)d_j$ is $\sum_i a(h,j,i)a(g,i,k)$. The compressed operators have
+  the analogous coordinate expansion, and $A(1)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the intermediate vector in the given basis. Apply the linear action and
+  then the coordinate functional term by term. In the compressed space use the
+  coordinate basis, where a vector has its function values as coefficients. For the
+  identity, inclusion of $D$ is injective.
+\end{proof}
+
+\begin{theorem}[No path can return after leaving the component]
+  \label{thm:h11q_product}
+  \lean{BMSZ.Counting.Hecke.component_intermediate, BMSZ.Counting.Hecke.component_outside, BMSZ.Counting.Hecke.component_sum}
+  \lean{BMSZ.Counting.Hecke.component_product, BMSZ.Counting.Hecke.componentOperator_mul, BMSZ.Counting.Hecke.component_action_exists}
+  \leanok
+  \uses{lem:h11q_expand}
+  For $j,k\in D$ the coefficient of $A(g)A(h)$ from $j$ to $k$ equals $a(gh,j,k)$.
+  Thus these operators form a representation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $a(h,j,i)a(g,i,k)$ is nonzero, append the edge to $i$ to a path from $o$ to
+  $j$. Prepend the edge from $i$ to $k$ to a path from $k$ to $o$. Thus $i\in D$.
+  Extend the sum over $D$ to all indices by zero. The expansion formula gives the
+  group law on all basis vectors, and the identity law has already been checked.
+\end{proof}
+
+\begin{definition}[The component representation]
+  \label{def:h11q_rep}
+  \lean{BMSZ.Counting.Hecke.componentAction, BMSZ.Counting.Hecke.componentDiagonal}
+  \leanok
+  \uses{thm:h11q_product}
+  Take the representation just obtained on $\mathbf C^D$ and extend each diagonal
+  entry by zero on $I\setminus D$.
+\end{definition}
+
+\begin{theorem}[A quotient of the principal span]
+  \label{thm:h11q_quotient}
+  \lean{BMSZ.Counting.Hecke.identity_generates, BMSZ.Counting.Hecke.component_self, BMSZ.Counting.Hecke.componentIncl_apply}
+  \lean{BMSZ.Counting.Hecke.componentIncl_range, BMSZ.Counting.Hecke.componentAction_eq, BMSZ.Counting.Hecke.component_project}
+  \lean{BMSZ.Counting.Hecke.componentAction_entry, BMSZ.Counting.Hecke.component_project_zero, BMSZ.Counting.Hecke.component_slice}
+  \lean{BMSZ.Counting.Hecke.component_project_kernel, BMSZ.Counting.Hecke.component_quotient}
+  \leanok
+  \uses{def:h11q_rep}
+  The inclusion of $D$ gives a slice with origin $o$. On the principal span on $P$
+  its coordinate projection has kernel the span on $P\setminus D$. For a finite
+  group the slice quotient is surjective.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The empty path puts $o$ in $D$. The inclusion has range $D$ and the component
+  entries agree with the ambient entries. These data give the slice for the identity
+  generating map. Extraction is restriction of coordinates. A vector supported on
+  $P$ has all the selected coordinates zero exactly when its support is contained in
+  $P\setminus D$. The identity map generates the entire group, so the slice quotient
+  theorem gives surjectivity.
+\end{proof}
+
+\begin{lemma}[Trace on the component]
+  \label{lem:h11q_trace}
+  \lean{BMSZ.Counting.Hecke.componentDiagonal_inside, BMSZ.Counting.Hecke.componentDiagonal_outside, BMSZ.Counting.Hecke.componentAction_trace}
+  \lean{BMSZ.Counting.Hecke.componentAction_character}
+  \leanok
+  \uses{def:h11q_rep}
+  The character of the component is the sum of $a(g,i,i)$ over $i\in D$,
+  equivalently the sum of the extended entries over $I$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the trace in the coordinate basis. Its diagonal entries are the corresponding
+  ambient coefficients. Extending the sum by zero gives the second formula, also for
+  a singleton.
+\end{proof}
+
+\begin{definition}[Right action on the double cell]
+  \label{def:h11q_right}
+  \lean{BMSZ.Counting.Hecke.rightCell, BMSZ.Counting.Hecke.rightDiagonal}
+  \leanok
+  \uses{def:h11q_rep}
+  For a basis of the complex regular product representation, take the component
+  through $o$ for the full product and then restrict to the right factor. Denote the
+  resulting character by $\chi_{d,o}$. Use $(1,g)$ for its extended diagonal.
+\end{definition}
+
+\begin{lemma}[The full two-sided component]
+  \label{lem:h11q_double}
+  \lean{BMSZ.Counting.Hecke.component_eq_double, BMSZ.Counting.Hecke.rightDiagonal_eq, BMSZ.Counting.Hecke.rightCell_character}
+  \leanok
+  \uses{def:h11q_right,lem:h11q_trace}
+  The component is the double cell. The right character at $g$ is the sum of the
+  diagonal entries at $(1,g)$ on that cell.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the mixed-action equivalence to reachability in both directions. Use the
+  component trace with the product element $(1,g)$ and the same support condition.
+\end{proof}
+
+\begin{theorem}[Transpose and right inversion]
+  \label{thm:h11q_inverse}
+  \lean{BMSZ.Counting.Hecke.column_edge_iff, BMSZ.Counting.Hecke.transpose_edges, BMSZ.Counting.Hecke.transpose_path_back}
+  \lean{BMSZ.Counting.Hecke.transpose_path, BMSZ.Counting.Hecke.transpose_double_iff, BMSZ.Counting.Hecke.transpose_right_diagonal}
+  \lean{BMSZ.Counting.Hecke.transpose_right_character}
+  \leanok
+  \uses{lem:h11q_double}
+  For the specialized canonical basis $T$ and signed dual basis $c$, the double
+  cells through $o$ coincide and $\chi_{c,o}(g)=\chi_{T,o}(g^{-1})$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The inverse transpose identity reverses the two edge relations, since group
+  inversion is bijective. Induct on the path, moving its last edge to the start of
+  the reversed path. Mutual reachability gives the same sets. Sum the inverse
+  transpose formula at the diagonal entries on this common set.
+\end{proof}
+
+\begin{theorem}[Longest translation of the right character]
+  \label{thm:h11q_character}
+  \lean{BMSZ.Counting.Hecke.complexSign_one, BMSZ.Counting.Hecke.changeLeft_right, BMSZ.Counting.Hecke.translated_regular_entry}
+  \lean{BMSZ.Counting.Hecke.translated_double_iff, BMSZ.Counting.Hecke.translated_right_diagonal, BMSZ.Counting.Hecke.longest_column_character}
+  \lean{BMSZ.Counting.Hecke.longest_cell_character_inverse}
+  \leanok
+  \uses{thm:h11q_inverse}
+  For a longest element $b$ and length sign $e$,
+  $\chi_{c,bo}(g)=e(g)\chi_{T,o}(g)=e(g)\chi_{c,o}(g^{-1})$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the signed change of basis, conjugation fixes the identity of the first factor.
+  The two index signs square to one, leaving $e(g)$. Substitute $bi$ for the
+  summation index. Order reversal transports the cell at $bo$ to the cell at $o$,
+  and the preceding comparison identifies the two sets there. Sum the diagonal
+  relation and use the inverse formula.
+\end{proof}

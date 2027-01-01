@@ -1,0 +1,129 @@
+\chapter{The augmentation ideal on algebraic pairs}
+\label{chap:packet_augmentation}
+
+Fix a complex classical space $Q$ and a cover $s$ with full compact group $G$. Write
+$D,K$ for the two actions of a pair $M$, and $d$ for its enveloping action. The
+following tests keep every component and the entire projection kernel.
+
+\begin{definition}[Augmentation, compact simplicity and characters]
+  \label{def:aug_objects}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.epsilon, BMSZ.AC.PacketDescent.Augmentation.ideal, BMSZ.AC.PacketDescent.Augmentation.CompactSimple}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.Commuting, BMSZ.AC.PacketDescent.Augmentation.TrivialCommutators, BMSZ.AC.PacketDescent.Augmentation.scalar}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.Flat, BMSZ.AC.PacketDescent.Augmentation.Label}
+  \leanok
+  Let $\epsilon$ be the map from the enveloping algebra of the skew matrices to
+  $\mathbf C$ induced by the zero Lie map and $J$ its kernel. Compact simplicity
+  means a nonzero carrier with no proper nonzero $K(G)$-stable subspace. Write
+  commuting for pairwise commutation of these operators. The commutator test
+  requires $gh(hg)^{-1}$ to lie over the identity with prescribed value one. A
+  character acts on the line by multiplication. Labels require rational
+  coefficients, the zero differential test along compact curves and the prescribed
+  values on the kernel.
+\end{definition}
+
+\begin{lemma}[Naturality of the ideal]
+  \label{lem:aug_transfer}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.epsilon_generator, BMSZ.AC.PacketDescent.Augmentation.ideal_proper, BMSZ.AC.PacketDescent.Augmentation.epsilon_comp}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.mem_transfer}
+  \leanok
+  \uses{def:aug_objects}
+  The augmentation vanishes on the Lie generators and $J$ is proper. For a unital
+  complex algebra map sending each Lie generator to a Lie generator, the second
+  augmentation composed with the map equals the first. Its kernel pulls back to $J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the universal lift at a generator and at one. Equality on all generators
+  determines the maps by the universal property. Evaluate this equality at the
+  element in question and use membership in the kernel.
+\end{proof}
+
+\begin{theorem}[Determining zero differential]
+  \label{thm:aug_ideal}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.factor, BMSZ.AC.PacketDescent.Augmentation.zero_of_ideal_le, BMSZ.AC.PacketDescent.Augmentation.apply_of_zero}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.ideal_le_iff, BMSZ.AC.PacketDescent.Augmentation.ann_eq}
+  \leanok
+  \uses{lem:aug_transfer}
+  The inclusion $J\subseteq\operatorname{Ann}(M)$ holds precisely when $D=0$. In
+  that case $d(u)x=\epsilon(u)x$ for all $u,x$. If the carrier is nonzero then
+  $\operatorname{Ann}(M)=J$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each generator belongs to $J$, so annihilation forces its action to vanish.
+  Conversely compare $d$ with scalar action through $\epsilon$. Both agree on every
+  generator. Their equality gives the displayed formula and annihilation by $J$. If
+  a scalar kills a chosen nonzero vector it is zero, proving the reverse inclusion
+  for the annihilator.
+\end{proof}
+
+\begin{lemma}[Finite generation and full compact simplicity]
+  \label{lem:aug_finite}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.finite_of_generated, BMSZ.AC.PacketDescent.Augmentation.generated_of_finite, BMSZ.AC.PacketDescent.Augmentation.admissible_of_finite}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.invariant_iff, BMSZ.AC.PacketDescent.Augmentation.irreducible_iff}
+  \leanok
+  \uses{def:aug_objects}
+  For $D=0$, finite generation is equivalent to finite dimension, and simplicity of
+  the pair is equivalent to compact simplicity. Every finite-dimensional pair here
+  is admissible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The linear span of any finite generating set is stable under the zero Lie action,
+  so generation makes this span the carrier. Conversely a finite spanning set
+  generates. Each space of compact intertwiners embeds in a finite-dimensional space
+  of linear maps. Every compact-stable subspace is automatically Lie stable when
+  $D=0$, so both simplicity tests have exactly the same invariant subspaces and
+  nonzero condition.
+\end{proof}
+
+\begin{theorem}[The augmentation packet]
+  \label{thm:aug_member}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.member_iff}
+  \leanok
+  \uses{thm:aug_ideal,lem:aug_finite}
+  Membership at $J$ with prescribed kernel action $\chi$ is equivalent to zero
+  differential, finite dimension, compact simplicity and the sector condition for
+  $\chi$. The compact image need not commute.
+\end{theorem}
+\begin{proof}
+  \leanok
+  From membership obtain zero differential by the ideal test and finite dimension
+  from generation. Transfer irreducibility to compact simplicity. Conversely these
+  hypotheses give irreducibility, admissibility, generation and the ideal bound.
+  Keep the same sector in both implications.
+\end{proof}
+
+\begin{lemma}[A sufficient commutator test]
+  \label{lem:aug_commute}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.commuting_of_abelian, BMSZ.AC.PacketDescent.Augmentation.sector_identity, BMSZ.AC.PacketDescent.Augmentation.commuting_of_sector}
+  \leanok
+  \uses{def:aug_objects}
+  The compact image commutes if $G$ is abelian, or if the sector and commutator
+  tests hold together.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply multiplicativity in the abelian case. In the second case each commutator
+  acts as the identity by the sector value. Multiply by the action of $hg$ to get
+  commutation.
+\end{proof}
+
+\begin{theorem}[The character of a commuting compact image]
+  \label{thm:aug_character}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.eigenspace_stable, BMSZ.AC.PacketDescent.Augmentation.scalar_operator, BMSZ.AC.PacketDescent.Augmentation.cancel_scalar}
+  \lean{BMSZ.AC.PacketDescent.Augmentation.exists_character, BMSZ.AC.PacketDescent.Augmentation.scalar_apply}
+  \leanok
+  \uses{def:aug_objects}
+  On a finite-dimensional compact-simple pair with commuting compact image, a
+  multiplicative character $\varphi$ satisfies $K(g)x=\varphi(g)x$ on the whole
+  carrier. Its scalar line operator at $g$ is multiplication by $\varphi(g)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $g$ pick an eigenvalue over $\mathbf C$. Commutation preserves its
+  eigenspace, which is nonzero and therefore the entire carrier. Fix a nonzero
+  vector and cancel it to see that the resulting scalars preserve one and
+  multiplication. This defines the character. The scalar action of the algebra on
+  its line evaluates as multiplication.
+\end{proof}
