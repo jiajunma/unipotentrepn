@@ -2478,6 +2478,38 @@ the hypotheses of the individual declarations.
 | K865C | 0a41c53419 | 19 | 19 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944319, record check 4944396. |
 | K865D | 0a41c53419 | 21 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944317, record check 4944396. |
 | K865E | 0a41c53419 | 11 | 11 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944318, record check 4944396. |
+| K866A | 106eabb610 | 28 | 29 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944565, record check 4944672. |
+| K866B | 106eabb610 | 21 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944593, record check 4944672. |
+| K866C | 106eabb610 | 18 | 18 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4944594, record check 4944672. |
+
+K866A through K866C cover the [subgroup algebra lift](joseph/subgroup-lift.md)
+for [#871](https://github.com/jiajunma/unipotentrepn/issues/871),
+the [real adjoint entries](parabolic/adjoint-entries.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [translation of the compact test](lifts/height-change.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4944432 checked the sources of `106eabb61098ede5cdc1881a63bf054e22adb4ec` with strict coverage, the
+library build, Audit on 165,166 declarations in 18,037 modules, Reader on
+67,107 names in 785 chapters and a downstream test. All 71 declarations
+were freshly replayed with only the permitted axioms. Jobs 4944665
+and 4944672 checked source identity and the replay records.
+
+SHEAF 4944324 completed 67 nodes. Export 4944420 checked all 61 jobs
+and 104 Kimi requests. Audit 4944538 verified 64 Kimi proofs from 66
+proof deliveries and 38 ordinary statements from 38 statement deliveries.
+Codex supplied the 26 key statements and seven definitions.
+
+The explicit matrix element kills inequivalent simple types. On a
+nonzero multiplicity-one occurrence its action uses an equivariant
+retraction. Assembly on the generated summand and geometric identification
+remain separate. The multiplier jet still uses the projected factors,
+opposite entry derivatives, an orthonormal frame, the skew difference
+and a local determinant comparison. The other section terms and the
+associated cycle require further work. The compact test uses the
+given unitary action, contractive projection, height and exponent.
+The simultaneous mean and the frequency bound remain conditional.
+The positive pairing in [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+is still needed.
 
 K865A through K865E cover [both actions](joseph/block-transport.md)
 and the [generated summand](joseph/generated-splitting.md) for
