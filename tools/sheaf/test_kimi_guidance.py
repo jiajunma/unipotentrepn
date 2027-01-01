@@ -46,6 +46,23 @@ class GuidanceTests(unittest.TestCase):
                     request(design=True), request(role="definition")):
             self.assertIs(guided(req, self.filter), req)
 
+    def test_receipt_hint_follows_the_statement_checklist(self):
+        stmt = request(role="statement", checklist="spec")
+        got = guided(stmt, self.filter)
+        self.assertEqual(got["guidance"], ["receipt", "binders", "scope"])
+        self.assertIn("KIMI-CHECK name | symbol", got["prompt"])
+        self.assertEqual(got["checklist"], stmt["checklist"])
+        self.assertNotIn("receipt", guided(request(checklist="spec"), self.filter)["guidance"])
+
+    def test_witness_and_namespace_hints_follow_proof_scope(self):
+        line = guided(request(), self.filter)
+        self.assertIn("witness", line["guidance"])
+        self.assertIn("refine ⟨a, ?_⟩", line["prompt"])
+        self.assertNotIn("rightWord", line["prompt"])
+        op = guided(request(module="CombUnipotent.CountingProof.HOnePStar"), self.filter)
+        self.assertIn("OAI.KLInvariance.Hecke", op["prompt"])
+        self.assertNotIn("witness", op["guidance"])
+
     def test_bytes_and_room_for_retry(self):
         for size in (200, 4800, 6319, 6550, 7100, 7999, 8192):
             req = request(prompt="ℂ" * size)
