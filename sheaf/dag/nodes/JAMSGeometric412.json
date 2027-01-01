@@ -1,0 +1,83 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438G",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "prop:hom_412"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "prop:hom_412@proposition_4_12",
+    "scope": "Declaration BMSZ.Homogeneous.proposition_4_12 in the group prop:hom_412. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/homogeneous_descent.tex#L2724",
+      "lean/CombUnipotent/Homogeneous/OrthogonalRecovery.lean#L53"
+    ]
+  },
+  "id": "JAMSGeometric412",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem proposition_4_12 (h :\n    cycleAt hb hk hs (double_permitted ho e) = cycleAt hb hk' hs' (double_permitted ho f)) :\n    e = f ∧ paintEpsilon p = paintEpsilon q := by\n  rw [cycleAt_eq_iff] at h\n  exact (determinant_recovery hk hk' ho h).imp_right And.left",
+    "declaration": "BMSZ.Homogeneous.proposition_4_12",
+    "kind": "theorem",
+    "module": "CombUnipotent.Homogeneous.OrthogonalRecovery",
+    "span": [
+      53,
+      0,
+      57,
+      61,
+      53,
+      8,
+      53,
+      24
+    ],
+    "statement": "theorem proposition_4_12 (h :\n    cycleAt hb hk hs (double_permitted ho e) = cycleAt hb hk' hs' (double_permitted ho f)) :\n    e = f ∧ paintEpsilon p = paintEpsilon q"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Apply Lemma~\\ref{lem:hom_outer_det}. Both paintings\n  are ordinary and satisfy the tail condition of\n  Proposition~11.12, also for an empty diagram of type B.\n  The determinant comparison in the marked group recovers\n  the two bits and the common untwisted cycle.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/homogeneous_descent.tex#L2724",
+  "source": "lean/blueprint/src/chapters/homogeneous_descent.tex#L2724",
+  "statement": "[Proposition 4.12]\n\n  In type B and in positive rank D suppose\n  $\\mathrm{AC}(\\tau_1)\\otimes\\det^{e_1}\n    =\\mathrm{AC}(\\tau_2)\\otimes\\det^{e_2}$.\n  Then $e_1=e_2$ and the two painting signs coincide.\n  No quasi-distinguished hypothesis is needed.",
+  "stmt_deps": [
+    "Lean.BMSZ.Homogeneous.matchesAt",
+    "Lean.BMSZ.Homogeneous.shapeAt",
+    "Lean.BMSZ.Homogeneous.termsAt_marks",
+    "Lean.BMSZ.Homogeneous.termsAt_nonneg",
+    "Lean.BMSZ.Homogeneous.termsAt_self",
+    "Lean.BMSZ.Homogeneous.beforeLift_eq",
+    "Lean.BMSZ.Homogeneous.afterLift_eq",
+    "Lean.BMSZ.Homogeneous.AtForm",
+    "Lean.BMSZ.Homogeneous.termsAt",
+    "Lean.BMSZ.Homogeneous.outer_orthogonal",
+    "Lean.BMSZ.Homogeneous.outerDet_marks",
+    "Lean.BMSZ.Homogeneous.outerDet_nonneg",
+    "Lean.BMSZ.Homogeneous.outerDet_zero",
+    "Lean.BMSZ.Homogeneous.outerDet_one",
+    "Lean.BMSZ.Homogeneous.outerDet_involution",
+    "Lean.BMSZ.Homogeneous.outerDet",
+    "Lean.BMSZ.Homogeneous.twistedTerms_marks",
+    "Lean.BMSZ.Homogeneous.twistedTerms_nonneg",
+    "Lean.BMSZ.Homogeneous.cycleAt_eq_iff",
+    "Lean.BMSZ.Homogeneous.zero_permitted",
+    "Lean.BMSZ.Homogeneous.plainCycle_eq_iff",
+    "Lean.BMSZ.Homogeneous.plainCycle_self",
+    "Lean.BMSZ.Homogeneous.twistedTerms",
+    "Lean.BMSZ.Homogeneous.cycleAt",
+    "Lean.BMSZ.Homogeneous.plainCycle",
+    "Lean.ACResult.HeadSigns.no_det",
+    "Lean.ACResult.HeadSigns.cancel",
+    "Lean.DualPart.lemma_11_11",
+    "Lean.DualPart.BDInput.epsilon_eq",
+    "Lean.DualPart.det_cancel",
+    "Lean.DualPart.prop_11_12"
+  ],
+  "target": true
+}

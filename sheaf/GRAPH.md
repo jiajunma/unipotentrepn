@@ -1,5 +1,7 @@
 # Reviewed SHEAF nodes
 
+[Inspect the written argument and Lean code for a target](PROOFS.md)
+
 [Migration #815](https://github.com/jiajunma/unipotentrepn/issues/815) ·
 [Validator](../tools/sheaf/graph.py) · [Examples and negative tests](../tools/sheaf/test_graph.py)
 
@@ -13,7 +15,9 @@ edge. A mathematical DAG selects one route and lists the hypotheses that
 remain in force along it. Keep other routes in the source index. Share a
 definition only after comparing conventions, actions and parameters.
 
-Use one reviewed JSON object per file in `sheaf/dag/nodes/ID.json`.
+Use one reviewed JSON object per handwritten step or selected theorem in
+`sheaf/dag/nodes/ID.json`. The loader also materializes every numbered
+entry and Reader declaration from the checked concordance and bindings.
 Keep IDs stable across corrections. Use Git history for revisions. Retain
 superseded nodes outside active closures. The immutable
 [imports](migration/README.md) supply source material and a link via
@@ -28,16 +32,39 @@ superseded nodes outside active closures. The immutable
 | proof, proof_origin | Ordered steps with text, uses and an elementary boolean, plus the source or author of the argument |
 | mathlib_searches | Tool, ISO date, pinned revision and a result list of queries with counts or outcomes |
 | mathlib_match | Only for a Mathlib leaf, the declaration and a comparison on the correct objects |
-| lean | For a reused interface, its module, fully qualified declaration and exact statement |
+| lean | The module, name and statement, plus the complete code, declaration kind and source range for Reader members |
+| argument | Named owner of the same written claim, scope comparison and paper references |
+| formal | Evidence selectors, the resolved members, the scope comparison and its level |
+| target | A selected statement, evaluated again for the requested native draft |
 | bmsz | Scope, issue number, mode, hypotheses, local sources and corrections, optional route and context |
 
 A step with no uses explains its elementary argument in the text. A step
-with uses lists every dependency and sets elementary to false. An empty
-hypothesis list means the reviewer found no additional premises. A local
+with uses lists every dependency and sets elementary to false. A Reader
+member always retains the hypotheses in the Lean module, even if the list
+of additional written hypotheses is empty. A local
 source or correction is a repository-relative path, optionally followed by
 a fragment. Each draft pins the containing files. Use the edition specified
 in the [paper guide](../papers/README.md). The checker validates structure.
 A reviewer checks the mathematics, including every cited hypothesis.
+
+## One written proof under two names
+
+[Reviewed matches](dag/arguments.tsv) identify a corrected numbered
+statement with a named written argument. For example, C-4.11 and
+CountingLemma411 present the same Casian map and proof. Review the
+hypotheses and compare the application in the cited edition before
+adding a row. The digest covers the named ID, kind, statement,
+statement dependencies, scope and hypotheses. Recompute it with
+`graph.claim_digest` only after reviewing any change to these data.
+
+The linked graph materializes the entire proof and its dependencies
+under both names. A numbered definition or hypothesis needs its own
+record. A change of hypotheses or a further deduction also needs its
+own record. The validator rejects different written bodies, chained
+identifications and substitutions for completed routes.
+`graph.endpoints` concerns formal evidence only. `graph.native_ids`
+also chooses a single writer for identical written arguments. The
+draft retains the requested names and the original evidence levels.
 
 ## Modes and bounded drafts
 
@@ -48,6 +75,8 @@ A reviewer checks the mathematics, including every cited hypothesis.
   notions defining an object. The usual SHEAF statement checks still apply.
 * **mathlib** records a reviewed exact match or specialization. Document
   that specialization and use no project dependency.
+* **route** represents a numbered entry with a complete comparison and
+  checked Lean members. The original scope stays attached to the entry.
 * **reuse** identifies a checked declaration with explicit evidence and a
   review of its scope. A boundary with no steps refers to the existing Lean
   proof. A re-expanded proof must satisfy the same step checks. Reusing a

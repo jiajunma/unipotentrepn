@@ -1,0 +1,79 @@
+{
+  "id": "CountingBasedReduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/gluing.md §G4",
+  "statement": "Corrected C-9.5 and C-2.20 on pairs. Every relevant induction is simple in the required packet, and its map is the composite of two bijections. This gives all four counts and the empty cases.",
+  "stmt_deps": [
+    "CountingPrimeSpace",
+    "CountingLeviCartan"
+  ],
+  "proof_deps": [
+    "CountingPacketSquare",
+    "CountingInducedBlocks",
+    "CountingProposition93",
+    "CountingProposition91",
+    "CountingMarkedLevi",
+    "CountingLemma92",
+    "CountingProposition219",
+    "CountingCorollary87",
+    "RealPairPolar",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Use the relevance and dual-type choices at the start of Counting §9. The cell actions are for the integral reflection groups. The map is (6.26) on the first copy, specialized as in C-6.16.",
+    "issue": 782,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/gluing.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=11",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48",
+      "papers/BMSZ_JEMS_correction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/gluing.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Take any relevant parabolic and the identifications\nin the two squares.\nFor $\\pi'$ in the linear packet, C-9.3 gives a\nsimple pair $\\pi_b=I_b(\\pi')$ and a bijection\nonto the entire small packet. On the metaplectic\nLevi one uses the single genuine twist of J5. For\na good input $\\pi_g$, (9.5) at the representatives\nin (I7) now gives the equality of actual pair classes\n$$\n       [I(\\pi',\\pi_g)]=\n              \\Phi_\\lambda([\\pi_b]\\otimes[\\pi_g]).              \\tag{G7}\n$$\nBy (G6) the right side is a simple class in the\ntarget packet. The left side is the class of a\nfinite length pair by the compact induction argument\nbefore (I8). Every simple coefficient is a nonnegative\ncomposition multiplicity. Consequently its total\nlength is exactly one and this is the class of that\nvery simple. This proves C-9.5. The composite of\nthe C-9.3 and C-9.1 bijections is (G7) on labels,\ngiving the bijection of C-2.20. Its inverse first\ntakes the unique pair of (G6) and then uses the\nunique inverse linear label in C-9.3.",
+      "uses": [
+        "CountingPacketSquare",
+        "CountingInducedBlocks",
+        "CountingProposition93",
+        "CountingProposition91"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The identifications in (I7) work for each prescribed\nplane. A change of plane by compact conjugacy acts\nby right translation between the covariance models.\nThe choice of bases contributes no ambiguity to\nthe bijection for a fixed identification, and any\nremaining relabeling by an isometry of the good\nspace permutes its packet. Indeed it preserves the\ncentral character since in even orthogonal type a\nnonempty good parameter has a zero coordinate,\nso an odd sign change gives the same Weyl orbit.\nThe exact maximal ideal is unique at that character.\nAn orientation reversal can be represented by a\ncompact orthogonal reflection in a definite real\naxis. Other adapted compact changes act by the\ncompact group itself. Identification of arbitrary\nadapted frames with compact ones follows by polar\ndecomposition, transporting the compact model as\nwell. There is no residual ambiguity in dimension\nzero. Thus the bijection applies for each choice.\nFor the four cardinality statements take the product\nof the two packet sizes on the relevant branch,\nusing the linear count of C-9.2, one over the\nquaternions. C-2.19 gives the two signature bounds\nin $B,D,C^*$, no bound in $C,M$, and the component\ncondition in $D^*$. All excluded branches give\nzero by C-8.7.",
+      "uses": [
+        "CountingMarkedLevi",
+        "CountingLemma92",
+        "CountingProposition219",
+        "CountingCorollary87",
+        "RealPairPolar",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

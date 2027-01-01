@@ -1,0 +1,82 @@
+{
+  "id": "CountingDegreeCell",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/joseph/equal-degree.md §Q3",
+  "statement": "Every real cell over D has the same top eigenvalue ρ_D. Every simple arrow in (Q1) stays inside a single real cell.",
+  "stmt_deps": [
+    "CountingEqualDegreeMove"
+  ],
+  "proof_deps": [
+    "CountingDegreeRadius",
+    "CountingTwoTests",
+    "JosephTranspose",
+    "CountingSeparateOperators",
+    "JosephAdjoints",
+    "CountingFamilyInclusion",
+    "CountingProposition322",
+    "CountingLemma46",
+    "CountingCellPaths",
+    "CountingDegreeTest",
+    "CountingLemma48",
+    "CountingLemma412"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 Remark 4.19 and (4.16). In every integral type on the space of coherent simple pair classes with the full compact group, and on highest weight families, add the simple moves selected by equality of annihilator dimension. C-4.18 concerns the smaller list of moves under its original exclusions.",
+    "issue": 743,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/joseph/equal-degree.md",
+      "lean/blueprint/papers/casian/tensor.md",
+      "lean/blueprint/papers/joseph/tests.md",
+      "lean/blueprint/papers/joseph/leading.md",
+      "lean/blueprint/papers/joseph/edges.md",
+      "lean/blueprint/papers/joseph/lefschetz.md",
+      "lean/blueprint/src/chapters/written_cells.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=36"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/joseph/equal-degree.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Fix a real cell $C$ over $D$ and a member $b$ matching\n$c_a$ with $a\\in H$. On the quotient $V(C)$ the operator\n$T_a$ is nonzero. In fact $T_a c_a\\ne0$ by the identity\ncoefficient in T7. The common matrix test T6 implies\n$T_a b\\ne0$. Its positive realization at a separated\noutput is a nonzero submodule $Y\\subset F\\otimes X$,\nwhere $X=b(\\eta)$ is simple. Adjunction gives a surjection\n$F^*\\otimes Y\\to X$. Project to the initial generalized\ncentral character. The regular coordinate formula (C1)\nexpresses this reverse operator by a group algebra element.\nBy exactness and additivity there is a simple factor of $Y$\ngiving a nonzero $b$ coefficient under that operator.\nIts label is reached from $b$ and returns to $b$, so it lies\nin $C$ and its positive coefficient survives passage to\nthe quotient. This uses no splitting of $Y$.\n\nBy C-4.14, proved independently in\nV4, every constituent of $V(C)$\noccurs in the highest weight double quotient, viewed as a\nright module via inversion. The possible eigenvalues of\n$B$ there are therefore an upper bound for its maximum\non $V(C)$, in particular the latter is at most $\\rho_D$.\nFor the converse use (Q3) in the ordinary group algebra\nrepresentation on $V(C)$. Every $T_y$ still has a\nnonnegative matrix, since the cell subquotient selects\nthe corresponding rows and columns. At any fixed entry\nwhere $T_a$ is positive, $T_a B^m$ has a lower bound by\na positive constant times $\\rho_D^m$. Diagonalizing $B$\non this quotient proves that its largest eigenvalue is\nat least $\\rho_D$. This proves equality.",
+      "uses": [
+        "CountingDegreeRadius",
+        "CountingTwoTests",
+        "JosephTranspose",
+        "CountingSeparateOperators",
+        "JosephAdjoints",
+        "CountingFamilyInclusion",
+        "CountingProposition322",
+        "CountingLemma46",
+        "CountingCellPaths"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the real basal subquotient for $D$, using C-4.8\nboth for its two-sided span and for the strict lower span.\nIn cell order the matrix of $B$ is triangular by blocks.\nAll diagonal blocks have top eigenvalue $\\rho_D$.\nAssume there is a nonzero off-diagonal block $U$ from\nthe block $B_1$ to $B_2$. The corresponding block in\n$B^m$ dominates\n$$\n            \\sum_{j=0}^{m-1} B_2^{m-1-j} U B_1^j\n$$\nentry by entry, since all other walks are nonnegative.\nPair with strictly positive left and right top eigenvectors\nof the target and source respectively. The result has a\nlower bound by a positive constant times $m\\rho_D^{m-1}$.\nBut $B$ on the entire subquotient is diagonalizable and\nhas largest eigenvalue $\\rho_D$ by triangularity. Every\nsuch pairing is $O(\\rho_D^m)$, a contradiction. Every\n$A_s$ is itself nonnegative. Thus (Q1) stays in the\ngiven real cell.",
+      "uses": [
+        "CountingDegreeRadius",
+        "CountingDegreeTest",
+        "CountingLemma48",
+        "CountingLemma412"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

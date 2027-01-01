@@ -1,0 +1,82 @@
+{
+  "id": "CountingOrdinaryParity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H2",
+  "statement": "The sign test of (H1) is independent of choices. On groups of (11.1) the ordinary final tuples of H1 are exactly the limit characters of ABV satisfying (11.13), with the indicated kernel action.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CasianCompactReplacement",
+    "CasianFiniteWindow",
+    "CountingFlagLabels",
+    "JosephFiniteModules",
+    "CasianF4",
+    "CasianF3"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "The imaginary pairings are real. Indeed the coroot\nmultiplied by $i$ is in the real compact Lie algebra\nand the compact differential is skew-Hermitian.\nThe shift is a real root sum. Both half sums in\n(H1) pair integrally with a real coroot, by the\nsimple-coroot calculation in their respective root\nsystems. Conjugation by $t\\in T$ fixes $r_a$ or\ntakes it to its inverse according to $a(t)=1$ or\n$-1$. Thus the eigenspace for either specified\nsign is stable under $T$ and is zero or the whole\ntype. The rotation has finite order by W2–W3, so\nthere is no unipotent part. Its inverse gives the\nsame test.\n\nFor an integral root character $\\beta$ one has\n$\\beta(r_a)=(-1)^{\\langle\\beta,a^\\vee\\rangle}$,\nby integrating the adjoint strings of the real\nrank-one triple. This applies also to lattice\ncharacters through $\\iota$, by the same finite\nstrings in the defining complex group. Reversing\none simple real root does not change $p$, and\nchanges the two half sums by the same root.\nReversing a simple complex $\\beta$ loses $\\beta|_T$\nin $p$. Either a positive pair is broken or a\nnegative one contributes its negative restriction.\nThis change on $r_a$ is precisely the change of\nthe sign in (H1). Any two systems extending $I^+$\ncan be joined by these steps. Use a segment between\ngeneric chamber points, retaining the strict\nimaginary inequalities and avoiding intersections\nof distinct walls. This proves choice independence.",
+      "uses": [
+        "CasianCompactReplacement",
+        "CasianFiniteWindow",
+        "CountingFlagLabels",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the identification with\nABV (11.2)–(11.6)\nand (11.10)–(11.13)\nin the domain of (11.1). Use ordinary representations\nof the group itself, or retain the specified type\non its central cover. Start with an order testing\nthe split coordinates first, extending $D^+$ and\nthen $I^+$. A generic split vector in the given\nreal chamber exists by avoiding the remaining\nnonzero restrictions. No pair $\\beta,\\theta\\beta$\nof complex roots is then positive together. On\nthe compact part $\\rho(P)$ has differential\n$\\rho(I^+)$, and $p(P)=2\\rho(I_c^+)$, with $I_c$\nthe compact subsystem. Thus on the Cartan cover\n$$\n       (\\Lambda^{\\rm can}+\\rho(P))|_T=F|_T+p(P).\n                                                               \\tag{H3}\n$$\nIn fact either side determines the other. Pull the\nright side back and subtract the rational half sum\non the torus cover. On the split vector group\nuse differential $\\lambda$ for $\\Lambda^{\\rm can}$.\nIts compact differential is also $\\lambda$,\nsince $\\delta=\\rho(I^+)-2\\rho(I_c^+)$. The kernel\ntype is the original type times the inverse of the\nhalf-sum type, equal to that type times $z(\\rho)$\nsince twice the half sum is integral. Explicitly\none may pull back by the squaring isogeny of the\ncomplex torus and use the character $2\\rho(P)$\nthere. Products or differences with integral\ncharacters then descend on the original torus.\nThis works for a noncommutative inverse image\nof the Cartan as well, by tensoring its representation\nwith these scalar characters.",
+      "uses": [
+        "CountingFlagLabels",
+        "CasianF4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On changing a split-first order to another such\norder the reversed complex roots occur in conjugate\npairs $\\beta,-\\theta\\beta$, trivial together on $T$.\nThe reversed real letters contribute their sign\ncharacters, exactly (11.4). Thus changing the\nauxiliary real order with the twist of (11.6)\nkeeps $F$ fixed, and conversely. At a fixed real\norder the complex reversals proved above give\n(H3) for arbitrary extending $P$. Formula\n(11.10)(g) at a singular real root now gives\n(H1), since the two exponential signs agree.\nThis proves the comparison including the equivalence\nrelation. For the larger Harish-Chandra class\nthe ordinary description makes sense directly\nby F3–F4 without a choice of an algebraic real\ngroup in (11.1).",
+      "uses": [
+        "CasianF3",
+        "CasianF4",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438C",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "thm:all_pairs"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:all_pairs@toSpecial_signature",
+    "scope": "Declaration DualPart.toSpecial_signature in the group thm:all_pairs. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/selection.tex#L312",
+      "lean/CombUnipotent/CountingProof/Independence.lean#L28"
+    ]
+  },
+  "id": "CountingSelectionSignature",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem toSpecial_signature (hg : GoodParity dp γ) (hw : w ∈ selections dp γ)\n    (τ : Paintings dp γ w) : (toSpecial hg hw τ).val.signature = τ.val.signature := by\n  have hb (h : γ = .Bplus ∨ γ = .Bminus) :\n      ((pairShiftB h dp w).symm τ).val.signature = τ.val.signature := by\n    rw [← pairShiftB_signature (w := w) h ((pairShiftB h dp w).symm τ),Equiv.apply_symm_apply]\n  cases γ with\n  | Bplus => exact hb (Or.inl rfl)\n  | Bminus => exact hb (Or.inr rfl)\n  | D => exact pairShiftD_signature hg hw τ\n  | C => exact pairShiftAllC_signature hg hw τ\n  | M =>\n    have he : ∅ ∈ selections dp .M := Finset.mem_powerset.mpr (Finset.empty_subset _)\n    rw [signature_CM (Or.inr rfl) hg he,signature_CM (Or.inr rfl) hg hw]",
+    "declaration": "DualPart.toSpecial_signature",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.Independence",
+    "span": [
+      28,
+      0,
+      40,
+      72,
+      28,
+      8,
+      28,
+      27
+    ],
+    "statement": "theorem toSpecial_signature (hg : GoodParity dp γ) (hw : w ∈ selections dp γ)\n    (τ : Paintings dp γ w) : (toSpecial hg hw τ).val.signature = τ.val.signature"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "It remains to check the signature in $D$. In the exchange at\n  $j$ only three consecutive summands of the weight can change.\n  Their sum differs from the quantity in Lemma~\\ref{lem:odd_correction}\n  by $q_{j+1}+q_{j+2}-2t_{j+2}$, which is fixed. The total number\n  of boxes is unchanged. Apply Lemma~\\ref{lem:layer_weight} at every\n  deletion and sum over subsets.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/selection.tex#L312",
+  "source": "lean/blueprint/src/chapters/selection.tex#L312",
+  "statement": "[Proposition 10.2 at a fixed real form]\n\n  For $B,C,D,\\widetilde C$ and every primitive selection the\n  corresponding set of paintings is in signature-preserving\n  bijection with the special set. The two $B$ labels can be\n  treated separately. For every ordered signature $u$,\n  \\[\n    \\sum_{\\wp\\subseteq I}N_{\\gamma,\\wp}(u)\n       =2^{|I|}N_{\\gamma,\\varnothing}(u).\n  \\]",
+  "stmt_deps": [
+    "Lean.DualPart.OddSwap.Window",
+    "Lean.DualPart.OddSwap.Window.Fits",
+    "Lean.DualPart.OddSwap.Window.Free",
+    "Lean.DualPart.OddSwap.Window.correct",
+    "Lean.DualPart.OddSwap.Window.restore",
+    "Lean.DualPart.OddSwap.Window.correct_free",
+    "Lean.DualPart.OddSwap.Window.restore_fits",
+    "Lean.DualPart.OddSwap.Window.restore_correct",
+    "Lean.DualPart.OddSwap.Window.correct_restore",
+    "Lean.DualPart.OddSwap.Window.weight_correct",
+    "Lean.DualPart.OddSwap.Window.fits_erase",
+    "Lean.DualPart.OddSwap.Window.fits_insert",
+    "Lean.DualPart.OddSwap.Window.insert_erase",
+    "Lean.DualPart.OddSwap.Window.erase_insert",
+    "Lean.DualPart.OddSwap.Window.weight_erase",
+    "Lean.DualPart.OddSwap.Window.same_erase",
+    "Lean.DualPart.reduceSelection",
+    "Lean.DualPart.reduceSelection_preserves",
+    "Lean.DualPart.pairShiftAllC",
+    "Lean.DualPart.pairShiftD",
+    "Lean.DualPart.card_paintings_C",
+    "Lean.DualPart.card_paintings_D",
+    "Lean.DualPart.pairShiftAllC_signature",
+    "Lean.DualPart.prop_10_2_C",
+    "Lean.DualPart.SwapB.Columns",
+    "Lean.DualPart.SwapB.coords",
+    "Lean.DualPart.SwapB.Rel",
+    "Lean.DualPart.SwapB.move",
+    "Lean.DualPart.SwapB.move_move",
+    "Lean.DualPart.SwapB.on_shapes",
+    "Lean.DualPart.SwapB.weight_move",
+    "Lean.DualPart.SwapB.equiv_signature",
+    "Lean.DualPart.pairShiftB",
+    "Lean.DualPart.pairShiftB_signature",
+    "Lean.DualPart.prop_10_2_B",
+    "Lean.DualPart.SwapM.Rel",
+    "Lean.DualPart.SwapM.move",
+    "Lean.DualPart.SwapM.move_P",
+    "Lean.DualPart.SwapM.move_Q",
+    "Lean.DualPart.SwapM.move_move",
+    "Lean.DualPart.SwapM.equiv",
+    "Lean.DualPart.shapes_M_swap",
+    "Lean.DualPart.pairShiftM",
+    "Lean.DualPart.card_paintings_M",
+    "Lean.DualPart.prop_10_2_M"
+  ],
+  "target": true
+}

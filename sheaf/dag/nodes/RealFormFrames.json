@@ -1,0 +1,55 @@
+{
+  "id": "RealFormFrames",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W1",
+  "statement": "Inertia and radical dimension classify real compatible forms of each symmetry. Regular forms and regular planes are open dense in the indicated ranges and their individual orbits are open. Real plane isometries extend as in W1.",
+  "stmt_deps": [
+    "RealPlaneEntry"
+  ],
+  "proof_deps": [
+    "ACFA1"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "A real subspace has a real complement by averaging a\nprojection with its conjugate under $J$. Real bases in\nthe case $J^2=1$ come from fixed vectors by splitting\nreal and imaginary parts. For $J^2=-1$ use pairs $v,Jv$,\nwhich are independent for $v\\ne0$, and take successive\ncomplements. In particular dimension differences and\nall requested ranks between real spaces then have even\ncomplex size.\n\nLet $C$ be a compatible form of symmetry $\\delta$ on a\nspace with $J^2=s$. Write $\\alpha(1)=1,\\alpha(-1)=i$.\nThe form $\\alpha(\\delta s)C(v,Jw)$ is Hermitian, linear\nin $v$. The pullback under $J$ is its complex conjugate\ntimes $\\delta s$. This follows by applying $J$ twice\nand interchanging the two slots of $C$. Relative to an\nauxiliary positive Hermitian metric making $J$ antiunitary\n(by averaging), its self-adjoint matrix therefore commutes\nor anticommutes with $J$ according to this sign. Diagonalize\nand rescale the nonzero eigendirections by inverse square\nroots of absolute eigenvalues. For sign $+1$ the two\ndefinite spaces have real orthonormal frames of the types\njust constructed, using orthogonal complements. For sign\n$-1$ they are exchanged, and a positive orthonormal frame\nand its $J$ image suffice. Thus inertia and radical dimension\nclassify, and every allowed pair is realized by these\nframes, recovering $C$ from the Hermitian form. In the\nexchanged case use $Je_i=f_i,\\ Jf_i=s e_i$. In particular\nall nonzero ranks allowed by these constructions can be\nused without changing the given real structure.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Regular forms fill an open dense set and each regular\ncongruence class is open. Indeed the above construction\nachieves the maximal rank, including dimension zero.\nRank failure is polynomial and a nonzero polynomial\nhas zero set of empty interior. At maximal rank the two\nindices are locally constant by retaining definite\nframes of the given sizes. The same assertions hold\nfor the regular real $d$-planes in a nondegenerate real\nspace when the sizes are possible. In the commuting\ncase choose subframes, with pairs in the quaternionic\ncase. In the exchanged case take whole exchanged pairs,\nadjoining a fixed isotropic vector $e_i+f_i$ from an\nunused pair for odd size, possible only for $s=1$.\nThis constructs regular planes. Use all real frames\nof the prescribed size as an open set of linear maps\nand apply the minor test there to the restricted matrix.\nLocal graph sections give the Grassmannian topology.\n\nFor transitivity at fixed inertia match the nondegenerate\npart of the plane in the two spaces. In the odd\nalternating case there remains one null line in each\northogonal complement. Choose a real generator and pair\nit to one with a real vector by nondegeneracy, obtaining\nan alternating plane. Match these too. The rest of the\nambient forms have the same inertia by orthogonal\nsubtraction and admit an isometry by the frame argument.\nThis proves extension and openness of each plane orbit.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

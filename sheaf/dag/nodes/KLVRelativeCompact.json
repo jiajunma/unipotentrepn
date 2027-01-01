@@ -1,0 +1,73 @@
+{
+  "id": "KLVRelativeCompact",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/compact.md §Z2",
+  "statement": "Formula (K59) with both actions computes the right derived compact functor for locally T-finite pairs including all components.",
+  "stmt_deps": [
+    "KLVCompactStandard"
+  ],
+  "proof_deps": [
+    "CasianF1",
+    "PBWFilteredBasis",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/compact.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/compact.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For a locally $T$-finite $(\\mathfrak l,T)$-module\n$M$ the relevant complex is\n$$\n C^i=\\left(\\mathbf C[J_L]\\otimes M\\otimes\n                  \\bigwedge^i(\\mathfrak k_L/\\mathfrak t)^*\n                                                  \\right)^T .    \\tag{K59}\n$$\nUse the relative Lie cochain differential, with\nthe diagonal action on functions by differentiation\nof $j\\mapsto j\\exp(uX)$ and on $M$ by $X$.\nEquivalently cochains are horizontal equivariant\nforms on the group with coefficient differential\ngiven by the action on $M$. The invariance imposes\n$f(jt)=t^{-1}f(j)$ with the action on the form\nindices included. The left compact action translates\n$j$, and $Z\\in\\mathfrak l$ acts by\n$\\operatorname{Ad}(j^{-1})Z$ on $M$. This action\ncommutes with the differential since differentiating\nthat coefficient in the $X$ direction subtracts\nits bracket with $X$. Its compact derivative\nagrees on cohomology with the left compact action.\nIndeed the difference is the Lie derivative with\nconnection in the left motion on the group, which\nis the differential anticommutator of contraction\nby that motion. The field is invariant under the\nright $T$-action, so contraction descends. This\nconstructs the full pair on cohomology.",
+      "uses": [
+        "CasianF1",
+        "PBWFilteredBasis",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For precision, (K59) computes the right derived\nfunctors of the degree-zero compact functor. In\ndegree zero the equation is parallel translation\nin every compact direction, with the prescribed\n$T$ action. Equivalently it gives the right adjoint\nto forgetting $K_L$ down to $T$. Given a map from\na full pair after forgetting, send a vector $v$\nto the function obtained by applying the map\nto $j^{-1}v$. In the reverse direction evaluate\nat the identity. Equivariance and the equation\ngive the two inverses. This also distinguishes\ncomponent choices when the compact group is\ndisconnected.",
+      "uses": [
+        "CasianF1",
+        "PBWFilteredBasis",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a resolution check. For a finite irreducible\ncompact test $D$ the multiplicity complex is the\nrelative complex with coefficient $D^\\vee\\otimes M$.\nIndeed evaluation at the identity identifies\n$\\operatorname{Hom}_{K_L}(D,\\mathbf C[J_L])$\nwith $D^\\vee$ under right translation by matrix\ncoefficients, using F1 of the compact comparison.\nThis relative complex computes\n$\\operatorname{Ext}^i_{(\\mathfrak k_L,T)}(D,M)$.\nResolve $D$ by\n$$\n U(\\mathfrak k_L)\\otimes_{U(\\mathfrak t)}\n             (\\bigwedge^i(\\mathfrak k_L/\\mathfrak t)\\otimes D)\n$$\nwith the two actions and the projected bracket\nin the homology differential. It is the quotient\nof the ordinary free Lie resolution by the\n$\\mathfrak t$ balancing and wedges containing\n$\\mathfrak t$. The balancing cancels the boundary\nof a wedge with one such entry by the infinitesimal\ndiagonal action, including on the other wedge\nfactors. The square is therefore zero. Its leading\ncomplex for PBW order plus wedge degree is the\npolynomial Koszul complex on the quotient vector\nspace, proving exactness by descending order.\nThe terms are projective by adjunction to $T$\nand compact averaging. The category of locally\n$T$-finite pairs has enough injectives. Coinduce\na $T$-module with its differential from\n$U(\\mathfrak t)$, taking the $T$-finite part, and\nuse $m\\mapsto (u\\mapsto um)$ for the embedding\ninto the coinduction of the underlying module.\nThe evaluation adjunction and exactness over $T$\ngive injectivity. Restriction from $\\mathfrak l$\nto $\\mathfrak k_L$ preserves injectives since its\nleft adjoint is free induction by PBW and hence\nexact. Thus every multiplicity complex in (K59)\nhas zero higher cohomology on injectives. The\ncompact tests are exact and detect zero on the\nentire locally finite category. The usual\nsuccessive short exact sequences against an\ninjective resolution now prove the asserted\nderived-functor identification, with the full\npair action because the maps of (K59) are natural.",
+      "uses": [
+        "CasianF1",
+        "PBWFilteredBasis",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

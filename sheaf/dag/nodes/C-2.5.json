@@ -1,0 +1,63 @@
+{
+  "id": "C-2.5",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/parity.md §P2",
+  "statement": "C-2.5. For all such D the tests of C-2.4 are defined and independent of the choices. Every principal triple gives the same central element, fixed by all holomorphic automorphisms, and satisfies the generating condition. Analytic evenness implies evenness, with equivalence for adjoint D. For an even orbit a central quotient tests exactly the relative sign in its kernel.",
+  "stmt_deps": [
+    "C-2.4"
+  ],
+  "proof_deps": [
+    "CountingPrincipalOrbit",
+    "JosephFiniteModules"
+  ],
+  "bmsz": {
+    "scope": "Counting 2.4–5. Every connected complex reductive group D, Lie algebra 𝔡. Use nilpotents with zero central coordinate, including zero.",
+    "issue": 786,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/parity.md",
+      "lean/blueprint/src/chapters/analytic_evenness.tex",
+      "lean/blueprint/src/chapters/analytic_comparison.tex",
+      "lean/CombUnipotent/Analytic/PrincipalWitness.lean",
+      "lean/CombUnipotent/CountingProof/DualRows.lean",
+      "lean/CombUnipotent/CountingProof/AnalyticEvenness.lean",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=6"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/parity.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Suppose $(e,h,f)$ and $(e,h',f')$ have the same raising\nelement. Then $h'-h\\in\\mathfrak d^e\\cap[e,\\mathfrak d]$.\nOn the adjoint strings of the first triple this space\nis the sum of the positive-weight highest lines.\nIndeed the highest line lies in the raising image\nprecisely on a nontrivial string. For the least remaining\nweight $j$ and the difference component $v_j$, conjugate\nthe second triple by $\\exp_D(v_j/j)$. This fixes $e$\nand subtracts $v_j$ from $h'$ in weight $j$, changing\nonly higher weights otherwise. The bracket expansion\nterminates by weight increase. Repeating finitely\ngives the same neutral element. Now the lowering\ndifference has weight $-2$ in $\\mathfrak d^e$ and\nmust be zero. For conjugate raising elements first\ntransport one by a conjugating group element.\nThis proves the necessary triple conjugacy, including\nzero, on the group in question.\n\nWrite $z_h=\\exp_D(\\pi i h)$. It is central exactly\nwhen all the adjoint weights are even by P1 and the\nintegral string decompositions. Thus $z_{\\rm pn}$\nis central. Every other principal choice gives that\nsame element by conjugacy, as does transport by any\nholomorphic automorphism by P1. For an arbitrary\norbit $z_h$ is determined up to conjugacy. Its equality\nwith the central reference is independent of that\nchoice. These arguments give the definition and its\nindependence for every connected complex reductive\ngroup, including nonsimple groups with central tori.",
+      "uses": [
+        "CountingPrincipalOrbit",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally $z_h=z_{\\rm pn}$ implies that $z_h$ is central,\nhence ordinary evenness. In an adjoint group both\ncentral elements must be one for any even orbit,\nso the converse holds. In general for an even orbit\nthe exact obstruction is $z_h z_{\\rm pn}^{-1}$ in\nthe centre. For a central quotient by a discrete\nsubgroup the Lie algebra and triples are unchanged\nand the obstruction must belong to that subgroup.\nThe quotient has local charts by disjoint translation\nof a sufficiently small identity neighbourhood, and\nexponentials descend by uniqueness. This proves the\ngroup comparison used in the sign quotient below.",
+      "uses": [
+        "CountingPrincipalOrbit",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

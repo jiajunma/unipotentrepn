@@ -1,0 +1,64 @@
+{
+  "id": "UnitaryPrimitiveStep",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/unitary.md §F1",
+  "statement": "At rank n, the two moment maps in (E5) link the large and small self-adjoint orbits by quotient by the kernel with form (F2). Each length shortens by one with unchanged primitive sign. Over a small nilpotent orbit the large image is empty or a single orbit, with the stated inverse criterion.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "UnitaryRealMoments",
+    "CountingEquation711",
+    "CountingGoodUnitaryPairs"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. For the histories in Counting 7.5 take the good unitary signature with successive widths the column sizes of the dual transpose, the ordinary or determinant-covered group and its indicated sector at every stage. Use real primitive Hermitian signs in the imaginary dual.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/unitary.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/positive.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/unitary.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Read the imaginary dual by\n$A\\mapsto\\operatorname{tr}(R A)$ for self-adjoint $R$\nas in A5.\nWe take Hermitian forms linear in the first variable.\nConjugating a form from the second-variable convention\nof A5 leaves each real diagonal value and the adjoint\nmatrix unchanged. For $T$ in the injective locus of E3,\nlet $B=T^*/\\sqrt2:V\\to W$. Under this real convention\n$i\\mu(T)$ and $i\\nu(T)$ correspond to\n$$\n              R=B^*B,\\qquad S_0=BB^*.                          \\tag{F1}\n$$\nIndeed multiplication by $i$ converts the imaginary\npart of the trace in (E5) to that trace. The map $B$\nis onto. Its kernel is $\\ker R$, and\n$$\n   (Bv,Bw)_W=(v,Rw)_V,\\qquad BR=S_0 B.                         \\tag{F2}\n$$\nThus the smaller operator and space are exactly the\ninduced operator on $V/\\ker R$ with the form in (F2).\nConversely for self-adjoint $R$ of rank $n$ this form\non the quotient is nondegenerate and defined on both\nslots. Any isometry to $W$ yields such a $B$ and\n$T=\\sqrt2 B^*$ by composition with the quotient map.\nIt realizes both equations. Nilpotence of either\noperator implies that of the other by\n$R^{j+1}=B^* S_0^j B$ and (F2).",
+      "uses": [
+        "UnitaryRealMoments",
+        "CountingEquation711"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a nilpotent use the mutually orthogonal chains of\nA5. A length-$j$ generator $v$ with primitive entry\n$(v,R^{j-1}v)=\\pm1$ for $j\\ge2$ descends to $Bv$ of\nlength $j-1$, with\n$$\n        (Bv,S_0^{j-2}Bv)_W=(v,R^{j-1}v)_V .\n$$\nThe whole shortened chain has this antidiagonal,\nand different chains remain perpendicular by (F2).\nLength one disappears. Conversely a specified smaller\norbit determines all the longer rows of a possible\nlarge point by lengthening each row by one, keeping\nits sign. The required number of length-one rows is\n$k-\\dim\\ker S_0$, and the remaining two inertia\nindices of $V$ force their signs. If those counts\nare possible, constructing the large chains and then\nusing the converse of (F2) realizes this point.\n\nIn particular for a small nilpotent orbit $\\mathcal S$,\n$\\mu(\\nu^{-1}(\\mathcal S)\\cap\\mathcal X^\\times)$ is\nempty or is a **single** large orbit $\\mathcal O$.\nWe suppress $i$ in real frequency coordinates. Each\npoint of $\\mathcal O$ has as preimage the full torsor\nof E3. On the histories of H5 the nonempty case always\nholds, since the list of signs at the preceding stage\nis exactly the shortening of the current one. This last\nstatement is a comparison of lists. We will see by\ninduction below that the smaller wavefront coefficient\nindeed has those signs.",
+      "uses": [
+        "CountingEquation711",
+        "CountingGoodUnitaryPairs",
+        "UnitaryRealMoments"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "CountingProposition614",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/standards.md §Z8",
+  "statement": "C-6.14. The coherent map (6.26) on the primed pair spaces is W_b × W_g equivariant and injective. It takes every tensor product of the corresponding basal vectors of (4.4) to exactly the glued basal vector as in (K63).",
+  "stmt_deps": [
+    "KLVMarkedStandards"
+  ],
+  "proof_deps": [
+    "KLVStandardInduction",
+    "KLVLowestCompact",
+    "KLVBasedFamilies",
+    "KLVRegularPairs",
+    "KLVCoherentFlags",
+    "KLVProductColumns",
+    "CountingTheorem41",
+    "CountingProposition613",
+    "CountingLemma66"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/standards.md",
+      "papers/BMSZ_JEMS_correction.tex#L282",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/standards.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "At a strictly dominant real point, (K61) has\nthe split parameter $\\xi q|_{\\mathfrak a_s}$,\nthe compact Cartan standard of (K57)–(K59)\nwith lowest character $\\Gamma_q|_T$ by Z4,\nand the nonpositive choice of radical on\nthat split parameter. These are the\nsubmodule standard conventions for $X$ in\n(4.4) on the pair. Its unique simple\nsubmodule is $L_{-R_0}(\\gamma,q)$ by E5.\nThe argument constructed the compact Cartan\npair and the induced action, and proved\nsimplicity, nonduplication and exhaustion\nat the regular point. There is no character\nindependence or globalization hypothesis\nin this comparison.",
+      "uses": [
+        "KLVStandardInduction",
+        "KLVLowestCompact",
+        "KLVBasedFamilies",
+        "KLVRegularPairs",
+        "KLVCoherentFlags",
+        "KLVProductColumns",
+        "CountingTheorem41",
+        "CountingProposition613",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows by W1 and regular evaluation that\nthe two families of (4.4), writing a bar over\nthe parameter of the simple family, are\n$$\n             \\Psi_\\gamma=A_{-R_0} E_\\gamma,\\qquad\n             \\Psi_{\\bar\\gamma}=A_{-R_0} B_\\gamma(1).              \\tag{K62}\n$$\nIndeed a strictly dominant real representative\nexists in the coset by adding a large positive\nmultiple of $2\\rho_{R_0}$ to a real representative\nof the coordinate residues. At this point both\nvalues have just been identified, and C-4.1\ngives uniqueness. For existence on the entire\ncoset use (K48). At **every** regular point of\n(3.3) Z5–Z7 give the marked standard at that\npoint, with the same imaginary system and\nthe order from a strict real direction in the\nmarked chamber, and E5 gives its unique simple\nsubmodule. These are exactly the fixed-system\nvalues of (K62). This is also a prescription\nfor using (4.4) where a real-part chamber\nwould be different. If one instead reorders\nthe positive system there, (K49), (K51) and\n(K53) compute that change with its labels.\nThe two interpretations are not tacitly\nidentified.",
+      "uses": [
+        "KLVStandardInduction",
+        "KLVLowestCompact",
+        "KLVBasedFamilies",
+        "KLVRegularPairs",
+        "KLVCoherentFlags",
+        "KLVProductColumns",
+        "CountingTheorem41",
+        "CountingProposition613",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The system $-R_0$ restricts to the two negative\nfactor systems by (6.20). Thus (K55) for this\nsystem is precisely (6.26) by the first\nequality of (K62), with no orbit-dependent\nscalar. W6 proves injectivity and equivariance\nfor $W_b\\times W_g$. The second equality of\n(K62), U6 and W6 give\n$$\n       \\varphi(\\Psi_{\\bar b}\\otimes\\Psi_{\\bar g})\n                     =\\Psi_{\\overline{\\Phi_1(b,g)}}.              \\tag{K63}\n$$\nThis proves C-6.14 on the actual primed pair\nspaces. In the two index cases only the first\ncopy is the image in (6.26). The simultaneous\ncomparison on both copies was used in U1–U6.\nAll identities include the rank-zero membership\nand covering conventions of C1, and an empty\nset of basis vectors gives the zero injection.",
+      "uses": [
+        "KLVStandardInduction",
+        "KLVLowestCompact",
+        "KLVBasedFamilies",
+        "KLVRegularPairs",
+        "KLVCoherentFlags",
+        "KLVProductColumns",
+        "CountingTheorem41",
+        "CountingProposition613",
+        "CountingLemma66"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

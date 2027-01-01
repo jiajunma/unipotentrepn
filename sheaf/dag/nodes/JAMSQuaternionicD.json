@@ -1,0 +1,76 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438G",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "thm:qfull"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:qfull@prop_11_18_D",
+    "scope": "Declaration Quaternionic.prop_11_18_D in the group thm:qfull. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/quaternionic.tex#L380",
+      "lean/CombUnipotent/CountingProof/QuaternionicExtended.lean#L115"
+    ]
+  },
+  "id": "JAMSQuaternionicD",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem prop_11_18_D (h : OrbitInput dp .D) :\n    Function.Injective (basis ∘ rowsOfD h) ∧\n    Set.range (basis ∘ rowsOfD h) = Diagrams .Dstar (bvCols dp .D) :=\n  (full_D h).prop_11_18",
+    "declaration": "Quaternionic.prop_11_18_D",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.QuaternionicExtended",
+    "span": [
+      115,
+      0,
+      118,
+      23,
+      115,
+      8,
+      115,
+      20
+    ],
+    "statement": "theorem prop_11_18_D (h : OrbitInput dp .D) :\n    Function.Injective (basis ∘ rowsOfD h) ∧\n    Set.range (basis ∘ rowsOfD h) = Diagrams .Dstar (bvCols dp .D)"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Reduce to the empty selection by Lemma~\\ref{lem:qinput}.\n  Theorem~\\ref{thm:qfold} evaluates the actual lifts, and\n  Lemma~\\ref{lem:qrows} supplies the inverse on the stated\n  codomain. The product of the split sets is nonempty precisely\n  when every $a_i\\le b_i$. Equality of the singleton cycles implies\n  equality of the paintings, so their descents agree.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/quaternionic.tex#L380",
+  "source": "lean/blueprint/src/chapters/quaternionic.tex#L380",
+  "statement": "[Propositions 11.18 and 11.19 on the original shapes]\n\n  On the disjoint union over primitive selections for the dual\n  partition, the iterated lift is injective. Its image consists of\n  all individual typed diagrams of the BV shape, each taken with\n  coefficient one. Both sets are empty precisely for inputs that\n  are not quasi-distinguished. Equal $D^*$ cycles give equal\n  signatures after descent.",
+  "stmt_deps": [
+    "Lean.Quaternionic.signedC",
+    "Lean.Quaternionic.signedD",
+    "Lean.Quaternionic.shape_step",
+    "Lean.Quaternionic.Columns.regular",
+    "Lean.Quaternionic.signedC_injective",
+    "Lean.Quaternionic.signedD_injective",
+    "Lean.Quaternionic.signedC_spec",
+    "Lean.Quaternionic.signedD_spec",
+    "Lean.Quaternionic.signedC_surj",
+    "Lean.Quaternionic.signedD_surj",
+    "Lean.Quaternionic.liftC",
+    "Lean.Quaternionic.liftD",
+    "Lean.Quaternionic.liftC_diagram",
+    "Lean.Quaternionic.liftD_diagram",
+    "Lean.Quaternionic.foldC",
+    "Lean.Quaternionic.foldD",
+    "Lean.Quaternionic.foldC_eq",
+    "Lean.Quaternionic.foldD_eq",
+    "Lean.Quaternionic.cycleC",
+    "Lean.Quaternionic.cycleD",
+    "Lean.Quaternionic.rowsC_injective",
+    "Lean.Quaternionic.diagramC_unique",
+    "Lean.Quaternionic.diagramD_unique",
+    "Lean.Quaternionic.descentD_eq"
+  ],
+  "target": true
+}

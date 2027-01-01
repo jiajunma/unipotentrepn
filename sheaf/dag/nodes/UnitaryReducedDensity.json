@@ -1,0 +1,80 @@
+{
+  "id": "UnitaryReducedDensity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/unitary.md §F2",
+  "statement": "For an injection over a small nilpotent orbit the symplectic density gives exactly (F3) including the Haar normalization of the fibre and the factor (2π)^(l−m). The orbit half dimensions differ by m−l. Empty fibres contribute zero.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "UnitaryPrimitiveStep",
+    "UnitaryRealMoments",
+    "RealNilpotentStrata",
+    "RealOrbitTempered"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. For the histories in Counting 7.5 take the good unitary signature with successive widths the column sizes of the dual transpose, the ordinary or determinant-covered group and its indicated sector at every stage. Use real primitive Hermitian signs in the imaginary dual.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/unitary.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/positive.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/unitary.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the nonempty case of F1 let the dimension of\n$\\mathcal S$ be $2d_H$. Take $l=n^2$ and $m=nN$.\nThe following identity uses the actual Haar normalization\nof D1 and E7. For any compact smooth $b$ on\n$\\mathcal X^\\times$ put $\\nu_*(b\\,dT)=w\\,d\\eta$ as\nin E7. Then\n$$\n (2\\pi)^{l-m}\\int_{\\mathcal S} w\\,d\\beta_{\\mathcal S}\n   =\\int_{\\mathcal O}\n       \\left(\\int_{H_{\\rm mat}} b(T_\\xi h)\\,dh\\right)\n                                        d\\beta_{\\mathcal O}(\\xi),\n           \\qquad \\mu(T_\\xi)=\\xi .                             \\tag{F3}\n$$\nHere $H_{\\rm mat}$ is the ordinary matrix group of $W$.\nThis is an integration formula for densities. We give\nits determinant proof, including the case of nontrivial\nstabilizer on the smaller orbit.",
+      "uses": [
+        "UnitaryPrimitiveStep",
+        "UnitaryRealMoments"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $T$ put\n$$\n   L=\\{-TY:Y\\in\\mathfrak h\\},\\qquad\n   K=\\{AT:A\\in\\mathfrak g\\}.\n$$\nHere $K$ denotes a tangent space, unrelated to compact\nsubgroups. We have $K=\\ker d\\nu=L^\\perp$ for $\\Omega$.\nFor the first equality E3 gives both a submersion and\ntransitivity on its fibres. Explicitly the differential\nof the orbit map has constant rank by translation.\nIts image cannot cover the fibre if this rank is\nsmaller than the fibre dimension, by countably many\nconstant rank charts of measure zero. The second\nequality follows from (E5). Similarly $\\ker d\\mu=L$\nby the differential formula and double perpendicular.\nSet $D=K\\cap L$. Equivariance implies\n$$\n d\\mu(K)=T_\\xi\\mathcal O,\\quad\n d\\nu(L)=T_\\eta\\mathcal S,\\quad\n T_T\\nu^{-1}(\\mathcal S)=K+L,\\qquad \\eta=\\nu(T).\n$$\nThe restrictions of $\\Omega$ to $K,L$ pull back the\nKirillov forms of $\\mathcal O$ and the **negative** of\nthat of $\\mathcal S$, respectively. Indeed evaluate\n$d\\mu_A$ on the vector of $A'$ and differentiate the\ncoadjoint action to get $\\xi([A,A'])$. For $\\nu$ the\nHamiltonian has the opposite sign by (E5). In particular\n$\\dim D=l-2d_H$ since $\\mathfrak h\\to L$ is injective.\nIt follows that\n$$\n              \\tfrac12\\dim\\mathcal O=m-l+d_H.                  \\tag{F4}\n$$",
+      "uses": [
+        "UnitaryRealMoments",
+        "RealNilpotentStrata"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose an ordered basis $D_0,L_1$ of $L$ with $D_0$\na basis of $D$, giving volume one in the tangent Haar\ndensity of the small matrix group. Complete $D_0$ in\n$K$ with $K_1$. Add a list $D'$ pairing dually with\n$D_0$ in $\\Omega$ to obtain a basis of $\\mathcal X$.\nThis is possible since $(K+L)^\\perp=D$. Let $p_L,p_K$\nbe the absolute divided top powers of $\\Omega$ on\n$L_1,K_1$. The ambient volume on\n$(D_0,L_1,K_1,D')$ is $p_L p_K$, since every $D_0$\nmust pair with $D'$ and the middle lists are orthogonal.\nThe volume of $d\\nu(L_1,D')$ in $d\\eta$ is $p_L^2$.\nIndeed pair with the Haar basis $D_0,L_1$ and use\n$d\\nu_Y=-\\Omega(-TY,\\cdot)$. The $D_0,D'$ block has\nabsolute determinant one, $D_0,L_1$ pairs to zero,\nand the alternating matrix on $L_1$ has determinant\n$p_L^2$ by a symplectic basis change.",
+      "uses": [
+        "UnitaryRealMoments"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus on the kernel basis $(D_0,K_1)$ the fibre\ndensity $dT/d\\eta$ has value $p_K/p_L$. Multiplying\nby $d\\beta_{\\mathcal S}$ on the base directions\n$d\\nu(L_1)$ gives $(2\\pi)^{-d_H}p_K$ on the tangent\nof the inverse image. The further factor\n$(2\\pi)^{l-m}$ gives precisely\n$(2\\pi)^{-\\dim\\mathcal O/2}p_K$ by (F4).\nThis is the product of Haar on $(D_0,L_1)$ and\n$d\\beta_{\\mathcal O}$ on $d\\mu(K_1)$. The sign of\na right inverse parametrization of the fibre has no\neffect on absolute densities. All empty determinants\nhere are one. Submersion charts for $\\nu$ and the\nbundle charts of E3 for $\\mu$ now give (F3) by\nordinary change of variables and a partition of unity.\nTo include supports approaching other orbits, apply\nthe equality first to nonnegative functions on the\nstratum by exhaustion. Both sides are finite for\ncompactly supported ambient tests, by L5 applied to\nthe smooth pushforward and the compactly supported\nintegrated function on the rank stratum. Alternatively\ndominate by a nonnegative compact bump. This proves\n(F3) for the required tests. If F1 has empty image,\n$w$ vanishes on $\\mathcal S$ by the submersion charts.",
+      "uses": [
+        "UnitaryRealMoments",
+        "RealOrbitTempered",
+        "UnitaryPrimitiveStep"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

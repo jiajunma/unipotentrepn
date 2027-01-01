@@ -1,0 +1,50 @@
+{
+  "id": "CharacterParametrix",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/trace.md §T5",
+  "statement": "Formula (T6) holds for a word nonvanishing in principal symbol on the test support. In particular Σ satisfies the nilpotent inclusion (T7).",
+  "stmt_deps": [
+    "LocalCharacterTest"
+  ],
+  "proof_deps": [
+    "CharacterLocalProduct",
+    "CharacterWeightedNorm",
+    "CharacterTypeGrowth"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/trace.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "If a word operator scaled by the power of $h/i$\ncorresponding to its degree has leading polynomial\n$p$ nonvanishing on a neighbourhood of the support\nof $f$, construct a right-hand test for that operator\nby starting at $f/p$. Subtract its defect from $f$\none power at a time, correcting by the desired\ncoefficient divided by $p$. By T4 each correction\nis smooth and supported in $\\operatorname{supp} f$.\nThrough any order $l$ this gives\n$$\n    Q_h(f)=(h/i)^s dU(A)\n           Q_h\\left(\\sum_{j<l} h^j b_j\\right)+R_l              \\tag{T6}\n$$\nfor $A$ of filtered degree $s$, with $R_l$ as in T4.\nThe same induction works for multiplication on the\nother side and uniformly for compact families with\na common lower bound on $|p|$ there. It also works\nfor a word with complex coefficients by complex\nlinearity and the actual homogeneous symbol.\nIf $A\\in I$ the main term vanishes by T2. Taking\narbitrarily large $l$ gives\n$$\n              \\Sigma\\ \\subset\n     \\mathfrak g_0^*\\cap V(\\operatorname{gr} I)                 \\tag{T7}\n$$\nunder complexification. Multiplying by $i$ for (A.1)\ndoes not affect the algebraic inclusion, by homogeneity.\nIn particular $\\Sigma$ consists of nilpotent elements.",
+      "uses": [
+        "CharacterLocalProduct",
+        "CharacterWeightedNorm",
+        "CharacterTypeGrowth"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

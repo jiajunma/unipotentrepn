@@ -1,0 +1,72 @@
+{
+  "id": "CharacterLocalProduct",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/trace.md §T4",
+  "statement": "The expansion (T5) holds with local differential coefficients to every order, also for left and right Lie letters, uniformly on bounded sets in the estimates of T3. Translation by exp(hX) has principal multiplier exp(iξ(X)).",
+  "stmt_deps": [
+    "LocalCharacterTest"
+  ],
+  "proof_deps": [
+    "CharacterShrinkingTest",
+    "SchwartzFourier"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/trace.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For smooth compactly supported frequency symbols\nthe product of the two tests in (T3) has the expansion\n$$\n             Q_h(f)Q_h(g)\\sim Q_h(f\\star g),\n \\qquad f\\star g=\\sum_{j\\ge0}h^j B_j(f,g),\\qquad B_0(f,g)=fg.\n                                                                  \\tag{T5}\n$$\nEach $B_j$ is a finite sum of products of derivatives\nof the two factors with polynomial coefficients in\nthe dual coordinates. In particular it vanishes off\nthe intersection of their supports. The meaning of\nthe expansion through $j<l$ is a remainder of order\n$h^l$ in operator norm and $h^{l-C}$ in each of the\nstronger estimates of T3, where $C$ depends on the\nestimate but is independent of $l$. It will always\nbe possible to take $l$ arbitrarily large before\ntaking an asymptotic coefficient.",
+      "uses": [
+        "CharacterShrinkingTest",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is a proof including uniformity. Make the initial\ncharts small enough that the product stays in a larger\nchart. In their logarithms set\n$$\n       Z=h^{-1}\\log(\\exp hX\\exp hY).\n$$\nSubstitute $Y=h^{-1}\\log(\\exp(-hX)\\exp hZ)$ for fixed\n$X$, using the absolute Jacobian in $Z$. The inverse\nmap and the Jacobian are smooth at $h=0$, with values\n$Z-X$ and one. Use cutoffs smoothly extended by zero,\ninserting a larger output cutoff identically one on\nthe product support. Work throughout on a smaller\nstar-shaped chart so the inverse formula is available\nat every intermediate Taylor parameter on that support.\nFor instance take the initial norms below $\\epsilon$,\nthe output norm below $4\\epsilon$, and the chart for\nthe inverse product larger than $8\\epsilon$, shrinking\n$\\epsilon$ as necessary.",
+      "uses": [
+        "CharacterShrinkingTest",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A fixed number of parameter or coordinate derivatives\nof the inverse formula is bounded by a polynomial in\n$|X|+|Z|$. This follows by writing the logarithm at\n$h$ as the integral of its derivative along the segment\nfrom zero and differentiating smooth functions on\nthe larger compact chart. The elementary product\nbound $|Z|\\le C(|X|+|Y|)$ holds at each parameter,\nby the mean value theorem. Thus the differentiated\nintegrand is rapidly decreasing in $(X,Z)$ to\narbitrary order, from $\\check f(X)$ and the derivatives\nof $\\check g(Y)$. Taylor remainder integrated in $X$\nis $O(h^l)$ in every fixed Schwartz seminorm in $Z$.\nAt zero all nonconstant cutoff jets vanish. The\ncoefficients are convolutions of derivatives with\npolynomial factors, by the homogeneous Taylor terms\nof the inverse map. Fourier inversion gives precisely\nthe asserted differential expressions. The extra\nchart cutoff for the resulting operators changes\nonly rapid tails. This proves (T5). The same proof\nallows Schwartz symbols and arbitrary bounded sets\nin these spaces.",
+      "uses": [
+        "CharacterShrinkingTest",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We will use products with linear and polynomial\nsymbols too. For $X\\in\\mathfrak g_0$ write\n$D_h(X)=(h/i)dU(X)$. Left multiplication by $D_h(X)$\nhas leading symbol $\\xi(X)f(\\xi)$, and has differential\ncoefficients supported on $\\operatorname{supp} f$.\nIndeed use a point mass at $sX$ in the first inverse\nFourier variable and apply $(1/i)\\partial_s$ at zero.\nAll the estimates above hold after this derivative.\nAt order zero the inverse formula is translation by\n$-sX$, giving the indicated sign. Use the same\nargument on the right. Iteration gives the expansion\nfor every word. In particular occurrences of a polynomial\nsymbol may be cut off identically one near the other\ncompact support if the same ordering of letters is\nretained. In this assertion the coefficient of every\norder is cut off in the expansion. For the single\nletter this agrees with multiplying by $Q_h$ of the\ncutoff linear function, since (T5) has the same local\ndifferential coefficients. The same point-mass argument\nwithout differentiation gives leading symbol\n$e^{i\\xi(X)} f(\\xi)$ for multiplication by $U(\\exp hX)$\nwith $X$ in a bounded set.",
+      "uses": [
+        "CharacterShrinkingTest",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

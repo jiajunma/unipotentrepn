@@ -1,0 +1,70 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438B",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "cor:counting_bd_inj"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "cor:counting_bd_inj@cor_10_10",
+    "scope": "Declaration DualPart.Counting.cor_10_10 in the group cor:counting_bd_inj. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/selected_descent.tex#L609",
+      "lean/CombUnipotent/CountingProof/BDInjective.lean#L75"
+    ]
+  },
+  "id": "CountingDescentInjective",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem cor_10_10 (h : OrbitInput dp (bdLabel b)) (hw : w ∈ selections dp (bdLabel b)) :\n    Function.Injective (fun t : BD dp b w ↦\n      (firstStep h hw t,t.val.signature.1,t.val.signature.2,t.val.selectedBit)) := by\n  intro t s he\n  simp only [Prod.mk.injEq] at he\n  have hu := Prod.ext he.2.1 he.2.2.1\n  cases dp with\n  | nil => exact bd_empty_inj h hw t s hu\n  | cons x ds =>\n    have h₁ : bdDescend h hw t = bdDescend h hw s := Subtype.ext he.1\n    apply bd_double_inj h hw t s _ hu he.2.2.2\n    rw [h₁]",
+    "declaration": "DualPart.Counting.cor_10_10",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.BDInjective",
+    "span": [
+      75,
+      0,
+      86,
+      11,
+      75,
+      8,
+      75,
+      17
+    ],
+    "statement": "theorem cor_10_10 (h : OrbitInput dp (bdLabel b)) (hw : w ∈ selections dp (bdLabel b)) :\n    Function.Injective (fun t : BD dp b w ↦\n      (firstStep h hw t,t.val.signature.1,t.val.signature.2,t.val.selectedBit))"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "A common first descent gives a common second descent. The\n  signature identity on the fixed erased shapes determines the\n  tail signature, including the one-row case. The bit recovers\n  the tail from that signature. Apply the two-step inverse\n  and then $E^{-1}$. At the empty partition only the label\n  remains and the signature distinguishes the two $B$ labels.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/selected_descent.tex#L609",
+  "source": "lean/blueprint/src/chapters/selected_descent.tex#L609",
+  "statement": "[Counting, Corollary 10.10 for $B,D$]\n\n  For every admissible selection the first descent, signature\n  and bit $\\varepsilon_\\tau$ determine $\\tau$ uniquely.",
+  "stmt_deps": [
+    "Lean.DualPart.Counting.bd_cm_selection",
+    "Lean.DualPart.Counting.bdNaive",
+    "Lean.DualPart.Counting.bdDescend",
+    "Lean.DualPart.Counting.bdDescend_of_absent",
+    "Lean.DualPart.Counting.bdDescend_cancel",
+    "Lean.DualPart.Counting.double_eq",
+    "Lean.DualPart.Counting.bdDescend_tail",
+    "Lean.DualPart.Counting.bdDescend_symbol",
+    "Lean.DualPart.Counting.bdDescend_bit",
+    "Lean.DualPart.Counting.doubleMap",
+    "Lean.DualPart.Counting.doubleMap_fst",
+    "Lean.DualPart.Counting.doubleMap_tail",
+    "Lean.DualPart.Special.same_shapes",
+    "Lean.DualPart.prop_11_4_injective",
+    "Lean.DualPart.same_tail_signature",
+    "Lean.DualPart.same_tail_multiset",
+    "Lean.DualPart.double_injective_signature",
+    "JAMSOrthogonalInverse"
+  ],
+  "target": true
+}

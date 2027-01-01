@@ -1,0 +1,71 @@
+{
+  "id": "CharacterFibreRank",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/dimension.md §P5",
+  "statement": "The rank of the form (P4) at one orbit point has a finite bound independent of j and n.",
+  "stmt_deps": [
+    "CharacterWordOrder"
+  ],
+  "proof_deps": [
+    "CharacterLocalizedWords",
+    "CharacterTranslateDecay",
+    "CharacterLeadingPositive",
+    "CharacterIsolatedOrbit"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Take a nonzero unitary action with smooth compact-finite vectors. Fix a connected orbit S relatively open in Σ, of dimension 2d. A test along S means a compact symbol on any chart on which Σ is just the orbit.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/dimension.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/dimension.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Form the Gram matrix $G_h$ of all $M N_h$ operators\nin Hilbert–Schmidt norm. We claim\n$$\n      \\limsup_{h\\downarrow0}\\frac{\\operatorname{tr}G_h^2}{N_h}\n                                                   \\le C M       \\tag{P9}\n$$\nwith $C$ independent of $n,j,M$ and the orthonormal\nlist. For a fixed lattice difference $l=(z-y)/h$\nwrite $g_y^{-1}g_z=\\exp(hX_h)$. Then\n$X_h=L_y l+o(1)$ uniformly, with $L_y$ linear\nand close to the inclusion of $\\mathfrak v$.\nBy (P7) the corresponding Gram entries converge\nuniformly to the values at $y$ of\n$$\n             \\delta_{ii'}\\int_S\n                    e^{i\\xi(L_y l)}|\\chi(\\xi)|^2\\,d\\beta_S(\\xi).\n$$\nThese integrals decrease rapidly in $|l|$, uniformly\nin $y$, with constants independent of the word list.\nIndeed the derivative along the orbit of the linear\nfunction $\\xi\\mapsto\\xi(L_y l)$ has norm at least\n$c|l|$ on this support by the same injective tangent\ntest as in P4. In chart coordinates integrate by\nparts along its gradient divided by squared gradient\nlength, with each derivative of this vector field\nbounded by a constant times $|l|^{-1}$ for $l\\ne0$.",
+      "uses": [
+        "CharacterLocalizedWords",
+        "CharacterTranslateDecay"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each $l$ there are at most $N_h$ starting\npoints and just $M$ diagonal choices of the two\nword labels. The other choices have zero limit.\nApply this bound first on any finite set of\ndifferences. For the fixed list, (P8) bounds the\ntail of the normalized sum of squares by a summable\nlattice tail, taking $r>d$. Thus the limit superior\non all differences is bounded by the sum of the\nsquared uniform bounds on the limiting integrals,\ntimes $M$. This proves (P9). In particular the\nconstants in (P8) need not be bounded as the word\ndegree varies.\n\nTake a single real cutoff $\\eta$ one near the support\nof $\\chi$ and all its translates by the small $g_y$,\nstill supported on the isolated chart. By (L8) and\n(T8), $\\|Q_h(\\eta)\\|_{\\rm HS}^2=O(h^{-d})$. Let $P_h$\nbe the spectral projection of this self-adjoint\ncompact operator for eigenvalues of absolute value\nat least $1/2$. It has rank at most $C_0 h^{-d}$.\nEvery $V_{yi}$ differs from $P_h V_{yi}P_h$ by a\nrapidly small Hilbert–Schmidt operator uniformly\non the grid. Indeed multiplication by $Q_h(\\eta)$\non both sides separately preserves it to that\norder by P3 and covariance. Off $P_h$ the inverse\nof $1-Q_h(\\eta)$ has norm at most two.",
+      "uses": [
+        "CharacterTranslateDecay",
+        "CharacterLocalizedWords",
+        "CharacterLeadingPositive",
+        "CharacterIsolatedOrbit"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "After this replacement the Gram matrix has rank\nat most $C_0^2 h^{-2d}$ since the operators now\nbelong to the endomorphisms of that finite space.\nFor fixed $M$ all normalized trace limits above\nare unchanged since the grid grows only polynomially.\nAlso $\\operatorname{tr}G_h/N_h\\to M$ by (P7).\nFor the new matrix use\n$(\\operatorname{tr} G_h)^2\\le\n  \\operatorname{rank} G_h\\operatorname{tr}(G_h^2)$,\nby Cauchy–Schwarz on its eigenvalues. Divide by\n$N_h^2$ and take limits. The result is\n$$\n                     M^2\\le C_0^2 C M/\\operatorname{vol} B .\n$$\nThis proves the uniform rank bound at $e$.",
+      "uses": [
+        "CharacterLocalizedWords",
+        "CharacterTranslateDecay",
+        "CharacterLeadingPositive",
+        "CharacterIsolatedOrbit"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

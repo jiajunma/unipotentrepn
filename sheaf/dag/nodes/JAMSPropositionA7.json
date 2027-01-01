@@ -1,0 +1,54 @@
+{
+  "id": "JAMSPropositionA7",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W6",
+  "statement": "A-A.7. For k<u the plane orbits give exactly the induced real orbits independently of all choices (A.10)–(A.11). The index is two for alternating ambient form and odd d, and one otherwise.",
+  "stmt_deps": [
+    "RealPlaneEntry"
+  ],
+  "proof_deps": [
+    "RealPlaneDegree",
+    "JAMSPropositionA4",
+    "JAMSPropositionA5",
+    "RealFormFrames"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For $k<u$ take a regular real $d$-plane in $H_0/R_0$,\nlift it to $A_1$ and complete to\n$H_0=R_0\\oplus A_1\\oplus A_2$ over $J$. Since\n$V_0=L_0^\\perp\\oplus H_0$, prescribe $-A$ zero\non $L_0^\\perp\\oplus A_1$ and any real isomorphism\non $R_0\\oplus A_2$ to $E$. The latter domain has\ndimension $k$. This gives exactly all (A.11)\nby duality. Every such $S$ takes values in $L_0$,\nis injective and is maximal. Its corner is equivalent\nto zero by W3. By W2 the leading equivalence is\nexactly conjugacy of the original planes. W4 and W5\ntherefore give the asserted bijection independently\nof all these choices, and (W6) gives two exactly\nfor $\\epsilon=-1$ and $d$ odd. This proves A.7.",
+      "uses": [
+        "RealPlaneDegree",
+        "JAMSPropositionA4",
+        "JAMSPropositionA5",
+        "RealFormFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

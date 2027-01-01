@@ -1,0 +1,60 @@
+{
+  "id": "WeylKernelLetters",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/weyl.md §E1",
+  "statement": "Schwartz symbols and kernels correspond continuously in both directions with the trace pairing (E2). Left and right Heisenberg multiplication obey (E3) and its exponential form. Implementers conjugate symbols by inverse pullback.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "SchwartzFourier",
+    "UnitaryQuotientOperators",
+    "SchwartzSymplecticPaths"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. Assume the output π is nonzero and has a finite length admissible compact-finite pair of smooth vectors. Use the matrix groups for orbit geometry and the indicated genuine actions on covers.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/weyl.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/weyl.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Let $\\mathcal X$ be the real symplectic space of dimension\n$2m$ with coordinates $T=(q,p)$ and form\n$\\Omega(T,T')=p'\\cdot q-p\\cdot q'$. Take its symplectic\nLebesgue density $dT=|\\Omega^m/m!|$. Use (UT1) with\n$\\rho(q,p)=\\sqrt2(\\partial_q+i p\\cdot x)$, where $\\partial_q$\nis the derivative along $q$ of a function of $x$. Write\n$W(y)=\\exp\\rho(y)$. For a Schwartz symbol $b$ let\n$\\operatorname{Op}(b)$ have kernel\n$$\n K_b(x,x')=(2\\pi)^{-m}\\int\n       b(-(x+x')/2,\\xi)\\,e^{i(x-x')\\cdot\\xi}\\,d\\xi .           \\tag{E1}\n$$\nPartial Fourier transform and this change of variables\nare continuous isomorphisms on Schwartz spaces, also\nfor inverse kernels. By the product expansion of D4\nthese are trace class, and diagonal integration gives\n$(2\\pi)^{-m}\\int b$. By integrating two kernels,\n$$\n \\operatorname{Tr}(\\operatorname{Op}(a)\\operatorname{Op}(b))\n                     =(2\\pi)^{-m}\\int a(T)b(T)\\,dT .          \\tag{E2}\n$$\nIndeed first use midpoints and differences, whose\nabsolute Jacobian is one, and Fourier inversion in\nthe difference variable. For any bounded operator $U$\nthe functional $b\\mapsto\\operatorname{Tr}(U\\operatorname{Op}(b))$\nis thus continuous on Schwartz space by D4. Denote the\ncorresponding distribution, with the prefactor $(2\\pi)^{-m}$\nremoved, by $b_U$. This convention has $b_1=1$ and\ndetermines the operator by testing Schwartz products.",
+      "uses": [
+        "SchwartzFourier",
+        "UnitaryQuotientOperators"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The symbols after multiplying $\\operatorname{Op}(b)$ by\n$\\rho(y)$ on the left and right, respectively, are\n$$\n          i\\sqrt2\\,\\Omega(y,T)b(T)\\mp\n                         2^{-1/2}\\partial_y b(T).              \\tag{E3}\n$$\nDifferentiate (E1) in the output variable or integrate\nby parts in the input. Multiplication by the midpoint\nis multiplication by $-q$ and the difference contributes\n$i\\partial_\\xi$ on the symbol. This gives both signs.\nEquivalently differentiation at $s=0$ of left and\nright multiplication by $W(sy)$ gives (E3). Integrating\nthe transport equations, or using translation and\nmultiplication directly in (E1), gives\n$e^{i\\sqrt2\\Omega(y,T)}b(T\\mp y/\\sqrt2)$ for $W(y)$.\nThese operations preserve Schwartz kernels. Conjugation\nby the implementing oscillator of a symplectic matrix\n$R$ takes $b$ to $b\\circ R^{-1}$. In fact (E1) is a\nSchwartz superposition of the $W(y)$ by the symplectic\nFourier expansion of $b$ in $e^{i\\sqrt2\\Omega(y,T)}$.\nThe plane wave formula follows directly by Fourier\ninversion in (E1) on test vectors. Now use covariance\nof the letters and symplectic volume preservation.",
+      "uses": [
+        "SchwartzFourier",
+        "SchwartzSymplecticPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

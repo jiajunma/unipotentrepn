@@ -1,0 +1,78 @@
+{
+  "id": "CharacterFrequencySupport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/trace.md §T7",
+  "statement": "The nonzero part of iΣ is exactly the distributional character wavefront at one, also agreeing in the unitary case with the uniform operator test. The origin belongs to Σ for every nonzero action.",
+  "stmt_deps": [
+    "LocalCharacterTest"
+  ],
+  "proof_deps": [
+    "CharacterShrinkingTest",
+    "SchwartzFourier",
+    "CharacterLocalProduct",
+    "CharacterWeightedNorm",
+    "CharacterLeadingPositive",
+    "CharacterTypeGrowth"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1).",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/trace.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/trace.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "At a nonzero $\\xi$, $\\Sigma$ is precisely the\nwavefront set of the character at the identity,\nin the real frequency convention. The ordinary\nlocal test for absence is rapid decrease of the\nFourier transform of a cutoff character in a conic\nneighbourhood of $\\xi$, with cutoff one near zero\nin logarithmic coordinates. Smooth nonzero density\nchanges do not matter. Multiplication by a smooth\ncutoff convolves with a rapidly decreasing transform,\npreserving rapid decrease in a slightly smaller\ncone. This follows by splitting the integral where\nthe convolving variable is smaller or larger than\na small fixed multiple of the output norm, and using\nthe polynomial growth of the compact distribution's\ntransform. In particular if the direction is absent,\n(T3) gives rapid decrease for every test in a small\nball about it. Indeed in the physical chart the\nkernel is\n$$\n h^{-m}(2\\pi)^{-m}\\chi(Y)\n     \\int f(\\zeta)e^{-i\\zeta(Y)/h}\\,d\\zeta .\n$$\nUse cutoff independence to fit the chosen chart.",
+      "uses": [
+        "CharacterShrinkingTest",
+        "SchwartzFourier"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely take $\\xi$ off $\\Sigma$ and choose\n$\\eta$ identically one near $\\xi$ with compact\nsupport off $\\Sigma$. For $\\zeta$ close to $\\xi$\nand a smooth density $\\psi(Y)\\,dY$ supported near\nzero consider\n$$\n       A_h(\\zeta)=\\int e^{-i\\zeta(Y)/h}\n                       \\psi(Y)\\,U(\\exp Y)\\,dY .\n$$\nWe claim $Q_h(\\eta)A_h=A_h+O(h^\\infty)$ in the\nestimates of T3. In the convolution kernel at\n$Z$ substitute\n$Y=\\log(\\exp(-hX)\\exp Z)$ with the Jacobian\nin $Z$. Factor out $e^{-i\\zeta(Z)/h}$.\nThe remaining linear phase in $X$ is\n$e^{i\\zeta(L_Z X)}$, where $L_0=1$ and\n$-L_Z X$ is the first derivative of the\nsubstitution in $h$. Make the support and chart\nso small that $L_Z^*\\zeta$ stays in the region\nwhere $\\eta$ is one on the whole output support.\nThis is possible also for the input $Q_h$ by\ncutoff independence. All orders of Taylor expansion\nof the remaining amplitude give polynomials in\n$X$. At zero the amplitude is $\\psi(Z)$.\nEvery positive order term has positive $X$ degree\nsince at $X=0$ the substitution is exactly $Z$\nat each $h$.",
+      "uses": [
+        "CharacterShrinkingTest",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The Taylor remainders after any fixed number of\n$Z$ derivatives are bounded by the corresponding\npower of $h$ times a polynomial in $|X|$. For the\nphase use the integral remainder after subtracting\nthe constant and linear terms and dividing by $h$.\nAll phases are real in the exponent multiplied by\n$i$, so differentiation introduces only polynomial\nbounds. Integration against $\\check\\eta(X)$ reads\nthe value and derivatives of $\\eta$ at $L_Z^*\\zeta$.\nOnly the zeroth term survives. Differentiating the\nfactored phase costs a fixed inverse power per\nderivative, absorbed by expanding further. This\nproves the claim in trace norm by (T2).",
+      "uses": [
+        "CharacterWeightedNorm",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now $A_h$ is bounded in operator norm by its fixed\ncompact amplitude and the local action bound.\nT6 gives rapid trace norm for $Q_h(\\eta)$, and\nhence for $A_h$. Taking traces proves absence in\nthe entire smaller cone. This proves both directions.\nFor a unitary action the same reasoning excludes\nthe direction uniformly in all unit matrix coefficients.\nConversely, if the operators $A_h$ were uniformly\nrapid in operator norm on a cone and all smaller\ncutoffs, they would have rapidly small traces\nthere. Indeed $D_K^j A_h$ costs only a fixed\ninverse power and has amplitudes in a bounded\nfinite span for each $j$, and $D_K^{-j}$ is\ntrace class for large $j$. A single local cutoff\nsuffices by the same smaller-cone convolution\nargument with the operator norm. Thus the two\ntests agree. We include the origin for a nonzero\nrepresentation, as in the orbit-closure convention\nof Counting. For a nonzero action the support\ndefined by (T3) also contains zero. Otherwise the\nclosed cone would be empty and T6 would force\n$Q_h(f)$ to tend to zero for all compact $f$,\ncontrary to its strong limit $f(0)\\operatorname{Id}$\nby dominated convergence.",
+      "uses": [
+        "CharacterLeadingPositive",
+        "CharacterTypeGrowth",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

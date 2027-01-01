@@ -1,0 +1,62 @@
+{
+  "id": "JAMSPropositionA4",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W2",
+  "statement": "A-A.4. Maximal leading entries are open dense and meet every specified transverse slice up to H-action. Their orbits are open. There is one orbit if k≥u. Otherwise the projected kernels classify orbits by the regular real d-planes in H₀/R₀ up to isometry, d=max(u−k,0).",
+  "stmt_deps": [
+    "RealPlaneEntry"
+  ],
+  "proof_deps": [
+    "RealFormFrames"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Since $H_0^\\perp=\\operatorname{im}N$ by skewness and\nrank, $R_0$ is exactly the radical on $H_0$. The map\n$N:\\ker N^2\\to R_0$ is onto with kernel $H_0$, giving\nthe dimension in (A.6). The pairing of $L_0$ with\n$H_0$ is perfect. Consequently $S\\mapsto A|_{H_0}$\nis onto the real maps $H_0\\to E$, with a linear\nsection having values $S:E'\\to L_0$. Its kernel\nconsists of $S$ with image in $\\operatorname{im}N$.\n\nTo see the full action on this quotient, for any real\n$C:V_0\\to E$ let $R:E'\\to V_0$ satisfy\n$B(v,Rw)=-D(Cv,w)$. The upper triangular isometry\n$$\n     \\begin{pmatrix}1&C&CR/2\\\\0&1&R\\\\0&0&1\\end{pmatrix}\n$$\nis the exponential of the corresponding strictly\nupper skew map. Direct multiplication conjugates\nthe entries by\n$$\n        A'=A+CN,\\qquad S'=S-NR,\\qquad T'=T+CS-A'R .            \\tag{W3}\n$$\nThe remaining upper corner in the radical commutes with\n$X$. Thus in the leading quotient all differences with\nthe same $A|_{H_0}$ are obtained, by factoring the\ndifference through $N$ and extending on a real complement.\nThe diagonal factors act by arbitrary real change in $E$\nand centralizer change of source on $H_0$.",
+      "uses": [
+        "RealFormFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The centralizer induces the whole isometry group on\n$H_0/R_0$ and arbitrary changes of its section. Indeed\ntake a real complement $D_0$ to $R_0$ in $H_0$. It is\nnondegenerate, killed by $N$, and $D_0^\\perp$ is stable\nby $N$. Extend an isometry of $D_0$ by identity. For any\nreal $f:D_0\\to R_0$ extend it by zero on $D_0^\\perp$\nand take $f-f^*$ for the ambient bilinear adjoint.\nBoth summands commute with $N$ since $Nf=fN=0$.\nThe adjoint kills $H_0$ by orthogonality to $R_0$,\nand on $H_0$ the exponential of the difference acts\nby $1+f$. It is a real centralizing isometry. This\nrealizes every required change of lift.",
+      "uses": [
+        "RealFormFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $k\\ge u$, maximality means injectivity on $H_0$.\nThis is open dense and gives one orbit by real frame\nextension in $E$. For $k<u$, maximality requires\nsurjectivity there, injectivity on $R_0$ and regularity\nof $F=H_0\\cap\\ker A$. On the first two conditions the\nkernel is a graph over a $d$-plane in $H_0/R_0$, with\nthe restriction of the quotient form. All such planes\nand graphs occur by taking an isomorphism $H_0/F\\to E$.\nThey exist since $k\\ge\\dim R_0$. The first two ranks\nare open dense by minors. On their locus the map to\nthe Grassmannian is open. In a graph chart the plane,\na map from it into $R_0$ and an isomorphism from a\ncomplement to $E$ are free coordinates. W1 now gives\nopenness and density and openness of every orbit.\nTwo entries are conjugate exactly when the planes\n$V_S$ are, by the two centralizer lifts and change\nof frame in $E$. This proves all three assertions\nof A.4 including intersection with every slice (A.7).\nFor a transverse $S$ on this locus,\n$\\dim F=(u-k)_+$ and $\\dim\\ker S=(k-u)_+$ by duality.",
+      "uses": [
+        "RealFormFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "CountingStandardStages",
+  "kind": "statement",
+  "source": "Counting v4 (9.4)–(9.5), lean/blueprint/src/chapters/written_induction.tex lines 671–727",
+  "statement": "At the common test point each induction gives exactly the class of the normalized standard of its induced label, with no scalar and for every input label.",
+  "stmt_deps": [
+    "CountingLeviCartan"
+  ],
+  "proof_deps": [
+    "CountingInducedLabels",
+    "CountingLinearStandards",
+    "KLVMovingPoint",
+    "KLVStandardInduction",
+    "CountingInducedBlocks",
+    "CompactSectionStages",
+    "PairParabolicIndependence"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Section 9 with the relevant choices there, including the small dual orbit of type I in the quaternionic cases with a nonzero bad part. Read the GL factor in its defining coordinates and pull back on both routes by (I7).",
+    "issue": 781,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_induction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=62",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=60",
+      "papers/BMSZ_JEMS_correction.tex#L260",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=63"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/src/chapters/written_induction.tex, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Use the ordinary extensions at this strict point,\nidentified with the normalized standards by\n(K61).\nTheir inner inducing pair on the split centralizer\nis the one in (K57)--(K59). This assignment\nrespects all identifications just made. It uses\nthe same compact Cartan, its character, the\nnegative imaginary Borel, the compact positive\nsum and the split character, all internal to the\ncentralizer. On a product the compact positive\ndegrees add. To verify the product rule directly,\ntake the moving point of Z1 in the two centralizer\nflags. The respective normal modules on the two\nclosed compact orbits have exterior product the\nnormal module on their product. The normal\ndeterminants multiply and the independent normal\nderivatives concatenate. Taking sections on that\nproduct tensors the two section spaces, by the\nequalizer for two finite affine covers over the\nfield. Equivalently the relative complexes at\neach compact type tensor, with their only nonzero\ndegrees adding by (K59). The simultaneous central\nkernel acts trivially on the external product,\nso these identifications descend and preserve\nall compact components and the remaining sign.",
+      "uses": [
+        "CountingInducedLabels",
+        "CountingLinearStandards",
+        "KLVMovingPoint",
+        "KLVStandardInduction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each route first induce to the Levi, then\nto the required isometry group. The result is\none induction from the computed centralizer\nby N2. Indeed in the refined radical the outer\nradical is stable and the quotient is the inner\none, so the two normalizing traces add. In the\ncompact model send a refined section $f$ to the\nsection with value $l\\mapsto f(kl)$ at $k$,\nwhere $l$ belongs to the compact Levi. Its\ninverse evaluates at $l=1$. The two covariances\nand Lie differentiation give inverse maps as\nin N2. All actions preserve the finite compact\nspans and this uses only algebraic tensor\nproducts on pairs.\n\nThe refined parabolic need not be in the order of\n(K61) for the new label. Both orders use the\nsame full Levi and the paired compact frames.\nThey are real flag parabolics. In fact a generic\ngrading in the split part orders its nonzero\neigenspaces in opposite pairs, and an inner\nrefinement adds a sufficiently small generic\nLevi grading to the outer one. Each gives the\nstabilizer of the successive positive spaces.\nThe comparison (I5)--(I6) therefore gives the\nsame class in both orders, with the same inducing\npair. It proves that the small induction gives\nexactly the small standard class, and the ambient\none exactly the glued standard class. If $m=0$\nboth statements follow from the identity rule\nand the scalar character.",
+      "uses": [
+        "CountingInducedLabels",
+        "CountingInducedBlocks",
+        "CompactSectionStages",
+        "PairParabolicIndependence",
+        "KLVStandardInduction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "JAMSInducedRealCycle",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W8",
+  "statement": "For the given extension of A-9.5 the joint character cycle is supported on the same old terms with zero linear coordinate. The terms of the indicated shape induce by the corrected signed rule with the full actual coefficients.",
+  "stmt_deps": [
+    "RealPlaneEntry",
+    "CharacterOrbitCycle"
+  ],
+  "proof_deps": [
+    "JAMSRealSignedInduction",
+    "JAMSTheoremA3",
+    "SmallerLeviAction",
+    "BoundedPairAdmissible",
+    "CharacterSingleLimit",
+    "CharacterWeightedNorm",
+    "CharacterInductionLimit"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages. At A-9.5 use a given extension on the Levi of the smaller smooth admissible finite length action. Apply the signed rule to the real terms of the specified shape.",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "For the extension used in 9.5, the commuting linear\ngroup acts on the smaller representation through a\nfinite-dimensional algebra by N3. In a product test\nnear the identity its value at $\\exp hY$ is the\nidentity plus terms of order $h$ with coefficients\nin that algebra. To see that these terms cannot\nalter the leading degree, use the following trace\nargument. Each fixed endomorphism $D$ commuting\nwith the smaller action acts locally finitely on\nthe finite compact spaces. Its minimal polynomial\non the whole pair divides the one in that algebra.\nSplit into generalized eigenspaces by the polynomial\nprojections, which are continuous on the given\naction. They are given smooth actions of the same\nkind, with admissible finite length pairs. A\nnilpotent part times a commuting smoothed compact\nfinite test has trace zero by nilpotence. Approximate\nas in T2. The functional for $D$ is therefore a\nlinear combination of the characters of these\nsummands. By L4 and L6 none has larger leading\ndegree than the initial action, since all top\nmeasures are positive and add. Expand in a fixed\nbasis of the algebra, using a small physical chart\nand the Schwartz estimates of M5 and L6. Only the\nidentity term survives. This proves that the Levi\ncycle is exactly the old cycle with zero in the\nlinear coordinate, with no extra dimension factor.\nLocal product coordinates through a finite common\nkernel use the same tangent Haar measures. Hence\nthe formula applies to each top real term of the\nindicated shape. The direct proof on symbols of\nProposition 9.5\ndoes not require this trace argument.",
+      "uses": [
+        "JAMSRealSignedInduction",
+        "JAMSTheoremA3",
+        "SmallerLeviAction",
+        "BoundedPairAdmissible",
+        "CharacterSingleLimit",
+        "CharacterWeightedNorm",
+        "CharacterInductionLimit"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

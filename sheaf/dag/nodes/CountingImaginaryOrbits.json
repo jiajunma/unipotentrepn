@@ -1,0 +1,68 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438C",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "thm:imaginary"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:imaginary@prop_10_15",
+    "scope": "Declaration BMSZ.Counting.prop_10_15 in the group thm:imaginary. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/real_points.tex#L145",
+      "lean/CombUnipotent/CountingProof/Imaginary.lean#L34"
+    ]
+  },
+  "id": "CountingImaginaryOrbits",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem prop_10_15 (h : OrbitInput dp (root s)) (hs : RowType C s 0)\n    (hq : quaternionic s) (ht : T ∈ C.g) (hc : HasColumns T (bvCols dp (root s))) :\n    Finite (ImaginaryClasses C T) ∧\n    Nat.card (FamilyAt dp s C.gradingSignature) = Nat.card (ImaginaryClasses C T) := by\n  let e := imaginary_paintings h hs hq ht hc\n  exact ⟨Finite.of_equiv _ e,Nat.card_congr e⟩",
+    "declaration": "BMSZ.Counting.prop_10_15",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.Imaginary",
+    "span": [
+      34,
+      0,
+      39,
+      46,
+      34,
+      8,
+      34,
+      18
+    ],
+    "statement": "theorem prop_10_15 (h : OrbitInput dp (root s)) (hs : RowType C s 0)\n    (hq : quaternionic s) (ht : T ∈ C.g) (hc : HasColumns T (bvCols dp (root s))) :\n    Finite (ImaginaryClasses C T) ∧\n    Nat.card (FamilyAt dp s C.gradingSignature) = Nat.card (ImaginaryClasses C T)"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The BV shape determines the special orbit. For nonempty type D\n  the first two columns have distinct heights. The empty case is\n  the zero space. Multiplication by $i$ preserves all power ranks\n  and intertwines conjugation in both directions. Compose the\n  resulting equivalence on quotients with Corollary~\\ref{cor:qmatrix}.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/real_points.tex#L145",
+  "source": "lean/blueprint/src/chapters/real_points.tex#L145",
+  "statement": "[Counting, Proposition 10.15]\n\n  For a good parity input of type $C^*$ or $D^*$ and a fixed real\n  form, the paintings of that signature are in bijection with\n  \\[\n     G\\backslash\\bigl(i\\mathfrak g_0\\cap\\mathcal O\\bigr),\n     \\qquad \\mathcal O=d_{\\mathrm{BV}}(\\check{\\mathcal O}).\n  \\]",
+  "stmt_deps": [
+    "Lean.Quaternionic.Corresponds.signsAt",
+    "Lean.Quaternionic.Corresponds.orbits",
+    "Lean.Quaternionic.Corresponds.orbit_label",
+    "Lean.Quaternionic.real_class_C",
+    "Lean.Quaternionic.real_class_D",
+    "Lean.Quaternionic.special_iff",
+    "Lean.BMSZ.Orbit.RealSpecial",
+    "Lean.BMSZ.Orbit.RealSpecial.complex",
+    "Lean.BMSZ.Orbit.positive_intertwiner",
+    "Lean.BMSZ.Orbit.special_of_odd",
+    "Lean.BMSZ.Orbit.EvenRows.det_of_special",
+    "Lean.BMSZ.Orbit.real_special_iff",
+    "Lean.BMSZ.Orbit.special_classes",
+    "Lean.BMSZ.Orbit.EvenRows.balanced",
+    "Lean.BMSZ.Orbit.EvenRows.real_iff_complex",
+    "Lean.BMSZ.Orbit.EvenRows.two_real"
+  ],
+  "target": true
+}

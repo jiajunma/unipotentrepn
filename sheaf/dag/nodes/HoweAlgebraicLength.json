@@ -1,0 +1,62 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438G",
+    "hypotheses": [],
+    "issue": 50,
+    "labels": [
+      "thm:ac_full_length"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:ac_full_length@algebraic_length",
+    "scope": "Declaration BMSZ.AC.Model.algebraic_length in the group thm:ac_full_length. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/ac_full_length.tex#L4",
+      "lean/CombUnipotent/AC/RealizedLength.lean#L33"
+    ]
+  },
+  "id": "HoweAlgebraicLength",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Howe's algebraic finite length assertion, on the actual full quotient. -/\ntheorem algebraic_length : AlgebraicLength Z :=\n  Z.algebraic_length_of_compact fun hs _ _ _ _ _ M hl T hr ↦\n    Z.finite_types hs M hl T hr",
+    "declaration": "BMSZ.AC.Model.algebraic_length",
+    "kind": "theorem",
+    "module": "CombUnipotent.AC.RealizedLength",
+    "span": [
+      32,
+      0,
+      35,
+      31,
+      33,
+      8,
+      33,
+      24
+    ],
+    "statement": "/-- Howe's algebraic finite length assertion, on the actual full quotient. -/\ntheorem algebraic_length : AlgebraicLength Z"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The weighted filtration gives the ascending chain condition.\n  The preceding compact multiplicity theorem supplies the other\n  hypothesis of Theorem~\\ref{thm:hw_algebraic_criterion}. Thus the\n  invariant subspaces also satisfy the descending chain condition.\n  Use the prescribed operators to obtain existence and uniqueness\n  under the vacuum identities. For the last assertion the two\n  moment substitutions give the scalar towers and commute in the\n  polynomial algebra. Apply Theorem~\\ref{thm:ac_realized} to this\n  realization. Neither finite length nor the construction of the\n  action used the orbit bound.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/ac_full_length.tex#L4",
+  "source": "lean/blueprint/src/chapters/ac_full_length.tex#L4",
+  "statement": "[Algebraic length and Lemma 8.5]\n\n  For classical covers, every realization of the full algebraic\n  lift of a finite length source has finite length. Under the two\n  vacuum square identities one such realization exists and is\n  unique. This proves the length assertion of Issue 50, including\n  the zero quotient and both sheets. For the representation bound\n  of Lemma 8.5 assume also the target witness of Issue 151, an\n  occurring target shape, the source annihilator bound, and\n  containment of the right inverse image of the source orbit closure\n  in the left inverse image of the target orbit closure. The unique\n  realization then satisfies the target annihilator bound.",
+  "stmt_deps": [
+    "Lean.BMSZ.AC.Model.finite_types",
+    "Lean.BMSZ.AC.Model.admissible_realization",
+    "Lean.BMSZ.AC.HC.detector",
+    "Lean.BMSZ.AC.HC.finiteLength_of_acc",
+    "Lean.BMSZ.AC.HC.finiteLength_of_good",
+    "Lean.BMSZ.AC.HC.AlgebraicCriterion",
+    "Lean.BMSZ.AC.HC.algebraic_criterion",
+    "Lean.BMSZ.AC.Model.length_of_compact",
+    "Lean.BMSZ.AC.Model.algebraic_length_of_compact",
+    "Lean.BMSZ.AC.Model.bounded_of_realizes"
+  ],
+  "target": true
+}

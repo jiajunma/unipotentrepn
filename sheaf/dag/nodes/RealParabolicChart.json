@@ -1,0 +1,71 @@
+{
+  "id": "RealParabolicChart",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/induction.md §M1",
+  "statement": "The metric Levi is conjugate to the prescribed Levi and has K_M=K∩P. One has G=KP with smooth local sections and the invariant form identifies 𝔲 with the dual of 𝔤/𝔭.",
+  "stmt_deps": [
+    "RealInducedFlags"
+  ],
+  "proof_deps": [
+    "JosephParabolicIncidence",
+    "RealPairPolar",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Use G with real parabolic P=MU and the entire specified Levi including components. Use the induced group only for the section trace. For the geometric statements take a nilpotent real Levi orbit S of dimension 2d, b=dim U.",
+    "issue": 709,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/induction.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "In the derived algebra use the Killing form and its\npositive metric obtained by pairing with the negative\nCartan involution. The complex root description gives\n$\\mathfrak p^\\perp=\\mathfrak u$ on the derived part.\nThus $\\mathfrak p=\\mathfrak l\\oplus\\mathfrak u$ with\n$\\mathfrak l=\\mathfrak p\\cap\\theta\\mathfrak p$, by\ntaking the metric complement of $\\mathfrak u$ inside\n$\\mathfrak p$ and restoring the centre. The intersection\nis a Lie subalgebra projecting isomorphically to the\nLevi quotient. Its adjoint algebra is stable under metric\nadjoints.",
+      "uses": [
+        "JosephParabolicIncidence",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $Z$ be the element of this Levi on the ambient derived\npart dual by the Killing form to the functional\n$\\operatorname{tr}_{\\mathfrak u}\\operatorname{ad}$.\nIt is central in the Levi and real. It has strictly\npositive eigenvalues on $\\mathfrak u$. Indeed in the\nquotient Levi its Cartan coordinate is dual to the sum\nof the radical roots, twice the difference of ambient\nand Levi half-sums. Pairings of this sum with simple\ncoroots are zero in the Levi and strictly positive\noutside, since the Levi positives there have nonpositive\npairings. The Killing form used on the quotient is\nwell defined since the radical pairs to zero with\nthe parabolic. On the successive levels by root height\noutside the Levi the action depends only on the Levi\nprojection. It is semisimple since the operator commutes\nwith its metric adjoint. The opposite levels have\nnegative weights by duality. The centralizer Lie\nalgebra is exactly $\\mathfrak l$. The involution\nnegates $Z$ by the trace definition on the opposite\nradical, which is the dual Levi module.",
+      "uses": [
+        "JosephParabolicIncidence",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every lift of the same element of the Levi quotient\nin $\\mathfrak p$ is conjugate to $Z$ by a unique\nelement of $U$. Solve in order of increasing positive\nweight. In weight $r$ the new conjugating coordinate\nenters with coefficient $-r$ and all other terms use\nlower weights only. Exponential coordinates on the\nparabolic radical give triangular multiplication by\nthe finite upper triangular exponential and logarithm,\nalso on its canonical lift through a cover. Since\nthe trace functional and quotient form are invariant\nby $P$, this proves $Z_P(Z)\\simeq P/U$. A different\nLevi has the central lift of the same element, so\nconjugate and transport $\\sigma$ to use $M=Z_P(Z)$.",
+      "uses": [
+        "JosephParabolicIncidence"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the polar decomposition of an element centralizing\n$Z$, the metric adjoint of its adjoint action also\nfixes $Z$ by $\\theta Z=-Z$. Both polar factors then\nfix $Z$, and the noncompact factor belongs to the\nidentity component of the centralizer by taking\npositive powers. Thus $M$ has compact group\n$K_M=K\\cap M=K\\cap P$. The last equality follows\nsince $K\\cap P$ preserves the metric Levi and the\ntrace element. Also\n$\\mathfrak g=\\mathfrak k+\\mathfrak p$ by adding the\nCartan transform to each negative weight vector.\nHence the compact orbit of the identity flag in\n$G/P$ is open, closed by compactness, and meets\nevery component by the polar decomposition of $G$.\nIt is all of $G/P$. Multiplication has smooth local\nsections by the tangent sum. Every invariant\nnondegenerate form pairs opposite weights perfectly,\nso restricts nondegenerately to $\\mathfrak m$ and\nidentifies $\\mathfrak u=(\\mathfrak g/\\mathfrak p)^*$.",
+      "uses": [
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

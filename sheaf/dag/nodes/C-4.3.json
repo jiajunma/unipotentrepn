@@ -1,0 +1,83 @@
+{
+  "id": "C-4.3",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H12",
+  "statement": "C-4.3 with the chamber correction. The final-character bijection is CountingFinalCharacters. At nonintegral imaginary roots the sign condition cannot in general be dropped, even in the regular genuine metaplectic case. This correction does not change the use of coherent simple classes in §§4, 6 and 9.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CountingFinalCharacters",
+    "CountingMarkedFamilies",
+    "CountingOrdinaryParity",
+    "CountingCartanPeriods",
+    "CountingTheorem45",
+    "CountingLemma47",
+    "CountingProposition614",
+    "CountingProposition616",
+    "CountingLemma94"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/counting/cartans.md",
+      "lean/blueprint/papers/klv/standards.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "For every $n\\ge2$ take the genuine metaplectic\ngroup over $\\operatorname{Sp}(2n,\\mathbf R)$\nwith the compact Cartan, and the lattice of the\nprojection to the linear symplectic group. Order\ntype $C_n$ in the usual decreasing coordinates\nwith positive long roots $2e_i$. Take\n$$\n           \\nu_i=n-i+\\tfrac12\\quad(i<n),\\qquad\n           \\nu_n=-\\tfrac12 .\n$$\nEvery positive short pairing is a strictly\npositive integer since $\\nu_{n-1}=3/2$ and the\nearlier coordinates are larger. The long pairings\nare nonzero half-integers. Thus $\\nu$ is regular\ndominant for (3.3). All roots are imaginary, the\ncompact positives are the differences, and\n$\\delta_i=(n+1-i)-(n+1-2i)=i$. The torus in\nthe maximal compact is the determinant double\ncover. Equivalently one winding in any one\ncoordinate changes sheet. Hence the genuine\ncharacters have all coordinates half-integral\nmodulo the integers, by taking the square root\nof the determinant times arbitrary integral\ncharacters. Take $\\Gamma_\\nu$ of differential\n$\\nu+\\delta$ and extend by the lattice. This\nis a parameter by (4.2), and H4 gives a nonzero\nsimple value at this regular dominant point.\nBut the last positive imaginary long coroot\nhas pairing $-1/2$. Therefore the printed map\ndoes not even take values in (11.2)(d).",
+      "uses": [
+        "CountingFinalCharacters",
+        "CountingMarkedFamilies",
+        "CountingOrdinaryParity",
+        "CountingCartanPeriods"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This affects the marking of a surviving family\nby a final character. The two bases and their\nevaluation at a fixed marking in H4–H5 are\nunchanged. In particular C-4.5 uses the flag\ncoordinates and C-4.7 uses simple or zero\nspecialization. The two-block comparison C-6.14\nidentifies the submodule standards at one strict\nregular point and extends by unique continuation.\nC-6.16 uses the surviving simple basis and the\nevaluation projector, as in\nZ8–Z9. The induction\ncomparisons of §9 use those same families.\nNone of these steps requires the unmodified\nmap on a nonintegral imaginary wall.",
+      "uses": [
+        "CountingFinalCharacters",
+        "CountingTheorem45",
+        "CountingLemma47",
+        "CountingProposition614",
+        "CountingProposition616",
+        "CountingLemma94"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  },
+  "target": true
+}

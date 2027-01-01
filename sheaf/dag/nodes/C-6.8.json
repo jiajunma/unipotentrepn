@@ -1,0 +1,62 @@
+{
+  "id": "C-6.8",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/conventions.md §F8",
+  "statement": "C-6.8. Use the given real or quaternionic structure for stability of a null half. In all ten rows a split standard space, when it exists, is unique up to structure-preserving isomorphism at fixed dimension.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "C-6.1",
+    "CountingSplitSpaces",
+    "C-6.2"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2 and 6. Use the ten original group labels and actual central sectors. Include the empty diagram and zero spaces. Use the reversed top pairing in C04 and the stipulated orientations and covers.",
+    "issue": 755,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/conventions.md",
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/orientation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=46"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/conventions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In C-6.7–8 use the given $j$ on $V_0$ for the stability\ncondition. A complex subspace is the complexification of\na real subspace when stable under the given conjugation,\nby taking real and imaginary parts. For $j^2=-1$ a\nstable subspace has the paired basis of F5. In particular\na split stable plane in that case has even complex\ndimension. Choosing a different operator just on the\nplane would not check the required condition.",
+      "uses": [
+        "C-6.1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For fixed dimension there is at most one split space up\nto structure-preserving isomorphism. The unconstrained\nlinear and alternating real cases use real bases,\nquaternionic bases or real symplectic bases as appropriate.\nFor a Hermitian form or a real symmetric form a null half\nforces equal indices by injective projection to both\nsigns. Conversely pair positive and negative axes and take\ntheir diagonal. For the alternating quaternionic case\nuse the Hermitian form $B(x,jy)$ of T1. On a stable\nplane the two null conditions agree because $j$ maps the\nplane onto itself. The diagonal construction is then by\nwhole quaternionic pairs, so the equal indices must also\nbe even. For symmetric quaternionic spaces T1 gives a\nsingle structure in each even dimension before imposing\nthe split condition. A stable half exists precisely\nin dimensions divisible by four, using one null pair\nper two quaternionic pairs as there. The orientations\nmatch by F5 and the stable plane has the required\ncomponent by F6. In real orthogonal type, if the\norientation is initially wrong, compose with a real\nreflection in positive dimension. At zero use the\nprescribed unit. This proves the uniqueness assertion\nfollowing C-6.8, including both cover labels.",
+      "uses": [
+        "CountingSplitSpaces",
+        "C-6.1",
+        "C-6.2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

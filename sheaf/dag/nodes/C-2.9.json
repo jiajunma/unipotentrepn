@@ -1,0 +1,50 @@
+{
+  "id": "C-2.9",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/conventions.md §F1",
+  "statement": "C-2.9. The four deletion tests are equivalent to prefix closure, to weak letter order on predecessors and to placement in letter order with a diagram at each stage. The individual strip restrictions are the sign and trivial steps of §§7–8.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "CountingPairedStrips"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2 and 6. Use the ten original group labels and actual central sectors. Include the empty diagram and zero spaces. Use the reversed top pairing in C04 and the stipulated orientations and covers.",
+    "issue": 821,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/conventions.md",
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=7"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/conventions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In C-2.9 order the letters $\\bullet,s,r,c,d$. A Young\ndiagram in positive coordinates is a finite lower set for\nthe componentwise order. The four deletion tests of C-2.8\nare precisely the four proper nonempty letter prefixes.\nAll the prefixes are lower sets if and only if the letter\nat any predecessor is no later than the letter at the\ngiven box. In the forward direction take the shortest\nprefix containing the box. In the reverse direction use\nthe inequality for every predecessor. It suffices to\ncompare immediate neighbours in rows and columns, since\na path to a predecessor by these steps stays inside the\ndiagram.\n\nThis is also equivalent to the existence of an order of\nplacing the individual boxes with the indicated letter\norder and a diagram at every stage. Within a single\nletter use increasing sum of coordinates, breaking ties\narbitrarily. Every strict predecessor of the same letter\nhas smaller sum. Conversely take the stages just after\neach block of equal letters. Absent letters just repeat\na diagram. The remaining conditions say precisely that\neach $s,r$ step is a vertical strip and each $c,d$ step\na horizontal strip. Thus the successive sign and trivial\ninductions in the strip calculation\nuse exactly these choices. A choice of order *within* a\nletter contributes no factor to a multiplicity.",
+      "uses": [
+        "CountingPairedStrips"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

@@ -1,0 +1,58 @@
+{
+  "id": "C-6.1",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/conventions.md §F5",
+  "statement": "C-6.1. The alternating and quaternionic dimensions are even. In the orthogonal rows the corrected top pairing gives the stated two opposite unit choices, with conjugacy in positive real dimension and the unique preferred choice at zero and in quaternionic type. The quaternionic orthogonal group is connected.",
+  "stmt_deps": [
+    "CountingMarkedBlocks"
+  ],
+  "proof_deps": [
+    "CountingSplitSpaces"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2 and 6. Use the ten original group labels and actual central sectors. Include the empty diagram and zero spaces. Use the reversed top pairing in C04 and the stipulated orientations and covers.",
+    "issue": 821,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/conventions.md",
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/counting/blocks.md",
+      "lean/blueprint/src/chapters/orientation.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=41"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/conventions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For C-6.1 take the complex spaces in §6.1 with the given\nform and antilinear operator $j$ when specified.\nThe alternating reduction of T1\ngives pairs of dual lines in $C,\\widetilde C$.\nIf $j^2=-1$, each nonzero $u$ and $ju$ are independent,\nsince $ju=zu$ would give $-1=|z|^2$. Continue on the\nquotient, lifting partners in pairs. This proves the\neven dimension statements also in $A_{\\mathbb H},C^*,D^*$.\n\nUse the corrected top pairing\nin dimension $m$ throughout,\n$$\n   B_{\\rm top}\\left(\\bigwedge_i u_i,\\bigwedge_i v_i\\right)\n             =\\det[B(u_i,v_{m+1-j})]_{i,j=1}^m .               \\tag{F5}\n$$\nThe printed pairing would give $(-1)^n$ on the\nantidiagonal frame of (6.7) for $m=2n$, contradicting\n(6.4) for odd $n$. The corrected pairing gives one for\nevery such frame and changes by $(-1)^{ab}$ relative\nto multiplication of the two corrected pairings on an\northogonal sum of dimensions $a,b$, by interchanging\nthe two blocks in the second list.",
+      "uses": [
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The top line has nondegenerate symmetric pairing,\nso its two unit vectors are negatives. A real\nnonisotropic reflection exchanges them in positive\nreal orthogonal dimension, and (6.6) picks one in\ndimension zero. For $D^*$ use the orthonormal frame\nof quaternionic pairs in T1. Multiplying its ordered\nwedge by $i^n$ gives pairing one in (F5). Any other\nnonzero list of the form (6.5) differs by the determinant\nof a complex linear map commuting with $j$. This\ndeterminant is positive by conjugate generalized\neigenspaces and even dimension at every real eigenvalue.\nNormalization forces the ratio to be one.\n\nFor completeness the $D^*$ isometry group is connected.\nIn this frame $B$ has matrix one and $j$ is a real\northogonal matrix times conjugation. Hence the group\nis closed under $g\\mapsto g^*$ by transpose and\nconjugation. For $P=g^*g$, its positive powers commute\nwith $j$ by spectral decomposition, and\n$(P^t)^{\\mathsf T}=(P^{\\mathsf T})^t=P^{-t}$.\nThus $gP^{-t/2}$ joins $g$ to a unitary member.\nA unitary orthogonal matrix is real, and commuting with\nthe real complex structure identifies this compact\nsubgroup with $\\mathrm U(n)$. It is connected by\ndiagonalization and rotation of eigenvalues. This also\nexplains why a reversal of the preferred sign cannot\ncome from an isometry. At zero the group is trivial.\nConsequently the prescribed orientations in the statement\nare unique up to conjugacy. Their use in the Cartan\nidentification is given next.",
+      "uses": [
+        "CountingSplitSpaces"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

@@ -1,0 +1,96 @@
+{
+  "id": "CountingMarkedFamilies",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H4",
+  "statement": "The ordinary extension and its unique simple subobject in (H5) give two coherent bases by alternating sections. At each regular dominant point the simple sections are exactly the simple pairs and the ordinary expansion has only nonnegative proper boundary terms besides the leading simple once.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CountingArbitraryExtension",
+    "CountingFlagLabels",
+    "CasianNormalModule",
+    "CasianD1",
+    "CasianD2",
+    "CasianF4",
+    "CasianExactSections",
+    "CasianLocalization",
+    "CountingTheorem41",
+    "CasianD4",
+    "CasianScalarRing",
+    "CasianF1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/klv/families.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "Take the flag with roots $R=-P$ for the submodule\nconvention. Its physical scalar at $q\\in\\Lambda$\nand its flat type, before the normal determinant\nof L5, are\n$$\n   t=\\xi q-\\rho(P),\\qquad\n   \\sigma_R=\\Gamma_q|_T-2\\delta(P)+p(-P).                         \\tag{H5}\n$$\nThese are (K12) and L1 with the changed imaginary\nsigns. The shift $-2\\delta$ uses integral root\ncharacters, including on the components. Write\n$\\mathcal I_\\gamma(q)$ for H3 on this label.",
+      "uses": [
+        "CountingArbitraryExtension",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It has a unique simple subobject\n$\\mathcal L_\\gamma(q)$, in the category with\n$J$ action. A nonzero subobject must meet the\nleading orbit by the definition of ordinary push.\nThere the equivariant module is simple by (18)\nand transitivity, so two nonzero subobjects have\nnonzero intersection. Finite length gives the\nclaim and every other factor lies on the proper\nboundary. Conversely a simple equivariant module\nis obtained this way. Its support is closed by\nusing the support of its coherent order symbols\nprojected along conic fibres, equivalently testing\nintersection with the zero section. On a maximal\norbit of the support, after removing the other\nclosures and the boundary, the module is given by\n(18). Indeed functions vanishing there act locally\nnilpotently by localization, and D1 takes the\ncommon kernel. It is coherent over functions on\nthe orbit since the tangent letters are generated\nby compact fields, and on a finite set of generators\nthe group translates suffice. More explicitly,\nthe normal basis makes the kernel finitely generated\nover tangential operators by expanding operator\ngenerators. Choose an equivariant coherent\nfunction submodule containing those finitely many\ngenerators locally. Such submodules exhaust any\nequivariant quasi-coherent sheaf here. Twist to\nclear denominators on finitely many flag opens as\nin L3 and take finite algebraic group spans of\nsections as in L4, using a linearized projective\nembedding. The same argument works on a stable\nopen by extending quasi-coherently by ordinary\npush first. The submodule is stable under the\ncompact fields and therefore all tangential\noperators. It is a homogeneous bundle by pulling\nback to the group. Its stabilizer action has the\nprescribed scalar differential after removing\nthe determinant by (18). The connected unipotent\npart is trivial and the component algebra is\nsemisimple by compact averaging. Project to an\nirreducible summand and use restriction adjunction\nto embed the original simple into the corresponding\nordinary push. This proves exhaustion. Restriction\nrecovers the orbit and the type uniquely.",
+      "uses": [
+        "CountingArbitraryExtension",
+        "CasianNormalModule",
+        "CasianD1",
+        "CasianD2",
+        "CasianF4",
+        "CasianExactSections",
+        "CasianLocalization"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Evaluation of sheaf cohomology with alternating\nsigns gives two coherent families $I_\\gamma$ and\n$B_\\gamma$. Here is the argument at all twists.\nCohomologies have finite generation, admissibility\nand the required central action by D4, L2 and the\nbounds of L4. Tensor by a line of weight $\\xi\\beta$\nfor $\\beta\\in Q_\\iota$ shifts $q$ to $q+\\beta$,\nby (H5), the diagonal differential and the inverse\nline twist. This carries ordinary pushes and simple\nsubobjects to their counterparts. The lines exist\non the same flag since the complex group of §4\nhas the same derived flag variety by the hypotheses\non $d\\iota$. The compact action through that group\nis algebraic on $J$ by F1. Filtering the trivial\nbundle of a finite tensor through $\\iota$ by its\nBorel weight lines gives the tensor equations as in\nW1. At a regular dominant\n$q$ in (3.3) the system $-P$ is antidominant in\nthe sense of L3. All higher cohomologies vanish\nand L4 identifies these sections with the two\nregular bases of pairs. For the simple basis this\nalso uses the fact that a simple of generalized\ncharacter has exact character. The matrix of\nthe ordinary sections has ones on the diagonal,\nnonnegative entries and only proper boundary\nterms off the diagonal. C-4.1 transfers this\nmatrix and both bases to families on the whole\ncoset.",
+      "uses": [
+        "CountingTheorem41",
+        "CasianD4",
+        "CasianScalarRing",
+        "CasianExactSections",
+        "CasianLocalization",
+        "CasianF1",
+        "CountingFlagLabels"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

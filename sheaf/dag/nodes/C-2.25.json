@@ -1,0 +1,70 @@
+{
+  "id": "C-2.25",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/conventions.md §F2",
+  "statement": "C-2.25. Ordered bipartitions classify simple representations of the signed groups. The common-dot and four-letter procedure computes the Cartan multiplicities with the corrected ordered endpoints and the required even-sector operations of §8.",
+  "stmt_deps": [
+    "CountingPairPaintings"
+  ],
+  "proof_deps": [
+    "SignedPermutationLabels",
+    "C-2.9",
+    "CountingPairedStrips",
+    "CountingProposition81",
+    "CountingProposition82",
+    "CountingBadCoefficient",
+    "CountingGoodCoefficient"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2 and 6. Use the ten original group labels and actual central sectors. Include the empty diagram and zero spaces. Use the reversed top pairing in C04 and the stipulated orientations and covers.",
+    "issue": 821,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/conventions.md",
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/counting/cartans.md",
+      "lean/blueprint/papers/counting/labels.md",
+      "lean/blueprint/papers/counting/paintings.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=14"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/conventions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For C-2.25 write $B_m=\\{\\pm1\\}^m\\rtimes\\mathfrak S_m$\nand $D_m$ for its even sign subgroup. On restriction to\nthe diagonal signs the weight spaces are indexed by\nsubsets of the coordinates. In a simple module they form\na single permutation orbit since each orbit sum is stable.\nTaking the space at one subset identifies that sector with\nrepresentations of its permutation stabilizer. Indeed the\ninverse is induction after extending by the specified\ndiagonal character. The different translates have distinct\ndiagonal characters, and projection onto one of them followed\nby translation recovers every summand. Consequently the\nirreducible labels for $B_m$ are ordered pairs of partitions\nof total size $m$ by the two Specht factors of the stabilizer,\nincluding $m=0$, as in B3.",
+      "uses": [
+        "SignedPermutationLabels"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the actual marked Cartan terms of\nR6–R7. An unmarked Cartan\ncan support several character choices. Use one term per\nstabilizer orbit of such choices. On the paired block\nthe quadratic character of $H_t$ gives the common dot\nshape by I4. On each\nremaining signed block the trivial character adds a row on\nthe left and the determinant adds a column on the right.\nOn a pure permutation block one first induces to the\nsigned block. A trivial character then gives all divisions\nof a row and a sign character all divisions of a column\nbetween the two sides, once each, by restriction to the two\npermutation stabilizers. Apply induction in stages and the\ntwo independent strip rules of U1.\nTogether with F1 this gives the ordered colors. The block\nsizes and signature conditions select exactly the chains\nof U2–U3. This proves\nthe multiplicity explanation with the actual ranges of §8.\n\nThere are two qualifications when passing to an even sign\ngroup. For an induction followed by restriction one must\nrestrict the entire term. Distinct ordered endpoints related\nby exchange have the same restriction and their coefficients\nadd. An equal endpoint gives both halves in positive rank.\nFor direct even induction one instead uses the paired\nembedding and the selected half of I4, as in U2–U3.\nThus the informal sign and trivial rule applies to the\nletters in the ordered calculation, with the indicated\nsector operations at the end. In rank zero there is just the\ntrivial character and no splitting.",
+      "uses": [
+        "C-2.9",
+        "CountingPairedStrips",
+        "CountingProposition81",
+        "CountingProposition82",
+        "CountingBadCoefficient",
+        "CountingGoodCoefficient"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

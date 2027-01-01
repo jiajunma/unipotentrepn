@@ -1,0 +1,87 @@
+{
+  "id": "C-3.7",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/conventions.md §F3",
+  "statement": "C-3.7. An isomorphism of the integral Coxeter systems preserves the Jantzen matrix on integral indices. This implies (3.9) by transport to the image coset.",
+  "stmt_deps": [
+    "JosephMovingProjective",
+    "HeckeNormalization"
+  ],
+  "proof_deps": [
+    "HeckeMultiplication",
+    "SoergelSummands",
+    "SoergelCompletedColumn",
+    "JosephAllOnes",
+    "JosephWallColumn",
+    "CountingLemma35",
+    "JosephProjectiveTest",
+    "SoergelGraphFlag",
+    "SoergelHom",
+    "JosephIntegralCoset",
+    "JosephSimpleBasis",
+    "CountingLemma34"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §3. Complex reductive Lie algebra, complex coefficients and shifted highest weights. Retain the integral reflection group separately from the stabilizer of the coset.",
+    "issue": 712,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/conventions.md",
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/joseph/lefschetz.md",
+      "lean/blueprint/papers/joseph/deformation.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=19"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/conventions.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "For C-3.7 let $H,H'$ be the two integral groups, and\n$\\eta$ an isomorphism preserving the simple sets. Use the\nsimple generators of the equal-parameter algebra of\nH1. Their quadratic and braid\nrelations agree under $\\eta$ since the orders of products\nof two generators agree. The induced isomorphism takes\nreduced expressions to reduced expressions by applying\nthe same argument to the inverse. It preserves the\nsubword order, standard basis and bar involution (computed\non the generators and the parameter). Thus the bar-fixed\nbasis with its specified lower congruence is carried\nto the corresponding basis. For uniqueness subtract two\ncandidates and take a maximal nonzero coefficient of the\ndifference. It must be bar-fixed, impossible for a\npolynomial supported in just the strictly positive or\njust the strictly negative powers.",
+      "uses": [
+        "HeckeMultiplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are the comparison steps for just the block of\nthe dominant point. This order of proof avoids invoking\nC-3.6. For every simple integral $s$ the longest integral\nelement $b$ has $b\\alpha_s<0$. At a wall with stabilizer\n$\\langle s\\rangle$ the surviving Verma column at $b$\ntherefore gives $d(x,b)=d(xs,b)$ by the root-sign test\nT5.\nOne can extend the translation lattice separately for\neach such wall without changing this regular block. Hence\n$d(x,b)=d(b,b)=1$. This supplies both testing projectives\nof K1.\nUse the lifted projective calculation K2–K7 in this one\nroot coset. For a reduced word for $y$ the unique\nindecomposable carrying graph $y$ after completion has\ngraph ranks $d(x,y)$. The graded summand constructed\nin H5–H9 has the same graph with multiplicity one,\nscalar degree-zero endomorphisms and no endomorphisms\nin negative degrees. It stays indecomposable by K7.\nIts graph ranks from the graded flags are $h_{x,y}(1)$.\nThis proves (M) of H10\nin this block. Fixed directions extend both sides of\nthe bimodules by the same polynomial variables, with\npositive degrees. They preserve the ranks and the\nendomorphism test. Thus the columns $T_y$ are exactly the\nspecialized bar-fixed basis for this Coxeter system. The group-basis coefficient pairing\nis preserved by the bijection $\\eta$. Take the dual bases\nin (M). By C-3.5 the integral part can be inverted by\nitself, so this gives\n$$\n              a_\\Lambda(u,v)=\n              a_{\\Lambda'}(\\eta(u),\\eta(v)),\\qquad u,v\\in H .\n$$\nThis proves the assertion for two different ambient\nalgebras, including products and the trivial group.",
+      "uses": [
+        "SoergelSummands",
+        "SoergelCompletedColumn",
+        "JosephAllOnes",
+        "JosephWallColumn",
+        "CountingLemma35",
+        "JosephProjectiveTest",
+        "SoergelGraphFlag",
+        "SoergelHom"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For (3.9) take a regular dominant $\\lambda\\in\\Lambda$\nand $d\\in D(\\Lambda)$ as in (3.8). Use **$d\\Lambda$**\nas the target coset. Its integral roots are $d\\Delta(\\Lambda)$\nby transport of coroot pairings. Since $d$ takes the\npositive integral roots into positive roots, it takes them\nonto the positive integral roots of that target. Hence\n$d\\lambda$ is regular dominant there and $u\\mapsto dud^{-1}$\nis an isomorphism of the two integral Coxeter systems.\nIt need not normalize the original one. In the target\nblock the shifted highest weights are\n$(dud^{-1})d\\lambda=du\\lambda$ and $dv\\lambda$.\nThe simple and Verma expansion for these actual weights\nis the same as the expansion at those indices in the\noriginal ambient block, by C-3.5 and regular evaluation.\nThis gives (3.9) as claimed.",
+      "uses": [
+        "CountingLemma35",
+        "JosephIntegralCoset",
+        "JosephSimpleBasis",
+        "CountingLemma34"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Soergel|Kazhdan.Lusztig|Iwahori.Hecke|Verma module|hard Lefschetz|Hodge.Riemann|Bott.Samelson|nil.Hecke|Hecke algebra|Lusztig|Gelfand.Kirillov|Chevalley.*invariant",
+        "result": "One bibliographic line in NumberTheory/HeckeRing. No comparison theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

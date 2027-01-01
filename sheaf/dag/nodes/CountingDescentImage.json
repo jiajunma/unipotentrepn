@@ -1,0 +1,85 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438E",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "thm:counting_cm_image"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:counting_cm_image@prop_10_8_total",
+    "scope": "Declaration DualPart.Counting.prop_10_8_total in the group thm:counting_cm_image. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/selected_descent.tex#L40",
+      "lean/CombUnipotent/CountingProof/CMImageTotal.lean#L34"
+    ]
+  },
+  "id": "CountingDescentImage",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Both clauses of Proposition 10.8 on (10.6), including absent rows.\nThe last letter is computed on the descended selection itself. -/\ntheorem prop_10_8_total (h : OrbitInput dp (cmLabel b)) (hw : w ∈ selections dp (cmLabel b)) :\n    (∃! t, cmDescend h.parity hw t = ρ) ↔\n      ρ ∈ bdList dp.tail b w.descendCM ∧\n        (first dp = second dp → ρ.selectedSymbol ≠ some .s) := by\n  cases dp with\n  | cons x dp =>\n    rw [first_cons,← first_tail,List.tail_cons]\n    exact prop_10_8_selected h hw\n  | nil =>\n    have he : w = ∅ := by simpa [selections,primitivePairs,regular] using hw\n    subst w\n    cases b with\n    | false => have := h.length_C rfl; simp at this\n    | true =>\n      rw [show PPSet.descendCM ∅ = ∅ by ext; simp [PPSet.mem_descendCM]]\n      have hs := prop_11_16_bijOn h (Or.inr rfl)\n      have he : ρ ∈ cmDescentImage [] (cmLabel true) ↔\n          ρ ∈ bdList [] true ∅ ∧ (first [] = second [] → ρ.selectedSymbol ≠ some .s) := by\n        have ht : ρ ∈ bdList [] true ∅ ↔ Special [] ρ ∧ (cmLabel true).IsLiftFrom ρ.γ := by\n          rw [mem_bdSpecial]\n          cases e : ρ.γ <;> simp [ordinary,bdLabel,cmLabel,RootType.IsLiftFrom,RootType.dualDescent]\n        change (Special [] ρ ∧ (cmLabel true).IsLiftFrom ρ.γ ∧\n          (first [] = second [] → ρ.paperTailSymbol ≠ some .s)) ↔ _\n        rw [← and_assoc,← ht]\n        apply and_congr_right_iff.mpr\n        intro hr\n        rw [← symbol_not_s,class_eq_selected hr,ρ.selected_not_s]\n      rw [List.tail_nil,← he]\n      constructor\n      · rintro ⟨t,rfl,_⟩\n        rw [cmDescend_of_absent h.parity hw (by simp)]\n        exact hs.mapsTo (show t.val ∈ atSelection [] (cmLabel true) ∅ from\n          (mem_atSelection ..).mpr t.property)\n      · intro hρ\n        obtain ⟨τ,ht,hd⟩ := hs.surjOn hρ\n        let t : Paintings [] (cmLabel true) ∅ := ⟨τ,(mem_atSelection ..).mp ht⟩\n        have hx : cmDescend h.parity hw t = ρ := by\n          rw [cmDescend_of_absent h.parity hw (by simp)]\n          exact hd\n        exact ⟨t,hx,fun _ hu ↦ cmDescend_injective h.parity hw (hu.trans hx.symm)⟩",
+    "declaration": "DualPart.Counting.prop_10_8_total",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.CMImageTotal",
+    "span": [
+      32,
+      0,
+      73,
+      82,
+      34,
+      8,
+      34,
+      23
+    ],
+    "statement": "/-- Both clauses of Proposition 10.8 on (10.6), including absent rows.\nThe last letter is computed on the descended selection itself. -/\ntheorem prop_10_8_total (h : OrbitInput dp (cmLabel b)) (hw : w ∈ selections dp (cmLabel b)) :\n    (∃! t, cmDescend h.parity hw t = ρ) ↔\n      ρ ∈ bdList dp.tail b w.descendCM ∧\n        (first dp = second dp → ρ.selectedSymbol ≠ some .s)"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "For a nonempty input form the target list by keeping all paintings in the strict case,\n  and concatenating classes $\\{d\\}$ and $\\{r,c\\}$ in the equal case.\n  Each painting occurs at most once. Theorem~\\ref{thm:all_recurrences}\n  gives its length, equal to the size of the source. Thus the\n  injection is onto this list. The corrected tail contains no dots,\n  so class $\\{s\\}$ is equivalent to $x_{\\tau'}=s$.\n\n  At the empty input the odd length condition rules out type $C$.\n  For $\\widetilde C$ the primitive set and its descent are both empty.\n  The two empty $B$ paintings have final letters $c$ and $s$ for\n  $B^+$ and $B^-$ respectively. The first column contains no $c$,\n  so (10.5) chooses $B^+$. This gives the stated range and the\n  unique preimage by Theorem~\\ref{thm:cm_descent_total}.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/selected_descent.tex#L40",
+  "source": "lean/blueprint/src/chapters/selected_descent.tex#L40",
+  "statement": "[Proposition 10.8]\n\n  For every good-parity $C,\\widetilde C$ input and\n  every admissible selection the descent has exactly one preimage\n  over each painting of the descended family if $r_1>r_2$.\n  At a tie this holds exactly over the paintings with $x_{\\tau'}\\ne s$.\n  Absent rows have length zero. At the empty input the unique\n  descended painting has label $B^+$.",
+  "stmt_deps": [
+    "Lean.DualPart.Counting.descend_at",
+    "Lean.DualPart.Counting.cm_descent",
+    "Lean.DualPart.Counting.bd_descent",
+    "Lean.DualPart.Counting.bd_tail",
+    "Lean.DualPart.Counting.cm_shape_tie",
+    "Lean.DualPart.Counting.cmDescend_injective",
+    "Lean.DualPart.Counting.cm_no_s",
+    "Lean.DualPart.Counting.cmDescend_mem",
+    "Lean.DualPart.byTail_perm",
+    "CountingOrthogonalRecursion",
+    "Lean.DualPart.checkRecurrence_all",
+    "Lean.DualPart.OrbitInput.double_selection",
+    "Lean.DualPart.byTail_recovers",
+    "Lean.DualPart.prop_10_11_step",
+    "Lean.DualPart.prop_10_11_evaluate",
+    "Lean.DualPart.cm_selection",
+    "Lean.DualPart.countsCM_C_all",
+    "Lean.DualPart.countsCM_all",
+    "Lean.DualPart.countsCM_first",
+    "Lean.DualPart.readCM_selected",
+    "CountingSymplecticRecursion",
+    "Lean.SignatureCounts.wordClass",
+    "Lean.SignatureCounts.class_eq",
+    "Lean.SignatureCounts.B_small",
+    "Lean.SignatureCounts.D_small",
+    "Lean.SignatureCounts.class_B",
+    "Lean.SignatureCounts.class_D",
+    "Lean.DualPart.empty_M_label",
+    "Lean.DualPart.special_nil",
+    "Lean.DualPart.prop_11_16_empty",
+    "Lean.DualPart.prop_11_16_total",
+    "Lean.DualPart.cmDescentImage",
+    "Lean.DualPart.prop_11_16_bijOn"
+  ],
+  "target": true
+}

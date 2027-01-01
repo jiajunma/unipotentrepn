@@ -45,7 +45,12 @@ opposite column has $d(x,b)=1$ for every $x$. Indeed
 for **each** simple $s$ take a parameter $\nu$ with that
 single wall as in T5, enlarging the translation lattice to
 the full weight group for this calculation. The coefficients
-are unchanged by W4. Since $b$ survives, T5 gives
+are unchanged by W4. The simple integral root
+$\alpha_s$ is sent to a negative root by $b$. Thus
+the **root-sign** survival test of T5 applies directly
+at this wall. It needs neither the later harmonic
+criterion nor the comparison between different ambient
+cosets in C-3.6. In particular T5 gives
 $d(x,b)=d(xs,b)$, and $d(b,b)=1$. At the wall the labels
 in the translated root coset are $x\nu$ for $x\langle s\rangle$.
 The column with head $L(b\nu)$ again consists of ones,

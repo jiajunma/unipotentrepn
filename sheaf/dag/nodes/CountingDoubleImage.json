@@ -1,0 +1,90 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438G",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "thm:counting_bd_image"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:counting_bd_image@prop_10_9",
+    "scope": "Declaration DualPart.Counting.prop_10_9 in the group thm:counting_bd_image. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/selected_descent.tex#L580",
+      "lean/CombUnipotent/CountingProof/BDImage.lean#L58"
+    ]
+  },
+  "id": "CountingDoubleImage",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem prop_10_9 (h : OrbitInput (x :: y :: dp) (bdLabel b))\n    (hw : w ∈ selections (x :: y :: dp) (bdLabel b)) :\n    Function.Injective (doubleMap h hw) ∧ ∀ (r : BD dp b w.descendCM) (s : ColumnD ((x-y)/2)),\n      (r,s) ∈ Set.range (doubleMap h hw) ↔\n        (y = first dp → ∃ z, r.val.selectedSymbol = some z ∧ s.val.BalancedImage z) := by\n  refine ⟨doubleMap_inj h hw,?_⟩\n  intro r s\n  have hi := record_inverse (ρ := r.val) (c := tailClass s.val) (u := s.val.tailExp)\n    h (erase_mem_selections hw 0) (Finset.notMem_erase _ _)\n  rw [erase_descendCM] at hi\n  constructor\n  · rintro ⟨t,he⟩ hy\n    obtain ⟨hc,hu⟩ := (doubleMap_snd h hw t s).mp (congrArg Prod.snd he)\n    have hd : (undoHead h hw t).val.descended.descended = r.val := by\n      rw [← doubleMap_first,he]\n    have hm := record_mem h (Finset.notMem_erase _ _)\n      (mem_part.mpr ⟨(undoHead h hw t).property,hc⟩)\n    rw [record,hu,hd,mem_candidates (Nat.succ_pos _)] at hm\n    exact (doubleMap_condition h hw r s hy).mpr (hm.2.2 (by simp [hy]))\n  · intro hc\n    obtain ⟨τ,⟨ht,hk,hu,hd⟩,_⟩ := hi.mpr\n      ⟨column_spec s,r.property,fun hy ↦ (doubleMap_condition h hw r s hy).mp (hc hy)⟩\n    let a : BD (x :: y :: dp) b (w.erase 0) := ⟨τ,ht⟩\n    refine ⟨(undoHead h hw).symm a,Prod.ext (Subtype.ext ?_) ?_⟩\n    · rw [doubleMap_first,Equiv.apply_symm_apply]\n      exact hd\n    · apply (doubleMap_snd h hw _ s).mpr\n      rw [Equiv.apply_symm_apply]\n      exact ⟨hk,hu⟩",
+    "declaration": "DualPart.Counting.prop_10_9",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.BDImage",
+    "span": [
+      58,
+      0,
+      86,
+      19,
+      58,
+      8,
+      58,
+      17
+    ],
+    "statement": "theorem prop_10_9 (h : OrbitInput (x :: y :: dp) (bdLabel b))\n    (hw : w ∈ selections (x :: y :: dp) (bdLabel b)) :\n    Function.Injective (doubleMap h hw) ∧ ∀ (r : BD dp b w.descendCM) (s : ColumnD ((x-y)/2)),\n      (r,s) ∈ Set.range (doubleMap h hw) ↔\n        (y = first dp → ∃ z, r.val.selectedSymbol = some z ∧ s.val.BalancedImage z)"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Apply Lemma~\\ref{lem:counting_bd_records} to $E\\tau$.\n  Convert each record to its unique legal column as in\n  Theorem~\\ref{thm:bd_map}. At equality, erase the leading\n  pair on the smaller diagram too, so its last letter is\n  computed with the corrected cut. The BV pair rule gives\n  $c_2(\\mathcal O)=r_2$ at equality and $r_2-1$ otherwise.\n  The common contribution is thus $(r_2-1,r_2-1)$.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/selected_descent.tex#L580",
+  "source": "lean/blueprint/src/chapters/selected_descent.tex#L580",
+  "statement": "[Counting, Proposition 10.9 for $B,D$]\n\n  Let $r_2>0$ and take any admissible selection. The map\n  $\\tau\\mapsto(\\nabla^2\\tau,\\tau_t)$ is injective, with the\n  second component a $D$ column of length $(r_1-r_2)/2+1$.\n  It is bijective if $r_2>r_3$. At equality, a pair $(\\rho,T)$\n  is attained exactly when $x_\\rho=d$, or when\n  $x_\\rho\\in\\{r,c\\}$ and $T$ contains $s$ or $c$. In either case\n  \\[\n    \\operatorname{Sign}(\\tau)=(z,z)\n      +\\operatorname{Sign}(\\nabla^2\\tau)+\\operatorname{Sign}(\\tau_t),\n    \\qquad z=c_2(\\mathcal O)-\\mathbf 1_{r_2=r_3}.\n  \\]",
+  "stmt_deps": [
+    "Lean.DualPart.Counting.bd_cm_selection",
+    "Lean.DualPart.Counting.bdNaive",
+    "Lean.DualPart.Counting.bdDescend",
+    "Lean.DualPart.Counting.bdDescend_of_absent",
+    "Lean.DualPart.Counting.bdDescend_cancel",
+    "Lean.DualPart.Counting.double_eq",
+    "Lean.DualPart.Counting.bdDescend_tail",
+    "Lean.DualPart.Counting.bdDescend_symbol",
+    "Lean.DualPart.Counting.bdDescend_bit",
+    "Lean.DualPart.Counting.doubleMap",
+    "Lean.DualPart.Counting.doubleMap_fst",
+    "Lean.DualPart.Counting.doubleMap_tail",
+    "Lean.DualPart.Counting.bd_word",
+    "Lean.DualPart.Counting.bd_numbers",
+    "Lean.DualPart.Counting.record_injective",
+    "Lean.DualPart.Counting.tie_image",
+    "Lean.DualPart.Counting.record_mem",
+    "Lean.DualPart.Counting.record_perm",
+    "Lean.DualPart.Counting.record_inverse",
+    "Lean.DualPart.tailRows_input",
+    "Lean.DualPart.column_tail_info",
+    "Lean.DualPart.column_spec",
+    "Lean.DualPart.column_exists",
+    "Lean.DualPart.sortedTail",
+    "Lean.DualPart.sortedTail_perm",
+    "Lean.DualPart.sortedTail_column",
+    "Lean.DualPart.column_paints",
+    "Lean.DualPart.tailColumn_legal",
+    "Lean.DualPart.tailColumn",
+    "Lean.DualPart.tailColumn_perm",
+    "Lean.DualPart.BDSet",
+    "Lean.DualPart.bdMap",
+    "Lean.DualPart.bdMap_inj",
+    "Lean.DualPart.balanced_iff",
+    "Lean.DualPart.prop_11_4",
+    "Lean.DualPart.bdMap_bijective",
+    "Lean.DualPart.bd_second",
+    "Lean.DualPart.prop_11_4_signature"
+  ],
+  "target": true
+}

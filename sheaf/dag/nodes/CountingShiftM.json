@@ -1,0 +1,54 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438G",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "lem:shapeShiftM_involution"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "lem:shapeShiftM_involution@shapeShiftM_involution",
+    "scope": "Declaration shapeShiftM_involution in the group lem:shapeShiftM_involution. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/shape_shift.tex#L38",
+      "lean/CombUnipotent/CountingProof/ShapeShift.lean#L686"
+    ]
+  },
+  "id": "CountingShiftM",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Applying shapeShiftM twice returns the original PBP.\n    Follows from translateM ∘ translateM = id. -/\ntheorem shapeShiftM_involution (τ : PBP) (hγ : τ.γ = .M)\n    (μP' μQ' : YoungDiagram)\n    (hP'0 : ∀ i, (i, 0) ∈ μP' ↔ (i, 0) ∈ τ.Q.shape)\n    (hP'S : ∀ i j, (i, j + 1) ∈ μP' ↔ (i, j + 1) ∈ τ.P.shape)\n    (hQ'0 : ∀ i, (i, 0) ∈ μQ' ↔ (i, 0) ∈ τ.P.shape)\n    (hQ'S : ∀ i j, (i, j + 1) ∈ μQ' ↔ (i, j + 1) ∈ τ.Q.shape) :\n    shapeShiftM (shapeShiftM τ hγ μP' μQ' hP'0 hP'S hQ'0 hQ'S) rfl\n      τ.P.shape τ.Q.shape\n      (fun i => by simp [shapeShiftM]; exact (hQ'0 i).symm)\n      (fun i j => by simp [shapeShiftM]; exact (hP'S i j).symm)\n      (fun i => by simp [shapeShiftM]; exact (hP'0 i).symm)\n      (fun i j => by simp [shapeShiftM]; exact (hQ'S i j).symm) = τ := by\n  apply PBP.ext''\n  · -- γ = M, and τ.γ = M by hγ\n    simp [shapeShiftM]; exact hγ.symm\n  · -- P: shape = τ.P.shape (by construction), paint = shiftPaintP(shifted) = τ.P.paint\n    apply PaintedYoungDiagram.ext'\n    · rfl\n    · ext i j\n      simp [shapeShiftM]\n      cases j with\n      | zero => simp [shiftPaintP, shiftPaintQ]\n      | succ j' => simp [shiftPaintP]\n  · -- Q: symmetric\n    apply PaintedYoungDiagram.ext'\n    · rfl\n    · ext i j\n      simp [shapeShiftM]\n      cases j with\n      | zero => simp [shiftPaintP, shiftPaintQ]\n      | succ j' => simp [shiftPaintQ]",
+    "declaration": "shapeShiftM_involution",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.ShapeShift",
+    "span": [
+      684,
+      0,
+      716,
+      37,
+      686,
+      8,
+      686,
+      30
+    ],
+    "statement": "/-- Applying shapeShiftM twice returns the original PBP.\n    Follows from translateM ∘ translateM = id. -/\ntheorem shapeShiftM_involution (τ : PBP) (hγ : τ.γ = .M)\n    (μP' μQ' : YoungDiagram)\n    (hP'0 : ∀ i, (i, 0) ∈ μP' ↔ (i, 0) ∈ τ.Q.shape)\n    (hP'S : ∀ i j, (i, j + 1) ∈ μP' ↔ (i, j + 1) ∈ τ.P.shape)\n    (hQ'0 : ∀ i, (i, 0) ∈ μQ' ↔ (i, 0) ∈ τ.P.shape)\n    (hQ'S : ∀ i j, (i, j + 1) ∈ μQ' ↔ (i, j + 1) ∈ τ.Q.shape) :\n    shapeShiftM (shapeShiftM τ hγ μP' μQ' hP'0 hP'S hQ'0 hQ'S) rfl\n      τ.P.shape τ.Q.shape\n      (fun i => by simp [shapeShiftM]; exact (hQ'0 i).symm)\n      (fun i j => by simp [shapeShiftM]; exact (hP'S i j).symm)\n      (fun i => by simp [shapeShiftM]; exact (hP'0 i).symm)\n      (fun i j => by simp [shapeShiftM]; exact (hQ'S i j).symm) = τ"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "$\\mathrm{translateM}$ is an involution on DRC symbols; applying it twice\n  gives identity. The column-0 swap is also self-inverse. Hence so is their\n  composition.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/shape_shift.tex#L38",
+  "source": "lean/blueprint/src/chapters/shape_shift.tex#L38",
+  "statement": "[shape shift M is an involution]\n\n  $\\mathrm{shapeShiftM} \\circ \\mathrm{shapeShiftM} = \\mathrm{id}$.",
+  "stmt_deps": [
+    "Lean.shapeShiftM",
+    "Lean.DRCSymbol.translateM"
+  ],
+  "target": true
+}

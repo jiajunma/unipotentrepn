@@ -58,6 +58,22 @@ class GraphTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 graph.write_dag(path, projected)
 
+    def test_argument_scheduling(self):
+        owner = split("Owner", ())
+        a = dict(owner="Owner", review="Same objects and hypotheses.", sources=["AGENTS.md"])
+        alias = dict(owner, id="Number", argument=a)
+        top = split("Top", ["Number", "Owner"])
+        nodes = {"Owner": owner, "Number": alias, "Top": top}
+        p, _ = graph.project(nodes, ["Top", "Number"])
+        self.assertEqual(set(p), {"Top", "Owner"})
+        self.assertEqual(p["Top"]["proof_deps"], ["Owner"])
+        self.assertEqual(p["Top"]["proof"][0]["uses"], ["Owner"])
+        self.assertNotIn("argument", p["Owner"])
+        for change in (dict(statement="Something else"), dict(argument=dict(a, owner="Unknown")),
+                       dict(argument=dict(a, owner="Number")), dict(argument=dict(a, review=""))):
+            with self.assertRaises(ValueError):
+                graph.validate(dict(nodes, Number=dict(alias, **change)))
+
     def test_missing_or_cyclic(self):
         with self.assertRaisesRegex(ValueError, "Missing"):
             graph.validate(dict(Goal=split()))

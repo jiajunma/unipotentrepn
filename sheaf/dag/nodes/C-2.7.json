@@ -1,0 +1,63 @@
+{
+  "id": "C-2.7",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/parity.md §P4",
+  "statement": "C-2.7(a,b). Except on covered unitary groups analytic evenness on the given dual is equivalent to good parity of every row. On the covered unitary row it is equivalent to common parity and to ordinary evenness.",
+  "stmt_deps": [
+    "C-2.6"
+  ],
+  "proof_deps": [
+    "CountingPrincipalRows",
+    "C-2.5"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 Definitions 2.4 and 2.6 and Lemma 2.7. The ten dual group choices in §2 including the sign quotient. Use positive rows for orbit tests. Include empty diagrams, both very even parameters and all small toral factors occurring in the table.",
+    "issue": 786,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/parity.md",
+      "lean/blueprint/src/chapters/analytic_evenness.tex",
+      "lean/blueprint/src/chapters/analytic_comparison.tex",
+      "lean/CombUnipotent/Analytic/PrincipalWitness.lean",
+      "lean/CombUnipotent/CountingProof/DualRows.lean",
+      "lean/CombUnipotent/CountingProof/AnalyticEvenness.lean",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=7"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/parity.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "In the notation of Definition 2.6 let $n$ be the\nrank of the original complexified Lie algebra. In\nthe linear and unitary cases it is the defining\ncomplex dimension after complexification (a quaternionic\nline contributes two). For an integer $j$ call its\nparity good if it is the parity of $n$ on\n$A_{\\mathbb R},A_{\\mathbb H},A$, of $n+1$ on\n$\\widetilde A$, odd on $C,C^*,D,D^*$ or even on\n$B,\\widetilde C$, according to the row of the group.\nThe other parity is bad. The analytic test on every\npositive row is as follows.\n\n| Original type | Dual used for (P1) | Test |\n|---|---|---|\n| $A_{\\mathbb R},A_{\\mathbb H},A$ | $\\mathrm{GL}_n$ | $j\\equiv n\\pmod2$ |\n| $\\widetilde A$ | $\\mathrm{GL}_n/\\{\\pm I\\}$ | one common row parity |\n| $B,\\widetilde C$ | $\\mathrm{Sp}_{2n}$ | $j$ even |\n| $C,C^*$ | $\\mathrm{SO}_{2n+1}$ | $j$ odd |\n| $D,D^*$ | $\\mathrm{SO}_{2n}$ | $j$ odd |",
+      "uses": [
+        "CountingPrincipalRows",
+        "C-2.5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For all ordinary matrix targets this follows by equating\nevery row scalar in P3 with the principal scalar.\nFor the quotient target either uniform scalar maps to\nthe reference and a mixture does not. The ordinary\nevenness test in the linear Lie algebra uses all\ndifferences of neutral eigenvalues on matrix units.\nThey are even exactly when every nonempty string\nhas the same parity. This is unchanged by the\nquotient and gives the equivalence in C-2.7(b).\nOn an empty diagram both uniform parity predicates\nare satisfied. The good parity condition for\n$\\widetilde A$ itself is $j\\equiv n+1\\pmod2$ by\n(2.2). It implies analytic evenness. The weaker\ncommon-parity test cannot replace it in the packet\nreduction.",
+      "uses": [
+        "CountingPrincipalRows",
+        "C-2.5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  },
+  "target": true
+}

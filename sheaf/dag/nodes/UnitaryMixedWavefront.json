@@ -1,0 +1,84 @@
+{
+  "id": "UnitaryMixedWavefront",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/mixed.md §R2",
+  "statement": "For the actual positive member in (7.16) the real wavefront cycle consists of exactly the lists in (R2), each with coefficient one. The entire wavefront set is their union of closures, with disjoint lists of maximal orbits for distinct residual inputs.",
+  "stmt_deps": [
+    "RealInducedFlags",
+    "CharacterOrbitCycle"
+  ],
+  "proof_deps": [
+    "CountingTheorem75",
+    "CountingTheorem77",
+    "CompactSectionStages",
+    "CountingComplexLinearInput",
+    "PositiveParabolicInduction",
+    "JAMSTypeAUnitarity",
+    "CharacterPairIndependence",
+    "UnitaryRealInducedPlane",
+    "RealInducedDimension",
+    "RealInducedDegree",
+    "JAMSTheoremA3",
+    "CountingTheorem215",
+    "CharacterHalfNeutralSupport"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 §§2.5, 7.3, including (7.16) and C-7.8. Use real self-adjoint coordinates tr(RA) in the imaginary dual. Retain genuine characters through the Levi phase, and take the entire compact group.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/mixed.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=52"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Under (2.6) and (2.7) let $b_j$ be the rows of\n$\\check{\\mathcal O}'_b$ and set $f_i=\\#\\{j:b_j\\ge i\\}$.\nLet $a_i$ be the rows of the good transpose, with\nthe primitive signs of its member in F3. Pad with\nzeros and stop when both lists vanish. Put\n$$\n                  d_i=a_i+2 f_i.                               \\tag{R2}\n$$\nFor the member in (7.16) the actual real leading\ncycle consists of all primitive signed diagrams of\nshape $(d_i)$ whose signs on positive $a_i$, read\nat the lengths $a_i$, give that residual diagram.\nIgnore signs on zero $a_i$ in this test. Each\nqualifying diagram occurs with coefficient one.\n\nIn fact the trivial scalar flag of H7 realizes the\ncomplex linear input, and normalized induction in\nstages gives the single refined real flag with linear\nsizes $b_j$ and good residual representation. The\nLevi phase on the cover is\n$z=z_0\\prod_j\\det h_j/|\\det h_j|$ by H8, including a\ncovered residual group of size zero. Thus the flags\nare unchanged and each actual linear action is the\ntrivial scalar in these coordinates. The prescribed\ncompact-finite pair is precisely the one in (7.16)\nby N2. For its character use positive compact induction,\nwhich has that same pair and is unitary. F4 therefore\npermits this model on the full group. The joint input\ncycle is the residual one of F3 with zero linear\nentries by the product trace, since the scalar\nactions are trivial.",
+      "uses": [
+        "CountingTheorem75",
+        "CountingTheorem77",
+        "CompactSectionStages",
+        "CountingComplexLinearInput",
+        "PositiveParabolicInduction",
+        "JAMSTypeAUnitarity",
+        "CharacterPairIndependence"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A flag in the refined fibre is a succession of first\nplanes followed by flags in the corresponding\nperpendicular quotients. If the whole point is top,\neach residual point is top for the remaining flag.\nIndeed the dimension bound of M2 at one step is\nthe residual orbit dimension plus twice that step's\nradical dimension. The radical dimensions add under\nrefinement by grouping the strict blocks into the\nouter radical and the radical in the Levi. A strict\ninequality at any stage would therefore give strict\ninequality at the top. Conversely top at every\nstage gives equality and hence a top point. Apply R1\nfrom inside out for existence and from outside in for\nuniqueness. One adds two to the first $b_j$ rows\nat each step, obtaining (R2). Within a tie of $d_i$\nboth $a_i$ and $f_i$ are constant by weak decrease,\nso reading back is unambiguous. The unique real flags\ngive the claimed coefficients by (M2).\n\nFor the wavefront set, H8 gives the annihilator upper\nbound at the invariant half-neutral parameter of the\nfull list. By P8 the set is the union of the closures\nof precisely these real orbits. Distinct residual\nmembers therefore give distinct sets. In fact their\nlists of maximal orbits are disjoint by the recovery\nabove and (7.12). If a linear size list is empty use\nthe identity flag. When (2.6) or (2.7) fails the packet\nis empty by the count and no lifts are asserted.",
+      "uses": [
+        "UnitaryRealInducedPlane",
+        "RealInducedDimension",
+        "RealInducedDegree",
+        "JAMSTheoremA3",
+        "CountingTheorem75",
+        "CountingTheorem77",
+        "CountingTheorem215",
+        "CharacterHalfNeutralSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

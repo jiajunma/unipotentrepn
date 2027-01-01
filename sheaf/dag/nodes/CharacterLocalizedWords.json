@@ -1,0 +1,70 @@
+{
+  "id": "CharacterLocalizedWords",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/dimension.md §P3",
+  "statement": "Every orthonormal list at a point for this form gives localized operators (P6) on the same patch with bounded Hilbert–Schmidt commutators and common normalized diagonal (P7). The formula holds for bounded translations at scale h.",
+  "stmt_deps": [
+    "CharacterWordOrder"
+  ],
+  "proof_deps": [
+    "CharacterOrbitForm",
+    "CharacterWordIdeal",
+    "RealNilpotentSlice",
+    "CharacterLocalProduct",
+    "CharacterShrinkingTest"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Take a nonzero unitary action with smooth compact-finite vectors. Fix a connected orbit S relatively open in Σ, of dimension 2d. A test along S means a compact symbol on any chart on which Σ is just the orbit.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/dimension.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/dimension.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix $x_0=e\\in S$. Choose an isolated chart and\na smooth compactly supported $\\chi$ on the dual\ninside it, normalized by\n$\\int_S|\\chi|^2\\,d\\beta_S=1$. Shrink its support\nonce as specified below, independently of all words\nand of $n$. Suppose there are $M$ vectors $A_i$\northonormal for $B_e^j$. We will bound $M$ even\nif the word spaces are not known in advance to\nhave finite-dimensional quotients over $\\mathbf C$.\n\nChoose smoothly $k(x)$ carrying $e$ to $x$ on\nthe orbit chart, extended smoothly off it by\n(L3). Express $\\operatorname{Ad}(k(x))A_i$\nas $\\sum_p c_{ip}(x)A_{ip}$ with fixed\n$A_{ip}\\in\\mathcal F_n^j$ using a basis of the\nlinear span of group matrices on $\\mathcal U_n$\nas in P1. Define\n$$\n      V_i=h^{d/2-j/4}\\sum_p A_{ip}Q_h(\\chi c_{ip}).              \\tag{P6}\n$$\nHere and below choose finite Laurent truncations\ndeep enough that the discarded terms make $o(1)$\ncontributions to the rescaled Hilbert–Schmidt norms.\nFor a fixed finite list this choice can be made once\nfor all commutators used below. In fact infinitesimal\nconjugation keeps the word degree and the compact\nestimates for the test use the same power of $h$\nwhen one replaces its symbol by fixed derivatives.\nAll products in (P6) then have finite polynomial\nloss before localization, including the finite\npowers from the prefactor.",
+      "uses": [
+        "CharacterOrbitForm",
+        "CharacterWordIdeal",
+        "RealNilpotentSlice"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These operators are bounded in Hilbert–Schmidt\nnorm as $h\\to0$. So are all iterated commutators\nwith $dU(X)$ for $X$ in bounded subsets. Indeed\na commutator acts on the word by the infinitesimal\nadjoint action and on the test by a fundamental\nderivative up to rapid errors. Both operations\npreserve the order estimate of P1. This argument\ncan be repeated with any fixed number of letters.\nWhen $\\eta$ is identically one near the support,\nmultiplication of $V_i$ by $Q_h(\\eta)$ on either\nside changes it by a rapid error, also after any\nfixed derivatives. To see this, expand the words\non their tests first by T4. Multiplication by a\nsymbol constantly one near the resulting supports\nis formally the identity. The corresponding\npoint mass at zero in the product proof has exactly\nthat action. The support statement and arbitrarily\nhigh remainders prove the assertion.",
+      "uses": [
+        "CharacterWordIdeal",
+        "CharacterLocalProduct",
+        "CharacterShrinkingTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a smooth compact symbol $b$, (P4)–(P6) give\n$$\n \\lim_{h\\downarrow0}\n        \\operatorname{tr}(V_i^* V_l Q_h(b))=\n                   \\delta_{il}\\int_S b|\\chi|^2\\,d\\beta_S.       \\tag{P7}\n$$\nUse (P3) to put the multiplier on the right.\nIn particular the squared norms tend to one.\nThe rightmost operator in (P7) may be replaced\nby $U(\\exp hX)$ with $b=e^{i\\xi(X)}$ on the patch,\nuniformly for $X$ bounded. This is the point-mass\ncalculation of T4 on the right, with higher terms\ntending to zero by the same estimates as in (P3).\nThat translation can also be moved past $V_l$ at\ncost $O(h)$, by integrating its bounded commutator.\nThese arguments apply to actual smoothing operators\nby differentiating their translated kernels in T2.",
+      "uses": [
+        "CharacterOrbitForm",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

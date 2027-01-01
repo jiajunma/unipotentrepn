@@ -1,0 +1,99 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438E",
+    "hypotheses": [],
+    "issue": 316,
+    "labels": [
+      "thm:hw_native_projections"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:hw_native_projections@pair_squares",
+    "scope": "Declaration BMSZ.AC.pair_squares in the group thm:hw_native_projections. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/real_howe.tex#L3680",
+      "lean/CombUnipotent/Howe/PairCoordinates.lean#L32"
+    ]
+  },
+  "id": "HoweVacuumSquares",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem pair_squares (hd : A.sig.kind = S.sig.kind.dual) (h : S.space.IsHoweDual A.space) :\n    VacuumSquares (ClassicalLift.source S A) (ClassicalLift.target S A)\n      A.space.gradingSignature S.space.gradingSignature := by\n  have ha := FamilyBounds.valid A\n  rw [hd] at ha\n  have hs := FamilyBounds.valid S\n  have hb := FamilyBounds.kind S\n  have hh := Homogeneous.theta_vacua h hb ha hs\n  have he (T : ClassicalGroup) :\n      Two.imbalance T.sig = (T.space.gradingSignature.1 : ℤ) - T.space.gradingSignature.2 := by\n    rw [T.native.matched.signature]\n    rfl\n  unfold ClassicalLift.source ClassicalLift.target FamilyBounds.src FamilyBounds.tgt\n  rw [hd,he,he]\n  exact hh.squares h hb ha hs",
+    "declaration": "BMSZ.AC.pair_squares",
+    "kind": "theorem",
+    "module": "CombUnipotent.Howe.PairCoordinates",
+    "span": [
+      32,
+      0,
+      46,
+      29,
+      32,
+      8,
+      32,
+      20
+    ],
+    "statement": "theorem pair_squares (hd : A.sig.kind = S.sig.kind.dual) (h : S.space.IsHoweDual A.space) :\n    VacuumSquares (ClassicalLift.source S A) (ClassicalLift.target S A)\n      A.space.gradingSignature S.space.gradingSignature"
+  },
+  "proof": [
+    {
+      "elementary": false,
+      "text": "Both compact lifts have the required continuous coordinates.\n  The signature identities give the two vacuum squares with the\n  prescribed signs. Take the source coordinates, the vacuum\n  identification and the finite-length realization of the full\n  polynomial quotient. Apply the two projection theorems.",
+      "uses": [
+        "Lean.BMSZ.AC.RealizesFinite.direction",
+        "Lean.BMSZ.AC.RealizesFinite.map_stable",
+        "Lean.BMSZ.AC.RealizesFinite.invariant_iff",
+        "Lean.BMSZ.AC.RealizesFinite.length",
+        "Lean.BMSZ.AC.RealizesFinite.unique",
+        "Lean.BMSZ.AC.finite_coordinates",
+        "Lean.BMSZ.AC.Model.vacuumEmbedding",
+        "Lean.BMSZ.AC.Model.smoothTensor",
+        "Lean.BMSZ.AC.Model.smoothTensor_apply",
+        "Lean.BMSZ.AC.Model.smoothTensor_compact",
+        "Lean.BMSZ.AC.Model.smoothTensor_noncompact",
+        "Lean.BMSZ.AC.Model.smoothTensor_relations",
+        "Lean.BMSZ.AC.Model.smoothMap",
+        "Lean.BMSZ.AC.Model.smoothMap_apply",
+        "Lean.BMSZ.AC.Model.VacuumMap.embedding_dense",
+        "Lean.BMSZ.AC.Model.smoothMap_range",
+        "Lean.BMSZ.AC.Model.smoothMap_compact",
+        "Lean.BMSZ.AC.Model.smoothMap_derivative",
+        "Lean.BMSZ.AC.Model.smooth_projection",
+        "Lean.BMSZ.AC.Model.IntegralProjection",
+        "Lean.BMSZ.AC.Model.integral_of_smooth",
+        "Lean.BMSZ.AC.Model.integral_projection",
+        "Lean.BMSZ.AC.Model.convergent_projection"
+      ]
+    }
+  ],
+  "proof_deps": [
+    "Lean.BMSZ.AC.RealizesFinite.direction",
+    "Lean.BMSZ.AC.RealizesFinite.map_stable",
+    "Lean.BMSZ.AC.RealizesFinite.invariant_iff",
+    "Lean.BMSZ.AC.RealizesFinite.length",
+    "Lean.BMSZ.AC.RealizesFinite.unique",
+    "Lean.BMSZ.AC.finite_coordinates",
+    "Lean.BMSZ.AC.Model.vacuumEmbedding",
+    "Lean.BMSZ.AC.Model.smoothTensor",
+    "Lean.BMSZ.AC.Model.smoothTensor_apply",
+    "Lean.BMSZ.AC.Model.smoothTensor_compact",
+    "Lean.BMSZ.AC.Model.smoothTensor_noncompact",
+    "Lean.BMSZ.AC.Model.smoothTensor_relations",
+    "Lean.BMSZ.AC.Model.smoothMap",
+    "Lean.BMSZ.AC.Model.smoothMap_apply",
+    "Lean.BMSZ.AC.Model.VacuumMap.embedding_dense",
+    "Lean.BMSZ.AC.Model.smoothMap_range",
+    "Lean.BMSZ.AC.Model.smoothMap_compact",
+    "Lean.BMSZ.AC.Model.smoothMap_derivative",
+    "Lean.BMSZ.AC.Model.smooth_projection",
+    "Lean.BMSZ.AC.Model.IntegralProjection",
+    "Lean.BMSZ.AC.Model.integral_of_smooth",
+    "Lean.BMSZ.AC.Model.integral_projection",
+    "Lean.BMSZ.AC.Model.convergent_projection"
+  ],
+  "proof_origin": "lean/blueprint/src/chapters/real_howe.tex#L3680",
+  "source": "lean/blueprint/src/chapters/real_howe.tex#L3680",
+  "statement": "[The two arrows with the actual input module]\n\n  For any normalized pair each factor has a unique finite-length\n  realization of the compact-finite vectors of a Casselman--Wallach\n  action by inclusion. In any of the prescribed polynomial models\n  the first projection exists for every such source. Given a\n  contragredient and the continuous matrix integral, the two\n  projections exist together on the same source and oscillator,\n  including for a zero integral quotient.",
+  "stmt_deps": [],
+  "target": true
+}

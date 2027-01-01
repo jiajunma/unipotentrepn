@@ -1,0 +1,79 @@
+{
+  "id": "CountingPrincipalRows",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/parity.md §P3",
+  "statement": "On every dual matrix group the least Lie centralizer dimension among nilpotents is equivalent to the principal rows. On a row of size j the exponential at πi times the neutral element acts by (−1)^(j−1), read upstairs for the sign quotient.",
+  "stmt_deps": [
+    "C-2.4"
+  ],
+  "proof_deps": [
+    "CountingPrincipalOrbit",
+    "JosephFiniteModules",
+    "ReductiveCompactForm",
+    "C-2.5",
+    "ACG1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 Definitions 2.4 and 2.6 and Lemma 2.7. The ten dual group choices in §2 including the sign quotient. Use positive rows for orbit tests. Include empty diagrams, both very even parameters and all small toral factors occurring in the table.",
+    "issue": 786,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/parity.md",
+      "lean/blueprint/src/chapters/analytic_evenness.tex",
+      "lean/blueprint/src/chapters/analytic_comparison.tex",
+      "lean/CombUnipotent/Analytic/PrincipalWitness.lean",
+      "lean/CombUnipotent/CountingProof/DualRows.lean",
+      "lean/CombUnipotent/CountingProof/AnalyticEvenness.lean",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=7"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/parity.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "The groups in the table are connected. For the general\nlinear group join invertible matrices by their complex\naffine line avoiding finitely many singular parameters.\nFor the special orthogonal group a product of two\nreflections is connected to one by joining their\nnonisotropic normals in the same way. Every orthogonal\nisometry is a product of reflections. To match a vector\nof nonzero norm with its image, reflect in their\ndifference if it is nonisotropic. Otherwise reflect\nin the sum and negate the image by one more reflection.\nOne of the sum and difference has nonzero norm.\nInduct on the perpendicular. Determinant one requires\nan even number. For a symplectic form $B$, use the\ntransvections $v\\mapsto v+tB(v,w)w$. They are paths\nfrom one and move a nonzero vector $u$ to $v$ in one\nstep if $B(u,v)\\ne0$, taking $w=v-u$. Otherwise use\nan intermediate vector outside two proper hyperplanes.\nAfter fixing one vector $x$ of a symplectic pair,\ndo this on its affine space of partners\n$B(x,u)=1$. The required differences lie in $x^\\perp$,\nand intermediate partners avoiding the two orthogonality\nconditions exist, since translating by $x$ varies both\npairings nontrivially. This fixes the pair. Induction\non its perpendicular proves connectedness. All these\narguments include the trivial groups. The central sign\nquotient is connected as an image.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For a triple in the defining representation a row of\nlength $j$ has neutral eigenvalues $j-1,j-3,\\ldots,1-j$,\nsince the raising map has one Jordan block on each\nirreducible string. Conversely these row lengths are\ndetermined by successive drops of the power ranks,\nwhose $j$-th drop counts rows of length at least $j$.\nConsequently $z_h$ acts on each row by $(-1)^{j-1}$.\nThis is the actual matrix exponential by P1. To find\nthe reference value use the diagonal derived Cartan\nand the simple-root equations of P1.",
+      "uses": [
+        "CountingPrincipalOrbit",
+        "JosephFiniteModules"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* In $\\mathrm{GL}_m$ the diagonal entries differ\n  successively by two and sum to zero, giving\n  $m-1,m-3,\\ldots,1-m$. The principal scalar is\n  $(-1)^{m-1}$ for $m>0$.\n* In $\\mathrm{Sp}_{2r}$ take coordinates\n  $(t_1,\\ldots,t_r,-t_1,\\ldots,-t_r)$. The equations\n  are $t_i-t_{i+1}=2$ and $2t_r=2$, giving\n  $2r-1,2r-3,\\ldots,1$ and their negatives. The\n  scalar is $-1$.\n* In $\\mathrm{SO}_{2r+1}$ take the same paired\n  coordinates and zero. The last equation is $t_r=2$,\n  giving $2r,2r-2,\\ldots,2$ and opposites. In\n  $\\mathrm{SO}_{2r}$ for $r\\ge2$ the last equation\n  is $t_{r-1}+t_r=2$ besides the successive differences,\n  giving $2r-2,\\ldots,2,0$ and opposites. In both\n  cases the scalar is $1$. The equations follow by\n  bracketing a diagonal with entries preserving the\n  paired form. Paired off-diagonal entries give\n  differences and sums of two coordinates. A\n  self-paired off-diagonal gives twice a coordinate\n  only in the symplectic case. A remaining middle\n  line gives a single coordinate only in odd\n  orthogonal type. The displayed last roots together\n  with successive differences give the simple roots\n  by expansion of the positive ones.\n* In $\\mathrm{SO}_2$ the algebra is toral and the\n  reference is one. For defining dimension one\n  in the orthogonal case, and in dimension zero\n  in all rows, the same computation is the trivial\n  action. On an empty space there is no row test.",
+      "uses": [
+        "CountingPrincipalOrbit",
+        "ReductiveCompactForm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular the principal partitions are a single\nrow except for the positive even special orthogonal\ncase where they are $(2r-1,1)$, including $(1,1)$.\nIndeed remove the string through the largest weight\nfrom the displayed weight lists, leaving just one\nzero in that case. By P1–P2 all principal triples\ngive these same values. Conversely the rows just found\nimply minimality. For the general linear group match\nthe string bases block by block. For a skew algebra\nG1\ngives an isometry matching the two actions, possibly\nof determinant $-1$ for symmetric forms. Conjugation\nstill preserves the Lie centralizer dimension and\nP1 then gives the principal orbit for the connected\ngroup. This identifies the principal-row convention\nof the matrix model in both directions. The sign\nquotient does not change centralizer dimensions.\nThe exponent computation\ndoes not distinguish the two very even orbits.",
+      "uses": [
+        "CountingPrincipalOrbit",
+        "C-2.5",
+        "ACG1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      }
+    ]
+  }
+}

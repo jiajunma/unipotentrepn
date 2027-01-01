@@ -1,0 +1,64 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438D",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "prop:qdouble"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "prop:qdouble@descentC_injective",
+    "scope": "Declaration Quaternionic.descentC_injective in the group prop:qdouble. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/quaternionic.tex#L161",
+      "lean/CombUnipotent/CountingProof/Quaternionic.lean#L293"
+    ]
+  },
+  "id": "CountingQuaternionicInjective",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Corollary 10.10 for C*. Even one signature coordinate suffices. -/\ntheorem descentC_injective (hs : Separated a b) {τ σ : CStar a b}\n    (he : descentC hs τ = descentC hs σ) (hp : τ.p = σ.p) : τ = σ := by\n  have h := (τ.lo 0).trans (τ.hi 0)\n  have h₁ : (doubleDescent hs h τ).1 = (doubleDescent hs h σ).1 :=\n    congrArg (descentD hs.rest hs.left) he\n  rw [(doubleDescent_signature hs h τ).1, (doubleDescent_signature hs h σ).1, h₁] at hp\n  apply (doubleDescent hs h).injective\n  apply Prod.ext h₁\n  change tail τ = tail σ\n  exact Fin.ext (by omega)",
+    "declaration": "Quaternionic.descentC_injective",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.Quaternionic",
+    "span": [
+      292,
+      0,
+      302,
+      26,
+      293,
+      8,
+      293,
+      26
+    ],
+    "statement": "/-- Corollary 10.10 for C*. Even one signature coordinate suffices. -/\ntheorem descentC_injective (hs : Separated a b) {τ σ : CStar a b}\n    (he : descentC hs τ = descentC hs σ) (hp : τ.p = σ.p) : τ = σ"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Prepend $t_0=b_0-u$. Separation gives both strip conditions\n  across this first column. Split the signature sums at $i=0$.\n  The first coordinate then determines $u$ given the double descent.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/quaternionic.tex#L161",
+  "source": "lean/blueprint/src/chapters/quaternionic.tex#L161",
+  "statement": "[Double descent, BMSZb 10.9(a), BMSZ 11.21]\n\n  For type $C^*$ with $n>0$ and $a_0\\le b_0$, put $k=b_0-a_0$.\n  The tail is $s^{k-u}r^u$, with $u=b_0-t_0$.\n  The map $\\tau\\mapsto(\\nabla^2\\tau,u)$ is a bijection onto\n  the paintings of $(a',b')$ times $\\{0,\\ldots,k\\}$, and\n  \\[\n     \\Sign(\\tau)=(2a_0,2a_0)+(2u,2(k-u))+\\Sign(\\nabla^2\\tau).\n  \\]\n  In particular $(\\nabla\\tau,p_\\tau)$ determines $\\tau$\n  as in Corollary~10.10.",
+  "stmt_deps": [
+    "Lean.Quaternionic.descentD",
+    "Lean.Quaternionic.descentD_r",
+    "Lean.Quaternionic.drop",
+    "Lean.Quaternionic.Separated.rest",
+    "Lean.Quaternionic.Separated.left",
+    "Lean.Quaternionic.descentC",
+    "Lean.Quaternionic.descentC_r",
+    "Lean.Quaternionic.CStar.p",
+    "Lean.Quaternionic.CStar.q",
+    "Lean.Quaternionic.DStar.signature",
+    "Lean.Quaternionic.sizeC",
+    "Lean.Quaternionic.CStar.total"
+  ],
+  "target": true
+}

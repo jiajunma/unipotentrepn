@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryLargeTraceCut",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/weyl.md §E5",
+  "statement": "Removing the outer part of (E6) costs O(t^∞) in trace norm on π. Its normalized leading trace is the ordinary limit on f.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "UnitaryExactAverage",
+    "UnitaryQuotientOperators",
+    "UnitaryQuotientTrace",
+    "UnitaryOscillator",
+    "WeylKernelLetters",
+    "CharacterTypeGrowth",
+    "CharacterWeightedNorm",
+    "CharacterSingleLimit"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. Assume the output π is nonzero and has a finite length admissible compact-finite pair of smooth vectors. Use the matrix groups for orbit geometry and the indicated genuine actions on covers.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/weyl.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/weyl.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Choose a smooth compact cutoff at zero in (E6), supported\non the identity chart where the lift is smooth, identically\none near zero. Write $F_t^0$ for the resulting local\nmeasure. We claim\n$$\n             \\|\\pi(F_t)-\\pi(F_t^0)\\|_1=O(t^\\infty).             \\tag{E10}\n$$\nIn operator norm this follows from the tail bound and\nunitarity. It would not in general follow in trace norm\nfrom the mass bound alone.\n\nFor every fixed $j$, $D_{K_G}^j\\pi(F_t^0)$ has polynomial\noperator norm bound in $t^{-1}$ by differentiating the\ndensity. The same is true of $D_{K_G}^j\\pi(F_t)$ by\n(D9) and (D6). Indeed put the letters on $q_{b_\\nu}$\nin a kernel expansion of $B_t$. They act on $b_\\nu$\nby the oscillator differential by (D5). This is a\ncontinuous operator on Schwartz space by the quadratic\nformulas, so the differentiated series is summable\nin trace norm with bound by a fixed Schwartz seminorm\nof the kernel. Differentiation follows also directly\nby locally uniform differentiation of the translated\nseries. Every such seminorm grows at most polynomially\nby (E1), (E8) and scaling.",
+      "uses": [
+        "UnitaryExactAverage",
+        "UnitaryQuotientOperators",
+        "UnitaryQuotientTrace",
+        "UnitaryOscillator",
+        "WeylKernelLetters"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $P_R$ project to the isotypes of compact eigenvalue\nat most $R$. Its rank is polynomially bounded by T1.\nChoose $j$ with $D_{K_G}^{1-j}$ trace class. On the\ncomplement of $P_R$ the trace norm of $D_{K_G}^{-j}$\nis at most $R^{-1}\\|D_{K_G}^{1-j}\\|_1$. For any desired\npower of $t$ take $R=t^{-L}$ with $L$ larger than that\npower plus the preceding polynomial loss for this\nfixed $j$. This bounds the high part of the difference\nby the desired power. The low part is rapid by the\noperator norm estimate multiplied by the polynomial\nrank. This proves (E10) without differentiating a\nmeasurable sheet choice.\n\nThus the limit of the left side of (E9) multiplied\nby the leading power of $\\pi$ is given by (L1) on $f$.\nUse the chart comparison of L6 on $F_t^0$ with the\nsmooth factor $P(A)/a(A)$ of value one at zero.",
+      "uses": [
+        "CharacterTypeGrowth",
+        "CharacterWeightedNorm",
+        "CharacterSingleLimit"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

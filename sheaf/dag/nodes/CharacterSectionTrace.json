@@ -1,0 +1,65 @@
+{
+  "id": "CharacterSectionTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/induction.md §M4",
+  "statement": "On normalized induction of the given Levi action the distribution trace is given by (M6) with the tangent normalization (M5). The finite sections coincide in the given and Hilbert models.",
+  "stmt_deps": [
+    "RealInducedFlags"
+  ],
+  "proof_deps": [
+    "RealParabolicChart",
+    "CharacterTypeGrowth",
+    "CharacterWeightedNorm"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Use G with real parabolic P=MU and the entire specified Levi including components. Use the induced group only for the section trace. For the geometric statements take a nilpotent real Levi orbit S of dimension 2d, b=dim U.",
+    "issue": 286,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/induction.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/induction.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use probability $dk$ on $K$, hence probability $d\\dot k$\non $K/K_M$. Write $dB$ for its tangent density on\n$\\mathfrak g/\\mathfrak p$. Fix Haar measures on $M,U$\nwith tangent measures $dY,dR$. Normalize Haar measure\n$dg$ on $G$ by tangent product $dB\\,dY\\,dR$. The two\nreductive groups are unimodular by the invariant form.\nFor $\\Delta(m)=|\\det(\\operatorname{Ad}(m)|_{\\mathfrak u})|$\nthe formula on $g=kmn$, $m\\in M,n\\in U$, is\n$$\n dg=dk\\,\\Delta(m)\\,dm\\,dn.                                      \\tag{M5}\n$$\nIndeed $dm\\,dn$ is left Haar in the order $mn$, since\nleft multiplication acts on the radical by translations\ndepending on $m$. The displayed weight gives right Haar\nby the Jacobian of conjugation on $U$. Both sides are\nleft $K$- and right $P$-invariant with the same density\nat the identity by tangent normalization, integrating\nout $K_M$ with probability.",
+      "uses": [
+        "RealParabolicChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the Hilbert space of T2 for $\\sigma$. On square\nintegrable compact sections take left translation after\nextending by\n$$\n             F(kmn)=\\Delta(m)^{-1/2}\\sigma(m)^{-1} F(k).\n$$\nIt is locally bounded and strongly continuous. For a\ncompact translating set the fibre factors and Jacobians\nof base changes are bounded by M1 and compactness.\nContinuous sections are dense by compact convolution.\nA copy of compact type $E$ is determined by its evaluation\n$E\\to\\sigma$ at one, a $K_M$-map. Projecting first on $E$\ngives continuous matrix functions, and the inverse rule\nsends $v$ to $k\\mapsto A(k^{-1}v)$ for such a map $A$.\nThus the multiplicity is at most $C\\dim E$ by (T1)\non the constituents of $E|_{K_M}$. These are the same\nfinite sections as for the given smooth action since\nthe finite vectors in the fibre are unchanged and\nsmooth. Hence (T2) and its trace estimates hold on\nthe induced space independently of a length argument.",
+      "uses": [
+        "RealParabolicChart",
+        "CharacterTypeGrowth",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $f$ smooth and compactly supported on $G$ this gives\n$$\n \\Theta_I(f\\,dg)=\\int_K\n   \\Theta_\\sigma\\left(\\left[\n   \\Delta(m)^{1/2}\\int_U f(kmnk^{-1})\\,dn\n                                      \\right] dm\\right)\\,dk .   \\tag{M6}\n$$\nIndeed in $g^{-1}k=k'p^{-1}$, $g=kp{k'}^{-1}$, inversion\nin (M5) gives $dk'\\,dm\\,dn$ for $p=mn$. The kernel from\n$k'$ to $k$ is the integral of\n$f(kmn{k'}^{-1})\\Delta(m)^{1/2}\\sigma(m)$ against these\nlast two measures. First take $f$ finite under both\ncompact translations. The kernel then has finitely\nmany scalar matrix entries as functions of $k,k'$ on\na fixed finite list of $K_M$-types in the fibre. Indeed\nleft and right $K_M$ translations of the $m$ test move\nonto $k,k'$, conjugating $n$ with absolute determinant\none when needed. The kernel factors through the\ncovariance projection\n$F(k)\\mapsto\\int_{K_M}\\sigma(l) F(kl)\\,dl$ and has image\nin its range by the same changes of variables. Expanding\nin rank-one kernels gives the integral of the diagonal\ntrace also on that range. This proves (M6). It is a\ncontinuous distribution identity, since the $M\\times U$\nintegrals have common compact support for fixed compact\nsupport in $G$, and derivatives there are controlled.\nCompact approximation as in T2 proves it for all $f$.\nNo pointwise character values enter.",
+      "uses": [
+        "RealParabolicChart",
+        "CharacterWeightedNorm"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

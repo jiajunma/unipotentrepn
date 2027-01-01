@@ -1,0 +1,60 @@
+{
+  "id": "CharacterHalfNeutralSupport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/dimension.md §P8",
+  "statement": "At the classical invariant half-neutral character, under the corresponding complex upper orbit bound including either allowed special component, every maximal real wavefront component has the prescribed complex shape. Equation (P11) gives the whole set by the orbits contributing to the leading cycle.",
+  "stmt_deps": [
+    "CharacterOrbitCycle",
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "CharacterOrbitDimension",
+    "CharacterFrequencySupport",
+    "CharacterSingleLimit",
+    "HalfNeutralDimension",
+    "CharacterParametrix",
+    "RealNilpotentStrata",
+    "JosephOrbitSeparation"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Take a nonzero unitary action with smooth compact-finite vectors. Fix a connected orbit S relatively open in Σ, of dimension 2d. A test along S means a compact symbol on any chart on which Σ is just the orbit. The application has the invariant half-neutral character and complex annihilator bound stated in P8.",
+    "issue": 285,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/dimension.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/dimension.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Suppose a given nonzero unitary action has the\ninvariant central character of a classical\nhalf-neutral list and its annihilator variety\nis contained in the specified complex orbit\nclosure of dimension $2D$, allowing a union\nof the two special components of that dimension\nfor a full even orthogonal action. Every proper\nideal containing the annihilator has variety of\ndimension at least $2D$ by\nthe half-neutral dimension bound.\nFor an orbit open in $\\Sigma$, (P1) gives $d\\ge D$.\nBy (T7) and L1 also $d\\le D$, with equality\npossible only on the indicated shape and in an\nallowed component. Thus\n$$\n       \\Sigma=\\bigcup_{S\\subset\\Sigma,\\ \\dim S=2D}\\overline S .\n                                                                  \\tag{P11}\n$$\nIndeed a finite set of locally closed orbits with\nstrict dimension drop at boundaries is covered by\nthe closures of its maximal members. Those members\nare open in the set since the other closures miss\nthem. This includes zero dimension. In particular\nfor the unitary groups in C-7.5 and the actual\npositive pairs with the stated ideal bound it\nsuffices to calculate the leading character\ndistribution on the real orbits of the prescribed\ncomplex shape. No lower-dimensional wavefront\ncomponent can be missed by this calculation.",
+      "uses": [
+        "CharacterOrbitDimension",
+        "CharacterFrequencySupport",
+        "CharacterSingleLimit",
+        "HalfNeutralDimension",
+        "CharacterParametrix",
+        "RealNilpotentStrata",
+        "JosephOrbitSeparation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

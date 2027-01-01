@@ -1,0 +1,58 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438D",
+    "hypotheses": [],
+    "issue": 27,
+    "labels": [
+      "thm:hw_zero"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:hw_zero@howe_zero",
+    "scope": "Declaration BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_zero in the group thm:hw_zero. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/real_howe.tex#L121",
+      "lean/CombUnipotent/Howe/Zero.lean#L33"
+    ]
+  },
+  "id": "HoweZeroPair",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- Both directions of the graph and multiplicity one for the normalized\naction. Neither a splitting of the covering groups nor a closure theorem\nfor smooth coinvariants is assumed. -/\ntheorem howe_zero (hz : S.sig.dim = 0 ∨ A.sig.dim = 0) : P.howePair.Howe := by\n  have h : Nonempty (Model P.dim ≃L[ℂ] ℂ) := by\n    rw [P.dim_zero_iff.mpr hz]\n    exact model_zero\n  obtain ⟨u⟩ := h\n  apply Pair.howe_of_line (v := u.symm 1)\n  intro w\n  refine ⟨u w, ?_⟩\n  change (w : Model P.dim) = u w • u.symm 1\n  apply u.injective\n  rw [map_smul, u.apply_symm_apply, smul_eq_mul, mul_one]",
+    "declaration": "BMSZ.Analysis.SectionTen.InductionStep.ClassicalGroup.SchrödingerPair.howe_zero",
+    "kind": "theorem",
+    "module": "CombUnipotent.Howe.Zero",
+    "span": [
+      30,
+      0,
+      43,
+      57,
+      33,
+      8,
+      33,
+      17
+    ],
+    "statement": "/-- Both directions of the graph and multiplicity one for the normalized\naction. Neither a splitting of the covering groups nor a closure theorem\nfor smooth coinvariants is assumed. -/\ntheorem howe_zero (hz : S.sig.dim = 0 ∨ A.sig.dim = 0) : P.howePair.Howe"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The adapted frame gives $2l=\\dim_{\\mathbf C}(V)\\dim_{\\mathbf C}(V')$\n  for the number $l$ of real Schrödinger variables. At $l=0$ evaluation\n  identifies the Schwartz representation with a line. Apply\n  Lemma~\\ref{lem:hw_line}. Its generator is compact finite. The image\n  of the associated column is closed and contains the classes of the\n  pure tensors, so it is the entire full lift. Finite dimension gives\n  both chain conditions, also when the lift is zero.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/real_howe.tex#L121",
+  "source": "lean/blueprint/src/chapters/real_howe.tex#L121",
+  "statement": "[Zero member of a classical pair]\n\n  Let either defining space have dimension zero. The graph and\n  multiplicity assertion holds on the normalized pair. For every\n  finite length source in the native category, the Hausdorff full\n  lift is finite-dimensional and belongs to the target category.",
+  "stmt_deps": [
+    "Lean.BMSZ.Theory.GoodCoinvariant.Pair.howe_of_line",
+    "Lean.finite_column.745ae7e4bc4eab889e57c708",
+    "Lean.full_differential.65552b1faac754a1818f5457",
+    "Lean.ThetaLength.46f2b5cb5a69db29ece716ed",
+    "Lean.full_of_closure.10d9ffdcd6ea38ec97e48c34",
+    "Lean.closure_iff_length.8c4ec38bee7e1b44b6a2f363"
+  ],
+  "target": true
+}

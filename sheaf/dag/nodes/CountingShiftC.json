@@ -1,0 +1,59 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438B",
+    "hypotheses": [],
+    "issue": 821,
+    "labels": [
+      "lem:10_3_C"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "lem:10_3_C@lemma_10_3_C",
+    "scope": "Declaration lemma_10_3_C in the group lem:10_3_C. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/shape_shift.tex#L169",
+      "lean/CombUnipotent/CountingProof/Section10.lean#L83"
+    ]
+  },
+  "id": "CountingShiftC",
+  "kind": "statement",
+  "lean": {
+    "code": "/-- **Lemma 10.3 (C type)** for the change in the first pair of columns. -/\ntheorem lemma_10_3_C {P Q P₁ Q₁ : YoungDiagram} (r : ShapeShiftC.Rel P Q P₁ Q₁) :\n    Function.Bijective (shapeShiftCEquiv r) :=\n  (shapeShiftCEquiv r).bijective",
+    "declaration": "lemma_10_3_C",
+    "kind": "theorem",
+    "module": "CombUnipotent.CountingProof.Section10",
+    "span": [
+      82,
+      0,
+      85,
+      32,
+      83,
+      8,
+      83,
+      20
+    ],
+    "statement": "/-- **Lemma 10.3 (C type)** for the change in the first pair of columns. -/\ntheorem lemma_10_3_C {P Q P₁ Q₁ : YoungDiagram} (r : ShapeShiftC.Rel P Q P₁ Q₁) :\n    Function.Bijective (shapeShiftCEquiv r)"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The second column of $Q$ has height at most $k$, since it also\n  occurs in $\\mu_Q'$. Thus a box at $(k,1)$ in $P$ cannot be a dot.\n  An $r$ there forces a dot to its left. In case (b.1) replacing\n  that $r$ by $c$ prevents a duplicate $r$ in row $k$. Entries above\n  it are at most $r$ and entries to its right are at least $c$.\n  In (a.1) the old $c$ must have $d$ immediately below it.\n  These observations give the row and column inequalities across\n  the changed boxes. The other rows in the extended part have only\n  one left box, and the right dot conditions follow by restriction.\n\n  Conversely, the new first column contains no dots from row $k$\n  onwards. Before the last two positions its entries are at most $r$.\n  Thus $A$ is either $r$ or $c$, and $A=c$ forces $B=d$.\n  In that case the entry at $(k-1,0)$ distinguishes (a.1) from (b.2),\n  with the top boundary assigned to (b.2). If $A=r$, the pair\n  $(B,P'(k,1))=(d,c)$ detects (b.1), since an original $d$ at\n  $(k,0)$ cannot have $c$ to its right. In that branch the entry above\n  the restored $r$, when present, is at most $r$. In the branch restoring\n  $c,d$, an $r$ at $(k-1,0)$ forces any box to its right to be at\n  least $c$, hence any box at $(k,1)$ is $d$.\n  The array proof checks both directions of the inequalities and both\n  compositions, including $k=0$ and $m=k+1$.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/shape_shift.tex#L169",
+  "source": "lean/blueprint/src/chapters/shape_shift.tex#L169",
+  "statement": "[Lemma 10.3 for type $C$]\n\n  The two maps give mutually inverse bijections between\n  $\\PBP_C(\\mu_P,\\mu_Q)$ and $\\PBP_C(\\mu_P',\\mu_Q')$.",
+  "stmt_deps": [
+    "Lean.ShapeShiftC.upCol",
+    "Lean.ShapeShiftC.up",
+    "Lean.shapeShiftCEquiv_P",
+    "Lean.shapeShiftCEquiv_Q",
+    "Lean.ShapeShiftC.oldLast",
+    "Lean.ShapeShiftC.down",
+    "Lean.shapeShiftCEquiv_symm_Q"
+  ],
+  "target": true
+}

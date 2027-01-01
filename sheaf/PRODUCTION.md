@@ -1,5 +1,7 @@
 # SHEAF proof production
 
+[Inspect the written argument and Lean code for a target](PROOFS.md)
+
 The [paper index](../lean/blueprint/papers/entries.tsv) records the scope of
 each application. The [verification ledger](../lean/blueprint/papers/VERIFICATION.md)
 identifies the source revision and fresh workers. Each row of the

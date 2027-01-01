@@ -1,0 +1,67 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438D",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "thm:naive_unique"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "thm:naive_unique@lemma_3_7",
+    "scope": "Declaration PBP.lemma_3_7 in the group thm:naive_unique. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/descent.tex#L115",
+      "lean/CombUnipotent/MYD/NaiveUnique.lean#L111"
+    ]
+  },
+  "id": "JAMSNaiveUnique",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem lemma_3_7 (τ : PBP) : ∃! υ, τ.IsNaive υ :=\n  ⟨τ.naive,τ.isNaive,fun _ h ↦ h.unique τ.isNaive⟩",
+    "declaration": "PBP.lemma_3_7",
+    "kind": "theorem",
+    "module": "CombUnipotent.MYD.NaiveUnique",
+    "span": [
+      111,
+      0,
+      112,
+      50,
+      111,
+      8,
+      111,
+      17
+    ],
+    "statement": "theorem lemma_3_7 (τ : PBP) : ∃! υ, τ.IsNaive υ"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "Use Lemma~\\ref{lem:redistribute} and compare both paints\n  cell by cell with the four formulas. On the side forbidding\n  $s$, all remaining cells are dots. Matching dots determines\n  the other side uniquely.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/descent.tex#L115",
+  "source": "lean/blueprint/src/chapters/descent.tex#L115",
+  "statement": "[Lemma 3.7 for the four ordinary types]\n\n  Every painted bipartition has a unique naive descent with the\n  given next label, shifted shapes and prescribed letters $r,c,d$.\n  This includes both $B$ labels.",
+  "stmt_deps": [
+    "Lean.PBP.Redistribute.low",
+    "Lean.PBP.Redistribute.crop",
+    "Lean.PBP.Redistribute.refill",
+    "Lean.PBP.Redistribute.Source",
+    "Lean.PBP.Redistribute.Source.left_dot",
+    "Lean.PBP.Redistribute.Source.low_other",
+    "Lean.PBP.Redistribute.crop_mono",
+    "Lean.PBP.Redistribute.refill_mono",
+    "Lean.PBP.Redistribute.Source.matching",
+    "Lean.PBP.Redistribute.Source.refill_s",
+    "Lean.PBP.Redistribute.Source.refill_one",
+    "Lean.PBP.Redistribute.pass_symbol",
+    "Lean.PBP.Redistribute.pass_row",
+    "Lean.PBP.Redistribute.crop_col",
+    "Lean.PBP.Redistribute.refill_col"
+  ],
+  "target": true
+}

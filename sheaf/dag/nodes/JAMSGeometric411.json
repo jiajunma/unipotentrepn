@@ -1,0 +1,98 @@
+{
+  "bmsz": {
+    "corrections": [],
+    "evidence": "M438D",
+    "hypotheses": [],
+    "issue": 820,
+    "labels": [
+      "prop:hom_411"
+    ],
+    "mode": "reuse",
+    "review": "Use the original module with its variables, instances and hypotheses. The written argument covers the group. This binding identifies one member.",
+    "route": "prop:hom_411@proposition_4_11",
+    "scope": "Declaration BMSZ.Homogeneous.proposition_4_11 in the group prop:hom_411. Keep all parameters of the Lean command.",
+    "sources": [
+      "lean/blueprint/src/chapters/homogeneous_descent.tex#L2669",
+      "lean/CombUnipotent/Homogeneous/Proposition411.lean#L44"
+    ]
+  },
+  "id": "JAMSGeometric411",
+  "kind": "statement",
+  "lean": {
+    "code": "theorem proposition_4_11 :\n    Function.Injective (labelClass hb hi) ∧\n      Set.range (labelClass hb hi) =\n        classicalAOD (dataCover C b) (bvCols xs (Counting.root b)) := by\n  refine ⟨quasi_label_injective hb hi hq,Set.ext fun v ↦ ⟨?_,?_⟩⟩\n  · rintro ⟨t,rfl⟩\n    exact quasi_label_mem hb hi t hq\n  · intro hv\n    exact quasi_label_onto hb hi hq ⟨v,hv⟩",
+    "declaration": "BMSZ.Homogeneous.proposition_4_11",
+    "kind": "theorem",
+    "module": "CombUnipotent.Homogeneous.Proposition411",
+    "span": [
+      44,
+      0,
+      52,
+      42,
+      44,
+      8,
+      44,
+      24
+    ],
+    "statement": "theorem proposition_4_11 :\n    Function.Injective (labelClass hb hi) ∧\n      Set.range (labelClass hb hi) =\n        classicalAOD (dataCover C b) (bvCols xs (Counting.root b))"
+  },
+  "proof": [
+    {
+      "elementary": true,
+      "text": "The marked map is injective with image precisely the\n  marked fibre. For ordinary groups this is the\n  quasi-distinguished parametrization. For the quaternionic\n  groups apply the equivalence with signed diagrams and\n  attach their unique markings. Each label therefore gives\n  a single datum by Lemma~\\ref{lem:hom_singleton}. The\n  mark of every geometric datum belongs to the fibre,\n  so it comes from a label. Equality of marks detects\n  equality of the expansions and hence of their geometric\n  classes. This proof also covers empty fibres.",
+      "uses": []
+    }
+  ],
+  "proof_deps": [],
+  "proof_origin": "lean/blueprint/src/chapters/homogeneous_descent.tex#L2669",
+  "source": "lean/blueprint/src/chapters/homogeneous_descent.tex#L2669",
+  "statement": "[Proposition 4.11]\n\n  For a quasi-distinguished dual orbit the label map on\n  the fixed real form is a bijection onto the admissible\n  orbit data of (4.8).",
+  "stmt_deps": [
+    "Lean.BMSZ.Homogeneous.fixedMarks_single_mem",
+    "Lean.BMSZ.Homogeneous.fixedMarks_single_iff",
+    "Lean.BMSZ.Homogeneous.fixedValue_single_iff",
+    "Lean.BMSZ.Homogeneous.label_source",
+    "Lean.BMSZ.Homogeneous.label_mark",
+    "Lean.BMSZ.Homogeneous.label_prediction",
+    "Lean.BMSZ.Homogeneous.twist_permitted",
+    "Lean.BMSZ.Homogeneous.labelExpansion_marks",
+    "Lean.BMSZ.Homogeneous.labelExpansion_nonneg",
+    "Lean.BMSZ.Homogeneous.labelClass_eq",
+    "Lean.BMSZ.Homogeneous.labelClass_eq_iff",
+    "Lean.BMSZ.Homogeneous.labelClass_read",
+    "Lean.BMSZ.Homogeneous.labelExpansion",
+    "Lean.BMSZ.Homogeneous.labelClass",
+    "Lean.BMSZ.Homogeneous.labelExpansion_prediction",
+    "Lean.BMSZ.Homogeneous.labelClass_entry",
+    "Lean.BMSZ.Homogeneous.labelClass_cycle",
+    "Lean.BMSZ.Homogeneous.labelClass_cycle_eq_iff",
+    "Lean.ILS.MarkedPoint.forget",
+    "Lean.ILS.forget_marked",
+    "Lean.ACResult.support_inj",
+    "Lean.ACResult.singleton_eq",
+    "Lean.DualPart.DiagramFibre",
+    "Lean.DualPart.prop_4_10",
+    "Lean.DualPart.fibre_unique",
+    "Lean.DualPart.fibre_bijOn",
+    "Lean.DualPart.zero_D_cycle",
+    "Lean.DualPart.prop_4_11_bd",
+    "Lean.DualPart.prop_4_11_other",
+    "Lean.Quaternionic.ExtC",
+    "Lean.Quaternionic.ExtD",
+    "Lean.Quaternionic.reduceC",
+    "Lean.Quaternionic.reduceD",
+    "Lean.Quaternionic.rowsOfC",
+    "Lean.Quaternionic.rowsOfD",
+    "Lean.Quaternionic.Diagrams",
+    "Lean.Quaternionic.Corresponds",
+    "Lean.Quaternionic.correspondence_C",
+    "Lean.Quaternionic.correspondence_D",
+    "Lean.Quaternionic.full_C",
+    "Lean.Quaternionic.full_D",
+    "JAMSQuaternionicC",
+    "JAMSQuaternionicD",
+    "JAMSQuaternionicSignature",
+    "Lean.Quaternionic.nonempty_C",
+    "Lean.Quaternionic.nonempty_D"
+  ],
+  "target": true
+}

@@ -1,0 +1,90 @@
+{
+  "id": "CountingProposition91",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/counting/gluing.md §G3",
+  "statement": "C-9.1. For any two primed simples at the specified points their image under (9.1) lies in the ambient packet if and only if both belong to their respective packets. This restricts to a bijection of the product of the packets onto the target packet.",
+  "stmt_deps": [
+    "CountingPrimeSpace",
+    "CountingFamilyOfCell",
+    "KLVMarkedStandards"
+  ],
+  "proof_deps": [
+    "CountingSplitSpaces",
+    "CountingLemma66",
+    "CountingProposition219",
+    "CountingProposition86",
+    "CountingGluedSpecial",
+    "CountingGluedCell",
+    "CountingProposition616",
+    "CountingTheorem41",
+    "CountingLemma47",
+    "CountingProposition55",
+    "CountingCorollary87",
+    "CountingBadCoefficient"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2.3, 2.6–2.8 and 6–9. The six isometry rows B,C,C*,M=metaplectic,D,D*. Use the actual groups, genuine summand in M, parameter λ=ȟ/2 and lattice (6.16), retaining the orientation of every very even parameter. Include empty blocks. Use the relevance and dual-type choices at the start of Counting §9. The cell actions are for the integral reflection groups. The map is (6.26) on the first copy, specialized as in C-6.16.",
+    "issue": 778,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/gluing.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48",
+      "papers/BMSZ_JEMS_correction.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=60"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/counting/gluing.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Assume the relevance hypotheses of Section 9. For the\nquaternionic rows use the type I bad choice of that\nsection when the bad part is nonempty. The reason is\nthe component check in U4. For an entirely bad $D^*$\nthe requirement is forced by relevance. With both\nparts present the two dual orientations can be changed\ntogether in $D^*$ preserving the product orientation.\nFor $C^*$ the odd residual dual space admits a\ndeterminant change centralizing its triple, by minus\nthe identity. Thus here too the sign of the bad\norientation can be prescribed. In both cases the\nchoice gives the relevant small bad group and the\nlabels of C-6.6. In the real split small groups\nretain the chosen component, either one when allowed.",
+      "uses": [
+        "CountingSplitSpaces",
+        "CountingLemma66",
+        "CountingProposition219",
+        "CountingProposition86"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $\\pi_i$ be arbitrary primed simple classes at the\nfactor characters. Lift each to a surviving basal\nfamily $b_i$ by C-4.1 and C-4.7. C-6.16 identifies\n$\\pi=\\Phi_\\lambda(\\pi_b\\otimes\\pi_g)$ with the\nvalue of $b$ and guarantees simplicity. Equivalently,\nthe two survival tests on the right in (G2) hold,\nand (G1) gives exactly the ambient survival test.\nBy C-5.5, (G4) and (G5),\n$$\n\\begin{aligned}\n \\pi\\in\\operatorname{Unip}_{\\check{\\mathcal O}}(G)\n   &\\iff \\sigma_C=s\\\\\n   &\\iff \\sigma_{C_b}=s_b\\ \\text{and}\\ \\sigma_{C_g}=s_g\\\\\n   &\\iff \\pi_i\\in\\operatorname{Unip}_{\\check{\\mathcal O}_i}(G_i)\n                              \\quad(i=b,g).\n\\end{aligned}                                                   \\tag{G6}\n$$\nThe middle equivalence uses the uniqueness of the\ntwo simple factors, for instance by restriction to\neach group and taking the unique isotypic label.\nThis argument uses the exact maximal ideals in the\ngiven central blocks and both specified genuine\ncharacters whenever present. By the central\nprojection the chosen sector remains the same at\nsingular points.",
+      "uses": [
+        "CountingGluedSpecial",
+        "CountingGluedCell",
+        "CountingProposition616",
+        "CountingTheorem41",
+        "CountingLemma47",
+        "CountingProposition55"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The map on simple products is injective since they\nare distinct basis tensors and C-6.16 is injective.\nFor the three actual groups U5 gives cardinalities\n$P_bP_g,P_b,P_g$ for the ambient, bad and good packets,\nrespectively. Here $P_b,P_g$ denote the painting counts,\nnot the stabilizers in (G1). In $C,C^*$ the identical\nbad letter sets of U2 give the same $P_b$ in the\nauxiliary $D,D^*$ group. In $B$ the small negative\nline contributes its single class. Thus the injection\nof (G6) is a bijection, also when one set is empty.\nAt zero rank the appropriate scalar, including the\ngenuine scalar at a zero cover, gives a singleton.\nThis proves C-9.1. Outside the relevance range\nC-8.7 gives emptiness directly. No map from an\nundefined residual group is used.",
+      "uses": [
+        "CountingProposition616",
+        "CountingCorollary87",
+        "CountingBadCoefficient"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

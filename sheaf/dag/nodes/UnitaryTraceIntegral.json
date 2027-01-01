@@ -1,0 +1,67 @@
+{
+  "id": "UnitaryTraceIntegral",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/quotient.md §D2",
+  "statement": "The integral in (D3) is finite, including the case k=k′ and all compact or covered groups.",
+  "stmt_deps": [
+    "UnitaryTraceStep"
+  ],
+  "proof_deps": [
+    "UnitaryTraceMajorant",
+    "CharacterSectionTrace",
+    "RealParabolicChart"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/quotient.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/quotient.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "We prove\n$$\n                  C_0=\\int_H D_N(h)\\varphi(h)\\,dh<\\infty .    \\tag{D3}\n$$\nBy compact invariance and Tonelli replace $\\varphi$ by\nthe single exponential in D1. For $r>0$ peel off the\nfirst isotropic line and its dual. The remaining\nHermitian matrix is $J_0=\\operatorname{diag}(1,-1)$\nin block notation with both sizes reduced by one.\nIn the chart of M1 and (M5) of\nthe induction calculation use\n$$\n h=c\\operatorname{diag}(a,h_0,a^{-1})\n \\begin{pmatrix}\n  1&-z^\\dagger J_0&i x-z^\\dagger J_0 z/2\\\\\n  0&1&z\\\\0&0&1\n \\end{pmatrix},\\qquad a=e^t>0,\\quad x\\in\\mathbb R,\n                 \\quad z\\in\\mathbb C^{n-2}.\n$$\nHere $\\dagger$ denotes ordinary conjugate transpose.\nThe displayed upper block follows by the isometry\nequations and has Lebesgue Haar by triangular translation.\nAbsorb the scalar phase into $c$. The measure up to\na constant is $dc\\,a^{2(n-1)}dt\\,dh_0\\,dz\\,dx$, by\nthe weights one on $z$ and two on $x$. The remaining\ntriangular heights are those of $h_0$ by factorization\nthere.",
+      "uses": [
+        "UnitaryTraceMajorant",
+        "CharacterSectionTrace",
+        "RealParabolicChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $z=(v,w)$ in the two signed subspaces and let\n$P,Q$ be the two top blocks of $h_0$. Set $L=P^{-1}Q$,\nso $I-LL^\\dagger=P^{-1}P^{-\\dagger}>0$ by the isometry\nequation. The new positive direction is the sum of the\ntwo outer vectors divided by $\\sqrt2$. The positive\nblock after removing $c$ has lower-right entry $P$,\nupper-right row $-a v^\\dagger/\\sqrt2$, lower-left\ncolumn $(Pv+Qw)/\\sqrt2$, and upper-left entry\n$(a+a^{-1}+iax-a z^\\dagger J_0z/2)/2$.\nTaking its Schur complement yields\n$$\n  |\\det P(h)|=|\\det P|\\,\\frac a2\n    \\left|1+a^{-2}+i x+\n       (\\|v\\|^2+\\|w\\|^2)/2+v^\\dagger Lw\\right| .\n$$\nTranslate $x$ to remove the imaginary cross term.\nThe remaining quadratic term is positive Hermitian,\nwith twice its matrix having diagonal identity blocks\nand off-diagonal blocks $L,L^\\dagger$. Its determinant\nup to a fixed factor is $|\\det P|^{-2}$ by the other\nSchur complement. Thus making the quadratic term\nEuclidean costs a Jacobian equal to a fixed constant\ntimes $|\\det P|^2$ over the reals.",
+      "uses": [
+        "UnitaryTraceMajorant"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Rescale the complex variables by $\\sqrt{1+a^{-2}}$\nand the real centre by $1+a^{-2}$. We obtain\n$$\n  \\int D_N(h)\\,dz\\,dx=\n   C_{N,n}\\, D_{N-2}(h_0)\\,a^{-N}\n                     (1+a^{-2})^{n-1-N}.\n$$\nIndeed the remaining integral in $x$ is a constant\ntimes $(1+\\|z\\|^2)^{1-N}$, finite for $N>1$ before\nintegrating in $z$, and the latter integral converges\nfor $N>n-1$ by real dimension $2(n-2)$. These hold\nwhenever a line is peeled off. With Haar and the first\nexponential factor the integral in $t$ becomes a\nconstant times\n$$\n          \\int_{\\mathbb R} e^{k't}(2\\cosh t)^{-k-1}\\,dt .\n$$\nIt converges even at $k'=k$. The remaining parameters\nare $N-2,n-2$ with the same $k,k'$ and the shifted\nlist of $\\rho_j$. Iterate to the compact case. This\nproves (D3), also with any determinant cover.",
+      "uses": [
+        "UnitaryTraceMajorant"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

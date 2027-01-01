@@ -1,0 +1,59 @@
+{
+  "id": "RealPlaneTop",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/planes.md §W4",
+  "statement": "The full top intersection is covered at every flag by the normalized blocks. The power identities (W4) and columns (W5) hold there with the two stated defects.",
+  "stmt_deps": [
+    "RealPlaneEntry"
+  ],
+  "proof_deps": [
+    "RealInducedDegree",
+    "JAMSPropositionA5",
+    "JAMSPropositionA4"
+  ],
+  "bmsz": {
+    "scope": "A-A.4–7. The full real isometry groups of Appendix A.2, real here meaning complex linear or complex subspaces commuting with or stable by J. Use (A.2)–(A.6), (A.7) arbitrary, zero on the linear Levi and the nilpotent N on the middle, with all covers by full preimages.",
+    "issue": 8,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/planes.md",
+      "lean/blueprint/src/chapters/parabolic.tex",
+      "lean/blueprint/src/chapters/real_induction.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/planes.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "The complete slice $(G_0 N)+\\mathfrak u$ is the bundle\nassociated to the orbit of $N$ under the middle group,\nwith fibre (W2). Indeed choose local sections of the\norbit map by its constant rank differential. Under\nthis identification $P$-orbits correspond to $H$-orbits\nin the fixed fibre, since fixing the middle block\nrequires the middle diagonal entry to centralize $N$.\nOpenness is equivalent by these local sections.\nIn particular W3 gives open orbits whose union is\ndense and open in the complete slice. Each meets\nthe full-dimensional set of M3, so it lies in that\nset by invariance. Conversely each top $P$-orbit\nis open by (M3), meets that dense union and is\ntherefore one of its orbits. Thus **every** flag of\n(M1) over a top point is covered by the preceding\nnormalization.",
+      "uses": [
+        "RealInducedDegree",
+        "JAMSPropositionA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the calculation on a normalized block. Denote\nthe radical of $t|_L$ by $R$ and let $a=\\dim R$,\n$b_0=\\dim\\operatorname{rad}F$. Using the compressed\ncorner, one has\n$$\n \\begin{split}\n   \\ker X &= E\\oplus F\\oplus R,\\\\\n   X^{j+2}&=Q N^j M,\\quad Q=(A,N,0)^t,\\quad M=(0,N,S),\\\\\n   \\ker Q&=F,\\qquad \\operatorname{im}M=F^\\perp .                \\tag{W4}\n \\end{split}\n$$\nIndeed $Nv+Sw=0$ forces $v\\in H_0$, $w\\in L$.\nNow $Av$ annihilates $L$ while $Tw$ annihilates\nthe complement, so they vanish separately.\nThe powers follow by multiplication and the image\nclaim by taking perpendiculars. In particular\n$\\operatorname{rank}X^2=\\dim V_0-\\dim F-b_0$.\nFor $j\\ge1$, $N^jF^\\perp=\\operatorname{im}N^j$ since\n$F^\\perp+H_0=V_0$ by $F\\cap R_0=0$. Also $Q$ is\ninjective on this image. Thus the columns of $X$,\nsuccessive drops in power rank, are\n$$\n k+d+a,\\quad k+b_0-a,\\quad \\min(k,u)-b_0,\\quad\n c_2(N),c_3(N),\\ldots .                                         \\tag{W5}\n$$\nOnly one of $a,b_0$ can be positive, and each is at\nmost one. For $k\\ge u$ the first is one exactly for\n$\\epsilon=1$ and $k-u$ odd. For $k<u$ the second\nis one exactly for $\\epsilon=-1$ and $u-k$ odd.\nThese tests refer to the bilinear symmetry, including\non the two quaternionic spaces where both are zero.",
+      "uses": [
+        "JAMSPropositionA4",
+        "JAMSPropositionA5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

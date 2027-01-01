@@ -1,0 +1,123 @@
+{
+  "id": "CountingOrdinaryInduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/casian/final.md §H5",
+  "statement": "The bases of H4 are the ordinary and simple families in the marked submodule convention of (4.4) for §4. This includes general complex infinitesimal characters and irreducible Cartan types of arbitrary dimension.",
+  "stmt_deps": [
+    "CountingFinalData"
+  ],
+  "proof_deps": [
+    "CasianP1",
+    "KLVRelativeOperators",
+    "KLVTransferComposition",
+    "KLVPointStandard",
+    "KLVRelativeCompact",
+    "CasianLocalization",
+    "CasianNormalModule",
+    "CasianF3",
+    "KLVMovingPoint",
+    "KLVLowestCompact",
+    "CountingMarkedFamilies",
+    "KLVAscentOrder",
+    "KLVAscentSections",
+    "KLVStandardInduction",
+    "CasianF4",
+    "CasianF1",
+    "CountingTheorem41"
+  ],
+  "bmsz": {
+    "scope": "Counting v4, (3.3), (4.2)–(4.4) and C-4.3. Use the groups of §4 and the full compact group on admissible finitely generated pairs. Keep the given analytic lattice, including its central increments. In the domain of ABV (11.1) use (11.2), (11.6), (11.10) and (11.13) with the ordinary Cartan convention (11.3).",
+    "issue": 735,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/casian/final.md",
+      "lean/blueprint/papers/casian/coordinates.md",
+      "lean/blueprint/papers/casian/cross.md",
+      "lean/blueprint/papers/klv/compact.md",
+      "lean/blueprint/papers/klv/image.md",
+      "lean/blueprint/papers/klv/families.md",
+      "lean/blueprint/papers/klv/standards.md",
+      "lean/blueprint/papers/klv/frames.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=29"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written pair and flag proof in lean/blueprint/papers/casian/final.md at arbitrary scalar. Conventions compared with ABV, Chapter 11, https://math.mit.edu/~dav/abv.pdf#page=73.",
+  "proof": [
+    {
+      "text": "We explain the identification with (4.4) in the\ngenerality of §4. This also specifies how to use\nthe regular formula with nonreal parameters.\nThe compact Cartan and\nparabolic calculations\nZ1–Z7 use rational frames at one step and lines\nas the inducing types. The following modifications\nprove the assertion without either restriction.\n\nFirst, on a partial flag use P1, dividing out\nthe moving parabolic radical and the derived\nalgebra of its Levi, setting the remaining\ncentral Lie generators equal to the prescribed\nscalars. On any parabolic chart the section\ncalculation of P1 gives ordinary operators. Lifts\ndiffer by the scalar on the logarithmic derivative\nof a Levi transition. Thus, on a projection to\nthese flags when the twist is zero on the derived\nfibre, there is ordinary relative differentiation.\nThe projection and base changes of (K50) use\nordinary operators on each base chart. Replacing\na horizontal lift adds a vertical field and the\nsame scalar on source and target. The field acts\nnull homotopically by contraction, so all formulas\ndescend at arbitrary scalar. The same argument\nworks for a product projection with a twist pulled\nback from either factor, taking the other as the\nfibre. For an equivariant pullback under an action\nmap, keep the moving Lie letters. In coordinates\n$x=jx'$ a derivative in $j$ holding $x$ fixed\nacts on the $x'$ module by the infinitesimal\nletter at $x'$ for the motion by the inverse\ngroup element, with the action sign of P1.\nIndeed $\\partial_X$ at $j\\exp(uX)$ becomes the\nderivative at fixed $x'$ plus the letter $X$\non $x'$, and a target letter $Z$ becomes\n$\\operatorname{Ad}(j^{-1})Z$. These substitutions\npreserve commutators, kill the moving radical\nand preserve the vertical scalar. They give inverse\nchanges of operators.",
+      "uses": [
+        "CasianP1",
+        "KLVRelativeOperators",
+        "KLVTransferComposition"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the Levi centralizing $A_s$ set\n$s=\\# I_c^+$ and use $F_q=\\Gamma_q|_T+2\\rho_c$\nin (K57)–(K59), with $\\rho_c=\\rho(I_c^+)$.\nThe negative Borel point module now has\n$\\dim F_q$ copies of the same Verma module\nnonequivariantly. Their map into (K57) induced\nby the identity on $F_q$ is an isomorphism.\nApply the L2–L4 simplicity argument of Z1 to one\nscalar copy and compare PBW weight spaces. The\nmap is equivariant since the negative augmentation\nis $T$-invariant. On the closed orbit the kernel\nof its equations has full type $\\Gamma_q|_T$\nby the two determinant computations in Z1.\nThe compact functor complex (K59) uses the\nwhole type by the $T$-equivariance in Z2.",
+      "uses": [
+        "KLVPointStandard",
+        "KLVRelativeCompact",
+        "CasianLocalization",
+        "CasianNormalModule"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To compare this complex with sections, use\n$D_0=J_L/T_{\\mathbf C}$ of Z3, affine by the closed\nsemisimple tuple in F3. On $D_0\\times Y_L$ move\nthe point module by $j$ and use the change of\noperators above with twist from $Y_L$, the flag\nof the Levi. This descends from $J_L$ since the\nderivative for a variable right $T_{\\mathbf C}$\nchange cancels the stabilizer action on the point\nmodule, exactly its strong equivariance. In detail\none may use étale sections of the smooth group\nmap, glue by this change on double intersections\nand descend the underlying modules by the faithfully\nflat equalizer. Differentiation commutes with étale\npullback. This module is the normal extension from\nthe graph of $jT_{\\mathbf C}\\mapsto jy$. The flat\nfactor on the graph is the pullback of the closed\norbit factor by the same group change. This can\nbe checked on the group product in moving coordinates,\nwhere the graph is a constant point and the normal\nbasis is that of L5. In particular it is the flat\nfactor **before** the normal determinant that pulls\nback. Projection on the graph has fibre $N_c^-$,\nan affine $s$-space by root coordinates, with\nétale product charts. Its polynomial de Rham\ncohomology is the constants by contraction with\nthe Euler field in positive total degree.",
+      "uses": [
+        "CasianF3",
+        "KLVMovingPoint",
+        "CasianNormalModule"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Normal extension and this projection compose by\n(K32) on each target chart. Hence projecting gives\nthe closed orbit module shifted by $[s]$ as in\n(K60). Computing by the projection on the product\ninstead, before the shift $[2s]$, gives (K59).\nIndeed along $Y_L$ the point has no higher\ncohomology by its normal filtration. The remaining\nterms on the affine $D_0$ are the equivariant\nfunctions with those values and the exterior form\nindices of Z2. Differentiating in the moving\nvariables above gives the coefficient action\nand the left invariant form differential gives\nthe bracket term of (K59). By L3 the closed\norbit has only sections at the indicated regular\npoint. Thus the unique cohomology is in degree\n$s$, precisely the closed orbit sections, with\nthe original compact group and the central\nsplit character. The sections are simple by\nH4 on this closed orbit. At strict imaginary\ndominance the lowest connected compact type of\nZ4 has multiplicity space $F_q-2\\rho_c$ on the\nhighest line. Its stabilizer modulo the connected\ncompact group is represented by $T$ since the\nshifted weight plus $2\\rho_c$ is regular in $I$.\nThe space is irreducible for this stabilizer\nwith the connected action included, by irreducibility\nof $\\Gamma_q|_T$. Translates in other components\nare distinct on the connected group. This gives\nthe same lowest full compact convention.",
+      "uses": [
+        "KLVTransferComposition",
+        "KLVMovingPoint",
+        "KLVRelativeCompact",
+        "KLVLowestCompact",
+        "CountingMarkedFamilies"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally take a regular $q$ with strictly dominant\nreal part, possible by adding a sufficiently large\nmultiple of $2\\rho$. In Z5 use $\\operatorname{Re}\\xi q$\nin the real root coordinates, leaving the central\ndirections out. All imaginary pairings are real.\nEvery crossed letter in that argument has pairing\n$b$ outside the positive integers. The comparison\nin Z6 holds on each vector of the new highest\nspace $\\sigma-\\beta|_T$ for a crossed letter\n$\\beta$. The raising coefficient $i(b-i)$ is\nscalar on this whole space. The identity on it\nintertwines $T$, and the connected unipotents\nare handled by exponentiation. The partial\nstabilizer calculation uses only F4 and the\nfixed root spaces in the rank-one quotient.\nThe open partial orbit in Z7 has stabilizer\n$J_L$ by F1 and the split grading element, with\nall components. Conjugation acts by inner\nautomorphisms on the complex Lie algebra in §4.\nThe normalizing character there is trivial on\nthe full compact Levi, and the compact-finite\ninduction uses algebraic matrix coefficients by\nF1. Substitution of the closed orbit calculation\ntherefore proves (K61) with this new Levi pair.\nThis is exactly the pair standard with the\nsubmodule convention of (4.4). Its simple\nsubmodule is that of H4 by exact localization.\nOne regular evaluation determines both families\nby C-4.1. At all other regular dominant points\nof (3.3) the same marked construction works\nusing the fixed strict real direction of Z5,\nsince the excluded values of $b$ are still\npositive integers.",
+      "uses": [
+        "KLVAscentOrder",
+        "KLVAscentSections",
+        "KLVStandardInduction",
+        "CasianF4",
+        "CasianF1",
+        "CountingMarkedFamilies",
+        "CountingTheorem41"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "analytically.?even|analytic.?integral(ity)? .*Lie|principal nilpotent|nilpotent orbit|Jacobson.?Morozov|Arthur.?packet|Arthur.?parameter|Langlands.?parameter|Adams.?Barbasch|Vogan.?dual|Vogan.?diagram|metaplectic|Harish.?Chandra|characteristic cycle|perverse (complex|sheaf)|Heisenberg representation|Stone.?von.?Neumann|nilpotent.?centralizer|Weil representation|oscillator representation|Spin representation|spin group|Lie.?algebra triple|nilpotent.?triple|spherical.?function|Young.?bi.?tableau|Kazhdan.?Lusztig|Coxeter.?cell|associated cycles?|Zuckerman|endoscopic",
+        "result": "Four matches in LinearAlgebra/CliffordAlgebra/SpinGroup.lean, on Pin and Spin and conjugation of vectors. No matching theorem for this step was identified."
+      },
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

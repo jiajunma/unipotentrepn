@@ -1,0 +1,74 @@
+{
+  "id": "CharacterOrbitForm",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/dimension.md §P2",
+  "statement": "The polarized leading norms at level j have the pointwise smooth positive semidefinite density (P4) with covariance (P5). Its common kernel is ℱ_n^{j+1}.",
+  "stmt_deps": [
+    "CharacterWordOrder"
+  ],
+  "proof_deps": [
+    "CharacterWordIdeal",
+    "CharacterLocalProduct",
+    "CharacterIsolatedOrbit",
+    "CharacterTransverse",
+    "CharacterLeadingPositive",
+    "CharacterShrinkingTest",
+    "RealNilpotentStrata"
+  ],
+  "bmsz": {
+    "scope": "JAMS Appendix A.1. Real reductive groups, compact Cartan decomposition and finitely many components, all compact types and covers. Use either a given smooth Fréchet action of moderate growth with a finite length admissible compact-finite pair or a given continuous unitary action with such smooth compact-finite vectors. In either case I is the pair annihilator. Use the full invariant form and iξ as in (A.1). Take a nonzero unitary action with smooth compact-finite vectors. Fix a connected orbit S relatively open in Σ, of dimension 2d. A test along S means a compact symbol on any chart on which Σ is just the orbit.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/dimension.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/dimension.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Fix $j,n$ and $A,B\\in\\mathcal F_n^j$. Let\n$$\n (A,f\\,;\\,B,g)_j\n   =\\lim_{h\\downarrow0} h^{d-j/2}\n       \\operatorname{tr}((A Q_h(f))^* B Q_h(g)).\n$$\nThe limit exists by the expansion and Cauchy–Schwarz,\nand is conjugate linear in the first entry.\nIt is balanced over ordinary smooth functions in\nthe following sense,\n$$\n          (A,f u\\,;\\,B,g)_j=(A,f\\,;\\,B,g\\bar u)_j .            \\tag{P3}\n$$\nIt suffices to cut $u$ off about both supports.\nIn the first product replace $Q_h(fu)$ by\n$Q_h(f)Q_h(u)$. Every error term after left\nmultiplication by $A$ tends to zero in the rescaled\nHilbert–Schmidt norm. In fact each term through\narbitrarily high order has a positive extra power\nof $h$ on another test in the same patch. The\nremaining tail is small by the fixed order bound.\nMove the right multiplication around the trace,\nuse the exact adjoint of T3, then reverse the\nreplacement on the other side. This proves (P3).",
+      "uses": [
+        "CharacterWordIdeal",
+        "CharacterLocalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that there is a positive semidefinite\nHermitian form $B_x^j$ on the word space\n$\\mathcal F_n^j$ at each point of $S$, smooth\nalong $S$ on each pair of arguments, with\n$$\n         (A,f\\,;\\,B,g)_j=\n               \\int_S \\bar f(x)g(x) B_x^j(A,B)\\,d\\beta_S(x).\n                                                               \\tag{P4}\n$$\nIndeed insert a cutoff equal to one around the\nsupports in the first position and put $\\bar f g$\nin the second. Disjoint supports do not contribute,\nso the resulting functional on $\\bar f g$ is\nindependent of the cutoff. On the diagonal it is\npositive by testing squares and taking positive\napproximations as in T6. It is a measure supported\non $S$, since outside $S$ the test is rapidly small.\nPolarize to cover both arguments. The coefficient\nis a finite sum of normal and tangential derivatives\nof tests integrated on $S$ against smooth densities,\nby (L5), (L7) and T4. Integrate tangential derivatives\nby parts. Since the result is a measure, terms on\npositive normal jets vanish, as can also be checked\nby prescribing those jets with test value zero.\nThus its density is smooth. Positivity holds\npointwise by continuity.",
+      "uses": [
+        "CharacterWordIdeal",
+        "CharacterLocalProduct",
+        "CharacterIsolatedOrbit",
+        "CharacterTransverse",
+        "CharacterLeadingPositive"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The forms kill $\\mathcal F_n^{j+1}$ and their\ncommon kernel in $\\mathcal F_n^j$ is exactly this\nsubspace by the half-integral expansion. Their\ncovariance reads\n$$\n     B_{\\operatorname{Ad}^*(a)x}^j\n       (\\operatorname{Ad}(a)A,\\operatorname{Ad}(a)B)\n                  =B_x^j(A,B)                                 \\tag{P5}\n$$\nfor the connected group, by (T4) and (L2).\nThe main point is to bound the rank at a single\npoint by a constant independent of $n$.",
+      "uses": [
+        "CharacterWordIdeal",
+        "CharacterShrinkingTest",
+        "RealNilpotentStrata"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}

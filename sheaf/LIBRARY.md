@@ -1,5 +1,7 @@
 # Library and evidence
 
+[Inspect the written argument and Lean code for a target](PROOFS.md)
+
 [Declaration index](library/index.json) · [Producer](../tools/sheaf/Inventory.lean) · [Join](../tools/sheaf/library.py) · [Verification rules](../lean/blueprint/papers/VERIFICATION.md#reusing-evidence)
 
 ## Scope

@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryRealMoments",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/weyl.md §E3",
+  "statement": "The two phases for the actual Hom action are μ and −ν. On the injective locus μ is a smooth principal H-matrix bundle onto its image, ν is submersive and its nonempty fibres are single G-matrix orbits.",
+  "stmt_deps": [
+    "UnitaryPhaseTest"
+  ],
+  "proof_deps": [
+    "UnitaryOscillator",
+    "WeylCayleySymbol",
+    "ACFA1",
+    "ACFA5"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 Theorem 7.5. For one step in (UT5) let G,H have the prescribed bits at V,W, with dimensions N=n+k and n, k≥k′≥0. Use the given previous unitary action σ with dense invariant test space satisfying (UT4) with width k′ and smooth compact-finite vectors forming an admissible finite length pair. Use linear-in-first pairings. Assume the output π is nonzero and has a finite length admissible compact-finite pair of smooth vectors. Use the matrix groups for orbit geometry and the indicated genuine actions on covers.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/weyl.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/weyl.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Put $\\mathcal X=\\operatorname{Hom}_{\\mathbb C}(W,V)$,\n$m=nN$, and write $T^*$ for the adjoint in the given\nHermitian forms. The symplectic form in (UT1) is\n$\\operatorname{Im}\\operatorname{tr}(T T'^*)$, since on\na signed matrix unit $e$ it pairs $e,ie$ to minus\nthe product of their signs. The matrix groups act by\n$T\\mapsto gTh^{-1}$. Use the real functionals\n$$\n \\begin{split}\n  \\mu(T)(A)&=\\tfrac12\\operatorname{Im}\\operatorname{tr}(A T T^*),\\\\\n  \\nu(T)(Y)&=\\tfrac12\\operatorname{Im}\\operatorname{tr}(Y T^* T)\n \\end{split}                                                     \\tag{E5}\n$$\non the real Lie algebras of $G,H$. Thus\n$d\\mu_A(v)=\\Omega(AT,v)$ and\n$d\\nu_Y(v)=-\\Omega(-TY,v)$. The sign on the second\nmap is fixed by the inverse right action.\nWith the real trace pairing on skew Hermitian\nmatrices the two coordinates are\n$-iTT^*/2,-iT^*T/2$. This follows because the trace\nof a skew times a self-adjoint operator is imaginary.\nThe pairing is nondegenerate by complexifying to\nall matrices. The factor $i$ in the frequency\nidentification is still to be applied to the\nfunctionals.",
+      "uses": [
+        "UnitaryOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $c(A)=(1+A/2)(1-A/2)^{-1}$ wherever defined,\nand likewise on $H$. These are isometries by direct\nmultiplication, with inverse chart $2(g-1)(g+1)^{-1}$\nand tangent identity. The ambient symplectic Cayley\nparameter for $c(A)$ acts by $T\\mapsto AT$, and that\nfor $c(Y)$ acts by $T\\mapsto-TY$, since $c(Y)^{-1}=c(-Y)$.\nThus the exponentials of (E4) are respectively\n$e^{i\\mu(T)(A)}$ and $e^{-i\\nu(T)(Y)}$. This gives\nthe sign even on an indefinite space and on both\nprescribed covers.",
+      "uses": [
+        "UnitaryOscillator",
+        "WeylCayleySymbol"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the open set $\\mathcal X^\\times$ of injections,\n$TT^*$ has rank exactly $n$ since $T^*$ is onto.\nConversely this rank implies injectivity. The fibres\nof $\\mu$ there are the orbits of the free right\nmatrix group of $W$. Indeed the image of $TT^*$ is\nthe image of $T$. Another factor has the form $Th$,\nand cancellation on the two sides gives $hh^*=1$.\nThere are smooth local sections on the image. In\nsigned coordinates write $B=TT^*J_V=T J_W T^\\dagger$,\nwhere $J_V,J_W$ are diagonal signature matrices.\nChoose an invertible $n$ by $n$ principal block $B_{II}$\nfrom independent rows of $T$. Solve\n$P J_W P^\\dagger=B_{II}$ smoothly locally by the\nsurjective derivative on invertible matrices. At\n$P$ the variation $D=\\tfrac12 C(P^\\dagger)^{-1}J_W$\ngives the arbitrary Hermitian $C$. Then take\n$T=B_{:,I}(P^\\dagger)^{-1}J_W$. The rank condition\ngives the other entries by the zero Schur complement.\nThese are bundle charts with the full right factor.\nIn the rank-$n$ locus the signature constraint is open\nand closed since the nonzero eigenvalues cannot cross\nzero there.",
+      "uses": [
+        "ACFA1",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The map $\\nu$ is a submersion at every injection, since\nits dual differential is the injective map $Y\\mapsto-TY$\nfollowed by the symplectic pairing and a sign. The\naction of $G$ on each such fibre is transitive. For\ntwo frames with the same Gram matrix the isometry on\ntheir spans extends to all of $V$. Split off their\nnondegenerate summands. For a basis of the radical\nchoose dual partners in the perpendicular to these\nsummands, possible by perfection and independence.\nSubtract half the Gram matrix of the partners against\nthe radical basis to make the partners mutually null.\nThis gives paired hyperbolic spaces, and the remaining\nperpendiculars have the same inertia by subtraction.\nMatching these bases gives the extension.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
