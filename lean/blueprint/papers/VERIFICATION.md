@@ -2446,6 +2446,36 @@ the hypotheses of the individual declarations.
 | K854B | 0a26bc8cc7 | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940149, record check 4940650. |
 | K855A | 4f65fc10d2 | 50 | 54 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940749, record check 4940853. |
 | K855B | 4f65fc10d2 | 32 | 32 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940756, record check 4940853. |
+| K856A | 4f4c5a5fd8 | 34 | 35 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940937, record check 4941374. |
+| K856B | 4f4c5a5fd8 | 20 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940938, record check 4941374. |
+
+K856A and K856B cover [principal spans](joseph/principal.md)
+and [complementary ascent collections](joseph/descents.md) at
+`4f4c5a5fd852ccbcb74fecbff42891d0ce7c75ce` for [#863](https://github.com/jiajunma/unipotentrepn/issues/863)
+and [#864](https://github.com/jiajunma/unipotentrepn/issues/864).
+Job 4940833 passed the root build, strict coverage, the audit of
+164,369 declarations in 17,447 modules, Reader with 66,491 distinct
+names in 752 chapters and the downstream test. Job 4941052
+matched the frozen inputs with the integrated sources. All 57
+targets passed fresh replay with only the allowed axioms. Types
+are recorded by hash without independent statement specifications.
+
+SHEAF controller 4940145 completed the dependency closure.
+Job 4940697 audited the 195 modules of that run, compared the
+parents against the preceding source tree and exported these
+54 modules. Job 4940942 matched all 52 original Kimi proof
+bodies and 37 Kimi statements. Codex supplied the 15 key
+statements and five definitions. Kimi used 53 proof attempts
+and 37 statement attempts. The transport failure in job
+4940114 produced no translation and took no attempt.
+
+In the regular model, reverse inclusion of the principal spans
+realizes the preorder of C-3.20. The quotient is determined by
+equality of spans. Signed transport complements the ascent
+collections and identifies the target cell once one specifies
+a transported occurring label. Identification of the coherent
+continuation basis, comparison with the geometric operators
+and separation by the collection alone remain open.
 
 K855A and K855B cover [regular support](joseph/support.md) and
 [augmentation lines](ac/good-pairs.md) at

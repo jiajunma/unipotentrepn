@@ -39,6 +39,10 @@ multiplicities and the order on right types.
 identify the full regular families across matched Coxeter systems.
 [Regular support](joseph/support.md) identifies the unique double
 cell of each irreducible right type and its full multiplicity.
+[Principal spans](joseph/principal.md) give the corresponding
+preorder by reverse inclusion. Under signed transport the
+[ascent collections](joseph/descents.md) correspond by taking
+complementary preimages.
 The [comparison with projectives](joseph/lefschetz.md)
 and the application to the integral Weyl group in C-3.21 remain open.
 
