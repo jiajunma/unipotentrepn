@@ -1,0 +1,91 @@
+{
+  "id": "KLVFrameDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/operators.md §O5",
+  "statement": "Passage to the torus weight −dt gives an exact equivalence from strong operator modules in the specified frame sector to the twisted equivariant modules of L2. The leading flat system of L5 is exactly (K11).",
+  "stmt_deps": [
+    "KLVOperators",
+    "KLVFrames",
+    "CasianScalarOperators"
+  ],
+  "proof_deps": [
+    "KLVFrameLabels",
+    "KLVConormalLength",
+    "KLVSpencer",
+    "KLVOperatorDuality",
+    "CasianNormalModule",
+    "CasianP1",
+    "CasianD1"
+  ],
+  "bmsz": {
+    "scope": "Counting v4 §§2, 6–9. The ten classical rows with the stated central sectors and full compact actions on admissible finitely generated pairs. Use the corrected parity split, orientations, genuine parts and rank zero conventions. At regular integral-chamber parameters use the actual flag of the connected complex Lie algebra and the full algebraic compact group J. Retain all K types and deck characters.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/operators.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/operators.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "On the first space of (K13) take the group of R2.\nThe coherent strongly equivariant left operator\nmodules with its specified kernel action are\nequivalent to the coherent equivariant modules\nover the scalar ring $\\mathcal D_t$ on $Y$ of L2.\nTo prove this, push along the affine torus torsor\nand take weight $-dt$ for the right power group\nin R2. In a trivialization $x=s(y)h$, multiplication\nby $h^\\lambda$ moves the weight by $d\\lambda$.\nThe kernel character in (K11) requires all weights\nto be congruent to $-dt$ modulo $dX^*(A)$. The\ntorus action is locally a sum of weight spaces\nby the algebraic coaction. Thus multiplication by\nthe Laurent monomials recovers the entire module\nfrom this one weight, with no relations between\ndifferent weights. On this weight the Euler fields\nof $h$ act by $-t$ by the differential condition,\nso the moving diagonal Lie generators of P1,\nwhich act by negative Euler fields, act by $t$.",
+      "uses": [
+        "KLVFrameLabels",
+        "KLVConormalLength",
+        "KLVSpencer",
+        "KLVOperatorDuality",
+        "CasianNormalModule",
+        "CasianP1",
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The horizontal lifts in the trivialization and\nthese diagonal fields give exactly (P1) with the\nvertical specialization. Indeed the constant Lie\nfields lift to the left action on the frames,\nwith moving nilradical zero and moving diagonal\nequal to the right translation field with negative\nsign. Changing section by a torus function adds\nits logarithmic derivative times the same Euler\nfields to the horizontal lifts. Thus restriction\nto weight $-dt$ gives the prescribed change of\npresentation in P1. Conversely extend such a\nmodule to all the Laurent powers on a chart, by\nthe horizontal derivatives, and let Euler act\nby $\\lambda-t$ on the $\\lambda$ power. Under\na change of section the powers transform by\nthe corresponding characters of the transition,\nand the derivative of this factor together with\nthe scalar change from P1 gives exactly the change\nof horizontal lifts just calculated. Hence these\nconstructions are inverse. Coherence is preserved,\nsince one can take the finitely many weight parts\nof generators and multiply each into the chosen\nweight, then commute all Laurent powers past the\noperators and evaluate Euler there. Noetherianity\nhandles relations. The same constructions are exact\nby affine push and the weight decomposition.",
+      "uses": [
+        "KLVFrameLabels",
+        "KLVConormalLength",
+        "KLVSpencer",
+        "KLVOperatorDuality",
+        "CasianNormalModule",
+        "CasianP1",
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The finite kernel of $\\widehat J\\to J$ acts trivially\non the chosen weight. For an element mapping to\n$c$ in the covering kernel of $\\widehat G$, use\n$a^d=c$ and cancel its weight against the prescribed\nvalue of $(c,a)$ in (K11). Conversely the inverse\nconstruction has exactly that kernel value. Thus\none recovers the actual $J$-action. The same\ncalculation keeps its primed central values and\nworks in the presence of a torus center, including\na flag variety consisting of one point.\n\nFor the leading label, take the module constructed\nin L5 off its boundary. On removing the normal\nderivative variables the left flat fibre is $\\sigma$,\nsince passing to the intrinsic orbit module tensors\nthe kernel by the determinant of the normal equations\nas in (D2). In right notation this follows immediately\nfrom (K30), since the ratio of ambient and orbit\nvolumes is the conormal determinant. The torsor\nadds tangent directions only. In the chart the\nchosen Laurent weight therefore contributes\n$\\sigma(j)a^{-dt}$ at the stabilizer. This is\nexactly (K11). By the flat bundle calculation of\nO2–O3 it is also the horizontal local system on\nthe leading orbit.",
+      "uses": [
+        "KLVFrameLabels",
+        "KLVConormalLength",
+        "KLVSpencer",
+        "KLVOperatorDuality",
+        "CasianNormalModule",
+        "CasianP1",
+        "CasianD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "KLVOperatorDuality",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/klv/operators.md §O4",
+  "statement": "On these modules operator duality is an exact contravariant equivalence preserving strong equivariance and dualizing the kernel action.",
+  "stmt_deps": [
+    "KLVOperators"
+  ],
+  "proof_deps": [
+    "KLVOperatorResolution",
+    "KLVSpencer",
+    "KLVConormalLength",
+    "CasianD1"
+  ],
+  "bmsz": {
+    "scope": "C-6.14. Complex quasi-projective varieties and algebraic maps, classical topology and rational cohomology. Use complex coefficients by scalar extension, taking simultaneous eigenspaces for finite groups. All complex dimensions are unshifted unless a shift is displayed. On smooth varieties take quasi-coherent algebraic operator modules. For a finite orbit action use strong algebraic equivariance and the linearized ample lines of O1.",
+    "issue": 758,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/klv/operators.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=48"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local argument in lean/blueprint/papers/klv/operators.md, split for the written DAG with the stated notation.",
+  "proof": [
+    {
+      "text": "Operator duality preserves strong equivariance on\ncohomology and takes these modules to modules in\ndegree zero. For the equivariance one can compute\nwith the equivariant induced resolutions of O1,\nwhose Hom complexes have the natural action.\nLocally let $v$ be the infinitesimal vector field\nand $L$ the infinitesimal action on the right\nresolution. The endomorphism $L+R_v$ commutes with\nright operators by covariance, and induces zero on\nthe resolved module. Hence it is null-homotopic\nlocally, by lifting through the free resolution\none degree at a time. On the left Hom complex the\ndifference between infinitesimal action and left\n$v$ is precomposition with $-(L+R_v)$. Indeed\non a Hom value the coefficient action is commutator\nwith $v$. This proves the differential assertion\non cohomology. For group linearization, Hom on\neach finite locally free operator term commutes\nwith restriction and the flat pullbacks to group\ncharts in the equivariant structure, taking\noperators relative to the group parameter. Taking\ncohomology preserves those identifications. This\ngives the asserted algebraic action, including the\ndual action of a central kernel.",
+      "uses": [
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "KLVConormalLength",
+        "CasianD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To check the degrees, dualize the strict finite\nfiltered resolutions of O1. Their symbols compute\ncommutative Ext for the symbol module before the\nvolume and shift. Commutative Ext is supported on\nthe given support, and at a generic conormal only\ndegree $n$ can occur. In fact in adapted coordinates\nthe equations there are the normal coordinates\nand the tangent symbols, a regular sequence of\n$n$ elements. At the generic point the residue\nfield has their Koszul resolution, whose dual has\ncohomology only in degree $n$. The symbol module\nthere has a finite filtration by this residue\nfield by O3. This proves the vanishing for that\nmodule too. The symbol of operator Ext is a\nsubquotient of the corresponding commutative Ext\nas far as support is concerned. Explicitly filter\nthe cycles by intersection in each term and pass\nto the quotient by boundaries. Their symbols lie\nin the graded kernel, and the symbols of boundaries\ncontain the graded image. This proves the required\ncontainment before passing to any localizations.\nThe transposition in (K30) just negates cotangent\ncoordinates and preserves each conormal. Thus for\ndegree other than $n$ before shift, the equivariant\ncohomology would have no generic conormal, and is\nzero by O3. This proves the assertion and gives an\nexact contravariant equivalence by O2, without\npostulating a duality for arbitrary orbit closure\nsingularities.",
+      "uses": [
+        "KLVOperatorResolution",
+        "KLVSpencer",
+        "KLVConormalLength",
+        "CasianD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "perverse sheaf|intersection cohomolog|mixed Hodge|Hodge.?Riemann|Bott.?Samelson|hard Lefschetz|normal crossings|cohomological descent|Verdier dual|Kazhdan.?Lusztig.?Vogan|Beilinson.?Bernstein|Lusztig.?Vogan|regular holonomic|Harish.?Chandra|Casian",
+        "result": "No lines in the pinned Mathlib tree at this revision. No matching theorem for this step was identified."
+      },
+      {
+        "query": "(^|[^[:alpha:]])D-module|Spencer complex|direct image theorem|transfer bimodule|Kashiwara|holonomic module|Riemann.Hilbert|analytic de Rham|differential module|de Rham functor|meromorphic connection|Serre duality|Kummer system|Dolbeault",
+        "result": "The relevant matches are category-theoretic references to Kashiwara and Schapira or Kähler differentials. No matching operator, direct image or comparison result was found."
+      }
+    ]
+  }
+}
