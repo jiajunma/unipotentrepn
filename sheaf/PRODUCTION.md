@@ -303,6 +303,45 @@ the surviving modules. Seven jobs only carried retired proofs. Job 4945500
 also carried the retained JQuotRealize task. The eight failed proofs
 remain recorded separately from the verified declarations.
 
+## The Verma action and the moving flag
+
+Controller 4945709 extended 79 verified parents. At the review boundary
+it had checked 170 modules, including all 28 new unitarity modules.
+The [Verma comparison](../lean/blueprint/papers/joseph/verma-action.md)
+for [#875](https://github.com/jiajunma/unipotentrepn/issues/875)
+and the [moving projection](../lean/blueprint/papers/parabolic/projector-flag.md)
+for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+each had one exhausted auxiliary. Ten descendants were waiting.
+
+| Proof attempt | `JVermaAlgebra` | `InducedPlaneInverseField` |
+| --- | --- | --- |
+| 1 | 4945785 explicit induction motive | 4945794 partial multiplication |
+| 2 | 4945809 explicit induction motive | 4945801 partial multiplication |
+| 3 | 4945820 explicit induction motive | 4945812 wrong Gram index |
+| 4 | 4945836 explicit induction motive | 4945827 partial multiplication |
+
+The induction tactic already supplied its motive. In the inverse problem
+both Gram factors vary and the square index is the column type. Review of
+the statements, written proofs, deliveries and Lean diagnostics found
+no supported recheck of the original bytes. Job 4945890 verified the
+history and archived both roles, including the ordinary statement from
+4945783. Both proof counts remain four. The recovery preserved the ten
+application statements and all verified parents.
+
+Plan 4945892 led to controller 4945895. The homogeneous inclusion
+intertwines the algebra action by the module map on the subrepresentation
+(4945916). The projection proof applies `ContinuousAt.comp_of_eq` to
+the whole Gram function (4945919). These were the first proof requests
+for the original applications. Both passed. The compactness argument
+needed continuity before surjectivity and passed on its second delivery
+(4945940). Earlier, `JPowerImage` passed at its fourth attempt (4945770)
+by reducing the applied lambda before rewriting the range witness.
+
+The two controllers used 130 Kimi jobs for 177 requests. Export 4945945
+and the K871 attribution audit separate 103 proof and 65 ordinary
+statement deliveries for the 101 new modules from nine deliveries on
+the retired auxiliaries. The other 79 modules have their K870 records.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

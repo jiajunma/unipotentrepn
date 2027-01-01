@@ -171,11 +171,19 @@ NORM_EXPANSION = (
      "the two scalar terms by ring or linarith."),
 )
 MONOID_MOTIVE = (
-    ("monoid_motive", "MonoidAlgebra.induction_on takes the named argument motive. "
-     "Use induction a using MonoidAlgebra.induction_on with cases of, add, smul "
-     "or bind (motive := fun t : MonoidAlgebra ℂ G => ...) explicitly, replacing "
-     "all occurrences of a in the goal by t. A bare refine with three holes can "
-     "leave the motive unresolved. The argument names P and p are invalid here."),
+    ("monoid_motive", "Use induction a using MonoidAlgebra.induction_on with cases "
+     "of, add and smul. Leave the motive free for this tactic. For an explicit "
+     "motive use the theorem directly with refine and "
+     "(motive := fun t : MonoidAlgebra ℂ G => ...), replacing a by t. "
+     "The argument names P and p are invalid. For a subrepresentation, the "
+     "subtype is an intertwiner and its induced module map respects scalars."),
+)
+GRAM_COMPOSITION = (
+    ("gram_composition", "For a varying rectangular matrix D, both factors in "
+     "(D g)ᴴ * D g vary. The Gram matrix is square on the column index. "
+     "Given continuity hi of inversion at this value and hg for the whole "
+     "Gram function at g, use hi.comp_of_eq hg rfl. This lets Lean infer "
+     "the inner function from hg before checking the point of composition."),
 )
 
 GROUP_INVERSE = (
@@ -290,6 +298,13 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.JInduction.")
                 and "MonoidAlgebra.induction_on" in text):
             rules = MONOID_MOTIVE + rules
+        if module.startswith("CombUnipotent.JInduction.") and "powerColumn" in text:
+            if "Set.range" in text and "fun " in text:
+                rules = APPLIED_FUNCTION + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and "ContinuousAt" in text
+                and any(k in text for k in ("planeProject", "ᴴ", "Gram"))):
+            rules = GRAM_COMPOSITION + rules
         if module.startswith("CombUnipotent.JInduction.") and "Fintype.sum_prod_type" in text:
             rules = PRODUCT_SUM + rules
         if module.startswith("CombUnipotent.Unitary.UF"):

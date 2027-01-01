@@ -2493,6 +2493,41 @@ the hypotheses of the individual declarations.
 | K870A | cdd59b3855 | 31 | 34 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945825, record check 4945901. |
 | K870B | cdd59b3855 | 26 | 27 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945824, record check 4945901. |
 | K870C | cdd59b3855 | 22 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4945823, record check 4945901. |
+| K871A | 86e8e056a2 | 27 | 29 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946016, record check 4946147. |
+| K871B | 86e8e056a2 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946018, record check 4946147. |
+| K871C | 86e8e056a2 | 32 | 35 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946017, record check 4946147. |
+| K871D | 86e8e056a2 | 28 | 29 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946015, record check 4946147. |
+
+K871A through K871D cover [powers](joseph/power-column.md) and
+[the Verma element](joseph/verma-action.md) for
+[#875](https://github.com/jiajunma/unipotentrepn/issues/875),
+[the moving flag](parabolic/projector-flag.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[column evaluation](lifts/projected-evaluation.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4945948 checked the sources of `86e8e056a299e01e5119d0bd697ea32d0a927244` by strict coverage,
+the library build, Audit on 165,672 declarations in 18,437 modules, Reader
+on 67,527 names in 801 chapters and the downstream test. Fresh kernel
+replay checked all 107 declarations with only the permitted axioms.
+Jobs 4946146 and 4946147 checked the source comparison and records.
+
+SHEAF 4945709 and 4945895, export 4945945 and attribution audit 4945999
+cover 97 Kimi proofs in 103 deliveries and 62 ordinary statements in 65
+deliveries. Codex supplied 35 key statements and ten definitions.
+The [recovery record](../../../sheaf/PRODUCTION.md#the-verma-action-and-the-moving-flag)
+accounts for two retired auxiliaries and their eight failed proofs.
+
+Pure powers detect the operator on each homogeneous space. In the
+specified coherent family the Verma action reads the numerator.
+Identifying the basal rows, the strict space and the special
+constituent remains open. The compact Iwasawa flag requires the
+stabilizer, full rank, factorization and scalar laws in the given
+group. The actual parabolic, induction and associated cycle comparison
+remain open. The real linear column operator gives a finite orbit
+span for each output. The mass bound, uniform estimates, multiplicity
+hypotheses, nonzero projection and the integral in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+remain separate.
 
 K870A through K870C cover [the supported quotient](joseph/supported-quotient.md)
 in [#874](https://github.com/jiajunma/unipotentrepn/issues/874),

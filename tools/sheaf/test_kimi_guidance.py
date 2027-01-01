@@ -18,6 +18,30 @@ class GuidanceTests(unittest.TestCase):
     def setUp(self):
         self.filter = re.compile("unreviewed")
 
+    def test_power_column_range_is_evaluated_before_rewriting(self):
+        req = request(module="CombUnipotent.JInduction.JPowerImage",
+                      prompt="Set.range (fun x => powerColumn d i q (D x))")
+        before = req.copy()
+        got = guided(req, self.filter)
+        self.assertEqual(before, req)
+        self.assertIn("applied_function", got["guidance"])
+        self.assertIn("change", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt="powerColumn d i q T"), dict(prompt="Set.range (fun x => f x)")):
+            self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_gram_composition_varies_both_factors(self):
+        req = request(module="CombUnipotent.LeviExtension.InducedPlaneProjectField",
+                      prompt="ContinuousAt Inv.inv ((D g)ᴴ * D g)")
+        before = req.copy()
+        got = guided(req, self.filter)
+        self.assertEqual(before, req)
+        self.assertIn("gram_composition", got["guidance"])
+        self.assertIn("comp_of_eq hg rfl", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt="ContinuousAt f x"), dict(prompt="Aᴴ * A")):
+            self.assertNotIn("gram_composition", guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_submodule_supremum_has_an_explicit_family(self):
         req = request(module="CombUnipotent.JInduction.Span", prompt="Submodule.iSup_induction")
         before = req.copy()
@@ -77,6 +101,8 @@ class GuidanceTests(unittest.TestCase):
         self.assertEqual(req, before)
         self.assertIn("monoid_motive", got["guidance"])
         self.assertIn("(motive := fun t : MonoidAlgebra", got["prompt"])
+        self.assertIn("Leave the motive free for this tactic", got["prompt"])
+        self.assertIn("directly with refine", got["prompt"])
         for field in ("goal", "previous_attempt", "kimi_attempt", "module", "role"):
             self.assertEqual(req[field], got[field])
         for extra in (dict(role="statement"), dict(prompt="induction a"),

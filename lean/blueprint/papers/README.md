@@ -76,6 +76,9 @@ for split coordinate actions.
 The [supported restriction](joseph/supported-quotient.md) descends
 to the strict quotient with an explicit section under the row hypotheses.
 Its residual kernel measures the ambient annihilator modulo that space.
+The [power column](joseph/power-column.md) detects the operator.
+The [Verma comparison](joseph/verma-action.md) reads its action as
+the numerator on the specified simple family in every degree.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -123,6 +126,9 @@ evaluation agrees with translation of the corresponding operator.
 The [simultaneous projection](lifts/simultaneous-projection.md)
 uses one convex combination for the scalar and vector coordinates.
 The scalar is independent of the vector input.
+The [projected column evaluation](lifts/projected-evaluation.md)
+gives a common real linear map and a finite orbit span for each
+individual output.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
 
@@ -160,6 +166,9 @@ has the forward real absolute determinant under the stated hypotheses.
 The [modulus comparison](parabolic/modulus-comparison.md) identifies
 this scaling factor with the specified parabolic modulus and fixes
 the positive square root under the chart hypotheses.
+The [moving projections](parabolic/projector-flag.md) give the
+compact flag under the full group stabilizer and factorization
+hypotheses, with the scalar law supplied separately.
 The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.
