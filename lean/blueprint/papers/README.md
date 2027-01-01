@@ -34,7 +34,10 @@ For Counting §3.6, [signed inversion](joseph/inversion.md) and
 [order reversal](joseph/double-cells.md) prove the finite Coxeter
 calculation for the two regular bases. [Right components](joseph/cell-quotient.md)
 and [sign on constituents](joseph/constituents.md) give the corresponding
-multiplicities and the order on right types. The [comparison with projectives](joseph/lefschetz.md)
+multiplicities and the order on right types.
+[Transport](joseph/transport.md) and [resolution labels](joseph/labels.md)
+identify the full regular families across matched Coxeter systems.
+The [comparison with projectives](joseph/lefschetz.md)
 and the application to the integral Weyl group in C-3.21 remain open.
 
 [Coherent continuation and annihilator varieties](../../../papers/BMSZ_annihilator_varieties.pdf) gives a short argument for the real comparison and the one-ideal bound, with a proposed orbit comparison by orbital varieties. The [source](../../../papers/BMSZ_annihilator_varieties.tex) links the Lean proofs and open inputs for Counting §§3–5 and JAMS 3.6.

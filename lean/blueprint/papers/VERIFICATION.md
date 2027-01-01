@@ -2442,6 +2442,35 @@ the hypotheses of the individual declarations.
 | K853A | a329822725 | 48 | 53 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4939408, record check 4939547. |
 | K853B | a329822725 | 35 | 38 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4939422, record check 4939547. |
 | K853C | a329822725 | 24 | 31 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4939451, record check 4939547. |
+| K854A | 0a26bc8cc7 | 33 | 33 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940150, record check 4940650. |
+| K854B | 0a26bc8cc7 | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4940149, record check 4940650. |
+
+K854A and K854B cover [the Coxeter identification](joseph/transport.md)
+and [the bijection on all resolution labels](joseph/labels.md) at
+`0a26bc8cc7c9ed9acc6d22c0a44c376b940dbabb` for
+[#860](https://github.com/jiajunma/unipotentrepn/issues/860) and
+[#861](https://github.com/jiajunma/unipotentrepn/issues/861).
+Job 4939996 passed the root build, strict coverage, the audit of
+164,209 declarations in 17,311 modules, Reader with 66,348 distinct names
+in 748 chapters and the downstream test. Job 4940640 compared the
+frozen inputs with the integrated sources. All 59 targets passed
+fresh replay with only the allowed axioms. The ledger records the
+type hashes without separate statement specifications.
+
+The two groups of targets and their dependencies were verified
+in SHEAF job 4939842. The separate line and support calculations
+are outside this batch. Job 4940019 checked the selected source
+hashes, scope, Slurm records, Kimi receipts and axiom
+lists. Job 4940148 matched all 57 Kimi proofs to the submitted
+bodies. Kimi wrote 31 ordinary statements, and Codex supplied 26
+key statements and two definitions.
+
+For finite Coxeter systems with identified simple generators,
+the signed map matches all occurring labels, preserves their
+multiplicities and reverses the order given by occurrence and
+paths. The ambient and geometric comparisons, complementary
+collections and the separation of the special members are
+further steps of C-3.21 and C-3.38.
 
 K853A through K853C cover [the right components](joseph/cell-quotient.md),
 [their constituents](joseph/constituents.md) and the first part of the
