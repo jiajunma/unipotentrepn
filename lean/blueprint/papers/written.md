@@ -503,6 +503,15 @@ The analytic comparison in [#765](https://github.com/jiajunma/unipotentrepn/issu
 
 [R1–R3](wavefront/mixed.md) prove the assertion of Remark 7.8 and give the exact number of maximal real orbits. The top flag at each zero-linear step is intrinsic by equality in two rank losses. Refinement gives disjoint real lists for the different residual members in C-7.7 ([#765](https://github.com/jiajunma/unipotentrepn/issues/765), [#767](https://github.com/jiajunma/unipotentrepn/issues/767)). The independent proof of (7.16) in H8 uses the algebraic symbol.
 
+[Principal triples and analytic parity](counting/parity.md) puts
+C-2.4–7 under their paper IDs. P1 constructs the exponential chart
+and the generating principal triple and proves minimality and
+uniqueness on every connected complex reductive group. P2 makes
+the comparison for all choices. P3–4 identify both directions
+of the principal-row test, including the orthogonal and toral
+boundaries, then take the central quotient in the covered unitary
+case. Keep (2.2) separate from the weaker test on that quotient.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.
