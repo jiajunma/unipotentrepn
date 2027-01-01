@@ -280,6 +280,7 @@ are three different measures of progress.
 | [#743](https://github.com/jiajunma/unipotentrepn/issues/743) | Written argument | [Q1–Q4](joseph/equal-degree.md) prove the analogues of (4.16) and C-4.18 using additional simple moves filtered by the common annihilator dimension, including all exceptional factors. This leaves the prescribed restricted list in C-4.18 unchanged. No new Lean verification. |
 | [#821](https://github.com/jiajunma/unipotentrepn/issues/821) | Written argument | [F1–F8](counting/conventions.md) cover the stated reading entries. In particular the second proof of (3.9) uses the individual regular block and T5 in K1. No dependency on C-3.6 is needed in C-3.7. The existing Lean scopes are unchanged. |
 | [#735](https://github.com/jiajunma/unipotentrepn/issues/735) | Written argument | [C-4.3](casian/final.md) and [CountingFinalCharacters](../../../sheaf/dag/nodes/CountingFinalCharacters.json) give the corrected bijection by ordinary regular sections, descent along one simple root, and triangularity. The unmodified sign assertion fails on covers in H12. The Lean comparison remains open. |
+| [#782](https://github.com/jiajunma/unipotentrepn/issues/782) | Written argument | The [common limit](../../../sheaf/dag/nodes/CountingSignedString.json) in the written C-9.5 separation argument now includes the order of operations and compact residual tests. [Independent columns](../../../sheaf/dag/nodes/CountingIndependentColumns.json) retains the finite Vandermonde test as well. This changes no Lean status. |
 | [#415](https://github.com/jiajunma/unipotentrepn/issues/415), [#17](https://github.com/jiajunma/unipotentrepn/issues/17) and [#347](https://github.com/jiajunma/unipotentrepn/issues/347) | Natural-language proof | [Y1–Y8](ac/minors.md) obtain the parabolic support and classes at arbitrary depth on a finite lattice. The exceptional chart adjoins one divided coordinate. This omits the incidence and completion steps of the first proof. |
 | [#406](https://github.com/jiajunma/unipotentrepn/issues/406) | Natural-language proof | [AI1–AI6](ac/type-induction.md) prove the full real parabolic formula for joint bounded type A modules and the signed support criterion in the unitary case. [L1–L4](parabolic/linear.md) give the SHEAF comparison with the actual normalized pair, including the cover, specialization and annihilator bound. A2 now records the conversion between kernel and generator signs. No change to Lean status. |
 | [#407](https://github.com/jiajunma/unipotentrepn/issues/407) | Natural-language proof | [AH1–AH7](ac/hom.md) prove the full algebraic unitary step, the central shift, one admissible line on each good orbit, and the A08 obstruction. Smooth identification remains separate. |
@@ -2430,6 +2431,37 @@ definitions and four constructors against their exact owners with no
 source differences and only the permitted axioms. This check preserves
 the hypotheses of the individual declarations.
 | K848A | abeb0e3abb | 71 | 88 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4934864, record check 4934942. |
+| K849A | 7c4474af3c | 66 | 76 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935076, record check 4935138. |
+| K849B | 7c4474af3c | 6 | 232 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935077, record check 4935138. |
+| K849C | 7c4474af3c | 8 | 289 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4935078, record check 4935138. |
+
+K849A through K849C cover [the two regular actions](https://github.com/jiajunma/unipotentrepn/issues/847),
+[the longest element](https://github.com/jiajunma/unipotentrepn/issues/849) and
+[the Coxeter and polynomial libraries](https://github.com/jiajunma/unipotentrepn/issues/846)
+at `7c4474af3cdf4e606508703fe66cf2236f4a2b80`. Job 4934943 built and audited the root. Job 4935160 checked the
+integration with K848, including 163,606 declarations and 120,627 theorems in
+16,844 modules. Reader checked 65,840 distinct names in 738 chapters.
+Jobs 4935133 and 4935220 compared the same fresh replays before and after
+integration. All 597 selected targets matched. The interval order is a
+registered instance and the twelve projection checks matched their parents.
+Only the allowed axioms occur. No separate statement specifications are
+attached to this batch.
+
+* K849A proves the equivalence of the strong orders, finite longest element
+  reversal, the normalized left and right actions and the semilinear bar.
+  Under a group isomorphism matching simple systems, the actions and the
+  two polynomial families transport. The geometric identification, the
+  Jantzen comparison in C-3.7 and the categorical implications in C-3.21
+  and C-3.38 remain open. The bar-fixed basis is tracked in #854.
+* K849B covers the [OpenAI implementation](../../CombUnipotent/KazhdanLusztig/README.md)
+  of strong exchange, the regular matrices and the polynomial normalization.
+  K849C covers the [Tau Ceti implementation](../../CombUnipotent/TauCeti/README.md)
+  of parabolics, strong order and longest element duality. The source
+  manifests and licenses accompany the local ports. These proofs retain
+  their upstream attribution.
+* Job 4935146 matched all 65 new Kimi proof bodies. Kimi supplied 41
+  ordinary statements and Codex 24 key statements. Twelve files have
+  adjustments outside the proof bodies.
 
 K848A covers [tests on the linear factors](https://github.com/jiajunma/unipotentrepn/issues/841)
 and the generic rank formula for the covariant lattice at `abeb0e3abb2a935e6447baa6bb99cb2280f45180`.
