@@ -501,6 +501,8 @@ The analytic comparison in [#765](https://github.com/jiajunma/unipotentrepn/issu
 
 [F1–F5](wavefront/unitary.md) finish the written proof of C-7.5 ([#765](https://github.com/jiajunma/unipotentrepn/issues/765)). Quotient by the kernel preserves the primitive sign on every shortened real chain. Symplectic densities give (F3) with the full Haar factor. Thus (E14) gives precisely one real orbit with coefficient one at every step. The independent exclusion (P11) gives its entire closure as the wavefront set. F4 shows that the test depends only on the simple pair among the given actions. CountingTheorem75 proves (7.11) and (7.12) in both sectors.
 
+[R1–R3](wavefront/mixed.md) prove the assertion of Remark 7.8 and give the exact number of maximal real orbits. The top flag at each zero-linear step is intrinsic by equality in two rank losses. Refinement gives disjoint real lists for the different residual members in C-7.7 ([#765](https://github.com/jiajunma/unipotentrepn/issues/765), [#767](https://github.com/jiajunma/unipotentrepn/issues/767)). The independent proof of (7.16) in H8 uses the algebraic symbol.
+
 ## Which external results does a route actually use?
 
 Open issues can describe alternative proofs. Counting them all as prerequisites would put the character argument back into the direct doubling proof.

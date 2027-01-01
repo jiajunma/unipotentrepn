@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryRealInducedPlane",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/wavefront/mixed.md §R1",
+  "statement": "For real unitary induction with a zero linear entry and a residual nilpotent orbit, the real rows and signs are exactly (R1) with the indicated shortening rule. Every top fibre is a singleton.",
+  "stmt_deps": [
+    "RealInducedFlags"
+  ],
+  "proof_deps": [
+    "CountingEquation711",
+    "RealInducedDegree",
+    "UnitaryRealMoments",
+    "RealParabolicChart",
+    "RealInducedDimension",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups. Counting v4 §§2.5, 7.3, including (7.16) and C-7.8. Use real self-adjoint coordinates tr(RA) in the imaginary dual. Retain genuine characters through the Levi phase, and take the entire compact group.",
+    "issue": 765,
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/wavefront/mixed.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=51",
+      "lean/blueprint/papers/counting/unitary.md",
+      "papers/BMSZ_counting_reduction_v4.pdf#page=52"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Written argument in lean/blueprint/papers/wavefront/mixed.md, split by assertion and adapted to the full pair action.",
+  "proof": [
+    {
+      "text": "Use a totally isotropic plane of dimension $r>0$ over\n$\\mathbb C$ and take zero on its linear Levi. Let\n$a_i$ be the decreasing rows of the residual nilpotent\nshape, padded with zeros. In the real self-adjoint\ncoordinates of F1 the full induced list is\n$$\n                 d_i=a_i+2\\,\\mathbf 1_{i\\le r}.               \\tag{R1}\n$$\nKeep exactly the signed points whose first $r$ rows,\nshortened by two and with empty rows removed, give\nthe prescribed residual point with unchanged primitive\nsigns. Each such point has one flag.",
+      "uses": [
+        "CountingEquation711",
+        "RealInducedDegree"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To prove the assertion, let $R$ have rows $d_i$ and\nany compatible primitive signs. The span $E$ of the\nlast vectors of the first $r$ chains is totally isotropic,\nsince each has length at least two in the antidiagonal\nmodel of A5. It is intrinsic, since\n$d_r\\ge d_{r+1}+2$ and\n$$\n              E=\\ker R\\cap\\operatorname{im} R^{d_r-2}.\n$$\nHere for $d_r=2$ use the whole kernel. The self-adjoint\noperator kills $E$ and maps $V$ to $E^\\perp$. The\noperator on $E^\\perp/E$ shortens the indicated chains\nat both ends, preserving their primitive signs since\nthe new antidiagonal is the same. Conversely every\nresidual signed point occurs. Arrange each tie, lengthen\nthe prescribed rows by two and give either sign to a\nnew row. The signature increases by $(r,r)$ and the\nconstruction yields the required flag. The full\nunitary group carries that plane to the standard one\nby dual frames as in E3, and the induced action on\nthe quotient uses its full isometry group. These\nconditions are precisely membership in the slice,\nsince killing the plane forces the opposite diagonal\nentry to vanish and the other off-diagonal entries\nare in the radical. Multiplication by $i$ to pass\nbetween skew and self-adjoint coordinates makes no\nchange in the subspaces or power ranks.",
+      "uses": [
+        "CountingEquation711",
+        "UnitaryRealMoments",
+        "RealParabolicChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The complex orbit dimensions differ by $2b$ for\n$b$ the real radical dimension. Indeed the columns of\nthe large shape add two columns of height $r$ to\nthe old multiset. The centralizer dimension computed\nin F3 therefore increases by $2r^2$, the dimension\nof the real linear Levi $\\mathrm{GL}_r(\\mathbb C)$.\nSubtract from the ambient dimension change and use\nthe opposite-radical decomposition. Thus the constructed\npoints are top by M3. There can be no other top shape\nby M2. Here the complexified ambient and Levi matrix\ngroups are connected, and every real residual point\nhas the given complex orbit.\n\nFor uniqueness take any qualifying flag $E'$ and put\n$j=d_r-2$. Its induced quotient operator has rank of\nthe $j$-th power exactly $2r$ less than that of $R^j$,\nby (R1), also for $j=0$. Restricting the domain to\n$(E')^\\perp$ loses at most $r$ in rank and passing\nto the quotient loses at most $r$. Equality forces\n$E'\\subset R^j((E')^\\perp)$. Since $E'\\subset\\ker R$\nit equals the intrinsic $E$ above. This recovers\nthe residual sign test for every flag and proves\nthat its multiplicity in (M2) is one.",
+      "uses": [
+        "RealInducedDimension",
+        "RealInducedDegree",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "wave.?front|Kirillov|coadjoint orbit|nilpotent orbit|Harish.?Chandra|Weyl denominator|Weyl integration|Kostant.?Sekiguchi|Jacobian.*exponential|Duflo|canonical measure|Stone.?von.?Neumann|orbital integral|character distribution|Dixmier.?Malliavin",
+        "result": "Seven matches, all unrelated mentions of canonical measure. No matching character or nilpotent orbital theorem was identified at this revision."
+      }
+    ]
+  }
+}
