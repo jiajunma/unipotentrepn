@@ -1,0 +1,159 @@
+\chapter{Generic ranks of the special layers in signed induction}
+\label{chap:signed_component_ranks}
+
+The induction calculation in A-9.5 gives a local rank identity for a finite lattice.
+To use it on a component, first choose the lattice, then an annihilating power, and
+only then a point at which the required bases exist. The last point may depend on
+the number of layers. We retain a separate prime for each relevant component of a
+signed stratum.
+
+\begin{lemma}[Denominators and completed equations]
+  \label{lem:scr_unit}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_constant, BMSZ.Theory.LeviExtension.Effective.slice_invert, BMSZ.Theory.LeviExtension.Effective.slice_center_value}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_localized, BMSZ.Theory.LeviExtension.Effective.slice_near, BMSZ.Theory.LeviExtension.Effective.slice_on_part}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_formal, BMSZ.Theory.LeviExtension.Effective.slice_kernel, BMSZ.Theory.LeviExtension.Effective.slice_component}
+  \leanok
+  \uses{lem:soc_local,thm:soc_reduced}
+  A polynomial nonzero at the chosen point becomes a unit in its completed image
+  ring $B$. An equation vanishing along the compact motion near the point maps to
+  zero in the quotient $B/I B$ by the translated reduced support ideal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  After translation the value at the point is the constant term. An invertible
+  constant term gives an invertible series, whose image is still invertible. For the
+  second assertion restrict the locus to the zeros of the equation. The motion still
+  lies there near its origin. Equality of expanded ideals on that restriction puts
+  the shifted polynomial in the completed support ideal. Map the equation to $B$ and
+  then to the quotient.
+\end{proof}
+
+\begin{lemma}[A simultaneous denominator for finitely many layers]
+  \label{lem:scr_spread}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_coefficient, BMSZ.Theory.LeviExtension.Effective.slice_unit, BMSZ.Theory.LeviExtension.Effective.slice_open_rank}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_basis, BMSZ.Theory.LeviExtension.Effective.slice_denominator, BMSZ.Theory.LeviExtension.Effective.slice_layer_bases}
+  \leanok
+  \uses{lem:scr_unit,thm:soc_reduced}
+  Let $A$ be a Noetherian coordinate ring, $M$ a finite module, $t$ the deformation
+  parameter and $J$ a prime. For any $n$ there is an $R\notin J$ which works for all
+  layers $I^i(M/tM)/I^{i+1}(M/tM)$ with $i<n$. In every compatible signed chart
+  where $R$ is a unit and $J$ maps to zero modulo $I B$, the completed layers have
+  bases over the section ring of the corresponding generic ranks over $A/J$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Spread bases for the finitely many layers after tensoring with the fraction field
+  of $A/J$. Lift the common denominator from the quotient. The vanishing of $J$
+  supplies a compatible scalar map from the quotient. The denominator remains a
+  unit, so the bases specialize simultaneously. Use the comparison of completed
+  layers and the orbit section isomorphism to read them on the section ring.
+\end{proof}
+
+\begin{definition}[Principal opens of the signed family]
+  \label{def:scr_equations}
+  \lean{BMSZ.Theory.LeviExtension.Effective.principalEquations, BMSZ.Theory.LeviExtension.Effective.signedFamily, BMSZ.Theory.LeviExtension.Effective.signedValue}
+  \leanok
+  For a family of complex points $\chi_x$ write $J_s$ for the intersection of the
+  kernels over $\chi_x(s)\ne0$. In the application the family consists of elements
+  of $\mathfrak p$ of the specified column shape fitting a fixed signed diagram $D$.
+  Evaluate in the chosen linear coordinates at time zero.
+\end{definition}
+
+\begin{lemma}[Existence of a prime seen by ordinary points]
+  \label{lem:scr_prime}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_principal_mem, BMSZ.Theory.LeviExtension.Effective.slice_principal_point, BMSZ.Theory.LeviExtension.Effective.slice_principal_restrict}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_principal_proper, BMSZ.Theory.LeviExtension.Effective.slice_principal_product, BMSZ.Theory.LeviExtension.Effective.slice_principal_witness}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_principal_max, BMSZ.Theory.LeviExtension.Effective.slice_principal_same, BMSZ.Theory.LeviExtension.Effective.slice_principal_prime}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_principal_choice}
+  \leanok
+  \uses{def:scr_equations}
+  For a nonempty family over a Noetherian ring there is a principal open with a
+  point and prime ideal $J_s$. If $R\notin J_s$, some point of the open has
+  $\chi_x(R)\ne0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The second assertion is the negation of membership in the intersection.
+  Restricting the open increases its ideal. Choose a maximal such ideal among opens
+  with points, starting with $s=1$. It is proper. If $fg$ vanishes there and $f$
+  does not, the open for $sf$ has a point. Its ideal equals the chosen one by
+  maximality, and $g$ vanishes on it. This proves primality.
+\end{proof}
+
+\begin{lemma}[Equations of a fitted stratum hold on the compact motion]
+  \label{lem:scr_motion}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_complex, BMSZ.Theory.LeviExtension.Effective.slice_fitted, BMSZ.Theory.LeviExtension.Effective.slice_position}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_family_mem, BMSZ.Theory.LeviExtension.Effective.slice_regular_shift, BMSZ.Theory.LeviExtension.Effective.slice_regular_polynomial}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_stay, BMSZ.Theory.LeviExtension.Effective.slice_family_value, BMSZ.Theory.LeviExtension.Effective.slice_family_path}
+  \leanok
+  \uses{def:scr_equations,lem:soc_frame}
+  At a fitted point where $s$ is nonzero, every element of $J_s$ vanishes along the
+  compact Cayley family near the origin.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compact conjugation preserves the complex shape and the graded row dimensions. The
+  graded classification therefore preserves the fit to $D$. Shift the regular
+  coordinate functions back to the original point and use polynomial induction for
+  regularity. Since $s$ is nonzero at the center, it remains nonzero on a smaller
+  open. Evaluation of a member of $J_s$ now vanishes there.
+\end{proof}
+
+\begin{lemma}[Read a generic rank sum in a fitted chart]
+  \label{lem:scr_read}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_family_live, BMSZ.Theory.LeviExtension.Effective.slice_family_prime, BMSZ.Theory.LeviExtension.Effective.slice_family_select}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_family_plane, BMSZ.Theory.LeviExtension.Effective.slice_family_bases, BMSZ.Theory.LeviExtension.Effective.slice_family_read}
+  \leanok
+  \uses{lem:scr_spread,lem:scr_motion,lem:scr_prime}
+  Use a good descent of size at least two with the required partition, row type and
+  plane dimension. Fix a prime $J_s$ on the fitted doubled stratum and a finite
+  polynomial module. For each $n$ one can choose a fitted point at which all the
+  compatible chart tests read the first $n$ generic ranks. Consequently a fixed
+  value of the rank sum in one available test at each point is its generic value.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The doubled columns give an admissible central plane. Choose a point of the
+  principal open where the simultaneous denominator is also nonzero. All equations
+  of the prime hold on the local motion through that point. Hence the equations and
+  units just proved give the completed bases for each compatible chart there. Use
+  the available test and these bases, with ranks defined by the fraction field of
+  the chosen component.
+\end{proof}
+
+\begin{lemma}[A fixed bound works in every chart]
+  \label{lem:scr_uniform}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_uniform_chart, BMSZ.Theory.LeviExtension.Effective.slice_read_chart}
+  \leanok
+  \uses{lem:scr_read}
+  Suppose a power of the global support ideal is contained in the kernel of the
+  coordinate action plus the parameter ideal. For the lattice with its specified
+  scalar action, the same exponent suffices in the completed reads. A local
+  coefficient rule applying to every such basis test yields the rank test at that
+  point.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the power containment through translation and extension of ideals. Terms
+  from the action kernel act by zero and the parameter acts by zero on the special
+  fibre. Use this containment with the chart in the coefficient rule and its given
+  orbit coordinates.
+\end{proof}
+
+\begin{lemma}[Uniform coefficient rule on an abstract lattice]
+  \label{lem:scr_read_global}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_component_sum}
+  \leanok
+  \uses{lem:scr_uniform}
+  For any finite polynomial lattice with the compatible Laurent action of the
+  ambient module, assume the local chart calculation gives a prescribed value $c(D)$
+  at every point of the fitted doubled stratum. The sum of the generic special-layer
+  ranks on any principal prime of that stratum is eventually $c(D)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  First choose a point of the defining open, then use its column shape to get a
+  global power containment. This containment holds at every larger exponent. For
+  each such exponent apply the generic rank read at a point avoiding the
+  corresponding denominator, using the local rule there.
+\end{proof}

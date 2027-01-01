@@ -1,0 +1,115 @@
+\chapter{Composition classes from the ordered linear trace formula}
+\label{chap:ordered_trace_classes}
+
+We now substitute the explicit factors from (S6) into the independence criterion.
+The signed and unsigned lists specify the labelled blocks. We assume one bijection
+realizing the absolute heights for each list, and use a common family of tests on
+the composition classes.
+
+\begin{definition}[The ordered sum in the trace formula]
+  \label{def:otc_choices}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayChoice, BMSZ.Counting.Continuation.AV.Packet.rayAxis, BMSZ.Counting.Continuation.AV.Packet.rayPlace}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayVector, BMSZ.Counting.Continuation.AV.Packet.rayChoices, BMSZ.Counting.Continuation.AV.Packet.rayAxes}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.rayScalar, BMSZ.Counting.Continuation.AV.Packet.rayAmplitude, BMSZ.Counting.Continuation.AV.Packet.raySeries}
+  \leanok
+  Given the reference placement, compose it with a permutation of the axes and
+  choose one reciprocal bit per original axis. Keep those choices whose logarithmic
+  gaps tend to positive infinity in each block. For each such choice use the
+  corresponding signed doubled exponent vector and marked support. Multiply the sign
+  word and the common complex scalar by the product of the normalized two-axis
+  factors. The trace sum uses these terms, and the amplitude uses the corrections in
+  place of the full factors.
+\end{definition}
+
+\begin{lemma}[The choices exhaust the ordered placements without repetition]
+  \label{lem:otc_index}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_choice_mem, BMSZ.Counting.Continuation.AV.Packet.ray_choice_place, BMSZ.Counting.Continuation.AV.Packet.ray_choice_unique}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_choice_insert}
+  \leanok
+  \uses{def:otc_choices}
+  Every placement with an ordered choice of reciprocal bits corresponds to exactly
+  one element of the filtered index set.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the placement with the inverse of the reference bijection to obtain the
+  permutation. Its composite with the reference recovers the placement and the order
+  condition gives membership. Injectivity of the reference and equality of the
+  reciprocal bits give uniqueness.
+\end{proof}
+
+\begin{lemma}[Norms, attainment and signed labels]
+  \label{lem:otc_front}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_choice_norm, BMSZ.Counting.Continuation.AV.Packet.ray_choice_top, BMSZ.Counting.Continuation.AV.Packet.ray_choice_slots}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_choice_front, BMSZ.Counting.Continuation.AV.Packet.ray_choice_match}
+  \leanok
+  \uses{lem:otc_index,lem:olb_order,lem:olb_support}
+  All vectors in a row have the norm of the reference height vector. There is at
+  least one term with that vector itself. On every such term the marked subset
+  matches the heights of the signed strings with the given multiplicities.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The norm identity holds for the entire set of placements. Choose the reciprocals
+  on the negative entries of the reference. Its strict gaps give membership in the
+  ordered set, so it contributes a leading term. Apply the signed position bijection
+  at each leading term.
+\end{proof}
+
+\begin{lemma}[Convergent amplitudes for the finite trace sum]
+  \label{lem:otc_expansion}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_choice_amplitude, BMSZ.Counting.Continuation.AV.Packet.ray_choice_term, BMSZ.Counting.Continuation.AV.Packet.ray_choice_sum}
+  \leanok
+  \uses{thm:olb_factor,lem:otc_index}
+  Each term equals its amplitude times the exponential of its assigned logarithm,
+  and the amplitude tends to the fixed scalar times its sign word. The same exact
+  expansion holds under the sum over all ordered choices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Membership gives all of the within-block gaps for the correction limit. Apply the
+  factorization on every placement, retaining the scalar and its sign word, then sum
+  the equalities over the same finite index set.
+\end{proof}
+
+\begin{theorem}[Independence from the ordered product formula]
+  \label{thm:otc_spectrum}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_choice_spectrum}
+  \leanok
+  \uses{lem:otc_expansion,lem:otc_front,lem:qtp_columns}
+  Assume common linear tests eventually equal the residual functions times the
+  stated ordered sums, with nonzero common scalar in each row. Assume common
+  reference heights and that the signed multiplicity function and the residual label
+  together determine the parameter. If the residual functions are independent, so
+  are the tested vectors.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the exponential expansion with the given reference heights. All norm and
+  leading position conditions follow from the preceding results. Each choice
+  contributes its common scalar with multiplicity one before its sign word. The two-
+  label criterion for limiting rows gives independence.
+\end{proof}
+
+\begin{theorem}[The geometric count with explicit linear factors]
+  \label{thm:otc_bijection}
+  \lean{BMSZ.Counting.Continuation.AV.Packet.ray_choice_intrinsic, BMSZ.Counting.Continuation.AV.Packet.ray_choice_fibre, BMSZ.Counting.Continuation.AV.Packet.ray_choice_diagonal_fibre}
+  \leanok
+  \uses{thm:otc_spectrum,thm:qtp_application}
+  Test simultaneous composition series by the ordered product formula above. Given
+  the residual approximation on pairwise inequivalent simple pairs, the composition
+  columns are independent. Under the stated central and variety conditions, sector
+  count, positivity, rank-one bounds and support conditions of the reduction
+  theorem, the inducing parameters map bijectively to the simple classes of that
+  sector.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Identify the test on each composition column by summing over the simple factors.
+  The residual limits give independence also for the version using only diagonal
+  coordinates of the compressed actions. Apply the ordered sum criterion and the
+  geometric counting implication. To apply this to the actual groups one must still
+  construct the tested trace identity and residual approximation, realize the
+  reference data and verify the representation-theoretic counting and support
+  hypotheses.
+\end{proof}

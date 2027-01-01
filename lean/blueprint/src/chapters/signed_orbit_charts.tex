@@ -1,0 +1,193 @@
+\chapter{Orbit coordinates on the reduced signed support}
+\label{chap:signed_orbit_charts}
+
+We compare the support used for the layers in A-9.5 with the central locus in the
+completed incidence image. We work at a point $T$ with the required column list and
+use a fixed linear coordinate system on the Lie algebra with its extra time
+coordinate. The argument keeps the nilpotents of the image completion until we
+impose the reduced support equations.
+
+\begin{definition}[Centered signed locus and compact motion]
+  \label{def:soc_locus}
+  \lean{BMSZ.Theory.LeviExtension.Effective.signedLocus, BMSZ.Theory.LeviExtension.Effective.signedPath}
+  \leanok
+  The centered locus consists of $(Y,t)$ with $T+Y\in\mathfrak p$, with the
+  prescribed upper bounds on ranks of its powers, and with $t=0$. Set $L=[\mathfrak
+  g,T]\cap\mathfrak p$. Given compact directions for the bracket and a linear
+  extension of the inclusion at time zero, take the displacement of $T$ by Cayley
+  conjugation in those directions. Apply the extension to this displacement.
+\end{definition}
+
+\begin{lemma}[The velocity lies in the signed tangent space]
+  \label{lem:soc_velocity}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_bound, BMSZ.Theory.LeviExtension.Effective.slice_member, BMSZ.Theory.LeviExtension.Effective.slice_time}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_quotient, BMSZ.Theory.LeviExtension.Effective.slice_negative, BMSZ.Theory.LeviExtension.Effective.slice_orbit}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_velocity}
+  \leanok
+  \uses{def:soc_locus}
+  At $T$ of the given shape any dual-number point of the centered locus based at the
+  origin has velocity in $L\times\{0\}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The time coordinate and the projection of the displacement to the quotient by
+  $\mathfrak p$ vanish identically. Apply the dual point to the time equation and to
+  the linear functionals of this projection. The rank inequalities supply the minors
+  of the translated powers. The tangent calculation for these minors at the given
+  shape puts the endomorphism component in the orbit tangent space. Intersect the
+  two conditions.
+\end{proof}
+
+\begin{lemma}[Projection to the orbit directions]
+  \label{lem:soc_projection}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_read, BMSZ.Theory.LeviExtension.Effective.slice_injective, BMSZ.Theory.LeviExtension.Effective.slice_separation}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_section}
+  \leanok
+  \uses{lem:soc_velocity}
+  A linear projection retracting $L$ at time zero separates centered dual points.
+  The inclusion of the ambient Lie algebra at time zero extends linearly to all
+  endomorphisms.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The velocity calculation gives a vector of $L$ and zero time. Applying the
+  projection reads that vector, which determines every coordinate of the dual point.
+  For the extension, choose a linear complement of the Lie algebra and use zero on
+  that complement.
+\end{proof}
+
+\begin{lemma}[The Cayley family supplies all signed directions]
+  \label{lem:soc_frame}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_center, BMSZ.Theory.LeviExtension.Effective.slice_columns, BMSZ.Theory.LeviExtension.Effective.slice_compact}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_units, BMSZ.Theory.LeviExtension.Effective.slice_translate, BMSZ.Theory.LeviExtension.Effective.slice_point}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_image, BMSZ.Theory.LeviExtension.Effective.slice_direction, BMSZ.Theory.LeviExtension.Effective.slice_variation}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_differential, BMSZ.Theory.LeviExtension.Effective.slice_regular}
+  \leanok
+  \uses{lem:soc_projection}
+  Choose compact directions right inverse to the infinitesimal orbit action on $L$.
+  The displacement family is regular near zero, takes zero to zero, lies in the
+  centered locus there and has identity first variation after projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two Cayley factors are invertible near zero. The conjugating map preserves the
+  form and commutes with the grading. Conjugation thus preserves both the signed
+  space and the power ranks. The extension reads the actual displacement in Lie
+  coordinates. The variation of conjugation is the bracket with the chosen
+  direction, so its projection is the original vector. Regularity follows coordinate
+  by coordinate from the Cayley formulas on this open set.
+\end{proof}
+
+\begin{lemma}[Translation of the support ideal]
+  \label{lem:soc_translation}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_eval, BMSZ.Theory.LeviExtension.Effective.slice_add, BMSZ.Theory.LeviExtension.Effective.slice_subtract}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_vanish, BMSZ.Theory.LeviExtension.Effective.slice_restore, BMSZ.Theory.LeviExtension.Effective.slice_ideal}
+  \leanok
+  \uses{def:soc_locus}
+  Translation by $(T,0)$ identifies the uncentered support equations with the full
+  ideal of polynomials vanishing on the centered locus.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the translated polynomial at the translated coordinates. Adding the
+  center gives a point with the required rank bounds and zero time. Conversely
+  subtraction recovers a centered displacement. Apply the two implications
+  successively to a polynomial and its inverse translate.
+\end{proof}
+
+\begin{theorem}[Completion of the reduced support]
+  \label{thm:soc_chart}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_chart, BMSZ.Theory.LeviExtension.Effective.slice_expansion}
+  \leanok
+  \uses{lem:soc_frame,lem:soc_projection}
+  After adjoining the equations of the centered locus to the ambient power series
+  ring, the orbit coordinate map identifies the quotient with a power series ring on
+  $\dim L$ variables. The selected coordinates map to their variables.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the formal chart criterion with the orbit projection and its coordinate
+  polynomials. Separation holds on tangent points, and the regular Cayley family
+  supplies a section to first order through the origin. The criterion gives the
+  series isomorphism for the expanded vanishing equations.
+\end{proof}
+
+\begin{lemma}[Comparison on chosen coordinates]
+  \label{lem:soc_transport}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_maps, BMSZ.Theory.LeviExtension.Effective.slice_push, BMSZ.Theory.LeviExtension.Effective.slice_double}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_compare, BMSZ.Theory.LeviExtension.Effective.slice_fix, BMSZ.Theory.LeviExtension.Effective.slice_unique}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_bijective, BMSZ.Theory.LeviExtension.Effective.slice_transfer}
+  \leanok
+  \uses{thm:soc_chart}
+  For nested ideals, imposing the larger equations on the first quotient agrees with
+  imposing them at once. A compatible series section sending every variable to the
+  chosen coordinate is an isomorphism when the chart reads these coordinates as the
+  variables.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the ideal generators through the quotient and use the iterated quotient
+  isomorphism. Compose the given section with the coordinate isomorphism. This
+  endomorphism of the formal series algebra fixes each variable and the
+  coefficients. Uniqueness of the formal substitution gives the identity. Cancel the
+  coordinate isomorphism.
+\end{proof}
+
+\begin{theorem}[Restriction to an open part of the locus]
+  \label{lem:soc_local}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_restriction, BMSZ.Theory.LeviExtension.Effective.slice_monotone, BMSZ.Theory.LeviExtension.Effective.slice_subchart}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_subseries, BMSZ.Theory.LeviExtension.Effective.slice_expanded, BMSZ.Theory.LeviExtension.Effective.slice_identical}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_faithful, BMSZ.Theory.LeviExtension.Effective.slice_factor, BMSZ.Theory.LeviExtension.Effective.slice_equal}
+  \leanok
+  \uses{lem:soc_transport,thm:soc_chart}
+  If a subset of the signed locus contains the Cayley path near the origin, its
+  expanded vanishing equations generate the same ideal as those of the entire locus.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Inclusion gives one containment and the quotient map in the opposite direction.
+  The smaller set still satisfies tangent separation and the regular path criterion
+  with the very same coordinates. Use its chart and the old chart on the two
+  quotients. The intervening map is the identity in these coordinates, so is
+  injective. Apply this to an element of its kernel to get the reverse containment.
+\end{proof}
+
+\begin{lemma}[The central incidence equations vanish on the completed locus]
+  \label{lem:soc_incidence}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_plane, BMSZ.Theory.LeviExtension.Effective.slice_incidence, BMSZ.Theory.LeviExtension.Effective.slice_open}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_meet, BMSZ.Theory.LeviExtension.Effective.slice_equation, BMSZ.Theory.LeviExtension.Effective.slice_containment}
+  \leanok
+  \uses{lem:soc_local}
+  Suppose an admissible central plane exists at $T$. The expanded equations of the
+  projected incidence image are contained in the completed ideal of the centered
+  signed locus.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Transport the plane with the compact Cayley motion. The transported endomorphism
+  and plane remain incident with the required quotient bounds. Intersect the open
+  sets on which incidence and the signed locus calculation hold. Every image
+  equation vanishes on this part of the locus. The preceding restriction result
+  therefore puts its expansion in the locus ideal.
+\end{proof}
+
+\begin{theorem}[The series section on the image modulo support]
+  \label{thm:soc_reduced}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_realization, BMSZ.Theory.LeviExtension.Effective.slice_cut, BMSZ.Theory.LeviExtension.Effective.slice_coordinates}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_variables, BMSZ.Theory.LeviExtension.Effective.slice_section_rule, BMSZ.Theory.LeviExtension.Effective.slice_translated}
+  \lean{BMSZ.Theory.LeviExtension.Effective.slice_reduced}
+  \leanok
+  \uses{lem:soc_incidence,lem:soc_translation,lem:soc_transport}
+  Let $B$ be the completed image ring, let $I$ be the reduced central support ideal
+  before translation and let $\delta$ denote the polynomial map to $B$ including the
+  shift. For a chart satisfying the coordinate equations, the orbit series section
+  induces an isomorphism onto $B/I B$, where $I B$ is the extension by $\delta$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Realize $B$ as the ambient series ring modulo the image equations. By incidence
+  these lie in the expanded locus ideal. The iterated quotient comparison and
+  translation identify the further quotient with the support chart. The section in
+  the positive variables gives precisely the selected orbit coordinates there. The
+  comparison on variables proves bijectivity.
+\end{proof}
