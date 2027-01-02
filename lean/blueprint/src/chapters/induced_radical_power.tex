@@ -1,0 +1,100 @@
+\chapter{Lifting the real radical by a power}
+\label{chap:induced_radical_power}
+
+For JAMS A-9.5 and issue \#689 let $\rho:H\to M$ be a homomorphism from a group to a
+monoid. Assume the fibre over $1$ is central and killed by a fixed positive integer
+$d$. The linear coordinate action, the realization for the specified covering group,
+its regularity and the modulus remain separate.
+
+\begin{definition}[The power construction]
+  \label{def:ilp_power}
+  \lean{BMSZ.Theory.LeviExtension.radicalPower}
+  \leanok
+  For a function $s$ from a real vector space $E$ to $H$ put $L(x)=s(d^{-1}x)^d$.
+\end{definition}
+
+\begin{lemma}[Dependence only on the image]
+  \label{thm:ilp_fibre}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_fibre, BMSZ.Theory.LeviExtension.radical_power_constant, BMSZ.Theory.LeviExtension.radical_power_choice}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_independent}
+  \leanok
+  \uses{def:ilp_power}
+  If $\rho(a)=\rho(b)$ then $\rho(ab^{-1})=1$ and $a^d=b^d$. Two choices of $s$ with
+  the same projection give the same $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compute $\rho(a)\rho(b^{-1})=\rho(b)\rho(b^{-1})=1$. Raise the product
+  $(ab^{-1})b$ of commuting elements to the indicated power. Apply this at
+  $d^{-1}x$.
+\end{proof}
+
+\begin{lemma}[The lifted map and its origin]
+  \label{thm:ilp_project}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_line, BMSZ.Theory.LeviExtension.radical_power_point, BMSZ.Theory.LeviExtension.radical_power_project}
+  \leanok
+  \uses{def:ilp_power}
+  Suppose $\rho s=n$, $n(0)=1$ and $n(rx)n(tx)=n((r+t)x)$ for real $r,t$. Then
+  $n(x)^k=n(kx)$ for every natural $k$, $L(0)=1$ and $\rho L=n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induct on $k$ from the identity at zero, then apply the power law at $d^{-1}x$. At
+  zero use the exponent of the fibre.
+\end{proof}
+
+\begin{lemma}[Continuity and uniqueness]
+  \label{thm:ilp_top}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_section_at, BMSZ.Theory.LeviExtension.radical_power_continuous, BMSZ.Theory.LeviExtension.radical_power_compare}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_unique}
+  \leanok
+  \uses{thm:ilp_fibre,thm:ilp_project}
+  Let $H$ be a topological group with discrete identity fibre. Take $E$ preconnected
+  with its real vector space topology. Suppose at each point there is a local lift
+  of $n$ continuous at that point. Then $L$ is the unique continuous lift taking
+  zero to one under the preceding hypotheses.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Near the point the $d$th power of $s$ agrees with the power of a local lift.
+  Compose with scaling. The quotient of two continuous lifts is continuous into the
+  discrete fibre, hence constant. Evaluate at the origin.
+\end{proof}
+
+\begin{theorem}[Multiplication and conjugation]
+  \label{thm:ilp_product}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_product, BMSZ.Theory.LeviExtension.radical_power_conjugate}
+  \leanok
+  \uses{thm:ilp_fibre,thm:ilp_top}
+  If a continuous $m:E\times E\to E$ fixes the origin and projects under $n$ to
+  multiplication, then $L(m(x,y))=L(x)L(y)$. For a given real linear $A$ and $g\in
+  H$ with $\rho(g)n(x)\rho(g^{-1})=n(Ax)$ one has $gL(x)g^{-1}=L(Ax)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The maps on the preconnected product are lifts agreeing at zero. For conjugation
+  compare the images of $g s(d^{-1}x)g^{-1}$ and $s(d^{-1}Ax)$ and take powers. This
+  works in every component.
+\end{proof}
+
+\begin{theorem}[The real matrix product upstairs]
+  \label{thm:ilp_chart}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_chart_zero, BMSZ.Theory.LeviExtension.radical_power_proportional, BMSZ.Theory.LeviExtension.radical_power_chart_line}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_correction_continuous, BMSZ.Theory.LeviExtension.radical_power_law_continuous, BMSZ.Theory.LeviExtension.radical_power_law_zero}
+  \lean{BMSZ.Theory.LeviExtension.radical_power_coordinates_connected, BMSZ.Theory.LeviExtension.radical_power_chart_project, BMSZ.Theory.LeviExtension.radical_power_chart_product}
+  \leanok
+  \uses{thm:ilp_project,thm:ilp_product}
+  In the three levels take the real subspaces $X,Z$ in grades one and two, with
+  $B(x,y)=(xy-yx)/2$ in $Z$ on $X$. The product $(x,u)(y,v)=(x+y,u+B(x,y)+v)$ is
+  continuous and fixes the origin. Under the stated fibre and section assumptions
+  the power lift of the radical matrix chart projects to the chart and respects this
+  product.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The half commutator vanishes on proportional entries. The chart starts at the
+  identity and satisfies the line law by its matrix multiplication formula.
+  Continuity of the correction follows from matrix multiplication and the subspace
+  topology. Apply the preceding product comparison on the preconnected real vector
+  space $X\times Z$.
+\end{proof}

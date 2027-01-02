@@ -78,3 +78,5 @@ exceptional sequence are further steps toward the polynomial
 bound. The existence of the given unitary action in
 [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
 is an input to that application.
+
+[Threshold selection](rayleigh-threshold.md) applies this comparison to extend an attainable list under stability of the previous errors.

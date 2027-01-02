@@ -95,3 +95,5 @@ used. Their proof for the signed basal elements, control of the
 two cell actions, the identification of special types and the
 remaining bimodule components belong to
 [#721](https://github.com/jiajunma/unipotentrepn/issues/721).
+
+[Column separation and paths](column-paths.md) give the sandwich criterion, propagation and directness in the same representation.

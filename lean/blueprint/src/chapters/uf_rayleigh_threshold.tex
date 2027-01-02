@@ -1,0 +1,90 @@
+\chapter{One further approximate eigenvalue}
+\label{chap:uf_rayleigh_threshold}
+
+For JAMS A-2.1 and issue \#809 let $T_i$ be real linear maps on a real inner product
+space, with $\|T_i v\|\le M\|v\|$ for $i\ge N$ and $M\ge0$. Write $q(i,v)=(T_i
+v,v)$. This step will require stability of the earlier errors. The finite family,
+the group application and the exclusion of the exceptional sequence remain open.
+
+\begin{definition}[Attainability and eventual bounds]
+  \label{def:urt_limit}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleighAttainable, BMSZ.Theory.Paper.JAMS.rayleighBounds}
+  \leanok
+  Call $R(i,v,\delta)$ attainable if every starting index admits a later or equal
+  index and a unit vector satisfying $R$ at any prescribed positive tolerance. Let
+  $B$ consist of the real $b$ bounding $q$ from above on all such pairs for some
+  starting index and some positive tolerance. Put $\beta=\inf B$.
+\end{definition}
+
+\begin{lemma}[Bounds on the threshold]
+  \label{thm:urt_bounds}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_threshold_bound, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_member, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_lower}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_threshold_bdd, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_interval}
+  \leanok
+  \uses{def:urt_limit}
+  For attainable $R$ we have $M\in B$, every member of $B$ is at least $-M$ and
+  $-M\le\beta\le M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Cauchy--Schwarz the absolute expectation on units is at most $M$ on the
+  specified tail. Use tolerance one to obtain membership. For a proposed bound
+  choose an admissible pair beyond both cutoffs at its witnessing tolerance.
+\end{proof}
+
+\begin{lemma}[Upper and lower selections]
+  \label{thm:urt_sides}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_threshold_ceiling, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_select, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_positive}
+  \leanok
+  \uses{thm:urt_bounds}
+  For $\varepsilon>0$ one has $q\le\beta+\varepsilon$ at some cutoff and positive
+  tolerance. At every cutoff and positive tolerance there is an admissible pair with
+  $q>\beta-\varepsilon$. If such pairs with $q\ge c$ exist at every cutoff and
+  positive tolerance then $\beta\ge c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take a member of $B$ below $\beta+\varepsilon$. Failure of the lower selection
+  would put $\beta-\varepsilon$ in $B$. In the last assertion each member of $B$ is
+  at least $c$.
+\end{proof}
+
+\begin{lemma}[The centered step estimate]
+  \label{thm:urt_gain}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_threshold_residual, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_centered, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_difference}
+  \leanok
+  \uses{def:urt_limit}
+  Assume symmetry on the tail. For $D_i=T_i-\beta I$ take $t>0$ with
+  $t(M+|\beta|)\le1/2$ and normalize $v+tD_i v$ to $z$ for unit $v$. This gives a
+  unit. If $q(i,v)>\beta-\varepsilon$ and $q(i,z)\le\beta+\varepsilon$ then $t\|D_i
+  v\|^2\le4\varepsilon$. For $\eta>0$ and $\varepsilon=t\eta^2/4$ this gives $\|D_i
+  v\|\le\eta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the norm bound on the shift to bound the denominator from below. Subtract
+  $\beta$ from the two unit expectations and apply the symmetric perturbation
+  estimate. Cancel $t$ and compare nonnegative square roots.
+\end{proof}
+
+\begin{theorem}[Extension at all accuracies]
+  \label{thm:urt_extension}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_threshold_weak, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_pick, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_extend}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_threshold_stable, BMSZ.Theory.Paper.JAMS.rayleigh_threshold_first}
+  \leanok
+  \uses{thm:urt_sides,thm:urt_gain}
+  Assume attainability, monotonicity in tolerance and symmetry on the tail. For each
+  allowed step and each $\delta>0$ suppose that on some tail, $R$ at a fixed
+  positive tolerance on a unit vector gives $R$ at $\delta$ on its normalized step.
+  Then $R$ together with $\|T_i v-\beta v\|\le\delta$ is attainable. A first
+  selection retains any lower witness $c$ as above.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Choose a positive step using $M+|\beta|$. For target accuracy $\eta$ use the upper
+  selection with error $t\eta^2/4$ and take the corresponding tolerance for
+  stability. Use the lower selection beyond all cutoffs at the smaller of this input
+  tolerance and $\eta$. Both expectations meet the centered estimate and the
+  original vector retains all old errors. Apply the lower witness comparison for the
+  first selection.
+\end{proof}

@@ -1,0 +1,84 @@
+\chapter{Column separation and paths}
+\label{chap:j_column_paths}
+
+For Counting (3.19) and issue \#879 let $P$ be a finite-dimensional complex
+representation of a finite group $H$. For each label $i$ assume
+$P(c_i)x=\ell_i(x)v_i$ on the entire space, with $v_i$ and $\ell_i$ nonzero. Denote
+the generated subrepresentation by $U_i$. The rank identities on the signed basal
+elements and the arrow comparison remain separate.
+
+\begin{theorem}[The sandwich in the representation]
+  \label{thm:jpa_test}
+  \lean{BMSZ.Counting.JInduction.rank_sandwich_eval, BMSZ.Counting.JInduction.rank_sandwich_vanish, BMSZ.Counting.JInduction.rank_sandwich_live}
+  \lean{BMSZ.Counting.JInduction.rank_sandwich_nonzero, BMSZ.Counting.JInduction.rank_sandwich_iff}
+  \leanok
+  For a group element $h$ the action of $c_i[h]c_j$ on $x$ is
+  $\ell_j(x)\ell_i(P(h)v_j)v_i$. Some such operator is nonzero if and only if
+  $U_i=U_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the three factors from right to left. The operator is zero when the middle
+  coefficient vanishes. Otherwise take an input on which $\ell_j$ has value one and
+  use $v_i\ne0$. Apply the rank-one column criterion to the resulting coefficient.
+\end{proof}
+
+\begin{lemma}[Equivariant projections on distinct columns]
+  \label{thm:jpa_kill}
+  \lean{BMSZ.Counting.JInduction.rank_restriction_scalar, BMSZ.Counting.JInduction.rank_column_eq_of_mem, BMSZ.Counting.JInduction.rank_projection_kills}
+  \leanok
+  Any equivariant endomorphism of the ambient space acts by a scalar on $U_j$. If
+  its image lies in $U_i$ and $U_i\ne U_j$, this scalar is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose with the inclusion of $U_j$ and apply the scalar map calculation. A
+  nonzero scalar places $v_j$ in $U_i$, and this nonzero vector generates $U_i$ by
+  simplicity.
+\end{proof}
+
+\begin{lemma}[One line-preserving step]
+  \label{thm:jpa_step}
+  \lean{BMSZ.Counting.JInduction.rank_column_line, BMSZ.Counting.JInduction.rank_row_line, BMSZ.Counting.JInduction.rank_edge_constant}
+  \leanok
+  \uses{thm:jpa_test,thm:jpa_kill}
+  If $v_j$ is a multiple of $v_i$ or $\ell_j$ a multiple of $\ell_i$, the two
+  generated subrepresentations agree.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a column use simplicity directly. For a row, the rank-one criterion applied
+  twice to the same data gives a nonzero value of $\ell_j$ on some translate of
+  $v_j$. At that vector $\ell_i$ is also nonzero. Use the criterion for $i,j$.
+\end{proof}
+
+\begin{theorem}[Equality on a finite path]
+  \label{thm:jpa_path}
+  \lean{BMSZ.Counting.JInduction.rank_path_constant, BMSZ.Counting.JInduction.rank_path_sandwich}
+  \leanok
+  \uses{thm:jpa_test,thm:jpa_step}
+  If each edge preserves either line, the column space is constant along every path.
+  In particular some sandwich of the endpoint operators acts nontrivially.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use reflexivity for the empty path, then append one edge and use transitivity with
+  the preceding step. Apply the sandwich test.
+\end{proof}
+
+\begin{theorem}[Directness in the given space]
+  \label{thm:jpa_direct}
+  \lean{BMSZ.Counting.JInduction.rank_off_diagonal, BMSZ.Counting.JInduction.rank_read_summand, BMSZ.Counting.JInduction.rank_columns_direct}
+  \lean{BMSZ.Counting.JInduction.rank_cross_distinct, BMSZ.Counting.JInduction.rank_cross_direct}
+  \leanok
+  \uses{thm:jpa_kill,thm:jpa_test}
+  For a finite set $F$ with pairwise distinct $U_i$, a sum $\sum_{i\in F}x_i=0$ with
+  $x_i\in U_i$ forces every $x_i$ in that sum to vanish. It suffices that all cross
+  sandwiches act as zero.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Project equivariantly onto $U_k$ for each $k\in F$. Every other term dies, leaving
+  $x_k$. For the sufficient condition use the sandwich test to exclude equality for
+  distinct labels.
+\end{proof}

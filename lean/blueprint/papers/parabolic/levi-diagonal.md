@@ -81,3 +81,5 @@ This is the matrix factorization before imposing further determinant
 or component restrictions and before lifting along a cover. In
 particular the result does not identify a Haar normalization on the
 whole parabolic or compute the associated cycle of induction.
+
+[Lifting the radical law](radical-power.md) constructs the continuous lift by taking powers of local choices.
