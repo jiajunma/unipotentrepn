@@ -84,3 +84,5 @@ first-degree rank identities, the order and line comparisons on the
 actual arrows and vanishing of the strict part. The first simple
 type must still be identified with the special one and the remaining
 bimodule constituents must be determined.
+
+[The two actual basal spans](basal-split.md) split the principal space and identify the available left and right actions.

@@ -1,0 +1,88 @@
+\chapter{A common sequence and a normalized first output}
+\label{chap:uf_frequency_sequence}
+
+For JAMS A-2.1 and issue \#809 keep a real inner product space, a family $b_i$ of
+seminorms and real linear operators $T_{j,i}$ for labels in a finite set $F$. The
+assumptions on the actual unitary action, the derivative estimates, word bounds,
+trace contradiction and positive integration in \#808 remain separate.
+
+\begin{lemma}[Vanishing errors]
+  \label{thm:uis_witness}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_witness, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_tolerance, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_seminorm}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_error}
+  \leanok
+  For an attainable list $a$ choose unit witnesses $v_n$ at $i(n)\ge n$ and
+  tolerance $1/(n+1)$. Then $b_{i(n)}(v_n)$ and the vector errors $T_{j,i(n)}v_n-
+  a_jv_n$ for each $j\in F$ tend to zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose witnesses using positivity of the tolerances. Squeeze the nonnegative
+  seminorm and the norm of each residual between zero and the tolerances, which tend
+  to zero.
+\end{proof}
+
+\begin{theorem}[The same indices for all labels]
+  \label{thm:uis_sequence}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_increase, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_extract, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_positive}
+  \leanok
+  \uses{thm:uis_witness}
+  The indices can be taken strictly increasing and tending to infinity. Under the
+  uniform norm, seminorm, symmetry and commutator hypotheses of finite selection,
+  given initial units of vanishing seminorm with eventual first expectation at least
+  $c$, one obtains such a sequence with $a_{j_0}\ge c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Since $i(n)\ge n$, choose a subsequence of positions for which the selected
+  indices strictly increase. Reindex every limit by this same subsequence. Apply
+  finite selection for the assertion about the first value.
+\end{proof}
+
+\begin{lemma}[The first output]
+  \label{thm:uis_units}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_distance, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_norm, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_inverse}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_units, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_bound, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_scale}
+  \leanok
+  For units $v_n$ suppose $x_n-\alpha v_n\to0$ with $\alpha>0$. Then
+  $\|x_n\|\to\alpha$ and $u_n=\|x_n\|^{-1}x_n$ is eventually a unit. If $b_n(x_n)\le
+  K b_n(v_n)$ eventually and $b_n(v_n)\to0$, then $b_n(u_n)\to0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the reverse triangle inequality and $\|\alpha v_n\|=\alpha$. On a tail the
+  norm is positive. Its reciprocal tends to $\alpha^{-1}$. Squeeze the output
+  seminorm, then multiply by the absolute reciprocal using homogeneity.
+\end{proof}
+
+\begin{lemma}[The real frequency quotient]
+  \label{thm:uis_quotient}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_identity, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_isometry, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_quotient}
+  \leanok
+  \uses{thm:uis_units}
+  For a fixed real linear isometry $I$, suppose also $z_n-\beta v_n\to0$ and $D_n
+  x_n-I z_n\to0$ for real linear $D_n$. Then $D_n x_n-(\beta/\alpha) I x_n\to0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Add $I(z_n-\beta v_n)$ to the given derivative error and subtract
+  $(\beta/\alpha)I(x_n-\alpha v_n)$. The terms in $Iv_n$ cancel. The other errors
+  tend to zero since $I$ preserves the norm.
+\end{proof}
+
+\begin{theorem}[All selected directions after normalization]
+  \label{thm:uis_family}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_normalize, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_pass, BMSZ.Theory.Paper.JAMS.rayleigh_sequence_transfer}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_sequence_family}
+  \leanok
+  \uses{thm:uis_units,thm:uis_quotient}
+  The residual for each prescribed label still tends to zero on the same normalized
+  sequence. It is eventually a unit sequence of vanishing seminorm under the
+  estimates above.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By linearity each normalized residual is the previous residual multiplied by the
+  reciprocal norm. Use its finite limit and the conclusions for the first output.
+  The same construction works when the set of other labels is empty.
+\end{proof}

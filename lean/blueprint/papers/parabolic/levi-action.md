@@ -64,3 +64,5 @@ hypotheses of the power construction.
 The comparison with the free rectangular block, the real determinant
 on each slice and the chart for the specified group and cover still
 require separate proofs.
+
+[The product chart](levi-homeomorphism.md) recovers the diagonal and radical factors continuously above the real parabolic.

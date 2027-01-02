@@ -37,12 +37,14 @@ variable (Z : Standards R Y) (P : Products T Y.obj) (c : Central R) (lam : B.Wei
 
 open Flag.Roots
 
+omit N in
 theorem double_stable (u : R.weyl) :
     Preserves (E := Coh (P.system c.χ lam)) (rightAction P c lam) (Z.doubleSpan P c lam u) := by
   have h := both_preserve (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action
     (rightAction P c lam) (Z.irreducible P c lam) u
   exact h.2.1
 
+omit N in
 theorem double_left (u : R.weyl) :
     Preserves (E := Coh (P.system c.χ lam)) (Z.basis P c lam).action (Z.doubleSpan P c lam u) := by
   have h := both_preserve (V := Coh (P.system c.χ lam)) (Z.basis P c lam).action

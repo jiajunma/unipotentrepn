@@ -1,0 +1,98 @@
+\chapter{Splitting the two basal spans}
+\label{chap:j_basal_split}
+
+For Counting (3.19) and issue \#881 use the actual irreducible coherent family basis
+$b_v$ under the root, centre and highest character hypotheses. Let $G$ be the Weyl
+group, $H$ the integral subgroup and $\Phi$ the Verma coordinate map. Use both the
+ambient left action and the integral right action to form paths through nonzero
+coefficients. The rank and strict vanishing tests remain separate.
+
+\begin{definition}[Strict labels]
+  \label{def:jbs_strict}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.strictCell, BMSZ.Counting.Continuation.AV.Standards.strictSpan}
+  \leanok
+  For a fixed $u$ let $D$ be the reachable labels, $C$ the double cell and $T$ the
+  reachable labels with no path back to $u$. For $S$ a set of labels write $V(S)$
+  for the span of its basis vectors. The strict subspace is $V(T)$.
+\end{definition}
+
+\begin{lemma}[The strict part is stable]
+  \label{thm:jbs_order}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_labels, BMSZ.Counting.Continuation.AV.Standards.verma_cell_separate, BMSZ.Counting.Continuation.AV.Standards.verma_cell_closed}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_strict_left, BMSZ.Counting.Continuation.AV.Standards.verma_cell_strict_right}
+  \leanok
+  \uses{def:jbs_strict}
+  The set $D$ is the disjoint union of $C$ and $T$. The strict part is closed under
+  further paths and its span is invariant for both actions.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Distinguish the existence of a return path. A further path from a strict label
+  cannot end at a label returning to $u$, by concatenation. In particular this holds
+  for one arrow of either kind. Use basis stability on each translate.
+\end{proof}
+
+\begin{lemma}[The two summands]
+  \label{thm:jbs_coh}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_sup}
+  \leanok
+  \uses{thm:jbs_order}
+  The sum $V(C)+V(T)$ equals $V(D)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The image of a union is the union of the images. Its span is the
+  sum of the corresponding spans.
+\end{proof}
+
+\begin{theorem}[The actual algebra spans]
+  \label{thm:jbs_split}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_span, BMSZ.Counting.Continuation.AV.Standards.verma_cell_map, BMSZ.Counting.Continuation.AV.Standards.verma_cell_strict}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_split}
+  \leanok
+  \uses{thm:jbs_coh}
+  The image of $V(D)$ in the group algebra is the direct sum of the spans of $\Phi
+  b_v$ for $v$ in $C$ and in $T$ respectively.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two label sets are disjoint. Linear independence of the
+  irreducible basis makes their spans disjoint, since a nonzero
+  coefficient of a vector in the intersection would have to occur
+  in both sets. The Verma coordinate map is injective and so
+  preserves disjointness. It carries sums to sums and each span
+  to the span of the corresponding image.
+\end{proof}
+
+\begin{theorem}[The two product actions]
+  \label{thm:jbs_action}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_left, BMSZ.Counting.Continuation.AV.Standards.verma_cell_inverse, BMSZ.Counting.Continuation.AV.Standards.verma_cell_right}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_algebra, BMSZ.Counting.Continuation.AV.Standards.verma_cell_both, BMSZ.Counting.Continuation.AV.Standards.verma_cell_actions}
+  \leanok
+  \uses{thm:jbs_order}
+  For $U=V(D)$ or $V(T)$ the space $\Phi U$ is stable under the group algebra on the
+  left and the integral singletons on the right.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The image of a left translate is left multiplication by the same singleton. The
+  right translate uses the inverse of the translating element. Translate by its
+  inverse to get each right singleton. Distributivity and scalar multiplication
+  extend left stability to the algebra. Use the two stability results for the strict
+  and principal spaces.
+\end{proof}
+
+\begin{theorem}[The integral case]
+  \label{thm:jbs_ideals}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_full, BMSZ.Counting.Continuation.AV.Standards.verma_cell_right_algebra, BMSZ.Counting.Continuation.AV.Standards.verma_cell_ideal}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_ideals}
+  \leanok
+  \uses{thm:jbs_action}
+  If $H=G$, both actual images are two-sided ideals in $\mathbf C[G]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Every group element now gives a member of the integral subgroup. The right action
+  thus supplies each singleton. Extend by distributivity and scalar multiplication.
+  Combine this with left stability.
+\end{proof}

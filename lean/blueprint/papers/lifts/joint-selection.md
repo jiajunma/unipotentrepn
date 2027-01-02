@@ -82,3 +82,5 @@ accuracy and starting index. Passing to a sequence, applying it to
 the actual rescaled tests on smooth vectors, obtaining the trace
 equations and excluding the exceptional alternative require the
 corresponding additional arguments.
+
+[Increasing indices and normalization](frequency-sequence.md) give the common witnesses and the quotient formula on the first output.

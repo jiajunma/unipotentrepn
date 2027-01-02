@@ -1,0 +1,102 @@
+\chapter{Coordinates over the real parabolic}
+\label{chap:induced_product_homeomorphism}
+
+For JAMS A-9.5 and issue \#689 keep the three matrix levels, the real structure $C$
+and the adjoint $s$. Both real linear maps fix $1$ and preserve grades, the first
+preserving multiplication and the second reversing it. Use the full real skew slices
+$X,Z$ in grades one and two. The specified group, cover, Haar comparison and
+determinant evaluation require their own identifications.
+
+\begin{definition}[Linear skew reading]
+  \label{def:ilh_skew}
+  \lean{BMSZ.Theory.LeviExtension.leviHalfSkew}
+  \leanok
+  For the real linear adjoint use the real linear map $T=(1-s)/2$ on the matrix
+  space, with $1$ the identity map.
+\end{definition}
+
+\begin{lemma}[The readings on the whole matrix space]
+  \label{thm:ilh_cont}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_skew, BMSZ.Theory.LeviExtension.levi_home_linear, BMSZ.Theory.LeviExtension.levi_home_block}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_total, BMSZ.Theory.LeviExtension.levi_home_read, BMSZ.Theory.LeviExtension.levi_home_unit}
+  \leanok
+  \uses{def:ilh_skew}
+  For grade extraction $B_j$, the function $p\mapsto B_j(T(s(B_0(p))p))$ is
+  continuous. When $B_0(p)=1$ its value is $B_j(T(p))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate $T$ as half of the difference. The addition and scalar identities make
+  each $B_j$ linear. All the linear maps are continuous in finite dimensions, so use
+  composition and continuous multiplication. In the last case apply $s(1)=1$.
+\end{proof}
+
+\begin{lemma}[The two coordinates]
+  \label{thm:ilh_factor}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_grades, BMSZ.Theory.LeviExtension.levi_home_factor, BMSZ.Theory.LeviExtension.levi_home_product}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_values}
+  \leanok
+  \uses{thm:ilh_cont}
+  Write $R$ for the pair of readings of grades one and two. On every factored
+  product $d n(x,z)$, with real diagonal isometry $d$ and $(x,z)\in X\times Z$, it
+  returns the two given matrix values. Every real upper isometry has such a
+  factorization.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The diagonal reading gives $B_0(p)=d$ and the skew reading after removal of the
+  diagonal gives $x+z$. Each extraction fixes its own grade and kills the other. Use
+  the real upper factorization and the full slice hypotheses to put the factors in
+  the two subspaces.
+\end{proof}
+
+\begin{lemma}[Group coordinates and the inverse]
+  \label{thm:ilh_read}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_coordinates, BMSZ.Theory.LeviExtension.levi_home_identify, BMSZ.Theory.LeviExtension.levi_home_cancel}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_return, BMSZ.Theory.LeviExtension.levi_home_enter, BMSZ.Theory.LeviExtension.levi_home_retract}
+  \leanok
+  \uses{thm:ilh_factor}
+  Let $\rho:H\to M$ be continuous with values in the matrix monoid. Let $L,P$ be the
+  full preimages of the diagonal and upper groups. For a lift $w$ of $n$, the
+  coordinate $a(p)=R(\rho(p))$ of $p\in P$ is continuous, $p w(a(p))^{-1}\in L$, $g
+  w(b)\in P$ and $a(g w(b))=b$ for $g\in L$ and $b\in X\times Z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict the two readings by their membership and use continuity into subspaces. A
+  factorization has the given readings. In the image of $p w(a(p))^{-1}$ cancel the
+  radical factor using the homomorphism identity to leave the diagonal. In the other
+  direction apply the forward factorization and recover both coordinates.
+\end{proof}
+
+\begin{theorem}[The actual product homeomorphism]
+  \label{thm:ilh_chart}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_continuous, BMSZ.Theory.LeviExtension.levi_home_inverse, BMSZ.Theory.LeviExtension.levi_home_left}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_right, BMSZ.Theory.LeviExtension.levi_home_assemble, BMSZ.Theory.LeviExtension.levi_home_chart}
+  \leanok
+  \uses{thm:ilh_read}
+  If $w$ is continuous, the product $(g,b)\mapsto g w(b)$ gives a homeomorphism from
+  $L\times(X\times Z)$ onto $P$ in the topological group.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The inverse takes $p$ to $(p w(a(p))^{-1},a(p))$. The coordinate identity and
+  group cancellation show the inverse laws. Use multiplication, inversion and
+  continuity into the subgroups for both directions.
+\end{proof}
+
+\begin{theorem}[All sheets of the power construction]
+  \label{thm:ilh_power}
+  \lean{BMSZ.Theory.LeviExtension.levi_home_power}
+  \leanok
+  \uses{thm:ilh_chart}
+  Suppose the central identity fibre has the stated positive exponent, pointwise and
+  continuous local lifts exist over the radical chart, and the half bracket takes
+  values in $Z$. The same homeomorphism exists using the power lift.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The two slice conditions give the required grades. Use the power projection
+  formula and the continuity theorem from local lifts, then the product
+  homeomorphism.
+\end{proof}
