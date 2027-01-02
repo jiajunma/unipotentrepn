@@ -8,7 +8,9 @@
 
 [Start the Lean comparison](THEOREM21_LEAN.md) with the residual quantifiers of the existing reductions. The [declaration table](jams21-calls.tsv) selects the particular names used at each direct local reference. The comparison records which neighboring proofs still depend on additional assumptions.
 
-**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). With one bad pair [restriction to the open orbit](../../../sheaf/dag/nodes/UnitarySingleBadPair.json) suffices. For two or more bad pairs in the ordinary rows the [occurrence step](../../../sheaf/dag/nodes/UnitaryPositiveSpan.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
+**SHEAF proof.** [U3–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [pair positivity](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). Use [the four type A rows](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json) and [the six full isometry rows](../../../sheaf/dag/nodes/UnitaryFullIsometry.json). The latter combine a finite-list bound with [real](../../../sheaf/dag/nodes/UnitaryRealAxes.json) and [quaternionic](../../../sheaf/dag/nodes/UnitaryQuaternionAxes.json) tests on the positive columns. These tests need traces only for constructed unitary actions.
+
+The [two-coset argument](lifts/full.md#u5-a-nonzero-orthogonal-remainder) is also available for [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json), using [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) treats the action before completion. Neither stronger conclusion is required for A-2.1. The formal target remains conditional.
 
 ## A direct route through the written DAG
 
@@ -25,16 +27,14 @@ the precise objects shared between the three family arguments.
    the actual source action, central scalar and symbol suffice.
    Prove positivity by the family constructions below.
    For one bad pair use [I110–117](lifts/mixed-operators.md)
-   directly. For several bad pairs [I118–125](lifts/mixed-cuts.md)
-   and [I126–133](lifts/mixed-plane.md) suffice through the
-   finite-list bound, actual columns and the case of at most
-   one column. For the remaining cases use [I25–29](lifts/paired-tests.md)
-   in U3. A test on one separated box suffices. In split $D$ with
-   zero remainder fix the orientation before summing the flags.
-   In $M$ use [J140–142](parabolic/mp-phase.md) and
-   [J143–144](parabolic/mp-levi.md) to retain the lift sign.
-   The number of packet members and the independent positive columns
-   together ensure coverage. Independence alone would not suffice.
+   directly. For several bad pairs use [I118–125](lifts/mixed-cuts.md)
+   and [I126–133](lifts/mixed-plane.md) for the upper bound and the
+   positive finite-length columns. Prove independence by
+   [I134–145](lifts/full-axes.md) on the same full group. Sum both
+   orientations in $D$. In $M$ use [J140–142](parabolic/mp-phase.md)
+   and [J143–144](parabolic/mp-levi.md) for the common lift.
+   In $C^*,D^*$ separate whole quaternionic lines. Apply I133
+   to get every simple from at least one column.
 3. Integrate the positive pair by [I0–5](lifts/polar.md). Apply
    [L1–5](lifts/local-casimir.md) separately to each compact projection,
    then fix **one** nonzero projection for the growth seminorm.
@@ -58,14 +58,14 @@ Read [the statement, parameter and proof by families](../src/chapters/written_un
 
 [Chapter 41](../src/chapters/written_rankclosure.tex) proves the bridge between (2.2) and the rank tests on the symbols. [NC1–NC3](ac/rank-closure.md) construct the five skew specializations from an arbitrary rank inequality and prove strict dimension drop. Use (NR7) before inserting any bad pair. The lower bound in (NR8) uses the half-neutral list to control the pole. In (NR8t) apply the [two list formulas](../../CombUnipotent/Howe/WeylListTrace.lean) to the stable core. At a singular parameter extract precisely the order of the vanishing positive coroots before dividing. The [shift of the equations](ac/shift.md), [order calculation](ac/order.md) and [Euler estimate](ac/euler.md) are further steps. The opposite bound comes from the actual ideals. In (NR8a), apply [the prime growth drop](../../CombUnipotent/Theory/MixedBoundGrowthDrop.lean) to ordinary primes above the annihilator. A product of representatives over the finitely many conjugates proves that the sum with the specified stable ideal is proper. This allows [the power conclusion](../../CombUnipotent/Theory/MixedBoundPower.lean) even when the annihilator itself has several components. Thus (NR9) applies to every competitor in the packet. In the reverse direction it proves ideal annihilation for each constructed simple from the scalar action and the symbol bound. The two implications cover both orientations in a very even shape.
 
-The central reduction for **unitarity** is (U1). Suppose the classes of positive, finite-length pair modules span the simple classes in the packet. In a linear combination giving one simple class, its coordinate is one. It occurs in some column. In each compact type orthogonal complements split submodules, and the skew adjointness of every real Lie letter preserves the perpendicular. The class therefore has a positive representative. This argument only needs spanning. In particular the proof can stop before the assertion in Theorem 2.3 that individual mixed columns are simple.
+The finite argument for **unitarity** is [I133](lifts/mixed-plane.md). Suppose the classes of positive, finite-length pair modules span the simple classes in the packet. In a linear combination giving one simple class, its coordinate is one. It occurs in some column. In each compact type orthogonal complements split submodules, and the skew adjointness of every real Lie letter preserves the perpendicular. The class therefore has a positive representative. This argument only needs spanning. In particular the proof can stop before the assertion in Theorem 2.3 that individual mixed columns are simple.
 
 | Family | Construct the positive columns | Bound all competitors and check the join |
 |---|---|---|
 | Real and quaternionic general linear groups | [34](../src/chapters/written_linearform.tex) takes the cyclic span of a single exterior or constant compact type. The scalar and word growth calculations give the ideal on the span. | [LG1–LG3](ac/linear-pairs.md) compare the marked sign multiplicities with the upper bound. On the quaternionic row an odd height excludes the packet. The surviving list gives one class. |
 | Unitary group and determinant cover | [35](../src/chapters/written_unitarylift.tex) lifts the indicated signed tail, with the two sheet characters and the open Gram integral. [AH3](ac/hom.md#ah3-the-two-local-computations-on-symbols) checks the actual graded quotient on a maximal minor. | [36](../src/chapters/written_unitarycount.tex) bounds arbitrary pairs by signed tails. At (UC10) the count in [ACount.lean](../../CombUnipotent/CountingProof/ACount.lean) evaluates the set of indices. Insert the equal bad heights by single trivial linear blocks. Each output has a unique shortened tail and every allowed tail occurs. See [UG1–UG4](ac/unitary-pairs.md). |
 | Full orthogonal, symplectic, metaplectic and both starred groups at good parity | [40](../src/chapters/written_tailtests.tex) gives the finite labels and two sign tests. [31](../src/chapters/written_paintednorm.tex), [42](../src/chapters/written_scalarimage.tex), [39](../src/chapters/written_rallisbound.tex) and [32](../src/chapters/written_paintedcycle.tex) give the positive, nonzero quotient with its prescribed class. [29](../src/chapters/written_polyhowe.tex) proves simplicity and recovers the input. | [33](../src/chapters/written_goodcount.tex) bounds any finite list of distinct simple pairs. The zero orbit, forbidden starred tie, last determinant choice and repeated positive tie are included. See [PG1–PG3](ac/good-pairs.md) and [PT1–PT6](ac/tail-tests.md). |
-| The same six groups after adding the paired bad rows | [38](../src/chapters/written_mixedspan.tex) constructs positive normalized inductions. Check (MS2) on continuous sections. On the ordinary rows use the separated traces of [6, §§2–5](../src/chapters/written_separation.tex). On the starred rows shorten each top diagram. | [37](../src/chapters/written_mixedbound.tex) uses [3 through (P6)](../src/chapters/written_planes.tex) on the relative flags. The number of independent columns equals the upper bound even when the residual group is empty or a line. See [MB1–MB4](ac/mixed-bound.md) and [MS1–MS4](ac/mixed-pairs.md). |
+| The same six groups after adding the paired bad rows | [38](../src/chapters/written_mixedspan.tex) constructs positive normalized inductions. Check (MS2) on continuous sections. Use [I135–144](lifts/full-axes.md) to separate them by their traces in all six rows. | [37](../src/chapters/written_mixedbound.tex) uses [3 through (P6)](../src/chapters/written_planes.tex) on the relative flags. The number of independent columns equals the upper bound even when the residual group is empty or a line. See [MB1–MB4](ac/mixed-bound.md) and [MS1–MS4](ac/mixed-pairs.md). |
 
 ### The linear flags
 
@@ -258,6 +258,23 @@ criterion](../../../sheaf/dag/nodes/UnitaryMixedCriterion.json)
 does not identify a column label with the code of the
 simple which it contains. It needs linear independence
 of the multiplicity columns, automatic for $bh\le1$.
+
+[The full trace argument](lifts/full-axes.md) supplies
+this independence. At I135 the trace is the actual trace
+on a positive column, so a relation among multiplicities
+would give a relation of distributions. Use normalized
+restriction to bands and partition the fixed flags by
+axes. I141 gives a differential equation in every axis
+retained in the good factor. On real lines I143 uses
+[I25–26](lifts/paired-tests.md) with every assignment.
+On quaternionic lines I142 tests with the constant
+function on each unit group. The equation has no even
+integral root, whereas every leading entry on the linear
+side is even. Its coefficient survives averaging even
+at zero and at repeated levels. These two tests recover
+a relation on the residual traces for each block label.
+I144 compresses to one finite sum of compact isotypes
+and separates the classes by the actual pair algebra.
 
 ## The given representation and the pair
 

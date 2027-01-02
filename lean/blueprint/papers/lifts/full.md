@@ -99,41 +99,21 @@ if neither real plane is possible no full simple exists.
 
 ## U3. Positive forms for the ten pairs
 
-In the six isometry rows let $s$ count the bad pairs
-with repetitions. Use I109 and I92 directly at $s=0$.
-For $s>0$, [I115](mixed-operators.md) excludes impossible signatures and
-empty residual packets. When $s=1$, I117 embeds the
-simple in the normalized sections on the real open
-orbit. Its pulled-back form suffices.
-
-For $s\ge2$ take the full-group bound of [I131](mixed-plane.md) and
-the positive columns of I132. By I133 it suffices
-to separate the multiplicity columns. At $bh\le1$
-this follows from nonvanishing or emptiness.
-For the cases left over use the following route.
-In U1 use the direct
-[finite test and coverage argument I25–29](paired-tests.md).
-At the entirely bad $D$ end it uses only membership of
-the constituents in the selected exact packet and
-separate split frames. U1 also records the proof via
-the stronger classification on that end.
-
-Still with $s\ge2$, in $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.
-For a simple full orthogonal pair of positive dimension,
-the special restriction in U2 is a finite direct sum of
-pairs covered by U1. Use the sum of their positive forms
-$B$. Let $c$ be the fixed compact reflection of order two.
-Then
-$$
-                     B(v,w)+B(cv,cw)
-$$
-is positive definite and invariant under the full compact
-group. In fact $c$ normalizes the special compact subgroup
-and interchanges the two terms. Invariance for a real Lie
-letter on the second term uses that $\operatorname{Ad}(c)$
-preserves the real Lie algebra. Therefore this is a positive
-pair form without choosing either extension sign. At zero
-dimension take the scalar form.
+For the six isometry rows take the full groups throughout,
+with the prescribed sector and the greatest stable ideal.
+Use [I92](good-records.md) and [I109](orthogonal-return.md) at good parity. If a bad pair occurs,
+I115 forces the residual signature and a nonempty good
+packet. With one jump pull the norm back by [I117](mixed-operators.md).
+For several jumps [I131](mixed-plane.md) bounds any finite separated list
+by $bh$, and I132 constructs $bh$ nonzero positive columns
+of finite length at the actual ideal. [I145](full-axes.md) proves their
+independence. The ordinary test keeps all flags in full
+$D$ and the common root in $M$. The starred test projects
+the quaternionic unit factors to the constant function
+before separating the even leading exponent. By I133
+each simple occurs and inherits a positive invariant
+form. No passage to an exact orthogonal restriction
+is required.
 
 Use [I49–51](linear-columns.md) on the two general linear
 rows. In the quaternionic case [I42–48](open-fibre.md)
@@ -157,6 +137,34 @@ the original vectors. A proper invariant closed subspace
 would have a nonzero proper compact-finite subpair, by
 compact projection on that subspace and its orthogonal
 complement. Thus the completion is irreducible.
+
+### Alternative through the two compact cosets
+
+The following separate argument explains the connection
+with U1–2. It is optional in the full-group proof above.
+In U1 use the direct
+[finite test and coverage argument I25–29](paired-tests.md).
+At the entirely bad $D$ end it uses only membership of
+the constituents in the selected exact packet and
+separate split frames. U1 also records the proof via
+the stronger classification on that end.
+
+In $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.
+For a simple full orthogonal pair of positive dimension,
+the special restriction in U2 is a finite direct sum of
+pairs covered by U1. Use the sum of their positive forms
+$B$. Let $c$ be the fixed compact reflection of order two.
+Then
+$$
+                     B(v,w)+B(cv,cw)
+$$
+is positive definite and invariant under the full compact
+group. In fact $c$ normalizes the special compact subgroup
+and interchanges the two terms. Invariance for a real Lie
+letter on the second term uses that $\operatorname{Ad}(c)$
+preserves the real Lie algebra. Therefore this is a positive
+pair form without choosing either extension sign. At zero
+dimension take the scalar form.
 
 ## U4. The action in (2.2)
 

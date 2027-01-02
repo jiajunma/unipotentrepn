@@ -6,6 +6,10 @@
 [The separated-axis identity (S2)–(S6)](../../src/chapters/written_separation.tex) ·
 [The required positivity U1](full.md)
 
+[I143](full-axes.md) uses just I25–26, with a fixed
+choice of copies for each signed count. I27–29
+give an alternative with a special orthogonal group.
+
 We need every simple pair in the packet to occur as a
 factor of a positive column. This section proves the
 linear algebra implication for the split groups $B,C,M,D$
@@ -168,9 +172,12 @@ and no smaller size has one of that level. Divide
 the remaining count there by two and subtract the
 whole multiset of absolute slots of the recovered
 copies. For size one read the number of remaining
-zeros. Thus under the suffix convention of
-[J4–5](../counting/linear.md) a subset meeting (I26)
+zeros. Once the same particular copies are marked within
+each tie for each count, any subset meeting (I26)
 for the chosen column selects just its block marks.
+This applies to the suffix convention of
+[J4–5](../counting/linear.md) and the prefix
+convention of [I132](mixed-plane.md).
 Such a subset exists by $0\le b_v\le n_v$. It does
 not select the residual pair, whose distribution
 remains to be tested.

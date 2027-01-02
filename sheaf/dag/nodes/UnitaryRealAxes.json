@@ -1,0 +1,118 @@
+{
+  "id": "UnitaryRealAxes",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I143",
+  "statement": "On B,D,C,M the full column trace relation gives a residual relation separately for each tuple of signed counts. This includes all assignments in D and the single common root in M, with ties and zero entries retained.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "FullAxisAnnihilator",
+    "FullAxisAssignments",
+    "FullAxisCoefficients",
+    "UnitaryChamberFunctional",
+    "UnitarySignedCoefficient",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseLevi",
+    "JAMSSectionPhaseRoot",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I143.",
+  "proof": [
+    {
+      "text": "Let $\\mathbf D=\\mathbf R$ and put $s_i=q_i=\\pm1$.\nFirst fix the lifts in $M$. Represent $s_i e^{u_i}$\non the linear preimage by the root $\\zeta_i=1$\nif $s_i=1$, $\\zeta_i=\\mathrm i$ if $s_i=-1$.\nUse the residual lift in the complementary block.\nBy J144 the products of\nthe preimages commute across the different blocks\nand have the prescribed simultaneous sign relation.\nConjugation taking an axis to its mate preserves\nthis reading. Indeed a compact quarter turn in that\nplane inverts the positive path from the identity,\nso inverts its lift by uniqueness. The sign and\nthe quarter turn commute in the compact determinant\ncover. Both lifts commute with the other blocks by\nthe block law in J142.\nPermutations preserve the total root by conjugation\nin the linear preimage. Hence on every assignment\nwith $R=\\varnothing$ the common factor is exactly\n$\\prod_i\\zeta_i$. Divide by it for each sign choice.\nIt is independent of all $u_i$, so this does not\naffect the equations on retained axes. Changing a\nresidual sheet changes both the genuine trace and\nthe reading on the lift by the same sign. At\nresidual rank zero use the two-point group as\nbefore. There is no root in the other three rows.",
+      "uses": [
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisCoefficients",
+        "UnitaryChamberFunctional",
+        "UnitarySignedCoefficient",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseRoot",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $R=\\varnothing$ the two opposite real Hom\nspaces for assigned lines $x_i=s_i e^{\\epsilon_i u_i}$\nand $x_j=s_j e^{\\epsilon_j u_j}$ in a common\nlinear block give\n$$\n \\big|(1-x_i/x_j)(1-x_j/x_i)\\big|^{1/2}\n                       =\\frac{|x_i-x_j|}{|x_ix_j|^{1/2}}.\n$$\nThe determinant sign on a marked block is the\nproduct of the $s_i$ in that block. Linear\ncharacters have no further dependence. Thus\nafter the common division the all-linear part\nis exactly the assignment sum of\nI25–26 times $\\Theta_N$.\nUse all assignments, including at a maximal\nplane in $D$, by I139. A change of residual\nframe acts by the full residual group, so in\nparticular there is no determinant correction\nacting on just one residual trace.\n\nApply the operator (I23) with the good polynomial\n$Q_{\\mathbf R}$ in I138. All retained assignments\nvanish by I141. For the all-linear ones use (I25)\nin decreasing signed log modulus order within\neach block. The largest exponent vector has\nthe sorted absolute values of the string entries.\nEvery assignment giving that vector has leading\ncoefficient one before the signs, since the\nVandermonde expansion has its unique maximum\nin that order. The reciprocal choices are forced\noff zero and both possible at zero. Test with\n(I24) and take the signed average for a fixed\nsubset of the axis positions. By (I26–27) the\nresult is zero unless the subset has exactly\n$b_v$ positions of each absolute level $v$,\nwhere $b_v$ counts the slots on the marked\nblocks at this level. When these counts match,\nthe multiplier is\n$2^o\\prod_v b_v!(n_v-b_v)!>0$ where $n_v$ counts\nall slots at that level and $o$ counts the odd\nblocks.",
+      "uses": [
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisCoefficients",
+        "UnitaryChamberFunctional",
+        "UnitarySignedCoefficient",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseRoot",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity the assignment sum uses **labelled**\nblocks. Thus only the number $r_a$ of marked\nblocks of each size matters. For a largest\nsize $a>1$ the level $(a-1)/2$ counts two slots\nper marked copy and none from a smaller size.\nRemove the recovered multiset and repeat, then\nread any size-one marks at zero. This recovers\nall $r_a$ for I132 whether the first or the last\ncopies in each tie are chosen. The positions with\nthe required counts exist by matching marked\nslots to slots of the same level. Consequently\na trace relation yields, for each separate list\nof the $r_a$, the corresponding relation on the\ngood traces. The full group calculation uses\nneither the split-frame selection of I27 nor\nan isomorphism between the two special restrictions.",
+      "uses": [
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisCoefficients",
+        "UnitaryChamberFunctional",
+        "UnitarySignedCoefficient",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseRoot",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

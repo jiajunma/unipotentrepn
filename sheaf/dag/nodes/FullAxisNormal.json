@@ -1,0 +1,98 @@
+{
+  "id": "FullAxisNormal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I140",
+  "statement": "In adapted frames the normal Jacobian and the half modulus, after multiplying by D_{G/L}, leave exactly the internal discriminant D_{A/A₁} in the original Levi. This holds also at a point flag.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "UnitaryFullTrace",
+    "FullAxisRestriction",
+    "FullAxisAssignments",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I140.",
+  "proof": [
+    {
+      "text": "Here is the incidence formula with all the axes\npresent. Use $P=AU$ as in I135. On an assignment\nsplit the slots of $A$ as in I139. Write $A_1$\nfor the block centralizer inside $A$ of these\ndilations in an adapted flag frame. It is the\nproduct of the corresponding linear groups with\ntheir selected lines split off and the remaining\nisometry group with its retained pairs split off.\nUse the prescribed preimages. Denote by $P_0$\nthe parabolic of the smaller flag in $G(W_0)$.\n\nFor the moment use smooth coefficient functions\non the incidence in adapted frames. The induced\nformula of I135 is integration over fixed flags\nwith the delta density of $gy-y=0$, multiplied by\n$\\Delta_P^{-1/2}$ and the Levi coefficient.\nHere $y$ denotes flag coordinates. To verify the\ndescription take a reference flag. In $g=kan$\nthe equations with $y$ fixed remove the compact\nquotient coordinate, leaving $\\Delta_P\\,da\\,dn$\nby I135, with compact stabilizer probability.\nUse compact translates for an arbitrary flag.\nThe density in the flag variables and the\ndeterminant of the delta transform inversely\nunder a coordinate change. Equivalently, in any\nsubmersion chart take the density on the zero\nset by division by the coordinate density in\nthe equations, which makes this computation\nindependent of flag coordinates. Group conjugation\non the pair of variables preserves this prescription,\nwith Levi blocks changed by conjugation in their\nframes.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "FullAxisAssignments",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the block slice of I136 the smaller flag\nlocus in that assignment has tangent equal to\nthe zero weights of the simultaneous dilations.\nIndeed in $\\mathfrak g_0/\\mathfrak p_y$ the\nzero weights come from $L$, whose axis factors\nfix the selected lines and act trivially on the\nsmaller flag. Let $C$ denote the matrix of the\naction at a fixed flag on the remaining, normal\ndirections. They have no eigenvalue one by the\nseparation of the bands. In coordinates adapted\nto the smaller locus the normal equations have\nzero solution on the locus and derivative $C-1$\nin the normal coordinates. Integrate them out\nby the inverse function theorem. The residual\nequations are exactly the smaller incidence,\nsubmersive in its remaining group variable\nby transitivity. The determinant contributed\nis $|\\det(1-C)|^{-1}$. The ratio of the inverse\nhalf moduli for the two flags is $|\\det C|^{1/2}$\nby the tangent determinant. Thus the factor\nbefore normalized restriction is\n$$\n        |\\det(1-C)\\det(1-C^{-1})|^{-1/2}.\n$$\nThis includes disconnected full orthogonal flags\nand a point as smaller flag. All determinants\nare real and absolute.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "FullAxisAssignments",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the flag filtration of the Lie algebra the\ntangent and the radical are dual by the trace\npairing, and the middle is the flag Levi. Retain\nthe nonzero weights of the dilation torus. All\nthese filtrations and weights are preserved by\nthe matrix in the incidence. Multiplication of\ndeterminants in this filtration shows that\n$D_{G/L}$ cancels the displayed factor, leaving\n**exactly** $D_{A/A_1}$ on the corresponding\nLevi blocks. Thus the remaining integration is\nthe smaller normalized flag formula, with the\ncoefficient normalized inside the original\nLevi. The tangent densities cancel independently\non both flag spaces and the Haar densities for\nthe group and its centralizer are related by\nI136. In particular there is no sign or count\nof compact components to insert for a flag in\na second component.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "FullAxisAssignments",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

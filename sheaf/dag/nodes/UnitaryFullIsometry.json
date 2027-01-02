@@ -1,0 +1,92 @@
+{
+  "id": "UnitaryFullIsometry",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I145",
+  "statement": "For every prescribed stable packet in the six isometry rows of Table 2.1 the positive columns have independent multiplicity vectors. Every simple pair in the packet carries a positive definite invariant Hermitian form with its given compact and kernel actions.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "UnitaryFullTrace",
+    "UnitaryQuaternionAxes",
+    "UnitaryRealAxes",
+    "UnitaryResidualSeparation",
+    "UnitaryMixedBound",
+    "UnitaryMixedColumns",
+    "UnitaryMixedCriterion",
+    "UnitarySingleBadPair",
+    "UnitaryStarredCoverage",
+    "UnitaryOrdinaryCoverage",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I145.",
+  "proof": [
+    {
+      "text": "Take any nonempty half bad list with $bh>0$.\nA relation among the multiplicity columns of\nI132 gives the same relation among their traces\nby the finite orthogonal decompositions and\nI135. For the starred rows apply I142. For the\nordinary rows apply I143 separately to each\nsign count, with all choices in $D$ and the\ntotal root in $M$. By I144 every coefficient\nis zero. Thus the multiplicity columns are\nindependent. By I133 every\nsimple pair occurs and has a positive invariant\nform. This uses only traces of the **constructed\npositive representations**. No candidate pair\nneeds a prior trace or realization.\n\nFor $bh=0$ use the emptiness in I131. For one\nbad pair the shorter argument I117\napplies directly. With no bad rows use\nI92 and\nI109 on the full good\npacket. In this last case the columns are precisely\none representative per simple and the multiplicity\nmatrix is the identity. This proves the six isometry rows on\npairs under precisely the prescribed ideal and\nsector. Use UH1–4 for integration and I21–24\nwith I30–32 to return to the given action.\nNeither irreducibility of each column nor the\ncomparison of signed cycles under induction\nis required for this implication.",
+      "uses": [
+        "UnitaryFullTrace",
+        "UnitaryQuaternionAxes",
+        "UnitaryRealAxes",
+        "UnitaryResidualSeparation",
+        "UnitaryMixedBound",
+        "UnitaryMixedColumns",
+        "UnitaryMixedCriterion",
+        "UnitarySingleBadPair",
+        "UnitaryStarredCoverage",
+        "UnitaryOrdinaryCoverage",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

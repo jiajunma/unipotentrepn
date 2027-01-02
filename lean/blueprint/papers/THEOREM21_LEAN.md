@@ -278,6 +278,31 @@ classes of the constituents. Adjoining one missing
 class contradicts the same finite-list bound.
 The geometric and operator arguments remain written.
 
+### From the positive columns to traces
+
+Read [I134–145](lifts/full-axes.md) after I133. Start I135 from
+[the compact kernel](../../CombUnipotent/Theory/WavefrontColumnKernel.lean),
+[its diagonal](../../CombUnipotent/Theory/WavefrontColumnTrace.lean)
+and [bifinite_formula](../../CombUnipotent/Theory/WavefrontColumnCharacter.lean)
+in `BMSZ.Theory.WavefrontRow.Incidence.Germs.Column`. For those
+coordinates the theorem takes the product measure, the genuine
+action and natural scalar, the vector section model, continuity
+of the two orbit actions, admissibility of the sections and both
+finite trace rules. Its test is left smooth and compact bifinite.
+For each flag of I132 construct these data or repeat the finite
+kernel proof in I135. Identify the product Haar scale before
+extending to all smooth compact tests by the trace norm bound.
+
+I136–144 use only the resulting identity and traces on positive
+modules. Keep the projection to constants on every quaternionic
+unit factor before applying the one-variable equation. Finish I145
+with the same quantifiers as [ListBound](../../CombUnipotent/AC/PacketObjects.lean)
+on the actual packet. A trace of an arbitrary competitor, a
+regular character density and a comparison of wavefront and
+associated cycles play no role. The full-group restriction,
+projected equations and separation on these models still need
+formal proofs.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

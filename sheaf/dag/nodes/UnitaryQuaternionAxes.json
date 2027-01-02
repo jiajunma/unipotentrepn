@@ -1,0 +1,98 @@
+{
+  "id": "UnitaryQuaternionAxes",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I142",
+  "statement": "On either starred row a relation on full column traces induces the same relation on the residual traces. The averaged all-linear contribution has strictly positive coefficient at the ordered absolute vector formed from 2(d+1−2a) inside each block of quaternionic dimension d.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "FullAxisAnnihilator",
+    "FullAxisAssignments",
+    "FullAxisCoefficients",
+    "UnitaryChamberFunctional"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I142.",
+  "proof": [
+    {
+      "text": "Let $\\mathbf D=\\mathbf H$. In I141 average each\nunit part against $1$ with probability Haar on\n$\\operatorname{Sp}(1)$. The order of this testing\nand the log derivatives is immaterial by the\nproduct charts. Consider first $R=\\varnothing$.\nIn a scalar block of dimension $d$ over $\\mathbf H$\norder its assigned log moduli\n$v_1>\\cdots>v_d$ with $v_j=\\pm u_{i_j}$.\nThe only internal nonzero dilation weights in\nits Lie algebra are the quaternionic Hom spaces\nbetween distinct lines. For $a<b$ write\n$\\tau=v_a-v_b>0$. The two opposite blocks\nhave actions $\\exp(-\\tau)U$ and the contragredient\non real dimension four, where $U$ is orthogonal\nof determinant one. Indeed multiplication on the\nleft and right by unit quaternions preserves the\nnorm and the unit group is connected. By trace\nduality their contribution to the positive square\nroot $D$ is\n$$\n             e^{2\\tau}\\det_{\\mathbf R}(1-e^{-\\tau}U).\n$$\nIn detail the other determinant is\n$e^{4\\tau}\\det(1-e^{-\\tau}U)$ and the smaller\nfactor is positive by continuity from zero to\n$e^{-\\tau}<1$. This uses the whole Hom space.\nThere is no discriminant for the two complex\nentries of a **single** quaternionic line.",
+      "uses": [
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisCoefficients",
+        "UnitaryChamberFunctional"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The product in this block is an exponential\npolynomial. Before compact averaging its unique\nlargest exponent for the ordered $v$ is\n$$\n        \\sum_{a=1}^d 2(d+1-2a)v_a ,\n$$\nwith coefficient one. Choosing a nonconstant\nterm in even one determinant subtracts a positive\ninteger multiple of a positive gap. Every\nexponent has integral entries between\n$-2(d-1)$ and $2(d-1)$, since the two-line\npolynomial has entries of absolute value at\nmost two. Unit averages change the lower\ncoefficients and preserve the leading one.\nThe scalar character on a starred block is\ntrivial.\n\nLet $\\alpha$ be the decreasing rearrangement\nof the absolute values of all the entries\n$2(d_j+1-2a)$, $1\\le a\\le d_j$. Every entry\nis even, including possible zeros. For any\n$u_1>\\cdots>u_l>0$ the largest possible dot\nproduct over all assignments is\n$\\langle\\alpha,u\\rangle$. Indeed changing a\nnegative contribution to positive increases\nit strictly, and transposing two unequal\ninverted entries increases it strictly. Equality\nthen requires the exponent vector $\\alpha$.\nIt is attained. Match slots to positions of\nthe same absolute level, and take reciprocal\nsign equal to the sign of the slot when nonzero,\narbitrary otherwise. Within each block the\npositive slots are ordered first, then its\npossible zero, then the negative slots in\ndecreasing signed order. The assigned $v$ have\nexactly this order, since the absolute levels\ncontrol the order of the $u$. Every contributing\nleading term therefore has coefficient one,\nand a nonleading choice can never attain the\nmaximum. Every assignment so obtained is allowed\nby I139. Their total coefficient $c_*>0$ is\nindependent of the good representative $N$.\nIn particular the conclusion holds for blocks\nof quaternionic dimension one.",
+      "uses": [
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisCoefficients",
+        "UnitaryChamberFunctional"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $B=2(\\max_j d_j-1)$ and\n$A=\\{-B,-B+1,\\ldots,B\\}$. For each position $i$\nuse the polynomial\n$$\n     D_i(z)=\\frac{Q_{\\mathbf H}(z)}{Q_{\\mathbf H}(\\alpha_i)}\n          \\prod_{\\nu\\in A,\\ \\nu\\ne\\alpha_i}\n                        \\frac{z-\\nu}{\\alpha_i-\\nu}.\n$$\nIt is defined by I138 even at repeated levels.\nThe product of $D_i(\\partial_{u_i})$ kills\nall terms with $R\\ne\\varnothing$ by I141 and\ncommuting derivatives. In the other terms it\nretains precisely\n$$\n                   c_* e^{\\langle\\alpha,u\\rangle}\\Theta_N .\n$$\nNo good trace is evaluated pointwise. Test in\n$u$ with a bump of integral one times\n$e^{-\\langle\\alpha,u\\rangle}$ and in $W_0$\nwith the arbitrary prescribed residual test.\nEquivalently use the transposed polynomial on\nthis bump as in I25. Its support stays in the\nbox. Thus a linear relation on the starred\ncolumn traces gives the same relation on the\ngood traces, after division by $c_*$. The\noperator can be chosen once for the list even\nthough the box may depend on the residual test.",
+      "uses": [
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisCoefficients",
+        "UnitaryChamberFunctional"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
