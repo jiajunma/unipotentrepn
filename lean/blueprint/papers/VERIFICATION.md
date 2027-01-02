@@ -2559,6 +2559,50 @@ the hypotheses of the individual declarations.
 | K885B | 936225c5f6 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951249, record check 4951402. |
 | K885C | 936225c5f6 | 4 | 4 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951247, record check 4951402. |
 | K885D | 936225c5f6 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951246, record check 4951402. |
+| K886A | bb802acabb | 2 | 2 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4952037, record check 4952143. |
+| K886B | bb802acabb | 2 | 2 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951910, record check 4952143. |
+| K886C | bb802acabb | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951916, record check 4952143. |
+| K886D | bb802acabb | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951923, record check 4952143. |
+| K886E | bb802acabb | 10 | 10 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951931, record check 4952143. |
+| K886F | bb802acabb | 9 | 9 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951974, record check 4952143. |
+| K886G | bb802acabb | 12 | 12 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951997, record check 4952143. |
+| K886H | bb802acabb | 9 | 9 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4952017, record check 4952143. |
+
+K886A proves [self-duality at the full subgroup](joseph/column-duality.md)
+for [#888](https://github.com/jiajunma/unipotentrepn/issues/888).
+K886C and K886F give the [first integral column](joseph/integral-first.md)
+and [unique descent](joseph/integral-range.md) for
+[#890](https://github.com/jiajunma/unipotentrepn/issues/890).
+K886G compares the [columns across a cell](joseph/integral-cell.md)
+for [#891](https://github.com/jiajunma/unipotentrepn/issues/891).
+K886B and K886D prove [evaluation](parabolic/radical-evaluation.md)
+and a [lifted jet criterion](parabolic/radical-lifted-velocity.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689).
+K886E and K886H give [Bochner estimates](lifts/frequency-integrals.md)
+and [matrix height control](lifts/frequency-defining-height.md)
+for [#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4951826 checked the Lean sources of `bb802acabb36f9194e1110773c0cc57c9e2f1d2c`. Strict coverage, the
+library build, Audit on 166,577 declarations in 19,201 modules, Reader
+on 68,315 names in 856 chapters and the downstream test passed. All
+66 theorems passed fresh kernel replay with only the allowed axioms.
+Staging for K886A ran out of node storage in job 4951908 before replay.
+Job 4952037 checked the same frozen input on another node.
+Job 4952084 compared frozen and integrated sources. Job 4952143
+checked the records. Export 4951813 and role audit 4951845 cover
+66 unchanged Kimi proof bodies from 85 deliveries, 39 ordinary
+statements from 41 deliveries and 27 selected statements. See the
+[controller review](../../../sheaf/PRODUCTION.md#integral-columns-and-the-defining-height).
+
+The first degree uses the nonzero rank one formula and the full
+Cartan. Comparison across the cell uses the stated line and order
+conditions. The geometric inputs and the right quotient application
+remain open here. The half trace formula assumes the specified
+realization, factorization and jets. The weak cycle remains open.
+The compact projection estimate assumes the action, invariant
+domain, Bochner formulas, differential identities and support
+bounds. It leaves the nonzero projection and the integrated
+positive pair open.
 
 K885A and K885B give [real coefficients](joseph/column-duality.md)
 and an [embedding criterion](joseph/right-occurrence.md) for

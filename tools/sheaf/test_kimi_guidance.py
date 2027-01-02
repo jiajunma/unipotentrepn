@@ -357,6 +357,25 @@ class GuidanceTests(unittest.TestCase):
                           dict(prompt="Tendsto atTop cellRightQuotient")):
                 self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_subgroup_and_joint_evaluation_hints(self):
+        for module, role, prompt, hint, text in (
+                ("JInduction.JRangeFinite", "proof", "∑ x, MonoidAlgebra.single x 1",
+                 "algebra_sums", "∑ x ∈ s"),
+                ("JInduction.JIntegralGenerated", "proof", "generated φ S P i",
+                 "column_stability", "apply_mem_toSubmodule"),
+                ("LeviExtension.InducedVelocityJoint", "proof", "Tendsto p",
+                 "filter_composites", "Function.comp_def")):
+            req = request(module="CombUnipotent." + module, role=role, prompt=prompt)
+            got = guided(req, self.filter)
+            self.assertIn(hint, got["guidance"])
+            self.assertIn(text, got["prompt"])
+            for key in ("goal", "previous_attempt", "kimi_attempt", "role"):
+                self.assertEqual(got[key], req[key])
+            other = "statement" if role == "proof" else "proof"
+            for patch in (dict(module="CombUnipotent.Other"), dict(role=other),
+                          dict(prompt="Tendsto atTop cellRightQuotient")):
+                self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_velocity_and_column_inference(self):
         for module, role, prompt, hint, text in (
                 ("JInduction.JColumnSupport", "proof", "rankColumn P v).toRepresentation",

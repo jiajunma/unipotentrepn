@@ -301,6 +301,24 @@ PATH_BINDERS = (
      "derivative along a path. When a later argument shadows a local name, "
      "use the expected type to select the earlier hypothesis by assumption."),
 )
+ALGEBRA_SUMS = (
+    ("algebra_sums", "Use ∑ x ∈ s, f x for a finite sum over s on this "
+     "toolchain. The old binder with the word in is rejected. After "
+     "rewriting a singleton pushforward, reduce K.subtype h to h.val by "
+     "change or finish the definitional equality with rfl. A group "
+     "algebra element has a .coeff projection to finitely supported functions."),
+)
+COLUMN_STABILITY = (
+    ("column_stability", "A subrepresentation S preserves membership by "
+     "S.apply_mem_toSubmodule g hx. Pass the element g, then the original "
+     "membership hx. Use S.toSubmodule.smul_mem for the scalar operation."),
+)
+FILTER_COMPOSITES = (
+    ("filter_composites", "Under Tendsto, use Function.comp_def or change "
+     "the entire composite to the desired lambda. Function.comp_apply "
+     "requires an actual argument. Give a punctured limit an explicit "
+     "type before composing so nhdsWithin_le_nhds sees the set."),
+)
 SUBMODULE_ACTION = (
     ("submodule_action", "For a lemma on a representation of a general "
      "space, give the carrier X as the subtype of the actual submodule "
@@ -635,6 +653,15 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.LeviExtension.Induced")
                 and ("ContinuousAt p 0" in text or "ContinuousAt.comp" in text)):
             rules = CONTINUITY_BASE + rules
+        if module.startswith("CombUnipotent.JInduction."):
+            if "MonoidAlgebra" in text and ("∑" in text or "mapDomain" in text):
+                rules = ALGEBRA_SUMS + rules
+            if "apply_mem" in text or "generated " in text or "∈ rankColumn" in text:
+                rules = COLUMN_STABILITY + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and any(s in text for s in ("Tendsto p", "Tendsto.comp", "prodMk_nhds",
+                                             "𝓝[≠]", "Function.comp_apply"))):
+            rules = FILTER_COMPOSITES + rules
         if module.startswith("CombUnipotent.JInduction."):
             if ("rightAction" in text and ("right_dual_split" in text
                                            or "Coh (P.system" in text)):

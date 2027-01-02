@@ -821,6 +821,43 @@ candidate. The compact test estimate still requires actual averages.
 After the review, 4951006 passed 57 guidance tests, including selection
 of the carrier for dual actions and the inner map in continuity at zero.
 
+## Integral columns and the defining height
+
+K886A, K886C, K886F and K886G cover 37 theorems for
+[#888](https://github.com/jiajunma/unipotentrepn/issues/888),
+[#890](https://github.com/jiajunma/unipotentrepn/issues/890)
+and [#891](https://github.com/jiajunma/unipotentrepn/issues/891).
+K886B and K886D cover 10 theorems for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689).
+K886E and K886H cover 19 for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Export 4951813 checked 684 modules and selected 66 theorems from
+controller 4951656. The earlier preview 4951798 used an old diagnostics
+directory for the source lookup. The final check separated these paths
+and checked the original files. It matched 66 Kimi proof bodies from
+85 deliveries and 39 ordinary statements from 41 deliveries. Codex
+supplied 27 selected statements.
+
+After resource stops, 4950771 and 4950783 checked the original active
+deliveries for dual support and quotient evaluation. The first used
+the submodule additive group. The second kept the normalized operator
+opaque within that file. After four failures each, 4951406 and 4951449
+checked three more original proofs. The subrepresentation action uses
+membership of its submodule. The function composition equation uses
+the full function. The duality lemmas use the additive group of the
+column in both occurrences. Controller 4951656 accepted the second
+`JIntegralGenerated`, third `InducedVelocityJoint` and first
+`JColumnSelf` deliveries. Each retains all four attempts.
+
+The four failed proofs of `JIntegralCoset` remain parked. The general
+range criterion and uniqueness of the preimage apply to the actual
+translated coefficients. Only the undispatched application changed
+dependencies. The simple restricted column and its ambient generation
+are separate conclusions. The right quotient application still awaits
+the bidual and embedding checks. The weak cycle and integrated
+positivity are separate applications. Job 4951534 passed 58 tests of
+the updated guidance on sum binders, invariant submodules and limits.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

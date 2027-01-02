@@ -114,8 +114,14 @@ the exclusion to the original right type.
 [Real inverse coefficients](joseph/column-duality.md) transfer
 nonvanishing to the dual. At the full group a [detected self-dual
 simple type](joseph/right-occurrence.md) killed by the strict image
-embeds in the right quotient. Self-duality of the leading column
-remains a separate step.
+embeds in the right quotient. The leading column is
+[self-dual](joseph/column-duality.md) under the full subgroup hypotheses.
+Its application to the right quotient remains open here. For every
+integral subgroup the [unique preimage](joseph/integral-range.md) of
+the inverse translate gives the [first column](joseph/integral-first.md).
+Its inclusion generates the ambient column. The stated rank and line
+conditions identify the [actual columns on the cell](joseph/integral-cell.md).
+The geometric inputs and specialness remain open.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -206,6 +212,11 @@ supply the fixed radius approximations under the stated conditions.
 [The differentiated averages](lifts/frequency-commutator.md) give the
 commutator estimate with a common error. A quarter bound suffices
 for the required positive expectation.
+[Bochner estimates](lifts/frequency-integrals.md) give the compact
+projection bound with the prescribed mass, paths and scalar identities.
+A common compact set of endpoints gives the
+[defining matrix height bound](lifts/frequency-defining-height.md)
+on transferring back from the normalized inner product.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -274,7 +285,9 @@ give such a frame on the radical.
 [The forward derivatives](parabolic/radical-forward.md) and
 [the compact orbit](parabolic/radical-conjugate.md) give the scalar
 term from the original derivative. [Quotient evaluation](parabolic/radical-evaluation.md)
-gives joint continuity on the inducing space. The cover, section jets and
+gives joint continuity on the inducing space. A [compact section
+jet](parabolic/radical-lifted-velocity.md) gives the half trace
+by joint evaluation. The cover, section jets and
 induction comparison remain open.
 The full weak cycle formula is open.
 
