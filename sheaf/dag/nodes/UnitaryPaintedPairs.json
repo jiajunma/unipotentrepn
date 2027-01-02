@@ -9,19 +9,10 @@
     "JAMSMarkedData"
   ],
   "proof_deps": [
-    "UnitaryDoubleMargins",
-    "UnitaryTwoSymbolBounds",
-    "UnitaryFirstEquality",
-    "JAMSTowerTwists",
+    "UnitaryRecordPairs",
     "JAMSPaintedRecords",
-    "JAMSLemma1010",
-    "JAMSProposition410",
-    "JAMSLemma46",
-    "ACO6a",
-    "UnitaryOrbitTest",
-    "UnitaryRankLength",
-    "HoweSimpleHead",
-    "ACB6"
+    "JAMSStarCycles",
+    "JAMSTowerTwists"
   ],
   "bmsz": {
     "issue": 695,
@@ -42,7 +33,10 @@
       "lean/blueprint/src/chapters/written_paintedcycle.tex",
       "lean/blueprint/src/chapters/written_scalarimage.tex",
       "lean/blueprint/src/chapters/written_polyhowe.tex",
-      "lean/blueprint/papers/jams21-calls.tsv"
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex"
     ],
     "corrections": [
       "papers/BMSZ_JAMS_correction.tex",
@@ -53,62 +47,15 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Use the signed comparison (DC1)–(DC5), the scalar lower bound on pairs and the polynomial Howe graph at the given quotient in lean/blueprint/papers/lifts/doubled-pairs.md §I87.",
+  "proof_origin": "Apply the record construction of I87 to the corrected label recursion in the last paragraph of the same section.",
   "proof": [
     {
-      "text": "Fix a corrected painted parameter at good parity.\nInduct on the number of positive dual rows. At\neach prefix we obtain the prescribed simple pair,\na polynomial presentation of it, its positive\ntest space and pairing, and its predicted class.\nThe proof uses no count of competitors.\n\nStart with the scalar lines of the seed. Use the\ntrivial line at $(1,0)$ and the determinant at\n$(0,1)$ in $B$ before the final bit, the genuine\nline at the kernel in $M$, and the trivial line\nat the empty $D,D^*$ spaces. There is no extra lift\nat a formal empty successor. The Lie algebras\nthere vanish. A constant filtration gives precisely\nthat line at zero.\n\nUse the prescribed pre-twist on the previous\nspace. For two or more rows let $x,y$ be the first\ntwo, $R_0$ their sum with the remaining rows and\n$t_0$ the size after two deletions. Set $\\lambda_B=1$,\n$\\lambda_C=\\lambda_{C^*}=-1$ and zero otherwise.\nWith source type $s'$ the sizes are\n$$\n  N=R_0+\\lambda_s,\\quad n=R_0-x+\\lambda_{s'},\n  \\qquad t_0=R_0-x-y+\\lambda_s .\n$$\nWhen the preceding step is a lift it gives the\nincoming order $\\mu=t_0-\\nu'$. Thus\n$D=t_0+N-2\\nu'=x-y+\\delta\\ge\\delta$\nby (PI1), also at a tie. At a finite seed take\nan order with this inequality directly. In\nparticular (PI9) has nonnegative slack $x$ for\n$M$ and $x+1$ in the other rows. This verifies\nthe inputs to I84, so the prescribed integral\nquotient carries a positive form and the next\norder $n-\\nu$. Up to this point zero is allowed.",
+      "text": "To apply this construction to a corrected good\npainting use the signature and bit correspondence\n(PT1)–(PT2) in the ordinary cases. It commutes\nwith passage to the smaller label including the\nfirst selection bit in a strict alternating step.\nIn the starred cases use A-11.18–22. The unique\npredicted signed term at the given signature has\nthe preceding signed term on shortening by I90.\nThese give the same sequence of groups. The\ncharacters of (3.16) are precisely the pre- and\npost-twists in the record, and the final bit acts\nafter the last post-twist. Thus each integral and\neach polynomial pair is the one just constructed\nat that record, with its predicted class.",
       "uses": [
-        "UnitaryDoubleMargins",
-        "UnitaryTwoSymbolBounds",
-        "UnitaryFirstEquality",
-        "JAMSTowerTwists",
+        "UnitaryRecordPairs",
         "JAMSPaintedRecords",
-        "JAMSLemma1010",
-        "JAMSProposition410",
-        "JAMSLemma46",
-        "ACO6a",
-        "UnitaryOrbitTest",
-        "UnitaryRankLength",
-        "HoweSimpleHead",
-        "ACB6"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "The preceding pair has the required ideal and\ntherefore the preceding annihilator bound by\nA-4.6. Deleting the first row gives the good\ndescent of A-10.10 with the smaller orbit,\nincluding a possible excess one. In the two\n$C,M$ tests also use the input determinant twist.\nThe sector and absolute estimates are unchanged.\nApply I85–86 and then restore the prescribed\noutput twist. The first class is the geometric\none of the painted step. By the finite survival\ncalculation A-4.10 at least one term survives\nat its prescribed signature. This is where\nnonvanishing enters.\n\nThe source is simple. By the polynomial Howe\nargument\nthe nonzero positive integral pair is its simple\nhead. Explicitly it is a quotient of the polynomial\nlift by I85. Split a composition series of the\npositive image by the orthogonal complements on\nits finite compact isotypes. The real Lie letters\npreserve these complements by skew invariance.\nTwo nonzero simple summands would give two\ndifferent maximal kernels of the polynomial lift,\ncontrary to the graph result. This invocation\nrequires the nonzero image just proved.",
-      "uses": [
-        "UnitaryDoubleMargins",
-        "UnitaryTwoSymbolBounds",
-        "UnitaryFirstEquality",
-        "JAMSTowerTwists",
-        "JAMSPaintedRecords",
-        "JAMSLemma1010",
-        "JAMSProposition410",
-        "JAMSLemma46",
-        "ACO6a",
-        "UnitaryOrbitTest",
-        "UnitaryRankLength",
-        "HoweSimpleHead",
-        "ACB6"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "On the **entire** polynomial lift the invariant\ncentral scalar is the larger half-neutral one\nby O6a, since the preceding scalar is prescribed.\nIt is unchanged by the allowed determinant twists.\nThe polynomial symbol is bounded by I85. Apply\nI40–41 with the greatest\nstable ideal and its orbit of A-4.6. Every nonzero\nsubquotient meets the top. Thus equality of first\nclasses in I86 kills the kernel of the polynomial\nprojection onto the integral pair. The simple\npair is killed by the prescribed ideal and its\nannihilator has the required bound. This proves\nthe polynomial presentation for the next step.\n\nKeep the actual radical quotient as the next\ntest space. Its form and estimates were proved\nthere in I84. No identification of topologies\nvia the polynomial presentation is used. All\nallowed post-twists, including a last determinant,\npreserve positivity and transport the class by\nthe indicated compact character. The result\nconstructs the positive pairs one by one. Which\npairs exhaust a fixed signature is a separate\nquestion.",
-      "uses": [
-        "UnitaryDoubleMargins",
-        "UnitaryTwoSymbolBounds",
-        "UnitaryFirstEquality",
-        "JAMSTowerTwists",
-        "JAMSPaintedRecords",
-        "JAMSLemma1010",
-        "JAMSProposition410",
-        "JAMSLemma46",
-        "ACO6a",
-        "UnitaryOrbitTest",
-        "UnitaryRankLength",
-        "HoweSimpleHead",
-        "ACB6"
+        "JAMSStarCycles",
+        "JAMSTowerTwists"
       ],
       "elementary": false
     }

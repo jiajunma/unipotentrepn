@@ -1,0 +1,81 @@
+{
+  "id": "UnitaryAlternatingStep",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/ordinary-descent.md §I102",
+  "statement": "Assume all shorter ordered orthogonal packets exhausted by the I87 constructions. Then the C,M good list is exhausted. For each member the counting injection gives an inner record ρ at (u,v) with K₊=v and K₋≤u−[x=y>0 and t₋(ρ)=0].",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "UnitaryGoodZero",
+    "OrdinaryStrictInjection",
+    "OrdinaryTieInjection",
+    "UnitaryRecordPairs",
+    "UnitaryRecordInjection"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "Simple full ordinary good packet members as in I88, with their actual stable greatest ideals and prescribed covering sectors. I93 includes empty groups. I94–95 use a nonempty list. I96–98 and I100–102 are for an alternating target C or M. In I97 and the rotation exclusion assume the actual smaller pair is constructed. I102 is an induction implication with shorter orthogonal exhaustion as its premise.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The first descent of an arbitrary competitor and the alternating part of the simultaneous record induction in lean/blueprint/papers/lifts/ordinary-descent.md §I102.",
+  "proof": [
+    {
+      "text": "Assume good exhaustion in ordinary orthogonal type\nfor all shorter lists and signatures. For $C,M$\nwith a nonempty list, I98 and I101 inject the\nisomorphism classes into the finite records of I88.\nIn each case the record determines the shorter\nordered group and constructed pair $T$. To choose\nthe relevant finite data it suffices to make\nthe construction for a finite family of distinct\nsimples. Each such family has size at most the\nnumber of records, so this also bounds all classes.\nThe opposite injection is (PT5) on I87. Thus every\nsimple is a positive construction. The empty orbit\ncases are already covered by I93.\n\nKeep the **counting** injection as well. For each\nsuch simple of positive alternating size write\n$\\rho$ for its shorter orthogonal record without\nthe final determinant, on $(u,v)$. With $x,y$\nits first two dual rows before deletion we have\n$$\n  K_+=v,\\qquad K_-\\le\n          u-[\\,x=y>0\\ \\text{and}\\ t_-(\\rho)=0\\,] .\n$$\nFor a positive size with zero orbit in $C$ the\nsmaller space is empty, so these inequalities say\n$0=0$ and follow directly from the zero position\nspace. The empty $C$ space with list $[1]$ has\nthe same convention. This statement requires\nno equality between the two injections.",
+      "uses": [
+        "UnitaryGoodZero",
+        "OrdinaryStrictInjection",
+        "OrdinaryTieInjection",
+        "UnitaryRecordPairs",
+        "UnitaryRecordInjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

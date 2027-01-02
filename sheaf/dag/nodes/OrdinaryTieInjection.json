@@ -1,0 +1,112 @@
+{
+  "id": "OrdinaryTieInjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/ordinary-descent.md §I101",
+  "statement": "At a positive first tie, assuming all shorter orthogonal packets exhausted, the positive position chart gives an injection into the ordered inner records with t₊=1. The final bit there is zero and K₊=v, K₋≤u−[t₋=0].",
+  "stmt_deps": [
+    "OrdinaryDeletionData"
+  ],
+  "proof_deps": [
+    "OrdinaryPositionRanks",
+    "OrdinaryReachedFibre",
+    "OrdinaryUnusedReflection",
+    "OrdinaryStrictInjection",
+    "AlternatingFrameData",
+    "AlternatingBothCharts",
+    "AlternatingProductRank",
+    "AlternatingTieExclusion",
+    "UnitaryRecordSurvival",
+    "UnitaryRecordInjection",
+    "ACM3",
+    "ACM4"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "Simple full ordinary good packet members as in I88, with their actual stable greatest ideals and prescribed covering sectors. I93 includes empty groups. I94–95 use a nonempty list. I96–98 and I100–102 are for an alternating target C or M. In I97 and the rotation exclusion assume the actual smaller pair is constructed. I102 is an induction implication with shorter orthogonal exhaustion as its premise.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The first descent of an arbitrary competitor and the alternating part of the simultaneous record induction in lean/blueprint/papers/lifts/ordinary-descent.md §I101.",
+  "proof": [
+    {
+      "text": "Suppose all shorter orthogonal simples in their good\npackets at all signatures are the constructions.\nFor the current alternating tie put\n$$\n                  (u,v)=(n-K_+,K_+).\n$$\nThe sum of the maxima in I96 is $n-1$ or $n$.\nWe prove that there is a maximal positive position\nchart giving a smaller pair $T$ of signature $(u,v)$\nin either case. Its inner record $\\rho$ has\n$t_+(\\rho)=1$ and final determinant exponent zero.\n\n* If the sum is $n-1$, both ranks are attained at\n  the chosen joint point. Use the positive position.\n  The unused line in the smaller diagram is positive\n  and has a positive mark by I97. In the inner class\n  before the total determinant all first coordinates\n  in length one are nonnegative. A total determinant\n  would reverse any such mark. Hence its bit is zero,\n  and the presence of the positive mark gives\n  $t_+=1$ by (PT3). Here $K_-=u-1$.\n* If the sum is $n$, first take the attained side\n  of I100. By GP2–4 the\n  other side also has its full nondegenerate chart,\n  with the same smaller pair in the same sign order.\n  In particular we have the positive chart. If the\n  first side was negative, its image had dimension\n  $K_-=u$ in the positive part of $V$. This verifies\n  the asserted signature without requiring the\n  positive chart over the same top point.",
+      "uses": [
+        "OrdinaryPositionRanks",
+        "OrdinaryReachedFibre",
+        "OrdinaryUnusedReflection",
+        "OrdinaryStrictInjection",
+        "AlternatingFrameData",
+        "AlternatingBothCharts",
+        "AlternatingProductRank",
+        "AlternatingTieExclusion",
+        "UnitaryRecordSurvival",
+        "UnitaryRecordInjection",
+        "ACM3",
+        "ACM4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "  In sign order the two exponents of the smaller\n  orthogonal construction are\n  $(e_+,e_-)=(e,e+\\epsilon_\\rho)$ modulo two,\n  with $e$ its total determinant bit. If\n  $\\epsilon_\\rho=1$, GR2–5\n  applied to the polynomial presentation in I100\n  bounds the mixed product rank by $\\ell$.\n  The simultaneous frame open of GP4 gives a\n  product of rank at least $n-r=\\ell+1$ by GP5,\n  a contradiction. Thus $\\epsilon_\\rho=0$.\n  In particular $t_-=t_+=1$ by I88. The two\n  block exponents are equal. On the **originally\n  attained** side I97 gives a positive mark in\n  the corresponding coordinate. Before the two\n  twists the orthogonal lift adds the unmarked\n  length-one pair by M3–4. This forces the common\n  bit to be zero. The argument includes $\\ell=0$.\n\nThe positive chart now determines the original\nsimple from $T$ by exactly the stabilizer and\nextension argument of I98. This prevents a\ncollision also **between** the two rank sums.\nBy I88 one can use the shorter inner record,\nwith $\\delta=0$, to count the present simple.\nIn both cases the additional bound for the\nnext step is\n$$\n     K_+=v,\\qquad\n     K_-\\le u-[\\,t_-(\\rho)=0\\,].\n$$\nIf the bracket is one then $u\\ge1$. This is\nthe point of ruling out the full rank sum for\nopposite determinant exponents.",
+      "uses": [
+        "OrdinaryPositionRanks",
+        "OrdinaryReachedFibre",
+        "OrdinaryUnusedReflection",
+        "OrdinaryStrictInjection",
+        "AlternatingFrameData",
+        "AlternatingBothCharts",
+        "AlternatingProductRank",
+        "AlternatingTieExclusion",
+        "UnitaryRecordSurvival",
+        "UnitaryRecordInjection",
+        "ACM3",
+        "ACM4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

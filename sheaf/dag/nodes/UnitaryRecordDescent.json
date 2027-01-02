@@ -1,0 +1,91 @@
+{
+  "id": "UnitaryRecordDescent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/good-records.md §I89",
+  "statement": "Each positive row deletion of an I88 record is a good moment descent. The excess is one just for a positive first tie in C,M. The full-group signs have zero differential and transport all symbol layers and invariant forms as prescribed.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSAlgebraicLift"
+  ],
+  "proof_deps": [
+    "ACH2",
+    "ACD1",
+    "ACC1",
+    "ACC8m",
+    "ACV3",
+    "ACV4",
+    "ACB6",
+    "ACM4"
+  ],
+  "bmsz": {
+    "issue": 368,
+    "scope": "The six good isometry rows with the prescribed sectors of Table 2.1. Work on full pairs with ordered signature. At a starred top use the reduced ambient equations at the stable ideal for the full good list. The ordinary finite rules use the input and output signs before any final determinant.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/Orbit/BV.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenOrdinary.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenStarProgram.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The finite record recursion and the starred line comparison in lean/blueprint/papers/lifts/good-records.md §I89.",
+  "proof": [
+    {
+      "text": "Every deletion in I88 has the sizes and the good\nmoment descent needed in I87. To see this, let $x,y$\nbe the first two rows of the current list, $p,q$\nthe first two columns of its half-neutral orbit\nand $d=n-N+p$. Use H2 with\nthe listed size shifts. For an orthogonal target\n$p=x+1$, $d=0$ and $q\\le y$ if $y>0$, with $q=0$\nif $y=0$. Indeed the next two rows are kept when\nequal and otherwise the greater is reduced by one.\nThus $p>q$. For an alternating target with $x>y$\nthe first column is $x-1$, $d=0$, and the next\ncolumn is $y+1$ when $y>0$. For $y=0$ it is one\nin $M$ and absent in $C,C^*$, allowing $p=0$ at\n$x=1$. For $x=y>0$ the two columns are $x,x$\nwith $d=1$. In all cases deleting $p$ and adding\n$d$ to the next column recovers the smaller shape.\nA tie of such a designated pair in starred type\nis excluded already by D1, since the two\nunchanged odd columns would contradict even\nmultiplicities. The designated pairs remain\nthe same after removing a leading orthogonal\nrow. Removing a leading alternating row leaves\nits partner unpaired at the start. For $B,D$ at depth at least\ntwo the sizes also give $2m-u-v=y-1$ and\n$a+b=x-y+2$. These identities include a zero\nmiddle size.",
+      "uses": [
+        "ACH2",
+        "ACD1",
+        "ACC1",
+        "ACC8m",
+        "ACV3",
+        "ACV4",
+        "ACB6",
+        "ACM4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On a full real orthogonal group extend each compact\nblock determinant by the corresponding component\ncharacter. This is multiplicative since the compact\ninclusion induces an isomorphism on components by\npolar contraction. The identity groups of the\ndefinite special orthogonal blocks are connected\nby plane rotations, also with the trivial convention\nin dimension at most one. Thus these characters\nhave zero differential. In the conjugate pairing\nuse the inverse character. The estimates, invariant\npositive form and simplicity are preserved. Keeping\nthe same filtration tensors the symbol and every\nlayer by the compact character. In particular no\ninfinitesimal character or covering action is changed. Use the actual\nvacuum and the genuine normalization **before**\nreading the signs by M3–4.",
+      "uses": [
+        "ACH2",
+        "ACD1",
+        "ACC1",
+        "ACC8m",
+        "ACV3",
+        "ACV4",
+        "ACB6",
+        "ACM4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

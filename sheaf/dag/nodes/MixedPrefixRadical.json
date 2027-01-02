@@ -1,0 +1,126 @@
+{
+  "id": "MixedPrefixRadical",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-cuts.md §I121",
+  "statement": "At a prefix the relative module for its next plane reaches the mixed symbol top. An excess line in the first nonzero jump supplies the full line radical with unshifted action, including on the metaplectic cover.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedRelativeSections",
+    "MixedSectionGrowth",
+    "MixedRelativeDetection",
+    "MixedTriangularHalf",
+    "MixedPositionTables",
+    "MixedExcessExcluded",
+    "MixedSectionBound",
+    "MixedWordImage",
+    "MixedFlagFibre",
+    "OrdinarySymbolChange",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 649,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two relative projections and actual rank tests for A-2.1 in lean/blueprint/papers/lifts/mixed-cuts.md §I121.",
+  "proof": [
+    {
+      "text": "Project the simple lift through $j$ to the prefix\nthrough $j-1$. Take the relative simple of I119.\nOn the base orbit use FO1\nfor that prefix, with no claim of FO3 there.\nIn its residual space $V_{\\rm rel}$ the image $W$\nof $LR$ is an isotropic space, and\n$Z=W^\\perp/W$ has the remaining compact symmetry.\nHere $R$ is the radical at the prefix and $L$\nacts on representatives in the original space.\nRefine the induced flag of $W$ to a complete one.\n\nAfter normal division the following operators on\nthe relative sections act locally finitely together,\nup to the linear scalar in FO2.\n\n* Take the radical at $W$. In the splitting of FO1\n  the maps to $W$ with their negative adjoints and\n  the allowed corners lift by adding their\n  $L$-translates, which vanish on the quotient.\n* Take the upper triangular letters on $W$. Lift by\n  the matched letters on the filtered complement\n  of $U$ in $R$, and the inverse dual action.\n* Use the compact symmetry on $Z$ extended by the\n  identity on the paired spaces.",
+      "uses": [
+        "MixedRelativeSections",
+        "MixedSectionGrowth",
+        "MixedRelativeDetection",
+        "MixedTriangularHalf",
+        "MixedPositionTables",
+        "MixedExcessExcluded",
+        "MixedSectionBound",
+        "MixedWordImage",
+        "MixedFlagFibre",
+        "OrdinarySymbolChange",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These are stabilizer actions on the relative\nsections by I119. Subtracting scalar shifts\npreserves each finite span. The trace on the\nresidual letters is taken with the original\nbilinear form. Choose a finite generating span\nstable under these actions. Their symbols kill\nthe associated graded, by moving each letter\nthrough words. Thus the symbol lies in the\nperpendicular of this Lie algebra. On the\nother hand the word image gives the mixed\norbit bound by I111–112. The half-dimension\ninequality PH1–2\non each nilpotent orbit and I120 force a point\non the mixed top. Indeed missing it would give\nstrictly less than half the required dimension\non each of finitely many orbits. The argument\nis valid for every good filtration by OQ4.",
+      "uses": [
+        "MixedRelativeSections",
+        "MixedSectionGrowth",
+        "MixedRelativeDetection",
+        "MixedTriangularHalf",
+        "MixedPositionTables",
+        "MixedExcessExcluded",
+        "MixedSectionBound",
+        "MixedWordImage",
+        "MixedFlagFibre",
+        "OrdinarySymbolChange",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By I113 the symbol of the relative module on\nthe $k_j$-plane variety meets that top too.\nHere one uses just the leading-term injection,\nsince the section module is known to be nonzero.\nIf an excess line occurs in the first nonzero\njump of the filtered $W$, the full line radical\nis available. It is generated by the matched\nstrict triangular letters into that line, the\nmaps from $Z$ to the line with their negative\nadjoints and the corners with one leg there.\nAll these lift with zero outer traces and,\nin the metaplectic case, root one. Their\nexponentials generate a unitriangular lift in\na basis ordered by the two flags, and the kernel\nhas trivial differential after normal division.\nIndeed any product of positive line-weight\nletters still has positive weight, using the\nlifted line torus of FO3. Thus the kernel is\nunipotent and acts trivially by exponential\ncoordinates. The line radical acts on the\nmodule with the unshifted operators of FL1.\nThis verifies the action required in (P1).",
+      "uses": [
+        "MixedRelativeSections",
+        "MixedSectionGrowth",
+        "MixedRelativeDetection",
+        "MixedTriangularHalf",
+        "MixedPositionTables",
+        "MixedExcessExcluded",
+        "MixedSectionBound",
+        "MixedWordImage",
+        "MixedFlagFibre",
+        "OrdinarySymbolChange",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

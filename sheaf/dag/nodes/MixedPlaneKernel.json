@@ -1,0 +1,117 @@
+{
+  "id": "MixedPlaneKernel",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/plane-kernel.md §FK2",
+  "statement": "The regular coefficient bimodule with determinant of the common hyperplane to 2h and the normal determinant gives a coherent module on that open with differential (FK1). It is simple for the three actions together.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedPairedPlanes",
+    "MixedOperatorFrames",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ACZ1",
+    "StableCentralCore"
+  ],
+  "bmsz": {
+    "issue": 652,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames. Fix another plane F, P=P_F, h=(dim V−k−ε)/2. The extra differential is α(Y)−R_{b′(Y₀)}+h tr_F(Y). In FK4 take as data the two evaluations with (FK5) and the extension E in the direct image specified in FK3, with a nonzero coefficient bimodule finite on the left.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The opposite plane and two evaluations for the line argument in lean/blueprint/papers/ac/plane-kernel.md §FK2.",
+  "proof": [
+    {
+      "text": "Give the normal kernel on $O_F$ the following equivariant bundle $J$ with fibre\n$$\n                     B'\\otimes(\\det H)^{2h}\\otimes\\det\\mathcal N_E ,\n \\tag{FK3}\n$$\nwhere $\\mathcal N$ is the normal bundle in $X$. The right action is regular and the left coefficient algebra acts by (FK2). The residual action on $B'$ is by conjugation. All three factors are algebraic, since $2h$ is an integer. A letter in the common stabilizer has\n$$\n \\operatorname{tr}_E Y+\\operatorname{tr}_F Y=2\\operatorname{tr}_H Y\n$$\nby the perfect line pairing. Its infinitesimal action on (FK3) is exactly\n$$\n L_{b_E(Y_{E,0})}-R_{b'(Y_0)}\n       + h(\\operatorname{tr}_E Y+\\operatorname{tr}_F Y)\n       +\\operatorname{tr}(Y\\mid\\mathcal N_E).\n$$\nThis is the condition for (FK1) on the normal kernel by DL2.",
+      "uses": [
+        "MixedPairedPlanes",
+        "MixedOperatorFrames",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ACZ1",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We give the construction proving sufficiency of this condition. Work in coordinates $(u,t)$ of FK1 with $O_F$ given by $t=0$, using an operator frame for (FL1). The differential $d(Y)$ of transport on $J$ has field $v_Y$ restricted to the orbit. On $J$ put\n$$\n \\begin{aligned}\n  D_Y &= d(Y)+R_{b'(Y_0)}-h\\operatorname{tr}_F Y ,\\\\\n  c_Y &= \\sum_i (\\partial_{t_i} v_Y^{t_i})|_{t=0},\\\\\n  \\nabla_{v_Y|_{O_F}} &= D_Y-L_{\\tau(a_Y)|_{t=0}}+c_Y .\n \\end{aligned}\n \\tag{FK4}\n$$\nHere $v_Y^{t_i}$ denotes the coefficient of $\\partial_{t_i}$, and $\\tau$ uses $h$ on the moving plane. The last line is linear over functions in the tangent field after taking linear combinations of the displayed equations. Indeed a combination with zero field has order zero and can be tested at every point, where it vanishes by the common stabilizer calculation and $c_Y=-\\operatorname{tr}(Y\\mid\\mathcal N_E)$ for a point stabilizer. The bundle $J$ is locally free over the functions, allowing an infinite basis for its coefficient space. The fields span by the transporters. Thus (FK4) defines each $\\nabla_{\\partial_{u_j}}$ using a tangent minor.",
+      "uses": [
+        "MixedPairedPlanes",
+        "MixedOperatorFrames",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ACZ1",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These derivatives satisfy the product and bracket rules. The $D_Y$ give a Lie action since $[d(Y),R_Z]=R_{[Y,Z]}$ and $[R_Y,R_Z]=-R_{[Y,Z]}$ for residual right letters, and they commute with constant right coefficients. On the left coefficient algebra their commutator is the restriction of the one with $\\alpha(Y)$ by covariance, so subtracting $L_{\\tau(a_Y)}$ differentiates the coefficient functions in this frame. The bracket for the subtracted operators follows by the compensator identity of FL1. Finally $c_{[Y,Z]}=v_Y c_Z-v_Z c_Y$ along the orbit. Differentiate the normal part of the bracket, using that each normal component vanishes on the orbit. The extra trace of a commutator of normal matrices is zero. This proves the bracket identity for (FK4), hence for arbitrary combinations by the product rule. In particular the coordinate derivatives commute.",
+      "uses": [
+        "MixedPairedPlanes",
+        "MixedOperatorFrames",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ACZ1",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now adjoin free normal derivatives to $J$ as in DL2, with functions acting by the Taylor rule and tangential derivatives commuting with the normal ones. The left coefficient action is constant in the chosen frame on ambient charts, acting on $J$ through (FK2). Equation (FK4) gives (FK1) on $J$ by (DL2), and covariance gives it on the normal derivatives. To check gluing, transport $J$ by its bundle rule and send every normal word to the transformed differential word on the image of $J$. The defining relations on $J$ are multiplication by functions restricted to $O_F$, the coefficient action and the tangential equations. The last are exactly the equations forced by (FK1), independently of the chosen tangent minor by (FK4). The coordinate or operator frame change preserves them by (FL2) and the normal trace rule (DL2). The normal expansion has no other relations. Hence these maps glue, with inverse the reverse change. The same argument with a constant $P$-translation constructs the algebraic action and verifies its derivative first on $J$, then on all words.\n\nThis gives a coherent module $\\mathcal C$ on the open supported on $O_F$, zero off that closed locus. Locally one generator of the line in (FK3) suffices since the residual algebra acts on the left by the regular action. It is simple for the combined actions of $\\mathcal A,P$ and right $B'$. By DL3 a subobject is determined by a stabilizer-stable two-sided ideal of $B'$. The common stabilizer projects onto all of $G'$ by the paired frame, and $B'$ has no proper nonzero stable ideal by Z1. This remains true when its two ordinary simple factors are exchanged.",
+      "uses": [
+        "MixedPairedPlanes",
+        "MixedOperatorFrames",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ACZ1",
+        "StableCentralCore"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

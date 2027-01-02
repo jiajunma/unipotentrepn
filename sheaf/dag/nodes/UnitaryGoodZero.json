@@ -1,0 +1,101 @@
+{
+  "id": "UnitaryGoodZero",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/ordinary-descent.md §I93",
+  "statement": "No signed top implies no ordinary good member or record. For a zero ambient top the I87 pair construction on complete records exhausts the ordinary good packet at the given signature.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "UnitaryOrbitTest",
+    "GoodStablePBW",
+    "UnitaryRecordPairs",
+    "UnitaryRecordInjection",
+    "UnitaryRecordSurvival",
+    "ACH2",
+    "ACB6",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "Simple full ordinary good packet members as in I88, with their actual stable greatest ideals and prescribed covering sectors. I93 includes empty groups. I94–95 use a nonempty list. I96–98 and I100–102 are for an alternating target C or M. In I97 and the rotation exclusion assume the actual smaller pair is constructed. I102 is an induction implication with shorter orthogonal exhaustion as its premise.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The first descent of an arbitrary competitor and the alternating part of the simultaneous record induction in lean/blueprint/papers/lifts/ordinary-descent.md §I93.",
+  "proof": [
+    {
+      "text": "Keep the full compact group of each ordinary good\nlist and count its simple pairs in the specified\nstable packet. A nonzero pair in this packet has\na signed top by I40 and\nSR. In the absence\nof any signed top the construction of I87\nalso precludes any record. Suppose the ambient\ntop is zero. Then the associated graded of the\nstable quotient is the scalar algebra. Indeed its\nsupport is the origin and by SR its localization\nthere is the reduced point. The positive-degree\nideal is a finite module with zero localization\nat every maximal ideal, so vanishes. Hence the\nfiltered quotient itself is one-dimensional.\n\nBy H2 the lists in question\nare empty $B,D,M$, a singleton in $B,C$, and\n$(x,1)$ in $D$. In fact a nonempty alternating\nlist has to leave no second column. A strict\npositive pair or a positive tie supplies one,\nas does a lone positive even row. After the\ninitial orthogonal column the remaining list\nmust contribute size zero, leaving precisely the\ncases stated. In particular $[1]$ in $C$ is\nincluded. For each signature I88 provides a\nrecord. In $D$ at $(x,1)$ the two tests use\n$a=P,b=Q,\\beta=0$. The only nontrivial\nchoices in the zero-orbit cases are the two\northogonal bits when $P,Q>0$, the final one\non a nonzero axis and none at zero dimension.",
+      "uses": [
+        "UnitaryOrbitTest",
+        "GoodStablePBW",
+        "UnitaryRecordPairs",
+        "UnitaryRecordInjection",
+        "UnitaryRecordSurvival",
+        "ACH2",
+        "ACB6",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Each simple is finite dimensional since the\nLie algebra acts by fixed scalars and the compact\nspan of any nonzero vector is a subpair. Take\none of the positive constructions. Its class at\nthe origin, by the positive cuts,\nis a single compact line. Indeed at an orthogonal\nstep there are only one-chains and both counts\nare fixed by the signature. At an alternating\nstep the same conclusion follows from the empty\ninput. At the origin the full class is the\ncompact module by splitting the filtration.\nTensoring any other simple with the inverse\nof this line cancels its Lie action and its\ncovering scalar. It is therefore an irreducible\nrepresentation of the components of the compact\nmatrix group. There is one independent sign\nper nonzero orthogonal block and none for a\nunitary block, by rotations and diagonalization.\nThe specified genuine line at empty $M$ has\nalready been divided out. The upper bound thus\nequals the number of complete records. The\ninjection (PT5) proves exhaustion here.",
+      "uses": [
+        "UnitaryOrbitTest",
+        "GoodStablePBW",
+        "UnitaryRecordPairs",
+        "UnitaryRecordInjection",
+        "UnitaryRecordSurvival",
+        "ACH2",
+        "ACB6",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "MixedLineStrata",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/triangular-detection.md §PH1",
+  "statement": "For a nilpotent skew matrix x and a fixed shape below an isotropic line ℓ⊂ker x, the choice of the line has dimension at most (z(x)−z(y)−1)/2 where y acts below the line and z denotes the Lie centralizer dimension.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "ACL2",
+    "ACG1",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 649,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames. Here W is an isotropic space in the residual space, h the sum of its radical, the triangular algebra on W for a complete flag, and the compact-complex algebra on W⊥/W. Use the trace pairing.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The dimension test with a triangular factor in lean/blueprint/papers/ac/triangular-detection.md §PH1.",
+  "proof": [
+    {
+      "text": "Let $x$ be nilpotent skew with column lengths $c_j$, $o$ odd rows and Lie centralizer dimension\n$$\n                z(x)=\\tfrac12\\left(\\sum_j c_j^2-\\epsilon o\\right)\n$$\nas in L2. For an isotropic line $\\ell\\subset\\ker x$ let $y$ act on $\\ell^\\perp/\\ell$. Given the two shapes, we need the following bound on the dimension of the space of choices of the line.\n$$\n              p\\ \\le\\ \\frac{z(x)-z(y)-1}{2}.\n \\tag{PH1}\n$$\nFor clarity we prove it on each of a finite list of strata.\n\nLet $d$ be the largest positive integer with $\\ell\\subset \\operatorname{im}x^{d-1}$. The possible lines lie in the $c_d$-dimensional space of bottoms of chains of length at least $d$, outside the subspace of bottoms of longer ones. The leading vector in the length-$d$ primitive space is nonzero. It has form of symmetry $\\epsilon(-1)^{d-1}$ by G1. Call its self-pairing $a$, up to a nonzero square. For $d=1$ necessarily $a=0$ by isotropy.\n\nHere is the rank test. For every $r\\ge0$ passing from $x^r$ to the restriction to $\\ell^\\perp$ loses one in rank exactly if $\\ell\\subset\\operatorname{im}x^r$, by taking the adjoint. Passing to the quotient loses another one exactly if $\\ell\\subset x^r\\ell^\\perp$. The second condition holds for $r<d-1$ since a preimage can then be taken in $\\operatorname{im} x\\subset\\ell^\\perp$. At $r=d-1$ choose a preimage of a generator. Its pairing with that generator is independent of the choice by skewness and is $a$ up to a fixed nonzero scalar. Indeed the longer-chain terms of the preimage are in $\\operatorname{im} x$ and the length-$d$ terms give precisely the primitive form. For larger $r$ neither loss occurs.",
+      "uses": [
+        "ACL2",
+        "ACG1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* If $a\\ne0$, one chain of length $d\\ge2$ is shortened by two. The columns $c_{d-1}$ and $c_d$ each lose one, and $o$ stays fixed. The line dimension is at most $c_d-1$. The difference $z(x)-z(y)=c_{d-1}+c_d-1$ proves (PH1).\n* If $a=0$, two chains of length $d$ are shortened by one, deleting both if $d=1$. The column $c_d$ loses two, and $o(x)-o(y)=2(-1)^{d-1}$. Thus\n$$\n     z(x)-z(y)=2c_d-2-\\epsilon(-1)^{d-1}.\n$$\nFor an alternating primitive form all lines pass the self-pairing test, giving at most $c_d-1$. For a symmetric primitive form the nonzero leading vector satisfies a nontrivial homogeneous quadratic equation, giving at most $c_d-2$. On a projective pivot chart this follows by the polynomial dependence on the remaining coordinates. The equation cannot vanish identically on such a chart since its homogeneous polynomial is nonzero. Both bounds give (PH1).\n\nThis includes the isotropic line in an orthogonal plane, the line in a symplectic plane, and both zero-dimensional quotients.",
+      "uses": [
+        "ACL2",
+        "ACG1",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

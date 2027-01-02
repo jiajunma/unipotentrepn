@@ -1,0 +1,98 @@
+{
+  "id": "OrthogonalBitRecovery",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/orthogonal-return.md §I107",
+  "statement": "Over a fixed smaller ordered class with bounds u₊≥K₊ and u₋≥K₋ there is at most one original class for each bit pair. The affine differences A=p−2m+u₊, B=q−2m+u₋ are nonnegative and each vanishing difference forces the corresponding bit zero.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalSmallerPoint",
+    "OrthogonalBothBounds",
+    "OrthogonalAxisRank",
+    "OrthogonalCommonLabel",
+    "OrthogonalFrameOpen",
+    "OrthogonalGramTwists",
+    "OrdinaryCoupledSimple"
+  ],
+  "bmsz": {
+    "issue": 497,
+    "scope": "Full ordinary good packets. Use an arbitrary simple with a contributing signed top at an orthogonal step, with the adjacent compact signs fixed by the domains of the two moment blocks. In I106 require the displayed whole-symbol bound only on the indicated axis. I108 is a step from the shorter alternating count with its two bounds. I109 proves both assertions by strict induction.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/blueprint/papers/ac/missing-sign.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketListBound.lean",
+      "lean/CombUnipotent/AC/PacketOrthogonalExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketCapacity.lean",
+      "lean/CombUnipotent/AC/PacketColumnTotal.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two Gram ranks, saturated axes and the simultaneous good packet induction in lean/blueprint/papers/lifts/orthogonal-return.md §I107.",
+  "proof": [
+    {
+      "text": "Take arbitrary nonnegative upper bounds\n$u_+\\ge K_+$ and $u_-\\ge K_-$ and put\n$$\n             A=p-2m+u_+,\\qquad B=q-2m+u_- .\n$$\nThe smaller ordered pair $T$ and the two bits\n$(e_1,e_2)$ of GW3 determine $M_0$ up to\nisomorphism at its given signature. This is\nGD1. To see the point of\nthe intersection argument, the position\nLagrangians of I103 were fixed independently\nof the top term. Any two allowed invariant\nframe opens meet on every ordinary component\nof the same coupled simple. Indeed the\nordinary isotypic parts are permuted by the\nrow group and each ordinary support is\nirreducible. The two maximal Gram ranks and\nthe characters agree there. The identity\nafter cancelling these characters descends\nto the common Gram base by GW2. Simplicity\nextends that identity and gives the same $T$.\n\nIn the other direction an isomorphism of\nsmaller pairs gives an isomorphism on the\ntransverse chart by both formulas of (GC11).\nExtension and inverse Fourier exchange give\nthe same global simple on Gram matrices.\nIts irreducible coordinate support meets both\nbase opens, hence their intersection. The\nframe pullback there is nonzero by the local\nsections of GW2. Undoing the same bits and\nextending identifies the original coupled\nsimples. Invariance under the connected\nsymplectic group is automatic by GW1.\nTaking invariants recovers $M_0$ by OQ2.",
+      "uses": [
+        "OrthogonalSmallerPoint",
+        "OrthogonalBothBounds",
+        "OrthogonalAxisRank",
+        "OrthogonalCommonLabel",
+        "OrthogonalFrameOpen",
+        "OrthogonalGramTwists",
+        "OrdinaryCoupledSimple"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By I104–105 and GW1 we have\n$$\n  0\\le w_1\\le A,\\qquad 0\\le w_2\\le B .\n$$\nIf $A=0$ then $s_1=u_+=K_+$ and $w_1=0$.\nI105 bounds the entire first block by $s_1$,\nso I106 proves $s_1^*=s_1$. Hence $e_1=0$\nby GW3. If $B=0$ the second block gives\n$e_2=0$ by the same reasoning, using $s_2$.\nThis proves the uniform bound (GD2), even\nwhen the symbol of $T$ has several terms.\nThe label never includes a choice of top term.",
+      "uses": [
+        "OrthogonalSmallerPoint",
+        "OrthogonalBothBounds",
+        "OrthogonalAxisRank",
+        "OrthogonalCommonLabel",
+        "OrthogonalFrameOpen",
+        "OrthogonalGramTwists",
+        "OrdinaryCoupledSimple"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

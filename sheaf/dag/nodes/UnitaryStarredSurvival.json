@@ -1,0 +1,74 @@
+{
+  "id": "UnitaryStarredSurvival",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/good-records.md §I90",
+  "statement": "A signed starred top excludes a designated positive tie. The shorter signed diagrams are valid, and the forward prediction at their successive signatures recovers the original top with coefficient one.",
+  "stmt_deps": [
+    "UnitaryRecordData"
+  ],
+  "proof_deps": [
+    "UnitaryRecordDescent",
+    "ACH2",
+    "ACD1",
+    "ACM1",
+    "ACM3",
+    "ACM4",
+    "JAMSLemma823"
+  ],
+  "bmsz": {
+    "issue": 447,
+    "scope": "The six good isometry rows with the prescribed sectors of Table 2.1. Work on full pairs with ordered signature. At a starred top use the reduced ambient equations at the stable ideal for the full good list. The ordinary finite rules use the input and output signs before any final determinant.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/Orbit/BV.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenOrdinary.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenStarProgram.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The finite record recursion and the starred line comparison in lean/blueprint/papers/lifts/good-records.md §I90.",
+  "proof": [
+    {
+      "text": "For $C^*,D^*$ each length multiplicity of a signed\ndiagram is even by D1, so every column is even.\nPair the dual rows from the start for $C^*$ and\nafter the first for $D^*$. Any positive equal\npair produces two odd columns by H2. There is\nthen no signed point on the top. Otherwise all\ncolumns are even. Indeed the initial orthogonal\ncolumn is $x+1$, a strict pair gives $x-1,y+1$\nand a remaining singleton gives $x-1$. The same\ntest holds on each successive list since the\nstarting position for the pairs alternates.\n\nTake any signed top point. Retain the bottom signs\nand reduce every positive chain length by one,\ndiscarding the one-chains. In $C^*$ the even-count\ncondition on each sign at odd lengths becomes\nthe even-count condition at even lengths in $D^*$.\nThe equal-count condition also changes to the\nrequired opposite parity. The reverse change\nworks for a step starting at $D^*$. Thus the tail\nis an actual smaller signed diagram and has the\nrequired size by H2. In the other direction use\nthis smaller point and the indicated target\nsignature. The complementary dimension is zero\nby H2. No chain is cut. M3 determines the new\none-chains by subtracting the enlarged tail\nsignature from the prescribed signature. This\nrestores exactly the original two counts. The\nkernel test for a zero complement in M4 keeps\nthe input line, and there is no orthogonal\nprimitive factor carrying a sign. This gives\none predicted orbit with coefficient one at\nthat signature for this input. At the empty\nspace use its scalar line, including the finite\nprojection for $C^*$ with list $[1]$. This proves\nthe survival required in I87 at every starred\nrecord. Different records have different top\norbits at the fixed signature.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "ACH2",
+        "ACD1",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "JAMSLemma823"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

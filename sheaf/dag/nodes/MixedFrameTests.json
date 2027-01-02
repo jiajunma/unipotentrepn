@@ -1,0 +1,144 @@
+{
+  "id": "MixedFrameTests",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_planes.tex (P3, frame ranks)",
+  "statement": "On the dual injection frame remove the integral quotient shift and the outer scalar. There is an equivariant extension to all matrices which is a sum of ordinary simples and has both full position and full derivative rank r on each such summand.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedCutRank",
+    "MixedCutSymmetry",
+    "MixedCutSeparation",
+    "MixedComponentTests",
+    "MixedFlagFibre",
+    "MixedOperatorFrames",
+    "ArrowStabilizerFibre",
+    "ArrowComponentRanks",
+    "OrdinarySymbolChange",
+    "JosephSymbolGrowth",
+    "PBWFilteredBasis",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 629,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The moving-plane argument and the two rank tests in the existing proof of A-2.1 (P3, frame ranks).",
+  "proof": [
+    {
+      "text": "Use injection frames $X_1:R\\to T^*$, $\\dim R=r$, of the\nannihilator of the first plane, with right inverse action\nof $\\mathrm{GL}(R)$. In these frames the differential module\ncan be untwisted to an ordinary differential module. Here\nare the shift and rank details. For the stabilizer of the\nfirst plane $A$ the scalar differential on the two slots is\n$$\n       h_i\\operatorname{tr}_T\n                - (n/2)\\operatorname{tr}_{T/A}.\n$$\nThis follows by subtraction in (FO2). The first character\nis an outer Lie shift, constant on the Grassmannian. The\nsecond integrates on changes of quotient frame because\n$n$ is even. Equivalently use the line\n$(\\det (T/A)^*)^{n/2}$, trivialized by the frame volume\nto this power. Differentiating changes of this line cancels\nthe compensator in (FL2). On a pivot chart this construction\nis pullback in the base coordinates and ordinary differentiation\non the free frame coordinates. On the domain group one\nremoves the integral determinant power to obtain the pullback\nfield. On $T$ a half determinant shift may require the\ndeterminant cover. One can always pull back by this cover\nand the given sheet, then remove the indicated character.\nOn the strict shears the action is already ordinary. On\nthe central isometry block the shift has zero differential.\nIn particular on the outside general linear blocks the\nfunction of any determinant cover in this argument is to\nremove a scalar shift. It is important that a local character\non the central two-eigenspace graph need not become trivial.",
+      "uses": [
+        "MixedCutRank",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedComponentTests",
+        "MixedFlagFibre",
+        "MixedOperatorFrames",
+        "ArrowStabilizerFibre",
+        "ArrowComponentRanks",
+        "OrdinarySymbolChange",
+        "JosephSymbolGrowth",
+        "PBWFilteredBasis",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the frame variables the cotangent map of a covector\n$Y_1:T^*\\to R$ with $Y_1 X_1=0$ is, up to transpose and\nsign, $X_1Y_1$. This follows by pairing with the infinitesimal\nmatrix action. Pullback replaces the symbol by its inverse\nimage with zero covector on the free frame coordinates,\nby the product filtration. Thus $Y_1$ attains rank $r$.\nThe ordinary derivative matrix also has maximum rank $r$\nin the sense of Fourier exchange. To justify use of the\naffine Weyl algebra, take a coherent extension to all\nmatrices generated inside the open direct image by finitely\nmany sections and their group spans. Such generators exist\nby clearing the frame minors on a finite cover as in FK3.\nThey have finite spans by algebraic transport. Take a simple\nequivariant extension with this restriction. In detail, one\ncan localize first to ordinary simple summands on the open\nby the maximal-submodule argument of (P2), now using global\ngenerators on a quasi-affine set. For a simple open summand\nchoose a nonzero section and its cyclic extension inside\nthe direct image. Every nonzero submodule restricts onto\nthe summand. For the rank argument one can use this cyclic\nmodule directly, as follows.",
+      "uses": [
+        "MixedCutRank",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedComponentTests",
+        "MixedFlagFibre",
+        "MixedOperatorFrames",
+        "ArrowStabilizerFibre",
+        "ArrowComponentRanks",
+        "OrdinarySymbolChange",
+        "JosephSymbolGrowth",
+        "PBWFilteredBasis",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the full frame locus an ordinary submodule is stable\nunder the connected domain group by its differential and\nlocal finiteness. The product with the free frame group on\neach pivot descends such a submodule to the base by transport\n(DL3). Thus with all component actions the pullback is\nequivariantly simple. Each of its ordinary simple summands\nattains the same symbol rank by translation. In the cyclic\nextension of one summand any nonzero vector generates on\nthe open. If all maximal derivative minors act locally\nnilpotently on this vector, their powers kill it. Their\nleading symbols then vanish on the support of the cyclic\norder filtration restricted to the open, a contradiction.\nMore generally every nonzero submodule of this extension\nhas the same full rank test. For using ordinary simplicity\nin RC2 one may also take a simple submodule of the extension.\nHere are details ensuring existence.",
+      "uses": [
+        "MixedCutRank",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedComponentTests",
+        "MixedFlagFibre",
+        "MixedOperatorFrames",
+        "ArrowStabilizerFibre",
+        "ArrowComponentRanks",
+        "OrdinarySymbolChange",
+        "JosephSymbolGrowth",
+        "PBWFilteredBasis",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The extension has a good Bernstein filtration (positions\nand derivatives of degree one) with support in the zero\nmoment equations for the triangular group and domain group.\nUse a finite stable generating span, possible also for the\nconnected symmetry of the chosen summand. These equations\nsay the covector kills the orbit tangent. There are finitely\nmany matrix orbits by the same argument as for subspaces,\nadding the dimension of the kernel. The support dimension\nis thus at most the dimension $a$ of the matrix space.\nEvery nonzero Weyl subquotient has growth degree at least\n$a$. Indeed a nonzero operator of degree at most $j$ can\nbe reduced to a nonzero constant by at most $j$ commutators\nwith coordinates and derivatives, by taking the partials\nof a highest PBW monomial. Hence its action on words of\nlength at most $j$ on a nonzero generator cannot vanish.\nThe space of operators through degree $j$ of growth degree\n$2a$ injects into maps from this window to the window of\nsize $2j$. This gives the bound. The additive coefficients\nin degree $a$ are positive multiples of $1/a!$ by the\nleading monomial argument of the polynomial chapter.\nLength is therefore finite. The sum of the translates of\nan ordinary simple submodule gives the needed equivariant\nextension, retaining both full ranks. No section supported\non the complement occurs inside the open direct image.",
+      "uses": [
+        "MixedCutRank",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedComponentTests",
+        "MixedFlagFibre",
+        "MixedOperatorFrames",
+        "ArrowStabilizerFibre",
+        "ArrowComponentRanks",
+        "OrdinarySymbolChange",
+        "JosephSymbolGrowth",
+        "PBWFilteredBasis",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

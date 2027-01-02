@@ -147,6 +147,137 @@ a bound on the lower orbit beyond the indicated minors.
 For the projection itself the whole source must have the
 central scalar before applying the rank test.
 
+For [I88–90](lifts/good-records.md) and (PT3)–(PT5)
+first implement the cuts at a **fixed** ordered signature.
+Keep both tests as existentials on a set of terms.
+When starting from a painting, use the
+[alternating inverse](../../CombUnipotent/MYD/CMDescentTotal.lean),
+[selection on descent](../../CombUnipotent/MYD/Primitive.lean)
+and [two-step image](../../CombUnipotent/MYD/BDImage.lean)
+for (PT1)–(PT2). At the output
+[labelClass_recovery and labelClass_descended](../../CombUnipotent/Homogeneous/LabelRecovery.lean)
+operate on equality of the indicated geometric classes,
+with the realization, orbit input and branch conditions
+in their statements. They do not extract an isomorphism
+of the two preceding pairs. For that step specialize
+the reverse polynomial graph after the signature and
+characters have been identified.
+
+In starred type use the [I91–92](lifts/good-records.md)
+dimension loss with even power deficits. Apply
+[coordinate extension](../../CombUnipotent/AC/CoordinateExtension.lean)
+only after constructing the two independent denominators
+on this orbit. Require the scalar calculation on the
+direct sum for every new filtration. The pointwise
+identity of differential actions alone would leave both
+the grading and the diagonal lift open.
+
+For [I93–102](lifts/ordinary-descent.md) use
+[PacketDescent.Pair, Same, Member and ListBound](../../CombUnipotent/AC/PacketObjects.lean).
+The condition on the annihilator is inclusion of the
+specified ideal. Use I94a before passing to the
+equivariant simple. The [homogeneous operator lift](../../CombUnipotent/AC/FilteredOperators.lean)
+models the use of actual operators before taking symbols.
+Keep the two degrees on coefficients explicit. In I97
+compare the full stabilizer classes using the Rees
+interval calculation before reading [a geometric rank](../../CombUnipotent/AC/GeometricRanks.lean).
+The rank alone is insensitive to the reflection.
+
+With labels as indices, transport the injection via
+(PT1)–(PT2) to the conclusion of
+[list_bound_of_label_injections](../../CombUnipotent/AC/PacketFiniteInjection.lean).
+Then [good_packet_exhaustion](../../CombUnipotent/AC/PacketExhaustion.lean)
+takes that bound, the membership from I87 and separation
+from (PT5). With records alone the same finite argument
+adjoins one missing simple to a separated list. The
+recursion must also output the upper estimates in I102
+for the counting injection. An existence theorem for a
+label of each simple would discard these data.
+
+### Orthogonal step in the existing packet library
+
+Use [I103–109](lifts/orthogonal-return.md) with the actual
+arguments of [orthogonal_packet_inequality](../../CombUnipotent/AC/PacketListBound.lean).
+Here the type $T$ of the Lean theorem can be the finite set of
+shorter **counting records**, including their ordered signatures.
+The symbol $T$ in the proof of I104 denotes the actual smaller
+pair. First assign its counting record by I102.
+
+| Arguments | Required values and proofs |
+|---|---|
+| $p,q,m,j,r,u,v$ | Use the ordered signature, half the smaller size, $j=(x-y)/2$, the Boolean for $\beta$ and the two precursor counts of I108. Use [column_total_weight](../../CombUnipotent/AC/PacketColumnTotal.lean) with $x,y$ the leading dual rows. |
+| $f,x,y$ | Take the counting record of the smaller pair and the two bits of GW3. Equal records recover isomorphic smaller pairs by I102. Apply GD1 for the same two bits, as in [index_separation_of_gd](../../CombUnipotent/AC/PacketFromGD.lean). |
+| $s_1,s_2,d_1,d_2$ | Take the two values at the chosen joint point and the two maxima $s_i^*$ on the coordinate support. Keep these pairs distinct through I106. |
+| $h_x,h_y$ | Use GW1, I104–105, I106 at equality, and the zero bit in GW3 in that order. Use [determinant_bit_bound](../../CombUnipotent/AC/PacketBitValue.lean) and [balanced_axis_bit](../../CombUnipotent/AC/PacketBalancedOne.lean) with the corrected second-axis bound $u-\beta$. |
+| $g,h_c$ | In the painting version forget the outer choice via (PT1)–(PT2). The fibre of complete records over the shorter one has size $\mathrm{choices}(a)\mathrm{choices}(b-\beta)$ by I88. For $a,b\ge0$ this is exactly the number of tails with a bit by [orthogonal_tail_capacity](../../CombUnipotent/AC/PacketCapacity.lean). A finite bijection into this fibre suffices, also when $b<\beta$. |
+
+For [orthogonal_packet_exhaustion](../../CombUnipotent/AC/PacketOrthogonalExhaustion.lean)
+supply the constructed family and membership and separation
+as above. Alternatively use the table in I108 directly with
+the finite-list argument. Only the translation to the existing
+painting index needs the record-to-label equivalence.
+The packet inequalities in Lean still take the geometric
+descent and the rank controls as hypotheses.
+
+### The one-pair injection
+
+For [I110–117](lifts/mixed-operators.md) start with the
+quotient word filtration on the global image. The symbol
+on a chart uses the local order filtration. Identify them
+at a top prime by I111. In I112 evaluation at the finite
+right generators is the same map as in the chapter 37
+row of [the declaration table](jams21-calls.tsv).
+One can use support inclusion here. The [Noetherian
+symbol result](../../CombUnipotent/Theory/MixedBoundFilteredSymbol.lean)
+applies after constructing the filtration and its symbol
+action. Compare the induced lattice with the quotient word
+lattice before taking the support of the image.
+
+For I117 supply the actual section, parabolic covariance,
+flag determinant and Haar data to [the integral
+comparison](../../CombUnipotent/Theory/InducedUnitaryPicture.lean)
+as in the chapter 38 rows. For a pair proof restrict its
+invariant norm to the explicitly injected compact-finite
+vectors. Prove invariance for the real Lie algebra by
+differentiation on those smooth vectors. This use requires
+neither surjectivity of evaluation nor simplicity of the
+induced representation. The flag lift, fibre comparison
+and realization of the induction data are written inputs
+still to be constructed in Lean.
+
+### The finite-list target for mixed parity
+
+The right interface for [I118–131](lifts/mixed-plane.md)
+is [ListBound](../../CombUnipotent/AC/PacketObjects.lean)
+at $bh$. Its inputs are exactly an arbitrary family on
+$\mathrm{Fin}\,m$ of members with the implication from
+pair isomorphism to equality of indices. To construct
+the required injection first apply [the two relative
+tests](lifts/mixed-cuts.md), then store the good label
+and the codes from I130. The target is a product of
+the residual index with one $\mathrm{Fin}(n_a+1)$ per
+height in the ordinary rows, just the residual index
+in the starred rows. Use the finite injection argument
+of [list_bound_of_label_injections](../../CombUnipotent/AC/PacketFiniteInjection.lean)
+with that product replacing its particular label type.
+No equivalence of parameter sets is needed.
+
+For the growth part in I120 use the independent
+coordinates of [projection_count](../../CombUnipotent/Theory/MixedBoundProjectedCount.lean)
+on the word quotient. Retain the extra commuting
+right module in I127 until after applying I39. The
+Rees comparison in I126 reduces the reverse inclusion
+to a bounded kernel of powers of the central parameter
+on a single finite module.
+
+The columns of I132 are positive finite sums. The
+[finite exhaustion lemma](../../CombUnipotent/AC/MixedIndexFiniteExhaustion.lean)
+expects a family already consisting of separated
+simple members. For I133 first use a matrix on the
+classes of the constituents. Adjoining one missing
+class contradicts the same finite-list bound.
+The geometric and operator arguments remain written.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

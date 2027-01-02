@@ -1,0 +1,96 @@
+{
+  "id": "MixedSectionBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-operators.md §I113",
+  "statement": "Compatible good filtered operator modules with finite levels over functions have finite global sections over D and a good section filtration. Its symbol embeds into sections of the graded module, hence at a top prime into the symbol on the unique flag. Stable levels carry the algebraic action.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedOperatorTop",
+    "MixedOperatorFrames",
+    "ACPS1",
+    "ACPS2",
+    "ACPS3",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 627,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/ac/insertion.md",
+      "lean/blueprint/papers/ac/levi.md",
+      "lean/blueprint/papers/ac/parabolic-core.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual full operator image, recovery and one-pair embedding for A-2.1 in lean/blueprint/papers/lifts/mixed-operators.md §I113.",
+  "proof": [
+    {
+      "text": "On the I111 incidence let $\\mathcal F$ be a\nfiltered module for $\\mathcal A$ with compatible\nbounded below good filtrations and levels finite\nover chart functions. Filter sections by sections\nof the levels. The filtration is exhaustive by a\nfinite chart cover. There is an injection\n$$\n \\operatorname{gr}\\Gamma(X,\\mathcal F)\n       \\hookrightarrow\\Gamma(X,\\operatorname{gr}\\mathcal F).\n$$\nIndeed vanishing in order $j$ means membership\nin level $j-1$ on every chart. All restrictions\ncommute with the global letters so this respects\n$R=\\operatorname{gr}D$.\n\nHere are the finiteness details of FL4\nneeded for this inclusion. Embed the flag using\nthe product of its exterior minors and then the\nSegre coordinates. Each Grassmann chart is the\ngraph of the remaining minors of a matrix with\none identity minor. Incidence of subspaces,\nisotropy and (in product coordinates) tensor rank\none are closed equations there. Thus we may use\nstandard projective charts over $R$. The graded\nmodule on the right is carried by the closed\nincidence by I111. On each chart its ring is\ngenerated over the chart functions by the matrix\ncoordinates, by strict generation in FL1. Consequently\nwe have a compatible family of finite modules on\nambient charts, extended by zero away from the\nincidence. It is enough to have such modules on\nfinite principal refinements by PS1.",
+      "uses": [
+        "MixedOperatorTop",
+        "MixedOperatorFrames",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each homogeneous generator on chart $i$ multiply\nits restrictions by $(X_i/X_j)^n$ on the overlaps\nwith $j$. For large $n$ they lift over each chart\n$j$ by clearing denominators. Increase $n$ together\non these finitely many charts to kill any differences\non double overlaps after the twist, since they\nvanish where $X_i$ is invertible. This gives a map\nfrom an ambient free shift, with the required value\non $i$. The maps for the generators give a surjection.\nRepeat on the finite local kernels. Each resulting\nsequence stays exact on every intersection by\nlocalization. The Laurent calculation and finite\ndescent in alternating degree in PS2–3\nnow show finiteness over $R$ of the right side.\nThe grading by order is independent of the twists.\nNoetherianity gives the same finiteness on the left,\nhence a good filtration with finite dimensional levels\nand a finite module over $D$ by lifting generators.\n\nFor an algebraic group action preserving the levels,\ntaking compatible sections after product with that\naffine group tensors the kernel diagram with its\ncoordinate ring, by exactness over the field. The\naction therefore makes each global level rational.\nLocalization on $R$ also commutes with the finite\ngraded kernel diagram. At a prime on the top the\nright side localizes to the local module on the\nunique flag, by the isomorphism in I111. Hence\nthe left side is a submodule there. Both relative\nrank tests need just this direction. For a\ndifferent use on a module with no sections\nsee the Rees argument in I126.",
+      "uses": [
+        "MixedOperatorTop",
+        "MixedOperatorFrames",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

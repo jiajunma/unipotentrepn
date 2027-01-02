@@ -1,0 +1,80 @@
+{
+  "id": "OrdinarySymbolChange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/coupled.md §OQ4",
+  "statement": "Finite good Rees lattices for the same module over the stated common left Noetherian Rees algebra give the same radical support and generic lengths. Equivariant lattices give equal layer classes on a common open orbit.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ACB2",
+    "ACB4",
+    "ACB6",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 457,
+    "scope": "For one nonempty ordinary good deletion use the coupled left quotient and filtrations of I94–94a. Write M for M₀ there. Keep both full groups and all compact covering actions. Only the strict surjection to the stable quotient is required. OQ4 also applies to the indicated Noetherian order and weighted filtrations.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The coupled equivariant simple in the direct proof of the packet bound in lean/blueprint/papers/ac/coupled.md §OQ4.",
+  "proof": [
+    {
+      "text": "For reference, on the commutative symbol algebra of $\\mathcal A$ the support and the lengths at its minimal primes are independent of a good filtration. This holds before choosing any invariant action. Given two finite Rees modules inside $N[t,t^{-1}]$, bound their shifts in both directions by using finite homogeneous generators. After shifting one obtains an inclusion with quotient $C$ killed by a power of $t$. Reduction modulo $t$ introduces the kernel $(0:_C t)$ and the cokernel $C/tC$. These have the same class after forgetting degrees by filtering by powers of $t$ and applying additivity to multiplication by $t$ as in S2. More explicitly filter all modules killed by a power of $t$ by layers killed by $t$ and use intersection refinement. This sum is additive on every exact sequence. Apply it to the kernel, image and cokernel of multiplication by $t$ on $C$. For support, if a homogeneous polynomial kills the first symbols, a lift of it drops order by one in the first filtration. A sufficiently high power drops order in the second by the bounded shifts. This gives equality of radical ideals. Localizing the class identity at each minimal prime gives the desired lengths. The equivariant version also compares the stabilizer classes on a common open orbit when both filtrations are invariant. This argument allows weighted degrees and degree-zero coordinates provided the Rees modules are finite over a common left Noetherian Rees algebra. The argument for the local polynomial and differential charts will use this last version.",
+      "uses": [
+        "ACB2",
+        "ACB4",
+        "ACB6",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For #457 the proposed targets in `BMSZ.AC.DualDescent` are `one_step_reduction`, `simple_coupled` and `top_quotient_fibre`. The result is an injection into equivariant simple modules with the test (OQ5). To get a smaller pair module one still has to perform the orbit and differential calculations of #458, #461 and #462.",
+      "uses": [
+        "ACB2",
+        "ACB4",
+        "ACB6",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

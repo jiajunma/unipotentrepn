@@ -1,0 +1,119 @@
+{
+  "id": "OrthogonalAxisRank",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/orthogonal-return.md §I106",
+  "statement": "If the i-th moment block has rank at most sᵢ throughout the smaller symbol and pᵢ−2m+sᵢ=0, then sᵢ*=sᵢ. No hypothesis on equality of the other ranks is needed.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalSmallerPoint",
+    "OrthogonalGramTransport",
+    "OrthogonalTransversePoint",
+    "OrthogonalTransverseRecovery",
+    "OrthogonalOppositeExchange",
+    "OrthogonalGramExtension",
+    "OrthogonalGramTwists",
+    "ArrowPositionSupport",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 474,
+    "scope": "Full ordinary good packets. Use an arbitrary simple with a contributing signed top at an orthogonal step, with the adjacent compact signs fixed by the domains of the two moment blocks. In I106 require the displayed whole-symbol bound only on the indicated axis. I108 is a step from the shorter alternating count with its two bounds. I109 proves both assertions by strict induction.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/blueprint/papers/ac/missing-sign.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketListBound.lean",
+      "lean/CombUnipotent/AC/PacketOrthogonalExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketCapacity.lean",
+      "lean/CombUnipotent/AC/PacketColumnTotal.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two Gram ranks, saturated axes and the simultaneous good packet induction in lean/blueprint/papers/lifts/orthogonal-return.md §I106.",
+  "proof": [
+    {
+      "text": "Fix one block. Let $0\\le s\\le m$. Suppose the\ncorresponding commuting symmetric Lie coordinates\n$\\xi$ have rank at most $s$ on the entire symbol\nof the smaller pair. On any finitely many actual\ncoefficient vectors $w_j$ their polynomial module\nis supported in rank at most $s$. This is the\nweight argument of GZ2\nwith just this one bound. In detail the compact\ncentral weights in level $a$ satisfy $|c|\\le C+2a$,\nallowing half weights on the cover. A minor of\nsize $s+1$ has weight of absolute value $2(s+1)$.\nA power of it kills the symbol and hence loses\none degree relative to its word length on actual\nvectors. Iteration on a weight vector would\neventually exceed the weight bound. Thus each\nminor kills each listed vector to some power.\nThe same bounds hold on their polynomial module\nbecause the entries commute.\n\nUse the formal Gram calculation.\nFor any finite module $F$ over the symmetric\ncoordinate ring supported in that rank locus,\n$w\\in F$, polynomial $P$ and sufficiently large\ninteger $b$, a power of the ideal of $(s+1)$-minors\nof $D$ kills\n$$\n           P(U,V)d^{\\,b-s/2}\n                   \\exp(\\operatorname{tr}(\\xi J))w .\n$$\nIndeed GH3 embeds $F$ in finitely many local\nquotients of a common nilpotence order $e$.\nAfter faithful scalar extension the residue\nmatrix has $s$ Gram rows. By GH4 take $b\\ge e-1$\nto clear the denominators of the nilpotent\ndifference. The remaining exponential with\n$d^{-s/2}$ is the heat expression of GH2.\nThus one may use the common ideal power\n$1+\\deg_U P+mb$. This is a coefficientwise\nargument. It does not require that the entries\nact semisimply or that the rank ideal itself\nkill $F$.",
+      "uses": [
+        "OrthogonalSmallerPoint",
+        "OrthogonalGramTransport",
+        "OrthogonalTransversePoint",
+        "OrthogonalTransverseRecovery",
+        "OrthogonalOppositeExchange",
+        "OrthogonalGramExtension",
+        "OrthogonalGramTwists",
+        "ArrowPositionSupport",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now impose $s_i=s$ and $w_i=0$, so\n$p_i=2m-s$. In (GC11) the logarithmic coefficient\non this side is $m+1-p_i/2=1+s/2$.\nFor the first block (GC7) gives\n$r^{-1}\\partial_U r$ in the lower symmetric\nalgebra with matrix $\\partial_U J$, and the\nfirst frame determinant is $d^{-1}$ while the\nsecond is one. Thus on formal power series in\n$U$, with $V$ held fixed, the operator\n$$\n       d^{-1-s/2}\\exp(\\operatorname{tr}(\\xi J))\n$$\nintertwines the transported derivative with\nordinary differentiation. This follows from\nthe product rule and commutativity and the\noperator is invertible at zero. For the second\nblock use $(-V,-U)$ after the symplectic\nbasis change of GC1, with the negative upper\nletters. The two triangular eliminations of\nthe block matrix with identity diagonal give\n$\\det(1-VU)=\\det(1-UV)$ and negation preserves\nthe rank ideal. This is GZ3.",
+      "uses": [
+        "OrthogonalSmallerPoint",
+        "OrthogonalGramTransport",
+        "OrthogonalTransversePoint",
+        "OrthogonalTransverseRecovery",
+        "OrthogonalOppositeExchange",
+        "OrthogonalGramExtension",
+        "OrthogonalGramTwists",
+        "ArrowPositionSupport",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take a nonzero vector of the global exchanged\nsimple. Its restriction to $d\\ne0$ is nonzero\nby GC2. In (GC9) write it as\n$d^{-j}\\sum P_a(U,V)w_a$. Multiply the original\nvector by $d^{j+1+b}$. Under the intertwiner we\nhave exactly the displayed heat expressions.\nThe annihilation by an ideal power therefore\nholds on the actual chart and on the global\nsimple. Indeed expansion is injective after\nclearing $d$, and restriction to this nonzero\nopen is injective by simplicity. Undo (GC2).\nThe nonzero vector is killed by a power of\nthe corresponding Gram minor ideal. Its\nordinary differential module is simple, so\nall vectors are locally killed by powers of\nthat ideal by commuting through derivatives.\nBy (GW3) and (GW8) this bounds the coordinate\nrank on $\\Omega$ by $s$. The fixed minor there\ngives the reverse inequality. Thus\n$$\n                        s_i^*=s_i .\n$$\nThis proof of the needed case of GZ4 uses only\nthe one indicated symbol bound. For $s=m$ the\nconclusion holds already by column size.",
+      "uses": [
+        "OrthogonalSmallerPoint",
+        "OrthogonalGramTransport",
+        "OrthogonalTransversePoint",
+        "OrthogonalTransverseRecovery",
+        "OrthogonalOppositeExchange",
+        "OrthogonalGramExtension",
+        "OrthogonalGramTwists",
+        "ArrowPositionSupport",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -40,6 +40,49 @@ has zero top rank. Keep the smaller polynomial quotient of
 (RB16) separate from this positivity argument. Detect the
 first class before invoking the graph theorem.
 
+Use [I88–92](lifts/good-records.md) for the parameters.
+In ordinary type the two [positive cuts and recovery](../src/chapters/written_tailtests.tex)
+give distinct simple pairs by the reverse correspondence.
+In starred type every competitor meets a signed top and
+the common scalar stabilizer action on the two fibres,
+with the boundary bound, gives an isomorphism there by
+lifting the diagonal. This proves starred good exhaustion
+without a count.
+
+For the alternating upper bound [I93–102](lifts/ordinary-descent.md)
+use the [coupled quotient](ac/coupled.md) of the actual
+competitor. In the tied case compare the two [frame charts](ac/rectangular.md)
+before applying [the polynomial rank exclusion](ac/rotation.md).
+The shorter orthogonal exhaustion in I102 is a premise of
+the step. Keep the rank data for the return to that type.
+
+[The return I103–109](lifts/orthogonal-return.md) supplies
+that shorter result by simultaneous induction. First
+compare the simple radial extensions across the Gram
+opens. Use the two actual ranks of the smaller pair to
+bound the moment blocks on its whole support. Only on
+a saturated axis apply the [formal Gram calculation](ac/gram-heat.md).
+Then the bit table I108 needs a single record per member.
+This completes the direct upper bound at good parity.
+
+For a nonempty half bad list [I110–115](lifts/mixed-operators.md)
+retain the actual operator kernel and just the injection on
+graded sections of [the lift](ac/flag-lift.md). The [dense
+flag](ac/flag-orbits.md) gives two tables and a single good
+simple. For one jump I116–117 pull the induction norm back
+along an injection. Several jumps require an additional
+argument since the common plane can have paired slots.
+
+For several jumps use [I118–125](lifts/mixed-cuts.md) to
+test the prefix and the merged flag separately. The
+[graph argument](../src/chapters/written_planes.tex) uses
+[I126–128](lifts/mixed-plane.md) on the extension for a
+fixed plane. I129–131 then give the bound on finite lists
+by decoding the even entries before comparing bits.
+I132 gives positive columns and finite length at the
+actual ideal. I133 needs independence for more than
+one column.
+
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).
 Use [the Schur calculation](ac/symmetric-derivative.md)

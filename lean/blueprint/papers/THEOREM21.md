@@ -8,7 +8,7 @@
 
 [Start the Lean comparison](THEOREM21_LEAN.md) with the residual quantifiers of the existing reductions. The [declaration table](jams21-calls.tsv) selects the particular names used at each direct local reference. The comparison records which neighboring proofs still depend on additional assumptions.
 
-**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). In the ordinary mixed rows the [occurrence step](../../../sheaf/dag/nodes/UnitaryPositiveSpan.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
+**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). With one bad pair [restriction to the open orbit](../../../sheaf/dag/nodes/UnitarySingleBadPair.json) suffices. For two or more bad pairs in the ordinary rows the [occurrence step](../../../sheaf/dag/nodes/UnitaryPositiveSpan.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
 
 ## A direct route through the written DAG
 
@@ -24,7 +24,11 @@ the precise objects shared between the three family arguments.
    for constructed simple pairs. At [J2](counting/linear.md)
    the actual source action, central scalar and symbol suffice.
    Prove positivity by the family constructions below.
-   For the non-type-A mixed step use [I25–29](lifts/paired-tests.md)
+   For one bad pair use [I110–117](lifts/mixed-operators.md)
+   directly. For several bad pairs [I118–125](lifts/mixed-cuts.md)
+   and [I126–133](lifts/mixed-plane.md) suffice through the
+   finite-list bound, actual columns and the case of at most
+   one column. For the remaining cases use [I25–29](lifts/paired-tests.md)
    in U3. A test on one separated box suffices. In split $D$ with
    zero remainder fix the orientation before summing the flags.
    In $M$ use [J140–142](parabolic/mp-phase.md) and
@@ -151,13 +155,109 @@ uses this equality as follows.
    This gives the required inequality of [chapter 39](../src/chapters/written_rallisbound.tex).
 3. Compare the two sums at each signed orbit. Use A-10.4 to
    detect the first defect, and then the finite survival test
-   of A-4.10. Apply the polynomial graph theorem **after**
+   of [I90](lifts/good-records.md) or (PT3)–(PT4).
+   Apply the polynomial graph theorem **after**
    nonvanishing. On the original polynomial quotient use its
    central scalar and I40–41 to kill the projection kernel.
    Retain the positive radical quotient for the next step.
 
-This constructs the labelled pairs. The upper bound on the
-number of classes at a fixed signature is a separate input.
+Use [the records](lifts/good-records.md) to separate construction
+and exhaustion. For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
+the positive first cut at a tie recovers the two ordered
+signature coordinates in (PT5). The two positive tests
+need not hold on a common term. Cancel the twists before
+applying the reverse polynomial correspondence.
+
+For the reverse inequality use the
+[coupled simple](../../../sheaf/dag/nodes/OrdinaryCoupledSimple.json)
+of [I93–102](lifts/ordinary-descent.md). The scalar
+comparison at zero follows already from the reduced
+PBW quotient. At a strict alternating step the two
+maximal ranks are both visible. At a first tie retain
+the full reflection in [I97](../../../sheaf/dag/nodes/OrdinaryUnusedReflection.json).
+When the two maxima are complementary the opposite chart
+gives the same smaller pair and [the formal rotation](ac/rotation.md)
+excludes two different determinant exponents. Thus
+[the alternating step](../../../sheaf/dag/nodes/UnitaryAlternatingStep.json)
+needs just shorter orthogonal exhaustion.
+
+For the [orthogonal step](lifts/orthogonal-return.md)
+recover a single smaller simple and two determinant bits
+across the frame opens. The symbol rank at a contributing
+point can be lower than the largest coordinate rank.
+Apply the [axis test](../../../sheaf/dag/nodes/OrthogonalAxisRank.json)
+only when the whole smaller symbol satisfies the required
+one-block bound. I105 gives this at equality even when
+the smaller list starts with a tie. The [bit assignment](../../../sheaf/dag/nodes/UnitaryOrthogonalStep.json)
+then injects a separated list into the records.
+
+[I109](../../../sheaf/dag/nodes/UnitaryOrdinaryCoverage.json)
+proves both directions by induction on positive rows,
+retaining the two position bounds on returning to the
+orthogonal type. No packet-size formula from Counting
+or A-3.6 enters this good-parity proof.
+
+For $C^*,D^*$ in good parity there is
+[a direct proof of coverage](../../../sheaf/dag/nodes/UnitaryStarredCoverage.json).
+Use the doubled comparison on the prescribed diagram.
+A competitor over the same top has the same scalar
+differential on every filtration by I42. The stabilizer is
+connected, the possible gradings differ by an integer shift
+and I91 bounds the boundary in the compact slice. Thus
+I45–47 apply to the diagonal, including at the point orbit.
+The conclusion concerns the full pair. It does not
+require an upper bound by paintings.
+
+### The first mixed case
+
+Use [the global operator image](../../../sheaf/dag/nodes/MixedWordImage.json)
+at the invariant central evaluation. A boundary kernel would
+embed its left annihilator quotient in a finite sum of
+modules supported off the top, contradicting maximality.
+For [the simple lift](../../../sheaf/dag/nodes/MixedSimpleLift.json)
+compare the lengths on the unique top flags. A quotient
+is generated by the images of the original simple and
+its sections already recover that simple. By [the last
+plane](../../../sheaf/dag/nodes/MixedTableRecovery.json)
+each competitor determines a good residual simple.
+This also handles zero residual rank and impossible signatures.
+
+With one jump the primitive-line and torus tests leave only
+the nondegenerate open orbit. [I116–117](lifts/mixed-operators.md)
+construct the real plane and evaluate the generating
+sections in compact frames. The resulting injection is into
+the actual normalized induction with the common cover sign.
+Pull back its invariant inner product. Proving that the
+whole induction is simple would be a further assertion.
+
+### Several jumps on the full group
+
+For the [two cuts](lifts/mixed-cuts.md) always take
+the normal kernel before evaluating on the base orbit.
+The original generators yield nonzero sections on the
+**whole** relative flag. At a merged cut the two rank
+bounds control the common-plane slots. At a prefix use
+the [triangular dimension bound](ac/triangular-detection.md)
+to force the top, including with mixed rows still left.
+
+For the largest remaining plane [I126–129](lifts/mixed-plane.md)
+use the last nonzero ideal power on the primitive
+invariants and the Rees comparison of sections at the
+unique flag. In [the graph argument](../src/chapters/written_planes.tex)
+the variable second plane carries no derivatives.
+This excludes crossings of the form slots. I130
+encodes a run of length $m'$ by a single integer in
+$[0,m']$. Recover all the even entries before propagating
+any bits, since the comparison of bits fixes the table.
+
+The [upper bound](../../../sheaf/dag/nodes/UnitaryMixedBound.json)
+applies to any finite list. It implies finite length of
+[the positive columns](../../../sheaf/dag/nodes/UnitaryMixedColumns.json)
+by a finite set of compact projections. The [coverage
+criterion](../../../sheaf/dag/nodes/UnitaryMixedCriterion.json)
+does not identify a column label with the code of the
+simple which it contains. It needs linear independence
+of the multiplicity columns, automatic for $bh\le1$.
 
 ## The given representation and the pair
 

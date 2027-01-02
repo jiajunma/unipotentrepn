@@ -1,0 +1,149 @@
+{
+  "id": "MixedFrameBounds",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_planes.tex (P4–P5)",
+  "statement": "In the order of (P3), with a₀,a′₀ the preceding second and first counts, the second count b₀ satisfies a₀+b₀≤a′₀ outside and on a nondegenerate alternating block, with at most one extra on a nondegenerate symmetric block. The extra one fixes the relative change of its two bits.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedFrameTests",
+    "MixedCutSymmetry",
+    "MixedCutSeparation",
+    "MixedResidualFibre",
+    "MixedRelativeSections",
+    "ArrowCutLower",
+    "ArrowColumnReduction",
+    "ArrowDependentColumns",
+    "ArrowCutBounds",
+    "ArrowRectangularRanks",
+    "ArrowComponentRanks",
+    "ArrowGramRanks",
+    "ArrowMinorPower",
+    "ArrowNormalKernel"
+  ],
+  "bmsz": {
+    "issue": 629,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The moving-plane argument and the two rank tests in the existing proof of A-2.1 (P4–P5).",
+  "proof": [
+    {
+      "text": "In the dual frame the upper triangular order is the reverse\nof (P3). The position counts in a block are those of the\nsecond slot, because the split annihilator is dual to the\nquotient. Put $a_0$ equal to the number of its columns\nin blocks *before* the chosen one in (P3), and $a'_0$\nequal to the corresponding size in the first slot.\nFor an outside general linear block of second count $b_0$\nwe need\n$$\n                       a_0+b_0\\le a'_0 .                    \\tag{P4}\n$$\nFor the central isometry block we will only need the case\nwhen the indicated image is nondegenerate, of dimension\n$b_0$. Then\n$$\n                  a_0+b_0\\le a'_0+\\delta,\\qquad\n \\delta=0\\ \\text{in alternating type},\\quad\n \\delta=1\\ \\text{in symmetric type}.                         \\tag{P5}\n$$\nEquality with the extra one requires both nondegenerate\nparts to be nonzero and prescribes the sum of their two\ndeterminant bits modulo two.",
+      "uses": [
+        "MixedFrameTests",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedResidualFibre",
+        "MixedRelativeSections",
+        "ArrowCutLower",
+        "ArrowColumnReduction",
+        "ArrowDependentColumns",
+        "ArrowCutBounds",
+        "ArrowRectangularRanks",
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowMinorPower",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We spell out the use of RC2--RC5 with the extra block in\n(P3). In dual order let $F$ consist of the blocks after\nthe tested block and $P$ of the rest. The ranks of\n$\\operatorname{pr}_F X_1$ and $Y_1|_P$ are $a_0$ and $d$.\nThe commuting tests in RC2 give $r-d\\le a'_0$. Indeed\nafter exchanging the $P$ variables the shear fields become\nthe product of these two matrices, zero on support by\nlocal nilpotence. The two rank opens meet on an ordinary\nsimple support. Freeze the second matrix by its orbit\ntransport and take the normal kernel in the columns killed\nby the product. On the remaining $r-d$ columns the two\nranks are $a_0$ and $r-d$ by the full reverse test modulo\nthe frozen image. MR1 gives their sum at most\n$\\dim F=a_0+a'_0$. The only strong general linear action\nrequired for MR1 is on those free columns, with the\nintegral normal determinant removed. The extra graph\nblock has finite orbits on images and frames as above.\nIts stabilizers have connected linear factors (including\nthe common group on the graph), a unitriangular kernel\nand at most the already indicated covers. Frames are\nobtained by choosing bases of the two intersections, the\ngraph and their complements on minors. These are the\ntransport and finite component properties used by RC2.\nA sheet or determinant shift on the row group changes no\nshear and no free column action. One may work on an\nordinary summand in these transports. The omitted connected\nshears preserve submodules by their integrated Lie actions,\nas in RC3.",
+      "uses": [
+        "MixedFrameTests",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedResidualFibre",
+        "MixedRelativeSections",
+        "ArrowCutLower",
+        "ArrowColumnReduction",
+        "ArrowDependentColumns",
+        "ArrowCutBounds",
+        "ArrowRectangularRanks",
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowMinorPower",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To bound $d$ above, freeze the position in $F$ instead.\nRC3 removes its $a_0$ lifted columns by translations.\nIn the remaining $r-a_0$ columns, RC4 writes the dependent\ncolumns as combinations of a $b_0$-frame plus earlier rows.\nModulo the auxiliary normal derivatives its column shear\nleaves at most $r-a_0-b_0$ unrestricted derivative columns.\nThe other columns test just derivatives on the chosen frame.\nThis is the calculation before taking the derivative quotient\nin RC5. The earlier rows may have an arbitrary transported\ncoefficient vector and the free shear variables use the\nconstant vector. Hence it uses no rank assertion for the\ntwo-eigenspace graph. For an outside block the frame orbit\nhas connected stabilizer and the local vector is constant\nafter the shifts. In detail its independent frame group\nis the domain $\\mathrm{GL}_{b_0}$ with ordinary action,\nand the row stabilizer on the unused complement acts\ntrivially after normal division and removal of the outer\ncharacter. The row group cover here splits after the\nshift: a paired outside $U$ factor acts on the two\n$L$ eigenspaces in paired slots with cancelling determinants\nin the sheet, and the two slots together contribute twice\nthe outer trace when the partner is included. For a\n$C$ pair the two determinants are inverse. Equivalently\nthe lifted outside frame and its matching domain changes\nhave the ordinary character fixed by their differential,\nsince the full paired factors in FO4 are connected and\ntheir powers integral. Thus the constant vector on the\nframe is available. For an alternating nondegenerate block\nthe frame orbit is open with connected symplectic stabilizer,\ngiving the same zero derivative bound. In the symmetric\ncase RG4 on the open nondegenerate frame gives at most\none derivative column, and zero when the two bits agree\nor either part is absent. These statements use local\nvectors with the prescribed equations on the pivot, so\nclearing denominators and RG1 suffice. It follows that\n$d\\le r-a_0-b_0+\\delta$, as required.",
+      "uses": [
+        "MixedFrameTests",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedResidualFibre",
+        "MixedRelativeSections",
+        "ArrowCutLower",
+        "ArrowColumnReduction",
+        "ArrowDependentColumns",
+        "ArrowCutBounds",
+        "ArrowRectangularRanks",
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowMinorPower",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the bit assertion use the two orthogonal factors on\nthe nondegenerate image and complement in the split\nrefinement. Their lifts act on the same two slots as in\nFO4. The normal determinants for successive cuts multiply\nby the tangent exact sequence. The frame variables are\nfree, and the linearizing character of the quotient frame\nis a fixed determinant power. The common sheet on $C$\nis removed in both readings by the same total square\nroot of FO4. Thus restriction to a reflection in either\npositive slot reads its original bit plus a fixed offset\ndepending on the dimensions and the chosen frame twist,\nindependent of both bits. More explicitly, in comparing\ntwo assignments on the same table all the indicated\ndeterminants and root factors cancel, and the ratios on\nthe two reflections are precisely the changes of the\ntwo separate signs. The test of opposite frame bits\ntherefore determines the second original sign given the\nfirst. This ratio form suffices for a count and avoids\nany convention for choosing a square root on a reflection.",
+      "uses": [
+        "MixedFrameTests",
+        "MixedCutSymmetry",
+        "MixedCutSeparation",
+        "MixedResidualFibre",
+        "MixedRelativeSections",
+        "ArrowCutLower",
+        "ArrowColumnReduction",
+        "ArrowDependentColumns",
+        "ArrowCutBounds",
+        "ArrowRectangularRanks",
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowMinorPower",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

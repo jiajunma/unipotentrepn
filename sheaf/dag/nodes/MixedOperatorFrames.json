@@ -1,0 +1,110 @@
+{
+  "id": "MixedOperatorFrames",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/flag-lift.md §FL1",
+  "statement": "The local filtered algebras of differential operators with Levi coefficients glue by (FL2), and α in (FL1) is a global Lie action generating them strictly with the functions. In compact frames on the real open it gives the normalized action.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "ACPJ1",
+    "ACG2a",
+    "CompactSectionAction",
+    "ACC1",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 627,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The frame law and the strict local tensor comparison for A-2.1 in lean/blueprint/papers/ac/flag-lift.md §FL1.",
+  "proof": [
+    {
+      "text": "Use $G,P,L,N$ as in PJ1, with projective flag space $X=G/P$. The compact complexification $K$ acts through $G$, possibly with a sheet. Let $B$ be a proper quotient of $U(\\mathfrak l)$ by an $L$-stable two-sided ideal, with its quotient word filtration. Write $b$ for its map on letters, extended to $\\mathfrak p$ by zero on $\\mathfrak n$. Set\n$$\n       \\tau(A)=b(A)+\\rho_{\\mathfrak n}(A)1,\\qquad\n       \\rho_{\\mathfrak n}(A)=\\tfrac12\\operatorname{tr}_{\\mathfrak n}\n                                                (\\operatorname{ad}A).\n$$\nThis Lie map extends to parabolic words and factors through Levi words. It is $P$-equivariant for the Levi quotient action on $B$ and its commutator is the infinitesimal action there.",
+      "uses": [
+        "ACPJ1",
+        "ACG2a",
+        "CompactSectionAction",
+        "ACC1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take a local frame $e(x)\\in G$ carrying the base point to $x\\in X$, from the pivot charts of PJ1. The algebra on this chart is\n$$\n              \\mathcal A = D_X\\otimes_{\\mathbf C}B\n$$\nwith order one on derivatives and Levi letters, zero on functions. For a constant $Y\\in\\mathfrak g$ put\n$$\n \\begin{aligned}\n       v_Y(x)&=\\left.\\tfrac{d}{dt}\\right|_0\\exp(-tY)x,\\\\\n       a_Y(x)&=\\operatorname{Ad}(e(x)^{-1})Y+e(x)^{-1}de_x(v_Y),\\\\\n       \\alpha(Y)&=v_Y+\\tau(a_Y).\n \\end{aligned}\n \\tag{FL1}\n$$\nHere $v_Y$ also denotes the corresponding derivation. The exponential can throughout be read modulo $t^2$. The expression $a_Y$ lies in $\\mathfrak p$, since\n$$\n         (1-tY)e(x)= e(x+t v_Y)(1-t a_Y)\\pmod {t^2}.\n$$\nThe $v_Y$ preserve brackets as pullback derivatives. The bracket identity for $a$ is\n$$\n       a_{[Y,Z]}=v_Y a_Z-v_Z a_Y+[a_Y,a_Z].\n$$\nFor instance differentiate $e^{-1}Ze$ along $v_Y$ to get $[e^{-1}Ze,e^{-1}de(v_Y)]$, and use\n$d(e^{-1}de)(v_Y,v_Z)=-[e^{-1}de(v_Y),e^{-1}de(v_Z)]$ by the product rule. This proves (FL1) gives an action of $U=U(\\mathfrak g)$.",
+      "uses": [
+        "ACPJ1",
+        "ACG2a",
+        "CompactSectionAction",
+        "ACC1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Changing $e$ to $ep$ for a regular $P$-valued function $p$ transports the algebra by\n$$\n     f\\mapsto f,\\qquad c\\mapsto\\operatorname{Ad}(p^{-1})c\\quad(c\\in B),\n     \\qquad \\partial\\mapsto\\partial+\\tau(p^{-1}\\partial p).\n \\tag{FL2}\n$$\nIndeed the derivative of the transported coefficient is cancelled by the new commutator, and the derivative bracket holds by the same product rule. Successive changes multiply in order, and $a_Y$ changes to $\\operatorname{Ad}(p^{-1})a_Y+p^{-1}v_Y p$. Thus the algebra and its filtered map glue. Left translation of frames gives an algebraic $G$-action with the same transformation rule. The lifted infinitesimal action on the algebra is the commutator with $\\alpha(Y)$. This follows by applying (FL2) to the infinitesimal change of frame in (FL1), first on functions and coefficients, then on derivatives. No power of a determinant of half-integer exponent was used as a function on the frame group.\n\nThe functions and the global Lie letters generate $\\mathcal A$ on every chart, strictly in order. At a point, the letters $\\operatorname{Ad}(e)A$ with $A\\in\\mathfrak p$ have zero field and supply $\\tau(A)$, with the variable coefficients taken on the left. Taking $Y=-de(\\partial)e^{-1}$ in this sense gives the derivative $\\partial$ with $a_Y=0$. Products can be reordered with functions first by differentiating coefficients. This proves the assertion also as a **left function span** of global words at each finite level.",
+      "uses": [
+        "ACPJ1",
+        "ACG2a",
+        "CompactSectionAction",
+        "ACC1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On any open $K$-orbit corresponding to a real flag, (FL1) in a compact frame gives exactly the compact action of C3–C4. Indeed the compensator is $1-t a_Y$, its inverse acts by $1+t\\tau(a_Y)$ in the covariance, and one differentiates the compact variable by $v_Y$. The stabilizer is the compact Levi. The half modulus vanishes infinitesimally on it. Thus an algebraic module for that stabilizer with coefficient algebra $B$ and differential $b$ gives the normalized compact-finite sections on the orbit by transport. This also checks the sign in the presence of a nonzero inducing differential.",
+      "uses": [
+        "ACPJ1",
+        "ACG2a",
+        "CompactSectionAction",
+        "ACC1",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

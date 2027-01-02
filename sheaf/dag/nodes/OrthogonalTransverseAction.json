@@ -1,0 +1,97 @@
+{
+  "id": "OrthogonalTransverseAction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/transverse.md §GC3",
+  "statement": "The finite generators determine an algebraic action on the transverse fibre. After det_R^((p−q)/2) it is a pair for the given B′ with the required full compact action, genuine at odd p+q even in size zero.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalTransversePoint",
+    "OrthogonalOppositeExchange",
+    "OrthogonalGramExtension",
+    "OrdinaryRelativeFrame",
+    "ArrowPositionSupport",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 462,
+    "scope": "For the smaller symplectic space at I103 use the fixed opposite positions, frame action and simple radial module of GW1–6. The two Gram matrices are exchanged with the symmetric derivatives specified there. On the transverse position chart use the connected diagonal stabilizer before applying the determinant root on the indicated cover.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two exchanges and the actual smaller pair on the transverse chart in lean/blueprint/papers/ac/transverse.md §GC3.",
+  "proof": [
+    {
+      "text": "Let $\\mathcal O=\\mathbf C[U,V,d^{-1}]$ and $P=B'\\otimes W^*\\otimes L$. Define the $\\mathcal O$-linear map\n$$\n       \\mathcal O\\otimes P\\longrightarrow\\mathcal F_d,\\qquad\n       b\\otimes e\\otimes l\\longmapsto b(e\\otimes1)\\mathcal L(l).\n \\tag{GC6}\n$$\nThe image is stable under $\\phi(Y)$ and, by (GC4), under $v_Y$. All derivatives are linear combinations of the $v_Y$ with regular coefficients. Indeed set\n$$\n  n_+(A)=\\begin{pmatrix}1&A\\\\0&1\\end{pmatrix},\n  \\qquad n_-(B)=\\begin{pmatrix}1&0\\\\B&1\\end{pmatrix},\n  \\qquad J=U(1-VU)^{-1},\\qquad\n  r(y)=n_+(V)n_-(J) .\n \\tag{GC7}\n$$\nThese matrices are symplectic, since $J$ is symmetric. Directly $r(y)o=y$, $C_1(r(y),o)=(1-VU)^{-1}$ and $C_2(r(y),o)=1$. For a derivative $\\partial$ put $Y=(\\partial r)r^{-1}$, a regular linear combination of constant symplectic letters. Differentiating $r(y)o=y$ gives $v_Y=-\\partial$ with coefficients placed on the left. Thus (GC6) is onto by simplicity and its nonzero image.",
+      "uses": [
+        "OrthogonalTransversePoint",
+        "OrthogonalOppositeExchange",
+        "OrthogonalGramExtension",
+        "OrdinaryRelativeFrame",
+        "ArrowPositionSupport",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The kernel $K_0$ of (GC6) is stable under\n$$\n           v_Y+\\operatorname{ad}\\phi(Y)\n                        +d\\rho^*(\\theta_1,\\theta_2)+d_L(Y).\n \\tag{GC8}\n$$\nIndeed this operator on the source intertwines $v_Y+\\lambda_Y+\\phi(Y)$ on the target. The contragredient sign appears by passing the frame term of (GC4) to the other side and evaluating by $e$. Write\n$$\n  H(r,y_0)=\\operatorname{Ad}(r)\\otimes\n           \\rho^*(C_1(r,y_0),C_2(r,y_0))\\otimes L(r)\n$$\non $P$, using $L(r)$ for the given action on $L$. Only $H_y=H(r(y),o)$ and its inverse are needed as regular matrices over the whole chart. On the possibly infinite $B'$ factor they are defined on each finite PBW level. For $Y=(\\partial r)r^{-1}$ the cocycle identity above gives\n$$\n             (\\partial H_y)H_y^{-1}=\n             \\operatorname{ad}\\phi(Y)+d\\rho^*(\\theta_1,\\theta_2)+d_L(Y).\n$$\nThis is also immediate by differentiating the graph frames. Therefore $H_y^{-1} K_0$ is stable under **ordinary** partial differentiation. By polynomial coefficient extraction in DL1,\n$$\n                   H_y^{-1} K_0=\\mathcal O\\otimes P_0\n$$\nfor a subspace $P_0$ of $P$. It is a $B'$-submodule because $H_y$ changes the left $B'$ action by the invertible conjugation by $r(y)$. In particular\n$$\n              \\mathcal F_d\\simeq\\mathcal O\\otimes T_0,\n                          \\qquad T_0=P/P_0 .\n \\tag{GC9}\n$$",
+      "uses": [
+        "OrthogonalTransversePoint",
+        "OrthogonalOppositeExchange",
+        "OrthogonalGramExtension",
+        "OrdinaryRelativeFrame",
+        "ArrowPositionSupport",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At $o$ the stabilizer is the connected group $H=\\mathrm{GL}(R)$, embedded by $\\operatorname{diag}(a,a^{-t})$. Evaluating (GC8) there for a stabilizer letter gives stability of $P_0$ under the differential of\n$$\n        \\operatorname{Ad}(a)\\otimes\\rho^*(a,a^{-t})\\otimes L(a),\n$$\nwhere the first and last factors use this embedding. Indeed $H_o=1$ and $v_Y(o)=0$. Every vector lies in a finite algebraic span, so the differential condition integrates by general linear elimination. Thus $T_0$ has an algebraic action of the full stabilizer. By (GC6)–(GC8) its differential is\n$$\n             d_{T_0}(\\alpha)\n                    =\\phi(\\operatorname{diag}(\\alpha,-\\alpha^t))\n                               +\\tfrac{q-p}{2}\\operatorname{tr}\\alpha .\n$$\nHere evaluation of $v_Y$ on vector sections at $o$ is zero because (GC9) is a free position module, and derivative operators of sections are regular on the chart. Set\n$$\n                           T=\\det_R^{(p-q)/2}\\otimes T_0 .\n \\tag{GC10}\n$$\nThis is a pair module for the **given** smaller algebra $B'$. If $p+q$ is even, the exponent is integral. If $p+q$ is odd take the natural half determinant on the compact cover, giving the genuine sector. Our $R$ is the negative space, so its half determinant is the inverse of the positive-space half determinant. This specifies the twist even for $m=0$, when genuineness specifies the action of the kernel.",
+      "uses": [
+        "OrthogonalTransversePoint",
+        "OrthogonalOppositeExchange",
+        "OrthogonalGramExtension",
+        "OrdinaryRelativeFrame",
+        "ArrowPositionSupport",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

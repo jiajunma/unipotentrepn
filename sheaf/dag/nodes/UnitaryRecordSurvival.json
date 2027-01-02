@@ -1,0 +1,112 @@
+{
+  "id": "UnitaryRecordSurvival",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_tailtests.tex (PT3–PT4)",
+  "statement": "The ordinary prediction of each I88 record at its specified signature is nonempty and has coefficient one on distinct signed orbits. In B and nonempty D before the last determinant the existence of a positive first or second mark in length one is given respectively by t₊ or t₋. At a two-step return the new pair and phase are (PT4) and T to the power (a−b)/2.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "UnitaryRecordDescent",
+    "ACH2",
+    "ACC1",
+    "ACM1",
+    "ACM3",
+    "ACM4",
+    "ACM5",
+    "ACD1"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "Ordinary good lists of B,C,D,M with the prescribed sectors, full compact group and successive signatures of I88. PT3–PT4 concern the predicted classes independently of occurrence. PT5 assumes two isomorphic actual pairs constructed at that group and list. The induction uses the polynomial projection at each shorter record.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/CombUnipotent/MYD/CMDescentTotal.lean",
+      "lean/CombUnipotent/MYD/Primitive.lean",
+      "lean/CombUnipotent/MYD/BDImage.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The positive cuts and recovery in the written proof of Theorem 2.1, chapter 40 (PT3–PT4).",
+  "proof": [
+    {
+      "text": "At an orthogonal step write $(A,B)$ for the marked\npair in length one. A sign is recorded only at\npositive multiplicity. We prove by induction that\nthe cycle is nonempty, that its terms have distinct\nunderlying signed diagrams, and that before the\nfinal determinant\n$$\n \\begin{aligned}\n       &A\\ge0,\\qquad A+|B|=c_1-c_2>0,\\\\\n       &(\\exists A>0)\\ \\Longleftrightarrow\\ t_+=1,\\qquad\n        (\\exists B>0)\\ \\Longleftrightarrow\\ t_-=1 .\n \\end{aligned}                                                 \\tag{PT3}\n$$\nThe two existentials range over the terms separately.\nUse (PT3) only for $B$ or nonempty $D$. It says exactly\nwhen each of the two positive cuts can be made.\nA cut on a negative mark vanishes even when the\nabsolute multiplicity would permit subtraction.\nIndeed the unused orthogonal line acts by reflection\non that factor and one takes the trivial eigenspace\nas in M4. The unsigned operation of (9.29) has\na different domain.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "ACH2",
+        "ACC1",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the empty seeds the test follows from their\nindicated characters. For $B$ of positive depth\none the single term is $(P,(-1)^\\epsilon Q)$\nin length one, proving (PT3). For $C,M$ the\nstrict alternative in (PT1) keeps every term,\nincluding after the input determinant. The balanced\naugmentation at length one is\n$((c_1-c_2)/2,(c_1-c_2)/2)$. At a positive tie\n$c_1=c_2$ and the complementary line must be cut.\nThe first cut survives on at least one term by\n$t_+=1$. The second survives on some term precisely\nwhen $t_-=1$. Both yield valid diagrams. Removing\none length-one chain shortens the input signature\naccordingly and leaves all longer rows unchanged.\nLengthening the remaining chains by one gives a\nbalanced total signature since the odd input lengths\nbecome even and the even input lengths occur with\npaired signs. The residual first column and prescribed\nsizes therefore agree with the target. The same\nargument gives the stated augmentation in the strict\ncase. A twist on the target changes no absolute\ncounts.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "ACH2",
+        "ACC1",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now take two steps to the orthogonal target in\n(PT2). Denote the cut on $\\rho$ by $(i,j)$, either\n$(0,0)$ in a strict middle step or $(1,0),(0,1)$\nat a tie. The part of the intermediate diagram\nbefore lengthening has signature $(u-i,v-j)$.\nEach new head is exactly one added box, including\nthe heads of the new one-chains. Thus the intermediate\nhead counts are $(m-u+i,m-v+j)$. In the outer step\none adds the opposite of each such head. The required\nlength-one pair before and after twisting is\n$$\n    (a-j,b-i)\\ \\longmapsto\\\n                (a-j,(-1)^\\epsilon(b-i)).                   \\tag{PT4}\n$$\nTake this contribution precisely for nonnegative\ncounts before twisting. The old even paired counts\ngive allowed signs on the enlarged chains by D1\nand M3. The total of the new pair is $c_1-c_2$,\npositive by H2.\n\nHere are all boundary tests.\n\\begin{itemize}\n\\item In a strict middle step there is no subtraction.\nThus the first coordinate is positive exactly when\n$a>0$. An allowed $\\epsilon=0$ has $b>0$.\n\\item At a tie with $t_-(\\rho)=0$ the sole possible\ncut is $(1,0)$. It is available by (PT1).\nIt needs $b\\ge1$ and leaves $b-1$, positive for\n$\\epsilon=0$ by (PT2).\n\\item At a tie with $t_-(\\rho)=1$ both cuts are\navailable. If $b>0$ the first cut gives a term\nand retains $a$. If $b=0$ the second gives a term\nwith $a-1>0$, since $a+b\\ge2$. If $\\epsilon=0$\nthen $a,b>0$ and the second cut retains $b$.\nIn particular at $a=b=1$ the two positive tests\ncan be witnessed by different terms.\n\\end{itemize}\nNo term can have positive first coordinate for\n$a=0$, or positive second mark for $\\epsilon=1$.\nThis gives exactly (PT3), including both axes.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "ACH2",
+        "ACC1",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To see distinctness in the induction, let $F$\nbe an output and remove its length-one pair,\nshifting every higher pair down. The difference\nof the specified source signature and this new\nsignature is the cut, since the shifted diagram\nis the source with just the cut boxes removed.\nAdding them back recovers the source signed\ndiagram. By induction that diagram has just\none term. At each step and fixed cut there is\none output and its coefficient is one, by the\nline and reflection calculations of M1--M4.\nThis proves the assertions about distinct terms.\nIn particular (PT3) proves nonvanishing of the\nprediction without a separate occurrence theorem.\n\nWe record the normalization for recovering the\n*marks*. In $C,M$ apply $T$ of M4 after\naugmentation with exponent $(u-v)/2,(u-v+1)/2$\nrespectively, computed before the cut. In $D,B$\napply $T$ before augmentation with exponent\n$(P-Q)/2,(P-Q+1)/2$ respectively. Indeed the\ndeterminant on the positive compact eigenspace\nof a chain of length $2j$ restricts to the $j$th\npower of the primitive determinant on either\nsign. The genuine normalization contributes its\nadditional half power in $M$, giving $+1$ in the\nnumerator after combining roots and using $T^2=1$.\nThe two exponents on the intermediate diagram\ntherefore sum to $(a-b)/2$ modulo two. Subtracting\nthis expression leaves $u-v$ in $D$ and $u-v+1$\nin $B$, both even. The formula uses the original\nordered source signature in both branches of a tie.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "ACH2",
+        "ACC1",
+        "ACM1",
+        "ACM3",
+        "ACM4",
+        "ACM5",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

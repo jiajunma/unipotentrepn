@@ -1,0 +1,100 @@
+{
+  "id": "OrthogonalCommonLabel",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/uniform.md §GD1",
+  "statement": "Both maximal Gram ranks, the two bits and the smaller ordered pair T are independent of the contributing orbit. The assignment to (T,e₁,e₂) is injective on the original full simple classes.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalGramChart",
+    "OrthogonalGramTwists",
+    "OrthogonalGramExtension",
+    "OrthogonalTransverseAction",
+    "OrthogonalTransverseRecovery",
+    "OrdinaryCoupledSimple",
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 497,
+    "scope": "Fix the orthogonal signature, one ordered symplectic splitting and both signs as in I103 for all modules. Allow distinct signed terms above a common simple. Use the full compact groups and the actual smaller symplectic or genuine pair, including the scalar kernel when m=0.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Uniform comparison over the Gram opens in lean/blueprint/papers/ac/uniform.md §GD1.",
+  "proof": [
+    {
+      "text": "Fix the dimensions $p,q,2m$ of GW1. Fix **one** ordered symplectic splitting $R\\oplus R^*$, bases and the two opposite positions in GC1 for all modules in this comparison. For every contributing $F$ we may arrange $f(W_+)=R$ and $f(W_-)=R^*$ by the symplectic action on the joint top. The choice is possible since dual bases of any complementary pair give a symplectic basis. Thus the two matrices of position variables and their Gram rings are the same for all the open tests.\n\nOn a given coupled simple $N$, every two frame opens $\\Omega,\\widetilde\\Omega$ used in GW1 have nonzero joint restriction. Indeed they are invariant under the full row group $K$. Their nonempty intersections with the coordinate support meet every ordinary irreducible support by OQ2, since the remaining group is connected and the row group permutes the ordinary isotypic parts transitively. The two opens in each such irreducible support intersect. Consequently the maximal ranks $s_i^*$ in GW3 are independent of the open. The bits of (GW2) are also independent. On the common dense rank locus they are the characters of the same stabilizer component groups, with zero by convention when the relevant group has dimension parameter zero.",
+      "uses": [
+        "OrthogonalGramChart",
+        "OrthogonalGramTwists",
+        "OrthogonalGramExtension",
+        "OrthogonalTransverseAction",
+        "OrthogonalTransverseRecovery",
+        "OrdinaryCoupledSimple",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "After removing the same two bits, the two simple radial modules $R_{\\rm rad}$ of GW5 agree on the intersection of the **base** opens $g\\ne0,\\tilde g\\ne0$. Indeed the frame pullbacks are identified by the identity on $N^\\circ$, and the equivariant graph descends by the submodule and section argument in GW2. Both projections of the descended graph are isomorphisms by faithfulness and flatness there. By ordinary simplicity and DL1 the global radial modules agree. Therefore the transformed simple $\\mathcal F$, its nonzero transverse localization and its fibre at $o$ agree. On that fibre the underlying $B'$ action is intrinsic by evaluation in (GC9). The algebraic stabilizer action is determined by its differential since the group $\\mathrm{GL}(R)$ is connected, using its finite algebraic spans. After (GC10) the kernel action is the prescribed one. This shows independence of the smaller pair $T$ from $F$, all generating spaces, and the chosen frame pivots.",
+      "uses": [
+        "OrthogonalGramChart",
+        "OrthogonalGramTwists",
+        "OrthogonalGramExtension",
+        "OrthogonalTransverseAction",
+        "OrthogonalTransverseRecovery",
+        "OrdinaryCoupledSimple",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely let two simple pair modules at the fixed target signature give the same $T$ and the same bits, possibly using **different** signed orbits. By GC4 their simple radial modules agree. The ordinary coordinate support of this simple is irreducible and meets both base opens $g\\ne0,\\tilde g\\ne0$. Hence it meets their intersection. The full frame space above it is nonempty and detects the module by GW2, since one valid Gram open already supplies the section. On the intersection we therefore have a nonzero equivariant identification of the two twisted coupled modules by (GW3). Undoing the same twists and extending by DL1 gives an isomorphism of the two coupled modules with the row actions. The symplectic action is automatic as in GW1. Taking invariants as in (OQ3) gives an isomorphism of the original modules.\n\nIn summary we have an injection on isomorphism classes\n$$\n                          M\\longmapsto (T,e_1,e_2).\n \\tag{GD1}\n$$\nIn particular it is unnecessary to multiply the bound by the number of signed orbits of the smaller simple.",
+      "uses": [
+        "OrthogonalGramChart",
+        "OrthogonalGramTwists",
+        "OrthogonalGramExtension",
+        "OrthogonalTransverseAction",
+        "OrthogonalTransverseRecovery",
+        "OrdinaryCoupledSimple",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

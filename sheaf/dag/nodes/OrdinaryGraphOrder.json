@@ -1,0 +1,102 @@
+{
+  "id": "OrdinaryGraphOrder",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/differential.md §DL4",
+  "statement": "On an orbit chart, transport the filtration on the normal-kernel fibre. Its order symbol is the graph (DL6) with free conormal coordinates and has the corresponding generic lengths. The order and weighted Rees algebras used here are left Noetherian.",
+  "stmt_deps": [
+    "ArrowDifferentialData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowPositionSupport",
+    "ArrowOrbitChart",
+    "OrdinarySymbolChange",
+    "ACFA2",
+    "UnitaryFibreScalar"
+  ],
+  "bmsz": {
+    "issue": 458,
+    "scope": "Use the position and coefficient modules of I57a–60 with B a filtered PBW quotient with finite levels. In DL4 use the closed orbit chart and strong differential with coefficient map φ of I60. The dilation comparison needs the stated weights and a common offset for a cover. The Gram comparison needs an injective frame and a differential pullback on that chart.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Orders of the symbols used for the two ordinary descents in lean/blueprint/papers/ac/differential.md §DL4.",
+  "proof": [
+    {
+      "text": "Give position functions degree zero, derivatives and Lie letters of $B$ degree one, assuming $B$ is a PBW quotient here. Choose an $H_a$-stable finite generating span in $T$, and let $T_j$ be generated from it by $B_j$. Transport the filtration to $J$ by (DL5). Since the finite levels are stable and the algebra action preserves its filtration, the result is well defined on overlaps. Infinitesimal group transport preserves each level. On a normal chart use\n$$\n                  F_i E=\\sum_\\alpha\n                   \\partial_t^\\alpha J_{i-|\\alpha|} .\n$$\nPosition functions preserve the levels by commuting normal derivatives. Tangential derivatives increase the level by at most one, by (DL2) and (DL3) with the tangent minor. The normal expansion proves that locally the graded module is the transported $\\operatorname{gr}T$ tensored with a polynomial ring on the normal derivative symbols. In particular this is a good filtration. For example in a trivialization its symbol generators are those of $\\operatorname{gr}T$ over $\\operatorname{gr}B$. After descent a finite set of local generators is obtained by using a basis of the finite free extension to expand a generating list and using faithfulness on the quotient.",
+      "uses": [
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowOrbitChart",
+        "OrdinarySymbolChange",
+        "ACFA2",
+        "UnitaryFibreScalar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "More explicitly, write $z$ for a coefficient symbol and $\\xi$ for the cotangent coordinates. Above $a$ the tangential part of $\\xi$ is exactly the graph\n$$\n             \\langle \\xi,v_Y(a)\\rangle + z(\\phi(Y))=0 ,\n                          \\qquad Y\\in\\mathfrak h .\n \\tag{DL6}\n$$\nHere $z(\\phi(Y))$ denotes evaluation of the order-one symbol. The stabilizer equations already hold on $\\operatorname{gr}T$ by (DL4), so the other equations give all the tangent coordinates, leaving the normal coordinates free. At a transported point use the transported coefficient symbols. The formula is valid as a module description, since (DL1) gives uniqueness before and after grading. It proves preservation of the length at the generic point of a component after these regular variables are added. Indeed on the trivializing chart a composition filtration at the source generic point has residue fields as factors. On adjoining independent variables and localizing at a component over it the factors become residue fields again. The same holds for the finite frame extensions since a polynomial $r^2-u$ with $u$ a unit splits over each residue field into distinct linear factors or stays irreducible. Localize at the chosen factor. Faithful flatness permits the length comparison in either direction. In the applications the source is already reduced at the orbit by OF1, and one can directly read the common rank of the free modules there.",
+      "uses": [
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowOrbitChart",
+        "OrdinarySymbolChange",
+        "ACFA2",
+        "UnitaryFibreScalar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To compare this calculation with a pre-existing order filtration use OQ4. Its Noetherian hypothesis is elementary here. The order Rees algebra is generated by positions, the parameter and the homogenized derivative and Lie letters. Filter once more by the number of non-position letters other than the parameter. Commutators have lower such degree, so the new graded algebra is a finite type commutative algebra over $R$ with the parameter. Lifting generators of a graded ideal and subtracting leading terms gives the left Noetherian assertion. The same proof applies to the weighted Rees algebras in DL5, using the homogeneous versions of the inverted functions. A localized good order filtration remains good and computes the localization of the symbols by exactness over the degree-zero position algebra.",
+      "uses": [
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowOrbitChart",
+        "OrdinarySymbolChange",
+        "ACFA2",
+        "UnitaryFibreScalar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

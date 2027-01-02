@@ -1,0 +1,70 @@
+{
+  "id": "AlternatingProductRank",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/rectangular.md §GP5",
+  "statement": "Under complementary maxima the mixed product support has rank at least n−r at some point, with the stated empty block conventions.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingBothCharts",
+    "AlternatingProjectedFrame"
+  ],
+  "bmsz": {
+    "issue": 495,
+    "scope": "Use the attained nondegenerate position chart of I100 with column space R and ordered smaller pair T in the sign convention of SC3. Keep the original H action on all vector spaces. GP4 and GP5 additionally assume that the opposite coordinate maximum is l=n−k.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two partial exchanges and the graph connection for actual ordinary packets in lean/blueprint/papers/ac/rectangular.md §GP5.",
+  "proof": [
+    {
+      "text": "The mixed open in GP4 forces\n$$\n                     \\operatorname{rank}D\\ge k+l-r=n-r\n \\tag{GP6}\n$$\nsince $\\ker A$ has dimension $r-k$ and $B$ has rank $l$. In particular the coordinate support of $\\mathcal R$ meets this rank range by (GP3). This applies when $r<n$ as well. It does not require the product to have maximal possible rank. If $n-r>\\min(k,l)$, the two projected maxima cannot both occur.\n\nIf $k=0$ the only graph variable has zero columns and (GP1) exchanges every row. Its normal kernel becomes the constant kernel of all the new derivatives, as for a delta module at zero. If $k=r$ the coordinates $F$ are empty. The trace in (GP4) then comes entirely from the moving frame. These checks also explain why the factor in (GP4) is $n-r$, independent of the chosen polarization.\n\nFor #494 take `BMSZ.AC.PacketDescent.projected_orbit`, `graph_module` and `graph_trace`. For #495 take `mixed_graph_exchange` and `complementary_fibre`. The comparison uses the **two coordinate ranks**. It does not assume that the original associated cycle has terms over both dense projections.",
+      "uses": [
+        "AlternatingBothCharts",
+        "AlternatingProjectedFrame"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

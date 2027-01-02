@@ -1,0 +1,104 @@
+{
+  "id": "OrthogonalGramExtension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/witt-frames.md §GW5",
+  "statement": "The local radial module on g≠0 has a unique simple submodule for the unlocalized differential algebra with coefficients. It generates after localization. The nonzero map (GW8) uses only a finite space of frame functions on each finite symplectic span.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalIsotropicVectors",
+    "OrthogonalGramTwists",
+    "ACOC2i",
+    "ArrowPositionSupport",
+    "ACV1"
+  ],
+  "bmsz": {
+    "issue": 472,
+    "scope": "In a nonempty ordinary orthogonal good step of I94–95 fix an arbitrary member and a contributing signed top. Use the ordered Lagrangians and rank notation in I103. Keep the full row group through every restriction. On a frame chart a differential module includes the commuting smaller quotient B′.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Descent on a full Gram frame open and the finite symplectic family in lean/blueprint/papers/ac/witt-frames.md §GW5.",
+  "proof": [
+    {
+      "text": "Let $R'$ be **any** nonzero $D(S_1,S_2)\\otimes B'$-submodule of $R_g$ without imposing stability under $g^{-1}$. Then its localization is all of $R_g$ by simplicity. Inside the sections of (GW3) on $\\Omega$, take the image $J'$ of\n$$\n                \\mathbf C[X_1,X_2]\\otimes_{\\mathbf C[S_1,S_2]}R'\n                  \\longrightarrow \\Gamma(\\Omega,\\pi^* R_g).\n$$\nThis is a differential submodule for the global algebra by the chain rule, stable under $K$ with the twisted action on the right. There is no need for the map to be injective along the singular frame locus. Both $J'$ and the image of $N^\\circ$ localize to all of (GW3) on any principal open given by $g$ and a full minor of each frame. For sections on $\\Omega$ this follows by clearing denominators on its finite principal cover as in DL1. The intersection is nonzero on choosing such a principal open meeting the support. Indeed after clearing the denominators on a nonzero localized vector in both modules, multiply again by a power of the same polynomial to make its two representatives equal as sections. Since $N^\\circ$ injects into the sections by invariant simplicity, the intersection, stable under the global algebra and $K$, gives\n$$\n                              N^\\circ\\subset J' .\n \\tag{GW6}\n$$",
+      "uses": [
+        "OrthogonalIsotropicVectors",
+        "OrthogonalGramTwists",
+        "ACOC2i",
+        "ArrowPositionSupport",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take $v\\in L_0$. Its image in (GW5) belongs already to\n$$\n                         \\mathbf C[A_1,A_2]_{a}\\otimes R' .\n \\tag{GW7}\n$$\nIndeed express it by (GW6) as a sum of polynomial coefficients in the $X_i$ times elements of $R'$. Use the slice in GW4 with $Z_1=0$, $D_1=S_{11}/2$, $D_2=S_{12}$. The resulting coefficients are polynomial in $A_i$, the inverse pivots, $S_i$ and the remaining frame entries $Z_2$. The slice value is invariant under the residual orthogonal groups. Average **the polynomial expression** over their compact forms. This can be done in its finite polynomial span, and equality in the module is preserved by averaging since $v$ is invariant. By the orthogonal pairing calculation OC2 the averaged coefficients use those frames only through $Z_2^t Z_2=S_{22}$. All entries of the changed $S$ are polynomial in $A$, the inverse pivot and the original $S$. Polynomial multiplication preserves $R'$. This proves (GW7), using the injection of GW4 to regard its values as actual elements before localization in $c$.",
+      "uses": [
+        "OrthogonalIsotropicVectors",
+        "OrthogonalGramTwists",
+        "ACOC2i",
+        "ArrowPositionSupport",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The expressions agree on changing the pivots. They agree after inverting $c$ on the overlap by their common restriction and transitivity, and the injection removes $c$ again. Consequently, with\n$$\n  \\mathcal P_i=\n  \\begin{cases}\n    \\mathbf C[A_i] & h_i<m,\\\\\n    \\mathbf C[A_i,\\det(A_i)^{-1}] & h_i=m ,\n  \\end{cases}\n  \\qquad \\mathcal P=\\mathcal P_1\\otimes\\mathcal P_2,\n$$\nwe have a nonzero linear map $L_0\\to\\mathcal P\\otimes R_g$ whose coefficients all belong to $R'$. For the intersection of pivot charts, take a vector-space basis of the coefficients and check scalar functions. A nonconstant denominator in lowest terms would divide a power of **every** maximal pivot of a rectangular $A_i$. When $h_i<m$, each column is omitted by some pivot, so such a factor is independent of every column, a contradiction. The same reasoning leaves just the determinants in the square cases. Empty pivots have value one.",
+      "uses": [
+        "OrthogonalIsotropicVectors",
+        "OrthogonalGramTwists",
+        "ACOC2i",
+        "ArrowPositionSupport",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose a nonzero coefficient $r$ of any such vector. The submodule generated by $r$ without $g^{-1}$ is contained in every nonzero $R'$ just considered. It is therefore simple, unique and independent of the coefficient chosen. Denote it by $R_{\\rm rad}$. In particular\n$$\n \\begin{gathered}\n       (R_{\\rm rad})_g=R_g,\\qquad\n       0\\ne \\mathcal L:L_0\\longrightarrow\n                      \\mathcal P\\otimes R_{\\rm rad}.\n \\end{gathered}\n \\tag{GW8}\n$$\nThe two frame spaces of functions in $\\mathcal P$ are locally finite under right general linear changes of columns by bounding numerator degree and determinant denominators. Thus for a finite-dimensional $G'$-subspace of $L_0$ with nonzero image one can use a **finite** coefficient space of frame functions stable under both general linear groups.",
+      "uses": [
+        "OrthogonalIsotropicVectors",
+        "OrthogonalGramTwists",
+        "ACOC2i",
+        "ArrowPositionSupport",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

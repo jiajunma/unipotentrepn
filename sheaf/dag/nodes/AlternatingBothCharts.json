@@ -1,0 +1,106 @@
+{
+  "id": "AlternatingBothCharts",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/rectangular.md §GP4",
+  "statement": "For complementary maxima the two full frame opens meet, the opposite maximal rank occurs with nondegenerate image, and the two ordered smaller pairs are isomorphic with both full orthogonal actions.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingProjectedFrame",
+    "AlternatingGraphConnection",
+    "OrdinaryRelativeFrame",
+    "ArrowPositionSupport",
+    "ArrowPartialExchange",
+    "OrdinaryCoupledSimple",
+    "AlternatingNormalFibre"
+  ],
+  "bmsz": {
+    "issue": 495,
+    "scope": "Use the attained nondegenerate position chart of I100 with column space R and ordered smaller pair T in the sign convention of SC3. Keep the original H action on all vector spaces. GP4 and GP5 additionally assume that the opposite coordinate maximum is l=n−k.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two partial exchanges and the graph connection for actual ordinary packets in lean/blueprint/papers/ac/rectangular.md §GP4.",
+  "proof": [
+    {
+      "text": "Assume also that the opposite maximum is $l$. The mixed module has nonzero restriction to $A$ onto and $B$ injective simultaneously, by MR2. Here one need not change to a nonorthogonal splitting. Each ordinary simple summand has both rank maxima. By connected column and connected special orthogonal actions, its position support in the first polarization contains the nondegenerate rank-$k$ orbit under the connected groups. For the opposite rank test choose a generic orthogonal change of the complementary subspace $Q$ to make restriction of the opposite matrix injective. The open condition for a generic subspace in MR2 intersects nondegeneracy, as follows by multiplying the two nonzero minors on a basis matrix. The special orthogonal group acts transitively on the resulting nondegenerate subspaces of the given dimension. Any determinant mismatch is removed by a reflection preserving the subspace if $n>0$. Thus a witnessing opposite minor exists for our fixed test as well. Irreducibility of the mixed coordinate support on that ordinary summand now proves the assertion. This reasoning also applies when either block is empty.",
+      "uses": [
+        "AlternatingProjectedFrame",
+        "AlternatingGraphConnection",
+        "OrdinaryRelativeFrame",
+        "ArrowPositionSupport",
+        "ArrowPartialExchange",
+        "OrdinaryCoupledSimple",
+        "AlternatingNormalFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the larger open where just $B$ is injective, take the pullback of the same $\\mathcal R$ by $D=AB$. This is a smooth product calculation using a pivot of $B$ to solve for the corresponding columns of $A$. It is simple with respect to $H$. In each chart its differential submodules are precisely pullbacks of submodules of $\\mathcal R$, by coefficient extraction on the polynomial free variables and on the localized $B$-frame in DL1. The correspondence agrees across charts since the remaining frame pivots have nonempty pairwise intersections and the pullback detects nonzero subquotients there. Equivariance of a submodule is then exactly $H$-stability of its base submodule. On the joint open the module agrees with (GP3). By the graph argument of DL1 on the $B$-frame charts, it is the actual mixed module on $B$ injective. The identification respects the corrected column action as well. Indeed that action agrees on the joint open, and the two extensions have no submodule stable under $H$ that vanishes on the joint open. For the graph argument on this nonaffine open one can contract separately in each principal piece, using the simultaneous membership condition of DL1 on the overlaps. This makes the identification canonical.",
+      "uses": [
+        "AlternatingProjectedFrame",
+        "AlternatingGraphConnection",
+        "OrdinaryRelativeFrame",
+        "ArrowPositionSupport",
+        "ArrowPartialExchange",
+        "OrdinaryCoupledSimple",
+        "AlternatingNormalFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Return to opposite positions using $Y=\\partial_X$ with the usual trace transpose, so its $Q$ projection is $B^t$. Its derivatives are $-X$ with that transpose. The remaining exchange from $Y$ to the mixed polarization therefore uses the **inverse** sign of (GP1) on the $P$-rows. The normal equations for the part of $Y$ over $B^t$ are the free translation equations of the just identified pullback, by the computation in GP2 read backwards. The product in these coordinates is $-D^t$ with the forward convention of (GP1). Consequently the opposite graph module is $\\mathcal J$ under the change\n$$\n                          Z'\\ =-Z^t .\n$$\nThis also follows by pairing $D$ with $Z$ and $-D^t$ with $-Z^t$ in the two Fourier changes. The scalar of the column action computed from the opposite positions is $(l-n/2)\\operatorname{tr}$ on the **dual** column space. It equals (GP2) in the original coordinates, so constant sections use the same corrected action throughout. The block orthogonal group has kept its original operators on all vectors. No orientation character is introduced by the two substitutions.\n\nIn particular the opposite position module meets the open of nondegenerate rank-$l$ images, since $\\det(1+Z^t Z)=\\det(1+ZZ^t)$ and the graph module is nonzero at zero. At that graph the $H$- and $B'$-modules are identical. The roles of $P$ and $Q$ are exchanged, and the domain sign also reverses, so the **ordered** smaller pair is unchanged. This proves statement 2.",
+      "uses": [
+        "AlternatingProjectedFrame",
+        "AlternatingGraphConnection",
+        "OrdinaryRelativeFrame",
+        "ArrowPositionSupport",
+        "ArrowPartialExchange",
+        "OrdinaryCoupledSimple",
+        "AlternatingNormalFibre"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

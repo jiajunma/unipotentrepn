@@ -1,0 +1,104 @@
+{
+  "id": "AlternatingNormalFibre",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/symplectic-source.md §SC2",
+  "statement": "After the correction det_R^(n/2−a), the normal-kernel fibre is a simple admissible pair for the smaller ideal with both full orthogonal blocks. The correction cancels the scalar normal trace and the deck action.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "OrdinaryPositionRanks",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowOrbitChart",
+    "GoodStablePBW",
+    "NilpotentCompactMultiplicity",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 461,
+    "scope": "Use I94–96 on a nonempty good C or genuine M list. In SC2 fix a position of rank a with nondegenerate image U on its largest rank open. In SC3 the chosen position has that rank at a joint point over a contributing signed orbit. All twists use the column root corresponding to the chosen sign.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual orthogonal predecessor on a maximal position chart in lean/blueprint/papers/ac/symplectic-source.md §SC2.",
+  "proof": [
+    {
+      "text": "Write $R=W_\\epsilon$, $a=a_\\epsilon$ and $U=\\operatorname{im} X_\\epsilon$. On the coordinate support of $X=X_\\epsilon$ the rank-$a$ matrices with nondegenerate image form one orbit, open by the minors of $X^t X$ and closed within the ambient open where that Gram rank is at least $a$ and the support has rank at most $a$. More precisely the equation $\\operatorname{rank}X\\le a$ cuts the orbit in that open. Indeed the compact general linear group changes the kernel and basis, and the full orthogonal group carries one orthogonal decomposition to another. In a pivot chart the remaining block minus its prescribed value is the normal coordinate as in MR3. Nondegeneracy is an extra open condition only. Transporters are given by choosing bases on the image and its perpendicular and orthonormalizing both by elimination with square roots of units, then matching the surjection using a kernel basis. They also lift to the determinant cover by a square root. The infinitesimal action spans the tangent space since arbitrary variations into the image are supplied by the general linear factor and arbitrary variations from the image into its complement by the off-diagonal skew block. Thus DL3 applies.",
+      "uses": [
+        "OrdinaryPositionRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "GoodStablePBW",
+        "NilpotentCompactMultiplicity",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Split $R$ into a copy of $U$ and $R_0=\\ker X$. The stabilizer in matrix coordinates consists of\n$$\n       g=\\begin{pmatrix}h_1&0\\\\ c&l\\end{pmatrix},\n       \\qquad h=h_1\\oplus h_2\\in\\mathrm O(U)\\times\\mathrm O(U^\\perp),\n       \\qquad l\\in\\mathrm{GL}(R_0)\n$$\nwith arbitrary $c$. In type $M$ take its full preimage. The normal space is $\\operatorname{Hom}(R_0,U^\\perp)$, as seen by taking the linear part of the remaining block. Its trace on a stabilizer Lie element is $-(n-a)\\operatorname{tr}(l_{\\rm Lie})$. Both orthogonal blocks have trace zero. If $T_0$ is the normal-kernel fibre in DL3, formula (DL4) gives\n$$\n         d_{T_0}=d_{B'}(h_{\\rm Lie})\n                          +(a-n/2)\\operatorname{tr}(l_{\\rm Lie}) .\n$$\nHere $d_{B'}$ denotes the original Lie generators acting through $B'$ on this fibre. Define\n$$\n                   T=\\det_R^{\\,n/2-a}\\otimes T_0 .\n \\tag{SC2}\n$$\nIn type $M$ the half determinant for $R=W_-$ is the inverse of the one for $W_+$. The exponent in (SC2) cancels the deck action also for the zero-dimensional space. The matrix kernel of the projection to the two orthogonal groups now has zero differential, so it acts trivially by elementary additive matrices and general linear elimination. It is connected even when $a=0$ or $a=r$. The projection is onto both full orthogonal groups, with no restriction on their determinants. Consequently $T$ is a simple module for $B'$ and this full compact pair, with differential equal to the given compact letters. Its group action is algebraic, and it is finitely generated by DL3.",
+      "uses": [
+        "OrdinaryPositionRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "GoodStablePBW",
+        "NilpotentCompactMultiplicity",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We spell out admissibility as a pair module, meaning finite multiplicity of compact types here. This argument will also apply in the reverse direction. A finite compact generating span followed by PBW degrees gives a finite symbol module on the smaller compact nilpotent slice by SR4. There are finitely many signed orbits. In any such equivariant finite module first filter by powers of the radical of its annihilator, stopping by Noetherianity. On a reduced support restrict to the union of open orbits. Its sections have finite multiplicity of each finite-dimensional compact type. Evaluation at one point per orbit embeds the space of equivariant maps from the type into the sum of ordinary maps to the finite fibres, since translates recover every value. The kernel of restriction is a finite submodule supported on the remaining orbits. To see the support assertion take a finite principal cover of the open and clear denominators as in DL1. Induction on the number of orbits, repeating the finite radical filtration, proves the claim. Compact averaging splits each finite filtration step of the original module, so the same bound holds before taking symbols. Thus these are Harish–Chandra modules in the required algebraic sense. A smooth realization of a smaller simple is unnecessary for induction.",
+      "uses": [
+        "OrdinaryPositionRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "GoodStablePBW",
+        "NilpotentCompactMultiplicity",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

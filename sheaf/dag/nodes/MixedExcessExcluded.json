@@ -1,0 +1,111 @@
+{
+  "id": "MixedExcessExcluded",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/flag-orbits.md §FO3",
+  "statement": "With the good residual quotient at the last plane, a dense flag has R=U and uⱼⱼ⁺=uⱼⱼ⁻=0. The two eigendimensions in U are equal. This applies also in the genuine metaplectic sector.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedFlagFibre",
+    "MixedPositionTables",
+    "ACZ4c",
+    "ACPB1",
+    "HalfNeutralStrings",
+    "ACC8m",
+    "ACG1"
+  ],
+  "bmsz": {
+    "issue": 628,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified. Use U,R,C,D₁,Z of (FO1), the jumps kⱼ and hⱼ of (FO2). For A-2.1 take the full compact group, without a determinant-one refinement.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The last plane and the strong action for A-2.1 in lean/blueprint/papers/ac/flag-orbits.md §FO3.",
+  "proof": [
+    {
+      "text": "We claim $R=U$ at the dense flag. Suppose $D_1\\ne0$. Take a line in the first nonzero $D_{1j}$, and let $\\ell$ be its $L$-translate in $W$ of (FO1). Use a basis adapted to the $D_1$ flag beginning with this vector. The following operations are in the stabilizer image.\n\n1. A torus scales the selected vector and its $L$-translate by $t$ and scales their two dual vectors by $t^{-1}$. It preserves the flag, acts on $V_0$ by the line torus $H_\\ell$ in differential notation, and contributes just $h_j$ in (FO2). Its total determinant is one. In $M$ its determinant on the $i$-eigenspace is also one, since the two vectors and their two duals contribute $t$ and $t^{-1}$. Thus it admits an ordinary torus lift, with every weight on $T$ integral.\n2. The nilradical of the parabolic stabilizing $\\ell$ in the skew algebra of $V_0$ lifts to stabilizer letters with zero traces on the flag quotients. To see this first lift the entire radical for $W$. A strict upper map $Z\\to W$ and its negative adjoint extend by adding their $L$ conjugates, which use $D_1$ and its dual. On the residual quotient the added terms are zero. A skew corner $W^\\vee\\to W$ is extended by the same rule. These sums commute with $L$ and fix $E$ pointwise. The remaining required maps inside $\\mathfrak{gl}(W)$ take a complement of $\\ell$ into $\\ell$ and act by the dual rule on $W^\\vee$. Lift by matching changes on $D_1$ using $L$. These are allowed because the line occurs in the first nonzero flag space. In a basis starting with $\\ell$, every positive-weight skew map for the line torus is among these blocks or their sums. They have strictly positive weights also for the lifted torus.",
+      "uses": [
+        "MixedFlagFibre",
+        "MixedPositionTables",
+        "ACZ4c",
+        "ACPB1",
+        "HalfNeutralStrings",
+        "ACC8m",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a nonzero $H_\\ell$ weight vector in $T$ killed by that residual nilradical. Indeed take a finite stabilizer span of a nonzero vector and a largest lifted torus weight there. The positive-weight letters kill it, and (FO2) then gives the assertion for the actual residual action. If its $b(H_\\ell)$ eigenvalue is $\\gamma$, integrality gives\n$$\n                               \\gamma+h_j\\in\\mathbf Z .\n \\tag{FO3}\n$$\n\nOn any such primitive vector one must have\n$$\n             \\gamma+\\frac{D_0-1-\\epsilon}{2}\n                    \\ \\in\\ \\{\\pm(\\lambda_g)_a\\}_a .\n \\tag{FO4}\n$$\nHere the line itself ensures positive residual rank. For an elementary proof, use Z4 to choose central words $z_r$ with shifted polynomials the elementary symmetric functions of the squares, $0\\le r\\le l=\\operatorname{rank}\\mathfrak g(V_0)$, with $z_0=1$. Their projections $p_r$ to the line Levi, ordered as in PB1, act on the primitive vector as the original central words. In the center of the line Levi one has the identity\n$$\n   \\sum_{r=0}^l(-1)^r p_r\n       \\left(H_\\ell+\\tfrac{D_0-1-\\epsilon}{2}\\right)^{2(l-r)}=0 .\n$$\nIts central evaluation is a characteristic polynomial in the squared Cartan coordinates evaluated at its first root, by (PB1) with the radical half trace for one line. The shifted evaluation is injective by Z4, also on the product of the line and the remaining skew algebra by taking tensor products. Evaluating this identity on the chosen vector gives (FO4). This proof uses only full invariant words even in even orthogonal type. In the abelian two-dimensional orthogonal case the same identity is just the square relation on the line letter.",
+      "uses": [
+        "MixedFlagFibre",
+        "MixedPositionTables",
+        "ACZ4c",
+        "ACPB1",
+        "HalfNeutralStrings",
+        "ACC8m",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now $\\gamma+h_j$ is congruent modulo integers to\n$$\n          \\frac{b-1}{2}\n          -\\frac{D_0-1-\\epsilon}{2}\n          +\\frac{D-2\\sum_{i<j}k_i-k_j-\\epsilon}{2}\n               \\ \\equiv\\ \\frac{b-k_j}{2} .\n$$\nHere either sign in (FO4) gives the same residue. The opposite parities contradict (FO3). This proves $R=U$.\n\nNext a diagonal eigenline in a slot $u_{jj}^\\pm$ could be scaled with its dual inversely scaled, fixing the residual space. The derivative on $T$ would have to be $h_j$. In $B,D,C,C^*,D^*$ this is a half-integer outside $\\mathbf Z$. In $M$ it is integral, but the compact determinant on the $i$-eigenspace of $V$ is $t$ or $t^{-1}$, according to the eigenline. On the lifted torus $t=z^2$, $z=-1$ is the deck transformation. Its action must be $-1$ by genuineness, whereas the weight $2h_j$ is even. This excludes the diagonal in all cases. In particular\n$$\n                 \\dim U_+=\\dim U_-=\\sum_{i<j}u_{ij}.\n \\tag{FO5}\n$$\nOnly the **excess** $R/U$ and the fixed diagonal slots have been excluded. Pairs inside $U$ survive these tests.",
+      "uses": [
+        "MixedFlagFibre",
+        "MixedPositionTables",
+        "ACZ4c",
+        "ACPB1",
+        "HalfNeutralStrings",
+        "ACC8m",
+        "ACG1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

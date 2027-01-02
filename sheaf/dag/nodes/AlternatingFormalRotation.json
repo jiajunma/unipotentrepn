@@ -1,0 +1,82 @@
+{
+  "id": "AlternatingFormalRotation",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/rotation.md §GR3",
+  "statement": "On the formal orthonormal frames at zero the operator (GR7)–(GR8) satisfies both equations of (GR6), passes to the actual smaller quotient, and its polynomial factor transforms under every block component as in (GR9).",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingPolynomialRows"
+  ],
+  "bmsz": {
+    "issue": 496,
+    "scope": "Positive initial tie in C or genuine M. Use the attained chart of I100 and the actual I87 polynomial presentation of its smaller T with its two orthogonal determinant exponents. Put 2ℓ equal to the defining size two deletions down. The two blocks may be interchanged. Denote the two normalized frame matrices in (GR4) by C and D.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Formal transport on the preceding polynomial quotient at a tied alternating step in lean/blueprint/papers/ac/rotation.md §GR3.",
+  "proof": [
+    {
+      "text": "Use\n$$\n \\begin{gathered}\n  \\Delta=\\det(1+Z^t Z)=\\det(1+ZZ^t),\\\\\n  g=\\begin{pmatrix}1&-Z^t\\\\ Z&1\\end{pmatrix}\n                 \\begin{pmatrix}C&0\\\\0&D\\end{pmatrix},\\qquad\n     C^t(1+Z^t Z)C=1,\\quad D^t(1+ZZ^t)D=1.\n \\end{gathered}\n \\tag{GR4}\n$$\nThe graph and its perpendicular have these orthonormal frames and $g$ is orthogonal. Over formal series at zero choose $C=(1+Z^t Z)^{-1/2}, D=(1+ZZ^t)^{-1/2}$ by binomial expansion, so $g(0)=1$ and both determinants equal $\\Delta^{-1/2}$. For an ordinary derivative $\\partial$ in $Z$ put $L=(\\partial g)g^{-1}$. The first block of $\\partial g=Lg$ gives\n$$\n       (\\partial C) C^{-1}=a+bZ,\\qquad\n       \\partial Z=-b^t+dZ-Za-ZbZ .\n \\tag{GR5}\n$$\n\nThere is a formal operator $B(g)$ on the polynomial vectors with constant term the identity, satisfying\n$$\n       \\partial B(g)=\\Omega((\\partial g)g^{-1})B(g)\n                    =B(g)\\Omega(g^{-1}\\partial g).\n \\tag{GR6}\n$$\nWe give its construction. Its value at $1$ is\n$$\n       \\psi_g=(\\det C)^{-\\ell}\\exp(\\operatorname{tr}(Y^t Z X)).\n \\tag{GR7}\n$$\nIn fact applying $\\Omega(L)$ to the exponential gives the mixed polynomial with matrix $-b^t+dZ-Za-ZbZ$ times the exponential, and the scalar $-\\ell\\operatorname{tr}(bZ)$ from differentiating a linear coefficient in the mixed second derivatives. These are the derivatives of the exponent and prefactor by (GR5). Thus (GR6) in its first form holds on the vacuum.",
+      "uses": [
+        "AlternatingPolynomialRows"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a polynomial $P(X,Y)$ define\n$$\n B(g)P=P\\big(C^t(X+Z^t\\partial_Y),\\ D^t(Y+Z\\partial_X)\\big)\\psi_g .\n \\tag{GR8}\n$$\nThese are the transformed creation letters obtained by applying $g^{-1}=g^t$ to the two block columns in GR2. The transformed annihilators are $C^t(\\partial_X-Z^tY)$ and $D^t(\\partial_Y-ZX)$. They kill $\\psi_g$. The transformed letters satisfy the same brackets by orthogonality, including commutation of all creation letters. Hence $B(g)$ intertwines every letter with its transform, by moving annihilators to the right. Differentiating each transformed column using $\\partial(g^{-1})=-g^{-1}L$ gives its commutator with (GR3). This proves the first equation (GR6) for all polynomials. Intertwining the symmetrized quadratics gives the second, since the conjugate Lie letter is $g^{-1}Lg$. Every formal coefficient of $B(g)$ is a finite combination of enveloping operators. For example differentiate along $Z\\mapsto tZ$ in the first equation of (GR6), start at the identity and solve in successive $t$ degrees. The term of degree $j$ in $t$ is homogeneous of degree $j$ in $Z$. This also shows that any Lie-stable submodule and quotient in (GR2) inherits the formal operator and (GR6). We write it as $B_T(g)$ on $T$. Its constant term is the identity, so it has a formal inverse.",
+      "uses": [
+        "AlternatingPolynomialRows"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "After factoring out $\\psi_g$ the expression (GR8) is a polynomial in $X,Y,Z,C,D$. Indeed conjugating a derivative through the exponential adds a linear polynomial, and each fixed $P$ requires finitely many such operations. Call the remaining polynomial $\\mathcal P_g(P)$. It makes sense for all frames in (GR4). Replacing $(C,D)$ by $(Ch_P,Dh_Q)$ gives\n$$\n          \\mathcal P_{gh}(P)=\\mathcal P_g(\\rho(h)P),\n \\tag{GR9}\n$$\nwhere $\\rho$ is the **untwisted** compact action on the polynomials. This follows by multiplying the two transformed creation columns by $h_P^t,h_Q^t$. The identity concerns the polynomial after the prefactor has been removed, so neither determinant component requires a path from the identity.",
+      "uses": [
+        "AlternatingPolynomialRows"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "OrthogonalOppositeExchange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/transverse.md §GC1",
+  "statement": "After the two signed symmetric Fourier exchanges (GC2), the finite family in (GW8) satisfies (GC4) with kᵢ=m+1−pᵢ/2 and the two indicated column fields. Both half trace corrections are retained.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalRadialOperators",
+    "OrthogonalGramExtension",
+    "OrthogonalFrameOpen",
+    "ACO1"
+  ],
+  "bmsz": {
+    "issue": 462,
+    "scope": "For the smaller symplectic space at I103 use the fixed opposite positions, frame action and simple radial module of GW1–6. The two Gram matrices are exchanged with the symmetric derivatives specified there. On the transverse position chart use the connected diagonal stabilizer before applying the determinant root on the indicated cover.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two exchanges and the actual smaller pair on the transverse chart in lean/blueprint/papers/ac/transverse.md §GC1.",
+  "proof": [
+    {
+      "text": "Write $V_0=R\\oplus R^*$ for the smaller symplectic space called $V$ in GW1. Reserve $U,V$ in this chapter for symmetric graph matrices. In the first block the column entries of a vector are $(q,p')$ in $R,R^*$, and in the second use the primed ordering $(p',-q)$ in $R^*,R$. This is a symplectic basis change. In either ordering the first components are position variables in $X_i$, transposed to give $p_i$ rows. The second are the symbols of **negative** derivatives. Indeed evaluating the Weyl letters by $\\omega(u,f)$ as in O1 gives the bracket of the second component with the first equal to $-1$ on a paired entry.\n\nUse the following expressions of the same Lie letter $Y$ in the two bases.\n$$\n Y_i=\\begin{pmatrix}\\alpha_i&\\beta_i\\\\ \\gamma_i&-\\alpha_i^t\\end{pmatrix},\n \\qquad\n (\\alpha_2,\\beta_2,\\gamma_2)=(-\\alpha_1^t,-\\gamma_1,-\\beta_1).\n$$\nThe two off-diagonal blocks are symmetric. In one block, omitting the subscript and writing $p$ for the number of rows, the Weyl action is\n$$\n  -\\sum_{i,j,a}\\alpha_{ij}X_{aj}\\partial_{X_{ai}}\n     -\\tfrac p2\\operatorname{tr}\\alpha\n     +\\tfrac12\\sum_{i,j,a}\\beta_{ij}\n                    \\partial_{X_{ai}}\\partial_{X_{aj}}\n     -\\tfrac12\\operatorname{tr}(\\gamma S).\n \\tag{GC1}\n$$\nTo verify it, the commutators with the column of positions and negative derivatives are the negative of $Y$ on this column. The scalar is fixed by symmetrizing the mixed products, as in O1.",
+      "uses": [
+        "OrthogonalRadialOperators",
+        "OrthogonalGramExtension",
+        "OrthogonalFrameOpen",
+        "ACO1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use symmetric derivatives defined with off-diagonal factor $1/2$ as in GH1. Perform the following algebra isomorphism on $R_{\\rm rad}$, calling the resulting module $\\mathcal F$.\n$$\n         D^{S_i}\\mapsto -U_i/2,\\qquad\n         S_i\\mapsto 2D^{U_i},\\qquad U_1=U,\\quad U_2=-V .\n \\tag{GC2}\n$$\nThe brackets are unchanged since $[D_{ij},S_{kl}]=(\\delta_{ik}\\delta_{jl}+\\delta_{il}\\delta_{jk})/2$. The graph of the first block is $(r,Ur)$ and of the second $(V\\lambda,\\lambda)$. They are complementary precisely when\n$$\n                    d=\\det(1-VU)\\ne0 .\n$$\nDenote this open of pairs by $Y^\\circ$ and the origin by $o$. The group action on each symmetric coordinate, where defined, is\n$$\n       U_i\\longmapsto (c_i+d_i U_i)(a_i+b_i U_i)^{-1},\n       \\qquad g_i=\\begin{pmatrix}a_i&b_i\\\\ c_i&d_i\\end{pmatrix}\n$$\nby applying $g$ to the graph. Put $C_i(g,y)=a_i+b_i U_i$ for $y=(U,V)$. These factors obey $C_i(g_2g_1,y)=C_i(g_2,g_1y)C_i(g_1,y)$ by matrix multiplication, with the group elements in this identity unrelated to the block index. Use the abbreviations\n$$\n \\begin{aligned}\n      \\theta_i(Y,y)&=\\alpha_i+\\beta_i U_i,\\qquad\n      k_i=m+1-p_i/2,\\\\\n      v_Y U_i&=-\\gamma_i+\\alpha_i^t U_i+U_i\\alpha_i+U_i\\beta_i U_i,\n                  \\qquad\n      \\lambda_Y=\\sum_i k_i\\operatorname{tr}\\theta_i .\n \\end{aligned}\n \\tag{GC3}\n$$\nThe field $v_Y$ differentiates functions along inverse motion.",
+      "uses": [
+        "OrthogonalRadialOperators",
+        "OrthogonalGramExtension",
+        "OrthogonalFrameOpen",
+        "ACO1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take a finite-dimensional algebraic $G'$-subspace $L$ in (GW8) with nonzero image. Fix a finite space $W$ of frame functions containing all of its coefficients on the frame side, stable under the column group $\\mathrm{GL}_m\\times\\mathrm{GL}_m$. Let $\\rho$ act on those functions by pullback of left changes on the transposed frames $A_i^t$. Thus a letter $\\theta$ in one factor acts by $-\\sum_{i,j}\\theta_{ij}E_{ji}$ in (GW9). Write $\\phi(Y)$ for the generator in $B'$. The transformed map $\\mathcal L:L\\to W\\otimes\\mathcal F$ satisfies\n$$\n       \\mathcal L(Yl)=\n       \\big(v_Y+\\lambda_Y+\\phi(Y)+d\\rho(\\theta_1,\\theta_2)\\big)\n                        \\mathcal L(l).\n \\tag{GC4}\n$$\nHere is a termwise check. The $\\gamma$ term gives $-\\operatorname{tr}(\\gamma D^{U_i})$. In the mixed term (GW9) gives $2\\sum_l D^{U_i}_{jl}(U_i)_{li}$ after including the minus sign of (GC1), before the scalar and frame terms. Commuting the derivative to the right gives the scalar $(m+1)\\delta_{ij}$ and the field of $\\alpha^t U_i+U_i\\alpha$. In the quadratic derivative term the first summand of (GW9) gives $\\sum_{l,k}D^{U_i}_{lk}(U_i)_{li}(U_i)_{kj}$. Its scalar after commuting is $(m+1)(U_i)_{ij}$ and the derivative part contracts with $\\beta$ to the field of $U_i\\beta U_i$. The next summand supplies $-p_i(U_i)_{ij}/2$. Finally the cross terms give $-\\sum_{i,l}(\\beta U_i)_{il}E_{li}$, completing the frame term. This proves (GC4) including both scalar corrections.",
+      "uses": [
+        "OrthogonalRadialOperators",
+        "OrthogonalGramExtension",
+        "OrthogonalFrameOpen",
+        "ACO1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

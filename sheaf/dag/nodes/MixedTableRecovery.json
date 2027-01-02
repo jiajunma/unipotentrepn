@@ -1,0 +1,102 @@
+{
+  "id": "MixedTableRecovery",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-operators.md §I115",
+  "statement": "Every full mixed simple is determined by its two tables with zero u diagonal, the permitted bits and one residual good simple. Impossible residual signatures or an empty residual packet force emptiness. In all cases these give a finite bound.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedSimpleLift",
+    "MixedPositionTables",
+    "MixedFlagFibre",
+    "MixedExcessExcluded",
+    "MixedResidualFibre",
+    "UnitaryOrdinaryCoverage",
+    "UnitaryStarredCoverage",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 628,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/ac/insertion.md",
+      "lean/blueprint/papers/ac/levi.md",
+      "lean/blueprint/papers/ac/parabolic-core.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual full operator image, recovery and one-pair embedding for A-2.1 in lean/blueprint/papers/lifts/mixed-operators.md §I115.",
+  "proof": [
+    {
+      "text": "Use FO1–4 on the lift\nin I114, setting $D=d$ there. At the **last**\nplane the coefficient parameter has only good\nrows. The primitive line in FO3 is thus excluded\nby opposite residues even for repeated bad\nheights. At residual rank zero the line cannot\noccur. In $M$ an isolated diagonal eigenline\nwould give an even weight on a torus whose\ncentral sign must act by $-1$. Thus\n$R=U$, the diagonal of $u$ vanishes, and\nthe surviving data consist of\n$$\n   (u_{ij},a_{ij}),\\qquad\n   k_i=\\sum_j(u_{ij}+a_{ij}),\\qquad\n   (\\sigma_i)_{a_{ii}>0},\\qquad N .\n$$\nBoth tables are symmetric nonnegative integral.\nIn the starred rows $a_{ii}$ is even and there\nare no $\\sigma_i$. In the other rows use one\nbit per nonzero diagonal of $a$. For $N$ use a\n**single** residual good simple, with the root\nremoved on the linear factor in $M$. Indeed the\ndifferential after the divisions of FO4 vanishes\non each connected linear group. Each vector is\nin a finite rational span, so exponentials act\ntrivially there and generate the identity component.\nThe remaining determinant involutions give joint\ncharacter spaces. Each is stable under the residual\nalgebra and group and restoring all the removed\ncharacters preserves these submodules. This proves\nthe stated simplicity, also with the two points at\nzero. The unipotent kernel in FO4 acts trivially\nafter division since its logarithms have zero\nresidual action and zero flag traces. At a fixed\ntable identify the residual space with a fixed\nmodel **once**, for all candidates. All choices\nof compact frame for that model differ by its\nfull compact complexification.",
+      "uses": [
+        "MixedSimpleLift",
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedExcessExcluded",
+        "MixedResidualFibre",
+        "UnitaryOrdinaryCoverage",
+        "UnitaryStarredCoverage",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This datum determines the original pair by\nFO2 and I114. In $B,D$ the full compact group\ntakes both orientations together when a maximal\nplane is possible. In $D^*$ the dimension of its\nintersection with $V_i$ at a maximal plane is\n$\\sum_{i<j}u_{ij}$ by FO4. This fixes its component.\nFor clarity, two maximal planes in a symmetric\nspace in dimension $2m$, meeting in dimension $t$,\ncan be put in a Witt basis in which just $m-t$\npairs are interchanged. Lift a basis of their common\nspace, take dual bases for the two opposite images\nin its perpendicular quotient, then complete the\ncommon space by its dual as in FO1. Each interchange\nhas determinant $-1$, while a plane stabilizer has\ndeterminant one by its diagonal blocks. This proves\nthe parity rule by comparison to $V_i$. No sign\nfor a second orientation can be assigned to the\nsame table. We never impose a separate exact\nPfaffian character in this calculation.\n\nThe last plane removes $m$ from each required\nsignature by FO4. If these dimensions are impossible\nthere is no original simple. Otherwise let $h$ be\nthe size of the residual full good packet. This is\nfinite by I92 and\nI109. Thus $h=0$ forces\nthe mixed packet empty. At positive $h$ we already\nhave a finite bound, using all such tables, bits\nand $N$. This bound alone need not give the\nsharp number of columns. In particular we have\nnot used the opposite-residue test on a proper\nprefix with a mixed residual character.",
+      "uses": [
+        "MixedSimpleLift",
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedExcessExcluded",
+        "MixedResidualFibre",
+        "UnitaryOrdinaryCoverage",
+        "UnitaryStarredCoverage",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

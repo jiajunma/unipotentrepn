@@ -1,0 +1,90 @@
+{
+  "id": "AlternatingRotationParity",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/rotation.md §GR4",
+  "statement": "In the frame transport of the smaller pair, (GR11) changes the connection to ordinary derivatives. If e_P+e_Q is odd, a power of Δ clears all denominators of any section and gives (GR13) before projection.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingFormalRotation",
+    "AlternatingFrameData",
+    "AlternatingGraphConnection",
+    "ACOC2i",
+    "ArrowStabilizerFibre",
+    "ACV1"
+  ],
+  "bmsz": {
+    "issue": 496,
+    "scope": "Positive initial tie in C or genuine M. Use the attained chart of I100 and the actual I87 polynomial presentation of its smaller T with its two orthogonal determinant exponents. Put 2ℓ equal to the defining size two deletions down. The two blocks may be interchanged. Denote the two normalized frame matrices in (GR4) by C and D.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Formal transport on the preceding polynomial quotient at a tied alternating step in lean/blueprint/papers/ac/rotation.md §GR4.",
+  "proof": [
+    {
+      "text": "On $\\Delta\\ne0$ use $\\mathcal J$ of GP2 in the transported frame $g$ of (GR4). A section $v$ has a regular value $v_g$ on the space of these frames and satisfies $v_{gh}=h^{-1}v_g$ in $T$. The value is a finite sum of vectors times regular coefficients in $Z,\\Delta^{-1},C,D$. Indeed this space of frames is an affine locus given by (GR4) with $\\Delta$ inverted. The bundle description in GP3 pulls back to a trivial one there. The two frame inverses are already polynomial by their Gram identities.\n\nLift $v_g$ to a finite sum in (GR2) with the same covariance in the frame variables. To do this first lift the finitely many coefficient vectors, then average the lift under right frame translation coupled with the action on (GR2). This uses the compact forms of the two row groups and only a finite span of translates. It preserves the image since the original value is invariant under the coupled action. For a subquotient first lift to its giving submodule. Denote the resulting covariant expression by $\\tilde v_g$. Apply $\\mathcal P_g$ to the polynomial factors of this expression. By (GR9) the result transforms under right frame change by $\\chi^{-1}=\\chi$. Thus it can be written\n$$\n       (\\det C)^{e_P}(\\det D)^{e_Q}\n                   \\sum_j Q_j(Z,\\Delta^{-1},X,Y)\\otimes u_j ,\n                   \\qquad u_j\\in E .\n \\tag{GR10}\n$$\nFor a direct proof divide by the two displayed powers, using $(\\det C)^{-1}=\\Delta\\det C$ and the analogous identity for $D$. This gives an invariant polynomial expression with $\\Delta$ inverted. Average a polynomial representative over the two right orthogonal groups. By OC2 the coefficients use the frames only through $CC^t=(1+Z^t Z)^{-1}$ and $DD^t=(1+ZZ^t)^{-1}$. This proves (GR10) with only powers of $\\Delta$ as denominators.",
+      "uses": [
+        "AlternatingFormalRotation",
+        "AlternatingFrameData",
+        "AlternatingGraphConnection",
+        "ACOC2i",
+        "ArrowStabilizerFibre",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Pass now to the formal frames at zero. The operator which changes the differential equation (GP5) into ordinary derivatives is\n$$\n                G=(\\det C)^{n-r}B_T(g),\n                  \\qquad\n                G\\nabla_\\partial v_g=\\partial(G v_g).\n \\tag{GR11}\n$$\nThis follows by (GR6) on $T$. Before mapping to $T$, the expression for $G v_g$ from (GR7) and (GR10) has the exponential in (GR7), the polynomial factors $Q_j$ and a single remaining scalar\n$$\n    (\\det C)^{n-r-\\ell+e_P}(\\det D)^{e_Q}\n             =\\Delta^{-(1+e_P+e_Q)/2}.\n \\tag{GR12}\n$$\nHere (GR1) is essential. If $e_P+e_Q$ is odd the exponent is an integer. Thus after multiplying the section by a sufficiently large positive power of $\\Delta$, the transformed lift has the form\n$$\n             \\exp(\\operatorname{tr}(Y^t ZX))\n                           \\sum_j P_j(Z,X,Y)\\otimes u_j\n \\tag{GR13}\n$$\nwith polynomial coefficients in **all** variables. This equality is in the full polynomial oscillator with formal $Z$ coefficients. In the subquotient case the original transformed lift takes values in the giving submodule by (GR6). The polynomial factors on the right need not separately belong to that submodule.",
+      "uses": [
+        "AlternatingFormalRotation",
+        "AlternatingFrameData",
+        "AlternatingGraphConnection",
+        "ACOC2i",
+        "ArrowStabilizerFibre",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

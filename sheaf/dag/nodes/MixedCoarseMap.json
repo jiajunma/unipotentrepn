@@ -1,0 +1,119 @@
+{
+  "id": "MixedCoarseMap",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/flag-refinement.md §FR2",
+  "statement": "For a prefix or merged cut the operators are related by (FR1), the trace shifts add and the coarse map has the same global word image and isomorphic local rings over the top.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedWordImage",
+    "MixedOperatorFrames",
+    "MixedOperatorTop",
+    "ACLA2",
+    "ACLA3",
+    "ACI2",
+    "SingleFlagIdeal",
+    "ACPB1",
+    "ACPB2",
+    "ACPB3"
+  ],
+  "bmsz": {
+    "issue": 650,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Comparison at a projected flag in the proof of A-2.1 in lean/blueprint/papers/ac/flag-refinement.md §FR2.",
+  "proof": [
+    {
+      "text": "Write $p:X\\to Y$ for one of the two flag changes, from the fine space to the coarse one. On a chart of $Y$ use a frame $e(y)$. The fibre $X_0$ is either an ordinary Grassmannian for the merged block or an isotropic flag space in the residual quotient. The two operator algebras there have the forms\n$$\n \\begin{aligned}\n   \\mathcal A_Y &= D_Y\\otimes B_1\\otimes D_0,\\\\\n   \\mathcal A_X &= D_Y\\otimes B_1\\otimes \\mathcal A_0 ,\n \\end{aligned}\n \\tag{FR1}\n$$\nwhere $B_1$ retains untouched coefficients and $D_0$ is the image of the enveloping algebra on $X_0$ with operator algebra $\\mathcal A_0$. These formulas identify the coarse action on the fine space by the map of (FL3) on the last factor. In the second line the chart is a product, with the last factor still allowed its own finite chart cover.",
+      "uses": [
+        "MixedWordImage",
+        "MixedOperatorFrames",
+        "MixedOperatorTop",
+        "ACLA2",
+        "ACLA3",
+        "ACI2",
+        "SingleFlagIdeal",
+        "ACPB1",
+        "ACPB2",
+        "ACPB3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For verification take a Levi frame $v(z)$ for the fibre. The product frame $e(y)v(z)$ transports an ambient infinitesimal change first to $v_Y$ and the outer compensator of (FL1). The radical of the coarse parabolic acts trivially on the fibre and is still in the radical of the refined parabolic. Split the Levi part of the compensator by the inner frame. This gives the fibre derivative and its own compensator, with the coefficients on the left. The scalar traces add because the coarse radical is an invariant subspace in the refined radical with quotient the inner one. Equivalently use the two applications of the first-order frame identity preceding (FL2). On an overlap an outer parabolic change acts on the fibre by its Levi action. Its logarithmic derivative in (FL2) is represented on the fibre by just the inner operator of (FL1) plus the outer scalar term. This proves (FR1), intertwining the global Lie letters and the compact action, including on sheets.",
+      "uses": [
+        "MixedWordImage",
+        "MixedOperatorFrames",
+        "MixedOperatorTop",
+        "ACLA2",
+        "ACLA3",
+        "ACI2",
+        "SingleFlagIdeal",
+        "ACPB1",
+        "ACPB2",
+        "ACPB3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the coarse flag use the greatest quotient on the merged or residual factor by FR1. Its top incidence has one flag over the ambient top and the required reducedness. For the cut, refine the linear transformation by its kernel flag as in LA2–LA3, using decreasing order for the two linear heights. A rank drop would give a projective line of refinements, impossible at a unique fine flag. For a prefix the middle top is forced at each insertion by I2. Conversely every coarse top has such refinements, using the mixed incidence for the omitted suffix. These statements give the same complex image and the regular inverse on the top by forgetting part of the fine flag. Reducedness follows from the chart rings with the actual Levi equations, then HF6 for the image algebra, just as in FL2. The scalar on the invariant center is unchanged by (FR1), or by the two ordered projections of PB1. Thus FL3 and FL5 apply on $Y$. In fact the two global image algebras agree since on each chart the last-factor map in (FR1) is injective on the family of all fibre charts. This checks also the case of an entirely bad even orthogonal suffix when its two components are needed in the coefficient algebra.",
+      "uses": [
+        "MixedWordImage",
+        "MixedOperatorFrames",
+        "MixedOperatorTop",
+        "ACLA2",
+        "ACLA3",
+        "ACI2",
+        "SingleFlagIdeal",
+        "ACPB1",
+        "ACPB2",
+        "ACPB3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

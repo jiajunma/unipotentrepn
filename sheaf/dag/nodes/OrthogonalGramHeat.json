@@ -1,0 +1,71 @@
+{
+  "id": "OrthogonalGramHeat",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/gram-heat.md §GH2",
+  "statement": "For ξ=ZᵗZ with s Gram rows the coefficientwise heat identity (GH2) holds. Multiplying the resulting series by a polynomial of U-degree c gives annihilation by 𝓘^(c+1). The reduced rank locus permits b=0 in (GH).",
+  "stmt_deps": [
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 473,
+    "scope": "Use formal series in the entries of the symmetric U of I103 with coefficients polynomial in V. For GH2 and GH4 let 0≤s≤m, and let F be a finite module over the polynomial algebra of the symmetric matrix ξ with support in rank ≤s. Write 𝓘 for the ideal of (s+1)-minors of the trace-paired derivative D. The determinant d has constant term one. GH3 holds for every finite module over a commutative Noetherian ring.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/missing-sign.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Formal heat and finite local detection for one missing determinant in lean/blueprint/papers/ac/gram-heat.md §GH2.",
+  "proof": [
+    {
+      "text": "First put $\\xi=Z^t Z$ for a matrix $Z$ with $s$ rows, using arbitrary commuting entries. Define\n$$\n            L_V=\\frac14\\sum_{\\alpha=1}^s\n                     \\sum_{i,j=1}^m V_{ij}\n                    \\partial_{Z_{\\alpha i}}\\partial_{Z_{\\alpha j}} .\n$$\nThe following equality holds coefficientwise in $U$.\n$$\n      \\exp(L_V)\\exp\\big(\\operatorname{tr}(Z^t ZU)\\big)\n          =d^{-s/2}\\exp\\big(\\operatorname{tr}(Z^t Z J)\\big).\n \\tag{GH2}\n$$\nTo prove it replace $V$ on the right by $tV$. The new matrix $J_t$ satisfies $\\partial_t J_t=J_t V J_t$ by differentiating its inverse factor. Also\n$$\n       \\partial_t\\det(1-tVU)\n             =-\\det(1-tVU)\\operatorname{tr}(V J_t)\n$$\nby the cofactor formula. Applying $L_V$ to the exponential with $J_t$ gives that exponential times\n$$\n      \\tfrac s2\\operatorname{tr}(V J_t)\n          +\\operatorname{tr}(Z^t Z J_t V J_t).\n$$\nIndeed one derivative gives twice the corresponding entry of $ZJ_t$. The second either differentiates this linear factor or repeats the exponential derivative. Thus the proposed right side solves $\\partial_t G=L_VG$ with the given value at $t=0$. The coefficients in $t$ are forced successively by division by positive integers. Each coefficient in $U$ is polynomial in $t$ since $L_V$ lowers degree in $Z$ by two. Setting $t=1$ proves (GH2).",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "An operator given by one minor of $D$ kills $\\exp(\\operatorname{tr}(Z^t ZU))$ since its value on $Z^tZ$ is zero by the rectangular factorization. It commutes with $L_V$. Thus every such minor kills the right side of (GH2), before specializing $Z$. If a series $G$ is killed by each minor, $\\mathcal I^{c+1}$ kills $QG$ whenever $Q$ has $U$-degree at most $c$. In fact in applying a minor, the term with no derivative on $Q$ is zero. Every other term lowers its degree and the remaining derivatives of $G$ are still killed by the minors. This proof works for polynomials with coefficients in any commutative algebra.\n\nEvery complex symmetric matrix of rank at most $s$ factors as $Z^t Z$, by diagonalizing the nondegenerate part and taking square roots with zero rows added if needed. Hence the coefficients of each minor applied to the expression with general $\\xi$ at $b=0,P=1$ belong to the vanishing ideal of the rank locus. If this ideal kills $F$, the polynomial multiplier argument with $Q=P d^b$ gives (GH) with $L=1+\\deg_U P+mb$. This includes $s=0$ with the empty row matrix.\n\nFor a numerical check take $m=2,s=1,Z=0,V=1_2$ and write $U$ with diagonal $u,w$ and off-diagonal $v$. In $((1-u)(1-w)-v^2)^{-1/2}$ the coefficients of $uw$ and $v^2$ are $1/4$ and $1/2$. At zero the operator $\\partial_u\\partial_w-\\frac14\\partial_v^2$ gives $1/4-1/4=0$. Omitting the off-diagonal half would fail already in this degree.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

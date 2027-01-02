@@ -12,9 +12,10 @@
 
 Use the six isometry groups of **Counting** first. Take
 a simple admissible pair in the specified packet. In good
-parity use A-2.4. For positive orthogonal dimension A-5.2
-also realizes each special simple as the restriction of a
-full good pair, so it inherits the form. In the mixed case
+parity use [the records of I88](good-records.md). In
+positive orthogonal dimension each special simple occurs
+on restriction from a positive full good pair by the
+last argument of [I29](paired-tests.md). In the mixed case
 use [S1–S4](../counting/mixed.md). Existence of the pair
 forces relevance by S1. In the two starred rows S4 supplies
 an induction containing the pair. In positive entirely
@@ -98,14 +99,26 @@ if neither real plane is possible no full simple exists.
 
 ## U3. Positive forms for the ten pairs
 
-For the positivity assertion of U1 use the direct
+In the six isometry rows let $s$ count the bad pairs
+with repetitions. Use I109 and I92 directly at $s=0$.
+For $s>0$, [I115](mixed-operators.md) excludes impossible signatures and
+empty residual packets. When $s=1$, I117 embeds the
+simple in the normalized sections on the real open
+orbit. Its pulled-back form suffices.
+
+For $s\ge2$ take the full-group bound of [I131](mixed-plane.md) and
+the positive columns of I132. By I133 it suffices
+to separate the multiplicity columns. At $bh\le1$
+this follows from nonvanishing or emptiness.
+For the cases left over use the following route.
+In U1 use the direct
 [finite test and coverage argument I25–29](paired-tests.md).
 At the entirely bad $D$ end it uses only membership of
 the constituents in the selected exact packet and
 separate split frames. U1 also records the proof via
 the stronger classification on that end.
 
-In $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.
+Still with $s\ge2$, in $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.
 For a simple full orthogonal pair of positive dimension,
 the special restriction in U2 is a finite direct sum of
 pairs covered by U1. Use the sum of their positive forms

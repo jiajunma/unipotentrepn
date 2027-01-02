@@ -1,0 +1,81 @@
+{
+  "id": "UnitaryStarredBoundary",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/good-records.md §I91",
+  "statement": "The boundary of every signed starred top at good parity has codimension at least three, with the empty boundary allowed.",
+  "stmt_deps": [
+    "UnitaryRecordData"
+  ],
+  "proof_deps": [
+    "UnitaryStarredSurvival",
+    "ACD1",
+    "ACL2",
+    "ACOrbitHalves",
+    "ACG1"
+  ],
+  "bmsz": {
+    "issue": 447,
+    "scope": "The six good isometry rows with the prescribed sectors of Table 2.1. Work on full pairs with ordered signature. At a starred top use the reduced ambient equations at the stable ideal for the full good list. The ordinary finite rules use the input and output signs before any final determinant.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/Orbit/BV.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenOrdinary.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenStarProgram.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The finite record recursion and the starred line comparison in lean/blueprint/papers/lifts/good-records.md §I91.",
+  "proof": [
+    {
+      "text": "Let $F$ be any signed top in I90 for the given\nlist. Every orbit in $\\overline F\\setminus F$\nhas codimension at least three in $\\overline F$.\nIn particular the two denominators\ncan be used at this orbit.\n\nWrite $c_i$ for the columns on $F$, $c'_i$ on the\nboundary, with trailing zeros. Put $\\varepsilon=1$\nin orthogonal type and $-1$ in alternating type and\n$$\n a_i=c_i-c_{i+1},\\qquad b_i=-\\varepsilon(-1)^{i+1},\n \\qquad w_i=\\sum_{j\\le i}(c'_j-c_j),\\qquad w_0=0 .\n$$\nHere $w_i$ is the rank loss of the $i$th power.\nIt is nonnegative by the minors, even by D1 and\nzero if $c_{i+1}=0$. At least one loss is positive.\nIndeed at fixed shape the ranks of each power on\nthe two grades can only drop and their sum is fixed.\nTheir differences at successive powers determine\nthe graded chain counts of D1. A specialization\nof unchanged shape would be in $F$.\n\nWhenever $w_i>0$ we have $a_i+b_i\\ge1$. For\n$b_i=1$ this follows from the order of the columns.\nFor $b_i=-1$ the gap in question follows the first\northogonal column or the end of a designated pair\nin I90. The left column is a dual entry increased\nby one. Its positive successor is the next entry\ndecreased by one, so the gap is at least two.",
+      "uses": [
+        "UnitaryStarredSurvival",
+        "ACD1",
+        "ACL2",
+        "ACOrbitHalves",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the commuting endomorphisms have\ndimension $\\sum c_i^2$ by summing $\\min(d,d')$\non pairs of chain lengths. The adjoint exchanges\nunequal lengths. On a fixed length $d$, on the\npower $j=0,\\ldots,d-1$ of the chain operator it\nis $(-1)^j$ times the primitive adjoint. This\nlast adjoint has trace $\\varepsilon(-1)^{d-1}a_d$,\nby exchanging the two tensor factors via the\nprimitive form. Taking the negative eigenspace\ngives the isometry centralizer dimension\n$(\\sum c_i^2-\\varepsilon\\sum_{i\\ {\\rm odd}}a_i)/2$.\nSubtracting the two ambient orbit dimensions and\nusing $c'_i-c_i=w_i-w_{i-1}$ gives the loss\n$$\n   \\sum_i w_i(a_i+b_i)\n       +\\frac12\\sum_i(w_i-w_{i-1})^2\\ \\ge\\ 2+4 .\n$$\nIndeed a positive even loss contributes at least\ntwo to the first sum, and the sequence must rise\nfrom and return to zero. Compact-complex orbit\ndimensions are half the ambient dimensions by\nthe trace transpose argument in I42. Finiteness\nin D1 now proves the assertion for the boundary.",
+      "uses": [
+        "UnitaryStarredSurvival",
+        "ACD1",
+        "ACL2",
+        "ACOrbitHalves",
+        "ACG1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

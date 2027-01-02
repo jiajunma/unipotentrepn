@@ -1,0 +1,86 @@
+{
+  "id": "OrdinaryStrictInjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/ordinary-descent.md §I98",
+  "statement": "At a strict alternating deletion the positive chart injects simple classes into shorter ordered orthogonal classes at (u,v)=(n−K₊,K₊), with K₋=u. Shorter exhaustion gives the injection into complete records.",
+  "stmt_deps": [
+    "OrdinaryDeletionData"
+  ],
+  "proof_deps": [
+    "OrdinaryPositionRanks",
+    "OrdinaryReachedFibre",
+    "AlternatingNormalFibre",
+    "AlternatingTopComparison",
+    "ArrowStabilizerFibre",
+    "ArrowPositionSupport",
+    "OrdinaryCoupledSimple",
+    "UnitaryRecordInjection"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "Simple full ordinary good packet members as in I88, with their actual stable greatest ideals and prescribed covering sectors. I93 includes empty groups. I94–95 use a nonempty list. I96–98 and I100–102 are for an alternating target C or M. In I97 and the rotation exclusion assume the actual smaller pair is constructed. I102 is an induction implication with shorter orthogonal exhaustion as its premise.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The first descent of an arbitrary competitor and the alternating part of the simultaneous record induction in lean/blueprint/papers/lifts/ordinary-descent.md §I98.",
+  "proof": [
+    {
+      "text": "Fix the good list, ordered group and sector at\nthe target. Suppose the first two rows satisfy\n$x>y$ in $C,M$, including a missing second\nrow. For a simple competitor $M_0$ use I96a\nwith positive positions. Both ranks at the\nchosen point are maximal since $d=0$. The\nsmaller ordered signature is\n$$\n               (u,v)=(n-K_+,K_+),\\qquad K_-=u .\n$$\nThere is only one possible $M_0$ up to\nisomorphism for each isomorphism class of $T$\nat its ordered signature. Indeed that signature\nfixes the rank and hence the nondegenerate\nposition orbit. Undoing the same column\ncharacter in (SC2) identifies the stabilizer\nmodules for two equal outputs. By I60 and\nI58 this identifies the equivariant simples\n$N$ and by OQ2 the original pairs.\n\nIf each shorter orthogonal simple is a constructed\none, use its inner record with its final bit as\nthe selection $\\delta$ in I88. This gives an\ninjection into the complete alternating records.\nThe final bit is fixed at zero on empty $D$ and\nis free even for the orthogonal line below a\nlone row of $M$. The counting record need only\ndetermine $M_0$ up to isomorphism. It need not\nbe its record in the positive construction.",
+      "uses": [
+        "OrdinaryPositionRanks",
+        "OrdinaryReachedFibre",
+        "AlternatingNormalFibre",
+        "AlternatingTopComparison",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "OrdinaryCoupledSimple",
+        "UnitaryRecordInjection"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

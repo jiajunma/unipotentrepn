@@ -1,0 +1,79 @@
+{
+  "id": "OrthogonalRadialOperators",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/witt-frames.md §GW6",
+  "statement": "On the generators (GW8) the symplectic differential uses (GW9) with the frame derivatives and the exact constants. The two-block sum and coefficient action intertwine the given symplectic Lie action.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalGramExtension",
+    "OrthogonalGramTwists",
+    "OrthogonalIsotropicVectors",
+    "ACO1"
+  ],
+  "bmsz": {
+    "issue": 472,
+    "scope": "In a nonempty ordinary orthogonal good step of I94–95 fix an arbitrary member and a contributing signed top. Use the ordered Lagrangians and rank notation in I103. Keep the full row group through every restriction. On a frame chart a differential module includes the commuting smaller quotient B′.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Descent on a full Gram frame open and the finite symplectic family in lean/blueprint/papers/ac/witt-frames.md §GW6.",
+  "proof": [
+    {
+      "text": "We record the operator calculation which makes (GW8) useful. On one block use orthonormal rows for the calculation. Then $A=CX$ for a fixed projection with $CC^t=0$, since it selects the isotropic frame. Put\n$$\n   D_{ij}^S=\\frac{1+\\delta_{ij}}2\n                  \\frac{\\partial}{\\partial S_{ij}}\\quad(i\\le j),\n   \\qquad D_{ji}^S=D_{ij}^S,\\qquad\n   E_{ji}=\\sum_b A_{bj}\\partial_{A_{bi}}.\n$$\nOn the expressions (GW8), multiplication by $X^tX$ is multiplication by $S$. Writing $D=D^S$ just in the following formulas gives\n$$\n \\begin{aligned}\n   \\sum_a X_{aj}\\partial_{X_{ai}}\n      &\\longmapsto 2\\sum_l S_{jl}D_{li}+E_{ji},\\\\\n   \\sum_a\\partial_{X_{ai}}\\partial_{X_{aj}}\n      &\\longmapsto 4\\sum_{l,k}S_{lk}D_{li}D_{kj}\n              +2pD_{ij}+2\\sum_l(E_{li}D_{lj}+E_{lj}D_{li}).\n \\end{aligned}\n \\tag{GW9}\n$$\nIndeed a first derivative on a radial section is $2\\sum_l X_{al}D_{li}$. A derivative on the frame factor uses $C_{ba}\\partial_{A_{bi}}$. The second derivative of a frame function contracted on the row indices vanishes by $CC^t=0$. Differentiating the first linear coefficient gives $2pD_{ij}$, and the two cross terms give the displayed general linear fields. The same identities hold for matrix entries of the module, by the pullback differential in (GW3). They can first be computed after all the localizations in GW4. Their right sides are defined without $g^{-1}$ or $c^{-1}$ on (GW8), and the injections of GW4–GW5 prove equality there. The coefficient algebra acts on $R_{\\rm rad}$ itself.",
+      "uses": [
+        "OrthogonalGramExtension",
+        "OrthogonalGramTwists",
+        "OrthogonalIsotropicVectors",
+        "ACO1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular for the diagonal symplectic differential $j$, applying (GW9) in both blocks to $\\mathcal L(v)$ gives exactly $\\mathcal L(jv)$. Only the sums defining $j$ need preserve the chosen finite span of global vectors. Individual quadratic operators need not preserve it. The use of $P_i$ rather than the full row groups is important. For example in two hyperbolic rows and one column the delta module along one isotropic coordinate line has connected row weights all strictly of one sign. In coordinates $a,b$ of opposite weights $-1,1$, its vectors $a^j\\partial_b^k\\delta$ with $b\\delta=\\partial_a\\delta=0$ have weights $-1-j-k$ since $b\\partial_b\\delta=-\\delta$. Even after adjoining the reflected module to carry the full row group, neither determinant sector contains an invariant under the connected group. The subgroup fixing the selected isotropic projection can see a nonzero section.\n\nFor #472 use `BMSZ.AC.DualDescent.witt_frame_radial`, `radial_simple_extension` and `finite_symplectic_generators`. Given the ordered chart data at $F$, the two bits (GW2) and $R_{\\rm rad}$ recover $N$ by (GW3) and invariant extension in DL1. The full symplectic equivariance of this recovery follows from GW1. The next step will recover $R_{\\rm rad}$ itself from a smaller simple using (GW9).",
+      "uses": [
+        "OrthogonalGramExtension",
+        "OrthogonalGramTwists",
+        "OrthogonalIsotropicVectors",
+        "ACO1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

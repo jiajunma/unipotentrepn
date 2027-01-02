@@ -1,0 +1,119 @@
+{
+  "id": "AlternatingProjectedFrame",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/rectangular.md §GP2",
+  "statement": "On A onto, after partial exchange and the corrected column action the mixed module is pulled back under AB from a simple H-equivariant coefficient module. Its inverse exchange on Z=P→Q has the normal-kernel fibre T at zero.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingFrameData",
+    "OrdinaryRelativeFrame",
+    "AlternatingNormalFibre",
+    "ArrowPositionSupport",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowPartialExchange"
+  ],
+  "bmsz": {
+    "issue": 494,
+    "scope": "Use the attained nondegenerate position chart of I100 with column space R and ordered smaller pair T in the sign convention of SC3. Keep the original H action on all vector spaces. GP4 and GP5 additionally assume that the opposite coordinate maximum is l=n−k.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two partial exchanges and the graph connection for actual ordinary packets in lean/blueprint/papers/ac/rectangular.md §GP2.",
+  "proof": [
+    {
+      "text": "Write $X=(A,C)^t$ in block-column notation, with $A:R\\to P$ and $C:R\\to Q$. On the open where $A$ is onto, the support has $C=ZA$. Indeed $\\operatorname{rank}X\\le k$ everywhere and $A$ has rank $k$. The open meets the support since the nondegenerate image can be moved to $P$. Make the following partial Fourier change, with dual position $B:Q\\to R$.\n$$\n             \\partial_{C_{ij}}\\mapsto B_{ji},\n               \\qquad C_{ij}\\mapsto-\\partial_{B_{ji}}.\n \\tag{GP1}\n$$\nPut $D=AB\\in\\operatorname{Hom}(Q,P)$. Before the change take the pivot $A=(A_1,A_2)$ with $A_1$ square invertible, and use the coordinates\n$$\n                   Z=C_1 A_1^{-1},\\qquad F=C_2-ZA_2.\n$$\nAfter the change write $B=(B_1,B_2)^t$ in the matching row blocks. The new coordinates are $A,D,B_2$, with $B_1=A_1^{-1}(D-A_2 B_2)$. By the chain rule each entry of $F$ becomes the negative derivative in the corresponding transposed entry of $B_2$ **at fixed $A,D$**. Also $Z$ becomes the negative transposed derivative in $D$ and $\\partial_Z$ becomes multiplication by the transpose of $D$. This last identity follows by differentiating $C=ZA+(0,F)$ with $A,F$ fixed. All formulas are in trace pairing.",
+      "uses": [
+        "AlternatingFrameData",
+        "OrdinaryRelativeFrame",
+        "AlternatingNormalFibre",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPartialExchange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus the normal kernel $F=0$ in the sense of DL2 becomes the space of sections constant along the translations $B\\mapsto B+K$ with $AK=0$. By (DL1) the entire mixed module is polynomial in the free fibre variables over this kernel. In fact $\\partial_{F}$ before exchange is multiplication by the transpose of $B_2$ afterwards. The kernel and its $D$-derivatives are independent of the pivot. Changing a lift of a base derivative by a vertical vector field kills the kernel. In particular it carries the differential module in $A,D$, with all derivatives at fixed $D$ computed **after** (GP1). This convention avoids a change of normal volume between pivot charts.",
+      "uses": [
+        "AlternatingFrameData",
+        "OrdinaryRelativeFrame",
+        "AlternatingNormalFibre",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPartialExchange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The column group $\\mathrm{GL}(R)$ acts on the mixed positions by $(A,B)\\mapsto(Ag^{-1},gB)$ and fixes $D$. Its Lie action is the vector field plus\n$$\n                   (k-n/2)\\operatorname{tr}\n                      =\\tfrac{k-l}{2}\\operatorname{tr}.\n \\tag{GP2}\n$$\nIndeed the original scalar was $n/2$ times trace, and commuting the $l$ exchanged rows past their derivatives subtracts $l$ times trace. Divide by $\\det_R^{k-n/2}$ in the original action, on the same root as in SC2. This is precisely the twist in (SC2), and removes the deck scalar. The frame $A$ is now a transitive variable with connected stabilizer, a general linear group on the kernel times free lower blocks. Choose sections by pivot completion. The relative argument of DL3 removes this frame on the translation kernel, since the column action is given by its vector fields, with no action on $D$ or $B'$. Equivalently the invariant sections of the kernel are the constant sections in $A$ and generate it freely over the frame functions. This argument works over the entire $D$-space, with no rank hypothesis on $D$.",
+      "uses": [
+        "AlternatingFrameData",
+        "OrdinaryRelativeFrame",
+        "AlternatingNormalFibre",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPartialExchange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We obtain a module $\\mathcal R$ on $D$ such that on $A$ onto the mixed module, with the column action corrected, is\n$$\n                      (A,B)\\longmapsto AB\n                     \\quad\\text{pullback of }\\mathcal R .\n \\tag{GP3}\n$$\nThe action of $H$ on $D$ and $B'$ is the one induced from the two blocks. It acts on the constant sections since it preserves translations and commutes with the column group. The module $\\mathcal R$ is nonzero and simple for the differential algebra with $B'$ and $H$. A proper nonzero submodule would pull back to one on the invariant open, contradicting DL1. This also follows from the product charts with coordinates $A,D,B_2$, which detect nonzero modules and quotients. Sections on the affine $D$-space are understood as in DL1. Write $\\mathcal J$ for the inverse Fourier transform of $\\mathcal R$ with $Z\\mapsto-\\partial_D^t$ and $\\partial_Z\\mapsto D^t$. It is again simple with $H$ retained.\n\nIn the original polarization the normal kernel on $A$ onto now has $A$-constant sections identified with $\\mathcal J$, using the corrected column action. This description commutes with the operators $Z,\\partial_Z$ just calculated and with $H$. In particular at $(A,Z)=((1,0),0)$ the action of $H$ on this graph fibre is the one in (SC2). To bring a moved $A$ back to that point, compensate the row action on $P$ by the column matrix with that block and identity on the kernel. The corrected column action is trivial on constant sections and corresponds on the original fibre to multiplication by $\\det_R^{\\,n/2-k}$. The ambiguity of this compensation is exactly the kernel removed in SC2.",
+      "uses": [
+        "AlternatingFrameData",
+        "OrdinaryRelativeFrame",
+        "AlternatingNormalFibre",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPartialExchange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

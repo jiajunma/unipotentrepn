@@ -1,0 +1,82 @@
+{
+  "id": "OrdinaryRelativeFrame",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/ordinary-descent.md §I99",
+  "statement": "For the product frame charts a strong transitive general linear frame action trivial on base and coefficients gives ordinary pullback. Differential submodules of the pullback with frame and free coordinates are themselves pullbacks, even without equivariance in those variables.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowStabilizerFibre",
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 458,
+    "scope": "Simple full ordinary good packet members as in I88, with their actual stable greatest ideals and prescribed covering sectors. I93 includes empty groups. I94–95 use a nonempty list. I96–98 and I100–102 are for an alternating target C or M. In I97 and the rotation exclusion assume the actual smaller pair is constructed. I102 is an induction implication with shorter orthogonal exhaustion as its premise.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The first descent of an arbitrary competitor and the alternating part of the simultaneous record induction in lean/blueprint/papers/lifts/ordinary-descent.md §I99.",
+  "proof": [
+    {
+      "text": "Here are two details of the frame comparison.\nKeep differential modules with a commuting coefficient\nalgebra as in I57a. On a product of a frame open and\na base, suppose a general linear group acts transitively\non the frame variable, trivially on base and coefficients,\nwith differential its pullback fields. The frames are\nonto maps from a fixed column space, or the dual\ninjections. Then a module with this algebraic action is\nthe ordinary pullback from the base.\n\nIndeed the frame stabilizer is a general linear group\ntimes a free rectangular parameter as a variety. It\nacts trivially on the fibre since its derivative there\nvanishes. To see this for a module over a base, pull\nback the action isomorphism as in I60,\nleaving the base variable unchanged. For a member of\nthe stabilizer Lie algebra the vertical field vanishes\non specializing at the fixed frame, including its\ncoefficients on any derivatives. Each matrix value of\nthe action on a section has zero derivatives by the\ngroup law. Write its finite expression in independent\ncomplex vectors. A rational function of the frame\nstabilizer parameters with zero partial derivatives\nis constant. This works over each base chart even\nif there is torsion in the base. Local sections of\nthe orbit map are given by completing a pivot. Their\ntransports therefore identify the module with functions\ntimes the same base module, independently of the\ncompletion. In this identification the differentials\nin the frame variable are ordinary derivatives since\nthe infinitesimal fields span them. The horizontal\nderivatives and the coefficient action commute with\ntransport and act on the base factor.",
+      "uses": [
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We also need the converse **for submodules** of an\nordinary pullback with free coordinates, without an\nequivariance assumption in those coordinates. On a\nproduct chart with frame coordinates localized at a\npivot and any further polynomial free coordinates,\nclear the pivot denominators of a section of a\ndifferential submodule. Write the result as a\npolynomial in these variables with base coefficients.\nDifferentiate by the multi-index of a term of maximal\ntotal degree. This recovers the coefficient times\na nonzero factorial, with all other terms of that\ndegree killed. Subtraction and induction recover\neach coefficient. The converse inclusion follows by\nmultiplication. Thus every such submodule is a\npullback. On two frame pivots the intersection in\nthe frame variable is nonempty and detects nonzero\nbase modules by tensoring over the ground field.\nIn the changes used here the free variables change\nby affine substitutions over the frame and the\nbase. The constant inclusion of the base module\nis unchanged, so the recovered submodules agree.\nAn action on the product preserving the pullback\nstructure therefore preserves a submodule exactly\nwhen it preserves the corresponding one on the\nbase. Apply I58 to compare\ntwo simple extensions from a common surviving open.",
+      "uses": [
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
