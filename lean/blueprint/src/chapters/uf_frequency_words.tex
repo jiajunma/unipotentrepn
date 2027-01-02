@@ -1,0 +1,85 @@
+\chapter{Ordered words at a limiting frequency}
+\label{chap:uf_frequency_words}
+
+For JAMS A-2.1 and issue \#809 take the common invariant complex inner product space
+with inner product linear in its second variable. The argument uses skew symmetry
+there. The existence and smoothness of the sequence and the scalar identities on the
+specified representation remain separate.
+
+\begin{definition}[Order and symbol]
+  \label{def:ufw_order}
+  \lean{BMSZ.Theory.Paper.JAMS.frequencyWord, BMSZ.Theory.Paper.JAMS.frequencySymbol}
+  \leanok
+  For operators $D_i$ and a word $a=(i_1,\ldots,i_j)$ use $D_a=D_{i_1}\cdots
+  D_{i_j}$ acting on a vector from the rightmost letter first. Write
+  $s(a)=\prod_t\xi_{i_t}$ in $\mathbf C$ for real $\xi$. The empty word acts by the
+  identity and has symbol one.
+\end{definition}
+
+\begin{lemma}[Removing one letter]
+  \label{thm:ufw_head}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_word_error, BMSZ.Theory.Paper.JAMS.frequency_word_conjugate, BMSZ.Theory.Paper.JAMS.frequency_word_separate}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_word_letter}
+  \leanok
+  Let $D_{n,i}$ be skew symmetric and $D_{n,i}u_n-\mathrm i\xi_i u_n\to0$. If $y_n$
+  is bounded and $\langle u_n,y_n\rangle\to c$, then $\langle
+  u_n,D_{n,i}y_n\rangle\to\mathrm i\xi_i c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move $D_{n,i}$ to the first slot with a minus sign. Conjugating $\mathrm i\xi_i$
+  reverses its sign. The remaining inner product has norm at most the error norm
+  times the uniform bound for $y_n$.
+\end{proof}
+
+\begin{theorem}[Limit of each ordered expectation]
+  \label{thm:ufw_limit}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_word_empty, BMSZ.Theory.Paper.JAMS.frequency_word_scalar, BMSZ.Theory.Paper.JAMS.frequency_word_limit}
+  \leanok
+  \uses{def:ufw_order,thm:ufw_head}
+  Assume also $\|u_n\|=1$ and a bound for $\|D_{n,a}u_n\|$ for each word of length
+  below $r$. For every word of length $j\le r$ the expectation on $u_n$ tends to
+  $\mathrm i^j s(a)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The empty expectation is one. For a nonempty word its tail is shorter than $r$.
+  Apply the preceding limit to the tail vectors and the expectation limit from
+  induction. This gives exactly the leading factor in the scalar product.
+\end{proof}
+
+\begin{lemma}[Homogeneous scaling]
+  \label{thm:ufw_scale}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_word_skew, BMSZ.Theory.Paper.JAMS.frequency_word_dilate, BMSZ.Theory.Paper.JAMS.frequency_word_degree}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_word_value, BMSZ.Theory.Paper.JAMS.frequency_word_equation}
+  \leanok
+  \uses{def:ufw_order}
+  Set $D_{n,i}=h_n B_{n,i}$ with real $h_n$ and skew symmetric $B_{n,i}$. The scaled
+  letters are skew symmetric. If $\sum_t c_t B_{n,a_t}u_n=b u_n$ is a finite
+  identity on unit vectors with $j_t=|a_t|\le r$, the sum of the scaled expectations
+  with coefficients $c_t h_n^{r-j_t}$ is $h_n^r b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugation fixes real scalars. Inducting on each word yields
+  $D_{n,a}=h_n^{|a|}B_{n,a}$ by linearity. Take the inner product with $u_n$,
+  distribute over the finite sum, multiply by $h_n^r$ and combine powers without
+  division.
+\end{proof}
+
+\begin{theorem}[Top degree of a scalar relation]
+  \label{thm:ufw_symbol}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_word_positive, BMSZ.Theory.Paper.JAMS.frequency_word_converge, BMSZ.Theory.Paper.JAMS.frequency_word_term}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_word_sum, BMSZ.Theory.Paper.JAMS.frequency_word_cancel, BMSZ.Theory.Paper.JAMS.frequency_word_symbol}
+  \leanok
+  \uses{thm:ufw_limit,thm:ufw_scale}
+  Let $r>0$, $h_n\to0$ and assume the preceding estimates on the scaled letters and
+  shorter words. The scalar identity implies $\sum_{j_t=r}c_t s(a_t)=0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each shorter expectation converges and is multiplied by a positive power of $h_n$.
+  Each term of degree $r$ has no extra power. Take the limit in the finite sum. Its
+  right side vanishes. Uniqueness of limits and cancellation of $\mathrm i^r$ give
+  the conclusion.
+\end{proof}

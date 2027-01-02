@@ -77,3 +77,5 @@ both the principal and strict parts. For general $\lambda$ the
 right action used here is only that of $H$. The rank identities,
 comparison of lines on actual arrows and vanishing of strict terms
 in the first degree are separate inputs to the matrix argument.
+
+[The first homogeneous block](homogeneous-cell.md) applies this decomposition to the two-sided action in the first degree.

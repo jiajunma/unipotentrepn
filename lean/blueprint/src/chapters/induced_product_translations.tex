@@ -1,0 +1,72 @@
+\chapter{Left and right translations in the lifted chart}
+\label{chap:induced_product_translations}
+
+For JAMS Proposition 9.5 and issue \#689 take subgroups $L,P$ of $H$, a law $Z$ on
+the real space $E$, and $w:E\to H$ carrying that law to multiplication. Write
+$q(\ell,b)=\ell w(b)$ for the product homeomorphism onto $P$. Assume a linear
+automorphism $A_\ell$ realizes conjugation on $w$ for each $\ell\in L$.
+
+\begin{lemma}[Move the second component]
+  \label{thm:jpt_product}
+  \lean{BMSZ.Theory.LeviExtension.levi_product_move, BMSZ.Theory.LeviExtension.levi_product_ambient, BMSZ.Theory.LeviExtension.levi_product_multiply}
+  \leanok
+  One has $w(a)\ell=\ell w(A_\ell^{-1}a)$ and
+  $q(k,a)q(\ell,b)=q(k\ell,Z(A_\ell^{-1}a,b))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply conjugation at $A_\ell^{-1}a$ and multiply on the right by $\ell$. Associate
+  the product in $H$, move $\ell$ to the left of $w(a)$ and use the law for $w$.
+  Equality in the subgroup follows.
+\end{proof}
+
+\begin{theorem}[Both translations and continuity]
+  \label{thm:jpt_shift}
+  \lean{BMSZ.Theory.LeviExtension.levi_product_left, BMSZ.Theory.LeviExtension.levi_product_right, BMSZ.Theory.LeviExtension.levi_product_read}
+  \lean{BMSZ.Theory.LeviExtension.levi_product_continuous, BMSZ.Theory.LeviExtension.levi_product_measurable, BMSZ.Theory.LeviExtension.levi_product_pair}
+  \leanok
+  \uses{thm:jpt_product}
+  For $p=q(k,a)$, left translation sends $(\ell,b)$ to $(k\ell,Z(A_\ell^{-1}a,b))$
+  and right translation sends it to $(\ell k,Z(A_k^{-1}b,a))$. If $Z(b,0)=b$, the
+  shift on the left is continuous, hence measurable for Borel structures.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the product formula with $p$ in the two positions. At $b=0$ read the shift as
+  the second coordinate of $q^{-1}(p q(\ell,0))$. This is continuous by composition.
+  Take $(k,a)=q^{-1}p$ to obtain the formulas for any $p$.
+\end{proof}
+
+\begin{lemma}[The product on the two skew slices]
+  \label{thm:jpt_origin}
+  \lean{BMSZ.Theory.LeviExtension.levi_product_zero, BMSZ.Theory.LeviExtension.levi_product_unit, BMSZ.Theory.LeviExtension.levi_product_law}
+  \leanok
+  For the real slices of grades one and two use the half bracket correction and
+  assume bracket closure. Zero is a right identity. With the three grades and the
+  stated local lifts and discrete central kernel of exponent dividing a positive
+  $k$, the power lift carries this law to multiplication.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The half bracket with zero vanishes because both products vanish. Use the grade of
+  each slice in the lifted product formula.
+\end{proof}
+
+\begin{theorem}[The lifted group and its two translation rules]
+  \label{thm:jpt_actual}
+  \lean{BMSZ.Theory.LeviExtension.levi_product_fixed, BMSZ.Theory.LeviExtension.levi_product_family, BMSZ.Theory.LeviExtension.levi_product_translate}
+  \leanok
+  \uses{thm:jpt_shift,thm:jpt_origin}
+  Under the real grading and adjoint laws, for the full inverse images of the
+  diagonal and parabolic conditions, the continuous projection and power
+  construction give a single product chart with the two translation rules. Each
+  coordinate transformation is conjugation by the actual diagonal on both slices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the diagonal action theorem to each projected diagonal and make its
+  bijective linear map an equivalence. Choose these transformations separately on
+  the full preimage. Use the power homeomorphism with the same lift and apply the
+  two translation formulas. The left shift is continuous without a continuous family
+  of chosen lifts.
+\end{proof}

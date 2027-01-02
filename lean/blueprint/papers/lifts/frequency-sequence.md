@@ -67,3 +67,5 @@ fixed word bounds and trace contradiction on the specified action
 remain separate. Integrating the positive pair in
 [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
 precedes the final application of #809.
+
+[Ordered expectations](frequency-words.md) describe the symbol calculation once the scaled vectors and shorter word bounds are available.

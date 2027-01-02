@@ -81,3 +81,5 @@ still realize the subgroups and cover in the chosen frames, verify
 the translation formulas and determine the concrete determinants.
 No weak associated-cycle multiplicity follows from the existence
 of the chart alone.
+
+[The two translations](product-translations.md) use the same chart and distinguish the two shifts.
