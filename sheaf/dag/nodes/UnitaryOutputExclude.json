@@ -8,6 +8,7 @@
   ],
   "proof_deps": [
     "UnitaryObservationChoice",
+    "UnitaryCommonSample",
     "UnitaryFrequencyChart",
     "UnitaryFrequencyFamily",
     "UnitaryFrequencyDirections",
@@ -47,7 +48,8 @@
       "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
       "lean/CombUnipotent/Orbit/Hermitian.lean",
       "lean/blueprint/src/chapters/uf_output.tex",
-      "lean/blueprint/src/chapters/written_givenform.tex"
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/papers/lifts/common-observation.md"
     ],
     "corrections": [
       "papers/BMSZ_JAMS_correction.tex",
@@ -59,9 +61,10 @@
   "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I148.",
   "proof": [
     {
-      "text": "Here are the inputs to frequency_output_exclude\nin the bad alternative used in I147. This is also\nthe last step of its proof. Restrict $h_i,C_i$ to\nthe common subsequence chosen there, using the index $n$\nfor the subsequence. On $W$ set $D_j=dU(Y_j)$.\nIn the notation of S3–4 let $v_n$ be the selected\nsmooth units, $s\\ge3/4$ and $t_j$ the real numbers\nobtained for $A$ and $B_j$. Use\n$$\n x_n=A_{h_n}(\\kappa)v_n,\\qquad\n z_{jn}=\\mathrm i A_{h_n}(\\partial_j\\kappa)v_n .\n$$\nThen $x_n-sv_n$ and $z_{jn}-t_jv_n$ tend to zero,\nand $C_n p(v_n)\\to0$. Formula (S6) gives\n$h_nD_j x_n-\\mathrm i z_{jn}\\to0$ with precisely\nthis sign. The $p$-bound of I147 gives\n$C_n p(x_n)\\le K C_n p(v_n)$ with one fixed $K$.\nFor every ordered word of length less than the\ndefining matrix size, (S5) bounds that word in\nthe $h_nD_j$ on $x_n$ by a constant independent\nof $n$. These are bounds on the first output, so\nno derivative is taken of a sequence merely known\nto converge in norm. Drop an initial segment for\nthe chart for all data at once. The inequality\n(P) holds for **all** of $W$ on each remaining\nindex.",
+      "text": "For the actual actions I170 gives\nthe estimates on the whole finite family before selection.\nHere are the inputs to frequency_output_exclude\nin the bad alternative used in I147. This is also\nthe last step of its proof. Restrict $h_i,C_i$ to\nthe common subsequence chosen there, using the index $n$\nfor the subsequence. On $W$ set $D_j=dU(Y_j)$.\nIn the notation of S3–4 let $v_n$ be the selected\nsmooth units, $s\\ge3/4$ and $t_j$ the real numbers\nobtained for $A$ and $B_j$. Use\n$$\n x_n=A_{h_n}(\\kappa)v_n,\\qquad\n z_{jn}=\\mathrm i A_{h_n}(\\partial_j\\kappa)v_n .\n$$\nThen $x_n-sv_n$ and $z_{jn}-t_jv_n$ tend to zero,\nand $C_n p(v_n)\\to0$. Formula (S6) gives\n$h_nD_j x_n-\\mathrm i z_{jn}\\to0$ with precisely\nthis sign. The $p$-bound of I147 gives\n$C_n p(x_n)\\le K C_n p(v_n)$ with one fixed $K$.\nFor every ordered word of length less than the\ndefining matrix size, (S5) bounds that word in\nthe $h_nD_j$ on $x_n$ by a constant independent\nof $n$. These are bounds on the first output, so\nno derivative is taken of a sequence merely known\nto converge in norm. Drop an initial segment for\nthe chart for all data at once. The inequality\n(P) holds for **all** of $W$ on each remaining\nindex.",
       "uses": [
         "UnitaryObservationChoice",
+        "UnitaryCommonSample",
         "UnitaryFrequencyChart",
         "UnitaryFrequencyFamily",
         "UnitaryFrequencyDirections",
@@ -76,6 +79,7 @@
       "text": "Use the complex space $W$ with its inherited norm,\n$T(g)=U(g)|_W$ and $J:W\\hookrightarrow\\mathcal H$\nthe complex linear isometric inclusion. Each $D_j$\nmaps $W$ to itself and is skew by unitarity.\nTransport is by $\\operatorname{Ad}(g^{-1})Y_j$,\nfrom moving $g$ to the left of $\\exp(tY_j)$.\nIn the native rows take any complex basis of the\ndefining space. For I30–32\nuse the following choices. In the trace words use the\nmatrices of the **trace dual** to the $Y_j$ and\nkeep the $Y_j$ themselves as operators. As in I31\nthe equations on every $y\\in W$ use the sum over\nall ordered tuples and the average over labelled\npermutations for repeated entries as well. The\nsymmetrized words are full invariant central, and\nthe equations extend from the dense invariant pair\nby moving each adjoint word to that pair as in\nP4a. Neither the operator $P$ nor\na projection of $y$ appears in those scalar equations.\nThese are the scalar, domain and output hypotheses\nof the cited declaration for the native groups.",
       "uses": [
         "UnitaryObservationChoice",
+        "UnitaryCommonSample",
         "UnitaryFrequencyChart",
         "UnitaryFrequencyFamily",
         "UnitaryFrequencyDirections",
@@ -90,6 +94,7 @@
       "text": "For every group of I147 the same contradiction is\navailable directly. On a tail $\\|x_n\\|\\ge1/2$, and on the\nunits $x_n/\\|x_n\\|$ the scaled derivatives converge\nto multiplication by $\\mathrm i t_j/s$ in the sense\nof (S9). Indeed subtract $\\mathrm i(t_j/s)x_n$\nfrom $\\mathrm i z_{jn}$ and use both of the first\ntwo limits. All word bounds and vanishing of the\nrescaled test persist. The trace argument S6, expanded in I31,\ngives a nilpotent real trace-dual matrix by vanishing\nof traces through the matrix size. By S7 and P5\nconjugation contracts its coordinates strictly below\n$1/2$ by one actual group element as in I32. On a\ndeterminant-one subgroup the contracting directions\n$[A,A^\\dagger]$ are traceless and their exponentials\nstill belong to the group. The translated version of (P)\nforces the maximum there to be at least one, since\nthe same element multiplies the rescaled test by\nat most its fixed height power. This contradiction\nfinishes (I148), including for the line projection\nin I146.",
       "uses": [
         "UnitaryObservationChoice",
+        "UnitaryCommonSample",
         "UnitaryFrequencyChart",
         "UnitaryFrequencyFamily",
         "UnitaryFrequencyDirections",

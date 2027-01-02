@@ -423,15 +423,40 @@ and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
 
 In [I146](lifts/one-coordinate.md) keep the operator
 $P w=(w,u)u$ on the complete Hilbert space. It is
-nonzero and contractive. In [compactTestNorm_dyadic](../../CombUnipotent/Unitary/UFAppliedAlternative.lean)
-use the real-linear inclusion of the smooth vectors with
-inherited norm. I147 gives [the required finite-dimensional
-images](../../CombUnipotent/Unitary/UFFixedModel.lean) for
-all radii. The maximum of the norms of the real basis
+nonzero and contractive. Apply [column_common_test_alternative](../../CombUnipotent/Unitary/UFCommonAlternative.lean)
+with [F14–16 and I168–169](lifts/common-observation.md).
+[FiniteTypes](../../CombUnipotent/Analysis/ThetaCompactTypes.lean)
+quantifies over abstract tests on the completed space.
+Quotient the test by the common kernel and take finite
+compact spans on the dense pair as in F14. Use the
+faithful compact matrix, the uniform displacement by
+one quarter and the real-linear inclusion of the smooth
+vectors with inherited norm. These supply the
+[common image](../src/chapters/uf_common_image.tex) needed in
+[compactTestNorm_dyadic](../../CombUnipotent/Unitary/UFAppliedAlternative.lean). The maximum of the norms of the real basis
 derivatives is nonnegative and positively homogeneous.
 The Hilbert action is irreducible by I5.
 
-For the native rows apply [frequency_output_exclude](../../CombUnipotent/Unitary/UFOutputExclude.lean)
+For the native rows use [frequency_path_bound](../../CombUnipotent/Unitary/UFCompactPathBound.lean)
+directly by [I171](lifts/common-observation.md). Use the
+squared operator norm height of F8 since the compact value of
+$H$ in I146 can exceed one. Use $F(z,t)=\exp(t\sum z_iY_i)$
+on the actual group, with the two-sided derivative also at
+the endpoints. Supply the family at **all** scales $2^{-n}$
+and the expectation on **all** eligible units. The factor
+$(1+2n_0)^\alpha$ for frame size $n_0$ converts the resulting
+estimate to the height of I146. With I169 one can also use
+[frequency_polynomial_bound](../../CombUnipotent/Unitary/UFPolynomialBound.lean)
+at the original height.
+
+Inside this implication use [frequency_sample_exclude](../../CombUnipotent/Unitary/UFSampleExclude.lean)
+with [I170](lifts/common-observation.md). The seminorm estimate
+uses $H(gh)\le H(g)H(h)$ so that the negative power of $H(g)$
+has the required upper bound. The operator at the extra
+index is the even bump. Each remaining one is $\mathrm i$
+times a first partial test. Use the constants before
+selection, with one starting index for every word. This
+reduces the application to [frequency_output_exclude](../../CombUnipotent/Unitary/UFOutputExclude.lean)
 as in [I148](lifts/one-coordinate.md). Use the same inclusion
 over the complex numbers. Match $x_n=A v_n$ and $z_{jn}=B_jv_n$
 **before** normalizing the first output. The entire domain
@@ -459,7 +484,7 @@ its data on the specified action.
 
 | Written argument | Existing implication | Data at the call |
 |---|---|---|
-| [F5–6](lifts/fixed-operator.md), [P2a](lifts/projection.md) | [Fixed radii](../../CombUnipotent/Unitary/UFFixedRadii.lean), [dyadic alternative](../../CombUnipotent/Unitary/UFDyadicAlternative.lean) | Work on the smooth subspace with the inherited norm. Use a nonzero compact type projection for the test. |
+| [F5–6](lifts/fixed-operator.md), [P2a](lifts/projection.md) | [Fixed radii](../../CombUnipotent/Unitary/UFFixedRadii.lean), [dyadic alternative](../../CombUnipotent/Unitary/UFDyadicAlternative.lean) | Work on the smooth subspace with the inherited norm. Use the projection on one line of one compact type as in I146. |
 | [S1–5](lifts/one-frequency.md), I30 | [Selection](../../CombUnipotent/Unitary/UFIndexSequence.lean), [normalization](lifts/frequency-sequence.md) | Use the real inner product and the single test with its imaginary first derivatives. Preserve the first expectation and smooth the selected vectors once. |
 | [S6](lifts/one-frequency.md), I31 | [Ordered words](../../CombUnipotent/Unitary/UFWordLimit.lean), [trace through the matrix size](../../CombUnipotent/Unitary/UFTraceThrough.lean) | Use the complex smooth space, the real trace-dual matrix basis and the unscaled derived operators. Control scaled words of length strictly less than the matrix size. |
 | [S7](lifts/one-frequency.md), I32 | [One lower bound for every conjugation](lifts/frequency-conjugates.md), [exclusion](../../CombUnipotent/Unitary/UFConjugateExclude.lean) | Include the vector values in the completed Hilbert space. Use the derivative of the translated smooth vectors and one conjugation from the real orbit in P5. |
@@ -471,9 +496,9 @@ same matrix trace list. [The shrinking step](lifts/frequency-contraction.md)
 uses one element of the specified cover. The actual witnesses
 and central equations still require their own proofs in Lean.
 
-[L8–9](lifts/compact-sum.md) use the conclusion with the original
-seminorm and height. This supplies the mathematical application
-of the estimates. No end-to-end Lean verification is claimed.
+[I149–152](lifts/one-coordinate.md) apply the result to the
+original seminorm and height. [L8–9](lifts/compact-sum.md)
+give an alternative. No end-to-end Lean verification is claimed.
 
 ## Which proofs can be selected safely?
 

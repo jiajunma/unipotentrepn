@@ -19,7 +19,13 @@ and [M0–8](lifts/trace-finiteness.md). Use the coefficient test
 [I25–26](lifts/paired-tests.md) on all assignments in I143.
 I27–29 also treat the alternative through special orthogonal groups. For the current proof of the
 projection bound follow [S1–8](lifts/one-frequency.md) and
-[I30–32](lifts/frequency-application.md). For the last step use
+[I30–32](lifts/frequency-application.md). [F7–8, F14–16 and I168–171](lifts/common-observation.md)
+check [finite types](../../../sheaf/dag/nodes/UnitaryRankFinite.json)
+on the completion, [the compact estimate](../../../sheaf/dag/nodes/UnitaryCommonAlternative.json)
+and [one family before selection](../../../sheaf/dag/nodes/UnitaryCommonSample.json).
+[The path argument](../../../sheaf/dag/nodes/UnitaryCompactPathBound.json)
+uses height one on the compact subgroup and transfers back by F7.
+For the last step use
 [I146–152](lifts/one-coordinate.md) on the given space, with
 [the first output](../../../sheaf/dag/nodes/UnitaryOutputExclude.json)
 and [one resolvent scale](../../../sheaf/dag/nodes/UnitaryResolventScale.json).

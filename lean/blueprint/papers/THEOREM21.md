@@ -40,7 +40,11 @@ the precise objects shared between the three family arguments.
    Fix **one** unit vector of one compact isotype. Use
    [L1–5](lifts/local-casimir.md) to compare its coefficient and
    [I146–148](lifts/one-coordinate.md) for the polynomial estimate.
-   The fixed-radius input comes from [F1–6](lifts/fixed-operator.md).
+   [F14–16 and I168–171](lifts/common-observation.md) apply
+   [F1–6](lifts/fixed-operator.md) on the completion even for an
+   abstract compact test. Keep the auxiliary faithful compact
+   matrix separate from the defining matrix in the trace words.
+   For the path estimate normalize the height by F7–8 there.
    Combine [P2a, P4a and P5](lifts/projection.md) with the
    [single covector](lifts/one-frequency.md) and
    [the trace-dual coordinates](lifts/frequency-application.md).

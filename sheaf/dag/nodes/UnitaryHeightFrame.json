@@ -1,0 +1,62 @@
+{
+  "id": "UnitaryHeightFrame",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §F8",
+  "statement": "For the Hilbert–Schmidt height of the given frame H(k)=1+2n. The continuous squared operator norm height has the required compact normalization and the same two comparisons.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryHeightChange"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFCompactPathBound.lean",
+      "lean/CombUnipotent/Unitary/UFPolynomialBound.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §F8.",
+  "proof": [
+    {
+      "text": "In the positive compact frame of I168 use\n$C=i(K)$, including all sheets. The matrix homomorphism\n$g\\mapsto M_g$ can forget a finite kernel. For\n$n=\\dim_{\\mathbf C}M$ put\n$$\n H(g)=1+\\|M_g\\|_{\\rm HS}^2+\\|M_{g^{-1}}\\|_{\\rm HS}^2 .\n$$\nUse the real matrix convention with its real dimension\nif the height was defined in that frame. The height is\nsymmetric. By Cauchy–Schwarz in each matrix entry and\nsumming, $\\|AB\\|_{\\rm HS}\\le\\|A\\|_{\\rm HS}\\|B\\|_{\\rm HS}$.\nThe product of the two heights therefore dominates all\nthree terms of the height of the product. The compact\nmatrices are unitary, so multiplying on either side\npreserves the squared norm by orthogonality of rows\nor columns. Thus F7 applies with $b=1+2n$, also for\n$n=0$ and on the cover.\n\nIf continuity of the new height is desired take\n$$\n   H_1(g)=\\max(1,\\|M_g\\|_{\\rm op}^2,\\|M_{g^{-1}}\\|_{\\rm op}^2).\n$$\nThe same conclusions hold as for $H_0$. Indeed the\noperator norm is submultiplicative by composition\nand at most the Hilbert–Schmidt norm by Cauchy–Schwarz.\nThe reverse squared comparison costs $n$ by summing\nthe bounds for the images of an orthonormal basis.\nThese prove $H_1\\le H\\le(1+2n)H_1$ and continuity,\nincluding the zero space. On unitary matrices both operator\nnorms are one for a nonzero space, and the constant term\nensures $H_1=1$ also in dimension zero. Dividing the original height\nby $b$ is unnecessary and would require a fresh proof\nof submultiplicativity.",
+      "uses": [
+        "UnitaryHeightChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

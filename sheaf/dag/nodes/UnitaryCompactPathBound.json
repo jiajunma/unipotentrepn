@@ -1,0 +1,89 @@
+{
+  "id": "UnitaryCompactPathBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §I171",
+  "statement": "On the actual native simple positive completion the fully normalized compact path estimate and the family at all dyadic scales give the polynomial test for the original height with the same exponent. This includes zero Lie algebra and both metaplectic sheets.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryHeightChange",
+    "UnitaryHeightFrame",
+    "UnitaryObservationFrame",
+    "UnitaryCommonAlternative",
+    "UnitaryCommonSample",
+    "UnitaryFrequencySelect",
+    "UnitaryOutputExclude"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFCompactPathBound.lean",
+      "lean/CombUnipotent/Unitary/UFPolynomialBound.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §I171.",
+  "proof": [
+    {
+      "text": "For the native groups there is a shorter application\nof the same proof. Use frequency_path_bound.\nIt takes one family indexed by **all** natural numbers\nand demands height exactly one on the compact subgroup.\nThe original $H$ has value $1+2n$ there. To verify both\nrequirements proceed as follows.\n\n1. Use $H_1$ of F8 with the **same** exponent $\\alpha$\n   and observation $P$. The test satisfies\n   $p_H\\le p_{H_1}\\le(1+2n)^\\alpha p_H$ by F7. Work on\n   the smooth subspace of I169, with its complex norm\n   and isometric inclusion $J$. By I168–169 the group\n   homomorphism from $K$, the endomorphism action $r$,\n   the finite image condition, the faithful compact model\n   and the nonzero contraction on the irreducible\n   completion satisfy all the corresponding hypotheses.\n2. Take for $B_0$ an open ball at zero inside an\n   exponential chart in the real basis coordinates.\n   For all $z$ and $t\\in\\mathbf R$ put\n   $F(z,t)=\\exp(t\\sum_i z_iY_i)$ in the actual group.\n   Thus $F(z,0)=1$. The derivative of $U(F(z,t))Jx$\n   at every real $t$ is\n   $U(F(z,t))J(\\sum_i z_iD_i x)$ by the one-parameter\n   group law and smoothness of $x$. This gives the\n   two-sided derivatives at both endpoints. For each\n   $\\varepsilon>0$ take the preimage in $K$ of the\n   exponential image of the intersection of $B_0$\n   with $\\sum_i |z_i|<\\varepsilon$. This is open at\n   the identity by the chart, and every $k$ there\n   has a preimage $z$ with $F(z,1)=i(k)$. On a cover\n   take the chart upstairs. No logarithm is needed\n   on another sheet or component. In Lie dimension\n   zero use the singleton chart.\n3. In positive dimension use the formula of I170 with\n   $h_l=2^{-l}$ before passing to any subsequence,\n   independently of any alternative. Choose the\n   chart index $N$ for this whole sequence. The proof\n   of (S7) gives the lower bound $3/4$ for **every**\n   smooth unit $y$ with $h_l L(y)\\le2$ when $l\\ge N$.\n   The seminorm estimate holds without $C_l$ by\n   integration of the translate bound with $H_1$,\n   using $K_1=M\\max H_1^\\alpha$ on the compact chart.\n   The symmetry, commutator, derivative and word bounds\n   depend only on the bump, the chart and the scale.\n   Thus the whole family satisfies them with\n   $\\delta_l=B_0'2^{-l}$ and $r_l=B_1'2^{-l}$ for fixed\n   constants. The adjoint transport, skewness and\n   unscaled trace equations of I170 are independent\n   of the scale. In dimension zero I169 suffices\n   directly. One can also use the identity as the\n   extra test, all errors zero and $M=K_1=1$.\n   Every positive degree tuple sum is empty, with\n   scalar zero, and only the empty word occurs.",
+      "uses": [
+        "UnitaryHeightChange",
+        "UnitaryHeightFrame",
+        "UnitaryObservationFrame",
+        "UnitaryCommonAlternative",
+        "UnitaryCommonSample",
+        "UnitaryFrequencySelect",
+        "UnitaryOutputExclude"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The written deduction is short. The paths give the\ndisplacement in I169 with $\\varepsilon=1/(4R)$,\nhence the common approximation at every radius for\n$p_{H_1}$. In the bad alternative restrict the family\nto $l=n_j$ with $n_j\\ge j$. For $j\\ge N$ all tail\nestimates persist. Multiply the test bound by\n$C_j=2^{c_{n_j}}$ and apply the expectation bound to\nthe corresponding bad units. This gives exactly I170,\nso S1–2 and I148 exclude that alternative. Equivalently\nthese are the hypotheses of\nfrequency_polynomial_bound.\nThe resulting polynomial estimate transfers to $p_H$\nby F7. Thus the original continuous seminorm of I146\nand the exponent in the radius remain unchanged.",
+      "uses": [
+        "UnitaryHeightChange",
+        "UnitaryHeightFrame",
+        "UnitaryObservationFrame",
+        "UnitaryCommonAlternative",
+        "UnitaryCommonSample",
+        "UnitaryFrequencySelect",
+        "UnitaryOutputExclude"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

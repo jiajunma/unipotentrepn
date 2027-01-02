@@ -497,9 +497,11 @@ isomorphism of pairs by M4. By M0 every projection $e_E^F$ is continuous on $F$
 and takes values in $M$. Thus the restriction of
 $r$ after this projection is continuous, as required in
 [L5](local-casimir.md). Continuity of $r$ itself for
-the topology on $M$ induced by $F$ still requires the
-estimate of [L8–L9](compact-sum.md) when one equips the
-quotient with the chosen Hilbert norm.
+the topology on $M$ induced by $F$ and the chosen Hilbert
+norm on the quotient is a separate assertion. Once the
+positive form is constructed, [I146–152](one-coordinate.md)
+prove this by a single coefficient. [L8–L9](compact-sum.md)
+give an alternative by summation.
 
 For (UF1) use the given uniform moderate growth hypothesis
 with the original seminorms, converting heights as in L8.

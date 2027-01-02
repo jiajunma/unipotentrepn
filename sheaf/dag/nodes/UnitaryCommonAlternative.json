@@ -1,0 +1,108 @@
+{
+  "id": "UnitaryCommonAlternative",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §I169",
+  "statement": "The actual compact action gives the finite image condition for arbitrary finite-dimensional tests and uniform displacement at every radius. With a nonzero contraction on the completion the weighted test on the smooth space satisfies the stated polynomial or dyadic alternative.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryRankFinite",
+    "UnitaryColumnAction",
+    "UnitaryColumnEvaluation",
+    "UnitaryObservationFrame",
+    "UnitaryFixedIntertwiner",
+    "UnitaryFixedCover",
+    "UnitaryFixedImage",
+    "UnitaryFixedAtRadius",
+    "UnitaryProjectionAlternative"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §I169.",
+  "proof": [
+    {
+      "text": "Use the actual irreducible unitary action $U$ on $V$\nin I147, in the frames of I168.\nLet $W$ be **all** its smooth vectors with the inherited\nnorm. Put $D_i=dU(Y_i)$ for a real Lie basis,\n$L(w)=\\max_i\\|D_iw\\|$ and $j:W\\to V$ the inclusion.\nUse zero for an empty maximum. With $P$ a nonzero\ncomplex linear contraction and $\\alpha\\ge0$ keep\n$p(w)=\\sup_g H(g)^{-\\alpha}\\|PU(g)w\\|$ on $V$.\nThe supremum is finite by contractivity. By I168,\n$H(gk)=H(g)$ for $k\\in K$. Hence $p(U(k)w)=p(w)$.\nIts kernel is closed, invariant and proper, so zero.\n\nIn column_common_test_alternative\nuse $j$ over the real numbers, $i:K\\to G$ the inclusion\nand $r(k)$ the complex linear endomorphism underlying\n$U(i(k))$ on **all** of $V$. By F14, $r$ has the required\nfinite image property, including for a test without a\nspecified topology. Use any orthonormal basis of the\nnonzero faithful compact model in I168. The only local\nhypothesis is a single open neighborhood at each radius.\nFor $R\\ge1$, intersect $K$ with the exponential chart\nimage of a small open ball in\n$\\sum_i |z_i|<1/(4R)$ around zero, using the identity\nsheet at a cover. For $k$ there and $L(w)\\le R\\|w\\|$,\nintegration on the unit time interval gives\n$$\n \\|U(i(k))j w-j w\\|\\le\\sum_i |z_i| L(w)\\le\\|w\\|/4 .\n$$\nThe speed is constant in norm by unitarity. The set\ncontains just the identity locally if the dimension is\nzero. The remaining conditions are the nonnegativity of\n$L$, its homogeneity under positive real scalars and\nclosed invariant subspace irreducibility of $U$.",
+      "uses": [
+        "UnitaryRankFinite",
+        "UnitaryColumnAction",
+        "UnitaryColumnEvaluation",
+        "UnitaryObservationFrame",
+        "UnitaryFixedIntertwiner",
+        "UnitaryFixedCover",
+        "UnitaryFixedImage",
+        "UnitaryFixedAtRadius",
+        "UnitaryProjectionAlternative"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To see why these data suffice, take the scalar peak\n$t=b^m$ of F2 for this neighborhood\nand write it as in (FC4) using the matrix of the\nfinite test of F2. Apply the minimum norm argument\nof F1 there to the **one pair** $(a,x(w))$ of F16\non the real Hilbert sum. The fixed space splits as\nthe sum of the two fixed spaces by the diagonal action,\nso the projection equals the pair of individual\nprojections. Evaluating by (FC5) gives a single limit\nof real convex combinations of\n$(t(k),t(k)r(k)w)$ equal to $(c,L_0w)$, where $c=c_{\\mathbf C}$\nand $L_0w$ denotes the second projected evaluation in\n(FC4). In particular $c$ is real. With peak thresholds\n$a_0<r_0$ and $d$ centers in F2, sum the translated first\nevaluations in (FC5) at those centers. This gives\n$d c\\ge r_0^m>0$ since at least one translate is that\nlarge at each orbit point. Hence $8a_0^m\\le c$.",
+      "uses": [
+        "UnitaryRankFinite",
+        "UnitaryColumnAction",
+        "UnitaryColumnEvaluation",
+        "UnitaryObservationFrame",
+        "UnitaryFixedIntertwiner",
+        "UnitaryFixedCover",
+        "UnitaryFixedImage",
+        "UnitaryFixedAtRadius",
+        "UnitaryProjectionAlternative"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Set $B=c^{-1}L_0$. Compact invariance and continuity of\n$p$ give $p(Bw)\\le p(w)$ by taking the same combinations.\nFor $w$ with the displacement bound, the contribution\nof the neighborhood to the error before division by\n$c$ is at most the total weighted mass times $\\|w\\|/4$.\nOutside use $2a_0^m\\|w\\|$. Passing to the limit gives\n$\\|Bw-w\\|\\le\\|w\\|/2$. By F15–16 every projected column\nintertwines the finite test with $r$, so F14 bounds\n**all** outputs in one finite-dimensional space.\nOn its unit sphere $p$ has positive minimum, giving\nthe fixed-radius estimate of F4. If the space is zero\nthe displacement bound forces $w=0$. Restricting the\nspace to real scalars gives the same witness for\ncompactApproxAt.\nNo derivative of $B$ is needed. The dyadic argument\nP2a now applies to $p\\circ j,L$ on\n$W$. In dimension zero the estimate at one suffices.",
+      "uses": [
+        "UnitaryRankFinite",
+        "UnitaryColumnAction",
+        "UnitaryColumnEvaluation",
+        "UnitaryObservationFrame",
+        "UnitaryFixedIntertwiner",
+        "UnitaryFixedCover",
+        "UnitaryFixedImage",
+        "UnitaryFixedAtRadius",
+        "UnitaryProjectionAlternative"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

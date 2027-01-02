@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryColumnAction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §F15",
+  "statement": "The column action (FC1) is unitary for the Hilbert sum norm, identifies with the original composition on linear maps and has exactly the intertwiners as fixed vectors.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §F15.",
+  "proof": [
+    {
+      "text": "Let $I$ be finite and $Z=\\mathbf C^I$ with unitary\nmatrix action $\\tau(k)=T(k)$. Let $r$ be the given\nunitary action of $K$ on the complete space $V$.\nUse the inner product conjugate-linear in the first\nvariable for the column calculation here. For a\ncomplex Hilbert target $E$ with unitary action $R$ take\n$X_E=\\bigoplus_{i\\in I}^{2} E$ with squared norm\n$\\sum_i\\|x_i\\|^2$. This is complete, since each\ncoordinate of a Cauchy sequence converges and the sum\nis finite. On this space define\n$$\n \\begin{split}\n   A_x u &=\\sum_i u_i x_i,\\\\\n   (\\rho_E(k)x)_j&=\\sum_i T(k^{-1})_{ij}\\,R(k)x_i .           \\tag{FC1}\n \\end{split}\n$$\nFor the scalar target $\\mathbf C$ use the trivial action,\nand for $V$ take $r$. The map $x\\mapsto A_x$ is a\nlinear bijection to the space of linear maps from $Z$\nto $E$. Its inverse is evaluation at the coordinate\ncolumns. In particular\n$$\n          A_{\\rho_E(k)x}u=R(k) A_x(\\tau(k^{-1})u).             \\tag{FC2}\n$$\nIndeed interchange the finite sums over $i,j$ in\n(FC1). Thus $\\rho_E$ is a linear group action, including\nthe order $T(h^{-1})T(g^{-1})$ at $gh$. Its fixed\nspace consists **exactly** of the $x$ for which\n$A_x\\tau(k)=R(k)A_x$ for all $k$, by (FC2) at\n$\\tau(k)u$ and then by the converse substitution.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Writing $M=T(k^{-1})$ we have for two columns\n$$\n \\langle\\rho_E(k)x,\\rho_E(k)y\\rangle\n       =\\sum_{i,l}\\left(\\sum_j\\overline{M_{ij}}M_{lj}\\right)\n                            \\langle x_i,y_l\\rangle\n       =\\sum_i\\langle x_i,y_i\\rangle.                         \\tag{FC3}\n$$\nThe inner sum is $(MM^*)_{li}$. In particular no\nconjugate is placed on the entry of $M$ in (FC1)\nitself. The inverse group element supplies surjectivity.\nThese formulas give the action by real linear isometries\nafter restricting scalars. Evaluation at any fixed\n$u$ is continuous complex linear, since its norm is\nbounded by $\\|u\\|_2\\|x\\|$ by the finite Cauchy–Schwarz\ninequality. The proof uses the sum of squared column\nnorms, so a supremum norm on the space of functions\n$I\\to E$ must first be replaced by the Hilbert sum norm\nwhen applying (FC3).",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
