@@ -82,6 +82,10 @@ the numerator on the specified simple family in every degree.
 The [first nonzero operator](joseph/projected-degree.md) characterizes
 the first degree. In the supported model, the central column and the
 homogeneous tests have the same fibres under the row hypotheses.
+[Both Verma actions](joseph/verma-translations.md) transport to
+the group algebra and to the full two-variable test. On
+[incomplete rows](joseph/incomplete-rows.md) the comparison and
+the quotient kernel hold with the stated support conditions.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -135,6 +139,10 @@ individual output.
 The [positive column mass](lifts/column-mass.md) gives a single
 normalization, contractivity and a local half estimate for the
 compact trace peak.
+The [common finite image](lifts/common-column-image.md) gives the
+fixed-radius bound and dyadic alternative under the stated unitary,
+displacement, compact model and finite multiplicity hypotheses.
+Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
 
@@ -177,8 +185,10 @@ compact flag under the full group stabilizer and factorization
 hypotheses, with the scalar law supplied separately.
 The [three matrix levels](parabolic/three-grades.md) give injective
 polynomial coordinates, the half commutator, the product and the
-inverse. The application of the measure identities to these coordinates
-remains open in Lean.
+inverse. The [upper isometry chart](parabolic/matrix-radical.md)
+identifies the real upper locus with identity diagonal and gives
+both translation laws for its pushed product measure. The frame,
+cover and induction comparison remain open.
 The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.

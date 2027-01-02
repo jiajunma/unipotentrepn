@@ -178,6 +178,30 @@ MONOID_MOTIVE = (
      "The argument names P and p are invalid. For a subrepresentation, the "
      "subtype is an intertwiner and its induced module map respects scalars."),
 )
+MIXED_BINDERS = (
+    ("typed_quantifiers", "For adjacent quantified variables of different types use "
+     "a separate parenthesized binder for each type, as in "
+     "∀ (s : ℂ) (r : MonoidAlgebra ℂ G), ... . Check the commas after the "
+     "entire binder list when writing local claims."),
+)
+KERNEL_VALUE = (
+    ("kernel_value", "For membership in a linear kernel use LinearMap.mem_ker.mpr. "
+     "For a range witness, reduce the applied lambda with change to expose "
+     "the map on the difference. Then use map_sub with the actual map and "
+     "its two arguments. Check the direction of the witness equality."),
+)
+COMPACT_SCALARS = (
+    ("compact_scalars", "The imported compactTestNorm_smul uses CompleteSpace V. "
+     "Check that the instance is in scope before applying it. Keep the given "
+     "assumptions fixed. When it is missing, work with the actual supremum "
+     "and its bound, or report the missing instance."),
+)
+FIXED_COLUMN = (
+    ("fixed_column", "After rewriting the specified actions on the vector, "
+     "the definition of matrixColumnAction can match a fixed orbit identity "
+     "by definitional equality. Check its direction and try exact with the "
+     "specialized identity before simplifying sums."),
+)
 MATRIX_BOREL = (
     ("matrix_borel", "For a Borel real subspace X of Matrix κ κ ℂ with finite "
      "indices, prove SecondCountableTopology (Matrix κ κ ℂ) by change "
@@ -347,6 +371,16 @@ def guided(request, sensitive):
                 and "Matrix " in text
                 and any(ty in text for ty in ("MeasurableAdd₂", "SecondCountableTopology"))):
             rules = MATRIX_BOREL + rules
+        if module.startswith("CombUnipotent.JInduction."):
+            if "MonoidAlgebra" in text and "ℂ" in text:
+                rules = MIXED_BINDERS + rules
+            if "LinearMap.ker" in text and ("mkQ" in text or "Set.range" in text):
+                rules = KERNEL_VALUE + rules
+        if module.startswith("CombUnipotent.Unitary.UF"):
+            if "compactTestNorm_smul" in text:
+                rules = COMPACT_SCALARS + rules
+            if "matrixColumnAction" in text and "hilbertRead" in text:
+                rules = FIXED_COLUMN + rules
         if module.startswith("CombUnipotent.JInduction.") and "MonoidAlgebra.basis" in text:
             rules = ALGEBRA_BASIS + rules
         if module.startswith("CombUnipotent.JInduction.") and "Fintype.sum_prod_type" in text:

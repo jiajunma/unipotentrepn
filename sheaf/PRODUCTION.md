@@ -391,6 +391,44 @@ Export 4946191 covers all 260 verified modules and separates the
 covers 90 proof deliveries and 47 ordinary statements. The other eight
 deliveries belong to the two exhausted goals above.
 
+## Two Verma actions and the real upper chart
+
+Plan 4946230 led to controller 4946250 with 35 checked parents from
+the preceding library. Its 55 verified modules survived review.
+Job 4946281 checked four independent Counting probes after a missing
+import of `CombUnipotent.Annihilator.Powers` left the open namespace
+unresolved. Three ordinary statement receipts from 4946256 and their
+original goal descriptions were retained. The fourth was a key
+statement. No proof had been delivered on those four probes.
+
+In the compact image calculation `UFCommonScalar` used
+`compactTestNorm_smul` without its completeness instance. Review
+of the statement, the [argument](../lean/blueprint/papers/lifts/common-column-image.md)
+and deliveries 4946270, 4946279, 4946291 and 4946302 confirmed the
+missing instance. The elementary scaling law itself follows from the
+supremum formula. No supported environment recheck supplied the
+missing assumption. The helper was retired with its original statement
+and four failed proofs on file. The previously unattempted
+`UFCommonApprox` already had the complete space required for the
+unitary application. It passed in 4946371 without using the helper.
+
+Job 4946343 checked the original ledger before plan 4946345 and
+controller 4946347. The [incomplete row calculation](../lean/blueprint/papers/joseph/incomplete-rows.md)
+uses typed quantifiers and evaluates the quotient map on a difference.
+`JFibreRemainder` passed on its fourth proof in 4946381. Job 4946411
+tested the resulting request guidance, including the compact scalar
+hypothesis and definitional equality of the fixed column action.
+
+Export 4946395 checked the 70 modules. Root build 4946396 found
+two declarations called `radical_chart_transport`. The general
+transport lemma keeps its public name. The new matrix version is
+`BMSZ.Theory.LeviExtension.MatrixImage.radical_chart_transport`.
+The two new callers open `MatrixImage`. The integrated revision
+preserves the text of the three declarations and proofs. Job 4946401
+built the root and checked the complete Reader and declaration
+inventory. K873A through K873E replay the integrated declarations,
+including the qualified name, with the original role counts.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

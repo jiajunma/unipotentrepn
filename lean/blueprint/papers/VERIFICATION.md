@@ -2501,6 +2501,47 @@ the hypotheses of the individual declarations.
 | K872B | dc7e0b4126 | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946254, record check 4946348. |
 | K872C | dc7e0b4126 | 31 | 36 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946251, record check 4946348. |
 | K872D | dc7e0b4126 | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946252, record check 4946348. |
+| K873A | 699a1939dd | 13 | 13 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946487, record check 4946560. |
+| K873B | 699a1939dd | 16 | 16 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946489, record check 4946560. |
+| K873C | 699a1939dd | 4 | 4 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946488, record check 4946560. |
+| K873D | 699a1939dd | 24 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946479, record check 4946560. |
+| K873E | 699a1939dd | 13 | 13 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946485, record check 4946560. |
+
+K873A through K873E cover [Verma translations](joseph/verma-translations.md)
+and [incomplete rows](joseph/incomplete-rows.md) for
+[#877](https://github.com/jiajunma/unipotentrepn/issues/877),
+[the upper isometry chart](parabolic/matrix-radical.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[the common compact image](lifts/common-column-image.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4946401 checked the sources of `699a1939dd60490fb78e712961fa84c3dd6af1c3` by strict coverage, the
+library build, Audit on 165,865 declarations in 18,587 modules, Reader on
+67,683 names in 810 chapters and the downstream test. All 71 targets
+passed fresh kernel replay with only the permitted axioms. Jobs
+4946545 and 4946560 checked the source comparison and records.
+
+SHEAF 4946250 and 4946347, export 4946395 and attribution audit 4946414
+cover 69 Kimi proofs in 77 deliveries and 36 ordinary statements in
+36 deliveries. Codex supplied 33 key statements and two definitions.
+The [review](../../../sheaf/PRODUCTION.md#two-verma-actions-and-the-real-upper-chart)
+accounts for the retired scalar helper, the restored imports and the
+duplicate declaration name in the first integration build 4946396.
+The new matrix transport theorem has a separate namespace and both
+callers open it. The statements and proofs are unchanged.
+
+The actions are identified in the given Verma basis. The central
+comparison uses the specified split row hypotheses on the sum of
+left spans. Stability under right translations, the geometric kernel
+and the special constituent still require proofs. On the full real
+unit diagonal locus the graded frame hypotheses give a bijective
+radical chart and both translation laws for the pushed product measure.
+The frame, cover, Haar normalization and induction comparison are open.
+The fixed-radius observation and dyadic alternative use the given
+unitary action, finite compact multiplicities, a faithful finite
+compact model, the nonzero projection and displacement hypotheses.
+The exceptional branch is open. The integral in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808) is a
+separate prerequisite to the positive form application.
 
 K872A through K872D cover [the first operator and central projection](joseph/projected-degree.md)
 for [#876](https://github.com/jiajunma/unipotentrepn/issues/876),

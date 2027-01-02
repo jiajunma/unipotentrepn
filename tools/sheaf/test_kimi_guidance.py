@@ -30,6 +30,29 @@ class GuidanceTests(unittest.TestCase):
                       dict(prompt="powerColumn d i q T"), dict(prompt="Set.range (fun x => f x)")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_kernel_and_fixed_column_diagnostics(self):
+        pairs = "CombUnipotent.JInduction.JFibreLeft"
+        tests = "CombUnipotent.Unitary.UFCommonInter"
+        cases = [
+            (pairs, "r : MonoidAlgebra ℂ G", "typed_quantifiers", "∀ (s : ℂ) (r :"),
+            (pairs, "LinearMap.ker Q and D.mkQ", "kernel_value", "map_sub"),
+            (pairs, "LinearMap.ker M and Set.range", "kernel_value", "LinearMap.mem_ker.mpr"),
+            (tests, "compactTestNorm_smul", "compact_scalars", "CompleteSpace V"),
+            (tests, "matrixColumnAction hilbertRead", "fixed_column", "try exact"),
+        ]
+        for module, prompt, name, hint in cases:
+            with self.subTest(name=name):
+                req = request(module=module, prompt=prompt)
+                before = req.copy()
+                got = guided(req, self.filter)
+                self.assertEqual(before, req)
+                self.assertIn(name, got["guidance"])
+                self.assertIn(hint, got["prompt"])
+                self.assertTrue(got["prompt"].endswith(prompt))
+                for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                              dict(prompt="LinearMap.ker Q"), dict(prompt="hilbertRead")):
+                    self.assertNotIn(name, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_matrix_subspace_borel_addition(self):
         for ty in ("MeasurableAdd₂", "SecondCountableTopology"):
             req = request(module="CombUnipotent.LeviExtension.InducedImageAdd",
