@@ -1,0 +1,163 @@
+{
+  "id": "DoubledWeakAxes",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubled-ranks.md §I163",
+  "statement": "On the same finite lattice of (DC3i) the reduction with surviving t gives the graded induced pair and that with surviving s computes the sum of the one-layer answers. The common weak reading is signed insertion at the specified parameter.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "UnitarySectionEvaluation",
+    "DoubledOpenLength",
+    "DoubledPuncturedLength",
+    "DoubledRankIndex",
+    "DoubledRankSections",
+    "DoubledRankAffine",
+    "DoubledRankCoordinates",
+    "DoubledRankMultiplicity",
+    "ACS1",
+    "ACS2",
+    "ACS3",
+    "ACS4",
+    "ACB6",
+    "ACI1",
+    "ACD1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "The fixed normalized sections in (RB8)–(RB11) and (DC3), keeping the full compact group, given scalar and matched kernel. For I160 assume the decompositions of N1 and a given smooth action only in the comparison with sections of that action. For I161–163 use the prescribed good doubled insertion with intermediate size at least two and the bounded middle symbol of (DC3b). There is no hypothesis of irreducibility of a normalized induction.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/insertion.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/CombUnipotent/AC/ReesFirstLattice.lean",
+      "lean/CombUnipotent/AC/ReesFibreClass.lean",
+      "lean/CombUnipotent/AC/ReesWeakAffine.lean",
+      "lean/CombUnipotent/AC/ReesWeakAxes.lean",
+      "lean/CombUnipotent/AC/ReesWeakComparison.lean",
+      "lean/CombUnipotent/AC/ReesWeakSpecialization.lean",
+      "lean/CombUnipotent/AC/OrbitGenericLength.lean",
+      "lean/CombUnipotent/AC/OrbitLengthReading.lean",
+      "lean/CombUnipotent/AC/LayerReading.lean",
+      "lean/CombUnipotent/LeviExtension/PuncturedFibreRank.lean",
+      "lean/CombUnipotent/LeviExtension/CycleOfAffineFamily.lean",
+      "lean/CombUnipotent/LeviExtension/PencilRankFormula.lean",
+      "lean/CombUnipotent/LeviExtension/PencilSpecialRank.lean",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual normalized sections and the two orderings of reduction for the doubled lower bound of Theorem 2.1 in lean/blueprint/papers/lifts/doubled-ranks.md §I163.",
+  "proof": [
+    {
+      "text": "Keep the entire $M'$ in (DC3i). With $p=t,\\ q=s$ let $L$ be\nthe one finite graded lattice of the affine construction there.\nTo see why one may use it on both axes, take the quotient of\na finite block of the ambient module by the block of $L$. It\nis Noetherian over $\\mathbf C[t,s]$. After inverting $s$ the\nchosen columns generate modulo $t$, so $t$ is surjective on\nthat quotient. If $t c=0$, write $c=t^m c'$ where the kernels\nof $t^m$ and $t^{m+1}$ have stabilized. Then $c=0$. Reduction\nof the inclusion of lattices is consequently an isomorphism.\nAfter inverting $t$, interchange the roles, using the columns\nadjoined at $(1,0)$. Every vector lies in a finite block.",
+      "uses": [
+        "UnitarySectionEvaluation",
+        "DoubledOpenLength",
+        "DoubledPuncturedLength",
+        "DoubledRankIndex",
+        "DoubledRankSections",
+        "DoubledRankAffine",
+        "DoubledRankCoordinates",
+        "DoubledRankMultiplicity",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACI1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use $F(a,b)$ for reducing by $b$, removing $a$-power torsion\nand reducing by $a$. Thus in the two-axis comparison\n$$\n W=F(p,q)=Q_*/tQ_*,\\qquad Y=F(q,p)=P_*/sP_* .\n$$\nThese letters name the reductions, and $Y_j$ still denotes\nthe **induced pair**. On the axis $s=0$ the map to Laurent\ncoefficients of $Y_j$ has kernel the $t$-power torsion by\nlocalization. It gives the exhaustive good filtration of S4.\nOn $t=0$ restrict the operators of (DC3d) to the covariants\nwith values in $M'$. Their restriction along the coordinate\nring is multiplication by the total entries. Indeed the\nlinear coordinate in direction $l$ acts by the class of\n$t\\pi_{s/t}(\\operatorname{dir}l)$ by the trace pairing. This\nholds before reduction by $J'$ and still holds on the quotient\nby $s$-torsion. At the last reduction $s$ acts by zero, so a\npolynomial with coefficients in $B$ now acts by its value at\nzero. These are the symbol and parameter maps in the two\ncomparisons. Agreement on all linear functions suffices by\npolynomial generation.",
+      "uses": [
+        "UnitarySectionEvaluation",
+        "DoubledOpenLength",
+        "DoubledPuncturedLength",
+        "DoubledRankIndex",
+        "DoubledRankSections",
+        "DoubledRankAffine",
+        "DoubledRankCoordinates",
+        "DoubledRankMultiplicity",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACI1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Intersect $P_*$ with the successive localized covariants of\n$(J')^i M'$. The successive localized quotients are precisely\nthe covariants of $N_i$ by compact averaging. The intersection\nquotients embed there, and each localizes onto its target by\nclearing a power of $s$. They are finite because $P_*$ is finite\nover $B[s]$. Their $s$-regularity gives exactness modulo $s$,\nsince a lift whose image is divisible by $s$ can be adjusted\nby $s$ times a lift of the quotient vector. Their specializations\nhave the same classes as those of the individual (DC3e)\nlattices by comparison in their sum, using S2. All these\nreductions are supported in $Z$ by the rank bound used in I162.\nThis proves the bound for $Y$ and gives its length at $T$ as\nthe sum of (I162) over $i$.",
+      "uses": [
+        "UnitarySectionEvaluation",
+        "DoubledOpenLength",
+        "DoubledPuncturedLength",
+        "DoubledRankIndex",
+        "DoubledRankSections",
+        "DoubledRankAffine",
+        "DoubledRankCoordinates",
+        "DoubledRankMultiplicity",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACI1",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The compact finite multiplicities in (DC3i) allow S3 on $L$.\nThe correction term $(tL\\cap sL)/stL$ is the same kernel in both\norders. Hence $[W]=[Y]$ on the nilpotent cone. The support test\nand closed inclusion of S1 give the bound for $W$ and equality\non $Z$. Apply I161 and independence of the good filtration in\nS4. This computes every weak reading of $Y_j$. In the notation\nof the rank theorem\nthe numbers $d_u$ for (DC3g) are the ordinary dimensions of the\n$J$-layers at $T$ of a single specialized lattice, since completion\nis exact on its finite modules and preserves the closed fibre.\nThus the sum in (DC3h) is the integer just computed for **one**\n$i$. The reading (DC3b) and linearity of signed insertion add\nthese answers to $(1+e)m(v(T))$ at a surviving target and zero\nat a failed split. A larger common exponent only appends zero\nlayers. Off the fitted indices both readings vanish by the\nsignature and column test of (DC3a) and I1. This proves the\ncomparison for the zero module and for an empty signed top as\nwell. Repeat for each prescribed scalar extension. The factor\ncounting the $Y_j$ occurs only here, independently of the\nnumber of roots above $T$.",
+      "uses": [
+        "UnitarySectionEvaluation",
+        "DoubledOpenLength",
+        "DoubledPuncturedLength",
+        "DoubledRankIndex",
+        "DoubledRankSections",
+        "DoubledRankAffine",
+        "DoubledRankCoordinates",
+        "DoubledRankMultiplicity",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACI1",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

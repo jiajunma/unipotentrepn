@@ -49,6 +49,10 @@ give a map from the actual second quotients whose cokernel
 has zero top rank. Keep the smaller polynomial quotient of
 (RB16) separate from this positivity argument. Detect the
 first class before invoking the graph theorem.
+For the induced side of (DC3), [I160–163](lifts/doubled-ranks.md)
+compute [one length per signed orbit](../../../sheaf/dag/nodes/DoubledWeakAxes.json)
+on the whole normalized pair. The number of roots per layer and
+the number of scalar extensions are independent factors.
 
 Use [I88–92](lifts/good-records.md) for the parameters.
 In ordinary type the two [positive cuts and recovery](../src/chapters/written_tailtests.tex)

@@ -336,7 +336,9 @@ In [chapter 32](../src/chapters/written_paintedcycle.tex) use
 the added rows of the [declaration table](jams21-calls.tsv) in
 the following order.
 
-* For the [affine family](../../CombUnipotent/LeviExtension/CycleOfAffineFamily.lean)
+* Apply [I160](lifts/doubled-ranks.md) to identify the recipient of
+  (RB11) with the compact-finite pair at zero, including the scalar
+  derivative. For the [affine family](../../CombUnipotent/LeviExtension/CycleOfAffineFamily.lean)
   use **the entire symbol** at $(t,s)=(0,1)$.
   Extract the isotypic coordinates before evaluating the shifts.
   The other line $(1,z)$ uses ordinary coordinates over
@@ -353,9 +355,29 @@ the following order.
   only after the calculation at every fitted orbit. The
   [two reductions](../../CombUnipotent/AC/ReesCycleOperators.lean)
   in (DC3j) identify that sum with the weak coefficient of each
-  induced module. The applications to the actual sections remain
-  formalization tasks in [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
-  and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
+  induced module.
+
+The shortest connection in the current library is
+[weak_of_affine_family](../../CombUnipotent/AC/ReesWeakAffine.lean)
+with exactly the same hypotheses and lattice. Keep its two
+[parameter operators](../../CombUnipotent/AC/ReesFirstLattice.lean)
+in order. With $p=t$ and $q=s$ the first displayed
+[finalFibre](../../CombUnipotent/AC/ReesFibreClass.lean) is
+$Q_*/tQ_*$. The second is $P_*/sP_*$. In I163 first obtain
+the shape bound on the latter by the intersections. Transfer
+it by equality of symbol supports. The
+[weakAgreement](../../CombUnipotent/AC/ReesWeakAxes.lean)
+for that shape now supplies the equality on the same modules.
+For a direct proof with lengths, I161 gives the element $b$
+and the open test of [generic_length](../../CombUnipotent/AC/OrbitGenericLength.lean)
+for [same_length](../../CombUnipotent/AC/OrbitLengthReading.lean).
+In [punctured_fibre_rank](../../CombUnipotent/LeviExtension/PuncturedFibreRank.lean)
+use the path field enlarged in I162, the transporter for the
+full group, evaluation at one on the middle group and the
+constant representative for the nilpotent matrix.
+The applications to the actual sections remain
+formalization tasks in [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
 
 ### The first output and the continuous form
 

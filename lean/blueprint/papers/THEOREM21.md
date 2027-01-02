@@ -138,7 +138,13 @@ For the ordinary and starred good cases keep the lower bound
 in [(DC3)](../src/chapters/written_paintedcycle.tex) and the upper bound from (DC1) and (DC5)
 separate until the comparison on each signed orbit. The new
 [application at DC3](../../../sheaf/dag/nodes/DoubledRankInduction.json)
-uses the actual scalar extensions and (9.38) with correction A06.
+uses just the fixed extensions in (RB11). The calculation of
+(9.38) for them is [I160–163](lifts/doubled-ranks.md) with
+correction A06. First descend the class equality to the
+containing shape. At one minimal prime through each representative
+read the length by [all ideal layers](../../../sheaf/dag/nodes/DoubledOpenLength.json).
+In the quadratic case [each lifted path](../../../sheaf/dag/nodes/DoubledPuncturedLength.json)
+reads its own summand before adding the answers.
 The local computation (DC3a)–(DC3h) and the two reductions (DC3i)–(DC3j)
 give the same signed coefficient, counted once per normalized
 induction. The [pair argument I83–87](lifts/doubled-pairs.md)
