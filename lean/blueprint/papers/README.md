@@ -86,6 +86,9 @@ homogeneous tests have the same fibres under the row hypotheses.
 the group algebra and to the full two-variable test. On
 [incomplete rows](joseph/incomplete-rows.md) the comparison and
 the quotient kernel hold with the stated support conditions.
+[A rank-one operator](joseph/rank-column.md) identifies a simple
+column occurring once. Its translates give the equality criterion
+for two such spaces in the same representation.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -142,6 +145,8 @@ compact trace peak.
 The [common finite image](lifts/common-column-image.md) gives the
 fixed-radius bound and dyadic alternative under the stated unitary,
 displacement, compact model and finite multiplicity hypotheses.
+[One symmetric perturbation](lifts/rayleigh-step.md) controls the
+original residual and the previous errors under the stated bounds.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -187,7 +192,9 @@ The [three matrix levels](parabolic/three-grades.md) give injective
 polynomial coordinates, the half commutator, the product and the
 inverse. The [upper isometry chart](parabolic/matrix-radical.md)
 identifies the real upper locus with identity diagonal and gives
-both translation laws for its pushed product measure. The frame,
+both translation laws for its pushed product measure.
+[The diagonal factorization](parabolic/levi-diagonal.md) includes
+all real upper isometries in the given three levels. The frame,
 cover and induction comparison remain open.
 The full weak cycle formula is open.
 

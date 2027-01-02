@@ -30,6 +30,21 @@ class GuidanceTests(unittest.TestCase):
                       dict(prompt="powerColumn d i q T"), dict(prompt="Set.range (fun x => f x)")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_perturbation_inequality_diagnostics(self):
+        req = request(module="CombUnipotent.Unitary.UFRayleighSize",
+                      prompt="rayleighStep D t v, 1 / 2 ≤ ‖v + t • D v‖ via norm_sub_le")
+        before = req.copy()
+        got = guided(req, self.filter)
+        self.assertEqual(before, req)
+        self.assertTrue(got["prompt"].endswith(req["prompt"]))
+        for hint in ("add_le_add h le_rfl", "add_le_add le_rfl h", "separate vector equality"):
+            self.assertIn(hint, got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt="rayleighStep D t v"), dict(prompt="D v = v")):
+            for rule in ("ordered_add", "step_norm"):
+                self.assertNotIn(rule, guided(dict(req, **patch), self.filter)["guidance"])
+        self.assertIn("ordered_add", guided(dict(req, prompt="a + c ≤ b + c"), self.filter)["guidance"])
+
     def test_kernel_and_fixed_column_diagnostics(self):
         pairs = "CombUnipotent.JInduction.JFibreLeft"
         tests = "CombUnipotent.Unitary.UFCommonInter"
@@ -313,6 +328,8 @@ class GuidanceTests(unittest.TestCase):
         self.assertIn("intertwiners", got["guidance"])
         self.assertIn("IntertwiningMap.isIntertwining X Y F g v", got["prompt"])
         self.assertIn("IntertwiningMap.mem_ker X Y F v", got["prompt"])
+        self.assertIn("Representation.IntertwiningMap.ext leaves equality", got["prompt"])
+        self.assertIn("Apply LinearMap.ext before introducing the vector", got["prompt"])
         self.assertNotIn("multiplicities", got["guidance"])
         self.assertIn("intertwiners", guided(dict(req, prompt="S : Subrepresentation P"),
                                              self.filter)["guidance"])

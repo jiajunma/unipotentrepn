@@ -429,6 +429,37 @@ built the root and checked the complete Reader and declaration
 inventory. K873A through K873E replay the integrated declarations,
 including the qualified name, with the original role counts.
 
+## A single column and the first symmetric step
+
+Plan 4946419 started controller 4946422 with the 70 previously checked
+modules. At the next review 148 modules had passed. For the redundant
+helper `JRankMap`, the ordinary statement in 4946515 and all four
+proof deliveries in 4946516, 4946519, 4946525 and 4946527 were
+compared with the [written argument](../lean/blueprint/papers/joseph/rank-column.md).
+Each used `Representation.IntertwiningMap.ext` and tried to introduce
+a vector while the target was still an equality of linear maps.
+The proof would require another extensionality step. None of the
+supported declaration environment changes applies. The statement
+receipt, all four deliveries and the review hashes were retained.
+The helper was retired without another request.
+
+The existing pointwise scalar calculation suffices for the actual
+dimension question. The prior goal `JRankOnce` had no proof request.
+Its proof uses evaluation at a normalized vector to give a linear
+bijection to the scalars. Job 4946534 checked the earlier receipts
+and 148 verified parents before plan 4946537. Controller 4946539
+issued just two requests. Both `JRankOnce` in 4946546 and
+`JRankSimpleOnce` in 4946550 passed on the first proof.
+
+The [Rayleigh comparison](../lean/blueprint/papers/lifts/rayleigh-step.md)
+also exposed repeated use of the wrong summand in inequalities and
+an incorrect cancellation inside a norm. The guidance now identifies
+the summand when applying `add_le_add`, separates the vector equality
+from the norm inequality and distinguishes the two extensionality
+steps. Jobs 4946506 and 4946558 checked the rules. Export 4946552
+checked the parents before selecting the 80 new modules. The final
+library uses the qualified matrix transport name recorded for K873.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

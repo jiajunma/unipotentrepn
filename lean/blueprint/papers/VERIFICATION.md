@@ -2506,6 +2506,41 @@ the hypotheses of the individual declarations.
 | K873C | 699a1939dd | 4 | 4 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946488, record check 4946560. |
 | K873D | 699a1939dd | 24 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946479, record check 4946560. |
 | K873E | 699a1939dd | 13 | 13 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946485, record check 4946560. |
+| K874A | bc69398d07 | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946669, record check 4946695. |
+| K874B | bc69398d07 | 28 | 31 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946659, record check 4946695. |
+| K874C | bc69398d07 | 26 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946660, record check 4946695. |
+
+K874A through K874C cover [the rank-one column](joseph/rank-column.md) for
+[#878](https://github.com/jiajunma/unipotentrepn/issues/878),
+[the actual diagonal](parabolic/levi-diagonal.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[one symmetric perturbation](lifts/rayleigh-step.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4946553 checked the sources of `bc69398d0789cad003fd469c1176b2d1012bc4f0` by strict coverage, the
+library build, Audit on 165,966 declarations in 18,667 modules, Reader on
+67,768 names in 813 chapters and the downstream test. All 85 targets
+passed fresh kernel replay with only the permitted axioms.
+Jobs 4946690 and 4946695 checked the source comparison and records.
+
+SHEAF 4946422 and 4946539, export 4946552 and attribution audit
+4946589 cover 77 Kimi proofs in 93 deliveries and 54 ordinary statements
+in 54 deliveries. Codex supplied 23 key statements and eight definitions.
+The [review](../../../sheaf/PRODUCTION.md#a-single-column-and-the-first-symmetric-step)
+accounts separately for the four proof failures on the retired map
+equality. Evaluation at a normalized vector gives multiplicity one.
+
+The simple column and the equality criterion require rank one on the
+whole representation, with no condition on the value of the row at
+its generator. The signed basal identities, specialness and other
+components are open. In a given real graded frame the upper isometry
+has unique diagonal and radical factors. The identification of the
+frame, passage to the specified cover and normalized induction are
+open. The symmetric step bounds a residual from the two expectations
+and controls old errors under explicit norm and commutator bounds.
+Selecting the full family and excluding the exceptional sequence are
+open. The unitary representation and nonzero observation remain inputs
+to that branch, with [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+required before applying the bound in the positive form argument.
 
 K873A through K873E cover [Verma translations](joseph/verma-translations.md)
 and [incomplete rows](joseph/incomplete-rows.md) for

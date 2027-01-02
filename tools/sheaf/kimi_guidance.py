@@ -178,6 +178,19 @@ MONOID_MOTIVE = (
      "The argument names P and p are invalid. For a subrepresentation, the "
      "subtype is an intertwiner and its induced module map respects scalars."),
 )
+ORDERED_TERMS = (
+    ("ordered_add", "With h proving a ≤ b use add_le_add h le_rfl for "
+     "a + c ≤ b + c, or add_le_add le_rfl h for c + a ≤ c + b. "
+     "Read the changed summand in the goal before selecting the lemma. "
+     "For real inequalities you can also expand add_mul and use linarith "
+     "after multiplying the required inequalities by nonnegative factors."),
+)
+STEP_NORM = (
+    ("step_norm", "For a lower bound on the perturbed norm use norm_sub_le "
+     "on (v + t • D v) and t • D v. Prove (v + t • D v) - t • D v = v "
+     "as a separate vector equality using module when it is imported, "
+     "then rewrite just that expression inside the norm."),
+)
 MIXED_BINDERS = (
     ("typed_quantifiers", "For adjacent quantified variables of different types use "
      "a separate parenthesized binder for each type, as in "
@@ -264,7 +277,9 @@ INTERTWINERS = (
      "of linear maps. Use IntertwiningMap.mem_ker X Y F v and "
      "IntertwiningMap.mem_range X Y F v with the same argument order. For equality of "
      "subrepresentations use mutual inclusion, or apply Subrepresentation.ext and "
-     "then Submodule.ext before introducing a vector. For coercions F.toLinearMap v "
+     "then Submodule.ext before introducing a vector. For equality of intertwiners, "
+     "Representation.IntertwiningMap.ext leaves equality of the underlying linear "
+     "maps. Apply LinearMap.ext before introducing the vector. For coercions F.toLinearMap v "
      "and F v, use change or exact to expose definitional equality."),
 )
 MULTIPLICITIES = (
@@ -377,6 +392,10 @@ def guided(request, sensitive):
             if "LinearMap.ker" in text and ("mkQ" in text or "Set.range" in text):
                 rules = KERNEL_VALUE + rules
         if module.startswith("CombUnipotent.Unitary.UF"):
+            if "≤" in text and any(term in text for term in (" + ", "norm_sub_le", "add_mul")):
+                rules = ORDERED_TERMS + rules
+            if "rayleighStep" in text and "norm_sub_le" in text:
+                rules = STEP_NORM + rules
             if "compactTestNorm_smul" in text:
                 rules = COMPACT_SCALARS + rules
             if "matrixColumnAction" in text and "hilbertRead" in text:
