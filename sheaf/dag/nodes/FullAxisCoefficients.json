@@ -1,0 +1,114 @@
+{
+  "id": "FullAxisCoefficients",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I141",
+  "statement": "The normalized restriction of an actual induced trace on each assignment uses the smaller flag formula with internally normalized Levi coefficients. A retained axis i makes the contribution vanish under Q_D(∂ᵤᵢ) after the indicated averaging.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "UnitaryFullTrace",
+    "FullAxisRestriction",
+    "FullAxisCenter",
+    "FullAxisAnnihilator",
+    "FullAxisAssignments",
+    "FullAxisNormal",
+    "CompactSectionStages",
+    "JAMSSectionPhaseLevi"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I141.",
+  "proof": [
+    {
+      "text": "For clarity the generalized functions in I140\nare used as follows. On the whole incidence\nin a flag frame the coordinates are a flag,\n$a\\in A$ and a radical variable. Thus projection\nto $a$ is a submersion. Changing the density of\nthe smooth integral by the Levi trace generalized\nfunction pulled back under this projection is\nexactly I135. This commutes with cutoff and\npartition on charts. A variable choice of frame\nrequires a check since the adapted matrix alone\nneed not be a submersion to $A$.\n\nAdjoin an independent variable $c\\in A$ and\nreplace $a$ by $cac^{-1}$. For any invariant\ncoefficient its pullback agrees with the old\none, constant in $c$. This follows in the free\ncoordinates $(c,a,\\ldots)$ by invariance at\neach fixed $c$ and then integration. It remains\ntrue after right translating $c$ by any smooth\nfunction into $A$ on the incidence, since this\nis an invertible change of that extra variable.\nUse this to take an adapted flag frame before\nremoving the extra variable. A bump of Haar\nintegral one on the free frame suffices in\nthese identities.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "FullAxisCenter",
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisNormal",
+        "CompactSectionStages",
+        "JAMSSectionPhaseLevi"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the selected assignment the adapted matrix\nin $A_1$ consists of the selected linear axes,\nthe retained pairs in the good factor and the\nLevi coordinates of the smaller incidence.\nAll these variables are free, since the latter\nincidence has the same product charts as above.\nReciprocal choice is just an invertible change\non an axis. Keeping the variable $c$ therefore\nsupplies a submersion to $A$ by I136 applied\nin $A$, also when a linear block has no remaining\nplane. The pulled back generalized function is\n$R_{A_1}^A\\Theta_\\tau/D_{A/A_1}$, constant in\nthe framing variable. This identity uses the\ndefinition by submersion in I136, or the ratio\nof its two determinant factors. Now approximate\nin the free $A_1$ variables, after local cutoff,\nby smooth functions and keep the framing variables\nfree. All integrations in I140 are continuous\nin this operation. Indeed on each compact test\nsupport they are integration of smooth densities\nover submersion coordinates or multiplication\nby fixed smooth determinants. Differentiation\nin the free variables is justified on a common\ncompact support in the coordinate charts.\nThe flags are compact, and a finite partition\nsuffices. Thus I140 applies with exactly the\nnormalized restrictions of the actual inducing\ncoefficients.\n\nConcretely the contribution of this assignment\nto $R_L^G\\Theta_Y$ is the normalized induction\ntransform for $P_0$ in the $W_0$ variable applied\nto the following coefficients, leaving all axis\nvariables as parameters.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "FullAxisCenter",
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisNormal",
+        "CompactSectionStages",
+        "JAMSSectionPhaseLevi"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* In each linear block use its scalar character\n  times its internal $D$ for the lines in $S_j$.\n  Read their log moduli as $\\epsilon_i u_i$.\n* In the good factor use the normalized restriction\n  of $\\Theta_N$ for the pairs in $R$ and no\n  other pairs. With no retained pair this is\n  $\\Theta_N$ itself in the residual variable.\n\nThe factors split in the product Levi by the\ntensor action. On the finite common quotient use\nthe local product lifts. Descent on overlaps uses\nthe trivial action of its kernel. Haar densities\nmay be pulled to a product with the probability\naverage on the finite kernel, so no choice of lift\nis counted twice.\n\nIn particular for $i\\in R$ take that restriction\n**first** inside the good factor. Subsequent\nrestriction is in its complementary group by\ncomposition in I136. The smaller induction, the\nother block coefficients and the other frame\nchanges are independent of this retained line\nvariable. Hence the assignment is killed by\n$Q_{\\mathbf D}(\\partial_{u_i})$ of I138, using\nthe constant compact test on this line in the\nquaternionic case. This remains true on averaging\nthe other quaternionic axes as well. One can use\nproduct boxes throughout, with smaller pivot\ncharts and a finite partition only in the other\nvariables. In fact all matrices in the smaller\nfixed flag incidence have diagonal spectra in\nthe complementary band or its prescribed subsets.\nThe separation applies on a neighbourhood of\nevery test support, and the assignment indicators\nare locally constant on the incidence. Thus no\nderivative of a moving cutoff or residual\nnormalization is being discarded. This reasoning\ndoes not pair a character distribution directly\nwith a singular conjugacy class.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "FullAxisCenter",
+        "FullAxisAnnihilator",
+        "FullAxisAssignments",
+        "FullAxisNormal",
+        "CompactSectionStages",
+        "JAMSSectionPhaseLevi"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

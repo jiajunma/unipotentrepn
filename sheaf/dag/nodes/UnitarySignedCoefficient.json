@@ -7,8 +7,7 @@
     "JAMSFullPacket"
   ],
   "proof_deps": [
-    "UnitaryChamberFunctional",
-    "CountingLemma92"
+    "UnitaryChamberFunctional"
   ],
   "bmsz": {
     "issue": 322,
@@ -39,32 +38,28 @@
     {
       "text": "For axis signs $s_i\\in\\{1,-1\\}$ use the terms of (S6)\nindexed by ordered subdivisions into subsets $B_j$ of\nsizes $k_j$ and choices $\\epsilon_i=\\pm1$ of reciprocal.\nWrite $x_i=s_i\\exp(\\epsilon_i u_i)$ and fix a sign bit\n$\\delta_j$ on block $j$. The dependence on $\\delta$\nis exactly\n$$\n       \\prod_{i\\in T}s_i,\\qquad\n       T=\\bigcup_{\\delta_j=1} B_j .\n$$\nThe slots carry the same block marks. In the following\ncalculation count unordered entries **inside** each\n$B_j$ and keep the blocks labelled.\n\nFor a fixed assignment, order each block by decreasing\n$v_i=\\epsilon_i u_i$, which are pairwise distinct.\nFor an earlier $i$ and later $h$ in this order,\n$$\n   \\frac{|x_i-x_h|}{|x_i x_h|^{1/2}}\n       = e^{(v_i-v_h)/2}\\bigl(1-s_i s_h e^{v_h-v_i}\\bigr).\n                                                               \\tag{I25}\n$$\nThe product has its largest exponential in the\n$v$-order with coefficient one. More precisely the\nVandermonde expansion assigns a permutation of the\nstring to this ordered block. Swapping an inverted\npair of assigned entries strictly increases the dot\nproduct with the ordered $v$'s. Hence only the\nordered assignment can reach the largest dot product,\nand (I25) gives its coefficient. In $u$-coordinates\nall these exponents have entries in $A$.\n\nOver all assignments, the dot product with $u$ is\nbounded by $\\langle a,u\\rangle$. Indeed each negative\ncoordinate can only decrease it, and an inverted pair\nof unequal absolute entries strictly decreases it.\nEquality forces exactly the vector $a$. The terms\nat that vector are in bijection with the following\nchoices.",
       "uses": [
-        "UnitaryChamberFunctional",
-        "CountingLemma92"
+        "UnitaryChamberFunctional"
       ],
       "elementary": false
     },
     {
       "text": "1. Bijections of the labelled slots to positions\n   with matching absolute values.\n2. One arbitrary reciprocal choice at each zero\n   slot. At a nonzero slot take the sign of its\n   string entry.\n\nFor any such bijection the positions belonging to a\nblock and the reciprocal signs define its assignment.\nIts $v$-order has the positive slots in decreasing\norder, the possible zero slot between the two\nnonzero parts, and the negative slots in decreasing\nsigned order. This follows since $u$ decreases with\nthe absolute levels and each block has at most one\nslot of a given signed value. Thus that bijection\ndoes give the ordered term of this assignment.\nConversely a term at $a$ gives just these data by\nreading its ordered slots. This proves the claimed\nbijection and shows that **every** coefficient\nthere is $+1$ before multiplying by the inducing\nsigns. In particular no cancellation between equal\nabsolute values is possible.",
       "uses": [
-        "UnitaryChamberFunctional",
-        "CountingLemma92"
+        "UnitaryChamberFunctional"
       ],
       "elementary": false
     },
     {
       "text": "For each absolute level $v$ write $n_v$ for its total\nnumber of slots and $b_v$ for its number of slots in\nsigned blocks. Let $o$ be the number of odd sizes.\nFor any subset $T$ of the positions multiply the sign\nreadings by $\\prod_{i\\in T}s_i$ and average over the\n$2^m$ possible $s$. A different subset cancels by\nreversing one unmatched coordinate. Consequently,\nafter (I24) the multiplier on $R(f)$ is zero unless\n$$\n                    |\\{i\\in T:a_i=v\\}|=b_v\n                          \\quad\\text{for every }v.             \\tag{I26}\n$$\nIf (I26) holds and every assignment is allowed, it is\n$$\n                        2^o\\prod_v b_v!(n_v-b_v)! .           \\tag{I27}\n$$\nIndeed independently at level $v$ biject the signed\nslots with the marked positions and the other slots\nwith the other positions. Each odd size has exactly\none zero, giving the remaining factor $2^o$. This\nalso shows nonvanishing with positive geometric\nweights independent of $s,\\delta$ in place of unit\nweights. One then uses the corresponding weighted\nsum over the same bijections in place of (I27).",
       "uses": [
-        "UnitaryChamberFunctional",
-        "CountingLemma92"
+        "UnitaryChamberFunctional"
       ],
       "elementary": false
     },
     {
-      "text": "The $b_v$ determine the number of signed copies of\neach size. Descend through the distinct sizes.\nAfter deleting contributions already recovered, a\nlargest size $k>1$ has two slots of level $(k-1)/2$,\nand no smaller size has one of that level. Divide\nthe remaining count there by two and subtract the\nwhole multiset of absolute slots of the recovered\ncopies. For size one read the number of remaining\nzeros. Thus under the suffix convention of\nJ4–5 a subset meeting (I26)\nfor the chosen column selects just its block marks.\nSuch a subset exists by $0\\le b_v\\le n_v$. It does\nnot select the residual pair, whose distribution\nremains to be tested.",
+      "text": "The $b_v$ determine the number of signed copies of\neach size. Descend through the distinct sizes.\nAfter deleting contributions already recovered, a\nlargest size $k>1$ has two slots of level $(k-1)/2$,\nand no smaller size has one of that level. Divide\nthe remaining count there by two and subtract the\nwhole multiset of absolute slots of the recovered\ncopies. For size one read the number of remaining\nzeros. Once the same particular copies are marked within\neach tie for each count, any subset meeting (I26)\nfor the chosen column selects just its block marks.\nThis applies to the suffix convention of J4–5 and\nthe prefix convention of I132.\nSuch a subset exists by $0\\le b_v\\le n_v$. It does\nnot select the residual pair, whose distribution\nremains to be tested.",
       "uses": [
-        "UnitaryChamberFunctional",
-        "CountingLemma92"
+        "UnitaryChamberFunctional"
       ],
       "elementary": false
     }

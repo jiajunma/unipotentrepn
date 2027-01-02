@@ -10,12 +10,14 @@
 
 [Proof and scope](THEOREM21.md) · [Lean reductions and assumptions](THEOREM21_LEAN.md) · [Read the ten rows](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.html) · [Theorem 2.1 PDF](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.pdf)
 
-**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). In the ordinary mixed rows the [occurrence step](../../../sheaf/dag/nodes/UnitaryPositiveSpan.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
+**SHEAF proof.** [U3–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [pair positivity](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). Use [the four type A rows](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json) and [the six full isometry rows](../../../sheaf/dag/nodes/UnitaryFullIsometry.json). The latter combine a finite-list bound with [real](../../../sheaf/dag/nodes/UnitaryRealAxes.json) and [quaternionic](../../../sheaf/dag/nodes/UnitaryQuaternionAxes.json) tests on the positive columns. These tests need traces only for constructed unitary actions.
+
+The [two-coset argument](lifts/full.md#u5-a-nonzero-orthogonal-remainder) is also available for [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json), using [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) treats the action before completion. Neither stronger conclusion is required for A-2.1. The formal target remains conditional.
 
 For the direct application start with [I21–24](lifts/theorem21-input.md)
-and [M0–8](lifts/trace-finiteness.md). The mixed tests [I25–29](lifts/paired-tests.md)
-separate the split even orientations and retain the two roots in a
-zero-dimensional metaplectic remainder. For the current proof of the
+and [M0–8](lifts/trace-finiteness.md). Use the coefficient test
+[I25–26](lifts/paired-tests.md) on all assignments in I143.
+I27–29 also treat the alternative through special orthogonal groups. For the current proof of the
 projection bound follow [S1–8](lifts/one-frequency.md) and
 [I30–32](lifts/frequency-application.md). The last step is
 [L8–9](lifts/compact-sum.md) on the given space.
@@ -80,8 +82,9 @@ test the prefix and the merged flag separately. The
 fixed plane. I129–131 then give the bound on finite lists
 by decoding the even entries before comparing bits.
 I132 gives positive columns and finite length at the
-actual ideal. I133 needs independence for more than
-one column.
+actual ideal. For I133 apply [I134–145](lifts/full-axes.md)
+to the actual traces. The general competitor needs no
+group realization until after the coverage proof.
 
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).

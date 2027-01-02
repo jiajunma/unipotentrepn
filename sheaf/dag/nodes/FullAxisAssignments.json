@@ -1,0 +1,88 @@
+{
+  "id": "FullAxisAssignments",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I139",
+  "statement": "The fixed flag incidence splits into the stated open and closed assignments with the complementary flags. With no retained pair every subdivision and reciprocal choice is available, even at a maximal plane in D and in D*.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "FullAxisRestriction",
+    "MixedSingleOrbit",
+    "UnitaryMixedColumns",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I139.",
+  "proof": [
+    {
+      "text": "Use the open of I134 for the full induced action.\nA fixed real flag splits under all the spectral\nprojections of I136. Indeed each flag subspace\nis stable under polynomials in the matrix and\neach projected subspace is still real or\nquaternionic. On each selected band it is either\nzero or the entire line, even at a repeated\ncomplex eigenvalue on a quaternionic line.\nThe final plane is isotropic. Therefore each\npair of bands has exactly one of the following\nassignments.\n\n* One line, expanding or contracting, enters\n  at a specified jump. Write $S_j$ for the\n  indices entering jump $j$ and let $\\epsilon_i$\n  be $+1$ or $-1$ according to the choice there.\n* Neither enters. Both lines remain in the good\n  isometry quotient. Write $R$ for these indices.\n\nThis is a disjoint open and closed decomposition\non the incidence of a matrix and a fixed flag,\nby the ranks of idempotents. For the chosen\nassignments remove the selected lines. The resulting\nflag on $W_0$ has jumps $d_j-|S_j|$ in\n$\\mathbf D$-dimensions. Omit zero jumps. Conversely\nadjoining the lines in those slots recovers\nthe unique full flag over any such smaller flag.\nIts remaining middle, together with the pairs in\n$R$, is precisely the original good quotient.\nA negative jump or impossible smaller signature\ngives no flags. These identifications are smooth\non the rank charts. In particular every subdivision\nwith $|S_j|=d_j$ and every reciprocal choice occurs\nwhen $R$ is empty. The smaller flag is then a point.",
+      "uses": [
+        "FullAxisRestriction",
+        "MixedSingleOrbit",
+        "UnitaryMixedColumns",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is no determinant condition on these choices\nin $B,D$. At a maximal plane both real components\noccur on the **full** group. In $D^*$ the constructed\nplane is real. At maximal dimension it meets $V_i$\nin zero, since the form $B(L-, -)$ is nondegenerate\non a real plane by C1. Indeed for an eigenvector\nthere its pairing with the plane would be zero.\nThus only the real component of I116 occurs,\nand every change of quaternionic frame is allowed.\nAll covers act on the same flag spaces. The sign\nof the lift on the coefficient will be accounted\nfor separately.",
+      "uses": [
+        "FullAxisRestriction",
+        "MixedSingleOrbit",
+        "UnitaryMixedColumns",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

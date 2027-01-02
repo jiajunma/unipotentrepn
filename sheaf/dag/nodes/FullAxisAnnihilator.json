@@ -1,0 +1,98 @@
+{
+  "id": "FullAxisAnnihilator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I138",
+  "statement": "For P(v)=∏ₐ(v²−λₐ²) of the original good parameter, the real axis restriction is killed by P(∂ᵤ). On a quaternionic axis its compact average is killed by Q(∂ᵤ) with Q(v)=P((v+1)/2)P((v−1)/2). This Q has no even integral root.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "FullAxisCenter",
+    "ACZ4c",
+    "HalfNeutralStrings",
+    "ACPB1"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I138.",
+  "proof": [
+    {
+      "text": "Write $\\lambda=(\\lambda_1,\\ldots,\\lambda_b)$\nfor the residual **Cartan coordinates before**\nremoving the axis, using $b$ here only for the\nrank. Put\n$$\n           P(v)=\\prod_{\\alpha=1}^b(v^2-\\lambda_\\alpha^2).\n$$\nKeep multiplicities and zeros. Define\n$$\n Q_{\\mathbf R}(v)=P(v),\\qquad\n Q_{\\mathbf H}(v)=P((v+1)/2)\\,P((v-1)/2).\n$$\nFor a real line keep either sign. For a quaternionic\nline test the normalized restriction against the\nconstant function $1$ on the unit quaternions,\nwith Haar probability. Call the resulting\ndistribution $T_0$. Then\n$$\n                       Q_{\\mathbf D}(\\partial_u)T_0=0 .\n$$\nAll complementary variables are distributional\nparameters in this identity.\n\nTo prove it form the polynomial\n$\\mathcal P(w)=\\sum_{j=0}^b(-1)^j z_j w^{b-j}$\nof full invariant central words for the elementary\nsymmetric functions in the squares, with $z_0=1$.\nOn $T$ the projected polynomial acts by\n$\\prod_\\alpha(w-\\lambda_\\alpha^2)$ by I137.\nBefore evaluation, in shifted Levi variables its\npolynomial is the product over the linear coordinates\nand the remaining coordinates of $w$ minus their\nindividual squares, by the same restriction rule.\nFor a real line the first such coordinate is the\ndilation letter $H$, with $\\exp(uH)$ the positive\ndilation. Substituting $w=H^2$ gives the zero\ncentral word by injectivity. This gives the real\nidentity on transposition.",
+      "uses": [
+        "FullAxisCenter",
+        "ACZ4c",
+        "HalfNeutralStrings",
+        "ACPB1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $\\mathbf H^\\times$ the coordinates are\n$u$ and $q\\in\\operatorname{Sp}(1)$, a direct\nproduct. The complexified linear algebra is\n$\\mathfrak{gl}_2$, with $H=E_{11}+E_{22}$ and\nthe compact factor complexifying to\n$\\mathfrak{sl}_2$. For example the pure imaginary\nunit matrices in the quaternionic model on\n$\\mathbf C^2$ complex-span the traceless matrices.\nTesting constantly on the compact factor kills\nits letters. On the shifted center this operation\nputs the two coordinates at\n$$\n                    (H+1)/2,\\quad (H-1)/2 .\n$$\nIndeed for arbitrary central scalar $x$ take the\none-dimensional module $A\\mapsto(x/2)\\operatorname{tr}A$.\nThe two weights are $x/2,x/2$ and the triangular\nshift is $(1/2,-1/2)$. Equality for all $x$\nis a polynomial identity in $H$. Thus in the\nLevi center after killing the traceless letters,\nsubstituting either $w=((H\\pm1)/2)^2$ into the\nprojected polynomial gives zero. This is compatible\nwith all the remaining central operators by tensor\nproduct. Use the projected equations also on the\nsuccessive dilation derivatives of a test, still\nconstant in the compact variable. Since $H$ on\ntests is $-\\partial_u$, each of\n$P((\\partial_u\\pm1)/2)$ kills $T_0$. Their product\ngives the asserted even operator. In particular no\nangular regularity, Weyl integration or choice of\na square root at an angular endpoint is needed.",
+      "uses": [
+        "FullAxisCenter",
+        "ACZ4c",
+        "HalfNeutralStrings",
+        "ACPB1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "All the good heights in $C^*,D^*$ are odd, so by\nthe half-neutral string formula every $\\lambda_\\alpha$\nis an integer. It follows that\n$Q_{\\mathbf H}(v)\\ne0$ for **every even integer** $v$.\nIn the ordinary cases $Q_{\\mathbf R}$ is nonzero\non each bad string by opposite parity, including\nzero when that occurs. These are statements about\nthe original good parameter. There is no replacement\nof it by a parameter obtained after differentiating\nin several axes.",
+      "uses": [
+        "FullAxisCenter",
+        "ACZ4c",
+        "HalfNeutralStrings",
+        "ACPB1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

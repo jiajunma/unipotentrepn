@@ -1,0 +1,106 @@
+{
+  "id": "FullAxisRestriction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I136",
+  "statement": "On the selected open the associated bundle of band frames is a smooth parametrization with Jacobian D². Normalized restriction of invariant distributions is well defined and unique by the frame identity. It composes across axes and retains the full quaternionic line at a repeated root.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACV1",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseLevi",
+    "PositiveInductionHaar",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I136.",
+  "proof": [
+    {
+      "text": "For I134 conjugation identifies $G\\times_L L_{\\rm sep}$\nwith its open image in $G$, on the indicated ordered\nbranch. The right change of frame is\n$(x,y)\\mapsto(xa,a^{-1}ya)$. To verify this, take the\nreal or quaternionic spectral subspace in each chosen\nband and its mate. Their projections are polynomials\nin the matrix by coprimality of the band factors of\nits characteristic polynomial. These factors vary\nsmoothly, since the differential of multiplication\nof monic factors of prescribed degrees is invertible.\nIndeed reduce a zero variation modulo each factor\nseparately to kill its variation, and count dimensions.\nReality, or quaternionic structure, preserves each band.\nThe corresponding primary sums pair trivially except\nwith the reciprocal bands by invariance of the form.\nThis follows also for generalized eigenvectors by\nmoving the relatively prime factors across the\npairing by inverse adjoint. Thus each selected line\nis isotropic and paired perfectly with its mate.\nOn quaternionic lines we keep the two complex roots\nin a **single** band, even when they coincide.",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "PositiveInductionHaar",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Complete such pairs to isometric frames. One can\nchoose them smoothly locally by pivoting, taking\ndual bases and orthogonal complements. More explicitly\nnear a reference complement project a fixed frame\nto the varying complement and correct its Gram form\nby the inverse square root of the ratio near identity.\nThe ratio is self-adjoint for the reference form\nand respects the real structure, so the convergent\npower series gives the required correction. The full\northogonal group permits both orderings at a maximal\nflag. Quaternionic changes commute with $J$ and a\ncomplex isometry commuting with $J^2=-1$ has positive\nreal determinant, by conjugate eigenvalue pairs and\neven real primary dimensions. Thus in $D^*$ there\nis no determinant obstruction to these frame changes.\nUse local lifts in a cover. The ambiguity is exactly\n$L$. In particular the coordinate statement includes\npoints where the complementary matrix is singular\nin the sense of conjugacy classes. Only the specified\nspectral separation matters.\n\nConjugation in the frame directions has absolute\nJacobian $D_{G/L}^2$ relative to quotient Haar and\nHaar on $L$. At the identity frame its differential\nmodulo $\\mathfrak l_0$ in translated coordinates is\n$\\operatorname{Ad}(y^{-1})-1$, and the complement\nhas adjoint determinant of absolute value one by\nthe trace pairing. All eigenvalue ratios between\ndifferent bands avoid one. The inverse function\ntheorem gives the claimed open chart, with the\ninverse already described. The same proof works\ninside a linear block without mates, using changes\nof basis.",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "PositiveInductionHaar",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an invariant distribution $\\Theta$ define its\nnormalized restriction $T=R_L^G\\Theta$ by\n$$\n \\Theta(f)=T\\left(y\\longmapsto D_{G/L}(y)\n                 \\int_{G/L} f(xyx^{-1})\\,d\\dot x\\right)\n$$\non these charts, using a partition and local frames\nfor the integral. The expression inside $T$ need\nonly be defined with the chosen representatives.\nIn changing them the pairing is unchanged by\n$L$-invariance of $T$. Here is a construction\nand uniqueness proof. Pull back the generalized\nfunction relative to Haar density to the product\n$G\\times L_{\\rm sep}$ by conjugation, a submersion.\nIn submersion coordinates this means integrating\ntest densities over the free variables before\npairing, which is compatible with compositions by\niterated integration. The result is constant in\nthe first variable by left invariance. In coordinates\nthe left-invariant derivatives span all coordinate\ndirections, and a test density of integral zero in\na box is a sum of coordinate derivatives. Subtract\none bump times the integral in the first variable,\nintegrate the difference in that variable, and\nrepeat in the other variables. This also works\nwith parameters. Translations identify the constants\non the different components. The resulting generalized\nfunction on $L$ is invariant by the frame changes.\nMultiply it by $D_{G/L}$ to obtain $T$. The Jacobian\njust computed gives the displayed identity, including\nfor distributions by the definition in coordinates.\nA bump of quotient integral one on a single frame\nchart and division by the nonvanishing $D_{G/L}$\nrecover arbitrary local tests of $T$. This proves\nuniqueness and the vanishing implication. Successive\nrestrictions along separated axes compose, since\nsubmersions compose and the quotient determinants\nmultiply. No evaluation on a non-submersive slice\nhas been used.",
+      "uses": [
+        "ACC1",
+        "ACV1",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "PositiveInductionHaar",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

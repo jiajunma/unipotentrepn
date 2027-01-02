@@ -1,0 +1,97 @@
+{
+  "id": "FullAxisCenter",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/full-axes.md §I137",
+  "statement": "The normalized restriction to one selected axis in a good factor satisfies the projected invariant central equations with unchanged shifted polynomial on the shared Cartan, including the noncommutative linear factor GL₁(ℍ).",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData"
+  ],
+  "proof_deps": [
+    "UnitaryFullTrace",
+    "FullAxisRestriction",
+    "ACPB1",
+    "ACZ4c",
+    "PBWFilteredBasis",
+    "UnitaryHighestLine",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "Use the positive columns of I132 on the full isometry groups. Keep the prescribed genuine sector in M and both real flag components for the full orthogonal action where applicable. Work on disjoint log-modulus bands, using smooth compactly supported test densities. The residual pair N is a positive good simple. I144 also applies on a point or a finite group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnCharacter.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnKernel.lean",
+      "lean/CombUnipotent/Theory/WavefrontColumnTrace.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I137.",
+  "proof": [
+    {
+      "text": "Take one of the separated hyperbolic pairs in a\ngood residual group in these coordinates. Work\non the open even if other bands lie farther out.\nLet $P_1=L_1U_1$ stabilize the expanding line.\nIts Levi contains the **whole** linear factor\n$\\mathbf D^\\times$. The branch with that band on\nthe first line is open and closed in the support\nof the test transform of I135. Indeed the diagonal\nand the corresponding triangular matrix have the\nsame spectrum and the band has exactly one\n$\\mathbf D$-dimension. The same holds on the mate.\nUse compact test supports inside the separated open.\n\nOn this branch the transform $f_1^+$ of I135\nhas the same pairing as the frame test of I136\nagainst **every** invariant Levi distribution.\nFor the proof put $n=y^{-1}xyx^{-1}$ with\n$x\\in U_1$. Exponential and logarithm on the\nradical are triangular polynomials. In successive\npositive dilation grades this substitution has\nlinear part $\\operatorname{Ad}(y^{-1})-1$ and terms\nin earlier grades. The linear parts are invertible\nby separation, including for a whole quaternionic\nline. The map is bijective by successive solution.\nHaar in these coordinates is Lebesgue up to scale,\nsince translations have triangular Jacobian one.\nThe Jacobian of the substitution times\n$\\Delta_1(y)^{1/2}$ is $D_{G/L_1}(y)$ by the\nperfect duality between opposite radicals.\nIn the Haar formula of I135 the change from\n$kyn$ to $kxy$ by $x=yny^{-1}$ shows that\n$dk\\,dx$ gives quotient Haar on $G/L_1$ with\ncompact Levi probability in the frame fibres.\nThus the expression in the transform is the\naverage of the frame test with those compact\nframe changes. Pair first with the invariant\ndistribution to remove this average. All the\nintegrations on a local test range over common\ncompact sets by I135 and the triangular inverse.\nThey commute with distributional pairing by\napproximation with Riemann sums with every test\nderivative.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "ACPB1",
+        "ACZ4c",
+        "PBWFilteredBasis",
+        "UnitaryHighestLine",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a full invariant central word $z$,\n$$\n                (z*f)_1^+=z_{L_1}*f_1^+ ,\n$$\nwhere $z_{L_1}$ has the same shifted polynomial\non the shared complex Cartan. Indeed before compact\naveraging put $Rf(y)=\\Delta_1(y)^{1/2}\n\\int_{U_1} f(yn)\\,dn$. It kills $X*f$ for a\nradical letter by translation in $U_1$. A Levi\nletter acts after $R$ as itself plus half the\nradical trace. Order PBW with radical on the\nleft, then Levi, then opposite. Weight zero\nimplies that any opposite letter forces a radical\nletter. The surviving projection is central in\nthe Levi by covariance. Evaluated on a lowest\nweight $\\gamma$ it gives the polynomial at\n$\\gamma-\\rho_G$ by the triangular calculation\nin opposite order. The half trace changes this\nargument to $\\gamma-\\rho_{L_1}$. This proves\nthe polynomial identity by Z4c,\nalso on a product with $\\mathfrak{gl}_2$ and\nwith abelian or zero residual factors. Compact\naveraging commutes with the original central word,\nand selecting the branch commutes by locality.\n\nConsequently the normalized restriction $T$ of\na trace with central evaluation $\\chi$ satisfies\n$T(z_{L_1}*\\phi)=\\chi(z)T(\\phi)$ on arbitrary\nlocal tests. Indeed by I135 and the preceding\ncalculation it holds on $f_1^+$. Both functionals\nin this equality are invariant, so by the pairing\nidentity they agree on the frame tests of I136,\nwhich recover all local tests. This argument fixes\nthe half-trace sign before taking any compact\ncoefficient.",
+      "uses": [
+        "UnitaryFullTrace",
+        "FullAxisRestriction",
+        "ACPB1",
+        "ACZ4c",
+        "PBWFilteredBasis",
+        "UnitaryHighestLine",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
