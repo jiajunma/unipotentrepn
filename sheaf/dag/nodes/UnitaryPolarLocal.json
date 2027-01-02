@@ -8,11 +8,12 @@
   ],
   "proof_deps": [
     "UnitaryPolarTriangle",
-    "UnitaryPolarPolynomial"
+    "UnitaryPolarPolynomial",
+    "UnitaryPolarChart"
   ],
   "bmsz": {
     "issue": 808,
-    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "scope": "A-2.1, Table 2.1 and UH1–4 with the full compact action, all components and covering kernels. For I0–3 use any admissible positive pair, including zero. I4 uses only its stated polar hypotheses and local laws. Simplicity is required at I5.",
     "mode": "split",
     "sources": [
       "lean/blueprint/papers/lifts/polar.md",
@@ -31,10 +32,11 @@
   "proof_origin": "Direct argument with finite derivatives and polar products in lean/blueprint/papers/lifts/polar.md §I3.",
   "proof": [
     {
-      "text": "Here is a useful uniqueness test. Let $A(t)$\nbe unitaries for $0\\le t\\le1$ such that\nfor every $v\\in M$ the vector $A(t)v$ is\n$C^1$ with derivative $A(t)Yv$, where\n$|Y|\\le r_0$. Then\n$$\n                        A(1)=A(0)U_Y .                         \\tag{I6}\n$$\nIn fact the derivative of\n$A(t)S_N((1-t)Y)v$ is just\n$$\n               \\frac{(1-t)^N}{N!} A(t)Y^{N+1}v .\n$$\nThis is differentiation of a finite\nsum of vector functions. Consecutive\nterms cancel. Its norm is at most\n$A_E2^{-N}|Y|\\|v\\|$ by (I2). Compare\nthe two endpoints by the mean value\ninequality, pass to the limit and use\ndensity. The argument does not require\n$A(t)$ to preserve $M$.\n\nTake $A(t)=U_{Z(t)}$ with\n$Z(t)=\\log(\\exp X\\exp(tY))$ for sufficiently\nsmall real $X,Y$. The matrix ball can be\nchosen independently of $v$ and uniformly\nfor $0\\le t\\le1$ by continuity, with\n$|Z(t)|<r_0$. The logarithm is smooth\non this chart, and lies in the Lie\nalgebra by the inverse, adjoint, real\nand quaternionic equations of chapter 28.\nFor a determinant-one subgroup its trace\nis zero since it is small and the\nexponential of the trace is one. On\na cover use one identity sheet. The\nmatrix identity of I2 gives $L(Z,W)=Y$\nafter cancellation, since the differential\nof the matrix projection is injective.\nThus (I3) gives exactly the hypothesis\nof (I6). We conclude\n$$\n                U_{\\log(\\exp X\\exp Y)}=U_X U_Y                \\tag{I7}\n$$\non completion. If the Lie algebra is\nzero all these assertions hold with\n$U_0=1$.",
+      "text": "Here is a useful uniqueness test. Let $A(t)$\nbe unitaries for $0\\le t\\le1$ such that\nfor every $v\\in M$ the vector $A(t)v$ is\n$C^1$ with derivative $A(t)Yv$, where\n$|Y|\\le r_0$. Then\n$$\n                        A(1)=A(0)U_Y .                         \\tag{I6}\n$$\nIn fact the derivative of\n$A(t)S_N((1-t)Y)v$ is just\n$$\n               \\frac{(1-t)^N}{N!} A(t)Y^{N+1}v .\n$$\nThis is differentiation of a finite\nsum of vector functions. Consecutive\nterms cancel. Its norm is at most\n$A_E2^{-N}|Y|\\|v\\|$ by (I2). Pair the difference of endpoint values with its own unit direction when nonzero. Apply the real mean value inequality to the real part of this scalar function. The same bound controls the norm of the difference. Passing to the limit gives (I6) by density. The argument does not require\n$A(t)$ to preserve $M$.\n\nTake $A(t)=U_{Z(t)}$ with\n$Z(t)=\\log(\\exp X\\exp(tY))$ for sufficiently\nsmall real $X,Y$. The matrix ball can be\nchosen independently of $v$ and uniformly\nfor $0\\le t\\le1$ by continuity, with\n$|Z(t)|<r_0$. UnitaryPolarChart supplies the smooth logarithm in the real Lie algebra with all determinant conditions imposed, on the identity sheet for a cover. The\nmatrix identity of I2 gives $L(Z,W)=Y$\nafter cancellation, since the differential\nof the matrix projection is injective.\nThus (I3) gives exactly the hypothesis\nof (I6). We conclude\n$$\n                U_{\\log(\\exp X\\exp Y)}=U_X U_Y                \\tag{I7}\n$$\non completion. If the Lie algebra is\nzero all these assertions hold with\n$U_0=1$.",
       "uses": [
         "UnitaryPolarTriangle",
-        "UnitaryPolarPolynomial"
+        "UnitaryPolarPolynomial",
+        "UnitaryPolarChart"
       ],
       "elementary": false
     }

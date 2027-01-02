@@ -7,10 +7,8 @@
     "PositiveMatrixPair"
   ],
   "proof_deps": [
-    "UnitaryPolarPolynomial",
-    "UnitaryPolarLocal",
-    "UnitaryPolarSteps",
-    "PositiveCompactCompletion"
+    "IntegratePositivePair",
+    "UnitaryClosedPairs"
   ],
   "bmsz": {
     "issue": 808,
@@ -22,7 +20,8 @@
       "lean/blueprint/src/chapters/written_hilbert.tex",
       "lean/blueprint/papers/ac/passage.md",
       "lean/blueprint/papers/lifts/forms.md",
-      "lean/blueprint/papers/lifts/projection.md"
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -30,25 +29,13 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Direct argument with finite derivatives and polar products in lean/blueprint/papers/lifts/polar.md §I5.",
+  "proof_origin": "I5 of lifts/polar.md as a specialization of the admissible finite-subdivision construction.",
   "proof": [
     {
-      "text": "Take $F(\\exp X)=U_X$ on a small invariant\nchart from I1–I3. If an element of this\nchart is in $K$, its logarithm is compact\nby the adjoint-inverse matrix equation on\nthe identity sheet. Thus every hypothesis\nof I4 holds by the polar calculation of I0.\nAll products in (I9) take place in the\ngiven group. In particular every compact\ncomponent and each deck operator has\nits prescribed action by (I8). A common\nkernel acting trivially on the pair still\nacts trivially on completion. The case\n$G=K$, including a finite group, simply\nuses the given compact action.\n\nFor $v\\in M$ we have\n$\\Pi(\\exp X)v=v+Xv+O_v(|X|^2)$\non a smaller ball by the binomial\nestimate of I1, summing from degree two.\nThis gives the derivative along all\nreal directions at once. In group charts\nthe derivative at $g$ on a tangent vector\n$W$ is\n$$\n            \\Pi(g)\\big((dL_{g^{-1}}W)v\\big).\n$$\nIndeed left translation reduces the\ndifference quotient to the identity.\nIn a fixed Lie basis this is a finite sum\nof smooth scalar coefficients linear in\n$W$ times the continuous orbit maps of\n$X_i v\\in M$. Thus the maps on $M$ are\n$C^1$. Inductively if all are $C^j$ the\nsame formula makes all of them $C^{j+1}$.\nThis proves smoothness on the dense\npair. Any other strongly continuous\nunitary action with the same compact\naction and derivatives has derivative\n$A(t)Yv$ on each small one-parameter\nsubgroup by multiplication. This is\ncontinuous on $M$ as a function of $t$.\nApply (I6) and then (I8) to prove equality\non the entire group.",
+      "text": "Apply IntegratePositivePair to the specified nonzero simple pair, with its given positive form. The resulting action on its completion has precisely that pair as the smooth compact-finite part, with each prescribed derivative. By UnitaryClosedPairs any closed invariant subspace intersects the pair in a subpair dense in the subspace. This gives only zero and the whole completion. Uniqueness includes the actions of every compact component and each deck element, as required in I5.",
       "uses": [
-        "UnitaryPolarPolynomial",
-        "UnitaryPolarLocal",
-        "UnitaryPolarSteps",
-        "PositiveCompactCompletion"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "By the compact completion assertion of I0,\nthe compact-finite vectors are exactly $M$.\nFor irreducibility let $Q$ be the orthogonal\nprojection onto a closed invariant subspace.\nThe orthogonal complement is invariant\nby unitarity, so $Q$ commutes with the\naction. It preserves the compact-finite\npart by taking the finite orbit span to\nits image. Differentiating on $M$ shows\nthat $Q(M)$ is a subpair. Simplicity\ngives zero or $M$. By density and $Q^2=Q$\nthis gives zero or identity on completion.\nThis proves precisely the integration\nassertion for a positive simple pair.",
-      "uses": [
-        "UnitaryPolarPolynomial",
-        "UnitaryPolarLocal",
-        "UnitaryPolarSteps",
-        "PositiveCompactCompletion"
+        "IntegratePositivePair",
+        "UnitaryClosedPairs"
       ],
       "elementary": false
     }

@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryPolarChart",
+  "kind": "statement",
+  "source": "A-2.1, UH1–4 and I0–5 on the specified positive pair",
+  "statement": "There is a compact-conjugation invariant identity chart in which the matrix logarithm is a smooth inverse of the exponential for the stated real Lie algebra. Compact points have compact logarithm. The chart and every sufficiently small product law lift to the identity sheet.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryMatrixPolar",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "Table 2.1 matrix groups with all compact components and specified preimages, including determinant-one restrictions. Use any admissible positive pair, allowing zero. Simplicity is imposed only for irreducibility.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, UH1–4 and I0–5 on the specified positive pair.",
+  "proof": [
+    {
+      "text": "Use the defining matrix space, including the underlying complex matrices for quaternionic coordinates. For $\\|D\\|<1$ set $L(D)=\\sum_{m\\ge1}(-1)^{m-1}D^m/m$. The series and its successive derivatives converge uniformly on smaller closed balls, by bounding each differentiated term by a polynomial in $m$ times a geometric power. For $Z$ small the curve $D(t)=e^{tZ}-1$ stays in the ball for $0\\le t\\le1$ and commutes with its derivative. Summing the geometric derivative gives $L(D(t))'=Z$, so $L(e^Z-1)=Z$. Conversely $L(tD)'=(1+tD)^{-1}D$ commutes with $L(tD)$. Differentiating $(1+tD)^{-1}\\exp L(tD)$ now gives zero. This proves the local inverse identities and negation under matrix inversion.",
+      "uses": [
+        "UnitaryMatrixPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $\\log g=L(g-1)$. The real coefficients preserve the required commuting real or quaternionic structures. For a form with matrix $S$ the equation $S^{-1}g^*S=g^{-1}$ gives $S^{-1}(\\log g)^*S=-\\log g$. The compact equation gives $(\\log g)^*=-\\log g$ too at compact points. Conversely these linear equations give the group equations upon exponentiation. When $\\det g=1$ the trace of the logarithm vanishes, since $\\det\\exp Z=\\exp\\operatorname{tr}Z$ by triangularizing over $\\mathbf C$ using successive eigenlines, and the scalar exponential is injective near zero. This also checks the converse determinant condition. Apply the same argument to each required determinant separately.",
+      "uses": [
+        "UnitaryMatrixPolar",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use a sufficiently small real Lie ball for the compact invariant norm. Conjugation commutes with the series, and the inverse formulas identify the ball with a neighborhood in the specified group. In a finite covering take the connected identity sheet there. A lifting identity for products on a sufficiently small pair of balls holds because the quotient of the two lifts is a continuous kernel element equal to one at $(0,0)$. The same argument at fixed compact $k$ and variable $Z$ proves covariance for every compact component. Compact elements in the sheet project to compact matrices. If the Lie algebra is zero the chart consists of the identity alone.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

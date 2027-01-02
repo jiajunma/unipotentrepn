@@ -54,6 +54,8 @@ the precise objects shared between the three family arguments.
    In $C^*,D^*$ separate whole quaternionic lines. Apply I133
    to get every simple from at least one column.
 3. Integrate the positive pair by [I0–5](lifts/polar.md).
+   [Finite polar products](../../../sheaf/dag/nodes/UnitaryPolarOrbits.json) work for each admissible positive pair.
+   [Closure and intersection](../../../sheaf/dag/nodes/UnitaryClosedPairs.json) identify its subpairs with closed invariant subspaces.
    Fix **one** unit vector of one compact isotype. Use
    [L1–5](lifts/local-casimir.md) to compare its coefficient and
    [I146–148](lifts/one-coordinate.md) for the polynomial estimate.

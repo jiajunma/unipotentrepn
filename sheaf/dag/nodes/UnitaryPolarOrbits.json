@@ -1,0 +1,81 @@
+{
+  "id": "UnitaryPolarOrbits",
+  "kind": "statement",
+  "source": "A-2.1, UH1–4 and I0–5 on the specified positive pair",
+  "statement": "An admissible positive pair has a unique continuous unitary action on its completion with the specified compact action and all real derivatives on the pair. Every vector of the pair has smooth orbit and the pair is exactly the compact-finite part.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "PositiveCompactCompletion",
+    "PositiveLocalProduct",
+    "UnitaryPolarChart",
+    "UnitaryPolarSteps",
+    "PositiveWordRadius",
+    "UnitaryPolarPolynomial",
+    "UnitaryPolarLocal"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "Table 2.1 matrix groups with all compact components and specified preimages, including determinant-one restrictions. Use any admissible positive pair, allowing zero. Simplicity is imposed only for irreducibility.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, UH1–4 and I0–5 on the specified positive pair.",
+  "proof": [
+    {
+      "text": "Use the invariant ball and put $F(\\exp Z)=U_Z$ from UH3. Compact points in the chart have compact logarithms by UnitaryPolarChart. Thus $F$ agrees there with the given compact representation. It is compact covariant on all components and is multiplicative for two sufficiently small factors. Apply UnitaryPolarSteps with the polar coordinates of PositiveCompactCompletion. It gives the action\n$$\n \\Pi(g)=P(k(g))\\,U_{X(g)/N}^{\\,N},\\qquad g=k(g)\\exp X(g),\n$$\nfor any sufficiently large integer $N$. Each operator for the compact kernel is the given one. The near-identity agreement in I8–10 identifies this action on the whole small exponential chart after shrinking it.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveLocalProduct",
+        "UnitaryPolarChart",
+        "UnitaryPolarSteps"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Near the identity, $\\Pi(\\exp Z)v=v+Zv+O_v(|Z|^2)$ on the pair. Indeed the terms of order $j\\ge2$ in UH2 divided by $j!$ are bounded by $2^{a-1}(2C|Z|)^j\\|v\\|$. This is the total derivative in the real Lie chart. By left translation the derivative at $g$ in direction $W$ is $\\Pi(g)((dL_{g^{-1}}W)v)$. In a real Lie basis this is a finite sum of smooth scalar coefficients linear in $W$ times continuous orbit maps of the vectors $X_i v$ in the same pair. It gives $C^1$ for all pair vectors together. If those orbit maps are $C^j$, the same expression gives $C^{j+1}$ for all of them.",
+      "uses": [
+        "PositiveWordRadius",
+        "UnitaryPolarPolynomial",
+        "UnitaryPolarChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a second continuous unitary action with the specified derivatives take $A(t)=\\Pi'(\\exp(tY))$ for $Y$ in the small ball. Its derivative on each $v$ in the pair is $A(t)Yv$ by multiplication, continuous by the assumed strong continuity. The finite cancellation I6 gives $\\Pi'(\\exp Y)=U_Y$. Subdivision along the polar exponential gives equality everywhere. The compact-finite vectors are exactly the original pair by PositiveCompactCompletion, including on a zero space. No finite generating set entered the construction.",
+      "uses": [
+        "UnitaryPolarLocal",
+        "UnitaryPolarSteps",
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

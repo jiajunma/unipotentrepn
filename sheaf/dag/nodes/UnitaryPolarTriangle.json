@@ -7,11 +7,12 @@
     "PositiveMatrixPair"
   ],
   "proof_deps": [
-    "UnitaryPolarPolynomial"
+    "UnitaryPolarPolynomial",
+    "UnitaryVectorIntegrals"
   ],
   "bmsz": {
     "issue": 808,
-    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "scope": "A-2.1, Table 2.1 and UH1–4 with the full compact action, all components and covering kernels. For I0–3 use any admissible positive pair, including zero. I4 uses only its stated polar hypotheses and local laws. Simplicity is required at I5.",
     "mode": "split",
     "sources": [
       "lean/blueprint/papers/lifts/polar.md",
@@ -37,9 +38,10 @@
       "elementary": false
     },
     {
-      "text": "For $0\\le m\\le N$ the error of replacing\n$S_{N-m}$ by $U_Z$ in that term is at most\n$A_E2^{-(N-m)}2^{-m}|W|\\|v\\|$ by (I2).\nThe missing tail of $U_Z L(Z,W)v$ has\nnorm at most $A_E2^{-N}|W|\\|v\\|$ since\n$\\|W'v\\|\\le A_E|W'|\\|v\\|$ and $U_Z$ is\nunitary. The total error is bounded by\n$$\n                  A_E(N+2)2^{-N}|W|\\|v\\|.                      \\tag{I5}\n$$\nThis tends to zero uniformly. Hence the\nderivatives converge to the continuous\nexpression on the right of (I3). For\ninstance integrate (I4) from any fixed\ntime and take the uniform limit, using\n(I5) times the length of the interval.\nThis proves (I3) using only a finite\nreindexing. The same computation for\nthe defining matrices gives\n$(\\exp Z)'=\\exp Z\\, L(Z,W)$. In the\nlast estimate use the ordinary matrix\nbound for $\\exp Z$ on the ball in place\nof isometry. Equivalently (I4) in\nfinite dimension tends to this identity\nby the exponential norm majorant.",
+      "text": "For $0\\le m\\le N$ the error of replacing\n$S_{N-m}$ by $U_Z$ in that term is at most\n$A_E2^{-(N-m)}2^{-m}|W|\\|v\\|$ by (I2).\nThe missing tail of $U_Z L(Z,W)v$ has\nnorm at most $A_E2^{-N}|W|\\|v\\|$ since\n$\\|W'v\\|\\le A_E|W'|\\|v\\|$ and $U_Z$ is\nunitary. The total error is bounded by\n$$\n                  A_E(N+2)2^{-N}|W|\\|v\\|.                      \\tag{I5}\n$$\nThis tends to zero uniformly. Hence the\nderivatives converge to the continuous\nexpression on the right of (I3). For\ninstance integrate (I4) from any fixed\ntime and take the uniform limit, using\n(I5) times the length of the interval.\nFor the integral identity of a finite polynomial, expand it in a fixed finite list of words and apply the scalar fundamental theorem to the coefficients. The uniform derivative error then bounds the integral error in norm. The limiting integrand is continuous by the strong continuity in UnitaryPolarPolynomial and continuity of the finite-dimensional Lie letter on each fixed vector. Its average over a shrinking interval converges in norm to the value at the center. This proves (I3) using only the finite reindexing. The same computation for\nthe defining matrices gives\n$(\\exp Z)'=\\exp Z\\, L(Z,W)$. In the\nlast estimate use the ordinary matrix\nbound for $\\exp Z$ on the ball in place\nof isometry. Equivalently (I4) in\nfinite dimension tends to this identity\nby the exponential norm majorant.",
       "uses": [
-        "UnitaryPolarPolynomial"
+        "UnitaryPolarPolynomial",
+        "UnitaryVectorIntegrals"
       ],
       "elementary": false
     }

@@ -1,0 +1,78 @@
+{
+  "id": "UnitaryClosedPairs",
+  "kind": "statement",
+  "source": "A-2.1, UH1–4 and I0–5 on the specified positive pair",
+  "statement": "For the integrated action, closure and intersection with the pair give inverse correspondences between pair submodules and closed invariant Hilbert subspaces. Orthogonal complements are compatible with this correspondence. Every bounded pair intertwiner extends to a group intertwiner.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryPolarOrbits",
+    "PositiveCompactCompletion",
+    "UnitaryPolarPolynomial",
+    "ACV1",
+    "UnitaryHilbertAdjoint"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "Table 2.1 matrix groups with all compact components and specified preimages, including determinant-one restrictions. Use any admissible positive pair, allowing zero. Simplicity is imposed only for irreducibility.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, UH1–4 and I0–5 on the specified positive pair.",
+  "proof": [
+    {
+      "text": "For a subpair $L\\subset M$ each compact projection $e_E$ carries $L$ into itself by integration on finite compact spans. Each $e_E L$ is closed since $e_E M$ is finite dimensional. Thus $e_E\\overline L=e_E L$. Since any vector of $M$ is a sum of finitely many such components, $\\overline L\\cap M=L$. The same projections give an algebraic orthogonal splitting of $M$ by taking the perpendicular of $e_E L$ in $e_E M$ for each $E$. Distinct types are orthogonal. The perpendicular in $M$ is stable under the full compact and all real letters by UH1.",
+      "uses": [
+        "UnitaryPolarOrbits",
+        "PositiveCompactCompletion",
+        "UnitaryPolarPolynomial",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "All finite polynomials $S_N(Z)$ preserve $L$. Their limits on $L$, then continuity and the finite polar formula, show that $\\overline L$ is invariant. Its perpendicular is the closure of the algebraic perpendicular, since the closures are orthogonal and their sum is closed by the squared norm identity and dense by the splitting. Conversely if $D$ is a closed invariant subspace, difference quotients along real letters on $D\\cap M$ stay in $D$, so this intersection is a subpair. The orthogonal projection onto $D$ commutes with the group by unitarity. It takes each finite compact span to a finite compact span, so sends the dense $M$ into $D\\cap M$. Thus $D\\cap M$ is dense in $D$.",
+      "uses": [
+        "UnitaryPolarPolynomial",
+        "UnitaryPolarOrbits",
+        "UnitaryHilbertAdjoint"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a pair map bounded in the two specified norms the extension is unique by density. Commutation with the polynomials on the pair passes to their limits on a common smaller ball for the two actions. The finite polar products and compact commutation give the full intertwining identity. Conversely a bounded group intertwiner preserves compact finiteness and differentiation gives the pair map on it.",
+      "uses": [
+        "UnitaryPolarOrbits",
+        "UnitaryPolarPolynomial"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}
