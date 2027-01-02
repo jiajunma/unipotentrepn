@@ -1,0 +1,65 @@
+{
+  "id": "UnitaryBadHeights",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/signature-obstruction.md §I53",
+  "statement": "The primitive integrality conditions are equivalent to even multiplicity of every bad height. Packet nonemptiness forces these conditions and p,q at least the half bad total. Odd size in the genuine row is impossible.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "UnitaryPrimitiveExponent",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "issue": 562,
+    "scope": "Every simple pair at the chosen greatest ideal for U(p,q) or the genuine determinant cover of that group. Include the empty size and all rank and signature boundaries.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/ac/unitary-parity.md",
+      "lean/blueprint/papers/ac/open-parameters.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compute the differential and parity at one actual top as in UJ1–3 in lean/blueprint/papers/lifts/signature-obstruction.md §I53.",
+  "proof": [
+    {
+      "text": "Read the two sums of I52 modulo two. Sign choices\ndisappear, so set\n$$\n u_j=\\sum_{l\\le j,\\ l\\ {\\rm odd}}m_l,\\qquad\n v_j=\\delta+\\sum_{l>j,\\ l\\ {\\rm even}}m_l .\n$$\nAt every $d$ with $m_d>0$ the condition is $u_d=0$\nfor even $d$ and $v_d=0$ for odd $d$. Include $0$ as\nan initial even index with $u_0=0$. For consecutive\nindices $j<d$ in this list the height\n$c_{j+1}=\\cdots=c_d$ has multiplicity $d-j$.\nSince $N=\\sum l m_l$, its bad parity indicator is\n$$\n                   c_{j+1}+N+\\delta=u_j+v_j .\n$$\nThe component tested at $d$ has the same value as at\n$j$, since the possible change at $d$ is in the other\ncomponent. If $d-j$ is odd, the two tests concern\ndifferent components, forcing both to vanish at $j$.\nHence every odd run is good. Conversely if every odd\nrun is good, induct on the index list. On an even run\nthe same component is tested and has not changed.\nOn an odd run both components agree at $j$ and the\nprevious test makes both zero. This proves equivalence\nof the primitive integrality tests and paired bad\nheights, with the precise bit of\nrequired.\nFor an odd total size in the genuine sector every odd\nheight is bad. Pairing would give even total size.",
+      "uses": [
+        "UnitaryPrimitiveExponent",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $b$ for the list obtained by halving each bad\nmultiplicity and $m=\\sum b_i$. Removing two copies\nof each $b_i$ shortens row number $j$ of the transpose\nby $2\\#\\{i:b_i\\ge j\\}$. Thus the number $o$ of odd\nrows is unchanged. Each odd chain contributes its\ngenerator sign to $p-q$ and each even one contributes\nzero. Existence of the observed top gives\n$|p-q|\\le o\\le N-2m$, hence $p,q\\ge m$. The shortened\nlist has an allowed signed diagram at $(p-m,q-m)$,\nkeeping generator signs on all surviving rows.\nRows that disappear had even length. At $N=0$ there\nare no tests and the covering sector still prescribes\nthe action on the line. This gives the empty cases in\nI37 directly. The upper bound in\nthe surviving cases is a separate assertion.",
+      "uses": [
+        "UnitaryPrimitiveExponent",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

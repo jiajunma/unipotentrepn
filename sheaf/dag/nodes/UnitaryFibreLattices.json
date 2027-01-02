@@ -1,0 +1,87 @@
+{
+  "id": "UnitaryFibreLattices",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open-fibre.md §I45",
+  "statement": "With the stated reduced action and homogeneous splittings, delaying an equivariant line quotient in successive Rees modules gives nested lattices, injective maps of the shifted section images, and the prescribed kernel on the selected orbit.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ACB2",
+    "ACB3",
+    "ACFA2",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 446,
+    "scope": "Filtered matrix pairs at a smooth top where gr(U/I) has exactly the ambient reduced equations. For the lifting argument assume homogeneous equivariant line splittings for each successive filtration and the stated codimension bound in the compact slice. Apply these tests on the actual quaternionic linear group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/half-trace.md",
+      "lean/blueprint/papers/ac/open-parameters.md",
+      "lean/blueprint/papers/ac/rigidity.md",
+      "lean/blueprint/papers/ac/annihilator.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/ac/linear-rigidity.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/AC/NoetherianFibre.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Scalar action by the lowered word and the two-denominator argument from OF, RT and OR in lean/blueprint/papers/lifts/open-fibre.md §I45.",
+  "proof": [
+    {
+      "text": "We give the argument of OR1 with\nits hypotheses on the actual filtrations. Let $M$ be a\nfinitely generated pair killed by $I$. Assume on a\nspecified top orbit $F$ that every good filtration of\nsuch a pair has reduced symbol action there, with\nhomogeneous equivariant line splittings on its fibre,\nincluding a retraction of every homogeneous line\ninclusion. Assume the top orbits are disjoint and\nopen in the allowed symbol support space, finite in\nnumber, and stable under scalar dilation. Use the\ngrading action of I44. Suppose the symbol $P_0$ for\none filtration has a homogeneous equivariant quotient\n$q_0:P_0|_F\\to T$ onto a line bundle.\n\nLet $L_0=\\bigoplus_j t^j F_jM$ inside $M[t,t^{-1}]$\nand $U_t=\\bigoplus_{j\\ge0}t^j B^j$ with $B=\\mathbf C1+\n\\mathfrak g$. Thus $P_0=L_0/tL_0$. Every homogeneous\n$K$-stable submodule $L$ between $t^iL_0$ and $L_0$\nis again the module of a good filtration on $M$.\nNesting, finite steps, a lower bound and exhaustivity\nare immediate from $t$ and the inclusions. Finiteness\nover $U_t$ follows by filtering the latter by the\nnumber of Lie letters among $t,tX$. Commuting two\n$tX$ letters gives $t(t[X,Y])$, with one fewer Lie\nletter. The graded ring is a quotient of a polynomial\nring on finitely many variables. Lifting generators of\ngraded submodules and reducing this order proves the\nascending chain condition. The good recurrence now\nfollows in degrees above all homogeneous generators.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACFA2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Inductively take $L_{i+1}$ to be the kernel of\n$$\n L_i\\longrightarrow P_i=L_i/tL_i\n     \\longrightarrow\\Gamma(F,T[i])\n$$\nusing restriction and a homogeneous line quotient\n$q_i$ on $F$. The shift $[i]$ increases degrees by\n$i$. The second map is a symbol module map. Thus\n$tL_i\\subset L_{i+1}\\subset L_i$, and $D_i=L_i/L_{i+1}$\nis a finite graded module over the reduced affine\ncoordinate ring of $\\overline F$, embedded in sections.\nIts restriction is exactly $T[i]$. On any principal\nopen in $\\overline F$ inside $F$, generators span the\nline by the fibre surjections. Any global section in\nthe image vanishing on this open becomes zero on\nmultiplying by its defining function, since this gives\na section zero at every point of $F$. This verifies\ninjectivity after localization as well. The module is\nzero at the other top orbits.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACFA2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is an exact sequence\n$$\n  0\\longrightarrow D_i[1]\\xrightarrow{t}P_{i+1}\n       \\longrightarrow P_i\\longrightarrow D_i\n       \\longrightarrow0 .\n$$\nIndeed $t$ is regular and the middle kernel is\n$tL_i/tL_{i+1}$. Restrict at $F$ by localization.\nThe modules already factor through the reduced ring\nthere and the vector bundle maps have constant rank.\nChoose $q_{i+1}$ as a homogeneous equivariant retraction\nof the first map there. Hence $t$ induces an injection\n$D_i[1]\\to D_{i+1}$ which, on sections with shifts\nremoved, is the identity. Moreover $\\ker q_{i+1}$\nmaps isomorphically onto $\\ker q_i$ on $F$, since the\nfirst arrow splits and the next map has image this\nkernel. On every other top orbit $P_{i+1}\\to P_i$ is\nan isomorphism. Therefore for every $i\\ge1$ the image\nof $P_i$ in $P_0$ on the top is exactly $\\ker q_0$\nat $F$ and the entire symbol at the other orbits.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACFA2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

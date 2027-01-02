@@ -1,0 +1,95 @@
+{
+  "id": "UnitaryFibreScalar",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open-fibre.md §I42",
+  "statement": "Under the local reduced PBW equations, the good symbol of any pair killed by I factors locally through the reduced slice on its open compact orbit. The differential of its stabilizer is scalar on the whole fibre.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ACB2",
+    "ACB3",
+    "ACG5a",
+    "ACA2",
+    "ACOrbitHalves",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 551,
+    "scope": "Filtered matrix pairs at a smooth top where gr(U/I) has exactly the ambient reduced equations. For the lifting argument assume homogeneous equivariant line splittings for each successive filtration and the stated codimension bound in the compact slice. Apply these tests on the actual quaternionic linear group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/half-trace.md",
+      "lean/blueprint/papers/ac/open-parameters.md",
+      "lean/blueprint/papers/ac/rigidity.md",
+      "lean/blueprint/papers/ac/annihilator.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/ac/linear-rigidity.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/AC/NoetherianFibre.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Scalar action by the lowered word and the two-denominator argument from OF, RT and OR in lean/blueprint/papers/lifts/open-fibre.md §I42.",
+  "proof": [
+    {
+      "text": "Use a matrix pair with a trace form, complex compact\ngroup $K$ with Lie algebra $\\mathfrak k$, noncompact\nspace $\\mathfrak p$ and an invariant ideal $I\\subset U$.\nAllow a central cover which acts through the matrices\non the Lie algebra. On a top orbit $\\mathcal O$ assume\nthe local ring of $\\operatorname{gr}(U/I)$ is that of\nthe smooth orbit **as a quotient of the ambient ring**.\nTake a $K$-orbit $F$ open in\n$\\mathcal O\\cap\\mathfrak p$ and a point $e\\in F$.\nUse the orbit charts of B3 or\nA2 for equivariant bundles.\nLet $P$ be the symbol for any good compact filtration\nof a pair killed by $I$. We prove that $P$ is reduced\nalong $F$ in the sense that its action factors through\nthe reduced coordinate ring locally, and that\n$\\mathfrak k_e$ acts by scalars on the **entire** fibre.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACG5a",
+        "ACA2",
+        "ACOrbitHalves",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose $Y_1,\\ldots,Y_m$ representing a basis modulo\n$\\mathfrak k_e$ in $\\mathfrak k$ and use the trace\npairing also to view them as linear functions. On\n$T_e\\mathcal O$ their differentials are independent.\nIndeed $dY([X,e])=\\operatorname{tr}([e,Y]X)$.\nThe two blocks of $\\operatorname{ad}e$ are negative\ntransposes, so $\\dim\\mathcal O=2m$ and\n$T_eF=[\\mathfrak k,e]$ has dimension $m$.\nIn the completed smooth orbit ring take the $Y_i$ as\nthe first half of a coordinate system, completing by\ncoordinates inducing parameters on $F$. This works\nby the linear term inverse in G5.\nAfter setting the $Y_i$ to zero the map to the completed\nring of $F$ is an isomorphism by the same test.\nThus the $Y_i$ generate the ideal of $F$ locally by\nfaithful completion. This also proves that the\nintersection is reduced there. The compact letters\nkill $P$ as degree-one operators, proving the first\nassertion. Equivariance gives a vector bundle, including\nthe possible zero bundle, by constant rank on the orbit.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACG5a",
+        "ACA2",
+        "ACOrbitHalves",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any $Y\\in\\mathfrak k_e$ clear the denominators in\nthe local expression in these generators. In the graded\nquotient ring one has\n$$\n                  hY=\\sum_i a_iY_i,\\qquad h(e)\\ne0.\n$$\nChoose one homogeneous piece with $h(e)\\ne0$, so all\ncoefficients have the same degree $l$. Differentiation\non the ambient orbit at $e$ gives $a_i(e)=0$, since\n$dY$ vanishes there. Lift the coefficients in word\ndegree at most $l$. Then\n$$\n       W=\\widehat hY-\\sum_i\\widehat a_iY_i\n           \\quad\\text{has order at most }l\\text{ in }U/I .\n$$\nIt acts in symbol degree $l$ by multiplication by a\nfunction. On the other hand each compact letter on the\nright acts in degree zero on the filtration. On taking\nthe fibre, only the first coefficient survives. Since\n$Y$ stabilizes $e$, the degree-zero action of $Y$\ndescends to the fibre, giving\n$$\n           h(e)\\,d_{P(e)}(Y)=\\sigma_l(W)(e)\\,1 .\n$$\nThis proves scalar action without a choice of splitting\nof the fibre. It applies again to every good filtration\nof the same pair. No claim about a line follows from\nthis calculation alone.",
+      "uses": [
+        "ACB2",
+        "ACB3",
+        "ACG5a",
+        "ACA2",
+        "ACOrbitHalves",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

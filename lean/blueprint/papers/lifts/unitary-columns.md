@@ -319,9 +319,10 @@ just the following conclusions.
   at most the number of signed good diagrams at
   $(p-m,q-m)$.
 
-Both follow from [A4](../counting/type-a.md) and the following
-identification of its painting count. They are also the
-conclusions needed at [(UC10)](../../src/chapters/written_unitarycount.tex).
+The first follows from [I52–53](signature-obstruction.md) on
+one nonzero top. For the second use [A4](../counting/type-a.md)
+and the following identification of its painting count. These
+are the conclusions needed at [(UC10)](../../src/chapters/written_unitarycount.tex).
 In a row of odd length, after the even dotted prefix there
 is one $s$ for a minus generator or $r$ for a plus generator.
 In an even row use all dots for minus or terminal $sr$ for

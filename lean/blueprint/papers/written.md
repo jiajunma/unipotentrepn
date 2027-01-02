@@ -25,6 +25,14 @@ Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
 handles a nonstable annihilator and the [rank test](../../../sheaf/dag/nodes/UnitaryRankLength.json)
 proves length once the symbol bound and central scalar hold.
 
+For the linear rows the [positive cyclic spans](lifts/linear-columns.md)
+give the lower bounds by word growth and marked moments.
+[Open orbit fibres](lifts/open-fibre.md) give quaternionic
+uniqueness, with the [diagonal comparison](../../../sheaf/dag/nodes/UnitaryLiftFibreKernel.json)
+proved for homogeneous lines and boundary of codimension
+at least two. In the determinant cover keep the sheet
+through [the parity calculation](lifts/signature-obstruction.md).
+
 For the two unitary rows use [I33–37](lifts/unitary-columns.md)
 at [the type A application](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json).
 Only the leading symbol inequality and the double integral are

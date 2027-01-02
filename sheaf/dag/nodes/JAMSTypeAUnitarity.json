@@ -7,8 +7,11 @@
     "CountingAPaintings"
   ],
   "proof_deps": [
-    "CountingTheorem212",
-    "PositiveParabolicInduction",
+    "UnitaryLinearCyclic",
+    "UnitaryLinearMembership",
+    "UnitaryLinearMarks",
+    "UnitaryQuaternionBound",
+    "CountingProposition74",
     "UnitarySignatureCoverage",
     "UnitaryPolarSimple"
   ],
@@ -22,7 +25,10 @@
       "lean/blueprint/papers/counting/unitary.md",
       "lean/blueprint/papers/counting/linear.md",
       "lean/blueprint/papers/lifts/unitary-columns.md",
-      "lean/blueprint/papers/lifts/polar.md"
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/lifts/linear-columns.md",
+      "lean/blueprint/papers/lifts/signature-obstruction.md"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -30,23 +36,22 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "D5 on real and quaternionic scalar flags and I33–37 on the two positive Hom constructions, using only an upper bound on competitors.",
+  "proof_origin": "Cyclic flag and open fibre arguments of I42–51, the obstruction I52–53 and the positive unitary columns I33–37 in U3.",
   "proof": [
     {
-      "text": "For $\\mathrm{GL}_d(\\mathbf R)$ take the normalized flag of C-2.12 with its specified sign of the determinant on each block. On $\\mathrm{GL}_d(\\mathbf H)$ all the complex heights are even in a nonempty packet, so take the flag with quaternionic sizes half those heights and trivial block characters. These characters are unitary on the whole Levi. D3 realizes the corresponding pairs on the compact Hilbert models, irreducible by simplicity of the pairs. C-2.12 exhausts these two packets, including dimension zero.",
+      "text": "Take the cyclic positive subpairs I49 with the actual normalized flags. Their word growth and central scalar put them in the prescribed packet by I50. In the quaternionic row I44 and I48 exclude odd complex heights and give uniqueness for all even heights, by lifting the diagonal on the unique open orbit. In the real row I51 gives the product of the marked multiplicity counts in distinct simple pairs, and C-7.4 bounds every competitor by this same product. Thus all competitors have positive forms. Both arguments include dimension zero.",
       "uses": [
-        "CountingTheorem212",
-        "PositiveParabolicInduction",
-        "UnitarySignatureCoverage",
-        "UnitaryPolarSimple"
+        "UnitaryLinearCyclic",
+        "UnitaryLinearMembership",
+        "UnitaryLinearMarks",
+        "UnitaryQuaternionBound",
+        "CountingProposition74"
       ],
       "elementary": false
     },
     {
       "text": "For the two unitary rows use I33–37. An upper bound from the leading polynomial relations and a lower bound from the sum of the two successive integrals force rank one at the prescribed signature. For bad heights form positive columns by scalar flags and separate their top supports. The competitor bound gives coverage. Transport the positive forms along pair isomorphisms and integrate each positive simple pair by I5 on the original group.",
       "uses": [
-        "CountingTheorem212",
-        "PositiveParabolicInduction",
         "UnitarySignatureCoverage",
         "UnitaryPolarSimple"
       ],

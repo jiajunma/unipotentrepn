@@ -1,0 +1,109 @@
+{
+  "id": "UnitaryPrimitiveExponent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/signature-obstruction.md §I52",
+  "statement": "At a nonzero signed top fibre the primitive character after division by the actual sheet has integral exponents (T_d^σ−δd)/2, with the displayed signed adjoint traces. This holds on the entire fibre.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "UnitaryOrbitTest",
+    "UnitaryHighestLine",
+    "UnitaryFibreScalar",
+    "UnitaryFibreTrace",
+    "UnitaryQuaternionFibre",
+    "ACA1",
+    "ACA2",
+    "ACPB3",
+    "ACZ2",
+    "ACG5a",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "issue": 562,
+    "scope": "Every simple pair at the chosen greatest ideal for U(p,q) or the genuine determinant cover of that group. Include the empty size and all rank and signature boundaries.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/ac/unitary-parity.md",
+      "lean/blueprint/papers/ac/open-parameters.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compute the differential and parity at one actual top as in UJ1–3 in lean/blueprint/papers/lifts/signature-obstruction.md §I52.",
+  "proof": [
+    {
+      "text": "Let $N=p+q$, with $\\delta=0$ in the ordinary unitary row,\n$\\delta=1$ on the determinant cover in its genuine sector.\nUse the ordered list of positive dual rows $c_i$. For a\nnonzero simple in the packet P10\nand I40 give a nonzero fibre on a\nsigned top orbit for columns $c_i$. Its ambient quotient\nis reduced there by P10. In the odd chain model each\nrank of a graded power is fixed on the corresponding\nsigned orbit. These ranks distinguish those orbits and\ntheir pairwise sums are fixed, so no such orbit can\nspecialize to a different one over the same top.\nThey are open there. The constant-rank chain sections\nin A2 give smooth orbit coordinates\nby factoring near the identity into a complementary\ndirection and a centralizer, as in I44.\nHere the compact matrices preserve the two grading\nspaces. Lifts to the cover require only a square root\nof a unit and have the same tangent spaces.\n\nWe verify the reversing operation of I43.\nThe Cartan involution is inner on the complex algebra.\nThe antipode reverses PBW words and negates the letters.\nFollow it by conjugation with the reversing permutation\nmatrix. Negative, diagonal, positive order is then\nrestored, with the pure Cartan polynomial changed by\nnegative reversal. This substitution fixes $\\rho$.\nBy I38 the shifted central character\ntherefore goes to the negative reversed list, which\nis a permutation of the original list since every\n$\\rho_{c_i}$ is symmetric. The kernel is preserved,\nand so is the greatest ideal by maximality. Thus I43\napplies on the whole fibre.",
+      "uses": [
+        "UnitaryOrbitTest",
+        "UnitaryHighestLine",
+        "UnitaryFibreScalar",
+        "UnitaryFibreTrace",
+        "UnitaryQuaternionFibre",
+        "ACA1",
+        "ACA2",
+        "ACPB3",
+        "ACZ2",
+        "ACG5a",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $m_d^\\sigma$ for the number of chains of length $d$\nwith **generator** sign $\\sigma\\in\\{+1,-1\\}$, and\n$m_d=m_d^++m_d^-$. A commuting map to a chain of length\n$l$ and sign $\\tau$ has independent entries indexed by\n$$\n        \\max(l-d,0)\\le k<l,\\qquad (-1)^k=\\sigma\\tau ,\n$$\nby applying it to the generator. Write $B_{d\\sigma,l\\tau}$\nfor this number. At the diagonal unit of a nonempty\nprimitive factor the adjoint trace on the stabilizer is\n$$\n T_d^\\sigma=\\sum_{l,\\tau} m_l^\\tau\n                   ( B_{l\\tau,d\\sigma}-B_{d\\sigma,l\\tau}).\n$$\nA target index contributes positively and a source\nnegatively. Both intervals have length $\\min(d,l)$.\nFor even minimum the sign counts agree. For odd minimum\nthey can differ only if the longer length is even, in\nwhich case just the interval starting at the positive\nlength difference starts odd. Thus\n$$\n T_d^\\sigma=\n \\begin{cases}\n -\\sigma\\sum_{l<d,\\ l\\ {\\rm odd}}(m_l^+-m_l^-)& d\\ {\\rm even},\\\\\n \\phantom{-}\\sigma\\sum_{l>d,\\ l\\ {\\rm even}}(m_l^+-m_l^-)& d\\ {\\rm odd}.\n \\end{cases}\n$$",
+      "uses": [
+        "UnitaryOrbitTest",
+        "UnitaryHighestLine",
+        "UnitaryFibreScalar",
+        "UnitaryFibreTrace",
+        "UnitaryQuaternionFibre",
+        "ACA1",
+        "ACA2",
+        "ACPB3",
+        "ACZ2",
+        "ACG5a",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The stabilizer projects onto the product of the primitive\ngeneral linear groups, by taking the bottom quotients\nwith signs adjusted by $(-1)^{d-1}$. Constant matrices\nalong the chains split this projection. Its kernel acts\nby strictly weight-increasing differences from the\nidentity as in I44. The full determinant thus restricts\nto the product of the primitive determinants to powers\n$d$. Write $z^2=\\det h$ on the cover. Dividing the fibre\nby $z^\\delta$ removes the kernel sign, so it descends to\nthe matrix stabilizer. Algebraically this descent uses\nthe invariant part of $A[z]/(z^2-\\det h)$, which is $A$.\nThe derivative on each primitive diagonal unit becomes\n$(T_d^\\sigma-\\delta d)/2$ by I43. It must be integral\nby Laurent expansion on the diagonal torus. The kernel\nand elementary unipotent groups act trivially by the\npolynomial derivative argument of I44. Consequently\nwhen the tests hold the only possible ungraded character\non each line is\n$$\n             z^\\delta\\prod_{d,\\sigma}\n                 (\\det h_d^\\sigma)^{(T_d^\\sigma-\\delta d)/2}.\n$$\nOnly nonempty primitive spaces enter the product and\n$z^\\delta$ is omitted in the ordinary case. This proves\nthe necessary test even for a fibre of larger rank.\nThe formula also constructs the line on the stabilizer\nwhen integral. It does not construct a pair.",
+      "uses": [
+        "UnitaryOrbitTest",
+        "UnitaryHighestLine",
+        "UnitaryFibreScalar",
+        "UnitaryFibreTrace",
+        "UnitaryQuaternionFibre",
+        "ACA1",
+        "ACA2",
+        "ACPB3",
+        "ACZ2",
+        "ACG5a",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

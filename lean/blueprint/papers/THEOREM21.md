@@ -63,9 +63,24 @@ The central reduction for **unitarity** is (U1). Suppose the classes of positive
 | Full orthogonal, symplectic, metaplectic and both starred groups at good parity | [40](../src/chapters/written_tailtests.tex) gives the finite labels and two sign tests. [31](../src/chapters/written_paintednorm.tex), [42](../src/chapters/written_scalarimage.tex), [39](../src/chapters/written_rallisbound.tex) and [32](../src/chapters/written_paintedcycle.tex) give the positive, nonzero quotient with its prescribed class. [29](../src/chapters/written_polyhowe.tex) proves simplicity and recovers the input. | [33](../src/chapters/written_goodcount.tex) bounds any finite list of distinct simple pairs. The zero orbit, forbidden starred tie, last determinant choice and repeated positive tie are included. See [PG1–PG3](ac/good-pairs.md) and [PT1–PT6](ac/tail-tests.md). |
 | The same six groups after adding the paired bad rows | [38](../src/chapters/written_mixedspan.tex) constructs positive normalized inductions. Check (MS2) on continuous sections. On the ordinary rows use the separated traces of [6, §§2–5](../src/chapters/written_separation.tex). On the starred rows shorten each top diagram. | [37](../src/chapters/written_mixedbound.tex) uses [3 through (P6)](../src/chapters/written_planes.tex) on the relative flags. The number of independent columns equals the upper bound even when the residual group is empty or a line. See [MB1–MB4](ac/mixed-bound.md) and [MS1–MS4](ac/mixed-pairs.md). |
 
+### The linear flags
+
+[I49–51](lifts/linear-columns.md) use just the cyclic span in
+the compact flag model. For quaternionic matrices the open
+fibre has scalar stabilizer differential by [I42](lifts/open-fibre.md).
+It is already trivial by the additive one-parameter groups of
+I44. The comparison I45–48 then gives uniqueness. This argument
+does not use the real flag count. For real matrices the same
+cyclic construction and the marked even moments give the
+lower bound. The current [type A node](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json)
+uses C-7.4 for the matching upper bound. The separate direct
+argument is [RO1–6](ac/real-flags.md) and [RW1–4](ac/marked-walks.md).
+
 ### The two unitary rows
 
-Use [I33–37](lifts/unitary-columns.md). For the Hom convention
+Start with [I52–53](lifts/signature-obstruction.md) for the
+necessary conditions at one nonzero fibre. Use
+[I33–37](lifts/unitary-columns.md) for coverage. For the Hom convention
 in A08, a quotient on symbols gives an upper bound after
 shortening each signed chain. The opposite inequality comes
 from the single doubled diagram in (UT12), with all intermediate

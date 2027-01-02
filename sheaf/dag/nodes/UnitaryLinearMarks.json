@@ -1,0 +1,74 @@
+{
+  "id": "UnitaryLinearMarks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/linear-columns.md §I51",
+  "statement": "In the real row choosing a suffix of each equal run of dual rows gives ∏(m_b+1) pairwise nonisomorphic positive simples in the packet, with m_b the number of rows of size b.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "UnitaryLinearCyclic",
+    "UnitaryLinearMembership",
+    "ACFT1",
+    "ACFT2",
+    "ACFT3"
+  ],
+  "bmsz": {
+    "issue": 610,
+    "scope": "Real and quaternionic general linear groups in Table 2.1 at the chosen dual rows, full compact action, arbitrary signs on real blocks and trivial quaternionic blocks of half the complex sizes.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/linear-columns.md",
+      "lean/blueprint/papers/ac/linear-pairs.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/fine-types.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The cyclic flag proof from chapter 34 with the growth and diagonal tests in lean/blueprint/papers/lifts/linear-columns.md §I51.",
+  "proof": [
+    {
+      "text": "Let $m_b$ count the blocks of size $b$. Mark the last\n$k_b$ of these blocks for each $b$, with $0\\le k_b\\le m_b$.\nThen I49–50 produce $\\prod_b(m_b+1)$ pairwise\nnonisomorphic positive simples in the prescribed packet.\nWe only prove this lower bound here.\n\nFor two isomorphic candidates the exterior degree $r$\nagrees by I49. Refine to the upper minimal flag. The\nsections embed without changing their functions, with\ncoordinate signs marked by $I_0$ and exponents\n$\\nu=\\coprod_i(-\\rho_{c_i})$, since the extra internal\nhalf moduli cancel these exponents. The copy of $W_r$\nis the entire multiplicity there by the diagonal signs.\nThe FT2 operators on this line\nrestrict to the cyclic submodule by naturality. In the\nlinear case the symbol of order $2l$ is the action of\n$x^{2l}$ on the exterior power **by the Lie action**,\nwith $x$ the symmetric projection in trace coordinates.\nPBW symmetrization gives an invariant tensor. Its\nmultiplicity scalar is a polynomial with degree-$2l$\npart $\\sum_{i\\in I_0}\\nu_i^{2l}$. The Lie action inserts\nthe matrix in one exterior slot at a time.",
+      "uses": [
+        "UnitaryLinearCyclic",
+        "UnitaryLinearMembership",
+        "ACFT1",
+        "ACFT2",
+        "ACFT3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Simultaneously permute signs and coordinates to put the\n$r$ marked ones first. This preserves the scalars by\nthe two-line recurrence and polynomial identity of\nFT3, including repeated and zero\ncoordinates. No singular intertwiner is applied to $S$.\nThe two scalars then use the same polynomial, symmetric\nwithin each list. The lower part is a polynomial in\nthe two sets of power sums through degree $2l-1$.\nIndeed a product of power sums equals the sum over\ndistinct indices plus sums on coincident indices with\nfewer slots. Induct on the number of slots and average\nmonomials over the two permutation groups.\n\nEvery odd sum vanishes within each list because full\nstrings were marked. All total sums are prescribed.\nStarting at $l=1$, equality of the scalars therefore\ngives equality of all even marked sums. The zeroth\nmoment is $r$. Interpolate the indicator of each\npossible squared coordinate on that finite set to get\nits marked multiplicity. A largest remaining size\n$b>1$ has two entries with square $((b-1)/2)^2$ and\nevery smaller size has none. Read $k_b$, subtract all\nthose strings, and descend. At $b=1$ count the remaining\nzeros once each. Hence all $k_b$ agree, including\nempty runs and the empty list. Taking suffixes fixes\nthe positions without needing an isomorphism between\ndifferent orderings inside one run.",
+      "uses": [
+        "UnitaryLinearCyclic",
+        "UnitaryLinearMembership",
+        "ACFT1",
+        "ACFT2",
+        "ACFT3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
