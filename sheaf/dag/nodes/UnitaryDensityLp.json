@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryDensityLp",
+  "kind": "statement",
+  "source": "A-2.1, the integrals in (UT5), (PI5) and (PI8)",
+  "statement": "For the positive chart measures used here L¹ and L² are complete, every norm convergent sequence has an almost everywhere convergent subsequence with the same limit, and compact smooth functions approximate in both norms simultaneously on the intersection. Left translations act strongly continuously and isometrically for a left Haar measure.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryBoxMeasure",
+    "UnitaryProductIntegral",
+    "UnitaryDensityChange",
+    "UnitaryGroupHaar"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Finite-dimensional real charts and positive densities used on the actual matrix groups, covers and test spaces of A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the integrals in (UT5), (PI5) and (PI8).",
+  "proof": [
+    {
+      "text": "On a countable chart cover take a disjoint Borel partition into pieces of finite measure. Use the integral norms on measurable functions modulo equality almost everywhere. The triangle inequality for $L^2$ follows from Cauchy–Schwarz on expanding a square. From a Cauchy sequence choose a subsequence with successive differences of norm at most $2^{-j}$. By monotone convergence applied to the absolute sums or their squares, the sum of the absolute differences has finite norm, hence is finite almost everywhere. The subsequence converges there and the same estimate on tails gives convergence in norm. This proves completeness, and if a limit is already specified the two limits agree almost everywhere by uniqueness in norm. For $L^2$ the usual integral inner product thus gives a Hilbert space.",
+      "uses": [
+        "UnitaryBoxMeasure",
+        "UnitaryProductIntegral",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Restrict to finitely many bounded chart pieces with compact closures, truncate absolute values and approximate the two bounded scalar parts by step values. Dominated convergence and the finite measure estimates give approximation simultaneously in each finite norm being used. In a relatively compact chart with smooth positive weight, approximate each level set by a compact subset and open superset of arbitrarily small mass difference. Between them choose a smooth cutoff with values in $[0,1]$, one on the compact and zero outside the open set. On a pair of concentric balls use the function $\\exp(-1/t)$ for $t>0$, zero otherwise, on the differences of squared radii, dividing by the sum of the two positive-side functions to interpolate. Every derivative at zero vanishes since the exponential dominates each power by its series. Combine finitely many such cutoffs by taking one minus the product of their complements. This gives the approximation. The same construction on a compact support, normalizing the bumps by their positive sum near that support, splits a test over any open cover by finitely many smooth chart tests.",
+      "uses": [
+        "UnitaryBoxMeasure",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A left translation is isometric by change of variables. Near one the translates of a continuous compactly supported function have supports in one compact set and vary uniformly, hence in both norms. Approximation and isometry give strong continuity on the whole space. The same argument applies to right translations and inversion whenever the group is unimodular, using the corresponding measure identities.",
+      "uses": [
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

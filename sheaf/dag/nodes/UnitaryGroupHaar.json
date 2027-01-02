@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryGroupHaar",
+  "kind": "statement",
+  "source": "A-2.1, the full group measures in (XI3), (PI5) and normalized sections",
+  "statement": "Left Haar integration on the real groups in A-2.1 is integration of a smooth positive density, unique up to scale. Its right factor is the absolute adjoint determinant of the inverse, and on the trace-preserving groups it is inversion invariant. Compact normalization agrees with the finite-type mean. Finite covers can be normalized by pushforward.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryDensityChange",
+    "UnitaryBoxMeasure",
+    "UnitaryProductIntegral",
+    "ACCFM1",
+    "ACFA4"
+  ],
+  "bmsz": {
+    "issue": 782,
+    "scope": "Finite-dimensional real charts and positive densities used on the actual matrix groups, covers and test spaces of A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the full group measures in (XI3), (PI5) and normalized sections.",
+  "proof": [
+    {
+      "text": "Give the tangent space at one a positive volume density and transport it by left multiplication. Smoothness of the group operations gives a smooth positive density. The chart formula gives left invariance, positive measure on every nonempty open set and finite measure on compact sets. Right translation by $g$ in the left frames has derivative $\\operatorname{Ad}(g^{-1})$, hence pullback factor $|\\det_{\\mathbf R}\\operatorname{Ad}(g^{-1})|$. For the real matrix isometry groups and linear groups this adjoint preserves a nondegenerate trace form. On the chosen real forms one may take the real trace pairing, which is definite with opposite signs on the skew-adjoint and self-adjoint summands and makes them orthogonal. This argument also holds for the cover via its differential and for every component. Hence the factor is one. Inversion interchanges left and right and has absolute determinant one at one. On any compact group the right factor is one by total mass. These statements do not impose unimodularity on a parabolic subgroup.",
+      "uses": [
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is uniqueness even if one starts with an arbitrary locally finite regular left Haar measure $\\mu$ on a second-countable Lie group. Let $\\lambda$ be the constructed measure. Take continuous nonnegative tests $\\phi_j$ of $\\lambda$-integral one supported in shrinking compact neighbourhoods of one, by rescaling a bump in a chart. For $f$ continuous of compact support integrate $f(x)\\phi_j(y^{-1}x)$ against $d\\lambda(x)d\\mu(y)$. Both variables are restricted to compact sets, and the product integration proof on rectangles applies verbatim to two finite measures using rectangle masses, or by uniform approximation by functions constant on a finite partition into small rectangles. Integrating in $y$ gives $c_j\\int f\\,d\\lambda$ with $c_j=\\int\\phi_j(y^{-1})d\\mu(y)$. In the other order put $x=yz$. The average of $f(yz)$ tends uniformly to $f(y)$ on a fixed compact containing all the supports. Thus the same integrals tend to $\\int f\\,d\\mu$. One nonnegative test with both integrals positive determines $\\lim c_j$, and hence equality up to this factor on all tests. Regularity gives equality on sets, using test functions one on a compact and supported in its open neighbourhood. For these take finitely many chart bumps between zero and one, equal to one on smaller balls covering the compact, and subtract the product of their complements from one.",
+      "uses": [
+        "UnitaryBoxMeasure",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The normalized integral on a compact matrix group is the two-sided mean of CFM1. Apply the two means in opposite orders to $f(xy)$. The orders agree for sums of separated functions, and then for this kernel by uniform approximation with the finite product weights in CFM1. Invariance gives one mean in each order. This also identifies the vector integrals by testing on linear functionals. For a covering with $b$ points in every fibre take the pulled density divided by $b$. On evenly covered charts its pushforward is exactly the specified density downstairs. A unitary character on a kernel cannot be dropped when the integrand fails to descend. On a quotient by a finite central subgroup use this same identity in the opposite direction. The assertion includes the two-point cover of a point.",
+      "uses": [
+        "UnitaryDensityChange",
+        "ACCFM1",
+        "ACFA4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

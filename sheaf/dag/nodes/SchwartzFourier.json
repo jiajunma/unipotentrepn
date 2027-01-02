@@ -6,7 +6,11 @@
   "stmt_deps": [
     "SchwartzOscillator"
   ],
-  "proof_deps": [],
+  "proof_deps": [
+    "UnitaryProductIntegral",
+    "UnitaryDensityChange",
+    "UnitaryDensityLp"
+  ],
   "bmsz": {
     "scope": "Real finite-dimensional symplectic spaces. On the symplectic group work on paths with fixed endpoints before imposing any compact phase prescriptions.",
     "issue": 409,
@@ -26,8 +30,12 @@
   "proof": [
     {
       "text": "Use Lebesgue measures and the unitary Fourier kernel\n$(2\\pi)^{-d/2} e^{-i x\\cdot y}$. This sends Schwartz functions\ncontinuously to Schwartz functions by differentiation\nand integration by parts. For inversion multiply under\nthe inverse integral by $\\exp(-\\epsilon |y|^2/2)$.\nFubini gives convolution by the Gaussian of covariance\n$\\epsilon I$. For the Gaussian transform differentiate the\none-dimensional integral, integrate by parts to obtain\n$f'(t)=-tf(t)$ at variance one, and square the integral at\nzero using polar coordinates. Dilation and products give\nthe stated covariance and total mass one. Splitting at\na small ball proves convergence to the original function\nby uniform continuity. Dominated convergence removes\nthe multiplier and proves inversion. Applying it inside\nthe pairing of two Schwartz functions gives the norm\nidentity. Compact truncation, approximation by step functions\non boxes and convolution with smooth compact bumps of\nmass one give density in $L^1$ and $L^2$, simultaneously\nfor their intersection. In detail, truncate also the\nvalues to bound the simple function approximation and\ncover its finite-measure level sets up to small measure\nby finite unions of boxes, by regularity. The convolution\nchanges the resulting bounded approximation only near\nbox boundaries. Thus the transform is unitary and agrees\nwith the absolutely convergent transform on $L^1\\cap L^2$\nby uniform convergence and $L^2$ convergence to the same\nlimit. A nondegenerate linear pairing and arbitrary\npositive coordinate measures only change the norm by a\nfixed positive factor.",
-      "uses": [],
-      "elementary": true
+      "uses": [
+        "UnitaryProductIntegral",
+        "UnitaryDensityChange",
+        "UnitaryDensityLp"
+      ],
+      "elementary": false
     }
   ],
   "mathlib_searches": {

@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryDensityChange",
+  "kind": "statement",
+  "source": "A-2.1, the integrals in (UT5), (PI5) and (PI8)",
+  "statement": "Positive smooth densities on the finite-dimensional manifolds in A-2.1 integrate by any disjoint chart partition. An invertible differential gives the absolute Jacobian on each injective piece. On regular images a parametrization counts all preimages. Smooth images of pieces of smaller dimension are null.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryBoxMeasure",
+    "UnitaryProductIntegral",
+    "ACFA4",
+    "ACFA5"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Finite-dimensional real charts and positive densities used on the actual matrix groups, covers and test spaces of A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the integrals in (UT5), (PI5) and (PI8).",
+  "proof": [
+    {
+      "text": "Work first in Euclidean charts of equal dimension $n$. For an invertible linear map the absolute determinant gives the change of mass of Borel sets. This holds for permutations and nonzero coordinate rescalings by the box formula and for shears by integrating along the changed coordinate, where each slice is translated. Translation preserves box measure by translating covers. Elimination writes any invertible matrix as a product of these maps. A map of Lipschitz constant $L$ for the maximum norm multiplies outer volume by at most $L^n$. Cover by cubes and enclose the image of the part in each cube of side $a$ in a box with sides arbitrarily close to $La$. Cube covers give the same infimum since each bounded box can be covered by adjacent mesh cubes with arbitrarily small total excess. In lower source dimension $l<n$ a bounded cube uses $O(a^{-l})$ such cubes of mesh $a$ and the image has zero volume. Countably many bounded chart pieces give the same conclusion for smooth maps.",
+      "uses": [
+        "UnitaryBoxMeasure",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a $C^1$ diffeomorphism $F$ take $D=dF(x)$. On a sufficiently small convex neighbourhood, $D^{-1}F$ differs from the identity by a function with Lipschitz constant at most $\\epsilon<1$, by integrating derivatives on segments. Thus the relative volume factors there lie between $|\\det D|(1-\\epsilon)^n$ and $|\\det D|(1+\\epsilon)^n$, using the inverse Lipschitz bound on the image. The absolute determinant of the derivative lies between $(1\\pm\\epsilon)|\\det D|$ on a possibly smaller neighbourhood. Cover by countably many of these neighbourhoods using the countable basis and disjointify. Sum the inequalities on each Borel subset and let $\\epsilon$ decrease to zero. This proves the absolute Jacobian formula, first on bounded pieces with finite integral and then by exhaustion. The function version follows by simple approximation. For $n=0$ this is counting with the empty determinant one.",
+      "uses": [
+        "ACFA4",
+        "ACFA5",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A density is given by positive smooth coordinate weights related by this absolute determinant rule. Integrate in a countable chart partition. Refining two partitions by their intersections gives the same integral by the formula. An invertible differential gives local injective charts by FA5. Partition their union into disjoint Borel pieces as above. The images are Borel by the local inverses, and the sum of the indicators of those images counts the preimages, including distinct sheets with equal projected point. For nonnegative functions sum the change of variables on the pieces. For a signed integral first check absolute convergence. In particular a surjective regular parametrization outside a null set gives an upper bound by the parametrizing integral. A finite covering of constant degree gives that degree exactly for the pulled density.",
+      "uses": [
+        "ACFA5",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

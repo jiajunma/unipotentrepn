@@ -1,0 +1,60 @@
+{
+  "id": "UnitaryProductIntegral",
+  "kind": "statement",
+  "source": "A-2.1, the integrals in (UT5), (PI5) and (PI8)",
+  "statement": "In the chart and product measures of A-2.1 one may interchange nonnegative integrations, or integrable complex integrations after the absolute integral test. Monotone and dominated limits, the Lᵖ product inequality and interpolation hold with the stated exponents.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryBoxMeasure"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Finite-dimensional real charts and positive densities used on the actual matrix groups, covers and test spaces of A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the integrals in (UT5), (PI5) and (PI8).",
+  "proof": [
+    {
+      "text": "For a nonnegative measurable function take the supremum of integrals of nonnegative simple minorants, integrating a simple function on a disjoint partition by the weighted sum of masses. Common refinements give independence of the partition. If $f_j\\uparrow f$, then for every simple $0\\le s\\le f$ and $0<c<1$ the sets $\\{f_j\\ge cs\\}$ increase to the whole space. Restrict $cs$ to these sets and use countable additivity to get $\\lim\\int f_j\\ge c\\int s$. This proves monotone convergence. Truncating at $j$ and rounding down in multiples of $2^{-j}$ supplies increasing simple approximants. Apply the result to sums to get additivity, and to infima of tails to get the lower-limit inequality. Apply that inequality to an integrable majorant plus and minus each real component for dominated convergence. A nonnegative function of zero integral vanishes almost everywhere by its positive level sets, and one of finite integral is finite almost everywhere.",
+      "uses": [
+        "UnitaryBoxMeasure"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On two bounded boxes the sets with measurable sections, measurable section masses and equality of the two iterated masses to the full volume include product boxes. They contain the full space, are closed under differences of nested members and increasing unions, by the preceding limit proof. To verify generation, use the smallest such class containing product boxes. For each product box the members whose intersections with it are in the class again have these closure properties and include product boxes. Now fix an arbitrary member and repeat. This proves closure under intersections and hence complements, finite unions and countable unions. Thus the result holds for all Borel sets. For a completed null set use a Borel null cover and discard the null family of sections on which that cover has positive mass. A completed measurable set agrees with a Borel set off such a cover, by the open approximation on bounded pieces. Approximate functions by simple functions and pass to the limit. Exhaust by boxes and multiply by the positive density factors. The same proof applies on countable disjoint Borel pieces of coordinate charts and then on finite products by induction. Apply the assertion to the absolute value before subtracting the positive and negative parts of real and imaginary components.",
+      "uses": [
+        "UnitaryBoxMeasure"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $p,q>1$ with $1/p+1/q=1$, minimizing $a^p/p-ab+b^q/q$ in $a\\ge0$ gives nonnegativity for $b\\ge0$. Apply it to absolute values divided by their nonzero $L^p,L^q$ norms and integrate. This gives Hölder, including Cauchy–Schwarz. The zero and $1,\\infty$ cases follow directly from the pointwise bounds. Apply Hölder to the two factors of $|f|^{\\theta s}|f|^{(1-\\theta)s}$ with exponents $p/(\\theta s),q/((1-\\theta)s)$ for $1/s=\\theta/p+(1-\\theta)/q$ to get interpolation between $p$ and $q$ (here they need not be conjugate). A factor with zero weight can be omitted and the infinity norm is taken out by its essential bound.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

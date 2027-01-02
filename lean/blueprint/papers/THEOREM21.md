@@ -75,6 +75,14 @@ M4 uses local Casimir uniqueness before positivity. I146 uses
 it again after integrating the positive pair. [L6–9](lifts/compact-sum.md)
 give the separate last step by summation on compact types.
 
+For the absolute integrals, use the DAG proofs of
+[product integration](../../../sheaf/dag/nodes/UnitaryProductIntegral.json),
+[chart change](../../../sheaf/dag/nodes/UnitaryDensityChange.json)
+and [Haar normalization](../../../sheaf/dag/nodes/UnitaryGroupHaar.json).
+The [norm limits](../../../sheaf/dag/nodes/UnitaryDensityLp.json)
+and [vector integrals](../../../sheaf/dag/nodes/UnitaryVectorIntegrals.json)
+apply before the positive quotient.
+
 ## Start at chapter 8
 
 Read [the statement, parameter and proof by families](../src/chapters/written_unitarity.tex) through the conclusion on (2.2). The separate application at the end can be skipped. Section 8.2 constructs the strings of the given neutral element and checks the shift by the half-sum of positive roots. The ideal is defined using the full matrix group. Averaging on finite word spaces shows that the sum of the proper stable ideals over the character is proper. This argument also works when the orthogonal group permutes central characters. The dual complex groups supply parameters only.

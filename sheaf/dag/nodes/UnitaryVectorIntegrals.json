@@ -1,0 +1,62 @@
+{
+  "id": "UnitaryVectorIntegrals",
+  "kind": "statement",
+  "source": "A-2.1, the integrals in (UT5), (PI5) and (PI8)",
+  "statement": "For continuous functions with absolutely integrable seminorms on these chart spaces, integration into a complete Fréchet space exists, commutes with continuous linear maps, and is bounded by each integrated seminorm. Product and parameter identities used for continuous tests follow with the corresponding absolute bounds.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA4",
+    "UnitaryProductIntegral",
+    "UnitaryDensityChange",
+    "UnitaryDensityLp"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Finite-dimensional real charts and positive densities used on the actual matrix groups, covers and test spaces of A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the integrals in (UT5), (PI5) and (PI8).",
+  "proof": [
+    {
+      "text": "On compact pieces choose a finite Borel partition so that the first $j$ defining seminorms have oscillation at most $1/j$ on each piece, by a finite cover and disjointification. The sums of values times masses are Cauchy in each seminorm by common refinement. Completeness gives the integral independent of the choices. The bound by the integral of each seminorm follows from the finite triangle inequalities and scalar approximation. The same estimates for a continuous seminorm outside the list follow from domination by a constant times a finite sum of defining seminorms, using continuity at zero and scaling. Exhaust the chart space by compact sets with interiors covering it, using countably many relatively compact chart balls. Integrability of each seminorm makes the tails Cauchy independently of exhaustion. Continuous linear maps commute with these limits, including the case of Hilbert-valued integrals.",
+      "uses": [
+        "ACFA4",
+        "UnitaryProductIntegral",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Scalar testing separates by FA4. Thus a product identity for continuous vector tests follows from scalar Fubini when the seminorm bounds are absolutely integrable and the iterated vector integrals exist. For compactly supported tests the inner integrals vary continuously by uniform continuity on compact pieces. The same holds under a locally common integrable bound on each seminorm by dominated convergence. Difference quotients dominated by an integrable seminorm bound on derivatives also pass under the integral, by integrating the derivative along segments and applying the same limit argument. For integrated unitary actions on compactly supported continuous tests the operator norm is bounded by the $L^1$ norm. The extension to $L^1$ follows by approximation and completeness, since an operator norm Cauchy sequence converges on every vector and the bound on differences passes to the limit.",
+      "uses": [
+        "ACFA4",
+        "UnitaryProductIntegral",
+        "UnitaryDensityLp"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}
