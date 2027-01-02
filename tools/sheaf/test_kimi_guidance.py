@@ -357,6 +357,25 @@ class GuidanceTests(unittest.TestCase):
                           dict(prompt="Tendsto atTop cellRightQuotient")):
                 self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_velocity_and_column_inference(self):
+        for module, role, prompt, hint, text in (
+                ("JInduction.JColumnSupport", "proof", "rankColumn P v).toRepresentation",
+                 "submodule_action", "Submodule.addCommGroup"),
+                ("LeviExtension.InducedEvalPath", "proof", "ContinuousAt p 0",
+                 "continuity_base", "comp_of_eq"),
+                ("LeviExtension.InducedVelocityJoint", "proof", "ContinuousAt.comp",
+                 "continuity_base", "Prod.fst")):
+            req = request(module="CombUnipotent." + module, role=role, prompt=prompt)
+            got = guided(req, self.filter)
+            self.assertIn(hint, got["guidance"])
+            self.assertIn(text, got["prompt"])
+            for key in ("goal", "previous_attempt", "kimi_attempt", "role"):
+                self.assertEqual(got[key], req[key])
+            other = "statement" if role == "proof" else "proof"
+            for patch in (dict(module="CombUnipotent.Other"), dict(role=other),
+                          dict(prompt="Tendsto atTop cellRightQuotient")):
+                self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_carrier_restriction_and_dyadic_hints(self):
         for module, role, prompt, hint, text in (
                 ("JInduction.JColumnVerma", "proof", "Z.irreducible Z.basis",

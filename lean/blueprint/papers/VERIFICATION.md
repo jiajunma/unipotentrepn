@@ -2555,6 +2555,37 @@ the hypotheses of the individual declarations.
 | K884B | c67d373641 | 6 | 6 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950738, record check 4950796. |
 | K884C | c67d373641 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950736, record check 4950796. |
 | K884D | c67d373641 | 7 | 7 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950737, record check 4950796. |
+| K885A | 936225c5f6 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951248, record check 4951402. |
+| K885B | 936225c5f6 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951249, record check 4951402. |
+| K885C | 936225c5f6 | 4 | 4 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951247, record check 4951402. |
+| K885D | 936225c5f6 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4951246, record check 4951402. |
+
+K885A and K885B give [real coefficients](joseph/column-duality.md)
+and an [embedding criterion](joseph/right-occurrence.md) for
+[#888](https://github.com/jiajunma/unipotentrepn/issues/888) and
+[#889](https://github.com/jiajunma/unipotentrepn/issues/889).
+K885C gives [joint continuity](parabolic/radical-evaluation.md)
+for [#689](https://github.com/jiajunma/unipotentrepn/issues/689).
+K885D gives the [commutator estimate](lifts/frequency-commutator.md)
+for [#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4950812 checked the Lean sources of `936225c5f6776f9a060b9be7b4d1deef64c75895`. Strict coverage,
+the library build, Audit on 166,498 declarations in 19,135 modules,
+Reader on 68,249 names in 848 chapters and the downstream test
+passed. All 40 theorems passed fresh kernel replay with only the
+allowed axioms. Job 4951391 compared frozen and integrated sources.
+Job 4951402 checked the records. Export 4950798 and role audit 4951076
+cover 40 unedited Kimi proof bodies from 48 deliveries, 29 ordinary
+Kimi statements from 29 deliveries and 11 selected statements.
+See the [controller review](../../../sheaf/PRODUCTION.md#real-coefficients-and-detected-summands).
+
+At the full subgroup, a detected self-dual simple type killed by
+the strict image embeds in the right quotient. Self-duality and
+occurrence for the particular leading column remain separate.
+The evaluation theorem assumes quotient evaluation. The polynomial
+estimate retains the differentiated averages, support estimates,
+action and domain conditions. The actual weak cycle, projection
+nonvanishing and integrated positive pair remain open here.
 
 K884A and K884B give the [forward derivatives](parabolic/radical-forward.md)
 and [compact orbit](parabolic/radical-conjugate.md) for

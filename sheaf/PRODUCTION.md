@@ -790,6 +790,37 @@ distinguish the ambient space from a nested submodule, a nonzero
 intertwiner from surjectivity, a group identity from its matrix entries
 and two different derivative hypotheses in the path argument.
 
+## Real coefficients and detected summands
+
+K885A and K885B for [#888](https://github.com/jiajunma/unipotentrepn/issues/888)
+and [#889](https://github.com/jiajunma/unipotentrepn/issues/889),
+K885C for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and K885D for [#809](https://github.com/jiajunma/unipotentrepn/issues/809)
+add 40 theorems. Preview 4950794 and export 4950798 agree. The earlier
+authorship check 4951073 only recognized a previous spelling correction.
+Job 4951076 checked the submodule projection against the archived
+candidate, compiled source and probe. It matched 40 original Kimi
+proof bodies from 48 deliveries and 29 ordinary statements from 29
+deliveries. Eleven selected statements came from Codex.
+
+The four deliveries for `JColumnVerma` all concerned the same goal.
+The first and third required Lean to see the additive group on the
+submodule underlying both bases. The remaining two did not determine
+the carrier or module structure. The first proof used the real
+multiplicity hypothesis on the same coherent family space. Probe
+4950587 verified this proof after locally specifying the submodule
+group for the original coefficient lemma. Controller 4950719 used
+the original first delivery from 4950308, checked the original
+statement separately and retained all four attempts. No fifth proof
+was requested. The final ledger counts the first delivery as accepted.
+
+The general embedding criterion uses the ambient operator restricted
+to the principal span. It proves an embedding for a detected self-dual
+simple type. It does not require the unresolved standalone quotient
+candidate. The compact test estimate still requires actual averages.
+After the review, 4951006 passed 57 guidance tests, including selection
+of the carrier for dual actions and the inner map in continuity at zero.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

@@ -111,6 +111,11 @@ then applies at the full integral group.
 [The polynomial transform](joseph/symmetric-dual.md) gives equal
 multiplicities for a type and its dual in each degree and transfers
 the exclusion to the original right type.
+[Real inverse coefficients](joseph/column-duality.md) transfer
+nonvanishing to the dual. At the full group a [detected self-dual
+simple type](joseph/right-occurrence.md) killed by the strict image
+embeds in the right quotient. Self-duality of the leading column
+remains a separate step.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -198,6 +203,9 @@ estimates from one finite family under the stated operator bounds.
 [The dyadic estimate](lifts/frequency-polynomial.md) yields the
 conditional polynomial bound at all radii. [Small compact paths](lifts/frequency-compact-path.md)
 supply the fixed radius approximations under the stated conditions.
+[The differentiated averages](lifts/frequency-commutator.md) give the
+commutator estimate with a common error. A quarter bound suffices
+for the required positive expectation.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -265,7 +273,8 @@ section with the stated jets. The [two grades](parabolic/radical-orthonormal.md)
 give such a frame on the radical.
 [The forward derivatives](parabolic/radical-forward.md) and
 [the compact orbit](parabolic/radical-conjugate.md) give the scalar
-term from the original derivative. The cover, section jets and
+term from the original derivative. [Quotient evaluation](parabolic/radical-evaluation.md)
+gives joint continuity on the inducing space. The cover, section jets and
 induction comparison remain open.
 The full weak cycle formula is open.
 

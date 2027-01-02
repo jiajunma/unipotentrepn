@@ -301,6 +301,19 @@ PATH_BINDERS = (
      "derivative along a path. When a later argument shadows a local name, "
      "use the expected type to select the earlier hypothesis by assumption."),
 )
+SUBMODULE_ACTION = (
+    ("submodule_action", "For a lemma on a representation of a general "
+     "space, give the carrier X as the subtype of the actual submodule "
+     "before Lean compares the dual actions. If Lean unfolds the whole "
+     "column, specify the inherited Submodule.addCommGroup for this same "
+     "submodule. Check the order of implicit arguments first."),
+)
+CONTINUITY_BASE = (
+    ("continuity_base", "Lean may infer the constant 0 as a function from "
+     "hp.comp when hp is ContinuousAt p 0. Prefer hp.comp_of_eq with the "
+     "inner continuity and rfl, or specify the inner map using (f := Prod.fst). "
+     "For filters use Tendsto.comp with the inner map and its limit explicit."),
+)
 COHERENT_BASES = (
     ("coherent_bases", "For two bases on a submodule, determine their "
      "common carrier before unifying the additive and module projections. "
@@ -616,6 +629,12 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.Unitary.UF")
                 and "HasDerivAt" in text and "frequency_path_bound" in text):
             rules = PATH_BINDERS + rules
+        if (module.startswith("CombUnipotent.JInduction.") and "rankColumn" in text
+                and ("toRepresentation" in text or "Subrepresentation" in text)):
+            rules = SUBMODULE_ACTION + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and ("ContinuousAt p 0" in text or "ContinuousAt.comp" in text)):
+            rules = CONTINUITY_BASE + rules
         if module.startswith("CombUnipotent.JInduction."):
             if ("rightAction" in text and ("right_dual_split" in text
                                            or "Coh (P.system" in text)):
