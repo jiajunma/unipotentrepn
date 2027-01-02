@@ -72,9 +72,27 @@ It is already trivial by the additive one-parameter groups of
 I44. The comparison I45–48 then gives uniqueness. This argument
 does not use the real flag count. For real matrices the same
 cyclic construction and the marked even moments give the
-lower bound. The current [type A node](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json)
-uses C-7.4 for the matching upper bound. The separate direct
-argument is [RO1–6](ac/real-flags.md) and [RW1–4](ac/marked-walks.md).
+lower bound. For the upper bound in the
+[type A node](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json)
+take **any** finite list of distinct pairs and apply
+[I54–66](lifts/arrow-opens.md) in the real row.
+[I77–80](lifts/real-cut.md) give the following comparison.
+
+1. The full orthogonal orbit and the divided line recover the
+   pair. The two parity lists decouple at the sheet test.
+   Keep both endpoint signs when deleting a cut by
+   [RO4–5](ac/real-flags.md).
+2. The [rectangular exchange](lifts/arrow-rank.md) gives one
+   bound at each cut. For the other use
+   [RG1–4](ac/symmetric-derivative.md) with
+   [RC3–5](ac/derivative-columns.md). Take the minors before
+   eliminating the extra variables. The excess one fixes
+   the sum of the two bits.
+3. [RW1–4](ac/marked-walks.md) and I80 inject the list into
+   the box of choices for the lower bound. Appending one
+   more class would contradict this bound on finite lists.
+   No cell decomposition or general packet count enters
+   this comparison.
 
 ### The two unitary rows
 

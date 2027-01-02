@@ -1,0 +1,99 @@
+{
+  "id": "ArrowCoarseGroup",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/real-flags.md §RO5",
+  "statement": "The coarse stabilizer induces all upper blocks and the full orthogonal group on the middle block. After the stated divisions the arrow is equivariantly simple with the two original determinant bits on the positive factors.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowCoarseFrame",
+    "UnitaryRealTable",
+    "ArrowFlagOrbit",
+    "ArrowComponentRanks",
+    "ArrowStabilizerFibre"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "Delete a cut between successive heights of the same parity for a real simple lifted by I54–66 with the two open tests. The remaining flag is orthogonal, with any determinant root kept until its restriction to the stabilizer.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/real-flags.md §RO5.",
+  "proof": [
+    {
+      "text": "In the coarser table write $I$ for the merged index $\\{i,i+1\\}$. Use the splitting of RO1 with\n$$\n  T=\\bigoplus_j U_j,\\qquad U_j=V_{I,j},\\qquad M_*=U_I=V_{I,I}.\n$$\nHere a merged slot is the sum of all its refined slots and $j$ runs in increasing order, including $I$. The image of the coarser stabilizer on $T$ is the **whole** group $Q$ of RC1, with its only orthogonal condition on $M_*$. The triangular containment follows from RO1, which also gives all the diagonal factors. For $k<l$ take any $A:U_l\\to U_k$ extended by zero on the other slots in $V_0$. The adjoint $A^*$ goes from $V_{k,I}$ to $V_{l,I}$. Thus $A-A^*$ preserves the coarse flag, is skew, and induces just $A$ on the subquotient $T$. Indeed if $k=I$ the adjoint has image in a later first slot, and if $l=I$ it has source in an earlier first slot. If neither equals $I$, neither end of the adjoint has first index $I$. The cube of $A-A^*$ is zero, since the two possible arrows join in at most one slot. Its exponential therefore supplies exactly the elementary upper shear on $T$. Eliminating the upper blocks in order also gives a regular lift of elements of $Q$ by products of these shears and the block diagonal section.",
+      "uses": [
+        "ArrowCoarseFrame",
+        "UnitaryRealTable",
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We justify the strong action and simplicity needed for RC1. On the stabilizer at the coarser chain divide out its normal determinant, and divide by $z$ of RO3 when present. This is allowed since the omitted cut is away from $m$ and the nondegenerate space $F_m$ is still fixed. In particular the latter division has zero differential and kills the deck action. Now the differential on $C$ is the ordinary pullback field. It preserves the translation derivative kernel in RO4 since it preserves $\\operatorname{im}J$. On this kernel any term differentiating the removed entries gives zero. The remaining field is exactly that on $X$ for $Q\\times\\mathrm{GL}(R)$.",
+      "uses": [
+        "ArrowCoarseFrame",
+        "UnitaryRealTable",
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The kernel of the coarser stabilizer map to $Q$ has the unitriangular kernel of the diagonal maps subject to acting trivially on $T$, and the general linear and orthogonal factors entirely outside $I$. Indeed the other diagonal factors are prescribed on $T$ and the remote block diagonal factors act trivially there. The logarithm argument still applies with the zero condition on $T$. Thus on the translation derivative kernel there remain at most determinant signs of the remote orthogonal factors. These signs extend to the entire coarser stabilizer by the diagonal maps in RO1. Each joint eigenspace is stable under that stabilizer and the surviving Weyl algebra. Adjoining the polynomial variables gives an invariant submodule for the full coefficient algebra. In detail, the group changes the polynomial generators by invertible linear substitutions plus terms in the surviving positions, so it preserves the span generated from a stable subspace. The omitted translations also preserve it. Simplicity in RO4 forces just one joint character. Remove it using its extension. The resulting action factors through $Q\\times\\mathrm{GL}(R)$, is algebraic by the explicit lifts, and is equivariantly simple by the same submodule argument.",
+      "uses": [
+        "ArrowCoarseFrame",
+        "UnitaryRealTable",
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally take the point in the refined splitting. On the nondegenerate part of the $M_*$ image one can act by $\\mathrm O(V_{i+1,i+1})$, with the matching block of $\\mathrm{GL}(R)$. On the unused nondegenerate part act by $\\mathrm O(V_{ii})$. Both actions have lifts on the original chain using just these ambient orthogonal transformations and their prescribed restrictions to the internal spaces. The removed remote signs are trivial there. The determinants of the base and vertical normal spaces multiply to that of the full normal space, by the exact sequence of tangent quotients on a transporter chart. Both the open frame and the translation directions are free, with no normal term. One can also take the two successive normal kernels together, since on the chart their equations together generate the full reduced ideal. The character $z$ is the same in both divisions. Consequently the two bits in RC1 are exactly\n$$\n                          \\alpha=\\sigma_{i+1},\\qquad \\beta=\\sigma_i\n$$\non the nonzero factors. In particular no determinant of a free frame contributes here.",
+      "uses": [
+        "ArrowCoarseFrame",
+        "UnitaryRealTable",
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

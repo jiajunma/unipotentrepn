@@ -1,0 +1,105 @@
+{
+  "id": "ArrowColumnSection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/real-cut.md §I78",
+  "statement": "On a flag-arrow pivot the Gram sign section descends, and the auxiliary derivative quotient keeps a nonzero vector with the original stabilizer bits. Forbidden minors on it give the same rank bound after clearing denominators.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowComponentRanks",
+    "ArrowGramRanks",
+    "ArrowDependentColumns",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowFlagCharts"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "Real general linear row of A-2.1 with the full compact action. I77–78 are local tests for the indicated equivariant Weyl modules. I79 and I80 apply to every simple at the given greatest ideal, including disconnected orbits and the zero space.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/marked-walks.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/linear-columns.md",
+      "lean/CombUnipotent/CountingProof/AGeneralLinear.lean",
+      "lean/CombUnipotent/CountingProof/AReal.lean",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/lifts/real-cut.md §I78.",
+  "proof": [
+    {
+      "text": "Apply RG2–4 on the\ninjection chart of RC4.\nWrite $b$ for the number of independent last-block columns,\n$t$ for their Gram rank and $k=b-t$. There is a choice of\nthe actual algebraic section used in the derivative test\nwith the claimed bit, and its class after the auxiliary\nderivative quotient is nonzero with the **original** two\nstabilizer bits.\n\nFirst use an orthogonal block $M$. After removing the\nnormal determinant, twisting by $\\det_M^\\beta$ kills the\nresidual bit and leaves $\\eta=\\alpha+\\beta$ on the\nnondegenerate image. The radical and dual radical\ndeterminants cancel. The Gram map $U\\mapsto U^tU$\nhas surjective differential, since $U^t$ has a right\ninverse. Thus the independent Schur equations on Gram\nmatrices give independent normal equations on this chart.\nUse the frame matching of I62 for the image with its radical\nand the chosen domain frame. The group taking one such\ninjection to another is obtained by matching a basis of\nthe nondegenerate image, dual partners of a radical basis\nand a residual orthogonal frame. With the kernel and\ndifferential calculation of I59–60 this identifies the\nnormal determinant with the pullback of the Gram normal\ndeterminant and the residual line with the pullback of\nthe sign line of bit $\\eta$.",
+      "uses": [
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowDependentColumns",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity let $r^2=\\det A$ on the nonsingular Gram pivot\nof RG2. In the sign frame the coefficient $r^{2z}$ changes\nby $(-1)^{2z}$ under $r\\mapsto-r$. Exactly when\n$2z\\equiv\\eta\\bmod 2$ this is an invariant section of\nthe sign **bundle**, with its frame taken into account.\nThe inverse of $r$ exists here. In particular RG3 gives\nan algebraic vector with the stated derivative bound\nbefore clearing any position denominators. For the\nadditional $W$ of RC4 take any nonzero algebraic section\nof its line on a smaller principal open. Such a section\nis obtained, for example, by taking a constant frame for the\nconnected factors. For a sign on an orthogonal part\nuse the same square root of a nonsingular minor after\nremoving the residual determinant, and restore the\nnormal determinant in the chosen coordinates. This\nonly uses the line on the product chart. On splitting the orbit basis into its $U$ and\n$W$ parts the stabilizer characters are their product.\nTransport first in the two factors and then by the\ncolumn and row shears. After normal division both shears\nhave zero scalar correction. Hence one has a product\nof sections with ordinary differentiation in $V,Z$.\nA general linear block uses the constant section on\ninjections.",
+      "uses": [
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowDependentColumns",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the enlarged variables of RC4 let $c$ be the number\nof remaining columns, and use the section just described\ntimes $\\delta(N)$ with all $\\dim M$ rows. On the pivot\nchart change $(N,W)$ to $(z_0,F_0,W_0)$, where\n$z_0=Z-Z_0$ and the other variables have the meanings\nof RC4. In the normal equations the change has blocks\n$$\n \\begin{pmatrix}-U_0&0\\\\-U_1&1\\end{pmatrix}\n \\quad\\text{in each of the }c\\text{ columns}.\n$$\nThe other normal equations are unchanged modulo terms\nin $z_0$ and give identity diagonal blocks. The normal\ngenerator dual to these equations therefore acquires\n$\\det(-U_0)^{-c}$. By I59 the enlarged module is free\nin derivatives of $z_0$. The original Weyl letters at\nfixed $Z$ preserve the sum of images of these derivatives,\nsince the derivatives at fixed original columns commute.\nAfter quotient, a letter inducing a derivative of $z_0$\nfrom the change of splitting contributes zero in that\ndirection. Indeed at fixed original columns the derivative\nis just $\\partial_{z_0}$, and the change $Z_0$ depends\nonly on those columns. Thus the order-zero coefficient\nis the original local module with the displayed unit\nincluded in the vector. The unit is the change of a\nnormal **basis**. No character can be freely chosen here.\nIn particular the resulting class is nonzero. The\nstabilizer bits were read on the orbit before choosing\nthis local basis, and the twist by $\\det_M^\\beta$ can\nbe undone without changing any derivative.",
+      "uses": [
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowDependentColumns",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Calculate the minors **before** this quotient as in RC5.\nOnly the original derivatives have to descend. On a simple\nsummand with nonzero projection to the chosen chart,\nclear the common position denominator on the resulting\nclass. For a product of $n$ minor operators moved across\na polynomial of degree $e$, at most $e$ factors need\ndifferentiate the polynomial in a nonzero term. Thus\n$n>e$ suffices if each minor killed the section. Transfer\nby generation and I77.\nThis also covers $c=0$, where the extra determinant is\none. At $b=0$ there is no Gram test, and at $t=0$ the\ntrivial bound $b$ is enough.",
+      "uses": [
+        "ArrowComponentRanks",
+        "ArrowGramRanks",
+        "ArrowDependentColumns",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

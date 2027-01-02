@@ -1,0 +1,93 @@
+{
+  "id": "ArrowDependentColumns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/derivative-columns.md §RC4",
+  "statement": "Adjoining Z and then taking the quotient by the auxiliary derivatives realizes the dependent-column module on the original chart. A product of normal generators gives a nonzero class with pivot factor (det U₀)^(−c) up to scalar.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowColumnReduction",
+    "ArrowGramRanks",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "On maps R to an ordered target with full upper shears and at most one orthogonal block, use an equivariantly simple strong differential module with both full rank tests. The two maxima are taken separately.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/derivative-columns.md §RC4.",
+  "proof": [
+    {
+      "text": "Put $c=h-b$ and choose the first $b$ columns so that $U_*$ there is a full frame $U$ in $M$. Denote the same columns of $V_*$ by $V$. Write $X_1$ for their stack $(V,U)$ and $X_2$ for the remaining $c$ columns. Locally on the position orbit they have the form\n$$\n                X_2=\\binom{W+VZ}{UZ}\n$$\nfor $Z$ of size $b$ by $c$ and $W$ of size $\\dim E$ by $c$. This holds by the rank $b$ of $U_*$. The $E$-rows of $X_1$ are free since $M\\to E$ shears fill them. The variable $Z$ is free by column shears. The remaining orbit conditions are the chosen injection type on $U$ and an orbit condition on $W$ for the group on $E$ and $\\mathrm{GL}_c$.",
+      "uses": [
+        "ArrowColumnReduction",
+        "ArrowGramRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The normal-kernel line divided by its normal determinant is the exterior product of the line for $U$ with a line for $W$, pulled back in $V,Z$. Indeed at $V=Z=0$ the frame changes of the two parts act independently and the characters restrict to their product. Column addition produces $Z$ and a row shear produces $V$ without changing $W$, using a left inverse of $U$ on the pivot. These are connected unipotent transports. More explicitly, on this orbit choose the two separate transporters for $U,W$ at $V=Z=0$, then use the two shears. After normal division the stabilizer differential is zero. Differentiating the transporter along any coordinate gives the pullback field with no scalar on the transported frame, since any ambiguity is an infinitesimal stabilizer. Restoring the normal determinant gives precisely (DL2). Thus in independent normal coordinates the free variables have ordinary polynomial sections, and the two lines keep their own derivative actions. This argument works after choosing local roots and then descending, as in DL3. At the orthogonal block this is exactly the sign line of RG4.",
+      "uses": [
+        "ArrowColumnReduction",
+        "ArrowGramRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We give an explicit change of variables for computing the **original** derivatives, including the dependent columns. Adjoin an independent matrix $Z$ and put\n$$\n                   X_2=X_1 Z+\\binom{W}{N}\n$$\nwhere $N$ initially has **all** $\\dim M$ rows. Use a module in the variables $(U,V,Z,W,N)$ given by the product of the chosen module on $U$, polynomials in $V,Z$, the chosen module on $W$, and the free normal derivatives on $\\delta(N)$. Invert the chosen frame and orbit pivots. Make the displayed change to $(X_1,X_2,Z)$ and quotient the vector space by the sum of the images of the derivatives in $Z$ at fixed $X_1,X_2$. These commute with all the original Weyl letters, so the quotient is a module for them.\n\nHere is a check that this gives the required original local calculation. Pick the invertible $b$-rowed submatrix $U_0$ of $U$, write $U_1$ for its other rows, and write $L_0,L_1$ for the two matching row parts of the lower block of $X_2$. Set\n$$\n Z_0=U_0^{-1}L_0,\\qquad\n F_0=L_1-U_1Z_0,\\qquad W_0=(X_2)_E-VZ_0,\\qquad z=Z-Z_0 .\n$$\nThen\n$$\n        N_0=-U_0z,\\qquad N_1=F_0-U_1z,\\qquad W=W_0-Vz .\n$$\nThe reduced support has $z=0,F_0=0$, with the specified base conditions on $U,W_0$. Denominators in $W$ and $W_0$ correspond there, and inverting either is sufficient by the finite Taylor expansion since $z$ acts locally nilpotently. By DL2 the module is free in the normal derivatives of $z$. The derivatives in $Z$ at fixed $X_1,X_2$ are exactly these derivatives. The quotient keeps just their order zero, namely the normal kernel for $z$. This identifies it with the original module on the chart.",
+      "uses": [
+        "ArrowColumnReduction",
+        "ArrowGramRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, in this identification the vector represented with $\\delta(N)$ becomes, up to a nonzero constant,\n$$\n                    (\\det U_0)^{-c}\\delta(F_0)\n$$\ntimes the original two sections in $U,W_0$, evaluated with $Z=Z_0$. Indeed the change of normals from $(z,F_0)$ to $N$ has determinant $\\det(-U_0)^c$, so its delta generator has the inverse factor. In local equations for the other normal variables the change is block triangular with this same determinant. Terms from replacing $W_0$ by $W_0-Vz$ vanish on the full normal kernel, except for the off-diagonal normal change which has determinant one. Alternatively (DL2) gives exactly the logarithmic derivative of the inverse determinant when differentiating at fixed $z,F_0$. This verifies the derivative identification on the generating normal kernel, hence on its normal derivatives. In particular a nonzero product of normal-kernel sections independent of $V,Z$ gives a nonzero class. The pivot factor is a unit on the chart and is included in that class.",
+      "uses": [
+        "ArrowColumnReduction",
+        "ArrowGramRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

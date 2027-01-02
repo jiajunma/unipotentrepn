@@ -1,0 +1,82 @@
+{
+  "id": "UnitaryRealCompetitors",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/real-cut.md §I80",
+  "statement": "Every finite list of distinct simple pairs in the real row at the prescribed greatest ideal has size at most the product of m_b+1 over the positive sizes. It follows that the positive representatives I51 exhaust the packet.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "RealFlagTable"
+  ],
+  "proof_deps": [
+    "UnitaryRealTable",
+    "ArrowCoarseFrame",
+    "ArrowCoarseGroup",
+    "ArrowAdjacentReal",
+    "RealWalkBound",
+    "UnitaryLinearMarks"
+  ],
+  "bmsz": {
+    "issue": 615,
+    "scope": "Real general linear row of A-2.1 with the full compact action. I77–78 are local tests for the indicated equivariant Weyl modules. I79 and I80 apply to every simple at the given greatest ideal, including disconnected orbits and the zero space.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/marked-walks.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/linear-columns.md",
+      "lean/CombUnipotent/CountingProof/AGeneralLinear.lean",
+      "lean/CombUnipotent/CountingProof/AReal.lean",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/lifts/real-cut.md §I80.",
+  "proof": [
+    {
+      "text": "Let the multiplicity of the positive dual row $b$\nbe $m_b$. For every finite list of pairwise nonisomorphic\nsimple pairs at the prescribed greatest ideal in the\nreal general linear row,\n$$\n                    \\#\\text{list}\\ \\le\\ \\prod_{b>0}(m_b+1).\n$$\nUse I79 on each pair. For consecutive indices $i,i+1$\nin one parity apply RO4–5.\nThe complementary domain has dimension $c_{i+1}$.\nOn the quotient by the skipping image the two open\ntests are those of RC1\nby I77. The quotient group has the **full** block\nupper triangular action with one orthogonal block,\nincluding both end signs. The proof of (RC) uses\nI68–69 on the residual domain, and\nRC3–5 use I78 for the opposite bound. Put\n$P_{ij}=\\sum_{l\\ge j}a_{il}$, $u=a_{i,i+1}$,\n$t_j=a_{jj}$ in the symmetric table of I79.\nAt the merged block the three numbers\n$$\n b'=t_{i+1}+u,\\qquad t=t_{i+1},\\qquad\n               \\dim M-2b'+t=t_i\n$$\nare respectively its injection size, Gram rank and\nresidual dimension. Hence by RO6\n$P_{i+1,j}\\le P_{i,j+1}$ off the two middle columns.\nThe two equal differences\n$P_{i+1,i}-P_{i,i+1}=P_{i+1,i+1}-P_{i,i+2}$\nare at most one. A difference of one forces\n$t_it_{i+1}>0$ and fixes\n$\\sigma_i+\\sigma_{i+1}=1+u\\bmod 2$.",
+      "uses": [
+        "UnitaryRealTable",
+        "ArrowCoarseFrame",
+        "ArrowCoarseGroup",
+        "ArrowAdjacentReal",
+        "RealWalkBound",
+        "UnitaryLinearMarks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply RW1–4 to the two parity\ntables separately. There is a direct coding into\n$\\prod_{b:m_b>0}\\{0,\\ldots,m_b\\}$. Read each run of\n$m$ steps with entrance height $h$. For $h\\ge m$\nrecord the number of initial down steps. For $h<m$\nrecord that number if it is less than $h$. In the other\ncases descend to zero and let $f$ be the final rise\nafter the unmarked pairs of steps. Record the integer\n$$\n                    h+\\frac{m-h+w}{2},\n \\qquad\n     w=0\\ (f=0),\\qquad w=(-1)^\\epsilon f\\ (f>0),\n$$\nwhere $\\epsilon$ is the bit of the new excursion.\nThe allowed signed heights are $-(m-h),-(m-h)+2,\\ldots,m-h$.\nThus the code lies in $[h,m]$ and recovers $f$, its\nbit when present and the number of intervening pairs.\nRW4 forces the end after the last run. RW1–3 recover\nthe table and all bits. Each size occurs in only one\nparity. This proves injectivity into exactly the box\nof choices of I51, allowing empty\nparity lists and with the empty product at dimension\nzero. For the sorted original list this is the product\nin BMSZ.TypeA.eq_7_8\nwith any cutoff at least the largest size. That identity\nalone counts paintings.\n\nIn particular the I51 list already meets every simple\nclass. Otherwise adjoining a missing class contradicts\nthe inequality for that finite list. The argument\ndoes not require the walk code of an individual\npositive column to equal its input mark. Its pair\nisomorphism suffices to transport the positive form.",
+      "uses": [
+        "UnitaryRealTable",
+        "ArrowCoarseFrame",
+        "ArrowCoarseGroup",
+        "ArrowAdjacentReal",
+        "RealWalkBound",
+        "UnitaryLinearMarks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

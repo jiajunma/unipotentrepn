@@ -1,0 +1,71 @@
+{
+  "id": "ArrowMinorPower",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/symmetric-derivative.md §RG1",
+  "statement": "An invariant rank bound detected on a nonzero vector is preserved by polynomial denominator clearing and generation in a simple module. On the symmetric rank stratum the divided fibre has only its orthogonal bit.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowPositionSupport",
+    "ArrowStabilizerFibre",
+    "UnitaryChainBits",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "issue": 611,
+    "scope": "Ordinary pullback differentials, off-diagonal half derivatives and a simple strong module on the given rank stratum, or its local section on an injection as specified. Rank means local nilpotence of the forbidden minors.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/symmetric-derivative.md §RG1.",
+  "proof": [
+    {
+      "text": "Use the Weyl algebra with $[\\partial_i,x_j]=\\delta_{ij}$. For any matrix $Y$ of commuting derivatives, a bound $\\operatorname{rk}Y\\le l$ on a module means all minors of size $l+1$ act locally nilpotently. This is equivalent to the rank bound on the position support after exchange, by DL1. A finite commuting list acting locally nilpotently on a vector kills it by every product of some common length, by counting exponents. Thus we can also use a power of the ideal of minors.\n\nIf a nonzero vector in an ordinary simple module has the bound, the module has it. In commuting a constant coefficient operator past polynomial letters every extra term has lower polynomial degree. For products of sufficiently many minor operators this leaves enough untouched factors to kill the original vector. Derivatives commute with all these operators. More precisely if all products of length $h$ kill the vector, length $h+d$ suffices after multiplying by a polynomial of degree $\\le d$. The same proof works with a commuting coefficient algebra. For a simple equivariant module use the translates of the vector provided the rank condition is invariant. If a calculation is made in an injection into a localization, local nilpotence on the image of a vector is enough. Clearing a denominator is allowed by polynomial multiplication. We never commute a minor operator through a general **inverse** polynomial using a bound on polynomial degree.",
+      "uses": [
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "UnitaryChainBits",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $S$ be a symmetric $b$ by $b$ variable. Denote by $D_S$ its symmetric matrix of derivatives with diagonal entries $\\partial_{S_{ii}}$ and off-diagonal entries $\\tfrac12\\partial_{S_{ij}}$, using the same variable for $i<j$ and $j<i$. Thus $D_S\\operatorname{tr}(\\xi S)=\\xi$ for symmetric $\\xi$. Let $\\mathrm{GL}_b$ act on the points by congruence, with the ordinary pullback action on functions. Consider a simple strongly equivariant module with dense position orbit of rank $t$. Put $k=b-t$. At $\\operatorname{diag}(1_t,0_k)$ divide the stabilizer action on the normal-kernel fibre by the determinant of its **normal space** as in DL3. The remaining character is $\\det^\\eta$ on the nonsingular $\\mathrm O_t$ factor, $\\eta\\in\\{0,1\\}$ for $t>0$. Indeed the other factors are a general linear group and a vector group with zero differential after division, hence act trivially on the fibre by elementary matrices, tori and translations. The orthogonal group with zero differential acts through its determinant, by the reflection argument of M1. A simple fibre is a line by this description and DL3.\n\nThe result for $t>0$ is\n$$\n \\operatorname{rk}D_S\\ \\le\\\n        \\begin{cases}\n          k   &\\eta\\equiv k\\pmod 2,\\\\\n          k+1 &\\eta\\not\\equiv k\\pmod 2 .\n        \\end{cases}\n \\tag{RG}\n$$\nFor $t=0$ use the bound $b$. The point case includes $b=0$.",
+      "uses": [
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "UnitaryChainBits",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "ArrowFlagOrbit",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/derivative-columns.md §RC1",
+  "statement": "The ordered target has finitely many matrix orbits indexed by the block counts and one possible Gram rank. The fibre after normal division has at most the two orthogonal determinant bits and every invariant rank maximum holds on each ordinary simple summand.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowGramRanks",
+    "ArrowPositionSupport",
+    "ArrowStabilizerFibre",
+    "ArrowOrbitChart",
+    "UnitaryChainRecovery",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "On maps R to an ordered target with full upper shears and at most one orthogonal block, use an equivariantly simple strong differential module with both full rank tests. The two maxima are taken separately.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/derivative-columns.md §RC1.",
+  "proof": [
+    {
+      "text": "Let $X:R\\to T$ with $\\dim R=r$. Write $Y:T\\to R$ for the opposite derivatives. Split $T$ into an ordered list of blocks and let $Q$ consist of block upper triangular matrices, with full general linear diagonal groups apart from at most one full orthogonal group on a nonsingular symmetric block. All strict upper blocks are allowed. Take an equivariantly simple module over the Weyl algebra for $X$ with the ordinary strong action of $Q\\times\\mathrm{GL}(R)$ for $X\\mapsto g X h^{-1}$. Equivariance means pullback vector fields for the differential. The argument works after a fixed character twist making this condition hold. Suppose $X$ attains rank $r$ on its position support and $Y$ attains rank $r$ on the exchanged support.\n\nThe group has finitely many position orbits. Indeed changes of basis on the domain retain only the image. On the image choose a basis adapted to intersection with the initial segments of $T$. At each step the images of the new basis vectors in the current block are independent. A shear into the earlier blocks can clear their earlier coordinates, retaining the previous basis vectors. Thus an orbit is determined by the dimensions $b_j$ of those images and, for an orthogonal block, their Gram rank. The argument applies with the order reversed and the matrix groups dualized. We use the following consequences.",
+      "uses": [
+        "ArrowGramRanks",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "UnitaryChainRecovery",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* The rank attaining each maximum, the full injection or surjection test and all further invariant open tests in one polarization hold at the dense orbit. For a proof use ordinary simple summands as in OQ2. A finite set of ordinary generators is obtained from the orbit span of one nonzero vector. Lie stability on finite spans gives stability for the identity component, by triangular operations and the reflection or Cayley argument on the special orthogonal group. The quotient by that component is finite. Thus the module is a finite sum of ordinary simples with isotypic parts permuted transitively. By DL1 their irreducible supports have dense connected orbits, and these form one full orbit. For a different collection of commuting positions the same argument applies to the symmetries which still act on those positions. In particular the two global rank tests, invariant under the entire group and under its exchange, hold on **every** ordinary summand.\n* All the orbit charts just used admit the normal-kernel and transport calculation of DL2–DL3. In more detail, start with the last row block, pivot on a maximal independent set of columns there and subtract their linear combinations in the other columns. The residual lower corner is the difference from those combinations, in the unused rows. Set those differences to zero as coordinates. The remaining earlier rows on the pivot columns are free, and the earlier rows in the other columns after subtraction give a smaller ordinary matrix problem. In an orthogonal block the pivot frame has additional symmetric coordinates as in RG4, with its fixed-rank Schur corner set to zero. Repeating gives independent normal coordinates. Completing the frames and reversing the operations give transporters with the square roots in RG2 and RG4. Differentiating after adjoining roots is legitimate by $2u\\,du=d(u^2)$ for a unit $u$. These local sections also prove the tangent surjectivity. Equivalently use constant-rank minors and the Gram submersion at an injection.\n* After dividing the stabilizer action on the normal-kernel fibre by the normal determinant, a simple has a line there. Indeed the diagonal factors preserving the image in each block have connected general linear factors and possibly two orthogonal factors as in RG4. The action on the kernel of $X$ adds a general linear factor. To see the remaining kernel is unipotent, use the split image and split the domain into it and its kernel. In the target, the allowed off-diagonal maps must preserve the image. In the source the action on the image quotient is forced, with a free block into the kernel. In the orthogonal block refine by the radical, the nondegenerate part and the dual radical as in RG4. The resulting kernel is unitriangular, with zero-differential characters trivial by exponentiating. Thus only a product of determinant signs survives and its simple representations are lines, by the commuting sign projections. Simplicity of the fibre follows by extending an invariant subspace by transport and normal derivatives on the orbit open, then using DL1. The two bits at an orthogonal block below are always read **after** normal division.",
+      "uses": [
+        "ArrowGramRanks",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "UnitaryChainRecovery",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

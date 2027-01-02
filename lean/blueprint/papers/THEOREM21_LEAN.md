@@ -45,6 +45,23 @@ The good-first reordering is for the Weyl operators only.
 These Lean statements identify the finite set. They supply
 no conclusion about the number of simple pairs in its absence.
 
+### The real upper bound and the multiplicity product
+
+Use [I77–80](lifts/real-cut.md) with (LF4) and (LF5).
+Keep the two position supports separate after the cut
+and make the normal-basis factor explicit in the vector.
+Use the subquotient normal determinant sequence for the
+signs. At [RW4](ac/marked-walks.md) encode the signed
+length of the final rise by I80. This gives an injection
+into a product of finite intervals. The interval for
+size $b$ has $m_b+1$ elements. Reuse
+[BMSZ.TypeA.eq_7_8 and prop_7_4_real](../../CombUnipotent/CountingProof/AGeneralLinear.lean)
+on the **sorted** rows, choosing the same cutoff on the
+two filtered lists. The Lean product counts finite indices.
+The injection from actual pairs and the realization of
+distinct classes by [I51](lifts/linear-columns.md) are
+separate steps.
+
 ### Comparing the quaternionic and unitary fibres
 
 [I42–48](lifts/open-fibre.md) separate scalar differential from

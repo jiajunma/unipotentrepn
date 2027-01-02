@@ -33,6 +33,14 @@ proved for homogeneous lines and boundary of codimension
 at least two. In the determinant cover keep the sheet
 through [the parity calculation](lifts/signature-obstruction.md).
 
+For the real upper bound [I77–80](lifts/real-cut.md)
+connect the ordered lift to [RO4–6](ac/real-flags.md).
+Use [the Schur calculation](ac/symmetric-derivative.md)
+and [the derivative quotient](ac/derivative-columns.md)
+on the same section. [The walk](ac/marked-walks.md)
+then gives one integer per distinct height and hence
+the same size bound as the marked cyclic construction.
+
 For both unitary rows start the upper bound at
 [the ordered lift](lifts/arrow-lift.md). The [orbit charts](lifts/arrow-charts.md)
 give the [two full-rank tests](lifts/arrow-opens.md) by a word
