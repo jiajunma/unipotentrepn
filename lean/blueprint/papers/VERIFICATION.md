@@ -2522,6 +2522,44 @@ the hypotheses of the individual declarations.
 | K878A | db850f4b94 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947253, record check 4947299. |
 | K878B | db850f4b94 | 15 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947250, record check 4947299. |
 | K878C | db850f4b94 | 19 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947251, record check 4947299. |
+| K879A | c2a93ec41e | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949124, record check 4949135. |
+| K879B | c2a93ec41e | 16 | 16 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949122, record check 4949135. |
+| K879C | c2a93ec41e | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949121, record check 4949135. |
+
+K879A through K879C check
+[the first column](joseph/first-column.md) and
+[degree separation](joseph/degree-separation.md) for
+[#883](https://github.com/jiajunma/unipotentrepn/issues/883) and
+[#884](https://github.com/jiajunma/unipotentrepn/issues/884),
+[the product modulus](parabolic/product-modulus.md) and
+[normalized sections](parabolic/power-normalization.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689),
+and [trace words](lifts/frequency-traces.md) and
+[conjugation](lifts/frequency-conjugates.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4949085 checked the sources of `c2a93ec41e1fdf33f28d6e0a69f1e76bf81a4384`. Strict coverage, the
+library build, Audit on 166,290 declarations in 18,966 modules, Reader
+on 68,070 names in 831 chapters and the downstream test passed.
+All 62 declarations passed fresh replay with only the three allowed
+axioms. Job 4949133 checked the matching sources and 4949135 checked
+the exact records. Export 4949096 and role audit 4949115 cover 62
+Kimi proofs from 82 deliveries, 38 ordinary Kimi statements from
+39 deliveries and 24 selected statements by Codex. See the
+[controller review](../../../sheaf/PRODUCTION.md#column-types-and-normalized-sections).
+
+The first column has the specified first degree. At full integral
+group the other supported simple types have no occurrence through
+that degree under the order, rank and line hypotheses. Dual support is
+tracked in [#885](https://github.com/jiajunma/unipotentrepn/issues/885).
+The modulus and compact action are for the given power chart, lifting
+and Haar hypotheses. The classical frames, jets and weak cycle
+identity remain open. For the given scaled words and conjugated
+vectors the trace powers vanish and every conjugate has a large
+coordinate. The scalar equations, bounds, production of the vectors
+and the integrated pair in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808) are
+separate inputs.
 
 K878A through K878C check [the first homogeneous block](joseph/homogeneous-cell.md)
 for [#882](https://github.com/jiajunma/unipotentrepn/issues/882),

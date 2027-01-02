@@ -271,6 +271,54 @@ POSITIVE_DIVISION = (
      "For one positive denominator use div_le_iff₀ hb or le_div_iff₀ hb. "
      "Keep the subscript zero in this Mathlib version. Check positivity first."),
 )
+COLUMN_ZERO = (
+    ("zero_finrank", "If all intertwiners vanish, any two agree by transitivity "
+     "through zero. Supply a local Subsingleton instance on the intertwiner "
+     "space and use Module.finrank_eq_zero_of_subsingleton ℂ _. "
+     "Module.finrank_pos_iff requires a finite module."),
+)
+SUBGROUP_ELEMENT = (
+    ("subgroup_element", "Subgroup.mem_top takes the element explicitly. "
+     "For g⁻¹ ∈ (⊤ : Subgroup G), use exact Subgroup.mem_top (g⁻¹). "
+     "A bare Subgroup.mem_top leaves the Group argument unsolved. "
+     "Keep the subgroup element and its value separate when applying "
+     "an intertwiner."),
+)
+DUAL_EVALUATION = (
+    ("dual_evaluation", "In the of case of MonoidAlgebra.induction_on, "
+     "use Representation.asAlgebraHom_of for MonoidAlgebra.of. To use "
+     "Representation.asAlgebraHom_single_one, first change both sides "
+     "including the argument of the algebra homomorphism to "
+     "MonoidAlgebra.single g 1. A placeholder for the right side keeps "
+     "the old of expression."),
+)
+MATRIX_POWER = (
+    ("matrix_power", "LinearMap.toMatrix_pow is oriented from the power "
+     "of a matrix to the matrix of a power. For (LinearMap.toMatrix e e f) ^ r "
+     "use rw [LinearMap.toMatrix_pow]. The trace identity in the other "
+     "direction is (LinearMap.trace_eq_matrix_trace ℂ e (f ^ r)).symm."),
+)
+COMPACT_INTEGRAL = (
+    ("integral_substitution", "Use the pointwise determinant equality under "
+     "the integral with simpa only [hdet] using (D.jac g f hf). If you "
+     "use integral_congr_ae and introduce t, both sides may still be "
+     "applied lambdas. Run dsimp only or change to the evaluated products "
+     "before a pointwise rw. A function equality from funext also works."),
+)
+COLUMN_TYPE = (
+    ("column_type", "When applying support_other to a rankColumn, give "
+     "the underlying submodule as the explicit type argument (X := ...). "
+     "Use the given IsSimpleOrder (Subrepresentation ...) directly. "
+     "If the carrier or an additive instance remains ambiguous, name the "
+     "representation and its carrier in a typed let binding."),
+)
+PRODUCT_BOREL = (
+    ("product_borel", "Keep all three arguments of Matrix κ κ ℂ. Use the given "
+     "Borel structures on X and Z. For second countability in each factor "
+     "use radical_subspace_second_countable when imported. The product topology "
+     "and the one projected from the product norm are definitionally equal. "
+     "Give the map its exact type when proving measurability on the product."),
+)
 COLUMN_MEMBERSHIP = (
     ("column_membership", "For a subrepresentation S, membership x ∈ S and "
      "x ∈ S.toSubmodule are definitionally equal. After a scalar cancellation "
@@ -409,7 +457,28 @@ def guided(request, sensitive):
                 rules = WORD_SQUEEZE + rules
             if "Complex.ofReal" in text and "Tendsto" in text and "^" in text:
                 rules = WORD_CAST + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and "BorelSpace" in text and "X × Z" in text and "Matrix" in text):
+            rules = PRODUCT_BOREL + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and "D.δ" in text and "∫" in text
+                and ("D.jac" in text or "levi_normalized_det" in text)):
+            rules = COMPACT_INTEGRAL + rules
+        if (module.startswith("CombUnipotent.Unitary.")
+                and "LinearMap.toMatrix" in text
+                and ("toMatrix_pow" in text or "Matrix.trace" in text and "^" in text)):
+            rules = MATRIX_POWER + rules
         if module.startswith("CombUnipotent.JInduction."):
+            if ("Subgroup.mem_top" in text or
+                    "integralGroup" in text and "= ⊤" in text and "⁻¹" in text):
+                rules = SUBGROUP_ELEMENT + rules
+            if "MonoidAlgebra.induction_on" in text and "asAlgebraHom" in text:
+                rules = DUAL_EVALUATION + rules
+            if "rankColumn" in text and "support_other" in text:
+                rules = COLUMN_TYPE + rules
+            if "IntertwiningMap" in text and ("finrank_pos_iff" in text
+                                              or "finrank_eq_zero_of_subsingleton" in text):
+                rules = COLUMN_ZERO + rules
             if "rankColumn" in text and ("∈" in text or ".toSubmodule" in text):
                 rules = COLUMN_MEMBERSHIP + rules
             if "Submodule.span" in text and "Subrepresentation" in text:

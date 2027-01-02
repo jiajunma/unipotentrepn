@@ -337,6 +337,78 @@ class GuidanceTests(unittest.TestCase):
                       dict(role="statement"), dict(module="CombUnipotent.Other")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_right_action_and_dual_prompts(self):
+        for prompt, hint, text in (
+                ("Subgroup.mem_top", "subgroup_element", "Subgroup.mem_top (g⁻¹)"),
+                ("hG : R.integralGroup lam = ⊤, g⁻¹", "subgroup_element", "takes the element"),
+                ("MonoidAlgebra.induction_on U.dual.asAlgebraHom",
+                 "dual_evaluation", "Representation.asAlgebraHom_of")):
+            req = request(module="CombUnipotent.JInduction.JDualSingleton", prompt=prompt)
+            got = guided(req, self.filter)
+            self.assertIn(hint, got["guidance"])
+            self.assertIn(text, got["prompt"])
+            self.assertEqual(got["goal"], req["goal"])
+            for patch in (dict(module="CombUnipotent.Other"), dict(role="statement"),
+                          dict(prompt="MonoidAlgebra.induction_on, integralGroup")):
+                self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_trace_of_a_matrix_power(self):
+        for text in ("LinearMap.toMatrix_pow", "Matrix.trace (LinearMap.toMatrix e e f ^ r)"):
+            req = request(module="CombUnipotent.Unitary.UFContractTrace", prompt=text)
+            got = guided(req, self.filter)
+            self.assertIn("matrix_power", got["guidance"])
+            self.assertIn("rw [LinearMap.toMatrix_pow]", got["prompt"])
+            self.assertEqual(got["goal"], req["goal"])
+            for patch in (dict(module="CombUnipotent.Other"), dict(role="statement"),
+                          dict(prompt="LinearMap.toMatrix e e f")):
+                self.assertNotIn("matrix_power", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_pointwise_modulus_rewrite_reduces_the_integrands(self):
+        for head in ("D.jac", "levi_normalized_det"):
+            req = request(module="CombUnipotent.LeviExtension.InducedNormalizeHaar",
+                          prompt="∫ t, D.δ (D.q t) using " + head)
+            got = guided(req, self.filter)
+            self.assertIn("integral_substitution", got["guidance"])
+            self.assertIn("dsimp only", got["prompt"])
+            self.assertEqual(got["goal"], req["goal"])
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                          dict(prompt="D.δ and D.jac"), dict(prompt="∫ t, D.δ t"),
+                          dict(prompt="∫ t, f t by D.jac")):
+                current = guided(dict(req, **patch), self.filter)
+                self.assertNotIn("integral_substitution", current["guidance"])
+
+    def test_explicit_column_carrier_at_support_other(self):
+        req = request(module="CombUnipotent.JInduction.JSepBound",
+                      prompt="support_other on (rankColumn P v).toRepresentation")
+        got = guided(req, self.filter)
+        self.assertIn("column_type", got["guidance"])
+        self.assertIn("submodule as the explicit type", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt="rankColumn P v"), dict(prompt="support_other")):
+            self.assertNotIn("column_type", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_zero_multiplicity_in_a_general_target(self):
+        for lemma in ("Module.finrank_pos_iff", "Module.finrank_eq_zero_of_subsingleton"):
+            req = request(module="CombUnipotent.JInduction.JSepOther",
+                          prompt="Use " + lemma + " on U.IntertwiningMap P")
+            got = guided(req, self.filter)
+            self.assertIn("zero_finrank", got["guidance"])
+            self.assertIn("Module.finrank_eq_zero_of_subsingleton ℂ _", got["prompt"])
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                          dict(prompt=lemma), dict(prompt="IntertwiningMap")):
+                self.assertNotIn("zero_finrank", guided(dict(req, **patch), self.filter)["guidance"])
+
+    def test_product_topology_hint_requires_both_skew_factors(self):
+        req = request(module="CombUnipotent.LeviExtension.InducedModulusPoint",
+                      prompt="Matrix κ κ ℂ, BorelSpace (X × Z)")
+        got = guided(req, self.filter)
+        self.assertIn("product_borel", got["guidance"])
+        self.assertIn("radical_subspace_second_countable", got["prompt"])
+        for patch in (dict(role="statement"), dict(module="CombUnipotent.Other"),
+                      dict(prompt="Matrix κ κ ℂ and BorelSpace L"),
+                      dict(prompt="BorelSpace (X × Z)"), dict(prompt="Matrix with X × Z")):
+            self.assertNotIn("product_borel", guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_joint_measurability_on_induction_subgroups(self):
         for text in ("MeasurableMul₂ K", "OrbitModel Q", "orbit_slice_decomposition R"):
             req = request(module="CombUnipotent.LeviExtension.InducedExample", prompt=text)

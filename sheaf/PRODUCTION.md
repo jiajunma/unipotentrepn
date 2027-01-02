@@ -598,6 +598,55 @@ with the real embedding through the power step. Job 4947240 checked
 proof prompts. The translation proof gives the multiplication law
 explicitly before the proof of compatibility.
 
+## Column types and normalized sections
+
+For [#883](https://github.com/jiajunma/unipotentrepn/issues/883),
+[#884](https://github.com/jiajunma/unipotentrepn/issues/884),
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809),
+SHEAF verified 62 new theorems in the scopes run by 4947257,
+4947664, 4948653, 4948899 and 4949029. The 62 selected proofs
+account for 82 Kimi deliveries. The 38 ordinary statements account
+for 39 Kimi deliveries. Codex supplied 24 selected statements.
+Preview 4949073 and final export 4949096 agree on all 62 records.
+The export excludes the additional right dual and contraction
+work in the last scope.
+
+### Preserving the original proofs
+
+The four attempts at the continuous shift stopped on the product
+Borel instance. The first already used the two second countability
+lemmas. Job 4947324 confirmed the missing import and 4947496 checked
+the proof with that import. Job 4948814 confirmed the first proofs
+of chart measure, column membership, determinant and square root.
+The local elaboration hints addressed the topology projections,
+membership of the actual column and the Borel instance for the
+matrix space. Check 4948842 replayed all four without dispatch.
+Each recovery kept the original theorem, proof bytes and four
+attempts. Jobs 4947384 and 4948832 checked the original receipts.
+The first proof of the column identification had a misplaced
+argument. Check 4948828 isolated it and the second proof passed.
+
+### Direct applications
+
+Four failed attempts at vanishing used a dimension test without
+its finite dimensionality hypothesis. The proof at lower degrees
+uses the subsingleton intertwiner space directly. In the conjugation
+estimate the pointwise isometry comparison of 4948824 supplies
+the bound before passing to a limit. The remaining failed auxiliaries
+concerned the carrier of the first column and rewriting inside the
+integral. Job 4948959 tested the column proofs, 4948967 checked the
+eight deliveries and 4948986 checked the explicit column type.
+The previously unattempted applications now invoke the support
+theorem with that carrier and the pointwise Jacobian inside the
+Haar formula. The stopped roles kept their four deliveries each.
+
+Job 4949083 passed 51 tests of the prompt rules. They cover the
+product topology, the zero intertwiner space, the column carrier
+and reduction of integral expressions. The same tests cover explicit
+subgroup elements, the algebra basis in an induction and the
+orientation of the matrix power formula observed in the next scope.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

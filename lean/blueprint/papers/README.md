@@ -100,6 +100,9 @@ full integral subgroup.
 [The first homogeneous image](joseph/homogeneous-cell.md) uses
 the internal paths and strict growth with the two line and rank
 conditions.
+[The first column](joseph/first-column.md) attains the given degree.
+[The separation argument](joseph/degree-separation.md) excludes all
+other supported simple types through that degree at full integral group.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -170,6 +173,10 @@ under the stated bounds.
 [The word limits](lifts/frequency-words.md) kill the top symbol
 of each positive degree scalar relation under the shorter word
 bounds and approximate eigenvector estimates.
+[Trace words](lifts/frequency-traces.md) give the vanishing trace
+powers. [The conjugation bound](lifts/frequency-conjugates.md) forces
+a coordinate of size at least one in each translate, under the stated
+hypotheses on the scaled words and vectors.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -227,6 +234,10 @@ both factors continuously without a section on the diagonal group.
 [The two translations](parabolic/product-translations.md) use a
 continuous variable shift on the left and the fixed inverse
 coordinate action on the right.
+[The product modulus](parabolic/product-modulus.md) gives the forward
+real determinant. [The normalized action](parabolic/power-normalization.md)
+uses the same factor in the compact integral and its square root in
+the translated section.
 The actual frame, cover and induction comparison are open.
 The full weak cycle formula is open.
 
