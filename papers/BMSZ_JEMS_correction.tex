@@ -595,4 +595,92 @@ Otherwise the case in Proposition 10.11 depends only on $\co$ and the
 induction hypothesis applies to all inner terms. For $C,\Mp$ apply
 Proposition 10.12 at $(1,1)$. For a fixed orthogonal group $\mathrm{SO}(p,q)$
 take the coefficient of $\mathbf p^p\mathbf q^q$ in the polynomial identity.
+
+% Reference note, separate from the proposed journal corrections above.
+% SHEAF at da53606fe, sheaf/dag/nodes/ (arrows below indicate use).
+% CountingRegularDenominator -> CountingTensorKernel -> CountingTensorTop
+% -> CountingFamilyInclusion -> CountingTheorem53 -> CountingCorollary54.
+% CountingCorollary22 also uses CountingNeutralSimplification.
+% See lean/blueprint/src/chapters/written_cells.tex (C1)--(C5) and
+% lean/blueprint/papers/casian/{tensor,counts}.md, V1--V4 and N1--N7.
+% The localization argument below replaces the extension in (C4).
+\clearpage
+\parthead{Additional comments on the special unipotent count}{extra-count}
+\noindent
+The following argument extends the equality in Corollaries 2.2 and 5.4
+to every real reductive group $G$ in Harish-Chandra's class. Work with
+admissible finitely generated $(\mathfrak g,K)$-modules and the full
+compact group. Put $\nu=\check h_{\co}/2$, $\Lambda=\nu+Q_{\mathfrak g}$,
+$W_0=W(\Lambda)$ and $V=\Coh_\Lambda(\mathcal K(G))$. Then
+\[
+           \#\Irr_{I_\nu}(G)=\sum_{\sigma\in\lc}[\sigma:V].
+\]
+This count of simple pairs includes exceptional types. We use neither
+linearity of $G$ nor weak Vogan duality. For a fixed character of a
+finite central covering kernel take its summand on both sides, since
+adjoint tensors preserve it.
+
+\loc{The comparison in Conjecture 4.14}
+Fix a Harish-Chandra cell $C$ and its double cell $D$ (Lemma 4.12).
+At regular dominant points $\eta,\xi\in\Lambda$ take $X=b(\eta)$
+and $Y=b'(\xi)$ for $b,b'\in C$. Write $U=U(\mathfrak g)$,
+$I=\operatorname{Ann}X$, $R=U/I$. By Lemma 4.6 and Proposition 3.26,
+$R$ and $U/\operatorname{Ann}Y$ have the same Gelfand--Kirillov
+dimension $t$. For a finite-dimensional adjoint group module $F$ put
+$P_F=\operatorname{pr}_{\chi_\xi}(F\otimes-)$, using generalized
+central projection. In coherent coordinates $P_F$ acts by
+$\sum_{w\in W_0}\dim F_{\xi-w\eta}\,w$. Choose $\xi=\eta+2n\rho$
+with $n$ large. Regularity of $\rho$ and $\eta$ separates the orbits
+$W(\xi-w\eta)$, so virtual adjoint characters realizing their orbit
+sums give every $w$.
+
+For the dominant Verma module $M=M(\eta)$ set $B_F=P_F R$ and
+$TB=B\otimes_U M$. The central projector on $F\otimes M$ has matrix
+entries in $U/\operatorname{Ann}M$. Since $\operatorname{Ann}M=U\ker\chi_\eta
+\subseteq I$, it gives a split projection on $F\otimes R$. Hence
+$B_F\otimes_R X=P_F X$ and $T B_F=P_F(M/IM)$. By
+\href{https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Ber-GelfS-Compos.pdf}{Bernstein--Gelfand,
+Theorem 5.9}, $T$ is exact and takes distinct simple Harish-Chandra
+bimodules with exact right character $\chi_\eta$ to distinct simples.
+It preserves left annihilators since $T(JB)=J(TB)$ for every ideal $J$.
+
+\loc{The kernel after tensoring}
+For a simple factor $S$ of $B_F$ put $A=U/\operatorname{Ann}_l S$.
+The GK dimensions of $A$ and $R/\operatorname{Ann}_R S$ equal the growth
+degree of $S$. Indeed $U_n E=E U_n$ for finite adjoint generators $E$,
+and evaluation on opposite generators embeds each quotient in a finite
+sum of copies of $S$. Both $A$ and $R$ are Noetherian prime rings.
+Factoring out a nonzero ideal strictly lowers the degree, since it
+contains a regular element. Thus $S\otimes_R X$ can contain $Y$ only
+if $\operatorname{Ann}_l S=\operatorname{Ann}Y$ and $\operatorname{Ann}_R S=0$.
+
+For such an $S\subseteq B$ in a composition series, use the
+\href{https://math.uchicago.edu/~swan/expo/Goldie.pdf}{Goldie quotient rings}
+of $A,R$. Regular torsion on either side is a subbimodule and cannot
+be all of $S$ by finite generation on the opposite side and a common
+denominator. Thus $S$ embeds in $L=Q(A)\otimes_A S$. Right multiplication
+by any regular element of $R$ stays injective by flatness, hence is
+bijective by finite length over $Q(A)$. Thus $L$ is a right $Q(R)$-module.
+The inclusion $S\to L$ extends right linearly to $B$ by splitting
+$S\otimes_R Q(R)\subseteq B\otimes_R Q(R)$. Clearing one left denominator
+on right generators of $B$ gives $B\to S$ restricting to multiplication
+by a regular $a\in A$. Thus $a$ kills $\ker(S\otimes_R X\to B\otimes_R X)$.
+Since $Y$ is faithful over $A$, it cannot occur in this kernel.
+Right exactness and the properties of $T$ give, summing over simple
+bimodules up to isomorphism,
+\[
+ [Y:P_F X]=\sum_{\operatorname{Ann}_l S=\operatorname{Ann}Y}
+       [TS:P_F(M/IM)]\,[Y:S\otimes_R X].
+\]
+
+\loc{Conclusion}
+Every factor of $M/IM$ has annihilator containing $I$, hence belongs
+to the two-sided span of $D$ by Lemma 3.19. Take a linear combination
+of the $P_F$ realizing the central idempotent of any type outside the
+family of $D$. It sends $[M/IM]$ into the strict lower span by
+Proposition 3.22(c). Every $TS$ in the sum lies in $D$ by Lemmas 3.12
+and 4.6. Its coefficient therefore vanishes. The idempotent acts by
+zero on the cell quotient, proving Conjecture 4.14. Theorem 5.3 gives
+equality, and the calculation above for $\nu=\check h_{\co}/2$ gives
+$d_\sigma=1$ on $\lc$.
 \end{document}
