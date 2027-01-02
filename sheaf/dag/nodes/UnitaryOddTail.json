@@ -1,0 +1,98 @@
+{
+  "id": "UnitaryOddTail",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-upper.md §I75",
+  "statement": "For the paired bad list with odd outside bits and ordinary internal action there is at most one class with both tests. It requires equal outside dimensions t,t for the half total t.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "UnitaryPrefixDiagram",
+    "UnitaryChainBits",
+    "ArrowPositionSupport",
+    "ArrowStabilizerFibre",
+    "ArrowOrbitChart",
+    "ArrowFlagCharts",
+    "ArrowFibreRankTests"
+  ],
+  "bmsz": {
+    "issue": 567,
+    "scope": "Split chains with positions and exchanged open tests, strong action, determinant bits at the specified vertices and ordinary simplicity. At I76 start with any simple pair at the prescribed greatest ideal on either unitary row of Table 2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-upper.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/bad-unitary.md",
+      "lean/blueprint/papers/ac/unitary-pairs.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean",
+      "lean/CombUnipotent/CountingProof/ACount.lean",
+      "lean/blueprint/src/chapters/written_unitarycount.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Ordered elimination in UD1–4 and UE1–4 using the group enlargement on the given module in place of separate extensions for each rectangular rank in lean/blueprint/papers/lifts/unitary-upper.md §I75.",
+  "proof": [
+    {
+      "text": "Suppose the remaining nonempty list consists of\npaired heights\n$b_1,b_1,b_2,b_2,\\ldots,b_l,b_l$ with $b_i$ weakly\ndecreasing, all of one parity. Set $t=\\sum b_i$.\nThe two outside bits are odd and all internal bits\nzero. Write the outside spaces as $P,Q$ of total\ndimension $2t$. Exchange only the component at $Q$\nof the first arrow. The new positions are\n$$\n       V\\xrightarrow A P,\\qquad Q\\xrightarrow D V,\n       \\qquad \\cdots\\longrightarrow V_2\\longrightarrow V,\n                   \\quad \\dim V=2t-b_1 .\n$$\nI57 keeps the bits. These positions have finitely\nmany orbits. For fixed rank, $D$ up to changes at\n$Q$ is a subspace of $V$. Equivalently it gives an\nonto map to a space of complementary dimension,\nup to basis change there. Together with $A$ this\nis the split orientation in I62. On fixed rank\nminors, take the quotient map by frames. A transport\ncarrying the subspaces to each other lifts to the\ndomain of $D$ by completing kernel and image bases.\nThis gives local closedness and the transporters of\nI61 on each rank stratum. The remaining tail maps\nare injective on the dense orbit by I58 and I67,\nsince their minors have not changed.",
+      "uses": [
+        "UnitaryPrefixDiagram",
+        "UnitaryChainBits",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "ArrowFlagCharts",
+        "ArrowFibreRankTests"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At this orbit $A$ is onto and $D$ injective. Otherwise\nscaling a line in a cokernel complement or a kernel\ngives one isolated odd bit, contrary to I60. The tail\nis a descending flag starting at $V$ and ending at\nzero. In fact\n$$\n                        V=\\ker A\\oplus\\operatorname{im}D .\n$$\nIf the intersection contains $w\\ne0$, take the\ndeepest flag space containing it. Project onto its\nline killing the next space. The projection $e$\npreserves the flag and has $Ae=0$. The torus\n$1+(z-1)e$ preserves the image of $D$ and induces\na single line scaling at $Q$, with identity at $P$.\nAll flag restrictions have zero bits, contradicting\nI60. If the sum is proper, take the last flag space\nnot contained in that sum and choose $w$ there outside\nit. Project onto its line killing the sum and therefore\nthe next flag space. This time the torus fixes the\nimage of $D$ pointwise and induces a single line scaling\non $V/\\ker A=P$, again impossible. A missing outside\nspace creates no exception since a contradiction\nuses only the side where such a line exists.",
+      "uses": [
+        "UnitaryPrefixDiagram",
+        "UnitaryChainBits",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "ArrowFlagCharts",
+        "ArrowFibreRankTests"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus $AD$ is an isomorphism and $\\dim P=\\dim Q=t$.\nThe pairs with these properties form one open orbit\nin the two first positions. Use $\\operatorname{im}D$\nfollowed by $\\ker A$ to get a frame by nonzero minors.\nThe matrix stabilizer is\n$$\n                 (h,h,h\\oplus k)\\ \\text{on }(P,Q,V),\n             \\qquad k\\in\\mathrm{GL}_{t-b_1}.\n$$\nApply I60 on this orbit, keeping the remaining arrows\nas coefficients. There is no normal determinant.\nThe two roots over $h$ have identical square.\nSimultaneous sign change acts trivially. Their equal-root\nlift therefore descends to an ordinary action, and the\nwhole preimage acts by that action times $z_P/z_Q$.\nThere is no free sign choice. The resulting strong\nfibre is ordinary simple by I67. The remaining arrows\nkeep both tests. They form an all-zero-bit chain in\nsignature $(t,t-b_1)$ for the list\n$b_1,b_2,b_2,\\ldots,b_l,b_l$. Its $b_1$ rows all\nhave odd length, since each positive length can end\nonly at an odd index. Their signature difference is\n$b_1$. Hence every generator is positive and I74 gives\nat most one possibility. Restoring the specified roots,\napplying I60 and undoing the exchange prove uniqueness\nof the original odd-bit tail **if it exists**.",
+      "uses": [
+        "UnitaryPrefixDiagram",
+        "UnitaryChainBits",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "ArrowFlagCharts",
+        "ArrowFibreRankTests"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

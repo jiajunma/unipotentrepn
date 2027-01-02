@@ -1,0 +1,97 @@
+{
+  "id": "UnitaryChainReduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-lift.md §I55",
+  "statement": "The internal left-ideal reduction Q is nonzero. Taking L-invariants gives an algebra D with a right action on Q and successive surjections U→D→U/Iλ for any of the indicated orders.",
+  "stmt_deps": [
+    "UnitaryChainData"
+  ],
+  "proof_deps": [
+    "ACCFM1",
+    "ACA1",
+    "UnitaryRectangleAction",
+    "UnitaryRectangleCenter",
+    "UnitaryHighestLine",
+    "ACAH2i",
+    "ACZ1",
+    "ACZ4c"
+  ],
+  "bmsz": {
+    "issue": 419,
+    "scope": "The type A matrix pairs with split endpoint U(p,q), including the specified determinant sheet, or GL(N,R) with full orthogonal compact action. Use a chain of tail dimensions and the symmetrized Weyl differential at every vertex. Retain ordinary and equivariant simplicity separately.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/ac/quiver.md",
+      "lean/blueprint/papers/ac/ordered-chain.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/parabolic/mixed.md",
+      "lean/blueprint/papers/lifts/packet-growth.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Reduction of an ordered chain by direct operator identities, combining AQ, UR and RO2 in lean/blueprint/papers/lifts/arrow-lift.md §I55.",
+  "proof": [
+    {
+      "text": "Assume $N>0$. Form\n$$\n Q=\\mathcal W/\\mathcal W\\mu(\\mathfrak l),\\qquad D=Q^L .\n$$\nUse the **left** ideal. Invariants lift by unitary averaging\non finite word spaces, since a rational subspace fixed by\nthe compact group is fixed by the complex group by\ndifferentiation and connectedness. An invariant lift\ncommutes with every internal $\\mu$ and hence preserves\nthe ideal on right multiplication. Changing that right\nmultiplier by an element of the ideal changes all products\nby elements of the ideal. Thus $Q$ has a right $D$-action,\n$D$ is an algebra, and the outside $\\mu$ gives an algebra\nmap from $U=U(\\mathfrak{gl}(V_0))$ to it.\n\nFor $0<i<s$ take $p_i$ a maximal minor on the first $n_i$\nrows of $X_1\\cdots X_i$, nonzero on standard inclusions.\nAs a function under pullback it has internal character\n$\\det h_i$. In the rational function field adjoin\n$$\n              w^2=\\prod_{0<i<s}p_i^{\\,n_{i+1}-n_{i-1}} .\n$$\nUse the free rank-two algebra even when the right side\nis a square. The unit $w$ determines commuting extensions\nof all coordinate derivatives by the product rule, since\nany derivation killing the field also kills $w$.\nAt $V_i$ the trace on $E$ of an infinitesimal change\n$A_i$ is $(n_{i+1}-n_{i-1})\\operatorname{tr}A_i$.\nTherefore $\\mu(\\mathfrak l)$ kills $w$. In particular\n$[1]\\ne0$ in $Q$.",
+      "uses": [
+        "ACCFM1",
+        "ACA1",
+        "UnitaryRectangleAction",
+        "UnitaryRectangleCenter",
+        "UnitaryHighestLine",
+        "ACAH2i",
+        "ACZ1",
+        "ACZ4c"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the center use the Weyl identity before balancing\nin AH5. On the arrow with sizes\n$n_{i-1},n_i$ substitute $z\\mapsto\\partial,\\ d\\mapsto-x$.\nIndeed $\\sum_a z_{ja}d_{ka}+n_i\\delta_{jk}/2$ becomes\n$-\\sum_a x_{ka}\\partial_{ja}-n_i\\delta_{jk}/2$.\nThe right action becomes the domain action with positive\nhalf shift. A central word of shifted polynomial $f$\non the left equals the right operator with polynomial\n$u\\mapsto f(-u,\\rho_{c_i})$. At an internal vertex\nwrite $R_i$ for the incoming action and $L_{i+1}$ for\nthe outgoing one. They commute and their sum kills\n$[1]$ on Lie letters. Hence\n$$\n                  R_i(a)[1]=L_{i+1}(S a)[1]\n$$\nfor every enveloping word $a$, by moving its last letter\nfirst, where $S$ is the antipode. The latter negates\nthe shifted variables up to reversal. Indeed after\nreversing a negative, diagonal, positive PBW word and\nnegating its letters, conjugate by the reversing\npermutation matrix. This restores the PBW order by\ngroups. The diagonal substitution is negative reversal,\nwhich fixes $\\rho$. Apply I38.\nThus the two minus\nsigns cancel. The last zero arrow contributes the\ntrivial representation with parameter $\\rho_{c_s}$.\nThe outside central scalar in $D$ is exactly $f(\\lambda)$.\nFor a single block this is the entire calculation.",
+      "uses": [
+        "ACCFM1",
+        "ACA1",
+        "UnitaryRectangleAction",
+        "UnitaryRectangleCenter",
+        "UnitaryHighestLine",
+        "ACAH2i",
+        "ACZ1",
+        "ACZ4c"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For surjectivity give variables and derivatives degree\none. Averaging identifies $\\operatorname{gr}D$ with\n$(\\operatorname{gr}Q)^L$. The latter is a quotient of\nthe polynomial invariants subject at least to the\nleading internal relations\n$$\n                  Y_iX_i=X_{i+1}Y_{i+1}.\n$$\nIt suffices to use these relations before taking\ninvariants. Lift an invariant symbol to tensors by\naveraging. By the balanced tensor calculation\nits internal indices contract in pairs at each vertex.\nThus it is a sum of products of entries of paths with\nexternal endpoints and traces of closed internal paths.\nCut at intermediate external visits. Replacing each\n$Y_iX_i$ by the next product increases total depth for\nfixed length, so an internal closed path vanishes\nby rotation at a minimum. Every external path becomes\na single trip to depth $j$ and back, the matrix\n$(X_1Y_1)^j$ by applying the same rule to successive\nlength-two trips. A path passing the last vertex gives\nzero. The entries of $-X_1Y_1$ are the outside symbols.\nProducts lift by invariant right multiplication.\nSubtract such polynomials of the given leading degree\nand descend in degree. This proves the first surjection\nin\n$$\n                 U\\twoheadrightarrow D\\twoheadrightarrow U/I_\\lambda .\n$$\nFor the second, the first kernel is proper over the\ncentral character, hence contained in the greatest\nideal by Z1. Equality of these kernels\nis unnecessary.",
+      "uses": [
+        "ACCFM1",
+        "ACA1",
+        "UnitaryRectangleAction",
+        "UnitaryRectangleCenter",
+        "UnitaryHighestLine",
+        "ACAH2i",
+        "ACZ1",
+        "ACZ4c"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

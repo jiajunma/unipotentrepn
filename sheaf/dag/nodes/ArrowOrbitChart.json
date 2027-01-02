@@ -1,0 +1,62 @@
+{
+  "id": "ArrowOrbitChart",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-charts.md §I61",
+  "statement": "On a locally closed matrix orbit, rational transporters with square roots of units give the tangent surjectivity and local equations used in I59–60.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ACG5a",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 417,
+    "scope": "Algebraic equivariance of Weyl modules with a commuting coefficient algebra on finite-dimensional matrix spaces. Use pullback on functions. At a dense orbit assume the displayed differential, local transporters and smooth equations, and check them in the indicated flag applications.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local module and stabilizer proof adapted from DL1–3, X1–2 and RO1 in lean/blueprint/papers/lifts/arrow-charts.md §I61.",
+  "proof": [
+    {
+      "text": "For the matrix groups here suppose $Hx$ is locally closed\nand transporters from $x$ are given on its reduced local\ncharts by rational operations and successive square roots\nof units, with the group smooth and with ordinary matrix\ncoordinates near the identity. Then the local orbit charts\nof I59–60 exist. In particular one need not extend the\norbit parametrization to an isomorphism of entire affine\nspaces.\n\nChoose roots at $x$ and a branch in the completed local\nring of the reduced orbit. Each such unit has a unique\nroot with its chosen constant by successive approximation.\nNormalize the transporter at $x$ to be the identity on\nthe right by a constant stabilizer element. Differentiating\nthis section proves surjectivity of the orbit derivative\nonto the Zariski tangent space, whose dimension we now\ncall $r$. Choose $r$ ambient functions $u$ with independent\ndifferentials there, subtracting their constant terms.\nIn the completion at $x$ these parameters generate the\norbit ring by the cotangent test of G5.\nConversely map $r$ formal variables into the group in\ncomplementary directions to the kernel of the derivative,\nand then apply to $x$. The composite on parameters has\ninvertible linear part. Thus the completed orbit ring\nis a power series ring on $u$. The same argument applies\nto the matrix groups after a finite determinant cover.\nFor general linear matrices use $1+A$ and for orthogonal\nor symplectic matrices the Cayley chart\n$(1+A)(1-A)^{-1}$ on skew adjoints, whose linear term\nis $2A$.",
+      "uses": [
+        "ACG5a",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take functions $t$ in the reduced ideal with differentials\na basis of the annihilator of the tangent space, by\nthe definition of that space. Together $u,t$ have\ninvertible Jacobian. In completed coordinates the orbit\nhas precisely the ideal $(t)$ by the parameter calculation.\nFaithful completion for finite modules descends this\nideal equality to the local ring. Shrinking by one\nmore nonvanishing function gives it on a principal open,\nsince the ideals are finitely generated. This proves the\ncoordinate and tangent requirements, also for a component\nof a disconnected orbit. At each use it remains to give\nthe transporter operations and local closedness.",
+      "uses": [
+        "ACG5a",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

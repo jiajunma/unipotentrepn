@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryUnusedInterval",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-opens.md §I63",
+  "statement": "Any unused interval forces a strictly larger sum of squared flag drops than the prescribed sum of squares of the heights, even for equal endpoints.",
+  "stmt_deps": [
+    "UnitaryChainData"
+  ],
+  "proof_deps": [
+    "UnitaryChainRecovery",
+    "UnitaryChainBits",
+    "ArrowPositionSupport",
+    "ArrowStabilizerFibre",
+    "ArrowFlagCharts"
+  ],
+  "bmsz": {
+    "issue": 564,
+    "scope": "The two ordered type A lifts of I54–57. Tests are on the position support in the indicated polarization, using the full compact group, a simple Lie summand for growth and the unrestricted outside group only to choose a chart.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/ac/ordered-chain.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/packet-growth.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "An ordinary summand in a normal layer as in UR3–6 and RO2 in lean/blueprint/papers/lifts/arrow-opens.md §I63.",
+  "proof": [
+    {
+      "text": "Take the equivariant simple $W$ of I56–57.\nWork first with the positions. Its support has one\ndense orbit under the full acting group by I58 and I62.\nWrite $x$ for a point there and $\\eta_i=\\dim F_{i-1}-\\dim F_i$\nfor the drops of its flag. Scale a single unused interval\n$[i,j]$ at all its nonzero slots by the same scalar.\nThis stabilizes $x$. By the deck test I60 applied with\nthe strong action one has\n$$\n       0=\\sum_{a=i}^j b_a=c_i+c_{j+1}\\pmod 2 .\n$$\nWe may use either compact group because this torus\nacts trivially on the outside. Thus $c_i\\ge c_{j+1}$\nby the within-parity order. The dimension in unused\nslots at depth $k$ is exactly the number of intervals\ncontaining $k$. Subtract consecutive used dimensions\nto get\n$$\n \\eta-c=\\sum_{[i,j]}(\\mathbf e_i-\\mathbf e_{j+1}),\\qquad\n \\sum_i\\eta_i^2-\\sum_i c_i^2=\n          2\\sum_{[i,j]}(c_i-c_{j+1})+\\|\\eta-c\\|^2.\n$$\nEvery copy contributes. If any interval occurs, the\nfirst start has no cancelling end, so the difference\nof the sums of squares is **strictly positive**, even\nfor repeated entries.",
+      "uses": [
+        "UnitaryChainRecovery",
+        "UnitaryChainBits",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

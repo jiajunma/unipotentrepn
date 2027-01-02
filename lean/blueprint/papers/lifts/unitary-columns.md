@@ -319,10 +319,17 @@ just the following conclusions.
   at most the number of signed good diagrams at
   $(p-m,q-m)$.
 
-The first follows from [I52–53](signature-obstruction.md) on
-one nonzero top. For the second use [A4](../counting/type-a.md)
-and the following identification of its painting count. These
-are the conclusions needed at [(UC10)](../../src/chapters/written_unitarycount.tex).
+The first follows from [I52–53](signature-obstruction.md)
+on one nonzero top. [I54–66](arrow-opens.md) supply two
+separate open tests. [I67–70](arrow-rank.md) give the
+rectangular rank test and the two domain actions.
+By [I71–76](unitary-upper.md) these yield the second
+conclusion by injecting the competing classes into the
+same signed set. This is the bound of
+[(UC10)](../../src/chapters/written_unitarycount.tex).
+
+For comparison with the finite painting count, use
+the following identification.
 In a row of odd length, after the even dotted prefix there
 is one $s$ for a minus generator or $r$ for a plus generator.
 In an even row use all dots for minus or terminal $sr$ for

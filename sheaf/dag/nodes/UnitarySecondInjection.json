@@ -1,0 +1,86 @@
+{
+  "id": "UnitarySecondInjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-upper.md §I72",
+  "statement": "For two successive deletions, restriction at the second injection and at the composite leaves a simple on two quotient blocks, with stacked injection and full reverse rank. Their individual maximal position ranks are the second drops.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "UnitarySplitDeletion",
+    "ArrowStabilizerFibre",
+    "ArrowFibreRankTests",
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 565,
+    "scope": "Split chains with positions and exchanged open tests, strong action, determinant bits at the specified vertices and ordinary simplicity. At I76 start with any simple pair at the prescribed greatest ideal on either unitary row of Table 2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-upper.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/bad-unitary.md",
+      "lean/blueprint/papers/ac/unitary-pairs.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean",
+      "lean/CombUnipotent/CountingProof/ACount.lean",
+      "lean/blueprint/src/chapters/written_unitarycount.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Ordered elimination in UD1–4 and UE1–4 using the group enlargement on the given module in place of separate extensions for each rectangular rank in lean/blueprint/papers/lifts/unitary-upper.md §I72.",
+  "proof": [
+    {
+      "text": "Suppose the first two deletions of I71 are allowed,\nso the outside bits and the bit at $V_1$ vanish.\nDenote the outside dimensions after them by\n$a_\\epsilon,a'_\\epsilon$ successively. Thus the\nfirst image and the image of the composite have\nthese split dimensions on a common dense position\nopen. Indeed I67 applied over the first orbit gives\nthe position support of the tail in its frame, and\nI71 applies to its first arrow.\n\nFor the adjacent estimate reverse the order of\nrestriction. Freeze an injection $X_2:V_2\\to V$.\nThis is one open orbit under changes of basis at\n$V$, by column completion. Identify its image with\n$D=V_2$ and write $V=D\\oplus R$, $r=\\dim R=c_2$,\n$$\n                 X_1=(J,C):D\\oplus R\\to P_+\\oplus P_- .\n$$\nThe normal space is zero. The stabilizer at $V$ consists\nof $\\left(\\begin{smallmatrix}h&H\\\\0&k\\end{smallmatrix}\\right)$\nwith $h$ acting also at $V_2$, $H:R\\to D$ and\n$k\\in\\mathrm{GL}(R)$. A possible bit on $V_2$ is\nretained. Keep the first and all later arrows as\ncoefficient variables. By I60 and I67 the resulting\nfibre is ordinary simple. The first reverse map still\nattains rank $n_1$. In particular its projection to\n$R$ attains rank $r$. This is the derivative matrix\ndual to $C$, whose entries commute with $J$.",
+      "uses": [
+        "UnitarySplitDeletion",
+        "ArrowStabilizerFibre",
+        "ArrowFibreRankTests",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Restrict next at $J$. Its dense orbit is the split\ninjection with dimensions $a'_\\epsilon$ by the joint\nposition assertion above. Use changes of frame with\n$H=0$ to transport $J$, keeping $C$ and later arrows\nas coefficients. Divide by the normal determinant\nas in I71. The resulting ordinary simple $T_J$ still\nhas full derivative rank $r$ for $C$ by I67.\nWrite the image of $J$ as $D_+\\oplus D_-$ and\n$P_\\epsilon=D_\\epsilon\\oplus\\bar P_\\epsilon$. Project\n$C$ to $Z_\\epsilon:R\\to\\bar P_\\epsilon$.\nBy the position rule of I67 these maps have maximal\nranks $k_\\epsilon=a_\\epsilon-a'_\\epsilon$ and the\nstack is injective on the dense open, since $X_1$\nwas injective with the indicated split image modulo\nthe image of $J$. In particular $k_++k_-=r$.",
+      "uses": [
+        "UnitarySplitDeletion",
+        "ArrowStabilizerFibre",
+        "ArrowFibreRankTests",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The group of additive $H$ fixes the $J$ variables\nand acts on $C$ by $C-JH$. It preserves the normal\nkernel in the $J$ chart since it fixes those positions\npointwise. Its vector field differentiates only $C$,\nso on the fibre there is no scalar correction and\n$J$ takes its fixed value. These are all translations\nin $S_\\epsilon:R\\to D_\\epsilon$, the remaining\ncoordinates of $C$. The additive actions are algebraic,\nso each of these partial derivatives is locally nilpotent\nby differentiating polynomial orbits. Hence\n$$\n        T_J=\\mathbf C[S]\\otimes T_0,\\qquad\n        T_0=\\bigcap_\\alpha\\ker\\partial_{S_\\alpha}.\n$$\nFor a single coordinate subtract $S^b\\partial_S^b v/b!$\nat the largest surviving order $b$. Descend and use\nthe highest derivative for uniqueness. Repeat in\ncommuting coordinates. This also proves that $T_0$\nis ordinary simple in the remaining variables, since\nany proper nonzero submodule extends by polynomials.\nThe group\n$\\mathrm{GL}(\\bar P_+)\\times\\mathrm{GL}(\\bar P_-)\n\\times\\mathrm{GL}(R)$ acts strongly and without any\ndeck bit on $T_0$, trivially on the later variables.\nIndeed these changes act by blocks with zero translation\nand the fields on the $S$ factor kill its constants.\n\nThe ranks on the $Z$ position support are unchanged.\nThe full derivative of $Z$ also attains rank $r$.\nOtherwise every full minor of the derivative of $C$\nacts locally nilpotently, since a term using an $S$\ncolumn lowers $S$ degree and the minors using only\n$Z$ columns would already act locally nilpotently on\n$T_0$. This contradicts the retained test. If $V_2=0$\nthe two frozen injections have no columns. The same\nargument uses $D=0$, $T_J=T_0$ and $a'_\\epsilon=0$.",
+      "uses": [
+        "UnitarySplitDeletion",
+        "ArrowStabilizerFibre",
+        "ArrowFibreRankTests",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

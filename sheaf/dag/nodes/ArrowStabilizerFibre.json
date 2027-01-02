@@ -1,0 +1,78 @@
+{
+  "id": "ArrowStabilizerFibre",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-charts.md §I60",
+  "statement": "Under the indicated transport hypotheses the normal kernel fibre, with its coefficients and full stabilizer, determines the equivariant simple. The differential includes the positive normal trace. A stabilizing torus in the strong scalar-coefficient case gives the displayed parity obstruction.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowPositionSupport",
+    "ArrowNormalKernel",
+    "ACFA1",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "issue": 458,
+    "scope": "Algebraic equivariance of Weyl modules with a commuting coefficient algebra on finite-dimensional matrix spaces. Use pullback on functions. At a dense orbit assume the displayed differential, local transporters and smooth equations, and check them in the indicated flag applications.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local module and stabilizer proof adapted from DL1–3, X1–2 and RO1 in lean/blueprint/papers/lifts/arrow-charts.md §I60.",
+  "proof": [
+    {
+      "text": "Keep I58–59, now with an algebraic group $H$ acting\non the positions and on $B$, with inner differential\n$[\\phi(Y),-]$ on $B$ for an equivariant Lie map $\\phi$.\nAssume the differential on $V$ is $v_Y+\\nu(Y)+\\phi(Y)$\nwith pullback field $v_Y$ and invariant scalar character\n$\\nu$. Assume that on an invariant open the support\nis a single closed orbit $Hx$, with charts as in I59,\nsurjective orbit derivative and local transporters,\nallowing successive square roots of units.\nWrite $T=J/\\mathfrak m_xJ$. The algebraic stabilizer\nacts compatibly with $B$ and\n$$\n d_T(Y)=\\phi(Y)+\\nu(Y)+\\operatorname{tr}\n                    (Y\\mid\\mathcal N_x),\\qquad Y\\in\\mathfrak h_x .\n$$\nThis follows from I59. A central kernel is still\npresent in the stabilizer action.\n\nHere are details for an arbitrary, possibly infinite\nfibre. On $H\\times Hx$ the action isomorphism identifies\nthe two pullbacks of the normal kernel by projection\nand action. Indeed projection is flat, so a finite\nintersection of kernels commutes with pullback. The\naction map differs from projection by the isomorphism\n$(h,y)\\mapsto(h,hy)$. Pull back the resulting **isomorphism**\nvia $(h(y),x)$ for a local transporter $h(y)x=y$.\nThen $J$ is the functions tensored with $T$ there,\nwith $b\\in B$ acting by $h(y)^{-1}b$ on the coefficient.\nThis uses no assertion that taking a kernel commutes\nwith specialization to a point.",
+      "uses": [
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ACFA1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Any $H_x$-stable $B$-submodule of $T$ transports to a\nsubmodule of $J$ stable under the infinitesimal group\naction, the coefficients and the normal trace correction.\nSubtract the latter terms and solve for the tangent\nderivatives using an invertible tangent minor. This\ngives a submodule as in I59. The construction descends\nand glues, since any two transporters differ on the\nright by a stabilizer element. For each root $r^2=f$\nof a unit the extension is free on $1,r$, and derivatives\nextend by $dr=df/(2r)$. The two pullbacks split into\nthe two signs of the root. Stability under the sign\nchange extracts both coefficients by sum and difference\nand division by the unit $2r$. Descend one step at a\ntime, testing overlaps after any further faithful root\nextensions. The same proof with graphs gives the\ncorresponding maps. Therefore for an equivariant simple\nthe nonzero $T$ is simple with $B$ and its stabilizer,\nand its isomorphism class determines the original\nmodule by I58. The fibre has locally algebraic action,\nobtained from the algebraic action isomorphism at the\npoint. Its coaction on each element is a finite sum\nof functions times vectors, and the group law shows\nthe coefficient vectors span a stable space. Such a\nspan of a nonzero element generates $T$ over $B$.",
+      "uses": [
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ACFA1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular with $B=\\mathbf C$ and $\\nu=\\phi=0$\nthe fibre is finite-dimensional. Divide by the\nnormal determinant to get an irreducible algebraic\nrepresentation of the stabilizer with zero differential.\nIt factors through the component group, by the exponential\ntest on its identity component. For a torus of stabilizer\nmatrices acting with determinant weights $r_i$ at vertices\nwith determinant roots, pull back along $t\\mapsto t^2$\nusing roots $t^{r_i}$. The remaining representation is\ntrivial on this torus. The normal determinant descends\nto matrices and at $t=-1$ also acts trivially. If the\ndeck bits are $b_i$, this proves\n$$\n                        \\sum_i r_i b_i=0\\pmod2.\n$$\nThe conclusion uses just the torus and the nonzero\nfibre, so it also applies to a single orbit restriction\nin the presence of a disconnected ambient group.",
+      "uses": [
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ACFA1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

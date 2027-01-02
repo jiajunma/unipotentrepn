@@ -1,0 +1,88 @@
+{
+  "id": "UnitaryCompetitorBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-upper.md §I76",
+  "statement": "For both unitary rows, every simple pair at the given ideal and sector injects on isomorphism classes into the signed diagrams of the good columns with the two residual indices. The unpaired and failed-signature cases have no simple.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "UnitaryChainData"
+  ],
+  "proof_deps": [
+    "UnitaryBadHeights",
+    "UnitaryChainReduction",
+    "UnitaryChainRecovery",
+    "UnitaryChainBits",
+    "UnitaryTwoOpenTests",
+    "UnitarySplitDeletion",
+    "UnitaryPrefixDiagram",
+    "UnitaryOddTail"
+  ],
+  "bmsz": {
+    "issue": 321,
+    "scope": "Split chains with positions and exchanged open tests, strong action, determinant bits at the specified vertices and ordinary simplicity. At I76 start with any simple pair at the prescribed greatest ideal on either unitary row of Table 2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-upper.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/bad-unitary.md",
+      "lean/blueprint/papers/ac/unitary-pairs.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean",
+      "lean/CombUnipotent/CountingProof/ACount.lean",
+      "lean/blueprint/src/chapters/written_unitarycount.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Ordered elimination in UD1–4 and UE1–4 using the group enlargement on the given module in place of separate extensions for each rectangular rank in lean/blueprint/papers/lifts/unitary-upper.md §I76.",
+  "proof": [
+    {
+      "text": "Use the actual pair and cover of (2.2). If there is\na simple, I52–53 force the\nsplit into good heights $g$ and pairs of bad heights\n$b,b$, with $p,q\\ge t=\\sum b_i$. Reorder with good\nheights first, then consecutive pairs of the bad\nheights, weakly decreasing in each group. By I55–57\neach simple pair determines a strong simple Weyl\nmodule in this order from which it is recovered.\nBoth rank tests hold by I66.\n\nThe first outside bit is $N-c_1+\\delta$ and subsequent\nones are the adjacent sums $c_i+c_{i+1}$ by I57 and\nI71. Thus each good step has bit zero. If $g$ is empty\nand there is a bad tail, its first bit is already odd.\nOtherwise the transition gives the odd bit for the\nnonempty bad tail. Inside it all bits are zero.\nConsequently I74 and I75 attach to each starting pair\na generator-signed diagram for $g$ at signature\n$(p-t,q-t)$, and two classes with the same diagram\nagree. For the empty tail the residual module in I74\nis the scalar one. With no good heights and a nonempty\ntail the diagram is empty, forcing $p=q=t$ by I75.\nAt $N=0$ the only possible simple is the prescribed\nsector on the line.",
+      "uses": [
+        "UnitaryBadHeights",
+        "UnitaryChainReduction",
+        "UnitaryChainRecovery",
+        "UnitaryChainBits",
+        "UnitaryTwoOpenTests",
+        "UnitarySplitDeletion",
+        "UnitaryPrefixDiagram",
+        "UnitaryOddTail"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This proves precisely the required inequality\n$$\n \\#\\{\\text{simple pair classes at the given ideal and sector}\\}\n   \\ \\le\\ \\#\\mathscr D(g;p-t,q-t).\n$$\nThe right hand side is the index set of the positive\nmodels in I35–37. It agrees with\nunitaryList\non the **sorted** input. In the split case the list\nenumerates the two generator counts at every length\nonce, filtering by $(u+t,v+t)=(p,q)$. This catches\na failed size bound before taking any natural\ndifferences. On a paired list the filter is precisely\nthe displayed residual signature. With no split both\nthe list and the competitor set are empty. The finite\nlist theorem counts these indices. The injection\nabove supplies the comparison with actual pairs.\nNo classification theorem for the ambient category\nor independence of global distribution characters\nenters this bound.",
+      "uses": [
+        "UnitaryBadHeights",
+        "UnitaryChainReduction",
+        "UnitaryChainRecovery",
+        "UnitaryChainBits",
+        "UnitaryTwoOpenTests",
+        "UnitarySplitDeletion",
+        "UnitaryPrefixDiagram",
+        "UnitaryOddTail"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

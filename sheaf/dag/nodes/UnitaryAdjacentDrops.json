@@ -1,0 +1,76 @@
+{
+  "id": "UnitaryAdjacentDrops",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-upper.md §I73",
+  "statement": "Each second drop is at most the first drop of opposite sign, by two independent domain actions on the existing simple.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "UnitarySecondInjection",
+    "ArrowIndependentActions",
+    "ArrowRectangularRanks",
+    "ArrowOrbitChart"
+  ],
+  "bmsz": {
+    "issue": 565,
+    "scope": "Split chains with positions and exchanged open tests, strong action, determinant bits at the specified vertices and ordinary simplicity. At I76 start with any simple pair at the prescribed greatest ideal on either unitary row of Table 2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-upper.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/bad-unitary.md",
+      "lean/blueprint/papers/ac/unitary-pairs.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean",
+      "lean/CombUnipotent/CountingProof/ACount.lean",
+      "lean/blueprint/src/chapters/written_unitarycount.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Ordered elimination in UD1–4 and UE1–4 using the group enlargement on the given module in place of separate extensions for each rectangular rank in lean/blueprint/papers/lifts/unitary-upper.md §I73.",
+  "proof": [
+    {
+      "text": "In the positions $Z$ of I72 the dense orbit of the\nthree groups is open in the product of the two rank\nstrata of ranks $k_+,k_-$. Indeed on this open the\nkernels are complementary in $R$, since the stack\nis injective and the ranks sum to $r$. Choosing\nbases of these two summands and extending the image\nbases gives a transporter on rank minors. Its\nstabilizer is the invertible part of the linear\nspace of simultaneous intertwiners. It is therefore\nconnected, by the line from one invertible tuple\nto another with finitely many singular parameters\nomitted. All chart conditions follow from I61.\nIn taking just these positions, the support is\nthe orbit closure. Higher ranks are excluded,\nand the nonempty injection open is a single orbit.\nThe product of the individual rank strata is\nirreducible by transitivity under independent\ngeneral linear changes and hence has that same\nclosure.",
+      "uses": [
+        "UnitarySecondInjection",
+        "ArrowIndependentActions",
+        "ArrowRectangularRanks",
+        "ArrowOrbitChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use I70 with the larger group\nallowing **independent** changes of the two copies\nof $R$. It supplies their strong actions on the\nexisting simple $T_0$ with the other variables as\ncoefficients. Apply I68–69 to each $Z_\\epsilon$\nand its transpose. For its reverse maximal rank\n$l_\\epsilon$ this gives\n$$\n       k_\\epsilon+l_\\epsilon\\le\n                    \\min(r,\\dim\\bar P_\\epsilon).\n$$\nSince $\\sum l_\\epsilon\\ge r$ and $\\sum k_\\epsilon=r$,\nboth sums $k_\\epsilon+l_\\epsilon$ equal $r$.\nIn particular\n$$\n    a_{-\\epsilon}-a'_{-\\epsilon}\n     = k_{-\\epsilon}\\le \\dim\\bar P_\\epsilon-k_\\epsilon\n     =p_\\epsilon-a_\\epsilon .\n$$\nThese are exactly the two inequalities in (UC8).\nAll rank tests used in this argument are on the\ngiven simple or its actual fibres. No existence\nassertion for a simple extension on an arbitrary\norbit is needed.",
+      "uses": [
+        "UnitarySecondInjection",
+        "ArrowIndependentActions",
+        "ArrowRectangularRanks",
+        "ArrowOrbitChart"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

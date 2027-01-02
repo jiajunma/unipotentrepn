@@ -1,0 +1,62 @@
+{
+  "id": "UnitaryPrefixDiagram",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-upper.md §I74",
+  "statement": "Successive deletions at outside bit zero give an alternating generator-signed diagram for that prefix of columns, with signature given by the removed dimensions. The diagram and terminal class determine the starting simple.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "UnitarySplitDeletion",
+    "UnitaryAdjacentDrops"
+  ],
+  "bmsz": {
+    "issue": 567,
+    "scope": "Split chains with positions and exchanged open tests, strong action, determinant bits at the specified vertices and ordinary simplicity. At I76 start with any simple pair at the prescribed greatest ideal on either unitary row of Table 2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-upper.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/bad-unitary.md",
+      "lean/blueprint/papers/ac/unitary-pairs.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean",
+      "lean/CombUnipotent/CountingProof/ACount.lean",
+      "lean/blueprint/src/chapters/written_unitarycount.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Ordered elimination in UD1–4 and UE1–4 using the group enlargement on the given module in place of separate extensions for each rectangular rank in lean/blueprint/papers/lifts/unitary-upper.md §I74.",
+  "proof": [
+    {
+      "text": "At $m$ successive steps with outside bit zero write\n$p_i^\\epsilon$ for the successive outside dimensions,\nstarting at $p_0^\\epsilon$. The drops\n$g_i^\\epsilon=p_{i-1}^\\epsilon-p_i^\\epsilon$ are\nnonnegative with sum over signs $c_i$. By I73 the\nnumbers\n$$\n                  h_i^\\sigma=g_i^{(-1)^{i-1}\\sigma}\n                    \\qquad(1\\le i\\le m)\n$$\ndecrease weakly in $i$ for each generator sign $\\sigma$.\nSet $h_{m+1}^\\sigma=0$. Take $h_i^\\sigma-h_{i+1}^\\sigma$\nrows of length $i$ with generator sign $\\sigma$ and\nalternating signs from the generator. These numbers\ngive exactly the columns $c_1,\\ldots,c_m$. Their\nsignature is $(p_0^+-p_m^+,p_0^--p_m^-)$ by summing\nthe sign counts at each position. The diagram recovers\nall drops, hence all intermediate dimensions. Together\nwith the terminal equivariant module it therefore\ndetermines the starting module by I71. This diagram\nis used only as an index. We need no identification\nof it with a particular cycle coefficient. In the\nall-zero-bit case take the full list and use the\nunique scalar simple at the end.",
+      "uses": [
+        "UnitarySplitDeletion",
+        "UnitaryAdjacentDrops"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

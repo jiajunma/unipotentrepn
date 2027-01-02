@@ -1,0 +1,75 @@
+{
+  "id": "ArrowIndependentActions",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-rank.md §I70",
+  "statement": "If the dense orbit of a connected strong group with connected stabilizer is open in an orbit of a larger connected matrix group acting trivially on coefficients, the given ordinary simple admits a strong action of that larger group under the transport hypotheses.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowStabilizerFibre",
+    "ArrowPositionSupport",
+    "ArrowNormalKernel"
+  ],
+  "bmsz": {
+    "issue": 565,
+    "scope": "Simple algebraic differential modules in characteristic zero, with arbitrary commuting coefficient algebra. Apply a separate strong general linear action at the specified rectangular endpoint, with trivial action on the other variables. The group extension uses an open orbit and a connected small stabilizer.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Relative transport in MR2–4 and UD1, followed by the induced normal determinant relations of X5 on the given simple in lean/blueprint/papers/lifts/arrow-rank.md §I70.",
+  "proof": [
+    {
+      "text": "We isolate the special extension needed for the adjacent\nbound. Let $E$ be a position space, $B$ a commuting\nalgebra and $V$ an ordinary simple over $\\mathcal W(E)\n\\otimes B$. Suppose $H\\subset H'$ are connected matrix\ngroups and that $H'$ acts linearly on $E$ and trivially\non $B$. Assume\n\n* $V$ is algebraically strongly equivariant for $H$.\n* Its position support has a dense $H$-orbit $O$ open\n  in a smooth $H'$-orbit $O'$ with the same closure.\n  The charts of I59–60 apply to $O$, and the $H$-stabilizer\n  is connected.\n\nThen $V$ admits an algebraic strong action of $H'$.\nOnly existence is needed. In particular this conclusion\ndoes not require a classification of the simple Weyl\nmodules of the larger group.",
+      "uses": [
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $\\mathcal N$ be the normal bundle of $O'$ in $E$,\nof rank $c$. On $O$ the kernel of the normal ideal is\n$\\det\\mathcal N\\otimes T$ with constant coefficient\n$B$-module $T$, by I60. Indeed dividing by the\ndeterminant gives zero stabilizer differential, hence\ntrivial stabilizer action. Take $S$ to be the polynomial\nspan on $O'$ of the sections of $\\det\\mathcal N$ given\nby projecting constant wedges in $\\bigwedge^c E$.\nIt is algebraic for $H'$ and spans the line at every\npoint. Put $R_E=\\mathbf C[E]$. Form\n$$\n           (\\mathcal W(E)\\otimes_{R_E} S)\\otimes T\n$$\nand impose the left module relations\n$$\n              v(Y)\\otimes s\\otimes a\n                       =1\\otimes (Y.s)\\otimes a\n       \\qquad(Y\\in\\mathfrak h',\\,s\\in S,\\,a\\in T).\n$$\nHere $Y.s$ is the differentiated section action.\nThe relations are stable under $H'$, acting on the\nfirst factor by conjugation and trivially on $T$.\nThe quotient is strongly equivariant since the\ncommutator derivative on the first factor plus the\nsection derivative is exactly left multiplication\nby $v(Y)$. The action is locally algebraic, by finite\nword bounds and polynomial degree on the finite wedge\nspan.",
+      "uses": [
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Choose a principal chart $f\\ne0$ meeting $O$ on\nwhich the support lies in $O$ and the kernel has\nthe specified bundle description. Restriction of\nthe generating sections defines a nonzero map of\nthe quotient into $V_f$. To check the relations, for\na letter of $\\mathfrak h'$ write its tangent field\non $O$ as a combination of those of $\\mathfrak h$,\nwith regular coefficients on the left after shrinking\nto a tangent minor. The relations for the latter\nletters follow from strong equivariance. The difference\nhas zero tangential field. At any point the difference\nof the letters, with coefficients frozen at that point,\nlies in the larger stabilizer. Its operation on the\nnormal kernel is the normal trace by I59. Its operation\non the wedge line gives exactly the same trace by\ndifferentiating the normal determinant. Thus the two\noperations agree as regular zeroth-order terms on the\nwhole chart. Neither operation differentiates the\ncoefficients placed to the left. Constant wedges span\neach line and $T$ is nonzero, proving nonvanishing.\n\nTake the inverse image of $V\\subset V_f$ under this\nmap. Its image is nonzero by clearing a power of $f$,\nand is all of $V$ by simplicity. This inverse image\nand the kernel are Weyl submodules, hence $H'$-stable\nby connectedness and the differential of the constructed\naction. Their quotient supplies the promised strong\naction on $V$. In this argument the map into $V_f$\nwas only a module map. We did not require an action\nof $H'$ on that particular principal open.",
+      "uses": [
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

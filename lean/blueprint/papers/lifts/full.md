@@ -128,7 +128,9 @@ give the upper bound and exclude an odd dual row. In
 the real case use (32) of C-7.4 for the upper bound.
 For the unitary group and its determinant cover use
 [I33–37](unitary-columns.md) with the necessary signature
-and pairing tests of [I52–53](signature-obstruction.md). All nonempty cases keep the given ordinary
+and pairing tests of [I52–53](signature-obstruction.md).
+The [upper bound I76](unitary-upper.md) is an injection
+from actual simple pairs. All nonempty cases keep the given ordinary
 or genuine action, even on a zero space. The form on
 each classified representative transfers to the specified
 pair by its pair isomorphism.

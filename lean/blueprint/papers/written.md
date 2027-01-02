@@ -33,6 +33,13 @@ proved for homogeneous lines and boundary of codimension
 at least two. In the determinant cover keep the sheet
 through [the parity calculation](lifts/signature-obstruction.md).
 
+For both unitary rows start the upper bound at
+[the ordered lift](lifts/arrow-lift.md). The [orbit charts](lifts/arrow-charts.md)
+give the [two full-rank tests](lifts/arrow-opens.md) by a word
+estimate. At (UC8) use [I70](lifts/arrow-rank.md) to supply
+two independent actions on the existing simple. The
+[diagram injection](lifts/unitary-upper.md) proves (UC10).
+
 For the two unitary rows use [I33–37](lifts/unitary-columns.md)
 at [the type A application](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json).
 Only the leading symbol inequality and the double integral are

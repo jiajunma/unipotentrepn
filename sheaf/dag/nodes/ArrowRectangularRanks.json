@@ -1,0 +1,89 @@
+{
+  "id": "ArrowRectangularRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-rank.md §I69",
+  "statement": "For a strong ordinary GL(R) action on Hom(R,V) by inverse on the right, trivial on the coefficient algebra, the maximal position and exchanged ranks k,l on an ordinary simple satisfy k+l≤dim V.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowPartialExchange",
+    "ArrowStabilizerFibre",
+    "ArrowNormalKernel",
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 459,
+    "scope": "Simple algebraic differential modules in characteristic zero, with arbitrary commuting coefficient algebra. Apply a separate strong general linear action at the specified rectangular endpoint, with trivial action on the other variables. The group extension uses an open orbit and a connected small stabilizer.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Relative transport in MR2–4 and UD1, followed by the induced normal determinant relations of X5 on the given simple in lean/blueprint/papers/lifts/arrow-rank.md §I69.",
+  "proof": [
+    {
+      "text": "Continue I68. The normal kernel on the joint open is\nthe pullback of a module on $u$, with the same $B$.\nTo verify this with possible torsion over the base,\nuse the action-pullback isomorphism of I60 over the\n$u$ chart and pull back by the section in I68. The\nstabilizer acts trivially on the resulting base module.\nIndeed its differential on the section is zero by\nthe vertical field formula, since $C$ is fixed and\nthe strong action has no scalar shift or action on $B$.\nThe stabilizer over the chosen chart has the product\ncoordinates just described. In a group variable the\nderivative of every action coefficient is zero by\nthe group law. In affine and invertible-matrix coordinates\na rational function with all partial derivatives zero\nis constant in characteristic zero. This also applies\nwith coefficients in the base module, by expanding\nany finite expression in independent complex vectors.\nThere is no need to specialize this module pointwise.",
+      "uses": [
+        "ArrowPartialExchange",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently the frame identifications agree on overlaps.\nIn product coordinates $A,Z,u$ on the normal kernel,\nvertical derivatives act only on functions. They span\nthe vertical directions by the transporter formula and\nthe infinitesimal action. After choosing the basis of\n$\\ker C$ on the rank chart, replace $Z$ by its columns\nin this basis and a complementary basis. On an injection\nminor these variables and $A$ range over a principal\nopen in affine space, independent of $u$. A section\nconstant vertically is exactly one from the base by\nthe same characteristic-zero derivative test. The\n$u$ derivatives commute with vertical differentiation\nand hence act on those sections. This gives the asserted\npullback with derivatives. It holds also in the\nunmodified $Z$ coordinates by the chain rule.\n\nNow keep the $A$ and $C$ minors but omit the injection\ncondition on $Z$. Extend the base module by the ordinary\npolynomial module in $A,Z$ with the $A$ minor inverted,\nand add free normal derivatives in $t$ as in I59.\nThis extension agrees with the given module on the\nnonempty injection chart by the preceding construction.\nFor precision, the normal construction places the base\nin the kernel of $t$, lets $t_i$ lower the corresponding\nderivative exponent with coefficient $-\\alpha_i$, and\nuses the usual product rule elsewhere. This gives all\nWeyl relations. The chosen $C$ pivot uses only $u$.",
+      "uses": [
+        "ArrowPartialExchange",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The base module is simple. A nonzero proper submodule\nwould extend to one on the injection chart by the\nproduct description and normal expansion. Extension\nand detection here are faithful since the open in\nthe vertical variables is a nonempty product over\nthe base. This contradicts ordinary simplicity after\nlocalization. The proposed extension on the larger\nchart is also simple. Read a submodule on its normal\nkernel. There, clear a vertical denominator in any\nvector, extract coefficients of highest monomials by\ndifferentiation, subtract and repeat. The submodule\ntherefore comes from a base submodule. By uniqueness\nin I58 the extension is the given simple module\nlocalized just at the $A,C$ minors.",
+      "uses": [
+        "ArrowPartialExchange",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On this larger chart the $\\partial_Z$ lower polynomial\ndegree in $Z$. Return to the original positions.\nTheir mutually commuting entries after the column\nchange are\n$$\n                  Xg(A)=\\begin{pmatrix}1&0\\\\ *&\n                                      \\pm\\partial_Z^t\\end{pmatrix}.\n$$\nIndeed the exchanged rows are the derivatives dual to\n$D$, and $D=g(A)(C,Z)^t$ in block notation. Only $D$\nis differentiated, leaving $A$ fixed. The starred\nentries use $C$ derivatives, which preserve $Z$ degree\neven after normal expansion. Every minor of size $a+1$\ntherefore lowers $Z$ degree. The same holds before the\ncolumn change, since its inverse depends only on $A$.\nThe mixed module injects into this localization by I58,\nand this injection intertwines the original Weyl letters.\nThus all original minors of size $a+1$ act locally\nnilpotently and $k\\le a$. This proves\n$$\n                            k+l\\le n .\n$$\nThe argument allows a zero pivot, taken as one, and\nempty row blocks. For $n=0$ both ranks are zero.",
+      "uses": [
+        "ArrowPartialExchange",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

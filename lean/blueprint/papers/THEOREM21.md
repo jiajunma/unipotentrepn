@@ -88,10 +88,22 @@ signatures included in (UT7). Thus the positive test quotient
 itself has rank one, even at repeated widths. Insert the paired
 bad heights by trivial scalar characters on the individual
 complex linear blocks. The only numerical input about arbitrary
-competitors is the upper bound in I37. It is supplied there by
-the written C-2.15 argument. This does not require either
-the mixed bijection of C-2.16 or the identification of completed
-coinvariants in A-12.5.
+competitors is the upper bound in I37. It is now supplied
+by [I76](lifts/unitary-upper.md) directly on the pairs.
+
+1. [I54–57](lifts/arrow-lift.md) form the internal reduction
+   by a **left** ideal and recover the original simple by
+   untwisted invariants.
+2. [I57a–62](lifts/arrow-charts.md) give the orbit fibre
+   and normal derivative rules. [I63–66](lifts/arrow-opens.md)
+   bound the word image on one normal layer. Test injections
+   and reverse surjections in their own polarizations.
+3. [I67–70](lifts/arrow-rank.md) give the rectangular
+   rank inequality and enlarge the acting group on the
+   existing simple. [I71–76](lifts/unitary-upper.md) read
+   adjacent drops and handle the terminal pair of odd
+   bits. This replaces the use of C-2.15 at I37.
+   It also avoids C-2.16 and A-12.5.
 
 ### The lower bound for an occurring lift
 
