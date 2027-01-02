@@ -762,6 +762,34 @@ representation, the real and complex dyadic scalars and the binders
 of the reindexed estimates. The carrier diagnostic alone does not
 establish the outstanding coefficient lemma for #888.
 
+## Forward derivatives and compact paths
+
+K884A and K884B for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and K884C and K884D for [#809](https://github.com/jiajunma/unipotentrepn/issues/809)
+add 28 theorems. Export 4950691 matches preview 4950688. Job 4950721
+checked all 28 original Kimi proof bodies from 32 deliveries, 20
+statement deliveries for 19 ordinary statements and nine selected
+statements.
+
+The first two forward statements in 4950233 used a common prefix
+opening a namespace absent from their imports. Their submitted
+signatures already agreed with the specifications. Job 4950303
+compiled the same statements with only the unused opening removed.
+The reviewed controller 4950537 reused both signatures from 4950247,
+then obtained one proof each in 4950571 and 4950572. No second statement
+was requested. The scalar kernel calculation preserves the full action
+on the section. Concrete section jets and the cycle comparison remain open.
+
+The compact paths bound the displacement on a common neighbourhood.
+The fixed radius approximation and the dyadic exclusion now give one
+conditional bound for all radii. Neither the projection nor the
+integrated positive pair has been constructed by these steps.
+
+After review, 4950698 passed 56 guidance tests. The new instructions
+distinguish the ambient space from a nested submodule, a nonzero
+intertwiner from surjectivity, a group identity from its matrix entries
+and two different derivative hypotheses in the path argument.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

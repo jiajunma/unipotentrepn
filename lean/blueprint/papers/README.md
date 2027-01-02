@@ -195,6 +195,9 @@ and bounds for all shorter words on a single tail under the
 given output estimates.
 [Common selection](lifts/frequency-sampling.md) supplies these
 estimates from one finite family under the stated operator bounds.
+[The dyadic estimate](lifts/frequency-polynomial.md) yields the
+conditional polynomial bound at all radii. [Small compact paths](lifts/frequency-compact-path.md)
+supply the fixed radius approximations under the stated conditions.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -259,7 +262,10 @@ the translated section.
 [The real determinant](parabolic/radical-frame-determinant.md)
 computes this modulus in a specified orthonormal frame for every
 section with the stated jets. The [two grades](parabolic/radical-orthonormal.md)
-give such a frame on the radical. The cover, section jets and
+give such a frame on the radical.
+[The forward derivatives](parabolic/radical-forward.md) and
+[the compact orbit](parabolic/radical-conjugate.md) give the scalar
+term from the original derivative. The cover, section jets and
 induction comparison remain open.
 The full weak cycle formula is open.
 

@@ -2546,6 +2546,37 @@ the hypotheses of the individual declarations.
 | K883A | 301888c818 | 18 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950544, record check 4950617. |
 | K883B | 301888c818 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950543, record check 4950617. |
 | K883C | 301888c818 | 6 | 6 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950542, record check 4950617. |
+| K884A | c67d373641 | 7 | 7 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950739, record check 4950796. |
+| K884B | c67d373641 | 6 | 6 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950738, record check 4950796. |
+| K884C | c67d373641 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950736, record check 4950796. |
+| K884D | c67d373641 | 7 | 7 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950737, record check 4950796. |
+
+K884A and K884B give the [forward derivatives](parabolic/radical-forward.md)
+and [compact orbit](parabolic/radical-conjugate.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689).
+K884C and K884D give the [dyadic estimate](lifts/frequency-polynomial.md)
+and [compact path criterion](lifts/frequency-compact-path.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4950696 checked the Lean sources of `c67d373641ff7e48b8b5ad6666840b3a78dcb90a`. Strict coverage,
+the library build, Audit on 166,455 declarations in 19,095 modules,
+Reader on 68,209 names in 844 chapters and the downstream test
+passed. All 28 theorems passed fresh kernel replay with only
+the allowed axioms. Job 4950788 compared the frozen and integrated
+sources. Job 4950796 checked the exact records. Export 4950691 and
+role audit 4950721 cover 28 Kimi proofs from 32 deliveries and
+19 ordinary Kimi statements from 20 deliveries. Codex supplied
+nine selected statements. See the
+[controller review](../../../sheaf/PRODUCTION.md#forward-derivatives-and-compact-paths).
+
+The coefficient of the normalized section derivative is computed
+on the compact orbit of the trace matrix. Its invariance under
+the covering kernel does not remove the kernel action on sections.
+The concrete covering, factorizations, jets, operator conditions
+and weak cycle comparison still need proofs. The polynomial estimate
+holds at every radius under the stated path, multiplicity, operator
+and nonvanishing hypotheses. Positivity after integration remains
+a separate input.
 
 K883A, K883B and K883C check [dual multiplicities](joseph/symmetric-dual.md)
 for [#887](https://github.com/jiajunma/unipotentrepn/issues/887),

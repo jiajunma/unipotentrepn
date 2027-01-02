@@ -277,6 +277,30 @@ COLUMN_ZERO = (
      "space and use Module.finrank_eq_zero_of_subsingleton ℂ _. "
      "Module.finrank_pos_iff requires a finite module."),
 )
+AMBIENT_ACTION = (
+    ("ambient_action", "For a quotient of a subrepresentation keep its ambient "
+     "module and the two subrepresentations explicit. Restrict a linear "
+     "map with M.comp V.toSubmodule.subtype in the generic lemma. For a "
+     "coherent family use (Y := ↥(Coh (P.system c.χ lam))) before V. "
+     "A nested submodule can fail to synthesize its induced additive group."),
+)
+INTERTWINER_ZERO = (
+    ("intertwiner_zero", "To exclude a zero range when the goal is surjectivity "
+     "first use exfalso, then apply nonvanishing. Use extensionality and "
+     "explicit evaluation of the underlying linear map at the vector. A bare "
+     "rewrite may leave the zero intertwiner applied to a point."),
+)
+MATRIX_ENTRIES = (
+    ("matrix_entries", "For an equality of matrix entries first obtain the "
+     "identity of whole matrices using the group product. Evaluate it by "
+     "congrArg (fun M : Matrix κ κ ℂ => M i j). Check the orientation of "
+     "the eventual equality before using it."),
+)
+PATH_BINDERS = (
+    ("path_binders", "Keep the scaled derivative estimate distinct from the "
+     "derivative along a path. When a later argument shadows a local name, "
+     "use the expected type to select the earlier hypothesis by assumption."),
+)
 COHERENT_BASES = (
     ("coherent_bases", "For two bases on a submodule, determine their "
      "common carrier before unifying the additive and module projections. "
@@ -581,6 +605,17 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.Unitary.UF")
                 and ("smul_sum" in text or "frequency_domain_translate" in text)):
             rules = UNITARY_TRANSLATE + rules
+        if module.startswith("CombUnipotent.JInduction.JRight"):
+            if "toSubmodule" in text or "cellRightSpan" in text:
+                rules = AMBIENT_ACTION + rules
+            if "IntertwiningMap" in text and "≠ 0" in text:
+                rules = INTERTWINER_ZERO + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and "Matrix κ κ ℂ" in text and "congr_of_eventuallyEq" in text):
+            rules = MATRIX_ENTRIES + rules
+        if (module.startswith("CombUnipotent.Unitary.UF")
+                and "HasDerivAt" in text and "frequency_path_bound" in text):
+            rules = PATH_BINDERS + rules
         if module.startswith("CombUnipotent.JInduction."):
             if ("rightAction" in text and ("right_dual_split" in text
                                            or "Coh (P.system" in text)):
