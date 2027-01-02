@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryInsertedTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/inserted-trace.md §I187",
+  "statement": "For a cyclic trace with the specified rational diagonal series, the series with an arbitrary inserted word is rational in the same variables. After the shift it still vanishes on the same ideal and satisfies the Cartan and commutator recursions.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "UnitaryShiftField",
+    "ACZ1",
+    "ACZ2",
+    "UnitarySignedConfluence",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 383,
+    "scope": "Diagonal trace equations for the nilpotent support estimate in A-2.1, for matrix Lie algebras and products over the given half-integral character",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/inserted-trace.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/lifts/confluent-trace.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/CombUnipotent/Howe/CentralFunctional.lean",
+      "lean/CombUnipotent/Howe/CentralVerma.lean",
+      "lean/CombUnipotent/Howe/WeylListTrace.lean",
+      "lean/CombUnipotent/Howe/WeylResidue.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Cyclic word recursion and an explicit Weyl action on the dual of the symbol algebra in lean/blueprint/papers/lifts/inserted-trace.md §I187.",
+  "proof": [
+    {
+      "text": "Let $\\tau$ be the normalized cyclic functional of Z1 on\n$U=U(\\mathfrak g)$. Let $J$ be any two-sided ideal killed\nby $\\tau$. Assume that the diagonal series\n$\\sum_{n\\ge0}t^n\\tau(u^n)/n!$ is $\\iota(F_1)$ for some\n$F_1\\in\\mathcal F$. This is precisely what I182–183\ngive for a half-integral list, since all exponentials there\nare Laurent monomials in $q$ and the denominator is nonzero.\n\nFor every $a\\in U$ there is a unique $F_a\\in\\mathcal F$ with\n$$\n   \\iota(F_a)=\\sum_{n\\ge0}\\frac{t^n}{n!}\\tau(u^n a).\n$$\nExtend $\\tau$ linearly over $K$ in this formula. The map\n$a\\mapsto F_a$ is complex linear and zero on $J$. For a\nCartan letter $H$ and a root letter $X$ of root $\\alpha$,\nits recursions are\n$$\n F_{Ha}=\\nabla_H F_a,\\qquad F_{[H,a]}=0,\\qquad\n (q^{-2\\alpha}-1)F_{Xa}=F_{[a,X]}.                           \\tag{3}\n$$\n\nIndeed the first formula follows by differentiating $u^n$\nin the commuting Cartan. Cyclicity and $[H,u]=0$ give the\nsecond. For the third, $Xu=(u-\\alpha(u))X$, so\n$X e^{tu}=e^{-t\\alpha(u)}e^{tu}X$ coefficientwise.\nCyclically moving the final $X$ of $e^{tu}aX$ to the front\ntherefore gives $e^{-t\\alpha(u)}\\tau(e^{tu}Xa)$ after\napplying the trace. Subtract $\\tau(e^{tu}Xa)$. This checks\nall three equalities first on the defining series.",
+      "uses": [
+        "UnitaryShiftField",
+        "ACZ1",
+        "ACZ2",
+        "UnitarySignedConfluence",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Induct on the word filtration. To handle $Xa$ with $a$\nof filtration at most $j$, $[a,X]$ also has filtration at\nmost $j$ by the derivation rule on letters. Its series is\nalready in the image. Divide by the indicated nonzero\nelement of the field. The Cartan recursion works at the\nsame step. The letters span, and uniqueness by I186 makes\nthe result independent of all word expressions, including\nsums of words of different lengths. For $a\\in J$ every\n$u^n a$ lies in the scalar extension of $J$, so the series\nvanishes. This argument does not require that $J$ be a\ntensor product for a direct sum of Lie algebras.\n\nConsequently $G_a=\\iota(SF_a)$ is still linear in $a$ and\nzero on $J$. It satisfies (3) with $\\nabla_H$ replaced by\n$t^{-1}\\partial_H$ and $q^{-2\\alpha}-1$ by\n$e^{-t\\alpha(u)}-1$. The same substitution acts on every\nword **after** passing to the rational functions. There\nis no substitution of a nonzero constant into a general\ninfinite series.",
+      "uses": [
+        "UnitaryShiftField",
+        "ACZ1",
+        "ACZ2",
+        "UnitarySignedConfluence",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

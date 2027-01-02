@@ -157,7 +157,7 @@ does not rescale the two terms independently.
 
 Use a half-integral parameter and the Cartan dimension $r>0$.
 In the determinant expression of I183 write $q_j=e^{h_j/2}$.
-Apply the substitution of [Q3](../ac/shift.md) **after** (2).
+Apply the substitution of [I186](inserted-trace.md) **after** (2).
 Thus translate only polynomial occurrences of $h_j$ by $a_j$,
 multiply $q_j$ by $\xi_j$, then put $h_j=t u_j$. There is no
 translation of an exponent by $a_j$. Each $\xi_j=s_j$ with
@@ -246,8 +246,8 @@ Laurent field with rational coefficients in $u$. Products
 use disjoint variables and the orders add. In particular a
 diagonal scalar shift in type A has not been discarded, and
 the two components at an even orthogonal central value require
-no average. Q3 transports **all** ideal equations by the same
-choice. The leading vector in [Q4](../ac/shift.md) is taken
-at the actual order, which can be smaller. The identification
+no average. By [I187](inserted-trace.md) this choice preserves the
+vanishing of **all** ideal words. Use the actual order,
+which can be smaller, when taking their leading symbols. The identification
 $D=N-\dim\mathcal O/2$ for the required lists is the separate
 column calculation in [L2–4](../ac/order.md).

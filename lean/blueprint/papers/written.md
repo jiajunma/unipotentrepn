@@ -39,6 +39,13 @@ central values](../../../sheaf/dag/nodes/UnitaryCentralValues.json).
 and the [single coefficient](../../../sheaf/dag/nodes/UnitaryPoleMonomial.json)
 that supplies a [finite translation grid](../../../sheaf/dag/nodes/UnitaryPoleGrid.json)
 for the half-neutral bound.
+Use [I186–190](lifts/inserted-trace.md) to obtain
+[one Laurent field](../../../sheaf/dag/nodes/UnitaryShiftField.json),
+[the word recursion](../../../sheaf/dag/nodes/UnitaryInsertedTrace.json)
+and [a functional on symbols](../../../sheaf/dag/nodes/UnitarySymbolTrace.json).
+[The Weyl action](../../../sheaf/dag/nodes/UnitaryWeylVector.json)
+gives [the ideal estimate](../../../sheaf/dag/nodes/UnitaryIdealDimension.json)
+via U4 on one vector.
 [I178–179](lifts/finite-projection.md) give the [growth
 bound](../../../sheaf/dag/nodes/UnitarySymbolEstimate.json)
 on arbitrary finite symbols directly from linear coordinates.

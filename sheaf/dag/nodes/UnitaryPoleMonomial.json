@@ -8,7 +8,7 @@
   ],
   "proof_deps": [
     "UnitarySignedConfluence",
-    "ACQ3"
+    "UnitaryShiftField"
   ],
   "bmsz": {
     "issue": 385,
@@ -25,7 +25,8 @@
       "lean/CombUnipotent/Howe/WeylContinuation.lean",
       "lean/CombUnipotent/Howe/WeylDet.lean",
       "lean/CombUnipotent/Howe/WeylDimension.lean",
-      "lean/CombUnipotent/Theory/JAMSNeutralFunctional.lean"
+      "lean/CombUnipotent/Theory/JAMSNeutralFunctional.lean",
+      "lean/blueprint/papers/lifts/inserted-trace.md"
     ],
     "corrections": [
       "papers/BMSZ_JAMS_correction.tex",
@@ -37,10 +38,10 @@
   "proof_origin": "Extraction along the original rho line followed by a single translated monomial in lean/blueprint/papers/lifts/confluent-trace.md §I184.",
   "proof": [
     {
-      "text": "Use a half-integral parameter and the Cartan dimension $r>0$.\nIn the determinant expression of I183 write $q_j=e^{h_j/2}$.\nApply the substitution of Q3 **after** (2).\nThus translate only polynomial occurrences of $h_j$ by $a_j$,\nmultiply $q_j$ by $\\xi_j$, then put $h_j=t u_j$. There is no\ntranslation of an exponent by $a_j$. Each $\\xi_j=s_j$ with\n$s_j\\in\\{1,-1\\}$, except in M where $\\xi_j=i s_j$ for every\n$j$. All are root-trivial since the doubled root exponents in\nM are $(2,\\pm2)$ on a pair or $4$ on one entry. Here M uses\nthe symplectic Lie algebra.\n\nCall a row odd if $2b$ is odd. Assign columns arbitrarily to\nrows and remember only their oddness and order $k$ from (2).\nProject onto the product of $s_j$ over the assigned odd columns\nby multiplying by that product and averaging over signs. A\npermutation contributes only if it preserves the odd allocation,\nsince averaging a single unpaired sign gives zero. Also extract\n$\\prod_j a_j^{k_j}$ where $k_j$ is the assigned order. The\ntotal degree requested equals the sum of all row orders.\nEvery row must now use its top translation power, so each\ncolumn receives its assigned order. This argument works even\nwhen several $k_j$ are zero. Permute the rows and columns once\nto group them by oddness and order. The surviving sum is the\nproduct of the determinants in these groups, with a common sign.",
+      "text": "Use a half-integral parameter and the Cartan dimension $r>0$.\nIn the determinant expression of I183 write $q_j=e^{h_j/2}$.\nApply the substitution of I186 **after** (2).\nThus translate only polynomial occurrences of $h_j$ by $a_j$,\nmultiply $q_j$ by $\\xi_j$, then put $h_j=t u_j$. There is no\ntranslation of an exponent by $a_j$. Each $\\xi_j=s_j$ with\n$s_j\\in\\{1,-1\\}$, except in M where $\\xi_j=i s_j$ for every\n$j$. All are root-trivial since the doubled root exponents in\nM are $(2,\\pm2)$ on a pair or $4$ on one entry. Here M uses\nthe symplectic Lie algebra.\n\nCall a row odd if $2b$ is odd. Assign columns arbitrarily to\nrows and remember only their oddness and order $k$ from (2).\nProject onto the product of $s_j$ over the assigned odd columns\nby multiplying by that product and averaging over signs. A\npermutation contributes only if it preserves the odd allocation,\nsince averaging a single unpaired sign gives zero. Also extract\n$\\prod_j a_j^{k_j}$ where $k_j$ is the assigned order. The\ntotal degree requested equals the sum of all row orders.\nEvery row must now use its top translation power, so each\ncolumn receives its assigned order. This argument works even\nwhen several $k_j$ are zero. Permute the rows and columns once\nto group them by oddness and order. The surviving sum is the\nproduct of the determinants in these groups, with a common sign.",
       "uses": [
         "UnitarySignedConfluence",
-        "ACQ3"
+        "UnitaryShiftField"
       ],
       "elementary": false
     },
@@ -48,7 +49,7 @@
       "text": "In A the remaining entry, up to its row constant, is\n$e^{t b u_j}$. In the skew cases consider first the unique\ndeterminant in B and C or the cosh determinant in D. Write\n$p=(\\sigma+k)\\bmod2$ with $\\sigma=1$ for B and C, $\\sigma=0$\nfor D. In M use $\\sigma=1$ for even rows and $0$ for odd rows.\nIndeed the odd rows have $i^{-2b}=-i^{2b}$, which interchanges\nsinh and cosh. The even rows have equal factors. The\nresulting entry is cosh if $p=0$ and sinh if $p=1$, with\nargument $t b u_j$. Each zero row has $p=0$. All omitted\nfactors are nonzero row constants, including the factorials\nin (2).\n\nWithin a group of size $d$, order the columns and prescribe\nexponents $\\ell_j$ in that order. In A take $0,\\ldots,d-1$.\nElsewhere take $p,p+2,\\ldots,p+2d-2$. Put $D=\\sum_j\\ell_j$\nover all columns. Extract $t^D\\prod_j u_j^{\\ell_j}$ after the\npreceding two extractions. The contribution of this group is\nexactly\n$$\n \\det(b_i^{\\ell_j})_{i,j}\\big/\\prod_j\\ell_j!\n$$\nup to the stated constants. Indeed each column has its own\nvariable and takes precisely one power, contributing equally\nto the $t$-degree. The determinant is a Vandermonde in the\nsigned values in A and in the squares elsewhere, with an\nadditional $\\prod_i b_i$ when $p=1$. Within one group the\nvalues are distinct by the row orders, and no zero is used\nwhen $p=1$. In particular $0^0=1$ causes no exception.\nIn D without zeros the second determinant has the other\nparity in every assigned column and contributes zero.\nThe exhibited coefficient works for both relative signs.",
       "uses": [
         "UnitarySignedConfluence",
-        "ACQ3"
+        "UnitaryShiftField"
       ],
       "elementary": false
     },
@@ -56,7 +57,7 @@
       "text": "Thus the projected coefficient is nonzero. The contribution\nto $D$ of each group is $\\binom d2$ in A and $d(d-1+p)$ in\nthe skew cases. We have extracted a single monomial and\nneed no assertion about which earlier coefficients vanish.",
       "uses": [
         "UnitarySignedConfluence",
-        "ACQ3"
+        "UnitaryShiftField"
       ],
       "elementary": false
     }

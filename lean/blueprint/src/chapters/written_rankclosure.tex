@@ -696,10 +696,97 @@ In type A all the entries of each dual string
 contribute and the same count is summed once per
 row.
 
-The leading rational vector of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q4}{Q4} has Euler
-degree $-d_0$ with $d_0\ge N_+-D_*$ and is
-annihilated by all constant-coefficient operators
-of the initial ideal of the core. Nilpotence
+\paragraph{A direct construction of the common leading vector.}
+We give an alternative to the right vector fields
+of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#Q4}{Q4}. Write $u$ for the diagonal element with
+independent coordinates over $K=\mathbf C(u_1,\ldots,u_r)$.
+The map $h_i\mapsto tu_i$, $q_i\mapsto e^{tu_i/2}$
+embeds $\mathbf C(h,q)$ in $K((t))$. Indeed distinct
+Laurent monomials in $q$ give exponentials with distinct
+frequencies in $K$. In a polynomial relation in $t$
+of degree at most $B$ kill all terms except one by
+applying $(d/dt-\beta)^{B+1}$ for each other frequency
+$\beta$. These operators, after removing the retained
+exponential, act invertibly on the polynomials of degrees
+at most $B$, by a nonzero scalar plus a nilpotent
+derivative for each first-order factor. The polynomial
+coefficients in $h$ are recovered from their homogeneous
+parts at $tu$.
+
+For each enveloping algebra element $a$ write
+$F_a=\tau(e^{tu}a)$ as a formal series. By (NR8t) and the
+row calculation, $F_1$ is in this field image. Let $H$
+be a diagonal letter and $X$ a root letter of root $\alpha$.
+Cyclicity and $Xu=(u-\alpha(u))X$ give
+\[
+ \begin{aligned}
+ F_{Ha}&=t^{-1}\partial_H F_a, & F_{[H,a]}&=0,\\
+ (e^{-t\alpha(u)}-1)F_{Xa}&=F_{[a,X]} .
+ \end{aligned}                                                   \tag{NR8w}
+\]
+Indeed move the final $X$ in the trace with $aX$ to
+the front. Here $\partial_H$ differentiates $u$. The
+commutator $[a,X]$ has length at most the filtration
+degree of $a$. The operator $t^{-1}\partial_H$ on the
+field image comes from differentiating $h$ along $H$
+and sending $q_i$ to $H_i q_i/2$. Thus induction puts
+all the $F_a$ in the same field image. Apply the single
+translation and root-trivial phase already selected to
+their preimages, then return to the Laurent field. Call
+the results $G_a$. They still satisfy (NR8w), since the
+phase fixes the root divisor. They vanish on the stable
+core, since the original series vanish there term by term.
+
+Take the actual order $-d_0$ of $G_1$, so that
+$d_0\ge N_+-D_*$. On words of length at most $j$
+the order is at least $-d_0-j$ by (NR8w), since
+the root divisor has first term $-t\alpha(u)$.
+Reading this coefficient gives a functional
+\[
+ L(\sigma_j a)=[t^{-d_0-j}]G_a
+\]
+on degree $j$ symbols, zero on symbols of the core.
+The lower filtration disappears at this order.
+Combine these functionals on $B=\operatorname{Sym}\mathfrak g$.
+Then $L(1)\ne0$, and $L(PQ)=0$ for every $P\in B$ and
+$Q$ in the initial ideal. The coefficient equations are
+\[
+ \begin{aligned}
+ L(HP)&=\partial_H L(P),& L(\operatorname{ad}(H)P)&=0,\\
+ \alpha(u)L(XP)&=L(\operatorname{ad}(X)P).
+ \end{aligned}
+\]
+In the root equation both minus signs cancel. For $P$
+homogeneous of degree $j$, $L(P)$ is homogeneous of
+degree $-d_0-j$ in $u$, by scaling $u$ or $t$.
+
+On $\operatorname{Hom}_{\mathbf C}(B,K)$ take
+\[
+ (D_Y v)(P)=v(YP),\qquad
+ (Z_\ell v)(P)=\ell(u)v(P)+v(\delta_\ell P)
+\]
+where $\delta_\ell$ extends $Y\mapsto\ell(Y)$ as a
+derivation of $B$. The product rule gives
+$[D_Y,Z_\ell]=\ell(Y)$ and operators of the same kind
+commute. Thus these are derivatives and coordinates.
+With dual bases $Y_i,\ell_i$ and $A$ any linear map
+on the Lie algebra,
+\[
+ \left(\sum_i Z_{\ell_i}D_{AY_i}L\right)(P)
+      = L((Au)P)+L(A_B P),
+\]
+where $A_B$ extends $A$ as a derivation. Extend scalars
+in the first term to evaluate on $Au$. For $A=1$
+the two terms on degree $j$ give $-d_0-j$ and $j$
+times $L(P)$ respectively. For $A=\operatorname{ad}(H)$
+both vanish. For $A=\operatorname{ad}(X)$ the first
+gives $-\alpha(u)L(XP)$ and cancels the second.
+This proves infinitesimal invariance and the Euler
+degree $-d_0$. Finally $Q(D)L$ vanishes on every $P$
+since its value is $L(QP)$. This proves all the
+required equations on one vector.
+
+Nilpotence
 follows from the scalar power traces by \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#B2n}{B2n}.
 After exchanging coordinates with derivatives,
 \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#U1}{U1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#U4}{U4} compare the two actions on the last
@@ -711,6 +798,7 @@ of $D_*$ used a matrix with the prescribed chains,
 without assuming that its point belongs to a
 PBW variety.
 
+\paragraph{The upper inclusion.}
 For the second line in type A take the transpose
 minor equations of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM1}{AM1}--\href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM2}{AM2}. These give the
 upper inclusion, and the pivot bases of \href{https://bmsz-proof-atlas-95.hoxide.chatgpt.site/\#AM3}{AM3}

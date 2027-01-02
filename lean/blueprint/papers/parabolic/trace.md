@@ -132,15 +132,18 @@ for product factors.
 
 With this choice the **actual** leading Laurent order is
 $-d$ with $d\ge N-D_*$. Lower terms in the numerator, if
-present, only strengthen this inequality. By Q1–Q4 the
-same nonzero leading vector works for the whole initial
-ideal. The change of variables and infinitesimal operators
-act in the rational function field of the regular chart,
-so it is legitimate to exchange generators in U4. The
-support after that exchange is nilpotent by E1. On a product
-the chart is a product, the trace a product on the direct
-sum exponential and the equations use all Lie letters
-together, including mixed words in the ideal. Tangent and
+present, only strengthen this inequality. Use the diagonal
+recursion of [I186–187](../lifts/inserted-trace.md) with
+every inserted word. [I188–190](../lifts/inserted-trace.md)
+give a single functional on the symbol algebra. In degree
+$j$ it reads the coefficient at $-d-j$ and kills all
+multiples of every initial equation. Letter multiplication
+on the argument and the sum of contraction and evaluation
+give the Weyl action for U4. Its infinitesimal conjugation
+vanishes by the commutator recursion and the Euler
+eigenvalue is $-d$. Nilpotence follows from E1. On a product
+the unit trace factors on the direct sum exponential and the
+recursion uses all letters, including mixed words in the ideal. Tangent and
 normal spaces in U2 are direct sums, and a single last
 nonzero ideal layer in U1 works for the entire orbit.
 Thus the Euler estimate gives

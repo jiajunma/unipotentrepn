@@ -4,6 +4,12 @@
 
 Let $J$ be either kind of proper ideal in (Z), and take $\lambda$ with half-integral entries. Write $z$ for a variable in $\mathfrak g$, $h$ for a diagonal variable and $S=\mathbf C[\mathfrak g^*]$. The trace form will identify $\mathfrak g^*$ with $\mathfrak g$ when applying U4. Our aim is to produce a single nonzero vector killed by $p(\partial_z)$ for **every** $p\in\operatorname{gr}J$. The entire construction is by polynomial, power series and rational function operations. In particular it is unnecessary to continue a character around a singular point of a group.
 
+For the direct route to A-2.1 use
+[I186–190](../lifts/inserted-trace.md). Equations (3) there
+take the place of the regular chart. Formula (7) produces
+the Weyl vector for the same U4 estimate. The following
+coordinate proof is independent.
+
 ## Q1. Right multiplication in exponential coordinates
 
 For $a\in U$ define

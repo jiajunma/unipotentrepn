@@ -8,7 +8,7 @@ $$
       =\tfrac12\bigl(\dim\mathfrak g_x-\operatorname{rank}\mathfrak g\bigr),
  \qquad x\in\mathcal O .
 $$
-The rank on the right is the Cartan dimension. The second equality follows from the root count in Z2. Here we prove that a shift of [Q3](shift.md#q3-algebraic-shifts-and-phases) has order at most $D_*-N$ under dilation. Only that inequality is needed. A proof that no shift has a larger pole would be extra work.
+The rank on the right is the Cartan dimension. The second equality follows from the root count in Z2. Here we prove that a shift of [I186](../lifts/inserted-trace.md) or [Q3](shift.md#q3-algebraic-shifts-and-phases) has order at most $D_*-N$ under dilation. Only that inequality is needed. A proof that no shift has a larger pole would be extra work.
 
 ## L1. Phase choice and a nonzero coefficient
 
@@ -105,7 +105,7 @@ For the general linear algebra take **all** entries of the row lists, with their
 
 ## L5. Conclusion and numerical checks
 
-Combining L1–L4 with [Q4](shift.md#q4-dilation-and-the-leading-vector), for every proper two-sided $J$ of either kind in [Z1](trace.md#z1-central-projection-and-the-correct-ideal) we obtain
+Combining L1–L4 with [I186–190](../lifts/inserted-trace.md) or [Q4](shift.md#q4-dilation-and-the-leading-vector), for every proper two-sided $J$ of either kind in [Z1](trace.md#z1-central-projection-and-the-correct-ideal) we obtain
 $$
  \dim V(\operatorname{gr}J)\ \ge\ 2d\ \ge\ 2(N-D_*)=\dim\mathcal O .
  \tag{L5}

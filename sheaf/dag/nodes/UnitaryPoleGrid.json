@@ -9,7 +9,7 @@
   "proof_deps": [
     "UnitaryPoleMonomial",
     "UnitarySignedConfluence",
-    "ACQ3",
+    "UnitaryInsertedTrace",
     "ACZ3",
     "ACFA1"
   ],
@@ -28,7 +28,8 @@
       "lean/CombUnipotent/Howe/WeylContinuation.lean",
       "lean/CombUnipotent/Howe/WeylDet.lean",
       "lean/CombUnipotent/Howe/WeylDimension.lean",
-      "lean/CombUnipotent/Theory/JAMSNeutralFunctional.lean"
+      "lean/CombUnipotent/Theory/JAMSNeutralFunctional.lean",
+      "lean/blueprint/papers/lifts/inserted-trace.md"
     ],
     "corrections": [
       "papers/BMSZ_JAMS_correction.tex",
@@ -40,11 +41,11 @@
   "proof_origin": "Extraction along the original rho line followed by a single translated monomial in lean/blueprint/papers/lifts/confluent-trace.md §I185.",
   "proof": [
     {
-      "text": "Let $K$ be the largest row order in I183 or zero for an empty\nlist. The unprojected numerator after specialization admits\na **single** choice\n$$\n    s_j\\in\\{-1,1\\},\\qquad a_j\\in\\{0,1,\\ldots,K\\}\n$$\nfor which its coefficient of $t^D$ is nonzero as a polynomial\nin the independent $u_j$. Indeed extract the prescribed\n$u$-monomial of I184 at that degree. Its sign projection has\na nonzero translation coefficient, so for some signs it is a\nnonzero polynomial in the $a_j$. Each such variable occurs\nin only one column in a determinant term. Its degree is at\nmost $K$. A polynomial of these separate degrees vanishing\non the displayed grid vanishes identically by applying the\none-variable root bound in each variable. This proves the\nchoice without any search. For rank zero take $D=K=0$, the\nempty choice and numerator one.\n\nThe denominator is $e^\\rho\\prod_{\\alpha>0}(1-e^{-\\alpha})$\nby Z3. Root-triviality gives its coefficient of lowest degree\nas $\\xi^{2\\rho}\\prod_{\\alpha>0}\\alpha(u)$ at degree $N$,\nthe number of positive roots. This is nonzero in the polynomial\nring. Hence the quotient has order at most $D-N$ in the\nLaurent field with rational coefficients in $u$. Products\nuse disjoint variables and the orders add. In particular a\ndiagonal scalar shift in type A has not been discarded, and\nthe two components at an even orthogonal central value require\nno average. Q3 transports **all** ideal equations by the same\nchoice. The leading vector in Q4 is taken\nat the actual order, which can be smaller. The identification\n$D=N-\\dim\\mathcal O/2$ for the required lists is the separate\ncolumn calculation in L2–4.",
+      "text": "Let $K$ be the largest row order in I183 or zero for an empty\nlist. The unprojected numerator after specialization admits\na **single** choice\n$$\n    s_j\\in\\{-1,1\\},\\qquad a_j\\in\\{0,1,\\ldots,K\\}\n$$\nfor which its coefficient of $t^D$ is nonzero as a polynomial\nin the independent $u_j$. Indeed extract the prescribed\n$u$-monomial of I184 at that degree. Its sign projection has\na nonzero translation coefficient, so for some signs it is a\nnonzero polynomial in the $a_j$. Each such variable occurs\nin only one column in a determinant term. Its degree is at\nmost $K$. A polynomial of these separate degrees vanishing\non the displayed grid vanishes identically by applying the\none-variable root bound in each variable. This proves the\nchoice without any search. For rank zero take $D=K=0$, the\nempty choice and numerator one.\n\nThe denominator is $e^\\rho\\prod_{\\alpha>0}(1-e^{-\\alpha})$\nby Z3. Root-triviality gives its coefficient of lowest degree\nas $\\xi^{2\\rho}\\prod_{\\alpha>0}\\alpha(u)$ at degree $N$,\nthe number of positive roots. This is nonzero in the polynomial\nring. Hence the quotient has order at most $D-N$ in the\nLaurent field with rational coefficients in $u$. Products\nuse disjoint variables and the orders add. In particular a\ndiagonal scalar shift in type A has not been discarded, and\nthe two components at an even orthogonal central value require\nno average. By I187 this choice preserves the\nvanishing of **all** ideal words. Use the actual order,\nwhich can be smaller, when taking their leading symbols. The identification\n$D=N-\\dim\\mathcal O/2$ for the required lists is the separate\ncolumn calculation in L2–4.",
       "uses": [
         "UnitaryPoleMonomial",
         "UnitarySignedConfluence",
-        "ACQ3",
+        "UnitaryInsertedTrace",
         "ACZ3",
         "ACFA1"
       ],

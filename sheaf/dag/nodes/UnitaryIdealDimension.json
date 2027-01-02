@@ -1,0 +1,70 @@
+{
+  "id": "UnitaryIdealDimension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/inserted-trace.md §I190",
+  "statement": "For a proper ideal over the half-neutral invariant character the PBW zero set has dimension at least the prescribed orbit dimension by the diagonal trace recursion. This includes direct products and nonstable ideals.",
+  "stmt_deps": [
+    "HalfNeutralParameter"
+  ],
+  "proof_deps": [
+    "UnitaryInsertedTrace",
+    "UnitarySymbolTrace",
+    "UnitaryWeylVector",
+    "ACZ1",
+    "StableCentralCore",
+    "UnitaryPoleGrid",
+    "ACL4",
+    "ACU4"
+  ],
+  "bmsz": {
+    "issue": 386,
+    "scope": "Diagonal trace equations for the nilpotent support estimate in A-2.1, for matrix Lie algebras and products over the given half-integral character",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/inserted-trace.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/lifts/confluent-trace.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/CombUnipotent/Howe/CentralFunctional.lean",
+      "lean/CombUnipotent/Howe/CentralVerma.lean",
+      "lean/CombUnipotent/Howe/WeylListTrace.lean",
+      "lean/CombUnipotent/Howe/WeylResidue.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Cyclic word recursion and an explicit Weyl action on the dual of the symbol algebra in lean/blueprint/papers/lifts/inserted-trace.md §I190.",
+  "proof": [
+    {
+      "text": "Let $J$ be a proper ideal over the half-neutral invariant\ncharacter, and choose either extension at a split central value.\nUse E1 to take its stable core\n$J_0$. This preserves the dimension of the PBW zero set.\nThe trace associated to the chosen extension kills $J_0$.\nFor an ideal already over the full central character one can\napply Z1 directly to $J$. In either application the initial\nzero set is nilpotent by the invariant power traces.\n\nApply I182–185 to the diagonal\ntrace. Fix the resulting single phase and translation.\nWith $N$ positive roots, the numerator coefficient of\ndegree $D$ identified there gives $d\\ge N-D$ for the\nactual order $-d$ of $G_1$. Use L2–4\nto compute $D=N-\\dim\\mathcal O/2$. By I187–189 the\nWeyl vector for $J_0$ meets precisely the hypotheses of\nU4, so\n$$\n   \\dim V(\\operatorname{gr}J)\n    =\\dim V(\\operatorname{gr}J_0)\\ge 2d\\ge\\dim\\mathcal O .\n$$\nFor a product the diagonal trace on the unit factors by E1\nand the multinomial formula. Its orders add in the common\nvariable $t$, using independent Cartan entries. Equations\n(3)–(7) concern the direct sum and the **given** ideal.\nThe open nilpotent orbit in U1 is a product, its tangent\nand normal spaces split, and the element giving dilation\nin U2 is the tuple of the individual elements. The last\nnonzero layer is taken once for the full ideal. These facts\ngive the same Euler estimate. For an empty algebra the\nunit and its functional give the result with $d=0$.\nThe dimension estimate alone selects no orbit component.",
+      "uses": [
+        "UnitaryInsertedTrace",
+        "UnitarySymbolTrace",
+        "UnitaryWeylVector",
+        "ACZ1",
+        "StableCentralCore",
+        "UnitaryPoleGrid",
+        "ACL4",
+        "ACU4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

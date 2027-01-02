@@ -575,9 +575,27 @@ of the slope determinants cancels against the residual product
 at zero. This gives the exact constants even at opposite entries
 with the same absolute value. For [#385](https://github.com/jiajunma/unipotentrepn/issues/385)
 the next targets are one specified dilation monomial and separate
-degree bounds for each translation. Then [Q4](ac/shift.md) needs
-the first nonzero coefficient at or below the exhibited degree.
-The list theorem alone does not extract this coefficient.
+degree bounds for each translation. Use the first nonzero
+coefficient at or below the exhibited degree. The list theorem
+alone does not extract this coefficient.
+
+For [#383](https://github.com/jiajunma/unipotentrepn/issues/383)
+use [I186–190](lifts/inserted-trace.md) and (NR8w). Start with
+`normalized` and [`cyclic`](../../CombUnipotent/Howe/CentralFunctional.lean),
+together with vanishing on the **same** ideal from
+`listFormula`. The next identity on words follows by commuting
+one root letter through each power of the diagonal element.
+The coefficient proof first takes place over the rational
+function field in independent Cartan variables. It uses only
+one series variable. The symbol map kills the lower filtration
+and maps every multiple of an initial equation to zero.
+On the dual space implement (6) by precomposition and scalar
+multiplication. Check the Weyl relations before specializing
+(7) to the identity and adjoint endomorphisms. This supplies
+the hypotheses of [U4](ac/euler.md) with the given trace
+normalization. [Q1–4](ac/shift.md) give the older route via
+a regular chart. Their field and chart comparison is optional
+for this application. These are written reductions.
 
 The name `BMSZ.Counting.Continuation.AV.OrdinaryBasis` occurs inside the proof of [the diagonal formula](../../CombUnipotent/Howe/WeylAlternant.lean#L52-L65). Its [only field](../../CombUnipotent/Annihilator/VermaWords.lean#L64-L65) is `R.VermaPBW`. In [`numerator_support`](../../CombUnipotent/Howe/WeylSupport.lean#L19-L39) the constructor takes [`R.verma_pbw`](../../CombUnipotent/Annihilator/VermaMonomials.lean#L83-L88). This theorem proves the basis for a cyclic generator with exactly the Verma relations. The three uses in [the eigenbasis](../../CombUnipotent/Annihilator/VermaEigen.lean#L33-L36) and [the two profile lemmas](../../CombUnipotent/Annihilator/ClassProfile.lean#L36-L49) therefore require no assumption from the caller. For a proof term avoiding the record, pass the same word basis to `of_words`, [`profile_of_words` and `delta_of_words`](../../CombUnipotent/Annihilator/VermaProfile.lean#L37-L54) as explained in (NR8t).
 

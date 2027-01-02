@@ -1,0 +1,63 @@
+{
+  "id": "UnitaryShiftField",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/inserted-trace.md §I186",
+  "statement": "Substituting tu and its half-exponentials with independent Cartan entries embeds the rational coefficient field into one Laurent field. Independent translations and root-trivial phases commute with the Cartan derivatives and fix each root divisor.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACZ2"
+  ],
+  "bmsz": {
+    "issue": 383,
+    "scope": "Diagonal trace equations for the nilpotent support estimate in A-2.1, for matrix Lie algebras and products over the given half-integral character",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/inserted-trace.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/lifts/confluent-trace.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/CombUnipotent/Howe/CentralFunctional.lean",
+      "lean/CombUnipotent/Howe/CentralVerma.lean",
+      "lean/CombUnipotent/Howe/WeylListTrace.lean",
+      "lean/CombUnipotent/Howe/WeylResidue.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Cyclic word recursion and an explicit Weyl action on the dual of the symbol algebra in lean/blueprint/papers/lifts/inserted-trace.md §I186.",
+  "proof": [
+    {
+      "text": "Take the matrix Lie algebras of Z2 or a finite direct sum, with\nCartan $\\mathfrak h$ of dimension $r$. Let $u$ be its generic\nelement over $K=\\mathbf C(u_1,\\ldots,u_r)$, with all its chosen\ncoordinates independent. On\n$$\n \\mathcal F=\\mathbf C(h_1,\\ldots,h_r,q_1,\\ldots,q_r)\n$$\nuse the derivations $\\nabla_i h_j=\\delta_{ij}$ and\n$\\nabla_i q_j=\\delta_{ij}q_j/2$. For a diagonal direction $H$\nwrite $\\nabla_H=\\sum H_i\\nabla_i$ and use $\\partial_H$ on $K$\nfor ordinary differentiation of $u$. There is an embedding\n$$\n \\iota:\\mathcal F\\longrightarrow K((t)),\\qquad\n      h_j\\longmapsto t u_j,\\qquad q_j\\longmapsto\\exp(tu_j/2).\n$$\nIt carries $\\nabla_H$ to $t^{-1}\\partial_H$, with differentiation\nof coefficients and $t$ fixed. This follows on the generators\nand hence by the product and quotient rules.\n\nFor injectivity first take Laurent polynomials in $q$ with\npolynomial coefficients in $h$. A nonzero coefficient stays\nnonzero at $tu$ since its homogeneous terms give separate\npowers of $t$. Different exponent vectors $a$ give distinct\nfrequencies $\\beta_a=\\sum a_i u_i/2$ in $K$. For any finite\nrelation over $K[t]$ let $B$ bound its polynomial degrees.\nFix $a$ and apply\n$$\n   \\prod_{c\\ne a}(d/dt-\\beta_c)^{B+1}\n$$\nover the remaining frequencies. This kills each of their\nterms. After removing $\\exp(t\\beta_a)$ the operator on the\nchosen coefficient is a product of invertible maps on\npolynomials of degree at most $B$. Each has a nonzero scalar\npart and a nilpotent derivative, with inverse given by a\nfinite geometric sum. This proves injectivity and permits\npassage to fractions. The argument includes an empty\nCartan with both coefficient fields equal to $\\mathbf C$.",
+      "uses": [
+        "ACZ2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $b\\in\\mathbf C^r$, $\\xi\\in(\\mathbf C^\\times)^r$ define\n$S(h_i)=h_i+b_i$, $S(q_i)=\\xi_i q_i$. This is an automorphism\nof $\\mathcal F$ commuting with the $\\nabla_i$. If\n$\\xi^{2\\alpha}=1$ on all roots, $S$ fixes\n$q^{-2\\alpha}-1$ for each root. These are nonzero, with\nimages under $\\iota$ of order one and first coefficient\n$-\\alpha(u)$. This uses the actual roots, including the\nindividual long roots of the symplectic algebra. No regular\nvalue of a specialized $u$ has to be chosen.",
+      "uses": [
+        "ACZ2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
