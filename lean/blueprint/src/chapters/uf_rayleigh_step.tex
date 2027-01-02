@@ -1,0 +1,110 @@
+\chapter{One perturbation of a Rayleigh quotient}
+\label{chap:uf_rayleigh_step}
+
+For JAMS A-2.1 and issue \#809 work on a real inner product space, possibly
+incomplete. In the application it will be the underlying real space of the smooth
+vectors. The estimates are finite. They do not yet select a sequence or prove a
+polynomial bound.
+
+\begin{definition}[Perturbation and centering]
+  \label{def:urs_move}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleighStep, BMSZ.Theory.Paper.JAMS.rayleighUnit, BMSZ.Theory.Paper.JAMS.rayleighShift}
+  \leanok
+  For a real linear operator $D$ let $u=v+tDv$ and use the normalization
+  $z=\|u\|^{-1}u$ when the norm is positive. Center an operator $T$ at
+  $\beta\in\mathbf R$ by $T-\beta I$.
+\end{definition}
+
+\begin{lemma}[Control of the perturbed vector]
+  \label{thm:urs_norm}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_time, BMSZ.Theory.Paper.JAMS.rayleigh_perturb, BMSZ.Theory.Paper.JAMS.rayleigh_size}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_inverse, BMSZ.Theory.Paper.JAMS.rayleigh_unit, BMSZ.Theory.Paper.JAMS.rayleigh_unit_step}
+  \leanok
+  \uses{def:urs_move}
+  Assume $\|Dx\|\le C\|x\|$ and take $t>0$ with $tC\le1/2$. Such a choice exists for
+  any nonnegative $C$. For unit $v$ we have $1/2\le\|u\|\le3/2$. Thus $z$ is unit,
+  $u=\|u\|z$ and $0<\|u\|^{-1}\le2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $t=1/(2(C+1))$ for $C\ge0$. The norm of the correction is at most $1/2$.
+  Apply the triangle inequality first to the sum and then to its difference with the
+  correction. Divide by the positive norm.
+\end{proof}
+
+\begin{lemma}[Gain before normalization]
+  \label{thm:urs_gain}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_lower, BMSZ.Theory.Paper.JAMS.rayleigh_expansion, BMSZ.Theory.Paper.JAMS.rayleigh_remainder}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_gain}
+  \leanok
+  \uses{def:urs_move}
+  If $D$ is symmetric then $(Du,u)\ge(Dv,v)+t\|Dv\|^2$ under the preceding operator
+  and step bounds.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand both entries. The cross terms give $2t\|Dv\|^2$ by symmetry. The last term
+  $t^2(D(Dv),Dv)$ is at least $-t^2 C\|Dv\|^2$ by Cauchy--Schwarz. Use $tC\le1/2$.
+\end{proof}
+
+\begin{theorem}[Control of the original residual]
+  \label{thm:urs_estimate}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_quadratic, BMSZ.Theory.Paper.JAMS.rayleigh_upper, BMSZ.Theory.Paper.JAMS.rayleigh_step_estimate}
+  \leanok
+  \uses{thm:urs_norm,thm:urs_gain}
+  For unit $v$ and symmetric $D$ as above, if $\varepsilon\ge0$,
+  $(Dv,v)\ge-\varepsilon$ and $(Dz,z)\le\varepsilon$, then
+  $t\|Dv\|^2\le4\varepsilon$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By quadratic scaling $(Du,u)=\|u\|^2(Dz,z)\le3\varepsilon$. Compare with the lower
+  estimate and use the input bound.
+\end{proof}
+
+\begin{lemma}[The old seminorm error]
+  \label{thm:urs_test}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_test_scale, BMSZ.Theory.Paper.JAMS.rayleigh_test}
+  \leanok
+  \uses{thm:urs_norm}
+  With the norm and step hypotheses on $D,t$ and unit $v$, let $p$ be nonnegative,
+  subadditive and homogeneous for positive real scalars. If $p(Dv)\le Kp(v)$, then
+  $p(z)\le2(1+tK)p(v)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use subadditivity on $u$ and the stated bound for $p(Dv)$. Apply positive
+  homogeneity at $\|u\|^{-1}\le2$.
+\end{proof}
+
+\begin{lemma}[The old operator residuals]
+  \label{thm:urs_old}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_commutator, BMSZ.Theory.Paper.JAMS.rayleigh_error, BMSZ.Theory.Paper.JAMS.rayleigh_map}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_old}
+  \leanok
+  \uses{thm:urs_norm}
+  Under the same norm and step hypotheses with unit $v$, if $A$ is real linear and
+  $\|ADv-DAv\|\le e$, then $\|Az\|\le2((1+tC)\|Av\|+te)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $Au=Av+tD(Av)+t(ADv-DAv)$. Bound the first two terms by $(1+tC)\|Av\|$ in
+  norm, add the last bound and normalize.
+\end{proof}
+
+\begin{lemma}[Centering both operators]
+  \label{thm:urs_shift}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_shift, BMSZ.Theory.Paper.JAMS.rayleigh_shift_form, BMSZ.Theory.Paper.JAMS.rayleigh_shift_unit}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_shift_bound, BMSZ.Theory.Paper.JAMS.rayleigh_shift_test, BMSZ.Theory.Paper.JAMS.rayleigh_shift_commutator}
+  \leanok
+  \uses{def:urs_move}
+  For $D=T-\beta I$ symmetry of $T$ implies symmetry of $D$. On units
+  $(Dv,v)=(Tv,v)-\beta$. Operator norm and seminorm bounds for $T$ increase by at
+  most $|\beta|$. For $A=S-\lambda I$ the commutator $AD-DA$ equals $ST-TS$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the inner products and use the unit norm. Apply the triangle inequality and
+  absolute homogeneity for the two bounds. In the commutator all terms involving
+  either scalar cancel by linearity.
+\end{proof}

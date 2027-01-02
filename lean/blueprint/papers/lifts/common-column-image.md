@@ -120,3 +120,5 @@ It gives either the polynomial test or the least dyadic exponents
 and unit vectors of the exceptional sequence, including the
 all-vector inequality at those exponents. This step does not exclude
 the second case.
+
+[The finite Rayleigh comparison](rayleigh-step.md) controls one perturbation toward selecting a frequency on the exceptional branch.

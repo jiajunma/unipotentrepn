@@ -1,0 +1,116 @@
+\chapter{The diagonal factor of a real upper isometry}
+\label{chap:induced_levi_diagonal}
+
+For JAMS A-9.5 and issue \#689 use a finite index set with integer levels in
+$[-1,1]$. On complex matrices let the real linear maps $C,s$ preserve all grades,
+fix the unit and preserve and reverse products, respectively. These are the
+equations in a given adapted frame. Comparison with the defining group, determinant
+and component restrictions and the lift to a cover are separate.
+
+\begin{definition}[Matrix readings and isometries]
+  \label{def:ild_block}
+  \lean{BMSZ.Theory.LeviExtension.leviBlock, BMSZ.Theory.LeviExtension.leviSupport, BMSZ.Theory.LeviExtension.leviParabolic}
+  \lean{BMSZ.Theory.LeviExtension.leviDiagonal}
+  \leanok
+  Let $E_j$ read only the entries whose row level minus column level is $j$ and let
+  $D=E_0$. Upper support means that entries with negative difference vanish. For
+  $C(p)=p$ and $s(p)p=1$, say $p$ is a real upper isometry if it has upper support
+  and a diagonal isometry if it has grade zero.
+\end{definition}
+
+\begin{lemma}[Reading one grade]
+  \label{thm:ild_read}
+  \lean{BMSZ.Theory.LeviExtension.levi_block_grade, BMSZ.Theory.LeviExtension.levi_block_add, BMSZ.Theory.LeviExtension.levi_block_scalar}
+  \lean{BMSZ.Theory.LeviExtension.levi_block_own, BMSZ.Theory.LeviExtension.levi_block_other, BMSZ.Theory.LeviExtension.levi_grade_unit}
+  \lean{BMSZ.Theory.LeviExtension.levi_read_diagonal}
+  \leanok
+  \uses{def:ild_block}
+  The reading $E_j$ is real linear, sends all matrices to grade $j$, fixes that
+  grade and kills every other grade. In particular $D(1)=1$ and $D(d+(x+h))=d$ when
+  $d,x,h$ have grades $0,1,2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Check the conditional entry formula at each pair of indices. In a diagonal
+  position the levels agree. Apply additivity to the three summands and use
+  disjointness of distinct grades.
+\end{proof}
+
+\begin{lemma}[The support decomposition]
+  \label{thm:ild_upper}
+  \lean{BMSZ.Theory.LeviExtension.levi_support_decomposition, BMSZ.Theory.LeviExtension.levi_support_of_grades, BMSZ.Theory.LeviExtension.levi_diagonal_real}
+  \leanok
+  \uses{thm:ild_read}
+  Upper support is equivalent to a sum of grades zero, one and two. In that case
+  $p=Dp+(E_1p+E_2p)$, and $C(p)=p$ implies $C(Dp)=Dp$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Every nonnegative difference is at most two. Read the three possibilities and use
+  vanishing for the remaining differences. Conversely all three summands vanish
+  there. Apply $C$ to the decomposition and read grade zero.
+\end{proof}
+
+\begin{lemma}[The actual diagonal isometry]
+  \label{thm:ild_diag}
+  \lean{BMSZ.Theory.LeviExtension.levi_form_expansion, BMSZ.Theory.LeviExtension.levi_form_diagonal, BMSZ.Theory.LeviExtension.levi_diagonal_isometry}
+  \lean{BMSZ.Theory.LeviExtension.levi_diagonal, BMSZ.Theory.LeviExtension.levi_diagonal_right, BMSZ.Theory.LeviExtension.levi_diagonal_return}
+  \leanok
+  \uses{thm:ild_upper}
+  For upper $p$ one has $D(s(p)p)=s(Dp)Dp$. Thus for a real upper isometry the
+  diagonal $d=Dp$ is a real diagonal isometry and $s(d)$ is its two-sided inverse.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $p=d+(x+h)$. The product of the strict parts is $s(x)x$, since all other
+  terms would have degree at least three. All products except $s(d)d$ now have
+  positive grade. Read grade zero on both sides of the isometry equation. A left
+  inverse is a right inverse for square complex matrices.
+\end{proof}
+
+\begin{lemma}[The unit diagonal factor]
+  \label{thm:ild_factor}
+  \lean{BMSZ.Theory.LeviExtension.levi_strip_diagonal, BMSZ.Theory.LeviExtension.levi_factor_real, BMSZ.Theory.LeviExtension.levi_factor_isometry}
+  \lean{BMSZ.Theory.LeviExtension.levi_unit_factor, BMSZ.Theory.LeviExtension.levi_exists_factorization}
+  \leanok
+  \uses{thm:ild_diag}
+  For each real upper isometry, $y=s(d)p$ is a real upper isometry of unit diagonal
+  and $p=dy=d\,n(a,u)$ for real skew matrices $a,u$ of grades one and two. Here
+  $n(a,u)=1+(a+u+a^2/2)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The strict terms of $y$ are $s(d)x,s(d)h$. Cancel $d$ in $dC(y)=dy$ and use
+  $s(y)s(d)dy=1$. Apply the real upper chart with unit diagonal to $y$.
+\end{proof}
+
+\begin{theorem}[The full upper matrix locus]
+  \label{thm:ild_iff}
+  \lean{BMSZ.Theory.LeviExtension.levi_diagonal_product, BMSZ.Theory.LeviExtension.levi_diagonal_product_grades, BMSZ.Theory.LeviExtension.levi_construct}
+  \lean{BMSZ.Theory.LeviExtension.levi_factorization}
+  \leanok
+  \uses{thm:ild_factor}
+  The real upper isometries are precisely all products of a real diagonal isometry
+  and a chart matrix with arbitrary real skew coordinates of the indicated grades.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Existence was proved above. Conversely the two factors satisfy the real and form
+  equations, hence so does their product. Left multiplication by a grade zero matrix
+  preserves the grades of the two strict terms. Thus the product has upper support
+  with the given diagonal.
+\end{proof}
+
+\begin{theorem}[Uniqueness in matrix space]
+  \label{thm:ild_unique}
+  \lean{BMSZ.Theory.LeviExtension.levi_read_factors, BMSZ.Theory.LeviExtension.levi_unique}
+  \leanok
+  \uses{thm:ild_read,thm:ild_iff}
+  For $p=d\,n(a,u)$ as above, the reading $Dp$ gives $d$ and the skew part of
+  $s(Dp)p$ is $a+u$. In particular $d,a,u$ are unique as matrices.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Read grade zero of the product and cancel the diagonal. Use the skew part identity
+  on $n(a,u)$ and separate the two remaining grades.
+\end{proof}

@@ -84,3 +84,5 @@ elements in the [translation formulas](verma-translations.md).
 Determining the actual basal rows, proving strict vanishing in
 the cell model and identifying the special constituent remain in
 [#721](https://github.com/jiajunma/unipotentrepn/issues/721).
+
+The [rank-one criterion](rank-column.md) proves simplicity and multiplicity one directly from a nonzero rank-one operator on the full space.

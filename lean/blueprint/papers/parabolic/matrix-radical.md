@@ -89,3 +89,5 @@ This proves the claim in the defining matrix space under the stated
 grading and transpose hypotheses. Identification with each actual
 parabolic, passage to a central cover, the diagonal determinant
 and the induced module comparison remain separate.
+
+[Diagonal extraction](levi-diagonal.md) recovers the three factors also for upper isometries with arbitrary diagonal.
