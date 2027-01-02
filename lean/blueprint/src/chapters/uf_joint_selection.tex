@@ -1,0 +1,100 @@
+\chapter{Simultaneous selection on a finite family}
+\label{chap:uf_joint_selection}
+
+For JAMS A-2.1 and issue \#809 take a finite set $F$ of labels, seminorms $b_i$ on a
+real inner product space, and real linear maps $T_{j,i}$. On one tail assume
+symmetry, bounds $M,K\ge0$ in the norm and seminorm respectively, and a common bound
+$e_i\to0$ for the commutators in operator norm. Application to the rescaled tests,
+trace equations, exclusion and the positive integration step \#808 remain separate.
+
+\begin{definition}[The old errors]
+  \label{def:ujs_family}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleighFamily}
+  \leanok
+  For a finite set $E$ and real values $a_k$ let $R(E,a;i,v,\delta)$ mean that
+  $b_i(v)\le\delta$ and $\|T_{k,i}v-a_kv\|\le\delta$ for $k\in E$. Attainability
+  requires a unit witness for every positive tolerance and every starting index.
+\end{definition}
+
+\begin{lemma}[A common tolerance]
+  \label{thm:ujs_tolerance}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_weaken, BMSZ.Theory.Paper.JAMS.rayleigh_joint_small, BMSZ.Theory.Paper.JAMS.rayleigh_joint_ratio}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_tolerance, BMSZ.Theory.Paper.JAMS.rayleigh_joint_test, BMSZ.Theory.Paper.JAMS.rayleigh_joint_error}
+  \leanok
+  \uses{def:ujs_family}
+  The test increases with tolerance. For $C,L\ge0$, $t>0$ and $\delta>0$ one can
+  take $\tau>0$ with $2(1+tL)\tau\le\delta$ and $2(1+tC+t)\tau\le\delta$. Eventually
+  $e_i\le\tau$. These bounds absorb the seminorm estimate and the sum of residual
+  and commutator errors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use transitivity in every inequality. Take the minimum of the two quotients with
+  positive denominators, use convergence to zero and distribute the positive factors
+  in the two estimates.
+\end{proof}
+
+\begin{lemma}[Uniform stability of previous errors]
+  \label{thm:ujs_stable}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_keep, BMSZ.Theory.Paper.JAMS.rayleigh_joint_old, BMSZ.Theory.Paper.JAMS.rayleigh_joint_vector}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_stable}
+  \leanok
+  \uses{thm:ujs_tolerance}
+  For $E\subseteq F$, $j\in F$, $\beta\in\mathbf R$ put $D_i=T_{j,i}-\beta I$,
+  $C=M+|\beta|$, $L=K+|\beta|$. If $t>0$ and $tC\le1/2$, the normalization of
+  $v+tD_iv$ meets every prescribed old tolerance for unit inputs meeting a
+  sufficiently small old tolerance on a common tail.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By the one-step estimates the seminorm is at most $2(1+tL)\tau$. Centering does
+  not change the commutators. Each old residual is bounded by $2((1+tC)\tau+t\tau)$.
+  Use the same tail and the same tolerance for all labels.
+\end{proof}
+
+\begin{lemma}[Insertion of a label]
+  \label{thm:ujs_insert}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_extend, BMSZ.Theory.Paper.JAMS.rayleigh_joint_update, BMSZ.Theory.Paper.JAMS.rayleigh_joint_preserve}
+  \leanok
+  \uses{thm:ujs_stable}
+  An attainable list on $E$ extends to one on $E\cup\{j\}$ without changing any
+  value on $E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a new label apply the threshold argument using stability and update just its
+  coordinate. Split membership in the insertion into the two cases. For a repeated
+  label retain the original list.
+\end{proof}
+
+\begin{lemma}[First label]
+  \label{thm:ujs_first}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_empty, BMSZ.Theory.Paper.JAMS.rayleigh_joint_begin, BMSZ.Theory.Paper.JAMS.rayleigh_joint_first}
+  \leanok
+  \uses{thm:ujs_stable}
+  Suppose $j_0\in F$ and on every tail there are unit witnesses with arbitrarily
+  small seminorm and expectation for $j_0$ at least $c$. Then the singleton admits a
+  list with first value at least $c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The witnesses give attainability for the empty list. Apply first threshold
+  selection with its lower bound and use that constant value for the singleton.
+\end{proof}
+
+\begin{theorem}[Preserving a lower bound through selection]
+  \label{thm:ujs_positive}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_induct, BMSZ.Theory.Paper.JAMS.rayleigh_joint_all, BMSZ.Theory.Paper.JAMS.rayleigh_joint_witness}
+  \lean{BMSZ.Theory.Paper.JAMS.rayleigh_joint_positive}
+  \leanok
+  \uses{thm:ujs_first,thm:ujs_insert}
+  Under the first witness condition the entire family admits an attainable list with
+  $a_{j_0}\ge c$. In particular this holds for given units with seminorm tending to
+  zero and expectation eventually at least $c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Adjoin a finite set of labels to the singleton by induction. Each step preserves
+  the first value. Take all of $F$. For given units take an index beyond the
+  starting index and both eventual bounds.
+\end{proof}

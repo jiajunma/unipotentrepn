@@ -1,0 +1,95 @@
+\chapter{The diagonal action on the real radical}
+\label{chap:induced_levi_action}
+
+For JAMS A-9.5 and issue \#689 take square complex matrices with the given grading
+and real linear maps $C,s$ fixing $1$. Suppose $C$ preserves products and $s$
+reverses products and preserves grades. For the diagonal let $d$ have grade zero,
+$C(d)=d$ and $s(d)d=1$. The free block comparison, determinants and identification
+for the specified group and cover are separate.
+
+\begin{definition}[Two-sided multiplication]
+  \label{def:ila_sand}
+  \lean{BMSZ.Theory.LeviExtension.leviSandwich}
+  \leanok
+  For matrices $d,r$ put $D_{d,r}(x)=dxr$, a real linear map.
+\end{definition}
+
+\begin{lemma}[Inverse diagonals]
+  \label{thm:ila_pair}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_apply, BMSZ.Theory.LeviExtension.levi_action_one, BMSZ.Theory.LeviExtension.levi_action_reverse}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_multiply, BMSZ.Theory.LeviExtension.levi_action_cancel, BMSZ.Theory.LeviExtension.levi_action_real_inverse}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_adjoint_inverse, BMSZ.Theory.LeviExtension.levi_action_inverse}
+  \leanok
+  \uses{def:ila_sand}
+  For $r=s(d)$ the map $D_{d,r}$ is unital and multiplicative with inverse
+  $D_{r,d}$. The matrix $r$ is itself a diagonal, with $C(r)=r$ and $s(r)=d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Square matrices give $dr=1$ from $rd=1$. Regroup and cancel the two adjacent
+  factors in each product or composition. Applying $C$ to $rd=1$ gives $C(r)d=1$,
+  and applying $s$ to $dr=1$ gives $s(r)r=1$. Multiply on the right by the
+  appropriate inverse and use grade preservation at zero.
+\end{proof}
+
+\begin{lemma}[Real skew slices]
+  \label{thm:ila_real}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_grade, BMSZ.Theory.LeviExtension.levi_action_real, BMSZ.Theory.LeviExtension.levi_action_skew}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_slice}
+  \leanok
+  \uses{thm:ila_pair}
+  At each grade the slice of real skew matrices is stable under $D_{d,r}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The grades add to the original grade. Multiplicativity of $C$ gives $C(dxr)=dxr$
+  for $C(x)=x$. For $s(x)=-x$ the reversed product gives $s(dxr)=s(r)s(x)s(d)=-dxr$.
+\end{proof}
+
+\begin{lemma}[Both coordinates]
+  \label{thm:ila_coords}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_restrict, BMSZ.Theory.LeviExtension.levi_action_coordinates, BMSZ.Theory.LeviExtension.levi_action_compose}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_bijective}
+  \leanok
+  \uses{thm:ila_real,thm:ila_pair}
+  On the product of the full real skew slices in grades one and two, conjugation
+  defines a bijective real linear map $A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict each linear map and take the product. Repeat with the inverse diagonal.
+  The composites are the identity on both matrix values and hence on the
+  coordinates.
+\end{proof}
+
+\begin{lemma}[Law and chart]
+  \label{thm:ila_chart}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_bracket, BMSZ.Theory.LeviExtension.levi_action_correction, BMSZ.Theory.LeviExtension.levi_action_law}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_polynomial, BMSZ.Theory.LeviExtension.levi_action_chart}
+  \leanok
+  \uses{thm:ila_coords,thm:ila_pair}
+  The map $A$ preserves the radical product with half commutator. The polynomial
+  chart $n(x,z)=1+x+z+x^2/2$ satisfies $dn(p)r=n(Ap)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linearity and multiplicativity transport the half commutator to the half
+  commutator of the images. This gives the second coordinate of the product, the
+  first being additive. The same rules and preservation of $1$ give the polynomial
+  identity.
+\end{proof}
+
+\begin{theorem}[Every lift of the diagonal]
+  \label{thm:ila_cover}
+  \lean{BMSZ.Theory.LeviExtension.levi_action_project, BMSZ.Theory.LeviExtension.levi_action_power, BMSZ.Theory.LeviExtension.levi_action_lift}
+  \leanok
+  \uses{thm:ila_coords,thm:ila_chart}
+  For a homomorphism to the matrix monoid with central identity fibre killed by the
+  given positive exponent, fix a section over the chart. The same $A$ gives
+  $gL(p)g^{-1}=L(Ap)$ for the power lift $L$ and every $g$ over $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The image of $g^{-1}$ is a left inverse of $d$, hence equals $r$. Apply the power
+  conjugation identity using the chart equality and linearity of $A$.
+\end{proof}

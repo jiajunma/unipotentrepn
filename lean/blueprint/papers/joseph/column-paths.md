@@ -76,3 +76,5 @@ and the preservation of the indicated line for a step in that degree.
 The argument does not assert that all nonzero sandwiches are paths.
 The geometric comparison and the other bimodule constituents are
 also open.
+
+[The first block on the whole representation](path-block.md) applies path constancy and the matrix lift to a two-sided span.

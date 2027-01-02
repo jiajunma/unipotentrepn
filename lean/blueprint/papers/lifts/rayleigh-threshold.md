@@ -75,3 +75,5 @@ This supplies one extension given stability. Stability for the
 actual finite family, iteration, the chart identities and the trace
 argument are further requirements for excluding the exceptional
 sequence in the polynomial estimate.
+
+[Finite simultaneous selection](joint-selection.md) proves stability and preserves a lower bound through all the insertions.

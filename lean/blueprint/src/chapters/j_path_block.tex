@@ -1,0 +1,89 @@
+\chapter{The first matrix block along paths}
+\label{chap:j_path_block}
+
+For Counting (3.19) and issue \#880 let $P$ be a finite-dimensional complex
+representation of a finite group $G$ on $V$. Write $A=\mathbf C[G]$,
+$P(c)x=\ell(x)v$ with $\ell,v$ nonzero, and $S=Av\subset V$ with its restricted
+action. The rank formulas and the hypotheses about arrows and strict terms in the
+basal basis remain to be verified.
+
+\begin{lemma}[Right translates detect the column]
+  \label{thm:jdb_separate}
+  \lean{BMSZ.Counting.JInduction.rank_right_translate, BMSZ.Counting.JInduction.rank_right_witness, BMSZ.Counting.JInduction.rank_right_separate}
+  \leanok
+  The restriction of $P(c[h])$ to $S$ takes $z$ to $\ell(P(h)z)v$. The common kernel
+  over all $h\in G$ is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the rank formula after translation. Every nonzero $z$ generates the simple
+  column, on which $\ell$ is nonzero. Thus some translate has nonzero pairing and
+  the displayed vector is nonzero.
+\end{proof}
+
+\begin{lemma}[The canonical lift lies in the span]
+  \label{thm:jdb_lift}
+  \lean{BMSZ.Counting.JInduction.rank_matrix_expression, BMSZ.Counting.JInduction.rank_matrix_mem}
+  \leanok
+  \uses{thm:jdb_separate}
+  For each endomorphism $B$ of $S$, its matrix lift $M(B)$ has an expression $\sum_h
+  M(A_h)c[h]$. It belongs to every subspace $W\subseteq A$ containing $c$ and stable
+  under left and right multiplication by $A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the common kernel expression for the matrix lift, factoring $B$ through the
+  family of translates and extending from its image. Each right translate lies in
+  $W$, as do the left products and their sum.
+\end{proof}
+
+\begin{lemma}[The copy in the original representation]
+  \label{thm:jdb_copy}
+  \lean{BMSZ.Counting.JInduction.rank_inclusion_injective, BMSZ.Counting.JInduction.rank_matrix_split, BMSZ.Counting.JInduction.rank_matrix_copy}
+  \lean{BMSZ.Counting.JInduction.rank_matrix_left_inverse, BMSZ.Counting.JInduction.rank_matrix_fixed}
+  \leanok
+  The inclusion $i:S\to V$ has an equivariant retraction $q$. For any such splitting
+  $iq$ fixes $S$ and $P(M(B))=iBq$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The inclusion is injective by subtype equality. Split it by semisimplicity and
+  evaluate $qi=1$ pointwise. The column occurs once and $i$ is nonzero since
+  $v\ne0$. Apply the multiplicity-one formula for the lift.
+\end{proof}
+
+\begin{theorem}[The image and the kernel]
+  \label{thm:jdb_block}
+  \lean{BMSZ.Counting.JInduction.rank_matrix_factor, BMSZ.Counting.JInduction.rank_matrix_kernel, BMSZ.Counting.JInduction.rank_matrix_lower}
+  \lean{BMSZ.Counting.JInduction.rank_matrix_upper, BMSZ.Counting.JInduction.rank_matrix_block}
+  \leanok
+  \uses{thm:jdb_lift,thm:jdb_copy}
+  If $W$ is as above and $P(a)V\subseteq S$ for $a\in W$, then
+  $P(W)=\{iBq:B\in\operatorname{End}(S)\}$. On $W$ the actions on $V$ and $S$ have
+  the same kernel.
+\end{theorem}
+\begin{proof}
+  \leanok
+  As $iq$ fixes the image, equivariance gives $P(a)=iqP(a)=iS(a)q$. This proves one
+  inclusion and one kernel implication. Restrict for the other kernel implication
+  and lift each $B$ for the other inclusion.
+\end{proof}
+
+\begin{theorem}[The first block from a family]
+  \label{thm:jdb_path}
+  \lean{BMSZ.Counting.JInduction.rank_path_values, BMSZ.Counting.JInduction.rank_span_values, BMSZ.Counting.JInduction.rank_path_span_values}
+  \lean{BMSZ.Counting.JInduction.rank_span_anchor, BMSZ.Counting.JInduction.rank_path_block}
+  \leanok
+  \uses{thm:jdb_copy,thm:jdb_block}
+  Let $W$ be stable on both sides and equal to the sum of the span of rank-one
+  elements $c_j$ and a subspace acting by zero. Suppose $c$ is one of these elements
+  and every label is reachable from its label by steps preserving the row or column
+  line. Then there is a splitting as above with the asserted image and kernel.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The chosen element belongs to the span. By path constancy all columns generate
+  $S$. The image condition passes to the span by linearity and to the sum by the
+  vanishing hypothesis. Split the inclusion and apply the image and kernel
+  computation.
+\end{proof}

@@ -82,3 +82,5 @@ and local section inputs. It uses the full preimage of the Levi in
 the conjugation formula. Realizing the coordinate action for each
 Levi element, selecting the specified group and its lift, smooth
 regularity and the modulus computation remain separate.
+
+[The diagonal action](levi-action.md) identifies the coordinate transformation in the real skew slices.
