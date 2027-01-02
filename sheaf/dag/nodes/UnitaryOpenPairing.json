@@ -1,0 +1,81 @@
+{
+  "id": "UnitaryOpenPairing",
+  "kind": "statement",
+  "source": "A-2.1, (UT10)–(UT11) on the open set in the unitary double",
+  "statement": "On compactly supported continuous sections of the open orbit the fibre integral in (UT11) has normalized covariance with trivial linear character. Its inner product is (UT10), and such images span a dense subspace of the full induced Hilbert space.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "UnitaryFlagFrames",
+    "UnitaryGroupHaar",
+    "UnitaryVectorIntegrals",
+    "PositiveParabolicInduction",
+    "UnitaryProductIntegral",
+    "UnitaryDensityLp"
+  ],
+  "bmsz": {
+    "issue": 432,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT10)–(UT11) on the open set in the unitary double.",
+  "proof": [
+    {
+      "text": "For compact support inside the open orbit define\n$$\n T(F,w)(l)=\\int_{G_W} f_l(\\eta)\\,\\sigma(\\eta^{-1})w\\,d\\eta .\n$$\nThe signs cancel. For compact frames the fibre supports lie in a common compact set. Indeed over finitely many smaller base charts with compact closure this follows by continuity of the inverse isometry coordinates on the compact support, and changing compact frames uses a compact set of translations. Thus the Hilbert integral is continuous in $l$ by strong continuity and compact domination. By the formula of UnitaryFlagFrames and the substitution $\\eta=\\xi p_0$,\n$$\n T(F,w)(lp)=\\delta_{P_Z}(p)^{-1/2}\\sigma(p_0)^{-1}T(F,w)(l).\n$$\nNo character of the linear block appears. Left multiplication on $Z$ acts by the inverse change in $l$, and $\\eta=h\\xi$ proves $T(\\Pi(h)F,\\sigma(h)w)=T(F,w)$.",
+      "uses": [
+        "UnitaryFlagFrames",
+        "UnitaryGroupHaar",
+        "UnitaryVectorIntegrals",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Expand the inner product, linear in the first entry. In the two fibre variables $s,\\eta$ the integrand is\n$$\n f_l(s)\\overline{f'_l(\\eta)}\n (\\sigma(s^{-1})w,\\sigma(\\eta^{-1})w').\n$$\nThe coefficient equals $(\\sigma(\\eta s^{-1})w,w')$. Put $h=\\eta s^{-1}$, preserving Haar by inversion and translation. All integrals here are over compact supports and bounded, so Fubini and the product formula in UnitaryFlagFrames give precisely (UT10). This calculation fixes both the inverse in (UT11) and the placement of the positive half modulus.",
+      "uses": [
+        "UnitaryFlagFrames",
+        "UnitaryProductIntegral",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In one local compact frame take a continuous base bump $a$ supported inside the chart, and take nonnegative fibre bumps $b$ of Haar mass one supported in shrinking neighborhoods of the identity. Use $a(l)b(\\eta)$ as the local function, projecting $b$ to $(b(\\eta)-b(\\epsilon\\eta))/2$ if the genuine deck element $\\epsilon$ occurs. This projection leaves the integral unchanged by the sign of $\\sigma$. The coordinate formula reconstructs a compactly supported section of the open orbit by transport and extension by zero. The difference of its output from $a(l)w$ in the chart has norm at most $|a(l)|\\sup_{\\eta\\in\\operatorname{supp}b}\\|\\sigma(\\eta^{-1})w-w\\|$, using the unprojected bumps. It tends uniformly to zero. This works for a point or a discrete kernel as well. Such base sections with $w$ in the dense input test space span a dense subspace by the local simple-function approximation of normalized induction. This proves the assertion for the whole induced Hilbert space.",
+      "uses": [
+        "UnitaryFlagFrames",
+        "UnitaryGroupHaar",
+        "UnitaryDensityLp",
+        "UnitaryVectorIntegrals",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

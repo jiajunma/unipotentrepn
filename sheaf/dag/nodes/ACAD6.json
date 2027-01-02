@@ -9,8 +9,11 @@
   "proof_deps": [
     "ACAD3",
     "ACAD4",
-    "ACAD5",
-    "PositiveParabolicInduction"
+    "UnitaryOpenPairing",
+    "UnitaryFlagFrames",
+    "UnitaryProductIntegral",
+    "PositiveParabolicInduction",
+    "UnitaryFlagMinor"
   ],
   "bmsz": {
     "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
@@ -28,24 +31,41 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "The compactly supported calculation of UnitaryOpenPairing followed by a single absolute truncation in the squared norm.",
   "proof": [
     {
-      "text": "For a section of compact support in this open\nwrite its fibre function at base frame $l$ as\n$f_l$. Map it, together with the input vector, to\n$$\n  \\mathcal T(F,w)(l)=\n          \\int_{G_W} f_l(\\eta)\\sigma(\\eta^{-1})w\\,d\\eta .\n                                                            \\tag{UT11}\n$$\nThe signs cancel. The small diagonal action is\ntrivial after integration and the residual\ntranslation gives $\\sigma(p_0)$. This proves\nthe indicated normalized equivariance. The inner\nproduct of two such images equals (UT10) by\n$s=h^{-1}\\eta$ and\n$$\n  (\\sigma(\\eta s^{-1})w,w')\n       =(\\sigma(s^{-1})w,\\sigma(\\eta^{-1})w').\n$$\nFor continuous compact-picture sections cut off\nwithin the open by functions between zero and one\ntending pointwise to one there. The squared norm\nof a difference of outputs is (UT10) with the two\ndifferences inserted. The preceding absolute\nintegral dominates it up to a factor four. Dominated\nconvergence proves the Cauchy criterion, independence\nof the cutoffs, equivariance by transport of cutoffs,\nand the same pairing identity. The extended map is\ncontinuous for the supremum norm at fixed $w$.",
+      "text": "On a continuous section $F$ compactly supported inside the open orbit take the normalized map\n$$\n \\mathcal T(F,w)(l)=\\int_{G_W} f_l(\\eta)\\sigma(\\eta^{-1})w\\,d\\eta .\n                                                               \\tag{UT11}\n$$\nUnitaryOpenPairing proves the normalized covariance, equivariance, density and inner product formula (UT10) there. To handle any continuous compact-picture section choose $0\\le a_j\\le1$ supported compactly in the open orbit, tending to one pointwise there. For instance cut off the sum of the squared projection minors of UnitaryFlagMinor at $1/j$ and $2/j$ in graph coordinates. A finite initial string of zero cutoffs does not matter.",
       "uses": [
         "ACAD3",
         "ACAD4",
-        "ACAD5",
+        "UnitaryOpenPairing",
+        "UnitaryFlagFrames",
+        "UnitaryProductIntegral",
+        "PositiveParabolicInduction",
+        "UnitaryFlagMinor"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By (UT10) the squared norm of $\\mathcal T(a_j F,w)-\\mathcal T(a_i F,w)$ is obtained with the two differences inserted in the flag integral. Its absolute integrand is bounded by four times the integrable function of ACAD4. For each $h$ both flag points involved lie inside the same open orbit almost everywhere, since $G_W$ preserves it. Thus the integrand tends to zero along any two indices tending to infinity. Product integration and dominated convergence give the Cauchy criterion in the induced Hilbert space. Comparing two choices by the same estimate gives independence. Likewise one can take any sequence of continuous open-supported sections uniformly bounded and converging pointwise there to the same section. Mixed pairings converge to (UT10) by the absolute bound. This also gives continuity of $\\mathcal T$ in the compact supremum norm for fixed $w$.",
+      "uses": [
+        "ACAD3",
+        "ACAD4",
+        "UnitaryOpenPairing",
+        "UnitaryFlagFrames",
+        "UnitaryProductIntegral",
         "PositiveParabolicInduction"
       ],
       "elementary": false
     },
     {
-      "text": "Its image spans a dense space. In a local compact\nframe multiply a base bump by a fibre bump of mass\none tending to the identity, projected to the\nrequired parity. Projection leaves (UT11) unchanged.\nStrong continuity gives the base bump times $w$\nin the limit. Such sections with $w$ in the dense\ntest space span a dense subspace by finite charts\nand scalar $L^2$ approximation. The uniform density\nafter (UT9) therefore suffices even for the original\ntensor span (AD6).",
+      "text": "Transporting the cutoffs by a fixed element of $G_Z$ or $G_W$ keeps compact supports inside the open and preserves the bound on the cutoffs. Passing the two transformation laws to the limit gives equivariance for $G_Z$ and the diagonal identity for $G_W$. The full range still contains the dense span from UnitaryOpenPairing. By ACAD3 the sum of the finite tensor images is uniformly dense among the continuous sections. Continuity at each fixed test $w$ now gives a dense span of outputs from exactly those tensors. There is no need to evaluate a noncompact fibre integral pointwise on arbitrary continuous sections.",
       "uses": [
         "ACAD3",
         "ACAD4",
-        "ACAD5",
+        "UnitaryOpenPairing",
+        "UnitaryFlagFrames",
+        "UnitaryProductIntegral",
         "PositiveParabolicInduction"
       ],
       "elementary": false

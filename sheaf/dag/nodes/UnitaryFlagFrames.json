@@ -1,0 +1,81 @@
+{
+  "id": "UnitaryFlagFrames",
+  "kind": "statement",
+  "source": "A-2.1, (UT10)–(UT11) on the open set in the unitary double",
+  "statement": "On the open orbit of ACAD5 a single normalization of the moving frame gives fibre Haar measure against compact base measure. For the compact model with left group action on Z the fibre functions satisfy f_{lp}(η)=δ(p)^(−1/2) f_l(η p₀⁻¹). This includes sheet changes and the absolute product of two sections.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAD5",
+    "TypeAFlagSplitting",
+    "ACAD2",
+    "UnitaryFlagMinor",
+    "PositiveParabolicInduction",
+    "UnitaryGroupHaar",
+    "UnitaryDensityChange",
+    "UnitaryProductIntegral"
+  ],
+  "bmsz": {
+    "issue": 432,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT10)–(UT11) on the open set in the unitary double.",
+  "proof": [
+    {
+      "text": "Use the section convention of (UT8), left covariance and right translation on the doubled group. A coset of $d$ is the plane $d^{-1}L$, where $L$ is the reference plane of (UT8). Fix $d_0$ carrying $L_0$ of ACAD5 to $L$. For $l\\in G_Z$ and $\\eta\\in G_W$ define\n$$\n f_l(\\eta)=c\\, F\\big(d_0(\\eta,l)^{-1}\\big)\n$$\nwith a fixed positive normalization $c$. The plane is $(\\eta,l)L_0$. Over the base $lE_0$ the isometry from $W$ to the middle space is $lj\\eta^{-1}$ modulo $lE_0$. It recovers the matrix of $\\eta$ uniquely. The lifts differ by the deck involution, and changing the lift in one factor multiplies the function by the prescribed sign. For $p\\in P_Z$ let $p_0$ use the actual residual lift of ACAD5. Factor\n$$\n (\\eta,lp)=(\\eta p_0^{-1},l)(p_0,p).\n$$\nBy ACAD5 the conjugate of $(p_0,p)$ in the reference stabilizer has scalar one and half modulus $|\\det a|^N=\\delta_{P_Z}(p)^{1/2}$. Its inverse is on the left in the formula for $f$. This gives exactly $f_{lp}(\\eta)=\\delta_{P_Z}(p)^{-1/2}f_l(\\eta p_0^{-1})$. The smaller action by $h$ changes the argument to $h^{-1}\\eta$ and the larger action by $z$ changes $l$ to $z^{-1}l$.",
+      "uses": [
+        "ACAD5",
+        "TypeAFlagSplitting",
+        "ACAD2",
+        "UnitaryFlagMinor"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take compact base frames $l\\in K_Z$ over $G_Z/P_Z$ and the invariant probability measure on the base. Local frames exist by the compact transitivity and local factorizations for this parabolic. Changing frames acts by right translation on the fibre with half modulus one. Pull back the density of $|F|^2$ in this moving frame and divide its coefficient by the product of base and fibre Haar densities. The resulting smooth positive ratio is independent of the section, as one sees by using a section nonvanishing near each point. It is invariant under $G_W\\times K_Z$ since the moving functions transform by the two left translations just computed, the original squared sections are densities, and the product measure is invariant under these translations. This action is transitive on the open orbit by the isometry coordinates. Thus the ratio is constant. Absorb its positive square root into $c$. On a cover normalize fibre Haar by pushforward, or include the fixed scale in $c$. No counting factor can depend on the base.",
+      "uses": [
+        "PositiveParabolicInduction",
+        "UnitaryGroupHaar",
+        "UnitaryDensityChange",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently for continuous compact-picture sections the inner product is the integral of $f_l(\\eta)\\overline{f'_l(\\eta)}$ over compact base and fibre. The complement is null. The same density equality applies to absolute products, also with $f_l(h^{-1}\\eta)$ in the first factor. In particular the absolute integrand used under (UT10) is transported before any cancellation or integration in $\\eta$. At $k=0$ the base is a point. At $W=0$ the fibre consists only of the identity on matrices, with the section parity on the possible two lifts.",
+      "uses": [
+        "UnitaryFlagMinor",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

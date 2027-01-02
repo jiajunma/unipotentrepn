@@ -95,7 +95,9 @@ uses the sum over signatures. [Compact transfer](../../../sheaf/dag/nodes/Unitar
 and [Lie differentiation](../../../sheaf/dag/nodes/UnitaryTestDerivative.json)
 identify the polynomial image in each quotient.
 [The coefficient at the doubled diagram](../../../sheaf/dag/nodes/UnitaryDoubledSelection.json)
-then isolates one signature.
+then isolates one signature. For (UT7) the [absolute overlap](../../../sheaf/dag/nodes/ACAD4.json)
+controls [truncation](../../../sheaf/dag/nodes/ACAD6.json) of the
+[open pairing](../../../sheaf/dag/nodes/UnitaryOpenPairing.json).
 
 ## Start at chapter 8
 

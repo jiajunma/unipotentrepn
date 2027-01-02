@@ -1,0 +1,71 @@
+{
+  "id": "UnitaryOverlapDisks",
+  "kind": "statement",
+  "source": "A-2.1, (UT10)–(UT11) on the open set in the unitary double",
+  "statement": "For N≥l≥2, 0≤r<1 and a real diagonal tail R′ with norm <1 write R=diag(r,R′). With probability Haar measures the integral of |det(1−RU)|^(−N) on U(l) is at most the first-coordinate mean of |1−rz|^(−N) times the tail integral on U(l−1) with the same exponent N.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "UnitaryGroupHaar",
+    "UnitaryProductIntegral",
+    "UnitaryMatrixPolar"
+  ],
+  "bmsz": {
+    "issue": 432,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT10)–(UT11) on the open set in the unitary double.",
+  "proof": [
+    {
+      "text": "In a block decomposition $U=\\left(\\begin{smallmatrix}z&b\\\\c&D\\end{smallmatrix}\\right)$, eliminate $1-rz$ to factor the determinant as\n$$\n (1-rz)\\det(I-R'M),\\qquad M=D+c r(1-rz)^{-1}b.\n$$\nFor input $(t,x)$ to $U$ let the output be $(t',y)$ and impose $t=rt'$. Solving gives $y=Mx$ and $\\|Mx\\|^2=\\|x\\|^2-(1-r^2)|t'|^2$. Now multiply $U$ independently on the left and right by $\\operatorname{diag}(1,L)$ and $\\operatorname{diag}(1,Q)$ with Haar unitary lower blocks. This leaves $z$ unchanged and replaces $M$ by $LMQ$. The averaged full integral is unchanged. Every integrand at fixed $R$ is bounded because $\\|R\\|<1$ and the parameter spaces are compact.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Diagonalize $M^\\dagger M$ and divide the images of its positive eigenvectors by their singular values. Complete these two orthonormal lists to get the singular value decomposition, including a possible kernel. Absorb both unitary factors into $L,Q$. The lower mean thus depends only on the diagonal singular values $s_j\\in[0,1]$. By Haar invariance we may also average independently over phases multiplying the $s_j$. For fixed other entries of modulus at most one, the determinant in a variable diagonal entry $\\zeta$ is affine by multilinearity, since the variation has rank at most one. It is nonzero throughout $|\\zeta|\\le1$ because the tail matrix in the determinant has norm at most $\\|R'\\|<1$. Thus the inverse $N$th power is $a(1-b\\zeta)^{-N}$ with $|b|<1$, including $b=0$.",
+      "uses": [
+        "UnitaryMatrixPolar",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $0\\le s<1$ the circle values of that power at radius $s$ are the averages of the boundary values against\n$$\n P_s(\\theta)=\\frac{1-s^2}{|1-se^{i\\theta}|^2}\n =\\sum_{j\\in\\mathbf Z}s^{|j|}e^{ij\\theta}.\n$$\nIndeed expand the geometric series on both sides and multiply $N$ copies for the inverse power. Absolute uniform convergence for fixed $s<1$ and $|b|<1$ permits termwise circle integration, which kills each nonzero frequency. The displayed nonnegative kernel has mean one. The triangle inequality and a second integration show that the circular mean of the modulus is at most its boundary mean. The case $s=1$ is equality. Apply successively to each phase. At all radii one the averaged lower matrix is Haar, by translation of $L$. The bound is independent of $U$, leaving exactly the asserted first-coordinate mean times the tail integral.",
+      "uses": [
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

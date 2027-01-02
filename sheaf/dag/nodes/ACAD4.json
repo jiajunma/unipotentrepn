@@ -9,7 +9,12 @@
   "proof_deps": [
     "ACAD2",
     "ACAP1",
-    "ACAP3"
+    "ACAP3",
+    "UnitaryOverlapDisks",
+    "UnitaryOverlapRadius",
+    "UnitaryGroupHaar",
+    "UnitaryDensityChange",
+    "UnitaryProductIntegral"
   ],
   "bmsz": {
     "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
@@ -27,32 +32,47 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Absolute flag overlap in the graph coordinate using the elementary disk and radius estimates.",
   "proof": [
     {
-      "text": "The pairing to descend from (UT9) is\n$$\n     \\int_{G_W}(\\Pi(h)F,F')(\\sigma(h)w,w')\\,dh ,            \\tag{UT10}\n$$\nwhere $\\Pi$ acts on the plane sections. We need\nabsolute integrability inside the flag integral\nuniformly for bounded compact supremum norms of\n$F,F'$. For an element of blocks $A,B,C,D_1$ on\nthe positive and negative parts of $D$, the new\ngraph is $U'=(C+D_1 U)(A+BU)^{-1}$. On the skew\ntangent coordinate of $\\delta U=UX$ the derivative\nis $X\\mapsto(A+BU)^{-\\dagger}X(A+BU)^{-1}$ by the\nblock isometry equations. Thus the half-density\nJacobian is $|\\det(A+BU)|^{-N}$. Absorb the compact\nfactors of $h^{\\pm1}$ in Haar measure. Up to the\nsupremum norms the absolute flag integral is bounded\nby\n$$\n  \\prod_i(\\cosh u_i)^{-N}\n       \\int_{\\mathrm U(N)}|\\det(1-RU)|^{-N}dU,\\qquad\n       R=\\operatorname{diag}(\\tanh u_i,0,\\ldots,0).\n$$\nThe zeros fill the unused positions.",
+      "text": "Use the continuous compact-picture sections of $\\Pi$ and input tests obeying (UT4). In\n$$\n \\int_{G_W}(\\Pi(h)F,F')_\\Pi\\,(\\sigma(h)w,w')\\,dh             \\tag{UT10}\n$$\ntake absolute values inside the first pairing, over the plane variable as well. Write the matrix acting on graphs in positive and negative blocks as $\\left(\\begin{smallmatrix}A&B\\\\ C&D_1\\end{smallmatrix}\\right)$. Put $M=A+BU$, invertible because the image null plane projects bijectively onto the positive part. Then $U'=(C+D_1U)M^{-1}$ and\n$$\n \\delta U'=(D_1-U'B)UXM^{-1},\\qquad\n U'^\\dagger\\delta U'=M^{-\\dagger}XM^{-1}\n$$\nfor $\\delta U=UX$, $X$ skew-Hermitian. For the last equality multiply on the left by $M^\\dagger$ and use $C^\\dagger D_1=A^\\dagger B$, $D_1^\\dagger D_1-B^\\dagger B=I$. The tangent determinant is $|\\det M|^{-2N}$ by diagonalizing the singular values, as for Hermitian congruence after multiplying $X$ by $i$. Pullback of half densities contributes its square root. The compact frame phase has modulus one.",
       "uses": [
         "ACAD2",
         "ACAP1",
-        "ACAP3"
+        "ACAP3",
+        "UnitaryOverlapDisks",
+        "UnitaryOverlapRadius",
+        "UnitaryGroupHaar",
+        "UnitaryDensityChange",
+        "UnitaryProductIntegral"
       ],
       "elementary": false
     },
     {
-      "text": "At stage $i$ of the estimate of AD4 the remaining\nsize is $l=N-i+1$, the exponent stays $N$ and\n$r=\\tanh u_i$. With $U=\\left(\\begin{smallmatrix}\nz&b\\\\ c&D_2\\end{smallmatrix}\\right)$ split off\n$1-rz$. The remaining determinant is $\\det(1-R'M)$\nwith $M=D_2+cr(1-rz)^{-1}b$ and $R'$ the tail.\nThis $M$ is a contraction. Impose $t=rt'$ on the\nfirst input and output coordinates of $U$. The\nremaining output is $M$ times the remaining input\nand unitarity proves the inequality. Average over\nindependent left and right unitary matrices on\nthe lower block. This keeps $z$ fixed. After\nsingular value decomposition insert independent\nphases on the diagonal of singular values. The\ninverse determinant to power $N$ is holomorphic\non each closed unit disk since $\\|R'\\|<1$.\nThe circular mean of its modulus increases weakly\nwith the radius by the positive Poisson kernel\napplied to the power series. Thus we may increase\nall singular values to one for an upper bound,\nleaving the same Haar integral in size $l-1$.",
+      "text": "Take the inverse group change for pullback. Either $h$ or $h^{-1}$ has the same Cartan parameters $u_i$. Its two compact factors act by measure preserving changes on graphs. In the middle matrix of AP1 the hyperbolic blocks have entries $\\cosh u_i,\\pm\\sinh u_i$, with identities on unused coordinates. Thus after bounding both sections by their compact suprema the flag integral is bounded up to a fixed factor by\n$$\n \\prod_i(\\cosh u_i)^{-N}\n \\int_{\\mathrm U(N)}|\\det(I-RU)|^{-N}\\,dU,\\qquad\n R=\\operatorname{diag}(\\tanh u_1,\\ldots,\\tanh u_r,0,\\ldots,0).\n$$\nThe sign is absorbed by a unitary row change. At elimination $i$ the size is $l=N-i+1\\ge2$ since $r\\le n/2$. Apply UnitaryOverlapDisks and UnitaryOverlapRadius, keeping exponent $N$ at each step. The last tail is zero and its integral is one. The $i$th factor costs at most $C(1+u_i)\\exp(2(i-1)u_i)$. The logarithm is needed only at the first step.",
       "uses": [
         "ACAD2",
         "ACAP1",
-        "ACAP3"
+        "ACAP3",
+        "UnitaryOverlapDisks",
+        "UnitaryOverlapRadius",
+        "UnitaryGroupHaar",
+        "UnitaryDensityChange",
+        "UnitaryProductIntegral"
       ],
       "elementary": false
     },
     {
-      "text": "The first coordinate $z$ has density\n$(l-1)(1-|z|^2)^{l-2}/\\pi$ on the disk by normalizing\na complex Gaussian column. Its squared coordinates\nbefore normalization are independent exponentials,\nso the sum of the last $l-1$ has density\n$s^{l-2}e^{-s}/(l-2)!$ by convolution, giving this\nratio law. Here $l\\ge2$ since $i\\le n/2$. For\n$r\\le1/2$ the scalar integral is bounded, and\notherwise $|1-rz|\\gg 1-r+|1-z|$ by the nonnegative\nreal part of $1-z$. Since $1-|z|^2\\le2|1-z|$ the\nbound is a constant times\n$$\n \\int_0^2 \\frac{t^{l-1}}{(1-r+t)^N}\\,dt\n       \\ \\ll\\ (1+u_i)e^{2(i-1)u_i},\n$$\nby splitting at $1-r=2/(1+e^{2u_i})$. The logarithm\noccurs in the first position. The last remaining\nmatrix $R'$ is zero. Including the hyperbolic cosines\ngives decay exponents $N-2i+2$ up to a polynomial.\nWith (UT4) and Haar the net margin is\n$$\n         (N-2i+2)+(n-2i+2-k')-2(n-2i+1)=k-k'+2 .\n$$\nThis proves the asserted strength of (UT10),\nalso for an empty radial list.",
+      "text": "After including the hyperbolic cosines the decay exponents are $N-2i+2$, up to a polynomial. With (UT4) and the Haar density of AP1 the net decay in each coordinate is\n$$\n (N-2i+2)+(n-2i+2-k')-2(n-2i+1)=k-k'+2>0 .\n$$\nEvery polynomial times this exponential is integrable on the enlarged positive orthant. If $r=0$ the compact measure and suprema suffice with no disk integral. This proves the absolute estimate with both compact suprema and the input seminorms. It includes equality of consecutive widths.",
       "uses": [
         "ACAD2",
         "ACAP1",
-        "ACAP3"
+        "ACAP3",
+        "UnitaryOverlapDisks",
+        "UnitaryOverlapRadius",
+        "UnitaryGroupHaar",
+        "UnitaryDensityChange",
+        "UnitaryProductIntegral"
       ],
       "elementary": false
     }

@@ -1,0 +1,60 @@
+{
+  "id": "UnitaryOverlapRadius",
+  "kind": "statement",
+  "source": "A-2.1, (UT10)–(UT11) on the open set in the unitary double",
+  "statement": "For z=U₁₁ in U(l), N≥l≥2 and r=tanh(u), u≥0, the mean of |1−rz|^(−N) is at most C(1+u)exp(2(N−l)u), where C depends only on N,l. The logarithmic factor is needed in the estimate only for N=l.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "UnitaryGroupHaar",
+    "UnitaryDensityChange",
+    "UnitaryProductIntegral"
+  ],
+  "bmsz": {
+    "issue": 432,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT10)–(UT11) on the open set in the unitary double.",
+  "proof": [
+    {
+      "text": "Take $l$ independent complex coordinates with joint density $\\pi^{-l}\\exp(-\\sum|x_i|^2)$. It is invariant under unitary change of basis and assigns zero mass to the origin. The normalized column has the first-column law of Haar measure. Indeed the Haar average of any continuous test on the sphere is constant by transitivity, and integrating that constant against either law recovers its integral. Each coordinate has a uniform phase and squared modulus with density $e^{-a}$ on $a>0$ by planar polar coordinates. The sum of $l-1$ such independent variables has density $e^{-b}b^{l-2}/(l-2)!$ by successive convolution, integrating the previous monomial from zero to $b$. Put $a=|x_1|^2$, $b=\\sum_{j>1}|x_j|^2$. Changing to $x=a/(a+b)$ and $t=a+b$ has inverse Jacobian $t$. Integrating $e^{-t}t^{l-1}$ by parts gives $(l-1)!$. Hence $|z|^2$ has density $(l-1)(1-x)^{l-2}$ and independent uniform phase. Equivalently $z$ has area density $(l-1)(1-|z|^2)^{l-2}/\\pi$ on the disk.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryDensityChange",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $r\\le1/2$ the integrand is bounded by $2^N$. Otherwise put $\\delta=1-r$. Since $\\operatorname{Re}(1-z)\\ge0$, we have $|1-rz|^2\\ge\\delta^2+r^2|1-z|^2$. Also $1-|z|^2\\le2|1-z|$. Integrating on circles centered at one, with the angular range enlarged to the full circle, gives an upper bound by a constant times\n$$\n \\int_0^2 \\frac{t^{l-1}}{(\\delta+t)^N}\\,dt.\n$$\nUp to $\\delta$ use $\\delta^{-N}$ for the inverse power, giving $\\delta^{l-N}/l$. Above $\\delta$ integrate $t^{l-N-1}$, giving $\\log(2/\\delta)$ when $N=l$ and at most $\\delta^{l-N}/(N-l)$ otherwise. Finally $\\delta=2/(1+e^{2u})$. These bounds give the stated estimate including $u=0$.",
+      "uses": [
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}
