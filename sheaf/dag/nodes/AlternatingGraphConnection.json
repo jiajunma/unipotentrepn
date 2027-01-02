@@ -1,0 +1,84 @@
+{
+  "id": "AlternatingGraphConnection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/rectangular.md §GP3",
+  "statement": "On the nondegenerate graph open the actual action is (GP4), including (n−r)tr(bZ). In transported coordinates it gives the differential rule (GP5) on T.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingProjectedFrame",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "OrdinaryRelativeFrame"
+  ],
+  "bmsz": {
+    "issue": 494,
+    "scope": "Use the attained nondegenerate position chart of I100 with column space R and ordered smaller pair T in the sign convention of SC3. Keep the original H action on all vector spaces. GP4 and GP5 additionally assume that the opposite coordinate maximum is l=n−k.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two partial exchanges and the graph connection for actual ordinary packets in lean/blueprint/papers/ac/rectangular.md §GP3.",
+  "proof": [
+    {
+      "text": "Over\n$$\n             \\Delta=\\det(1+Z^t Z)\\ne0\n$$\nthe graph is nondegenerate. The full orthogonal group acts by transport of such graphs wherever the projection to $P$ stays invertible. On their bundle with fibre $T$ write the rows of a Lie letter as\n$$\n                  Y=\\begin{pmatrix}a&b\\\\-b^t&d\\end{pmatrix}.\n$$\nThe action on the $A$-constant sections in $\\mathcal J$ is infinitesimally\n$$\n       v_Y^Z+\\phi(Y)+(n-r)\\operatorname{tr}(bZ),\n       \\qquad v_Y^Z Z=b^t-dZ+Z(a+bZ).\n \\tag{GP4}\n$$\nHere $v_Y^Z$ acts by the graph differential operators and $\\phi(Y)$ by the Lie generator in $B'$. We verify the scalar, which affects the rank test even though it vanishes on the block diagonal.\n\nThe original action of $Y$ is the pullback field plus $\\phi(Y)$. Its positional part sends $A$ to $-(a+bZ)A-b(0,F)$ and sends $Z$ to the displayed vector field by the pivot formula. On $F$ its coefficient is $-(d-Zb)F$, by differentiating $C_2-ZA_2$. Choose a column letter $\\gamma$ with\n$$\n       A\\gamma=-(a+bZ)A,\\qquad\n       \\gamma=\\binom{-A_1^{-1}(a+bZ)A}{0}.\n$$\nUse it as a combination of constant column letters with coefficients on the left. Its pullback field has $A$ component $A\\gamma$, fixes $Z$ and has zero $F$ component, since the bottom rows of $\\gamma$ vanish. On $A$-constant sections the **field alone** acts by $(k-n)\\operatorname{tr}\\gamma=l\\operatorname{tr}(bZ)$, subtracting the original $n/2$ trace from (GP2). The difference of the two fields has $A$ coefficient zero at $F=0$ and normal correction $(r-k)\\operatorname{tr}(d-Zb)$ by (DL2). The sum is $(l-r+k)\\operatorname{tr}(bZ)$ as claimed.",
+      "uses": [
+        "AlternatingProjectedFrame",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "OrdinaryRelativeFrame"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In this calculation the graph bundle really is the transported bundle with fibre $T$. An orthogonal matrix $\\begin{pmatrix}a'&b'\\\\ c'&d'\\end{pmatrix}$ carries a frame $A$ over $Z$ to the frame $(a'+b'Z)A$ over the new graph. It commutes with the corrected column action. Thus it transports $A$-constant sections, and its action over the zero graph is the stabilizer action in GP2. The local orthogonal transporters exist by GW2, or by choosing orthonormal frames of the graph and its perpendicular. Denote such a transporter from zero by $g(Z)$ with first projection $C(Z)$ on $P$. In transported coordinates a graph derivative $\\partial$ acts by\n$$\n          \\nabla_\\partial=\\partial+\\phi(g^{-1}\\partial g)\n                   +(n-r)\\frac{\\partial\\det C}{\\det C}.\n \\tag{GP5}\n$$\nIndeed in (GP4) take $Y=(\\partial g)g^{-1}$, so inverse graph motion gives $-\\partial$, and transport of the first frame gives $\\partial C=(a+bZ)C$. Differentiating a section transported by $g$ cancels its transport term, exactly as in (GC11). The coefficient algebra is conjugated by $g^{-1}$. The whole action is therefore determined by $T$ with its algebraic stabilizer action. The formulas can be checked over the square-root extensions in DL3 and then descend.",
+      "uses": [
+        "AlternatingProjectedFrame",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "OrdinaryRelativeFrame"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

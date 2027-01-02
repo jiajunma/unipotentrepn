@@ -457,12 +457,16 @@ restrictions needed there.
 
 For $m=0$ there is a direct construction at each
 record of [I88](good-records.md). In the two starred rows I92 proves
-coverage. In the four ordinary rows the complete
-records give positive pairs by [I87](doubled-pairs.md) and the injection
-of (PT5). For the upper bound here use A-3.6 and
-the identification of the complete record set with
-the full labels in (PT1)–(PT2). Thus each full
-packet member is among the constructed pairs.
+coverage. In the ordinary rows use I93 for the
+zero orbit. For $B,D$ use the positive pairs of
+[I87](doubled-pairs.md) and the injection (PT5). For this orthogonal
+upper bound use A-3.6 and the identification of the
+complete record set with the full labels in
+(PT1)–(PT2). This gives good exhaustion on all
+shorter ordered orthogonal groups needed by [I102](ordinary-descent.md).
+Apply that alternating induction step to $C,M$.
+The choice of the shorter group is made inside
+the argument, at a maximal position chart.
 
 For the special orthogonal packet in this good
 case the stable ideal is unchanged. In odd

@@ -172,6 +172,28 @@ direct sum for every new filtration. The pointwise
 identity of differential actions alone would leave both
 the grading and the diagonal lift open.
 
+For [I93–102](lifts/ordinary-descent.md) use
+[PacketDescent.Pair, Same, Member and ListBound](../../CombUnipotent/AC/PacketObjects.lean).
+The condition on the annihilator is inclusion of the
+specified ideal. Use I94a before passing to the
+equivariant simple. The [homogeneous operator lift](../../CombUnipotent/AC/FilteredOperators.lean)
+models the use of actual operators before taking symbols.
+Keep the two degrees on coefficients explicit. In I97
+compare the full stabilizer classes using the Rees
+interval calculation before reading [a geometric rank](../../CombUnipotent/AC/GeometricRanks.lean).
+The rank alone is insensitive to the reflection.
+
+With labels as indices, transport the injection via
+(PT1)–(PT2) to the conclusion of
+[list_bound_of_label_injections](../../CombUnipotent/AC/PacketFiniteInjection.lean).
+Then [good_packet_exhaustion](../../CombUnipotent/AC/PacketExhaustion.lean)
+takes that bound, the membership from I87 and separation
+from (PT5). With records alone the same finite argument
+adjoins one missing simple to a separated list. The
+recursion must also output the upper estimates in I102
+for the counting injection. An existence theorem for a
+label of each simple would discard these data.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

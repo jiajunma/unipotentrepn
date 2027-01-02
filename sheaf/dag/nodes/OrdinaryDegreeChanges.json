@@ -1,0 +1,134 @@
+{
+  "id": "OrdinaryDegreeChanges",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/differential.md §DL5",
+  "statement": "With the given dilation, order and shifted Bernstein symbols agree ungraded and project onto coordinate support. On an injective Gram chart the weighted filtration pulls back by the same Gram map with cotangent differential, with rank unchanged on bundle strata. Full exchange in the symmetric variables then gives doubled order.",
+  "stmt_deps": [
+    "ArrowDifferentialData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "OrdinaryGraphOrder",
+    "OrdinarySymbolChange",
+    "ACG5a",
+    "ACFA2",
+    "ArrowPositionSupport",
+    "ArrowStabilizerFibre"
+  ],
+  "bmsz": {
+    "issue": 458,
+    "scope": "Use the position and coefficient modules of I57a–60 with B a filtered PBW quotient with finite levels. In DL4 use the closed orbit chart and strong differential with coefficient map φ of I60. The dilation comparison needs the stated weights and a common offset for a cover. The Gram comparison needs an injective frame and a differential pullback on that chart.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Orders of the symbols used for the two ordinary descents in lean/blueprint/papers/ac/differential.md §DL5.",
+  "proof": [
+    {
+      "text": "**A dilation in the group.** Suppose positions in $X$ are dilated by $c$, so on functions the weights are $-1$, on derivatives $+1$, and the coefficient algebra has weight zero. A finite generating span splits into weights $b_i$. In the presence of a cover use a lift of $c=t^2$ and divide all weights by two, first removing the same half-integer offset from the weights in any one sector. With offsets removed write $b_i$ for the resulting integers. Put the generators in order zero and in Bernstein degree $C-b_i$, with $C$ sufficiently large. Use Bernstein degree one for the two kinds of Weyl letters and two for the Lie letters. A monomial ending on generator $i$ and of weight $b$ has shifted Bernstein degree\n$$\n                    C+2(|\\beta|+j)-b\n$$\nfor derivative index $\\beta$ and coefficient word length $j$. Project a word to weight $b$ by extracting its Laurent coefficient in the dilation parameter. Thus the Bernstein level $C+2i-b$ on that weight is exactly the order level $i$, even after passing to relations. Its preceding level is the order level $i-1$. The position letters lower the weight by one and preserve order. Derivatives increase both by one. The Lie letters have weight zero and raise order by one. The reindexing therefore intertwines the three symbol actions and gives a module isomorphism after forgetting degrees, as in X6. Together with DL4 this compares multiplicities and supports with the original Bernstein filtration.",
+      "uses": [
+        "OrdinaryGraphOrder",
+        "OrdinarySymbolChange",
+        "ACG5a",
+        "ACFA2",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the two choices of position in SC1 we need the projection to positions, even with the coefficient algebra. At a position $a$, localize over the polynomial position ring $R$ at the maximal ideal $\\mathfrak m_a$. Positions have order zero, so localization commutes with taking order symbols. If the localized module is nonzero it has a first nonzero localized level, since the filtration is exhaustive and bounded below. That level is finite over $R_{\\mathfrak m_a}$ by the bounds on the number of derivative monomials and the finite dimension of each coefficient level. Its preceding level is zero. Hence its symbol fibre is nonzero by Nakayama. The whole symbol fibre is finite over the finitely generated commutative algebra of derivative and coefficient symbols at $a$. Its annihilator is proper and a maximal ideal over it gives a point of the symbol support over $a$. Conversely if the localized module is zero, every localized level and hence every graded piece there vanishes. This proves equality with the projection for each polarization, including an empty position space. No closedness assertion for general affine projections is used.",
+      "uses": [
+        "OrdinaryGraphOrder",
+        "OrdinarySymbolChange",
+        "ACG5a",
+        "ACFA2",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**A smooth Gram chart.** We state the second rule in the precise form used later. Let $X$ be a $p$ by $m$ matrix for a nondegenerate symmetric form, written with transpose for its adjoint on the row side. Put $S=X^tX$. Restrict to an open where $X$ has full column rank and consider a module which is a differential pullback from the $S$-space, with coefficient algebra $B$. On positions this means\n$$\n        \\mathcal O_X\\otimes_{\\mathcal O_S} R_0,\n$$\nwith each derivative acting by the product and chain rules. Localize at homogeneous minors as necessary. The Gram differential $Z\\mapsto X^tZ+Z^t X$ is onto since $X^t$ has a right inverse. The vertical directions are exactly the orthogonal infinitesimal action. Indeed a map $Xv\\mapsto Zv$ with zero Gram differential gives an alternating pairing on the image, which extends to an alternating pairing on the ambient space by choosing the remaining entries, preserving also its prescribed pairings with the complement. Equivalently a skew operator with these specified columns exists by completing a basis and filling the missing skew block. The same argument gives regular coefficients over the row minor chart.",
+      "uses": [
+        "OrdinaryGraphOrder",
+        "OrdinarySymbolChange",
+        "ACG5a",
+        "ACFA2",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Give $S$ degree two, $\\partial_S$ degree zero and $B$ its doubled filtration. Take any good filtration of $R_0$ for these degrees. On the pullback give matrix positions and derivatives degree one. Then the localized symbol is the ordinary pullback of $\\operatorname{gr}R_0$ with the matrix derivative coordinates specified by the transpose of the Gram differential. In trace coordinates they are $2X\\Xi$, for symmetric derivative coordinate $\\Xi$ when the row form is the identity. In general include the row form in this expression. This description holds for two independent blocks too.\n\nHere are details on denominators and flatness. Write the Rees position variables as $\\tilde X=tX$, $\\tilde S=t^2S$, and invert the corresponding polynomials in the tilded variables. Form the tensor product of the Rees module of $R_0$ with the ring in $\\tilde X$ over the ring in $\\tilde S$ by the **same** Gram map. This map is flat on the charts in question. For the charts used below one can verify this by the explicit frame coordinates in the next paragraph. Hence there is no $t$-torsion and reduction modulo $t$ is the indicated pullback. The homogenized matrix derivative acts on functions of $\\tilde X$ by $t^2$ times their derivative and on coefficient sections by the Gram differential in $\\tilde X$ times the degree-zero derivatives of $S$. Thus the claimed symbol action follows. These symbols generate in the required sense since a right inverse of the Gram differential expresses every $\\Xi$ by them. In fact the same lifts express each derivative of $S$ on pure sections already over the Rees ring. This proves finite generation. Any pre-existing Bernstein filtration is localized by inverting the same tilded minors on its Rees module, with quotient-rule derivatives. Reduction gives the corresponding localized symbol by ordinary exact localization. The two lattices agree after inverting $t$, so OQ4 applies to their supports and generic lengths. Negative filtration indices caused by denominators do not affect the bounded comparison between two finitely generated lattices.",
+      "uses": [
+        "OrdinaryGraphOrder",
+        "OrdinarySymbolChange",
+        "ACG5a",
+        "ACFA2",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For explicit frame charts take a Witt decomposition of the row space with outer dimensions $h,h$ and nondegenerate middle of dimension $p-2h$. Require a fixed $h$-minor of the first block $A$ of $X$ to be invertible. Change columns by a matrix depending only on $A$ to put the first block in the form $(1_h,0)$. Transform $S$ by the same congruence. In the other two blocks write $(Z_1,Z_2)$ and $(D_1,D_2)$. Then\n$$\n          S_{11}=D_1+D_1^t+Z_1^t Z_1,\\quad\n          S_{12}=D_2+Z_1^t Z_2,\\quad S_{22}=Z_2^t Z_2\n \\tag{DL7}\n$$\nin the changed columns. Invert $\\det S_{22}$. The parameters $A,Z_1,\\operatorname{skew}D_1$ are free subject to the open conditions. The remaining choice is the isometric $Z_2$-frame for the nonsingular matrix $S_{22}$. After diagonalizing by elimination with nonzero pivots and adjoining square roots of units it becomes the constant orthonormal frame space. A pivot exists locally after a constant change of basis since a nonzero symmetric matrix has some vector of nonzero norm. An orthonormal frame extends to an orthogonal basis by the same procedure on its complement. The constant frame space has regular local coordinates up to these choices. Alternatively the equations $Z_2^t Z_2=S_{22}$ can be solved near a frame by fixing the free matrix entries and recursively solving in the remaining entries with invertible derivative on the symmetric block. The completed local ring in these entries is a power series ring by successive substitution, so the constant frame space is reduced. Tensoring with a constant coordinate algebra is free as a module over the base, hence flat. Polynomial extension, localization and descent through faithful free frame choices prove the asserted flatness. The same description shows that on a reduced vector bundle stratum the pullback is a vector bundle of the same rank. This includes $h=0$ and $h=m$.",
+      "uses": [
+        "OrdinaryGraphOrder",
+        "OrdinarySymbolChange",
+        "ACG5a",
+        "ACFA2",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally Fourier exchange in **all** the symmetric variables sends the pair of degrees $(2,0)$ to $(0,2)$ on the dual positions and derivatives. The resulting filtration is just doubled order including $B$, with any shifts on its finite generators. One may choose even shifts to start with. This change is an isomorphism of filtered algebras, so it preserves the length before applying DL4 on the dual chart.\n\nFor #458 take `BMSZ.AC.DualDescent.strong_localization`, `equivariant_fibre`, `support_transport` and `generic_rank`. The normal correction belongs to DL2, the triangular system for covectors to DL4 and the two distinct comparisons with Bernstein degree to DL5. Only the first degree change requires a dilation acting trivially on the coefficient ring.",
+      "uses": [
+        "OrdinaryGraphOrder",
+        "OrdinarySymbolChange",
+        "ACG5a",
+        "ACFA2",
+        "ArrowPositionSupport",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

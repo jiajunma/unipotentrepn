@@ -1,0 +1,116 @@
+{
+  "id": "AlternatingTopComparison",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/symplectic-source.md §SC3",
+  "statement": "The smaller signature assigns −σ to the image and σ to its complement. At the shortened orbit with the unused lines in sign σ the smaller multiplicity bounds the larger one, with equality at excess zero. The position orbit and smaller pair determine the original pair.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingNormalFibre",
+    "OrdinaryCoupledFibre",
+    "OrdinaryGraphOrder",
+    "OrdinaryDegreeChanges",
+    "OrdinarySymbolChange",
+    "UnitaryFibreScalar",
+    "ACD1",
+    "ACM3",
+    "ArrowStabilizerFibre",
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 461,
+    "scope": "Use I94–96 on a nonempty good C or genuine M list. In SC2 fix a position of rank a with nondegenerate image U on its largest rank open. In SC3 the chosen position has that rank at a joint point over a contributing signed orbit. All twists use the column root corresponding to the chosen sign.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual orthogonal predecessor on a maximal position chart in lean/blueprint/papers/ac/symplectic-source.md §SC3.",
+  "proof": [
+    {
+      "text": "Give $U$ sign $-\\epsilon$ and $U^\\perp$ sign $\\epsilon$. Then $f$ reverses signs, including on the unused part of $V$. In the notation of T1, $V$ is the target quotient with its signs reversed, plus a space of dimension $d$ in sign $\\epsilon$. In particular the smaller signed orbit $F'$ of $z=y/2$ is obtained by shortening the chains as in T1 and adding $d$ length-one chains of this sign. Scaling a nilpotent by a nonzero scalar preserves the signed orbit by the chain dilation in OF4. By OQ3 the shape of $F'$ is exactly the one for the shorter dual list. The smaller compact pair of SC2 is thereby ordered, with $U$ in the second position when $\\epsilon=+$.",
+      "uses": [
+        "AlternatingNormalFibre",
+        "OrdinaryCoupledFibre",
+        "OrdinaryGraphOrder",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange",
+        "UnitaryFibreScalar",
+        "ACD1",
+        "ACM3",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Compare the Bernstein symbol of $N$ with the symbol in the chart (SC2) by DL5. Over $X$ the equations (DL6) impose exactly the compact general linear moment and the **sum** of the orthogonal Weyl moment and $z$. Their signs are those of OQ3, in particular $z=y/2$. The remaining derivative variables are independent normal coordinates by DL4. The symbol of $T$ at $F'$ is a bundle on the reduced orbit by OF1. Character shifts in (SC2) do not affect its rank. Consequently the local symbol computed by DL4 has length $m_{F'}(T)$ at the component through the joint point. Indeed near this point the smaller module is pulled back from that orbit, the normal variables are free, and a rank minor keeps the outside point on the same top. The equality of supports ensures that the smaller orbit occurs. Generic lengths are intrinsic by OQ4. The original Bernstein symbol is a bundle on the reduced joint top, so its fibre has exactly that dimension. Taking invariants by the complement group of order at most two in (OQ5) proves (SC), with equality for $d=0$.\n\nFor a fixed contributing $F$ and the chosen $\\epsilon$, the rank $a$, position orbit, ordered signature and determinant in (SC2) are all specified. A smaller isomorphism gives an isomorphism of the stabilizer modules after undoing (SC2), hence an isomorphism of the original $N$ by DL3 and DL1, and of $M$ by (OQ3). In particular in excess zero the assignment to the smaller simple is injective on the indicated set. When $d=1$ we keep the polarization and do not identify the two possible residual signs.",
+      "uses": [
+        "AlternatingNormalFibre",
+        "OrdinaryCoupledFibre",
+        "OrdinaryGraphOrder",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange",
+        "UnitaryFibreScalar",
+        "ACD1",
+        "ACM3",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "**Checks.** At $a=0$ the normal trace is $-n\\operatorname{tr}$, so (SC2) uses $+n/2$ to cancel the total $-n/2$ on the kernel. At $a=r$ there is no kernel trace. At $d=0$ a zero $U^\\perp$ gives the trivial second isometry group. For a balanced first pair in $C$ or $M$ the residual orthogonal line has a reflection, and the inequality in (SC) uses its invariant subspace. These cases illustrate why neither the genuine character nor the complement may be removed before evaluation.\n\nFor #461 use `BMSZ.AC.DualDescent.symplectic_source`, `symplectic_rank_bound` and `symplectic_recovery`. The smaller module is obtained from an orbit of positions determined by a support test. The only induction hypothesis used later will be a statement about all smaller **pair modules** at their own maximal ideal.",
+      "uses": [
+        "AlternatingNormalFibre",
+        "OrdinaryCoupledFibre",
+        "OrdinaryGraphOrder",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange",
+        "UnitaryFibreScalar",
+        "ACD1",
+        "ACM3",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

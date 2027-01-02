@@ -1,0 +1,100 @@
+{
+  "id": "OrdinaryPositionRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/ordinary-descent.md §I96",
+  "statement": "In C,M with dim V=n, at every joint point over a contributing top the two position images are orthogonal and nondegenerate, with ranks a₊+a₋=n−d. The two coordinate maxima satisfy a₊≤K₊, a₋≤K₋ and K₊+K₋≤n.",
+  "stmt_deps": [
+    "OrdinaryDeletionData"
+  ],
+  "proof_deps": [
+    "OrdinaryJointPresence",
+    "OrdinaryCoupledSimple",
+    "OrdinarySymbolChange",
+    "OrdinaryDegreeChanges",
+    "ArrowRectangularRanks",
+    "ACO1",
+    "ACC8m",
+    "ACH2"
+  ],
+  "bmsz": {
+    "issue": 461,
+    "scope": "Simple full ordinary good packet members as in I88, with their actual stable greatest ideals and prescribed covering sectors. I93 includes empty groups. I94–95 use a nonempty list. I96–98 and I100–102 are for an alternating target C or M. In I97 and the rotation exclusion assume the actual smaller pair is constructed. I102 is an induction implication with shorter orthogonal exhaustion as its premise.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The first descent of an arbitrary competitor and the alternating part of the simultaneous record induction in lean/blueprint/papers/lifts/ordinary-descent.md §I96.",
+  "proof": [
+    {
+      "text": "Use I95 with an alternating target of type\n$C,M$. Let $W=W_+\\oplus W_-$ be its dual\nisotropic spaces, each of dimension $r$, and\nput $n=\\dim V$. On the joint space write\n$X_\\pm=f|_{W_\\pm}$. These are opposite\npositions. Their trace pairing identifies\nthe derivative variables of one with the\nother up to a fixed scalar and transpose.\nWrite $K_\\pm$ for the maximum of the rank\non the corresponding coordinate support of\n$N$. At a joint point over a contributing\nsigned top let $a_\\pm$ be the actual ranks.\n\nThe compact equation $x\\in\\mathfrak p_W$\nmeans the images are orthogonal. Their sum\nis nondegenerate of codimension $d$ by OQ3.\nAny vector in their intersection or in either\nradical is then zero. We have\n$$\n a_++a_-=n-d,\\qquad a_\\pm\\le K_\\pm,\\qquad\n                       K_++K_-\\le n.\n$$\nFor the middle assertion use the dilation of\nthe column group in each polarization and the\nfirst part of DL5.\nThe position degree is zero in the order\nfiltration. Projection onto positions detects\nthe actual support by the first nonzero\nlocalized order level. The coefficient algebra\n$B'$ has finite PBW levels and is fixed by\nthis dilation. A common offset of the generator\nweights in the genuine sector is harmless,\nsince the weight comparison uses only the\nshifts by the operators. The presence of the\njoint point in I95 thus gives both inequalities.",
+      "uses": [
+        "OrdinaryJointPresence",
+        "OrdinaryCoupledSimple",
+        "OrdinarySymbolChange",
+        "OrdinaryDegreeChanges",
+        "ArrowRectangularRanks",
+        "ACO1",
+        "ACC8m",
+        "ACH2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the last assertion take an ordinary simple\nsummand as in OQ2. All summands have the same\ntwo maxima. Indeed, isomorphic summands have\nthe same coordinate supports, and translates\nby $K\\times G'$ preserve both ranks. Let $R$\nbe the column space selected as position.\nThe action on positions is $X\\mapsto hXg^{-1}$\nwith $g$ on $R$, $h$ on $V$. Symmetrizing\nthe pullback field of $g$ adds\n$(n/2)\\operatorname{tr}$ by commuting each\nof its $n$ rows once. Remove this term by\n$\\det_R^{-n/2}$. In $C$ the size $n$ is even.\nIn $M$ it is odd and the column determinant\nroot on $W_-$ is the inverse of that on $W_+$.\nThe original deck scalar in $N$ is the one on\n$M_0$, since the other factors are matrix actions.\nIt cancels the scalar on this character. The\nordinary summand is stable under the connected\ncolumn group by the Lie condition, and under\nthe deck scalar. Thus after the correction\nit carries the strong matrix action required\nin I69. That result gives\nthe last inequality with coefficient algebra\n$B'$. At $r=0$ the ranks are zero directly.",
+      "uses": [
+        "OrdinaryJointPresence",
+        "OrdinaryCoupledSimple",
+        "OrdinarySymbolChange",
+        "OrdinaryDegreeChanges",
+        "ArrowRectangularRanks",
+        "ACO1",
+        "ACC8m",
+        "ACH2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

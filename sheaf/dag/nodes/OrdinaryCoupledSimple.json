@@ -1,0 +1,80 @@
+{
+  "id": "OrdinaryCoupledSimple",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/coupled.md §OQ2",
+  "statement": "The unique simple equivariant quotient N of Q⊗_D M₀ has N^(G′)≃M₀ with both outside actions. It is finite semisimple as an ordinary module, with transitive action on its isotypic summands.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "OrdinaryStableSurjections",
+    "ACO1",
+    "ACV1",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "issue": 457,
+    "scope": "For one nonempty ordinary good deletion use the coupled left quotient and filtrations of I94–94a. Write M for M₀ there. Keep both full groups and all compact covering actions. Only the strict surjection to the stable quotient is required. OQ4 also applies to the indicated Noetherian order and weighted filtrations.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The coupled equivariant simple in the direct proof of the packet bound in lean/blueprint/papers/ac/coupled.md §OQ2.",
+  "proof": [
+    {
+      "text": "Use $M$ as a $D$-module via (OQ1), and give\n$$\n                  P=Q\\otimes_D M\n$$\nthe $K\\times G'$ action induced by conjugation and the original $K$-action on $M$. The actions are locally algebraic. The differential of $G'$ is left multiplication by $j$, since its right term vanishes in $Q$. The differential on $K$ is left multiplication by $\\mu$, since its right term cancels the action on $M$. We will call this equality of the infinitesimal group and operator actions strong equivariance. We include the normalization of the moment in this convention.\n\nThe space $P^{G'}$ is $[1]\\otimes M\\simeq M$. Indeed the averaging retraction $Q\\to D$ is right $D$-linear, so its tensor with $M$ is a retraction and gives averaging on $P$. This subspace generates $P$ over $\\mathcal A$, and a finite compact generating span for $M$ suffices. A proper $K\\times G'$-stable submodule of $P$ has zero $G'$-invariants, since its intersection with $M$ is a pair submodule and $M$ generates. The sum of all such submodules still has zero invariants by averaging finite sums. Divide out that sum to obtain $N$, simple among equivariant $\\mathcal A$-modules. Then\n$$\n                   N^{G'}\\simeq M\n \\tag{OQ3}\n$$\nwith both target actions. In particular distinct pair modules cannot yield isomorphic equivariant $N$.",
+      "uses": [
+        "OrdinaryStableSurjections",
+        "ACO1",
+        "ACV1",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We record how ordinary simplicity can be used here. Any $\\mathcal A$-submodule is invariant under the connected parts of the groups, since the infinitesimal actions preserve it and finite algebraic spans integrate the infinitesimal condition. For these groups one can use the Cayley curves of P2 for the matrix groups and their finite lifts for the cover, or apply the Lie derivative to the finite orbit span and integrate along a connected path. The remaining component group is finite. A finitely generated nonzero module has an ordinary simple quotient since the union of a chain of proper submodules misses some generator. The simultaneous map to the translates of that quotient over the finite group is injective by equivariant simplicity. Hence $N$ is an ordinary finite semisimple module. Indeed a submodule of a finite sum of simples has a complement by extending a maximal direct sum of the given simple summands disjoint from it. The ordinary isotypic summands are permuted transitively. When using localization we retain the entire equivariant object or all its conjugates.",
+      "uses": [
+        "OrdinaryStableSurjections",
+        "ACO1",
+        "ACV1",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

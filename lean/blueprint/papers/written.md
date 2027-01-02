@@ -49,6 +49,13 @@ with the boundary bound, gives an isomorphism there by
 lifting the diagonal. This proves starred good exhaustion
 without a count.
 
+For the alternating upper bound [I93–102](lifts/ordinary-descent.md)
+use the [coupled quotient](ac/coupled.md) of the actual
+competitor. In the tied case compare the two [frame charts](ac/rectangular.md)
+before applying [the polynomial rank exclusion](ac/rotation.md).
+The shorter orthogonal exhaustion in I102 is a premise of
+the step. Keep the rank data for the return to that type.
+
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).
 Use [the Schur calculation](ac/symmetric-derivative.md)

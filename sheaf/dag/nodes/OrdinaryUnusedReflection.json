@@ -1,0 +1,118 @@
+{
+  "id": "OrdinaryUnusedReflection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/ordinary-descent.md §I97",
+  "statement": "In excess one, if the smaller pair at an attained position of sign σ is constructed, the unused line has sign σ and the corresponding length-one mark on its term is positive after all twists.",
+  "stmt_deps": [
+    "OrdinaryDeletionData"
+  ],
+  "proof_deps": [
+    "OrdinaryReachedFibre",
+    "OrdinaryJointPresence",
+    "OrdinaryGraphOrder",
+    "OrdinaryDegreeChanges",
+    "OrdinarySymbolChange",
+    "ArrowNormalKernel",
+    "ACB3",
+    "ACB4",
+    "UnitaryRecordPairs",
+    "UnitaryRecordSurvival",
+    "UnitaryFibreScalar",
+    "GoodStablePBW",
+    "ACM1",
+    "ACM4"
+  ],
+  "bmsz": {
+    "issue": 497,
+    "scope": "Simple full ordinary good packet members as in I88, with their actual stable greatest ideals and prescribed covering sectors. I93 includes empty groups. I94–95 use a nonempty list. I96–98 and I100–102 are for an alternating target C or M. In I97 and the rotation exclusion assume the actual smaller pair is constructed. I102 is an induction implication with shorter orthogonal exhaustion as its premise.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The first descent of an arbitrary competitor and the alternating part of the simultaneous record induction in lean/blueprint/papers/lifts/ordinary-descent.md §I97.",
+  "proof": [
+    {
+      "text": "Suppose $d=1$ and the smaller $T$ of I96a is an\nI87 construction. This assumption will be used\nonly after proving coverage on all shorter lists.\nThe defining space for $T$ has the image of\n$X_\\sigma$ of sign $-\\sigma$ and its perpendicular\nof sign $\\sigma$. The unused line has sign\n$\\sigma$ and contributes in length one by SC3.\nIts reflection acts trivially on the corresponding\nline at the shortened signed diagram of $T$.\nHere is the equivariant comparison, following\nGD3 with the shorter\nconstruction in place of an assertion about\nall multiplicities.\n\nOn the maximal position chart take the normal\nkernel $J$ of I59. Filter it by transporting\na good stabilizer-invariant filtration on the\nfibre before the column twist of (SC2). Write\n$J_j$ for these levels. The filtration in DL4\nwith normal derivative monomials has the\nintrinsic expression\n$$\n                \\sum_{i+j\\le h}\\mathcal A_i^{\\rm ord}J_j\n$$\nin order $h$. Indeed the normal monomials are\nallowed operators, and the converse is the\ntangent and normal order calculation of DL4.\nThus the levels are equivariant and glue.\nThe shifted Bernstein levels of DL5 are\nequivariant too, by centrality of the column\ndilation. On the position open the order\nlattices are bounded by shifts of each other.\nOne obtains common shifts on a finite cover\nby taking the largest bounds on local generators.\nBy OQ4 their ungraded equivariant classes on\nthe joint top agree. More explicitly take the\nquotient lattice killed by a power of the\nparameter. The kernel and cokernel for that\nparameter have equal classes by intersection\nrefinement. Restrict to the joint orbit and\nuse the orbit ideal filtration of B4 on each\nterm. This retains the whole stabilizer\nrepresentation class even for nonreduced\nintermediate modules. Reindexing the weights\nin DL5 preserves the actions.",
+      "uses": [
+        "OrdinaryReachedFibre",
+        "OrdinaryJointPresence",
+        "OrdinaryGraphOrder",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange",
+        "ArrowNormalKernel",
+        "ACB3",
+        "ACB4",
+        "UnitaryRecordPairs",
+        "UnitaryRecordSurvival",
+        "UnitaryFibreScalar",
+        "GoodStablePBW",
+        "ACM1",
+        "ACM4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the DL4 calculation, normal degree zero\ngives the natural map from the symbol of $J$\nto the symbol of $N$. After evaluation at the\njoint point this map identifies the smaller\nsymbol fibre with the joint fibre. Indeed the\nnormal derivative symbols are freely adjoined\nand the tangential symbols are determined by\n(DL6), so evaluation leaves just the coefficient\nfibre. This is equivariant by inclusion of the\nintrinsic kernel. For the reflection under\nconsideration the column element is the\nidentity. The determinant correction in (SC2)\nis therefore one. By (PT3)–(PT4) and I87\nthe smaller coefficient at this orbit is a\nsingle line. Its fibre computes that coefficient\nby I42 and SR. Since I95 gives\na nonzero invariant at this joint point, the\nreflection must act by $+1$ on this line.\nBy the primitive sign rule\nthis is exactly a positive mark in coordinate\n$\\sigma$, **after** the final determinant of\n$T$ if present.",
+      "uses": [
+        "OrdinaryReachedFibre",
+        "OrdinaryJointPresence",
+        "OrdinaryGraphOrder",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange",
+        "ArrowNormalKernel",
+        "ACB3",
+        "ACB4",
+        "UnitaryRecordPairs",
+        "UnitaryRecordSurvival",
+        "UnitaryFibreScalar",
+        "GoodStablePBW",
+        "ACM1",
+        "ACM4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

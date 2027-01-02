@@ -162,8 +162,21 @@ and exhaustion. For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordI
 the positive first cut at a tie recovers the two ordered
 signature coordinates in (PT5). The two positive tests
 need not hold on a common term. Cancel the twists before
-applying the reverse polynomial correspondence. The
-ordinary upper bound in I29 still uses A-3.6.
+applying the reverse polynomial correspondence.
+
+For the reverse inequality use the
+[coupled simple](../../../sheaf/dag/nodes/OrdinaryCoupledSimple.json)
+of [I93–102](lifts/ordinary-descent.md). The scalar
+comparison at zero follows already from the reduced
+PBW quotient. At a strict alternating step the two
+maximal ranks are both visible. At a first tie retain
+the full reflection in [I97](../../../sheaf/dag/nodes/OrdinaryUnusedReflection.json).
+When the two maxima are complementary the opposite chart
+gives the same smaller pair and [the formal rotation](ac/rotation.md)
+excludes two different determinant exponents. Thus
+[the alternating step](../../../sheaf/dag/nodes/UnitaryAlternatingStep.json)
+needs just shorter orthogonal exhaustion. At this point
+I29 uses A-3.6 for that orthogonal upper bound.
 
 For $C^*,D^*$ in good parity there is
 [a direct proof of coverage](../../../sheaf/dag/nodes/UnitaryStarredCoverage.json).

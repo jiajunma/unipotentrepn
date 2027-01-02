@@ -1,0 +1,76 @@
+{
+  "id": "AlternatingPolynomialRows",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/rotation.md §GR2",
+  "statement": "The preceding polynomial projection uses two row blocks of ℓ columns with the opposite polarizations. Its row compact action is pullback twisted by χ and the Lie action is (GR3).",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "AlternatingFrameData",
+    "UnitaryRecordPairs",
+    "ACO1",
+    "ACV3",
+    "ACV4"
+  ],
+  "bmsz": {
+    "issue": 496,
+    "scope": "Positive initial tie in C or genuine M. Use the attained chart of I100 and the actual I87 polynomial presentation of its smaller T with its two orthogonal determinant exponents. Put 2ℓ equal to the defining size two deletions down. The two blocks may be interchanged. Denote the two normalized frame matrices in (GR4) by C and D.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/rotation.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/symplectic-source.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/rectangular.md",
+      "lean/blueprint/papers/ac/oscillator.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/ReesAdditive.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/GeometricRanks.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Formal transport on the preceding polynomial quotient at a tied alternating step in lean/blueprint/papers/ac/rotation.md §GR2.",
+  "proof": [
+    {
+      "text": "The polynomial presentation of PG1 gives a surjection onto the shorter constructed pair $T$ from a module\n$$\n       \\chi\\otimes \\mathbf C[X,Y]\\otimes E,\n         \\qquad X\\in\\operatorname{Mat}_{k,\\ell},\\quad\n                Y\\in\\operatorname{Mat}_{l,\\ell}.\n \\tag{GR2}\n$$\nHere $E$ is the input to that algebraic step with all its own twists. The orthogonal action on $E$ is trivial. We only need the row group $H$ and the orthogonal Lie algebra in (GR2). A subquotient would work as well. Before the twist, $H$ acts by pullback under left changes of rows and fixes the vacuum by V4. The two blocks use opposite polarizations. Choose the symplectic basis in the preceding space so the first block has positions $X$ and the second has positions $Y$ in the opposite order as in GC1, interchanging the two symplectic summands if needed. Scale the paired letters to give unit differentiation brackets, which is possible by the nondegenerate pairing in O1. In this notation the orthogonal Lie letter $L=\\begin{pmatrix}a&b\\\\-b^t&d\\end{pmatrix}$ acts by\n$$\n \\begin{split}\n  \\Omega(L)={}&-(aX)\\cdot\\partial_X-(dY)\\cdot\\partial_Y\\\\\n              &-\\sum_{i,j,t} b_{ij}\n                   \\left(X_{it}Y_{jt}\n                   +\\partial_{X_{it}}\\partial_{Y_{jt}}\\right).\n \\end{split}\n \\tag{GR3}\n$$\nTo check the signs, the two columns of Weyl letters on which the pullback fields act are $(X,\\partial_Y)^t$ and $(-\\partial_X,Y)^t$ in block notation. Commutator with (GR3) is multiplication on both by $-L$. The symmetrized constant is zero since $a,d$ have trace zero. The determinant twists have zero differential. This gives (GR3) directly on the polynomial algebra, without any integration of a noncompact exponential on the actual representation.",
+      "uses": [
+        "AlternatingFrameData",
+        "UnitaryRecordPairs",
+        "ACO1",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
