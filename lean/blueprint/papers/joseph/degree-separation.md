@@ -66,3 +66,5 @@ Passage from the right constituents to their supported duals and
 equality of their first degrees under duality are separate.
 So are order growth, the geometric rank and line identities,
 the proper integral subgroup and specialness.
+
+[The dual of a right constituent](right-dual.md) is supported when the constituent embeds in the actual span.

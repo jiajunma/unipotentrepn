@@ -1,0 +1,78 @@
+\chapter{One shrinking conjugation on the cover}
+\label{chap:uf_contraction}
+
+For JAMS A-2.1 and issue \#809 use the native cover of the classical group, its
+projection $\pi$, a real basis $a_i$ of its real Lie space and a complex basis of
+the defining representation. Write $B_i$ for the matrices of the real trace dual
+axes. The real frequency $\xi$ is fixed throughout.
+
+\begin{lemma}[The actual raised element]
+  \label{thm:uct_matrix}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_contract_matrix, BMSZ.Theory.Paper.JAMS.frequency_contract_trace, BMSZ.Theory.Paper.JAMS.frequency_contract_symbols}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_contract_nilpotent}
+  \leanok
+  The matrix of the element raised from $\xi$ is $M=\sum_i\xi_i B_i$. Its operator
+  powers have trace $\operatorname{tr}(M^r)$. If these traces vanish for all
+  positive $r$ through the size of the matrix, the corresponding symbols vanish and
+  the raised element is nilpotent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the dual coordinate identity and linearity of the matrix map over $\mathbb
+  C$. The matrix of the power is the power of the matrix, including exponent zero.
+  Transfer the trace to the defining space and use its basis cardinality. The scalar
+  part of the symbol vanishes at parameter one. The common zero theorem gives
+  nilpotence.
+\end{proof}
+
+\begin{lemma}[Contraction in the prescribed real coordinates]
+  \label{thm:uct_small}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_contract_coordinate, BMSZ.Theory.Paper.JAMS.frequency_contract_small}
+  \leanok
+  \uses{thm:uct_matrix}
+  Under the finite trace vanishings there is one $g$ in the covering group such that
+  every coordinate $\left|\sum_i b(g,j,i)\xi_i\right|$ is less than $1/2$, where
+  $b(g,j,i)$ is the coefficient of $a_i$ in $\operatorname{Ad}(\pi(g)^{-1})a_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The formula is the coordinate expression for the coadjoint action. Apply the
+  proved real contraction theorem on the native cover to the nilpotent raised
+  element and use the bound on each coordinate by the product norm.
+\end{proof}
+
+\begin{lemma}[Incompatibility with the translated lower bound]
+  \label{thm:uct_exclude}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_contract_exclude}
+  \leanok
+  \uses{thm:uct_small}
+  Keep the given unitary action, contractive projection, submultiplicative height at
+  least one, nonnegative exponent and costs, unit vectors, small weighted tests,
+  residual limits, transport and the upper bound test on every translate. The finite
+  trace vanishings cannot hold for this same $\xi$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the shrinking element just obtained. The translated lower bound forces one
+  coordinate at that element to have absolute value at least one. This contradicts
+  the strict bound on every coordinate. The argument includes the empty family.
+\end{proof}
+
+\begin{theorem}[From the scalar equations to the contradiction]
+  \label{thm:uct_words}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_contract_words, BMSZ.Theory.Paper.JAMS.frequency_contract_identity, BMSZ.Theory.Paper.JAMS.frequency_contract_native}
+  \leanok
+  \uses{thm:uct_exclude}
+  Assume the scaled skew operators, scales tending to zero, unit vectors, shorter
+  word bounds and symmetrized scalar equations through the defining dimension. If
+  the scaled derivative values at the identity agree with those operators and have
+  the stated residual limits, they cannot satisfy all the preceding test and
+  transport hypotheses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the trace calculation to the actual matrices $B_i$. It gives all the
+  required trace vanishings. Substitute the identity values into the residual limits
+  and apply the incompatibility result. Existence of the domain, the scalar
+  equations, estimates, vectors and positive integrated pair are separate questions.
+\end{proof}

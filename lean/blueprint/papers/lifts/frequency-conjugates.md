@@ -57,3 +57,5 @@ excludes these inputs. No uniform height bound in $g$ is required.
 The production of the vectors, the conjugation relation on their
 domain, (S8), and the existence of the shrinking conjugation from the
 actual trace identities remain separate applications.
+
+[The real contraction on the cover](frequency-contraction.md) supplies one shrinking element from the trace vanishings.

@@ -1,0 +1,80 @@
+\chapter{The contragredient of a right constituent}
+\label{chap:j_right_dual}
+
+In Counting (3.19), Proposition 3.22(a) and issue \#885 let $G$ be a finite group
+and $H$ the integral subgroup. In the application $H=G$ is the full Weyl group. All
+representations are complex. A simple representation is supported by a subspace of
+the group algebra if one element of that subspace acts nontrivially.
+
+\begin{lemma}[Simplicity of the dual]
+  \label{thm:jdu_simple}
+  \lean{BMSZ.Counting.JInduction.right_dual_vector, BMSZ.Counting.JInduction.right_dual_stable, BMSZ.Counting.JInduction.right_dual_annihilator}
+  \lean{BMSZ.Counting.JInduction.right_dual_cases, BMSZ.Counting.JInduction.right_dual_simple}
+  \leanok
+  A simple representation $U$ on $X$ has a nonzero vector and only the two trivial
+  invariant subspaces. For $X$ finite dimensional the contragredient $U^*$ is
+  simple.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a subrepresentation $W$ of $U^*$, its common kernel is invariant because
+  evaluation on $U(g)x$ is evaluation of $U^*(g^{-1})\lambda$ on $x$. The common
+  kernel is either all of $X$ or zero. In the first case $W=0$. In the second case
+  the double annihilator identity gives $W=X^*$. A nonzero vector in $X$ is
+  separated by a functional, so $X^*\ne0$.
+\end{proof}
+
+\begin{lemma}[A retraction in the full subgroup]
+  \label{thm:jdu_retract}
+  \lean{BMSZ.Counting.JInduction.right_dual_kernel, BMSZ.Counting.JInduction.right_dual_inject, BMSZ.Counting.JInduction.right_dual_split}
+  \leanok
+  \uses{thm:jdu_simple}
+  If $H=G$ and $i:U|_H\to A$ is a nonzero intertwiner from a simple $U$, then $i$ is
+  injective and has an equivariant left inverse $q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For every $g\in G$ its lift to $H$ preserves the kernel by intertwining.
+  Simplicity and $i\ne0$ force this kernel to vanish. Average a linear retraction
+  over $H$ to obtain an equivariant one.
+\end{proof}
+
+\begin{lemma}[Evaluation in Verma coordinates]
+  \label{thm:jdu_read}
+  \lean{BMSZ.Counting.JInduction.right_dual_evaluate, BMSZ.Counting.JInduction.right_dual_detected, BMSZ.Counting.Continuation.AV.Standards.verma_right_dual_singleton}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_dual_read}
+  \leanok
+  Let $M$ be the Verma coordinate isomorphism on the coherent family space $E$. For
+  a right intertwiner $q:E\to U|_H$ with $H=G$, put $F=qM^{-1}$. Then
+  $F([g])=U(g^{-1})F(1)$ and $\lambda(F(a))=(U^*(a)\lambda)(F(1))$ for every
+  $a\in\mathbb C G$. Thus $q(z)\ne0$ implies $U^*(M(z))\ne0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $g^{-1}$ in the full subgroup. Right action on $M^{-1}(1)$ gives $M^{-1}([g])$
+  by the Verma formula and injectivity of $M$. Apply equivariance. The dual action
+  gives the claimed equality on group elements and linearity extends it to the group
+  algebra. Use a functional nonzero at $q(z)$ to detect $U^*(M(z))$.
+\end{proof}
+
+\begin{theorem}[Support in the actual double span]
+  \label{thm:jdu_support}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_dual_witness, BMSZ.Counting.Continuation.AV.Standards.verma_right_dual_exclude}
+  \leanok
+  \uses{thm:jdu_simple,thm:jdu_retract,thm:jdu_read}
+  Assume the Verma comparison and $H=G$. Let $i:U|_H\to E$ be nonzero with image in
+  the double span of $u$ for a finite dimensional simple $U$. For any such nonzero
+  intertwiner even without the span condition, one retraction $q$ satisfies $qi=1$
+  and every nonzero $x$ has $M(i(x))$ acting nontrivially on $U^*$. The span
+  condition gives support on the principal image. Under the order, rank and line
+  hypotheses of degree separation, if $U^*$ is inequivalent to the first column it
+  has multiplicity zero in all symmetric degrees up to and including the order of
+  $u$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the equivariant retraction $q$ and a nonzero $x\in X$. Then $q(i(x))=x$, so
+  the Verma image of $i(x)$ detects the dual and belongs to the principal image.
+  Apply separation to this simple supported dual, also at order zero. Lifting
+  quotient constituents and comparing degrees with their duals remain separate.
+\end{proof}

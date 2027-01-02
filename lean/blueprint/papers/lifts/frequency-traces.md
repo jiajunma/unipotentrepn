@@ -56,3 +56,5 @@ the chosen real basis for the real trace form. Their existence
 and the scalar identities on the specified common space are
 separate inputs. The trace equations alone here make no assertion
 about the group orbit or the integrated pairing.
+
+[The matrix comparison](frequency-contraction.md) uses the trace dual of the actual real basis.
