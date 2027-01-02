@@ -62,35 +62,35 @@ $\rho_h$ does not change its multiset.
 
 ## J2. A rank-one packet test
 
-Suppose a nonzero finite-length induced pair has the
-given exact central character and its symbol is bounded
-by the closure of the connected orbit of the greatest
-ideal there. The saturation formula L1 holds
-for these matrix pairs. Then every simple subquotient
-is in the corresponding packet, and each uses at least
-one unit of the total rank over the top compact-complex
-orbits of the bound.
+Suppose a nonzero finitely generated pair has the given
+exact central character and its symbol is bounded by
+the closure of the connected nilpotent orbit of the greatest
+ideal there. Then it has finite length. Each simple
+subquotient is in the corresponding packet and uses at
+least one unit of the total rank over the top
+compact-complex orbits. Total rank one gives simplicity.
 
-Indeed B6 with submodule and quotient filtrations puts
-its symbol inside the original support. The saturation
-[formula](../parabolic/linear.md#l1-detecting-the-annihilator-bound-from-the-pair)
-keeps its annihilator variety inside the same closure,
-since the compact action is inner on the ambient algebra.
-By the maximal-ideal test N5 the simple is killed by
-that ideal. In detail a proper annihilator at this
-character lies inside the greatest ideal. Its variety
-contains the latter's variety, and the reverse inclusion
-has just been proved. On the simple pair the annihilator
-is primitive by D7, so a strict inclusion
-would contradict C-3.29. Thus L1 and the finite number
-of compact-complex orbits force a point of the top in
-the subquotient symbol. Otherwise the saturation lies
-in the closed proper boundary. The localized module has
-positive length there, by finite generation and the
-filtration by the reduced support ideal on the open
-orbit. These lengths add by B6. In particular a total
-top rank one forces simplicity. The same reasoning
-applies to products at a single product orbit.
+Use [I38–41](../lifts/packet-growth.md) with the connected
+complex inner action. The compact matrices of J1 act by
+inner automorphisms, with trivial adjoint action on the
+kernel of a cover. Thus the exact greatest ideal is stable
+under the entire compact action. Write $b$ for the dimension
+of its orbit. For each nonzero subquotient the central
+scalar descends, and the induced filtration gives the
+same bound on its own symbol. If its support has dimension
+$a$, the word spaces of its annihilator quotient have
+growth at most $2a$ by the commutator argument and at least
+$b$ by containment of its annihilator in the greatest ideal.
+The half dimensions give $2a\le b$, strictly if the top
+is absent. Hence the top occurs with positive length and
+I39 gives annihilation by a power of the ideal. On a simple
+subquotient the image of the ideal is a subpair, hence
+zero by this power assertion. This proves membership.
+The rank sum and length argument of I41 gives the other
+conclusions. For a product use the sum of the orbit
+dimensions, including the two Lie factors in complex
+linear type. At the zero orbit every nonzero symbol is
+already on the top.
 
 ## J3. Scalar flags in all three linear forms
 

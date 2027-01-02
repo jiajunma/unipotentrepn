@@ -7,12 +7,13 @@
     "CountingPrimeSpace"
   ],
   "proof_deps": [
+    "UnitaryOrbitTest",
+    "UnitaryRankLength",
+    "UnitaryIdealPower",
+    "StableCentralCore",
     "ACB6",
-    "PairSymbolSaturation",
-    "CountingIdealPacket",
-    "CountingLemma329",
-    "JosephPairPrimitive",
-    "ACB4"
+    "ACOrbitHalves",
+    "ACPairGrowth"
   ],
   "bmsz": {
     "scope": "Real parabolic induction of admissible finitely generated pairs with the full compact and actual lifts, in the general linear, unitary, symplectic and special orthogonal groups of Counting. Include products of Lie factors and all actual Levi embeddings.",
@@ -22,7 +23,8 @@
       "lean/blueprint/papers/counting/linear.md",
       "lean/blueprint/papers/parabolic/sections.md",
       "lean/blueprint/papers/ac/type-induction.md#ai6-characters-in-counting-and-examples",
-      "papers/BMSZ_counting_reduction_v4.pdf#page=8"
+      "papers/BMSZ_counting_reduction_v4.pdf#page=8",
+      "lean/blueprint/papers/lifts/packet-growth.md"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -33,14 +35,15 @@
   "proof_origin": "Local argument in lean/blueprint/papers/counting/linear.md, split for the written DAG with the stated notation.",
   "proof": [
     {
-      "text": "Suppose a nonzero finite-length induced pair has the\ngiven exact central character and its symbol is bounded\nby the closure of the connected orbit of the greatest\nideal there. The saturation formula L1 holds\nfor these matrix pairs. Then every simple subquotient\nis in the corresponding packet, and each uses at least\none unit of the total rank over the top compact-complex\norbits of the bound.\n\nIndeed B6 with submodule and quotient filtrations puts\nits symbol inside the original support. The saturation\nformula\nkeeps its annihilator variety inside the same closure,\nsince the compact action is inner on the ambient algebra.\nBy the maximal-ideal test N5 the simple is killed by\nthat ideal. In detail a proper annihilator at this\ncharacter lies inside the greatest ideal. Its variety\ncontains the latter's variety, and the reverse inclusion\nhas just been proved. On the simple pair the annihilator\nis primitive by D7, so a strict inclusion\nwould contradict C-3.29. Thus L1 and the finite number\nof compact-complex orbits force a point of the top in\nthe subquotient symbol. Otherwise the saturation lies\nin the closed proper boundary. The localized module has\npositive length there, by finite generation and the\nfiltration by the reduced support ideal on the open\norbit. These lengths add by B6. In particular a total\ntop rank one forces simplicity. The same reasoning\napplies to products at a single product orbit.",
+      "text": "Suppose a nonzero finitely generated pair has the given\nexact central character and its symbol is bounded by\nthe closure of the connected nilpotent orbit of the greatest\nideal there. Then it has finite length. Each simple\nsubquotient is in the corresponding packet and uses at\nleast one unit of the total rank over the top\ncompact-complex orbits. Total rank one gives simplicity.\n\nUse I38–41 with the connected\ncomplex inner action. The compact matrices of J1 act by\ninner automorphisms, with trivial adjoint action on the\nkernel of a cover. Thus the exact greatest ideal is stable\nunder the entire compact action. Write $b$ for the dimension\nof its orbit. For each nonzero subquotient the central\nscalar descends, and the induced filtration gives the\nsame bound on its own symbol. If its support has dimension\n$a$, the word spaces of its annihilator quotient have\ngrowth at most $2a$ by the commutator argument and at least\n$b$ by containment of its annihilator in the greatest ideal.\nThe half dimensions give $2a\\le b$, strictly if the top\nis absent. Hence the top occurs with positive length and\nI39 gives annihilation by a power of the ideal. On a simple\nsubquotient the image of the ideal is a subpair, hence\nzero by this power assertion. This proves membership.\nThe rank sum and length argument of I41 gives the other\nconclusions. For a product use the sum of the orbit\ndimensions, including the two Lie factors in complex\nlinear type. At the zero orbit every nonzero symbol is\nalready on the top.",
       "uses": [
+        "UnitaryOrbitTest",
+        "UnitaryRankLength",
+        "UnitaryIdealPower",
+        "StableCentralCore",
         "ACB6",
-        "PairSymbolSaturation",
-        "CountingIdealPacket",
-        "CountingLemma329",
-        "JosephPairPrimitive",
-        "ACB4"
+        "ACOrbitHalves",
+        "ACPairGrowth"
       ],
       "elementary": false
     }

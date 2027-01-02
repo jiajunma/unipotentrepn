@@ -1,0 +1,111 @@
+{
+  "id": "UnitaryOrbitTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/packet-growth.md §I40",
+  "statement": "If the greatest ideal has the indicated orbit closure, annihilation bounds the symbol. Conversely at the given central scalar a bounded finitely generated pair is killed by a power of that ideal. Every nonzero subquotient reaches the top and every simple subquotient is killed by the ideal.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "UnitaryIdealPower",
+    "ACB2",
+    "ACB4",
+    "ACB5",
+    "ACB6",
+    "ACPairGrowth",
+    "JosephSymbolGrowth",
+    "ACOrbitHalves",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 386,
+    "scope": "The classical complex matrix Lie algebras and products and their Table 2.1 pairs, including the actual covers. Use the greatest ideal at a fixed central character for connected conjugation, or the greatest full matrix stable ideal over its invariant restriction. For pair detection assume the specified orbit closure for that ideal, with the full compact action preserving it.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/AC/LinearDetection.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthDrop.lean",
+      "lean/CombUnipotent/Theory/MixedBoundPower.lean",
+      "lean/blueprint/src/chapters/written_rankclosure.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The ordered basis and direct growth argument of chapter 41, adapted to both central kernels in lean/blueprint/papers/lifts/packet-growth.md §I40.",
+  "proof": [
+    {
+      "text": "Keep I39. Assume the full compact image acts through $D$\non $U$. This requires the determinant-one restriction for\nan exact character in even orthogonal type if the reflection\nwould interchange characters. For a full orthogonal group\nuse the stable convention. A covering kernel acting by a\nsector character acts trivially on $U$.\n\nSuppose $V(\\operatorname{gr} I)=\\overline{\\mathcal O}$\nfor a nilpotent $D$-orbit of dimension $b$. This is a\nspecific input about $I$ alone. In the applications it\ncomes from P10 or P11–12 and\nthe isometry calculation in the\nappropriate convention. For a finitely generated pair\n$M$ let $S(M)$ be its good symbol support with a\ncompact-stable filtration. Then\n\n* $IM=0$ implies $CM=0$ and $S(M)\\subseteq\\overline{\\mathcal O}$.\n* If $CM=0$ and $S(M)\\subseteq\\overline{\\mathcal O}$,\n  **every nonzero subquotient** has positive rank on some\n  top compact-complex orbit. If $M\\ne0$ a power of $I$\n  kills $M$. For a simple pair already $IM=0$.\n\nFor the first assertion take leading terms on the symbol.\nFor the second, intersection and image on filtered spaces\ngive exact associated graded sequences. The graded modules\nof submodules and quotients are finite by Noetherianity,\nhence the induced filtrations are good by degree reduction,\nalso before finite length is known. Each subquotient inherits\nboth hypotheses. It suffices to argue with any nonzero one,\nstill called $M$.",
+      "uses": [
+        "UnitaryIdealPower",
+        "ACB2",
+        "ACB4",
+        "ACB5",
+        "ACB6",
+        "ACPairGrowth",
+        "JosephSymbolGrowth",
+        "ACOrbitHalves",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $a=\\dim S(M)$. The finitely many compact-complex\nnilpotent orbits in the slice are given by the signed\nchain decompositions, including their finite component\nsplittings. The two blocks of $\\operatorname{ad}x$ between\ncompact and noncompact spaces are negative transposes\nfor the trace pairing, for $x$ in the slice. Their ranks\nare equal. Thus the ambient orbit of a point in a largest\norbit of the support has dimension $2a$. The boundary of\neach connected component closure off its top orbit has\nstrictly smaller dimension. We get $2a\\le b$, with strict\ninequality if the support misses $\\mathcal O$.\n\nOn the other hand for $J=\\operatorname{Ann}_U M$ the\ncommutator estimate gives\n$H_J(j)=O((j+1)^{2a})$. Explicitly, for a spanning list\nof $h$ central or adjoint-nilpotent Lie letters take $q$\nwith each $(q+1)$-st adjoint power zero on the Lie algebra.\nThe list exists by adjoining to the root letters the\nconjugates $\\exp(\\operatorname{ad} e_\\alpha)f_\\alpha$\nfor simple roots and a central basis. The conjugates\nsupply the missing coroots. On $B^j$ each $(qj+1)$-st\npower vanishes by Leibniz. A longer commutator than $hqj$\nhas a repeated letter at least $qj+1$ times. Bring these\ncopies to the acting end, paying only shorter bracket\nterms. Hence all commutators are spanned by those through\nlength $hqj$. If $F_cM$ generates, an element of $B^j$\nkilling $F_{c+hqj}M$ has every commutator killing $F_cM$.\nMoving through words shows it lies in $J$. Its action\nmodulo $J$ is therefore detected in\n$$\n \\operatorname{Hom}(F_{c+hqj}M,F_{c+(hq+1)j}M).\n$$\nBoth filtered spaces have dimension $O((j+1)^a)$ by\nthe polynomial growth of a finite graded module on its\nsupport. This is the linear detection\nargument, valid also for an empty list and for products.",
+      "uses": [
+        "UnitaryIdealPower",
+        "ACB2",
+        "ACB4",
+        "ACB5",
+        "ACB6",
+        "ACPairGrowth",
+        "JosephSymbolGrowth",
+        "ACOrbitHalves",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The lower inequality in I39 forces $b\\le 2a$. Equality\ntherefore holds and the support meets the top. On an\nopen compact-complex orbit of the support the localization\nat its generic point has finite positive length. Indeed its\nprime is minimal, and powers of the reduced ideal give a\nfinite filtration by vector spaces there. The dimensions\nare the ranks of those layers, constant on the orbit by\nequivariance. Their sum is the weak top coefficient. This\nrequires no assertion that the symbol is reduced.\n\nI39 with the same $J$ now gives $I^m M=0$. For simple\n$M$, $IM$ is a subpair by two-sidedness and stability\nunder all compact components. If it were all of $M$ then\n$I^m M=M$. Thus $IM=0$. In the stable convention this\ndoes not imply equality of $I$ with an annihilator on a\nsingle selected Pfaffian branch.",
+      "uses": [
+        "UnitaryIdealPower",
+        "ACB2",
+        "ACB4",
+        "ACB5",
+        "ACB6",
+        "ACPairGrowth",
+        "JosephSymbolGrowth",
+        "ACOrbitHalves",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

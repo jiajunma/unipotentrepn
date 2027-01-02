@@ -26,6 +26,19 @@ The small and compact cases eliminated by these equivalences remain part of the 
 3. **For the good-parity lift** [the polynomial Howe theorem](../../CombUnipotent/Howe/AlgebraicHowe.lean) gives uniqueness and recovery in case of occurrence. It allows the zero lift. The lower bound on the top cycle in (DC1)–(DC5) needs the actual two maps, the common projection and the upper bound on its kernel. See [#3](https://github.com/jiajunma/unipotentrepn/issues/3). The [positive form calculation](../../CombUnipotent/Analysis/NativePositive.lean) uses the specified integral, its normalization, the dense antilinear comparison and the two inequalities. Identify its radical quotient with the nonzero simple just obtained.
 4. **Back on the original space** integrate the positive pair for the specified group by [28 through (UH4)](../src/chapters/written_hilbert.tex) and [#808](https://github.com/jiajunma/unipotentrepn/issues/808). Prove the bound for a single compact projection in [#809](https://github.com/jiajunma/unipotentrepn/issues/809). Use it in [30, (UF1)–(UF9)](../src/chapters/written_givenform.tex) to extend the map, check the group law on the dense subspace and remove the kernel by irreducibility of the original action. This is [#810](https://github.com/jiajunma/unipotentrepn/issues/810). No equivalence of representation categories enters this route.
 
+### The ring lemmas in the packet test
+
+Use [I38–41](lifts/packet-growth.md) for [J2](counting/linear.md).
+The new input for [drop](../../CombUnipotent/Theory/MixedBoundGrowthDrop.lean)
+is properness of the sum with an **ordinary prime** over the
+annihilator. The finite intersection of its conjugates proves it.
+Then apply [power_of_primes](../../CombUnipotent/Theory/MixedBoundPower.lean).
+The exponent estimate uses [symbol_growth](../../CombUnipotent/AC/LinearDetection.lean)
+in its matrix-cover domain. I40 gives the commutator proof for
+products and type A too. The orbit identity for the greatest
+ideal and the upper estimate on the constructed symbol have
+separate proofs. Neither follows from this ring calculation.
+
 ### A smaller target at (UT12)
 
 The [symbol estimate](../../../sheaf/dag/nodes/UnitaryLeadingRank.json)

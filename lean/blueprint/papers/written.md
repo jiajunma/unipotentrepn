@@ -20,6 +20,11 @@ projection bound follow [S1–8](lifts/one-frequency.md) and
 [I30–32](lifts/frequency-application.md). The last step is
 [L8–9](lifts/compact-sum.md) on the given space.
 
+Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
+[The power argument](../../../sheaf/dag/nodes/UnitaryIdealPower.json)
+handles a nonstable annihilator and the [rank test](../../../sheaf/dag/nodes/UnitaryRankLength.json)
+proves length once the symbol bound and central scalar hold.
+
 For the two unitary rows use [I33–37](lifts/unitary-columns.md)
 at [the type A application](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json).
 Only the leading symbol inequality and the double integral are

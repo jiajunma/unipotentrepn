@@ -19,8 +19,12 @@ the precise objects shared between the three family arguments.
    give the admissible pair on the original compact-finite space.
    The trace equations on one cyclic subpair precede admissibility.
    The stable ideal and the sector descend to every simple quotient.
-2. Prove positivity on these **pairs** by the family constructions
-   below. For the non-type-A mixed step use [I25–29](lifts/paired-tests.md)
+2. Use [I38–41](lifts/packet-growth.md) to pass from the ideal
+   to the symbol bound for competitors and back to annihilation
+   for constructed simple pairs. At [J2](counting/linear.md)
+   the actual source action, central scalar and symbol suffice.
+   Prove positivity by the family constructions below.
+   For the non-type-A mixed step use [I25–29](lifts/paired-tests.md)
    in U3. A test on one separated box suffices. In split $D$ with
    zero remainder fix the orientation before summing the flags.
    In $M$ use [J140–142](parabolic/mp-phase.md) and
