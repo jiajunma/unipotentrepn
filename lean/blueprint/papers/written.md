@@ -19,8 +19,11 @@ and [M0–8](lifts/trace-finiteness.md). Use the coefficient test
 [I25–26](lifts/paired-tests.md) on all assignments in I143.
 I27–29 also treat the alternative through special orthogonal groups. For the current proof of the
 projection bound follow [S1–8](lifts/one-frequency.md) and
-[I30–32](lifts/frequency-application.md). The last step is
-[L8–9](lifts/compact-sum.md) on the given space.
+[I30–32](lifts/frequency-application.md). For the last step use
+[I146–152](lifts/one-coordinate.md) on the given space, with
+[the first output](../../../sheaf/dag/nodes/UnitaryOutputExclude.json)
+and [one resolvent scale](../../../sheaf/dag/nodes/UnitaryResolventScale.json).
+[L8–9](lifts/compact-sum.md) give an alternative by summation.
 
 Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
 [The power argument](../../../sheaf/dag/nodes/UnitaryIdealPower.json)
@@ -212,7 +215,7 @@ argument needs positivity on finite tensors, proved separately.
 
 **Theorem 2.1, the two Howe implications.** [Chapter 29](../src/chapters/written_polyhowe.tex) proves both on the polynomial oscillator. For 10.9 first use the integral comparison and the signed history to obtain a nonzero quotient. The overconvergence test gives a positive form. Orthogonal splitting and (JH1) now prove simplicity. For 5.2 use the other projection after the marked cycle recovers the signature and twists. These implications require neither an equivalence of categories nor the classification of all possible theta lifts.
 
-**Theorem 2.1 on the original space.** In [chapter 30](../src/chapters/written_givenform.tex) start with a single simple quotient of the compact-finite module. Compare the actual matrix coefficients using (UF2). The fixed projection estimate (UF3) and the compact summation (UF8) extend the map to the Hilbert completion. Irreducibility eliminates its kernel. This proves the final implication for the action that occurs in (2.2).
+**Alternative by summation on the original space.** In [chapter 30](../src/chapters/written_givenform.tex) start with a single simple quotient of the compact-finite module. Compare the actual matrix coefficients using (UF2). The fixed projection estimate (UF3) and the compact summation (UF8) extend the map to the Hilbert completion. Irreducibility eliminates its kernel. This proves the final implication for the action that occurs in (2.2).
 
 **Theorem 2.1, the positivity step.** [Chapter 31](../src/chapters/written_paintednorm.tex) proves positivity on the actual integral quotient, with a matrix convolution proof at the square-integrability boundary. The estimate propagates because the margin in (PI10) is at least two in ordinary type and four in starred type. Neither a positive semidefinite integral nor its propagated estimate suffices for nonvanishing.
 

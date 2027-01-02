@@ -171,30 +171,33 @@ dimension take the scalar form.
 [The original test and resulting form](theorem21-input.md) ·
 [#810](https://github.com/jiajunma/unipotentrepn/issues/810)
 
-Let $F$ be the particular irreducible representation in
-(2.2), with the topology and growth required there. By
-[F1](forms.md) its compact-finite space $M$ is nonzero,
-dense, admissible and of finite length. Choose a simple
-pair quotient $r:M\to S$. The given ideal and sheet act
-as required on $S$, since the word and compact identities
-descend. For the precise passage from each constructor of
-Special to the ideal in U3 use [I21–23](theorem21-input.md).
-In particular the invariant kernel and the maximal ideal
-are transported together. Thus U3 applies to $S$.
+Take the given action on $F$ in (2.2). Keep the full
+compact preimage of the positive defining frame. By [M0–8](trace-finiteness.md)
+its compact-finite space $M$ is dense, simple and admissible.
+In particular M4 uses the invariant trace words on a
+cyclic subpair and local Casimir uniqueness before
+assuming any finite multiplicities on $M$. By [I21–23](theorem21-input.md)
+the ideal and sector on this very pair are the ones
+of U3, including the case in which only the square of
+the Pfaffian is fixed. Hence the pair has a positive
+invariant form by U3. Integrate on the specified group
+by [I5](polar.md).
 
-Use UF2–UF9 on this $F,r,S$ with the positive Hilbert
-completion of $S$. The invariant trace Casimir is scalar
-on $F$ by F1, including with only $p^2$ fixed. Finite
-compact projections identify the coordinates of the
-action on this quotient, and the polynomial estimate
-gives a continuous extension of $r$ to a map from
-$F$ to the Hilbert completion. It intertwines, is
-nonzero, and its closed invariant kernel vanishes by
-irreducibility of $F$. In particular $r$ was already
-injective. Pull back the inner product along this map.
-The image contains $S$, so the completion is the same
-irreducible unitary representation. This proves A-2.1
-on the original action as well as on the pair.
+Use I24 in the form [I146–152](one-coordinate.md). Fix one unit vector in
+one compact isotype of the completion, and use only
+the corresponding coefficient for the growth exponent.
+The translated identity on $M$ follows by a second use
+of local Casimir uniqueness. The polynomial estimate and
+the finite compact resolvent bound give continuity into
+the completion. The translates of that coefficient
+separate the completion, proving equivariance there.
+The resulting map from $F$ has dense image and proper
+closed invariant kernel, hence zero kernel. Pullback
+gives the required continuous positive definite
+Hermitian form on $F$ and its irreducible unitary
+completion. Every component and both covering kernels
+act as prescribed. An empty packet requires no choice
+of a pair.
 
 ## U5. A nonzero orthogonal remainder
 

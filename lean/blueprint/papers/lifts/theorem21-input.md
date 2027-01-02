@@ -200,13 +200,37 @@ following facts check the input of U3 simultaneously.
 It follows that $M_F$ belongs to the packet of U3
 on the original full group. In particular the use of
 U3 requires no surjectivity of a list of **topological**
-actions onto (2.2). If using only
+actions onto (2.2). Use $M_F$ itself in U3. Its
+simplicity already follows from M4.
+
+If using only
 [F1](forms.md) instead of simplicity in M8, every simple
 pair quotient of $M_F$ still satisfies these tests by
 passing the operators to the quotient. That weaker
 argument also suffices for the next step.
 
 ## I24. The form in the original quantifiers
+
+By I23 take $S=M_F$ and $r=1$ after transporting the
+positive form from [U3](full.md) along the pair isomorphism. It
+is invariant under the full compact group and every
+real letter acts by a skew operator. By [I5](polar.md) the unitary
+completion has exactly this compact-finite pair. In
+particular the choice of a unit in one compact isotype
+in I146 is possible even when the trivial type is absent.
+
+Use [I146–148](one-coordinate.md) with this choice, with the same scalar
+equations as in I30–32. Apply [I149–151](one-coordinate.md) on the finite
+compact span of each input vector. The exponent and
+the constant are independent of this span. Thus I152
+gives the desired extension and the form on the
+original space, continuous on the product, linear
+in the first variable, positive with sign $1$ and
+invariant under every group element. This applies
+to each of the four constructors of Special and
+gives exactly the conclusion in [form_iff](../../../CombUnipotent/Theory/JAMSUnitarity.lean).
+
+### Alternative using compact summation
 
 Use [U3](full.md) on $M_F$, or on a chosen simple
 quotient $r:M_F\to S$ as in I23. In the first case

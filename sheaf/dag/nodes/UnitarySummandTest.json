@@ -1,0 +1,77 @@
+{
+  "id": "UnitarySummandTest",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-coordinate.md §I153",
+  "statement": "On every irreducible admissible unitary completion with smooth compact-finite pair, the invariant scalar hypotheses follow from one finite isotype. The estimate (UF3) applies to each summand in F2 with uniform constants for any finite list.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryOutputExclude",
+    "UnitaryProjectionScalar",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "I146 and I151–152 concern the original action in (2.2) and one positive simple pair isomorphic to its compact-finite space. I147–148 and I153 use a supplied irreducible unitary action on the matrix groups of F5, including the stated determinant-one variants, with finite compact multiplicities and dense smooth compact-finite pair. I147–148 assume the scalar trace equations. I149–150 are finite-dimensional estimates for the specified seminorm and operator.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean",
+      "lean/CombUnipotent/Unitary/UFAppliedAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputFamily.lean",
+      "lean/CombUnipotent/Unitary/UFDomainExclude.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/uf_output.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I153.",
+  "proof": [
+    {
+      "text": "To use (UF3) in F2 take **one irreducible\nsummand** of the positive completion there, with its\nown nonzero compact test projection and any $a\\ge0$.\nHere is the central scalar check even without a prior\npacket identification. Suppose more generally that\n$U$ is irreducible unitary with a nonzero finite compact\nisotype of smooth vectors. Each invariant word $z$ of\nP4a on the smooth space commutes with every $U(g)$ by\ncovariance. It preserves that isotype, so has there\nan eigenvector $v\\ne0$ with eigenvalue $\\lambda$.\nThe same eigenvalue holds on the span of $U(G)v$.\nThis span is dense by irreducibility and consists\nof smooth vectors. For every smooth $y$, moving\nthe formal adjoint across the pairing against this\ndense span gives $z^* y=\\bar\\lambda y$. Moving it\nback now proves $z y=\\lambda y$ on all smooth vectors.\nNo Hilbert continuity of $z$ was used.\n\nThis checks the scalar hypothesis for any irreducible\nadmissible unitary completion as in (UF3), with its\ndense smooth compact-finite pair. In the situation of\nF2, compact-finite vectors in a summand are smooth,\nsince the summand comes from an orthogonal summand\nof the positive finite-length pair and integration\nkeeps its smooth vectors. Thus use I147–148 with $P=e$\non this summand. For finitely many such summands take\nthe largest constant and exponent, as $R\\ge1$. This\nstep in the proof of the positive lift uses no positivity\nconclusion for its output, no property of a given $F$\nin (2.2) and no identification of an arbitrary smooth\ndual with a conjugate realization.",
+      "uses": [
+        "UnitaryOutputExclude",
+        "UnitaryProjectionScalar",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

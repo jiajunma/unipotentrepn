@@ -52,7 +52,10 @@ action also follows from the countable-dimensional argument.
 
 The [weighted compact test](compact-test.md) gives the norm and its
 translation estimates before (UF3) on the given irreducible unitary
-space. The derivative estimate below requires the full (UF3).
+space. For the derivative estimate (UF3) use
+[I147–148 and I153](one-coordinate.md) on each summand.
+This verifies the scalar equations by a dense orbit
+without assuming a packet for the output.
 
 This is a use of (UF3) for a prescribed pairing. Let $F,F'$
 be the two given smooth spaces of moderate growth and finite

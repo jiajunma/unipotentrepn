@@ -330,6 +330,38 @@ the following order.
   formalization tasks in [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
   and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
 
+### The first output and the continuous form
+
+In [I146](lifts/one-coordinate.md) keep the operator
+$P w=(w,u)u$ on the complete Hilbert space. It is
+nonzero and contractive. In [compactTestNorm_dyadic](../../CombUnipotent/Unitary/UFAppliedAlternative.lean)
+use the real-linear inclusion of the smooth vectors with
+inherited norm. I147 gives [the required finite-dimensional
+images](../../CombUnipotent/Unitary/UFFixedModel.lean) for
+all radii. The maximum of the norms of the real basis
+derivatives is nonnegative and positively homogeneous.
+The Hilbert action is irreducible by I5.
+
+For the native rows apply [frequency_output_exclude](../../CombUnipotent/Unitary/UFOutputExclude.lean)
+as in [I148](lifts/one-coordinate.md). Use the same inclusion
+over the complex numbers. Match $x_n=A v_n$ and $z_{jn}=B_jv_n$
+**before** normalizing the first output. The entire domain
+test, the word bounds on $x_n$ and the unscaled scalar
+identities for every smooth input are distinct requirements.
+The [formal reduction](../src/chapters/uf_output.tex) uses a
+single common tail. Its hypotheses still need to be supplied
+on the actual actions. For the other matrix models the written
+proof gives the same contraction in their defining coordinates.
+
+For [I149–151](lifts/one-coordinate.md) work in each finite
+compact span. Use the rational functions of its Hermitian
+matrix $D$ and maximize $t^b\|(1+tD)^{-m}D^m v\|^2$ for
+$b>0$. The derivative from the left at one has the needed
+sign. This gives one constant for all spans. I152 then needs
+only density, the translated scalar identity, separation and
+the full group action. The sum over isotypes of chapter 30
+can be skipped.
+
 ### How the inputs of the frequency lemmas meet
 
 Use [I30–32](lifts/frequency-application.md) in the fourth step.

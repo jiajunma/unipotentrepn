@@ -177,7 +177,7 @@ and the conclusion is immediate.
 
 Let $F$ have the given smooth action $\pi$ in (2.2),
 $M=F_K$, and let $r:M\to S$ be the chosen simple quotient
-with a positive pair form. Use [the pair comparison](forms.md)
+with a positive pair form. Use [M0–8](trace-finiteness.md) and [I21–23](theorem21-input.md)
 for the finite multiplicities, scalar action of $Z$ on
 $M$ and the identification of the prescribed derivatives.
 Use [I5](polar.md) for the unitary action $U$ on the
@@ -230,5 +230,6 @@ $$
 The equality is automatic for a zero target space. This
 proves the comparison on precisely the domain needed for
 the weighted norm. It has not yet extended $r$ to $F$.
-That step uses the uniform estimate and
-[compact summation](compact-sum.md).
+For this last step one coordinate suffices by
+[I146–152](one-coordinate.md). The comparison for all
+types also gives [the summation proof](compact-sum.md).

@@ -1,0 +1,93 @@
+{
+  "id": "UnitaryCoordinateExtension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-coordinate.md §I152",
+  "statement": "The map r extends continuously, intertwines all group elements and is injective with dense image. The induced form on the original action meets form_iff. It is unique for fixed pair form, and positive invariant continuous forms are proportional.",
+  "stmt_deps": [
+    "JAMSGivenAction",
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryOneCoefficient",
+    "UnitaryOneSeminorm",
+    "UnitaryGivenPair",
+    "UnitaryPolarSimple",
+    "ACV2"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "I146 and I151–152 concern the original action in (2.2) and one positive simple pair isomorphic to its compact-finite space. I147–148 and I153 use a supplied irreducible unitary action on the matrix groups of F5, including the stated determinant-one variants, with finite compact multiplicities and dense smooth compact-finite pair. I147–148 assume the scalar trace equations. I149–150 are finite-dimensional estimates for the specified seminorm and operator.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean",
+      "lean/CombUnipotent/Unitary/UFAppliedAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputFamily.lean",
+      "lean/CombUnipotent/Unitary/UFDomainExclude.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/uf_output.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I152.",
+  "proof": [
+    {
+      "text": "Use (I151) to extend $r$ uniquely to a continuous\ncomplex linear map $J:F\\to\\mathcal H$. For each\n$x\\in F$ take the limit of $r(v_n)$ for any sequence\nin $M$ converging to $x$. The bound applied to\ndifferences, Hilbert completeness and the density\nin the metrizable space give existence and independence.\nThe same bound holds at the limit.\n\nFor each $g$, (I146) extends by continuity to\n$T\\pi(g)=\\ell U(g)J$. For $x\\in F$ and $g,h\\in G$\nwe therefore have\n$$\n \\ell U(h)(J\\pi(g)x-U(g)Jx)\n                 =T(\\pi(h)\\pi(g)x)-T(\\pi(hg)x)=0 .\n$$\nThe intersection of these kernels over $h$ is zero\nby I146. Thus $J$ intertwines the entire group. Its\nkernel is proper since $r(M)=S\\ne0$, hence zero\nby closed-subspace irreducibility of the given action.\nIts image is dense since it contains $S$. Consequently\n$$\n                          Q(x,y)=(Jx,Jy)\n$$\nis Hermitian, linear in $x$, jointly continuous by\ncomposition, strictly positive on the diagonal off\nzero and invariant for every group element. By density\nits completion is the specified irreducible unitary\nrepresentation, with the given compact and kernel\nactions. These are exactly the tests of\nform_iff.\nFor fixed pair form this extension is unique by density.",
+      "uses": [
+        "UnitaryOneCoefficient",
+        "UnitaryOneSeminorm",
+        "UnitaryGivenPair",
+        "UnitaryPolarSimple",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For completeness two such forms with possibly different\npair forms are positive scalar multiples. On each finite\nisotype of $M$ represent the second form relative to the\nfirst by a linear operator. Distinct isotypes are\northogonal for either form by compact invariance.\nThe resulting direct sum operator commutes with $K$,\nand with every real letter by differentiating the two\ninvariances on the smooth vectors and using nondegeneracy.\nIt has an eigenvalue on a nonzero finite isotype.\nThe corresponding eigenspace is a nonzero subpair,\nhence all of $M$ by M4. The scalar is positive by\nevaluation on any nonzero vector. Continuity gives\nthe same scalar on $F$.\n\nThis is the implication from pair positivity for the\ngiven packet. In U3 positivity itself\ncomes from the four type A proofs and the six full-group\nproofs of I145. The bound (I151) by\nitself would not establish membership or positivity.",
+      "uses": [
+        "UnitaryOneCoefficient",
+        "UnitaryOneSeminorm",
+        "UnitaryGivenPair",
+        "UnitaryPolarSimple",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

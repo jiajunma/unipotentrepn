@@ -8,11 +8,10 @@
     "JAMSGivenAction"
   ],
   "proof_deps": [
-    "JAMSPacketPositive",
-    "JAMSGivenQuotient",
-    "UnitaryLocalPullback",
-    "UnitaryPolarSimple",
+    "UnitaryGivenPair",
     "UnitaryPacketOnGiven",
+    "JAMSPacketPositive",
+    "UnitaryPolarSimple",
     "UnitaryOriginalForm"
   ],
   "bmsz": {
@@ -28,7 +27,9 @@
       "papers/BMSZ_JEMS_correction.tex",
       "lean/blueprint/papers/lifts/theorem21-input.md",
       "lean/blueprint/papers/lifts/compact-sum.md",
-      "lean/blueprint/papers/lifts/polar.md"
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -37,22 +38,26 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "U4 with the direct compact-finite argument M0–8 and the one-coefficient proof of I24.",
   "proof": [
     {
-      "text": "For the original action use the proof of UF2–UF9 by L1–L9, with the single covector of S1–S8 for UF3.\n\nLet $F$ be the particular irreducible representation in\n(2.2), with the topology and growth required there. By\nF1 its compact-finite space $M$ is nonzero,\ndense, admissible and of finite length. Choose a simple\npair quotient $r:M\\to S$. The given ideal and sheet act\nas required on $S$, since the word and compact identities\ndescend. Thus U3 applies to $S$.\n\nUse UF2–UF9 on this $F,r,S$ with the positive Hilbert\ncompletion of $S$. The invariant trace Casimir is scalar\non $F$ by F1, including with only $p^2$ fixed. Finite\ncompact projections identify the coordinates of the\naction on this quotient, and the polynomial estimate\ngives a continuous extension of $r$ to a map from\n$F$ to the Hilbert completion. It intertwines, is\nnonzero, and its closed invariant kernel vanishes by\nirreducibility of $F$. In particular $r$ was already\ninjective. Pull back the inner product along this map.\nThe image contains $S$, so the completion is the same\nirreducible unitary representation. This proves A-2.1\non the original action as well as on the pair.",
+      "text": "Take the given action on $F$ in (2.2). Keep the full\ncompact preimage of the positive defining frame. By M0–8\nits compact-finite space $M$ is dense, simple and admissible.\nIn particular M4 uses the invariant trace words on a\ncyclic subpair and local Casimir uniqueness before\nassuming any finite multiplicities on $M$. By I21–23\nthe ideal and sector on this very pair are the ones\nof U3, including the case in which only the square of\nthe Pfaffian is fixed. Hence the pair has a positive\ninvariant form by U3. Integrate on the specified group\nby I5.",
       "uses": [
+        "UnitaryGivenPair",
+        "UnitaryPacketOnGiven",
         "JAMSPacketPositive",
-        "JAMSGivenQuotient",
-        "UnitaryLocalPullback",
-        "UnitaryPolarSimple"
+        "UnitaryPolarSimple",
+        "UnitaryOriginalForm"
       ],
       "elementary": false
     },
     {
-      "text": "In this application use I21–23 on each of the four constructors of Special. In particular the kernel computed from the stored list gives the full stable ideal on this same action, even in the two Pfaffian branches. I24 verifies the resulting continuous form on the given space with the sign and the group quantifier of form_iff, using a single fixed nonzero compact projection for the growth exponent. This also explains why a vacuous packet requires no choice of model.",
+      "text": "Use I24 in the form I146–152. Fix one unit vector in\none compact isotype of the completion, and use only\nthe corresponding coefficient for the growth exponent.\nThe translated identity on $M$ follows by a second use\nof local Casimir uniqueness. The polynomial estimate and\nthe finite compact resolvent bound give continuity into\nthe completion. The translates of that coefficient\nseparate the completion, proving equivariance there.\nThe resulting map from $F$ has dense image and proper\nclosed invariant kernel, hence zero kernel. Pullback\ngives the required continuous positive definite\nHermitian form on $F$ and its irreducible unitary\ncompletion. Every component and both covering kernels\nact as prescribed. An empty packet requires no choice\nof a pair.",
       "uses": [
+        "UnitaryGivenPair",
         "UnitaryPacketOnGiven",
+        "JAMSPacketPositive",
+        "UnitaryPolarSimple",
         "UnitaryOriginalForm"
       ],
       "elementary": false
