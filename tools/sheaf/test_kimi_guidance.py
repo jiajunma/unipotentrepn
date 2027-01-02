@@ -103,6 +103,22 @@ class GuidanceTests(unittest.TestCase):
                           dict(prompt="Preserves σ S"), dict(prompt="basal b S")):
                 self.assertNotIn(key, guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_frequency_limits_keep_the_bound_and_cast(self):
+        for key, prompt, needle in (
+            ("word_squeeze", "squeeze_zero_norm", "typed limit hlim"),
+            ("word_cast", "Complex.ofReal ∘ h, Tendsto, ^ r", "Function.comp_apply"),
+        ):
+            req = request(module="CombUnipotent.Unitary.UFWordLimit", prompt=prompt)
+            before = req.copy()
+            got = guided(req, self.filter)
+            self.assertEqual(before, req)
+            self.assertIn(key, got["guidance"])
+            self.assertIn(needle, got["prompt"])
+            self.assertTrue(got["prompt"].endswith(prompt))
+            for change in (dict(role="statement"), dict(module="CombUnipotent.JInduction.JOcc"),
+                           dict(prompt="Complex.ofReal"), dict(prompt="Tendsto h")):
+                self.assertNotIn(key, guided(dict(req, **change), self.filter)["guidance"])
+
     def test_span_hints_require_the_relevant_space(self):
         for text in ("Submodule.span ℂ C", "S : Subrepresentation P", "Preserves w U",
                      "Coh (P.system c.χ lam)", "basal b X"):

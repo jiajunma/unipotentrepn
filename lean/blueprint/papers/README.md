@@ -97,6 +97,9 @@ and kernel on a two-sided span when its strict part acts by zero.
 [The actual basal spaces](joseph/basal-split.md) give the direct
 sum and the two actions. Full right multiplication requires the
 full integral subgroup.
+[The first homogeneous image](joseph/homogeneous-cell.md) uses
+the internal paths and strict growth with the two line and rank
+conditions.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -164,6 +167,9 @@ the given uniform estimates.
 [The common sequence](lifts/frequency-sequence.md) realizes those
 values on increasing indices and gives the normalized quotients
 under the stated bounds.
+[The word limits](lifts/frequency-words.md) kill the top symbol
+of each positive degree scalar relation under the shorter word
+bounds and approximate eigenvector estimates.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -218,6 +224,9 @@ conditions. [Diagonal conjugation](parabolic/levi-action.md)
 gives one linear coordinate action for all lifts of the given
 diagonal. [The lifted chart](parabolic/levi-homeomorphism.md) reads
 both factors continuously without a section on the diagonal group.
+[The two translations](parabolic/product-translations.md) use a
+continuous variable shift on the left and the fixed inverse
+coordinate action on the right.
 The actual frame, cover and induction comparison are open.
 The full weak cycle formula is open.
 

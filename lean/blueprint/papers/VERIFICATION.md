@@ -2519,6 +2519,40 @@ the hypotheses of the individual declarations.
 | K877B | 0caea13a4e | 24 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947174, record check 4947237. |
 | K877C | 0caea13a4e | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947175, record check 4947237. |
 | K877D | 0caea13a4e | 7 | 37 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947188, record check 4947237. |
+| K878A | db850f4b94 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947253, record check 4947299. |
+| K878B | db850f4b94 | 15 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947250, record check 4947299. |
+| K878C | db850f4b94 | 19 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947251, record check 4947299. |
+
+K878A through K878C check [the first homogeneous block](joseph/homogeneous-cell.md)
+for [#882](https://github.com/jiajunma/unipotentrepn/issues/882),
+[both product translations](parabolic/product-translations.md)
+for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [ordered expectations](lifts/frequency-words.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4947197 checked the sources of `db850f4b947731ae013d71a4b950c642a0e7ed5e`. Strict coverage, the
+library build, Audit on 166,222 declarations in 18,904 modules, Reader
+on 68,008 names in 825 chapters and the downstream test passed.
+All 49 declarations passed fresh replay under the three allowed
+axioms. Job 4947289 checked the matching sources and 4947299 checked
+the exact records. SHEAF 4947095, export 4947189 and role audit
+4947259 identify 47 Kimi proofs from 51 deliveries and 28 ordinary
+Kimi statements from 29 deliveries. Codex supplied 19 selected
+statements and two definitions. See the
+[controller review](../../../sheaf/PRODUCTION.md#the-first-block-and-two-translations).
+
+The actual paths are internal to the cell. At full integral group
+the first image and kernel statements use the strict growth and
+rank and line hypotheses. The common simple type is tracked in
+[#883](https://github.com/jiajunma/unipotentrepn/issues/883). The
+translation identities use the given skew spaces and lift data.
+Computing the modulus on the classical frames and passing to weak
+cycles remain open. The top symbol result uses the specified
+scalar equation, skew action, unit vectors, approximate eigenvalue
+limits and shorter word bounds. The action and those estimates,
+the trace calculation and the positive integrated pair in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+are separate inputs to the application.
 
 K877A through K877C check [the two actual basal spans](joseph/basal-split.md)
 for [#881](https://github.com/jiajunma/unipotentrepn/issues/881),

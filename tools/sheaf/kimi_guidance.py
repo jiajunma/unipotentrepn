@@ -283,6 +283,16 @@ SPAN_STEPS = (
      "For a subrepresentation S, change each membership goal to membership "
      "in S.toSubmodule before applying its zero_mem, add_mem or smul_mem."),
 )
+WORD_SQUEEZE = (
+    ("word_squeeze", "For squeeze_zero_norm the implicit real bound is a. "
+     "First prove a typed limit hlim for that exact function. Use "
+     "refine squeeze_zero_norm (fun n => ?_) hlim to determine the bound."),
+)
+WORD_CAST = (
+    ("word_cast", "When passing a real limit to ℂ, keep Complex.ofReal ∘ h "
+     "in the typed intermediate limit. Apply the power before simplifying "
+     "Function.comp_apply, Complex.ofReal_zero and zero_pow."),
+)
 BASAL_STABILITY = (
     ("basal_stability", "Use the two projections of both_preserve for stability "
      "of the principal span. The calls Z.double_left P c lam u and "
@@ -394,6 +404,11 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.Unitary.UF")
                 and any(k in text for k in ("Matrix.one_apply", "mixColumns", "columnEvaluate"))):
             rules = MATRIX_EVALUATION + rules
+        if module.startswith("CombUnipotent.Unitary.UF"):
+            if "squeeze_zero_norm" in text:
+                rules = WORD_SQUEEZE + rules
+            if "Complex.ofReal" in text and "Tendsto" in text and "^" in text:
+                rules = WORD_CAST + rules
         if module.startswith("CombUnipotent.JInduction."):
             if "rankColumn" in text and ("∈" in text or ".toSubmodule" in text):
                 rules = COLUMN_MEMBERSHIP + rules

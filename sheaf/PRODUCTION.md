@@ -570,6 +570,34 @@ K877A through K877C cover 63 Kimi proofs from 74 deliveries, 42
 ordinary Kimi statements from 43 deliveries, 21 selected statements
 and three definitions. The archived auxiliary is outside those totals.
 
+## The first block and two translations
+
+For [#882](https://github.com/jiajunma/unipotentrepn/issues/882),
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [#809](https://github.com/jiajunma/unipotentrepn/issues/809),
+the signature checks ran in 4947056, 4947063 and 4947076.
+Before dispatch 4947092 caught a collision with an earlier algebra
+action name. The two specializations to the principal span received
+distinct names. The types agreed with the checked inputs.
+Preparation 4947093 and plan 4947094 kept all 339 previous modules
+and the existing attribution ledger.
+
+Controller 4947095 verified 387 modules. Export 4947189 checked the
+retained proofs and the 45 child jobs of the new scope. The 48 added
+modules have 47 Kimi proofs from 51 deliveries, 28 ordinary Kimi
+statements from 29 deliveries, 19 selected statements and two
+definitions. No role exhausted its allowance. In particular the
+principal block, the two translation laws on one chart and the
+symbol of a scalar relation passed in this controller.
+
+Two attempts at the inner product estimate failed on the parameter
+of `squeeze_zero_norm`. Supplying the typed real limit fixed the
+bound. In the power limit the successful proof keeps the composition
+with the real embedding through the power step. Job 4947240 checked
+45 hint tests with both cases restricted to the corresponding unitary
+proof prompts. The translation proof gives the multiplication law
+explicitly before the proof of compatibility.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)
