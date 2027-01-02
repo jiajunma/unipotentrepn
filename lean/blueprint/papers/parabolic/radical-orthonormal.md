@@ -56,3 +56,5 @@ of them. In dimension zero the determinant is one and the trace
 correction from the empty frame is zero. This choice removes the
 basis hypothesis. Realization of the factorization, section jets,
 and the associated cycle comparison still require separate arguments.
+
+[The two forward derivatives](radical-forward.md) give the inverse and skew terms. [The compact orbit](radical-conjugate.md) expresses the trace using the original ambient derivative.

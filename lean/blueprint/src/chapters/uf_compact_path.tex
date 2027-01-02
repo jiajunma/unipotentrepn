@@ -1,0 +1,62 @@
+\chapter{Uniform approximation from compact paths}
+\label{chap:uf_compact_path}
+
+For JAMS A-2.1 and issue \#809 let $U$ act unitarily on the ambient Hilbert space,
+$J$ be the isometric inclusion of the invariant domain and
+$L(x)=\|(D_jx)_j\|_\infty$ for its finite tuple of derivatives. Keep the full
+compact group $K$ with its given map $i$.
+
+\begin{lemma}[A velocity bound uniform in the vector]
+  \label{thm:ucp_speed}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_path_velocity, BMSZ.Theory.Paper.JAMS.frequency_path_quarter, BMSZ.Theory.Paper.JAMS.frequency_path_endpoint}
+  \leanok
+  Assume $E(z,0)=1$ and the orbit of $Jx$ along $E(z,t)$ has derivative
+  $U(E(z,t))J(\sum_j z_jD_jx)$ for $0\le t\le1$. Its displacement at the endpoint is
+  at most $(\sum_j|z_j|)L(x)$. For $R\ge1$, $\sum_j|z_j|\le1/(4R)$ and $L(x)\le
+  R\|x\|$, this is at most $\|x\|/4$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The triangle inequality bounds the norm of the sum by the sum of the absolute
+  coefficients times the tuple norm. The two isometries preserve this bound. Apply
+  the mean value inequality on the unit segment and use positivity of $R$ to cancel
+  it. The empty tuple contributes zero.
+\end{proof}
+
+\begin{lemma}[One compact neighbourhood at each radius]
+  \label{thm:ucp_local}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_path_local, BMSZ.Theory.Paper.JAMS.frequency_path_height}
+  \leanok
+  \uses{thm:ucp_speed}
+  Assume every positive coefficient bound allows all $i(k)$ near the identity to be
+  reached by such paths. For each $R\ge1$ a single neighbourhood gives the quarter
+  bound for every vector satisfying the derivative bound. A submultiplicative height
+  equal to one on $i(K)$ satisfies $H(gi(k))=H(g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the neighbourhood at coefficient bound $1/(4R)$. Apply the displacement
+  estimate to each endpoint. Submultiplicativity gives the upper height bound.
+  Applying it again at $gi(k)$ and $k^{-1}$ gives the reverse inequality.
+\end{proof}
+
+\begin{lemma}[The common approximation and all radii]
+  \label{thm:ucp_approx}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_path_approx, BMSZ.Theory.Paper.JAMS.frequency_path_bound}
+  \leanok
+  \uses{thm:ucp_local}
+  Keep finite compact multiplicities, the faithful finite dimensional compact action
+  with nonempty basis and the stated compact test and height hypotheses. These paths
+  give the fixed radius approximations. Under the remaining hypotheses of the dyadic
+  estimate, including irreducibility, projection nonvanishing and the indicated
+  operator estimates, there are $C>0$ and $b\in\mathbb N$ such that $L(x)\le R\|x\|$
+  implies $\|x\|\le CR^b p(Jx)$ for every $R\ge1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the common approximation theorem to the real restriction of $J$ with the
+  preceding neighbourhood and height identity. Supply these approximations at each
+  radius to the dyadic bound. This retains the same test on the ambient Hilbert
+  space. The existence and estimates of the averaging operators and positivity of
+  the integrated pair are separate requirements.
+\end{proof}

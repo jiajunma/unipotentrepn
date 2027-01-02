@@ -1,0 +1,55 @@
+\chapter{The compact orbit of the trace coefficient}
+\label{chap:induced_orbit}
+
+In JAMS A-9.5, issue \#689, write $\rho$ for the given matrix action and
+$D_N=\sum_j(N_jN_j^*-N_j^*N_j)$ for the constant trace matrix of the chosen
+orthonormal frame.
+
+\begin{lemma}[An ambient tangent vector]
+  \label{thm:ior_product}
+  \lean{BMSZ.Theory.LeviExtension.levi_orbit_product, BMSZ.Theory.LeviExtension.levi_orbit_derivative}
+  \leanok
+  Let $F$ have real entrywise derivative $A$ at zero. Then $LFR$ has derivative
+  $LAR$ for constant matrices $L,R$. In particular if $F(t)=\rho(g(t))$, then
+  $\rho(k^{-1}g(t)k)$ has derivative $\rho(k^{-1})A\rho(k)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The constant factors have derivative zero. Apply the entrywise product rule twice
+  and use the homomorphism identity.
+\end{proof}
+
+\begin{lemma}[The compact variable in the trace]
+  \label{thm:ior_trace}
+  \lean{BMSZ.Theory.LeviExtension.levi_orbit_trace, BMSZ.Theory.LeviExtension.levi_orbit_action, BMSZ.Theory.LeviExtension.levi_orbit_kernel}
+  \leanok
+  The identity $\operatorname{tr}(LARD)=\operatorname{tr}(A(RDL))$ holds for square
+  matrices. For $D(k)=\rho(k)D\rho(k^{-1})$ one has $D(hk)=\rho(h)D(k)\rho(h^{-1})$,
+  and $D(hk)=D(k)$ if $\rho(h)=1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move $L$ to the end by cyclicity and reassociate. Expand both products for $hk$,
+  using $(hk)^{-1}=k^{-1}h^{-1}$. If $\rho(h)=1$ the inverse product also gives
+  $\rho(h^{-1})=1$.
+\end{proof}
+
+\begin{lemma}[A single orbit in the normalized formula]
+  \label{thm:ior_section}
+  \lean{BMSZ.Theory.LeviExtension.levi_orbit_section}
+  \leanok
+  \uses{thm:ior_product,thm:ior_trace}
+  Keep the grading, covering, measure, factorization and jet hypotheses of the
+  forward section formula. Assume the original curve and the parabolic factor have
+  the specified forward derivatives. For the ambient derivative $A$ the normalized
+  section derivative is the compact velocity plus the Levi velocity plus
+  $\frac12\operatorname{Re}\operatorname{tr}(A\rho(k)D_N\rho(k^{-1}))$ times the
+  initial value.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the same frame and decomposition before fixing the section. Apply the
+  conjugated derivative formula and then the trace identity with $L=\rho(k^{-1})$
+  and $R=\rho(k)$. Only the scalar coefficient has the kernel invariance just
+  proved. The section retains the full compact action.
+\end{proof}

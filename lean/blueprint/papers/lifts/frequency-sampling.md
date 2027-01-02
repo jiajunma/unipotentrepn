@@ -73,3 +73,5 @@ It does not construct the local averaging operators or justify their
 estimates on the smooth domain. Integrated positivity in
 [#808](https://github.com/jiajunma/unipotentrepn/issues/808) is a
 separate prerequisite for the application.
+
+[The dyadic argument](frequency-polynomial.md) yields the conditional bound for all radii. [Small compact paths](frequency-compact-path.md) supply the fixed radius approximations under the stated compact hypotheses.

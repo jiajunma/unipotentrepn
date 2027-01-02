@@ -1,0 +1,76 @@
+\chapter{The compact projection bound at all radii}
+\label{chap:uf_polynomial}
+
+For JAMS A-2.1 and issue \#809 write $p$ for the weighted projection test, $J$ for
+the isometric inclusion of the invariant domain, $L(x)$ for the supremum norm of the
+tuple of basis derivatives, and $h_n=2^{-n}$.
+
+\begin{lemma}[Reindexing the dyadic alternative]
+  \label{thm:ufp_limits}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_polynomial_scale, BMSZ.Theory.Paper.JAMS.frequency_polynomial_limit, BMSZ.Theory.Paper.JAMS.frequency_polynomial_index}
+  \leanok
+  The function $L$ is homogeneous for positive real scalars. If $n(i)\ge i$, the
+  indices tend to infinity. For nonnegative $C_i$ and $C_i p(Jw_i)<2^{-i}$, the
+  scaled tests tend to zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move the real scalar through each complex linear derivative and apply norm
+  homogeneity, also for an empty tuple. Domination of the identity gives cofinality.
+  Squeeze the nonnegative tests by the geometric bound.
+\end{proof}
+
+\begin{lemma}[Transport of the operator estimates]
+  \label{thm:ufp_transfer}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_polynomial_control, BMSZ.Theory.Paper.JAMS.frequency_polynomial_positive, BMSZ.Theory.Paper.JAMS.frequency_polynomial_words}
+  \leanok
+  Assume the uniform test bound, positivity on units with $h_nL(x)\le2$ and the
+  shorter word bounds from $N$ onward. For $i\ge N$ the same estimates hold at
+  $n(i)$ on the corresponding inputs, with scaled tests $C_i p$ and the original
+  constants.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use $N\le i\le n(i)$ in each estimate. Multiply the projection estimate by $C_i$
+  and commute the real factors. The first expectation bound applies on exactly the
+  stated sublevel set. Each word keeps its own bound.
+\end{proof}
+
+\begin{lemma}[Exclusion of the bad dyadic sequence]
+  \label{thm:ufp_exclude}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_polynomial_exclude}
+  \leanok
+  \uses{thm:ufp_limits,thm:ufp_transfer}
+  Keep the common action, projection, test, domain, transport, skew symmetry and
+  scalar identity hypotheses. Assume one symmetric family of uniformly bounded test
+  operators at dyadic scales with the preceding estimates and commutator and
+  derivative errors tending to zero. There is no sequence as above of unit inputs
+  satisfying the sublevel bounds and the all-vector inequalities $\|x\|\le C_i
+  p(Jx)+h_{n(i)} L(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Precompose the operator family and both errors with the same cofinal map. The
+  errors still tend to zero. Apply the finite sample contradiction using the
+  transferred estimates, the positive lower bound and the convergence of the scaled
+  tests.
+\end{proof}
+
+\begin{lemma}[Conditional polynomial bound on the invariant domain]
+  \label{thm:ufp_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_polynomial_bound}
+  \leanok
+  \uses{thm:ufp_exclude}
+  Assume also irreducibility of the unitary action, nonvanishing of the projection
+  and the fixed radius approximations for every $R\ge1$. There exist $C>0$ and
+  $b\in\mathbb N$ such that $L(x)\le R\|x\|$ implies $\|x\|\le CR^b p(Jx)$ for all
+  such radii and all domain vectors.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restrict $J$ to the real scalars and apply the dyadic alternative using
+  homogeneity. Its bad branch supplies precisely the excluded indices, positive
+  powers of two and units. The remaining branch gives the assertion, including
+  $x=0$. The construction and estimates of the operator family and the application
+  to the positive pairing are separate.
+\end{proof}

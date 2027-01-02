@@ -1,0 +1,71 @@
+\chapter{Two forward derivatives for a normalized section}
+\label{chap:induced_forward}
+
+For JAMS A-9.5 and issue \#689 take the same real grading and normalized
+decomposition. Write $\rho$ for the matrix representation, $P$ for the parabolic
+subgroup and $K$ for the compact subgroup. The derivatives below are entrywise with
+real parameter.
+
+\begin{lemma}[Derivative along the unitary group]
+  \label{thm:ifw_skew}
+  \lean{BMSZ.Theory.LeviExtension.levi_forward_star, BMSZ.Theory.LeviExtension.levi_forward_skew}
+  \leanok
+  If $F$ has derivative $U$ at zero, its conjugate transpose has derivative $U^*$.
+  If also $F(0)=1$ and $F(t)F(t)^*=1$, then $U^*=-U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Conjugate the transposed entry derivative over the reals. Differentiating the
+  product gives $U+U^*=0$ since both factors start at the identity.
+\end{proof}
+
+\begin{lemma}[An inverse path and the compact factor]
+  \label{thm:ifw_inverse}
+  \lean{BMSZ.Theory.LeviExtension.levi_forward_inverse, BMSZ.Theory.LeviExtension.levi_forward_path, BMSZ.Theory.LeviExtension.levi_forward_compact}
+  \leanok
+  Suppose $a,p,c$ start at one and $a(t)=p(t)c(t)$ for small nonzero $t$. If the
+  represented $p,a$ have derivatives $U,B$ at zero, the represented inverse of $p$
+  and the represented $c$ have derivatives $-U$ and $B-U$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The represented product of $p$ and its inverse is identically one. Apply the
+  inverse derivative formula. The equality $c(t)=p(t)^{-1}a(t)$ extends across zero
+  by the initial values. The finite entry product rule gives $-U+B$.
+\end{proof}
+
+\begin{lemma}[The actual skew correction]
+  \label{thm:ifw_factor}
+  \lean{BMSZ.Theory.LeviExtension.levi_forward_factor}
+  \leanok
+  \uses{thm:ifw_skew,thm:ifw_inverse}
+  Let $k\in K$ and assume the punctured factorization $k^{-1}g(t)=p(t)c(t)k^{-1}$
+  with $p(t)\in P$, $c(t)\in K$, all three paths starting at one. If $\rho$ is
+  unitary on $K$, the preceding inverse derivative and the skew condition hold for
+  $a(t)=k^{-1}g(t)k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply the factorization on the right by $k$ and apply the path calculation. The
+  resulting compact velocity $B-U$ is skew by the unitary identity.
+\end{proof}
+
+\begin{lemma}[A simultaneous section formula]
+  \label{thm:ifw_section}
+  \lean{BMSZ.Theory.LeviExtension.levi_forward_section}
+  \leanok
+  \uses{thm:ifw_factor}
+  Under the product, grading, covering, Haar and continuity conditions of the
+  orthonormal frame theorem and unitarity on $K$, choose one basis, trace matrix
+  $D_N$ and decomposition. For every such factored section with the three section
+  jets, Levi law and normalized continuity at the compact velocity, the derivative
+  is the sum of the compact and inducing terms and
+  $\tfrac12\operatorname{Re}\operatorname{tr}(BD_N)$ times the initial value.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose the basis and decomposition before the section and the paths. Apply the
+  preceding factor calculation to supply the inverse and skew hypotheses for those
+  same paths. Substitution gives the formula, also for an empty frame. Existence of
+  the factorizations and vector derivatives remains an input.
+\end{proof}
