@@ -1,0 +1,53 @@
+{
+  "id": "UnitaryTableRows",
+  "kind": "definition",
+  "source": "A-2.1, Table 2.1 and the original action of (2.2)",
+  "statement": "Let $d$ be the complex dimension of the defining representation, including the doubling over $\\mathbf H$. In the following table all sizes are nonnegative integers. Write $\\operatorname{Sp}_d$ with the defining dimension as index. Each dual group in the last column is complex.\n\n| Label | Real group | Size | Dual group |\n|---|---|---|---|\n| $A_{\\mathbf R}$ | $\\operatorname{GL}_a(\\mathbf R)$ | $d=a$ | $\\operatorname{GL}_d$ |\n| $A_{\\mathbf H}$ | $\\operatorname{GL}_a(\\mathbf H)$ | $d=2a$ | $\\operatorname{GL}_d$ |\n| $A$ | $\\mathrm U(p,q)$ | $d=p+q$ | $\\operatorname{GL}_d$ |\n| $\\widetilde A$ | $\\{(g,z):g\\in\\mathrm U(p,q),\\ z^2=\\det g\\}$ | $d=p+q$ | $\\operatorname{GL}_d/\\{\\pm I\\}$ |\n| $B$ | $\\mathrm O(p,q)$ | $d=p+q$ odd | $\\operatorname{Sp}_{d-1}$ |\n| $D$ | $\\mathrm O(p,q)$ | $d=p+q$ even | $\\mathrm O_d$ |\n| $C$ | $\\operatorname{Sp}_{2a}(\\mathbf R)$ | $d=2a$ | $\\mathrm O_{d+1}$ |\n| $M=\\widetilde C$ | $\\operatorname{Mp}_{2a}(\\mathbf R)$ | $d=2a$ | $\\operatorname{Sp}_{d}$ |\n| $D^*$ | $\\mathrm O^*(2a)$ | $d=2a$ | $\\mathrm O_d$ |\n| $C^*$ | $\\operatorname{Sp}(p/2,q/2)$ | $d=p+q$, both even | $\\mathrm O_{d+1}$ |\n\nUse the defining projection on a cover. At positive rank $M$ denotes the connected double cover. At rank zero both covered rows have two points. The kernel must act by its nontrivial character exactly in rows $\\widetilde A,M$. A dual label is a nilpotent orbit under the entire indicated dual group. Use its descending list of positive Jordan lengths, retaining repetitions.",
+  "stmt_deps": [
+    "ClassicalCompactData",
+    "TypeAMatrixPair"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 707,
+    "scope": "All ten rows of the published JAMS statement, including empty dimensions, all allowed signatures and the specified preimages. Use the whole compact in the positive frame.",
+    "mode": "split",
+    "sources": [
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/CombUnipotent/Analysis/RootDensity.lean",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/CountingProof/FixedCount.lean",
+      "lean/CombUnipotent/CountingProof/APaperComplex.lean",
+      "lean/CombUnipotent/Orbit/BV.lean",
+      "lean/CombUnipotent/Orbit/Mixed.lean",
+      "lean/CombUnipotent/MYD/Primitive.lean",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

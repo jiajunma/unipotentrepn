@@ -1,0 +1,118 @@
+{
+  "id": "UnitaryTableRange",
+  "kind": "statement",
+  "source": "A-2.1, Table 2.1 and the original action of (2.2)",
+  "statement": "The four constructors in JAMS.Special test precisely the group, orbit, action and ideal conditions of UnitaryOriginalTests across all ten rows. To prove Theorem21 it suffices to produce the stated form for each such action, with no choice of a list of representatives.",
+  "stmt_deps": [
+    "UnitaryOriginalTests"
+  ],
+  "proof_deps": [
+    "ACA1",
+    "ACC1",
+    "ACC8m",
+    "ACG1",
+    "ACA2",
+    "UnitaryFiniteDetection",
+    "UnitaryDirectionChart",
+    "UnitaryGrowthOnAction",
+    "ACV2",
+    "UnitaryStoredWeights",
+    "UnitaryStableWitness"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "All ten rows of the published JAMS statement, including empty dimensions, all allowed signatures and the specified preimages. Use the whole compact in the positive frame.",
+    "mode": "split",
+    "sources": [
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/CombUnipotent/Analysis/RootDensity.lean",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/CountingProof/FixedCount.lean",
+      "lean/CombUnipotent/CountingProof/APaperComplex.lean",
+      "lean/CombUnipotent/Orbit/BV.lean",
+      "lean/CombUnipotent/Orbit/Mixed.lean",
+      "lean/CombUnipotent/MYD/Primitive.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/IntegralGradedDifferential.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct comparison of the JAMS journal table and (2.1)–(2.2) with Theory/JAMSUnitarity.lean. In [arXiv v7, pp. 3–5](https://arxiv.org/pdf/1712.05552v7#page=3) the table, central character parametrization and packet have tags (2.1), (2.2), (2.3), respectively. The project follows the [published numbering](https://doi.org/10.1090/jams/1082).",
+  "proof": [
+    {
+      "text": "Read the table with $d$ the defining complex dimension. The real constructor takes $a=d$ and the quaternionic constructor takes $a$ with $d=2a$. Thus the even size restriction in the latter is exact. The unitary constructor has the two values of the covering flag and the ordered signature $(p,q)$. In the classical constructor RootDensity.Valid gives odd or even $p+q$ for $B,D$, equal grading sizes $(a,a)$ for $C,M,D^*$, and two even grading sizes for $C^*$. C1 identifies the real isometry models with precisely these signatures. In $D^*$ the two equal grading sizes record one group, with no free choice of real signature. The defining representation in the covered rows is the projection. In $\\widetilde A$ precisely $(1,1),(1,-1)$ project to one and the tested character is the second coordinate there. In $M$ the nonidentity element over one acts as minus one by the genuine clause. In the other rows this clause is vacuous or the kernel is trivial. These checks include both points over a zero defining space.",
+      "uses": [
+        "ACA1",
+        "ACC1",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the four type A labels ComplexGroups.Valid demands a decreasing list of positive parts of sum $d$. Jordan chains give all such orbits, and a central quotient of the complex linear group has the same conjugations. On the remaining rows use the full dual groups. G1 gives exactly the requirement that odd lengths have even multiplicity in the symplectic duals $B,M$ and even lengths have even multiplicity in the orthogonal duals $C,C^*,D,D^*$. This is DualOrbit.pairs with Counting.root, where the two choices of the $B$ painting sign have the same partition condition. Counting.root uses the $C$ test for $C^*$ and the $D$ test for $D^*$. With $s$ the sum of the parts, orbitDim is $s+1$ on $B$, $s-1$ on $C,C^*$, and $s$ on $M,D,D^*$. The subtracted case has $s$ odd and hence positive. These conditions, including DualOrbit.size, are equivalent to the required dual sizes. All very even diagrams label full orthogonal orbits. At $d=0$ an odd orthogonal dual of dimension one has the list $(1)$, while an empty dual has the empty list. There is no relevance or good-parity condition on the input.",
+      "uses": [
+        "ACG1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Action supplies continuous linear operators on a Hausdorff topological vector space. The simple predicate is nontriviality and irreducibility for closed invariant subspaces. The seminorm, countability and completeness tests give the Fréchet topology by UnitaryFiniteDetection, and conversely such a topology satisfies those tests. Both versions use continuous orbits and the same scalar smoothness, which yields the actual derivatives by V2 and UnitaryDirectionChart. Uniform is exactly the seminorm inequality with one exponent per output seminorm, as read in UnitaryGrowthOnAction. The type A finiteVector test spans the orbit under the whole compact preimage. In the six rows the native finiteSpace and its selected derivatives use this same compact and the noncompact axes. Those directions span the complement of the compact Lie algebra. Their scalar derivatives are forced by UnitaryDirectionChart. Therefore the two chain tests in each case run over the algebraic subspaces specified in UnitaryOriginalTests. No finite multiplicity on the given space was added to the input.",
+      "uses": [
+        "UnitaryFiniteDetection",
+        "UnitaryDirectionChart",
+        "UnitaryGrowthOnAction",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A complex nondegenerate symmetric form admits an adapted antidiagonal basis by orthogonalizing and rescaling to the identity and doing the same for the prescribed Gram matrix. For an alternating form choose a nonzero vector and a partner of pairing one, remove the plane and repeat, placing the partners in reverse order. This also works for the empty basis. Family.gram is zero on the linear side. For each allowed adapted basis the derived map is the same action in its matrix coordinates. By I21 the sorted strings and the diagonal shift are exactly the parameter and highest weight of the stated test. In particular for $M$ the half trace on paired diagonal entries counts each coordinate once. By I22 the maximal witness of Family.Killed is the stable greatest ideal on the invariant character. All these conditions transport back under an adapted basis change, including a full orthogonal component change. Family.Killed quantifies over the whole given space. Restriction to its compact-finite vectors preserves annihilation.",
+      "uses": [
+        "UnitaryStoredWeights",
+        "UnitaryStableWitness",
+        "UnitaryDirectionChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus case analysis in by_family merely separates the first two rows, the next two and the last six. Conversely an input in any row supplies its corresponding constructor with the derivatives and basis just described. The existential conclusion in form_iff asks for the form on $X.V$ with continuity on the product, sign $+1$ on the entire space and invariance under every group element. This is exactly the defining unitarizability test in this model. When no action meets the input the universal implication for that label is vacuous.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

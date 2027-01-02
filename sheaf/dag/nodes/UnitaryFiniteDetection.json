@@ -1,0 +1,71 @@
+{
+  "id": "UnitaryFiniteDetection",
+  "kind": "statement",
+  "source": "A-2.1, Table 2.1 and the original action of (2.2)",
+  "statement": "In a Hausdorff locally convex complex space continuous linear forms detect density, the induced topology on any finite-dimensional subspace is the usual one, and a continuous finite-dimensional projection carries a dense invariant subspace onto its entire range. The topological assumptions of the original tests give a complete metric.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACFA4"
+  ],
+  "bmsz": {
+    "issue": 806,
+    "scope": "The linear statements apply to Hausdorff locally convex spaces. For the metric assertion assume first countability and completeness in the additive uniformity as in the ten original action tests.",
+    "mode": "split",
+    "sources": [
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/IntegralGradedDifferential.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, Table 2.1 and the original action of (2.2).",
+  "proof": [
+    {
+      "text": "If $x$ lies outside a closed linear subspace $Y$, take a continuous seminorm $p$ with $p(x-y)\\ge1$ for all $y\\in Y$, using a finite maximum of rescaled defining seminorms. The quotient seminorm $\\inf_{y\\in Y}p(v+y)$ on the algebraic quotient is positive at $x+Y$. Modulo its zero space apply the dual formula FA4 and pull back. This is a continuous linear form zero on $Y$ and nonzero at $x$. Taking $Y$ to be a closure proves the density test.",
+      "uses": [
+        "ACFA4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a finite-dimensional $W$ the continuous forms restrict to a subspace of $W^*$ with zero common kernel by separation. Therefore they span $W^*$ by finite linear algebra. Extend the coordinate functions of a basis by such forms. Both the coordinate map on $W$ and its inverse are continuous, the latter by finite vector sums. The resulting continuous projection onto $W$ makes $W$ closed as its fixed subspace. If $P$ is a continuous projection with finite-dimensional range and $L$ is dense, $P L$ is dense in the range and is already closed by the preceding argument.",
+      "uses": [
+        "ACFA4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a first countable Hausdorff polynormable space choose for each member of a countable zero neighborhood basis the finite maximum of rescaled defining seminorms whose open unit ball lies inside that member. Take successive maxima $p_j$ from $j=1$ onward. These define the topology and\n$$\n d(v,w)=\\sum_{j\\ge1}2^{-j}\\min(1,p_j(v-w))\n$$\nis a translation-invariant metric by the triangle inequalities and separation. Its small balls and the finite seminorm bounds determine the same uniformity, by the geometric tail estimate in one direction and single summands in the other. Thus completeness for the assumed group uniformity gives completeness for this metric.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      }
+    ]
+  }
+}

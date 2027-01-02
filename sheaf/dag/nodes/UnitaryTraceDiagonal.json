@@ -4,7 +4,9 @@
   "source": "lean/blueprint/papers/lifts/trace-finiteness.md §M1",
   "statement": "The compact conjugates of one maximal abelian real Hermitian subspace cover the whole Hermitian part. Restriction of complex polynomial invariants to its complexification is injective.",
   "stmt_deps": [],
-  "proof_deps": [],
+  "proof_deps": [
+    "ACFA1"
+  ],
   "bmsz": {
     "issue": 807,
     "scope": "M1–M3 for a faithful real matrix Lie algebra stable under adjoint and compact group as specified. M4 uses the smooth derivative identities, Casimir and trace scalars, polar factorization and irreducibility on the given space. M5–M8 check the original ten Table 2.1 models with the full invariant kernel and both sheet conditions.",
@@ -45,8 +47,10 @@
   "proof": [
     {
       "text": "Let $\\mathfrak g_0$ be a finite-dimensional real Lie algebra\nfaithfully represented in complex $N$ by $N$ matrices, stable\nunder Hermitian adjoint. Write $\\mathfrak k_0$ for its\nskew-Hermitian and $\\mathfrak p_0$ for its Hermitian part.\nThus it is the real direct sum of these spaces. Assume a\ncompact Lie group $K$, with Lie algebra $\\mathfrak k_0$,\nacts by unitary conjugations in this frame, with derivative\nthe stated brackets. Faithfulness of this **group** action\nis unnecessary. Write $\\mathfrak p$ for the complexification\nof $\\mathfrak p_0$. The real form\n$B(X,Y)=\\operatorname{Re}\\operatorname{tr}(XY)$ is invariant,\npositive definite on $\\mathfrak p_0$, negative definite on\n$\\mathfrak k_0$ and pairs the two to zero, by taking adjoints.\n\nTake a maximal abelian real subspace $\\mathfrak a_0$ of\n$\\mathfrak p_0$, for instance one of greatest dimension.\nIts commuting Hermitian operators are simultaneously\ndiagonal in a unitary basis. Indeed one can diagonalize\neach successive operator in a finite basis on the common\neigenspaces already constructed. Let $\\lambda_i$ be the\ndiagonal linear forms there. Choose $H\\in\\mathfrak a_0$\nseparating all distinct $\\lambda_i$. This is possible since\nthe product of their nonzero pairwise differences is a\nnonzero polynomial on a real vector space. If the list of\ndifferences is empty, take $H=0$. Every matrix commuting\nwith $H$ commutes with $\\mathfrak a_0$, by the equality\npattern of these entries. Hence the centralizer of $H$ in\n$\\mathfrak p_0$ is exactly $\\mathfrak a_0$ by maximality.",
-      "uses": [],
-      "elementary": true
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
     },
     {
       "text": "For $X\\in\\mathfrak p_0$ maximize $B(kX,H)$ over the compact\ngroup, writing $kX$ for its adjoint action. At a maximizer\nwith $Y=kX$ the derivatives are\n$$\n        0=B([Z,Y],H)=B(Z,[Y,H])\n                          \\qquad(Z\\in\\mathfrak k_0).\n$$\nSince $[Y,H]$ is skew-Hermitian, taking $Z=[Y,H]$ gives\n$[Y,H]=0$. Thus $Y\\in\\mathfrak a_0$. Consequently\nrestriction is injective from complex polynomial invariants\non $\\mathfrak p$ to the polynomials on\n$\\mathfrak a=\\mathbf C\\otimes_{\\mathbf R}\\mathfrak a_0$.\nVanishing on $\\mathfrak a_0$ implies vanishing on all of\n$\\mathfrak p_0$, and a polynomial zero on a real form is\nzero by the one-variable identity applied in each coordinate.\nIf $\\mathfrak p_0=0$, both polynomial rings consist of\nconstants and this proof still applies.",

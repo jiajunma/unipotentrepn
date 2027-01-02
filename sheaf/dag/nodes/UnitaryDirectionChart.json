@@ -1,0 +1,82 @@
+{
+  "id": "UnitaryDirectionChart",
+  "kind": "statement",
+  "source": "A-2.1, Table 2.1 and the original action of (2.2)",
+  "statement": "In each of the ten models every continuous real one-parameter subgroup is the exponential of a unique real Lie letter, on the sheet through one. The action witness Differentiates reads the derivatives of the given action on every real Lie letter, hence fixes its complex enveloping action.",
+  "stmt_deps": [
+    "UnitaryOriginalTests"
+  ],
+  "proof_deps": [
+    "UnitaryPolarChart",
+    "ACV2",
+    "ACFA4"
+  ],
+  "bmsz": {
+    "issue": 807,
+    "scope": "All ten rows of the published JAMS statement, including empty dimensions, all allowed signatures and the specified preimages. Use the whole compact in the positive frame.",
+    "mode": "split",
+    "sources": [
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/IntegralGradedDifferential.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, Table 2.1 and the original action of (2.2).",
+  "proof": [
+    {
+      "text": "Let $c(0)=1$ and $c(s+t)=c(s)c(t)$ with $c$ continuous. Choose $h>0$ so small that $c([-h,h])$ lies in the identity chart and the logarithms have norm less than half its ball radius. For $|t|\\le h$ the double of $\\log c(t/2)$ is in the chart domain and exponentiates to $c(t)$. Uniqueness gives $\\log c(t)=2\\log c(t/2)$. Thus $c(h/2^m)=\\exp(hX/2^m)$ with $X=h^{-1}\\log c(h)$. By taking integral powers this gives equality at every dyadic multiple of $h$, and continuity gives it on $\\mathbf R$. The logarithm recovers $X$ uniquely. For a finite cover the exponential with the specified small lifts extends along each axis by taking powers. Subdividing any step into smaller steps changes no product since partial sums stay in the same small interval. Common refinement gives independence, the one-parameter law and continuity. Discrete kernels supply no additional letters.",
+      "uses": [
+        "UnitaryPolarChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the original actions V2 gives the derivative vector of each such orbit at zero and continuity of the real Lie operators. In the derivative witness the matrix coefficient derivative on $c(t)=\\exp(tX)$ is necessarily $X$ in the chosen coordinates, since the differential of the defining projection is injective. The second clause tests this operator on the original space against every continuous functional. FA4 gives equality of operators there. Changing the basis by $b$ changes the velocity to $b^{-1}Xb$. The fixed real forms complexify to the indicated Lie algebras by the real and imaginary projections of the conjugate-linear involution. Hence the action is determined on all complex letters and all their products.",
+      "uses": [
+        "ACV2",
+        "ACFA4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conversely V2 gives the representation of the real Lie algebra by the actual derivatives. Extend complex linearly and multiply along words. The bracket identity makes the defining enveloping relations zero, so this gives a single algebra homomorphism satisfying every path test. Compact covariance implies that the derivative of a compact-finite vector is compact-finite, by the finite product of its compact span with the adjoint letter space. Thus a stable subspace of the finite vectors is stable under the compact differential by differentiation on its finite-dimensional compact spans. With the noncompact axes spanning the complement this is exactly stability under the full complex Lie algebra.",
+      "uses": [
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "SchwartzMap.*fourier|analytic.*exp.*matrix|analytic.*matrix.*exp|schwartzmap.*integral|norm_of_strong.*integral|differentiable.*vector.*representation|convolution.*integrable|integral.*convolution|weakly.*contained|weak.containment|translate.*L[pP]|casimir.*central",
+        "result": "74 hits in the measure and analysis libraries. We give the group comparison explicitly."
+      },
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      }
+    ]
+  }
+}
