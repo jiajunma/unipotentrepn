@@ -31,13 +31,18 @@ the precise objects shared between the three family arguments.
    coefficient on every symbol space. At (NR8w) in
    [chapter 41](../src/chapters/written_rankclosure.tex),
    cycling the last root letter gives the commutator recursion.
-   Apply [U4](ac/euler.md) on the linear dual. The direct proof
+   Apply [U4](ac/euler.md) on the linear dual and
+   [I191–194](lifts/rank-euler.md) at maximum bracket rank. The direct proof
    needs no regular conjugation chart.
    Use the finite projection of [I178–179](lifts/finite-projection.md)
    on the symbol itself. Apply I39–41 to pass from the ideal
    to the symbol bound for competitors and back to annihilation
-   for constructed simple pairs. At [J2](counting/linear.md)
-   the actual source action, central scalar and symbol suffice.
+   for constructed simple pairs. In I35–36 apply these steps directly
+   with [the transpose identity](../../../sheaf/dag/nodes/ACPB3.json).
+   Use the [matrix Verma convention](../../../sheaf/dag/nodes/UnitaryMatrixVerma.json),
+   [triple strings](../../../sheaf/dag/nodes/UnitaryTripleStrings.json)
+   and [matrix polar map](../../../sheaf/dag/nodes/UnitaryMatrixPolar.json).
+   All three steps are written in the linked DAG nodes.
    Prove positivity by the family constructions below.
    For one bad pair use [I110–117](lifts/mixed-operators.md)
    directly. For several bad pairs use [I118–125](lifts/mixed-cuts.md)

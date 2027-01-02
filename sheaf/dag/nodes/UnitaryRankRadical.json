@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryRankRadical",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/rank-euler.md §I193",
+  "statement": "At the chosen point the normal frame coefficients of the adjusted Euler field generate the local radical and identify its fibre with the linear conormal carrying the positive weights.",
+  "stmt_deps": [
+    "AffineEulerData"
+  ],
+  "proof_deps": [
+    "UnitaryRankProjection",
+    "UnitaryNormalTrace",
+    "ACCoordinateCut",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 384,
+    "scope": "A Weyl module with a nonzero infinitesimally invariant Euler eigenvector of eigenvalue d−m and nilpotent cyclic polynomial support, on products of complex classical matrix Lie algebras",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/rank-euler.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/Annihilator/ProjectionDimension.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Maximum bracket rank and the two actions on one radical layer in lean/blueprint/papers/lifts/rank-euler.md §I193.",
+  "proof": [
+    {
+      "text": "Use the complement of I192 at the point of I191. Write\n$D=E-L_Z$ so its vector at $y$ is $Ay$, with $Ax=0$.\nTogether the $L_{B_i}$ and the constant fields $N_j$\nof a basis of $Q$ give an invertible frame at $x$.\nWrite in the local ring with maximal ideal $\\mathfrak m$\n$$\n             D=\\sum_i a_i L_{B_i}+\\sum_j b_j N_j .\n$$\nEvery coefficient lies in $\\mathfrak m$. On the principal\nopen of the frame determinant in $Y$, the $L_{B_i}$ span\n$[V,y]$ by maximality of $r$. By I192 it contains $y$.\nThus every $b_j$ vanishes on this open of $Y$, so lies in\n$J$ by FA3. This is the only use of the maximum rank.\n\nBy I173 the dualized\nfields of I191 give $J\\cap(t)R=(t)J$. At $t=0$ the field\n$D$ has vector $Aq\\in Q$, so by uniqueness of frame\ncoordinates $b$ restricts exactly to $A|_Q\\,q$.\nThis invertible list generates the maximal ideal modulo\n$(t)$. Hence $J=(b)+(t)J$ and $J=(b)$ by Nakayama.\nDifferentiating at $x$ gives $db$ zero on $P$ and\n$A|_Q$ on $Q$, since the frame coefficients vanish\nat that point. The differentials identify\n$J/\\mathfrak m J$ with the annihilator of $P$. As\n$D(x)=0$, the induced action on this fibre corresponds\nto precomposition with $A$. Its weights are at least\none. The argument permits arbitrary nilpotents in\n$S/I$.",
+      "uses": [
+        "UnitaryRankProjection",
+        "UnitaryNormalTrace",
+        "ACCoordinateCut",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

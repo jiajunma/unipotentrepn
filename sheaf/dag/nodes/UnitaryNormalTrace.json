@@ -1,0 +1,63 @@
+{
+  "id": "UnitaryNormalTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/rank-euler.md §I192",
+  "statement": "At every nilpotent point the adjusted Euler endomorphism is semisimple with normal weights at least one and normal trace m−r/2, where r is the bracket rank.",
+  "stmt_deps": [
+    "AffineEulerData"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "ACZ2"
+  ],
+  "bmsz": {
+    "issue": 384,
+    "scope": "A Weyl module with a nonzero infinitesimally invariant Euler eigenvector of eigenvalue d−m and nilpotent cyclic polynomial support, on products of complex classical matrix Lie algebras",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/rank-euler.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/Annihilator/ProjectionDimension.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Maximum bracket rank and the two actions on one radical layer in lean/blueprint/papers/lifts/rank-euler.md §I192.",
+  "proof": [
+    {
+      "text": "For any nilpotent $x$ write $P=[V,x]$, $r=\\dim P$ and\n$C=\\ker\\operatorname{ad}(x)$. In the chains of\nG1 take $Z$ diagonal with eigenvalue\n$j-(l-1)/2$ in degree $j=0,\\ldots,l-1$ of a length $l$\nchain. For a linear factor use any Jordan chains. These\ncan also be obtained by choosing bases of\n$\\ker x\\cap\\operatorname{im}x^{l-1}$ modulo\n$\\ker x\\cap\\operatorname{im}x^l$ and lifting the chosen\nbottoms through $x^{l-1}$. The resulting strings are\nindependent by applying the largest remaining power\nreaching a bottom, and their sizes sum to the dimension\nby the successive rank differences. In the other factors\nopposite degrees pair, so $Z\\in V$ in every case.\nThen $[Z,x]=x$. In particular **every** nilpotent $y$\nlies in $[V,y]$ by the same construction at $y$.\n\nPut $T=\\operatorname{ad}Z$ and $A=1-T$. They preserve\n$P$ and $C$. A map commuting with $x$ from a chain of\nlength $l$ to one of length $b$ is determined by its\nvalue in degree zero, supported in degrees\n$i\\ge\\max(0,b-l)$. The corresponding $T$-weight\n$i+(l-b)/2$ is nonnegative. Restriction to the invariant\nspace of skew maps preserves this bound. Since $C=P^\\perp$\nby invariance of the trace, $A$ on $V/P$ is dual to\n$1+T$ on $C$. Thus every weight on $V/P$ is at least\none and an $A$-invariant complement $Q$ exists by\nsplitting eigenspaces.",
+      "uses": [
+        "ACG1",
+        "ACZ2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $c=\\operatorname{tr}(T|_C)$. The bracket map\n$B\\mapsto[B,x]$ identifies $V/C$ with $P$, carrying\n$-T$ to $A$ by Jacobi. As $T$ is skew for the trace\npairing, its total trace is zero. Thus the trace of\n$A$ on $P$ is $c$, and on $V/P$ it is $m-r+c$.\nThey sum to $m$, giving\n$$\n        c=r/2,\\qquad \\operatorname{tr}(A|_Q)=m-r/2.\n$$\nThis calculation is additive on direct sums and uses\nno choice of connected component.",
+      "uses": [
+        "ACG1",
+        "ACZ2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

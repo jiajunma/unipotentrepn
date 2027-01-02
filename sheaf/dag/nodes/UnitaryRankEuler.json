@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryRankEuler",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/rank-euler.md §I194",
+  "statement": "The exponent satisfies 2d ≤ r ≤ dim Y for the cyclic support Y. Equality at r gives reducedness at the chosen point. This applies to one layer for the entire product.",
+  "stmt_deps": [
+    "AffineEulerData"
+  ],
+  "proof_deps": [
+    "UnitaryRankProjection",
+    "UnitaryNormalTrace",
+    "UnitaryRankRadical",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 384,
+    "scope": "A Weyl module with a nonzero infinitesimally invariant Euler eigenvector of eigenvalue d−m and nilpotent cyclic polynomial support, on products of complex classical matrix Lie algebras",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/rank-euler.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/Annihilator/ProjectionDimension.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Maximum bracket rank and the two actions on one radical layer in lean/blueprint/papers/lifts/rank-euler.md §I194.",
+  "proof": [
+    {
+      "text": "Localize the Weyl module as an $S$-module at $x$. Partial\nderivatives extend by\n$\\partial(w/s)=(\\partial w)/s-(\\partial s)w/s^2$.\nFor well-definedness the product rule on\n$S_x\\otimes_S M$ respects the balancing relation on each\ntensor. It agrees with the formula on fractions. Exactness\nidentifies $Rv$ with $R/IR\\ne0$. A power of $J$ kills $Rv$\nby finite generation and the radical power test. Take $k$\nlargest with $W=J^kRv\\ne0$. Then $JW=0$ and\n$W/\\mathfrak m W\\ne0$ by Nakayama. This is a single layer\nfor the entire product.\n\nThe fields $L_B,D$ preserve $W$. Also $D$ preserves\n$\\mathfrak m$ and hence acts on the fibre. That fibre\nis a quotient of $(J/\\mathfrak mJ)^{\\otimes k}$ by\nmultiplication on $v$, with the zeroth tensor power\n$\\mathbf C$. As $Dv=(d-m)v$, its eigenvalues have\nthe form $d-m+\\mu$, with $\\mu$ a sum of $k$ weights\nof I193. Indeed products of lifts of weight vectors\nspan and the Leibniz rule gives the asserted eigenvalue\nmodulo $\\mathfrak m W$. In particular $\\mu\\ge k$.\n\nIn the frame of I193 the $a_i L_{B_i}$ send $W$ to\n$\\mathfrak m W$. For $w\\in W$,\n$$\n   b_j N_j w=N_j(b_jw)-(N_j b_j)w=-(N_j b_j)w.\n$$\nThe scalar of $D$ on the fibre is therefore\n$-\\operatorname{tr}(A|_Q)=-m+r/2$ by I192–193.\nSince the fibre is nonzero we conclude\n$$\n       d+\\mu=r/2,\\qquad 2d\\le r\\le\\dim Y .\n$$\nEquality $2d=r$ forces $k=0$, hence $IR=J$ at the\nchosen point. At $x=0$ of maximal rank the tangent\nlist may be empty. The same proof uses the constant\nframe and $A=1$. For $V=0$ the nonzero vector already\nforces $d=0$. Thus U4 needs only\nthis polynomial estimate after exchanging generators.",
+      "uses": [
+        "UnitaryRankProjection",
+        "UnitaryNormalTrace",
+        "UnitaryRankRadical",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
