@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryJointMotion",
+  "kind": "statement",
+  "source": "A-2.1, joint top equations in (J5) and (OQ4)",
+  "statement": "For the fixed or moving joint top, every first-order solution of the source power minors, with the specified linear grading conditions, is induced by an infinitesimal isometry on each active side. At fixed target the source alone suffices. In the coupled case the source isometry need not preserve a grading.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "UnitaryJointRanks",
+    "ACG1",
+    "UnitaryJointFactor",
+    "UnitaryIsometryChart",
+    "JAMSLemma43"
+  ],
+  "bmsz": {
+    "issue": 54,
+    "scope": "Regular descents d=0 or d>0 with the first two columns equal. In the polarized case V and W are graded and f reverses signs. In the coupled case impose only that x is odd on W, with the full ungraded source group on V. Include fixed and moving targets and the simultaneous half-scale.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, joint top equations in (J5) and (OQ4).",
+  "proof": [
+    {
+      "text": "Over $D=\\mathbf C[\\varepsilon]/(\\varepsilon^2)$ write $f=f_0+\\varepsilon b$, $x=f^*f=x_0+\\varepsilon c$ and $y=ff^*$. For moving $x$, take a graded chain basis for $x_0$. Lift the generator of each length-$j$ chain into $\\ker x^j$ with its prescribed sign, using UnitaryJointRanks. Its images under $1,x,\\ldots,x^{j-1}$ still form a basis together with the other lifted chains since their determinant is a unit modulo $\\varepsilon$. The resulting grading-preserving basis change $1+\\varepsilon A$ intertwines $x_0$ with $x$. Thus $[A,x_0]=c$. As $x_0$ and $c$ are skew for the original bilinear form, taking adjoints gives $[A^\\sharp,x_0]=-c$. The adjoint preserves the grading centralizer. Put $a=(A-A^\\sharp)/2$ and $k=1+\\varepsilon a$. This is a graded isometry and $x=k x_0 k^{-1}$. When $x$ is fixed take $a=0$.",
+      "uses": [
+        "UnitaryJointRanks",
+        "ACG1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now $f k$ has first moment $x_0$, the same second moment $y$ and the same prescribed polarization, if any. In UnitaryJointFactor only the $(r_2+1)$-minors of $y$ are used in the positive excess case. Its calculation applies verbatim without a grading on $V$, since $\\pi f k=q$ for the adjoint projection of the embedding and $\\ker x_0\\subseteq\\operatorname{im} x_0$. In zero excess the embedding is square. Thus $f k=j q$ for an isometry reducing to $i$ with $f_0=i q$. Use UnitaryIsometryChart at $i$. Its denominators are units since they are one at $i$, so it gives $h=1+\\varepsilon a'$ with $h i=j$ and $a'$ skew. This isometry respects the grading when both sides are graded. If only $x$ is graded, take the same formula in the full isometry group of $V$.",
+      "uses": [
+        "UnitaryJointFactor",
+        "UnitaryIsometryChart",
+        "JAMSLemma43"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently $b=a'f_0-f_0a$. The two letters belong to the actual matrix Lie algebras on the corresponding sides. Conversely such directions are induced by the rational curves $(1-t a/2)^{-1}(1+t a/2)$ and their source analogues. They preserve every source orbit condition, the grading conditions, and the fixed target when $a=0$. This verifies both inclusions for the tangent space. A finite covering kernel does not alter these matrix equations.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      },
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      }
+    ]
+  }
+}

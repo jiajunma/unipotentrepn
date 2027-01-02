@@ -1,0 +1,84 @@
+{
+  "id": "OrdinaryFixedEvaluation",
+  "kind": "statement",
+  "source": "A-2.1, joint top equations in (J5) and (OQ4)",
+  "statement": "In (OQ4) fix x/2=e of signed top type and put z=y/2, with no grading on V. The entire affine fibre is a single reduced G′ orbit. For a finite equivariant symbol module on it, source invariants are the complementary isometry invariants of its fibre with the actual target stabilizer action.",
+  "stmt_deps": [
+    "OrdinaryDeletionData"
+  ],
+  "proof_deps": [
+    "ACJ1",
+    "ACSR4",
+    "ACSR5",
+    "UnitaryJointTop",
+    "JAMSLemma43",
+    "UnitaryIsometryChart",
+    "UnitaryJointEvaluation",
+    "ACFA3",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 457,
+    "scope": "The target-only graded calculation above each contributing ordinary top. The source G′ is the full complex isometry group. The target compact-complex stabilizer uses its given covering kernel.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, joint top equations in (J5) and (OQ4).",
+  "proof": [
+    {
+      "text": "Eliminate $z$ in the coordinate algebra. By SR4 the closed points obey the source rank bound. J1 at $x=2e$ makes every image nondegenerate and $y/2$ a source top. Conversely embed $U=W/\\ker e$ using the form $B_W(u,2ev)$ into $V$ without any source grading condition. By 4.3 and J1 all such embeddings occur. They differ by $G'$ since one may match the perpendiculars, and the stabilizer of one is the full isometry group of its perpendicular. By SR5 the source PBW ideal is the reduced one locally at all these points. UnitaryJointTop thus proves the fixed scheme reduced and smooth in the version with no grading on $V$. The same conclusion applies on the moving top. The half factors do not affect ranks or stabilizers, and the pulled back form here uses $2e$ itself.",
+      "uses": [
+        "ACJ1",
+        "ACSR4",
+        "ACSR5",
+        "UnitaryJointTop",
+        "JAMSLemma43"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the evaluation argument of UnitaryJointEvaluation applies on this precise affine scheme. Choose a fixed linear lift $s$ of $W/\\ker e$. At a variable point $f$, recover the embedding by $j=f s$. The equations $f=j q$ for the quotient map $q$ hold on all closed points and hence on the reduced ring. The ungraded transporter of UnitaryIsometryChart from each center, composed with a fixed match to that center, gives regular local sections of $G'\\to G'f_0$. A finite equivariant module on this reduced transitive space is free on principal patches by the constant fibre dimension argument. For an invariant of the stabilizer transport its value by the local sections. These values agree on overlaps, hence glue by the denominator argument of UnitaryJointEvaluation. Invariance and uniqueness are checked pointwise in the local bases. There is no source sheet extension in $G'$.",
+      "uses": [
+        "UnitaryIsometryChart",
+        "UnitaryJointEvaluation",
+        "ACFA3",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $k$ in the actual compact-complex target stabilizer $K_e$ choose $h\\in G'$ with $h f_0=f_0 k$ on matrices, possible by matching the embeddings. Acting by $k$ on an invariant section and evaluating at $f_0$ is acting by $(k,h)$ on its value, since this pair fixes $f_0$ and $h$ acts trivially on the section. Two choices differ by the complementary stabilizer and the action on its invariants is independent of the choice. At a deck element take $h=1$. This retains its action on coefficients even though its matrix is the identity. At excess zero the complementary group is trivial, and at excess one its full reflection, when present, is included.",
+      "uses": [
+        "JAMSLemma43"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      },
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      }
+    ]
+  }
+}

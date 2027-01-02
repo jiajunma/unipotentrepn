@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryJointRanks",
+  "kind": "statement",
+  "source": "A-2.1, joint top equations in (J5) and (OQ4)",
+  "statement": "Let f reduce to a joint top f₀ for a regular descent over any commutative local complex algebra with residue field ℂ. If the powers of y=ff* satisfy the source upper minors as equations, f and every power of x=f*f have split rank equal to their rank at f₀. This holds also when only x is graded.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "ACJ1"
+  ],
+  "bmsz": {
+    "issue": 362,
+    "scope": "Regular descents d=0 or d>0 with the first two columns equal. In the polarized case V and W are graded and f reverses signs. In the coupled case impose only that x is odd on W, with the full ungraded source group on V. Include fixed and moving targets and the simultaneous half-scale.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, joint top equations in (J5) and (OQ4).",
+  "proof": [
+    {
+      "text": "Write $N=\\dim W$, $n=\\dim V$, $r_j=\\operatorname{rank}x_0^j$, $r=r_1$ and $d=n-r$. By J1 the map $f_0:W\\to V$ has rank $r$ and $\\ker f_0=\\ker x_0$. At $y_0$ the rank of the $j$th power is $r_{j+1}$ for $j\\ge1$. A matrix reducing to rank $a$ with all $(a+1)$-minors zero is equivalent over the local ring to an identity block of size $a$ and zeros. Indeed the pivot determinant lifting any nonzero $a$-minor is a unit. After elimination each remaining entry is an enlarged minor divided by that unit. Its kernel has a basis lifting a basis of the reduced kernel. This also holds for $a=0$. Apply the rule to $y$.",
+      "uses": [
+        "ACJ1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $d=0$ the map $f$ is surjective by an invertible maximal minor. For $d>0$ there is no row of length one, so\n$$\n \\ker f_0=\\ker x_0\\ \\subseteq\\ \\operatorname{im}x_0\n                            \\ \\subseteq\\ \\operatorname{im}f_0^* .\n$$\nFor each member $u_i$ of a basis of this kernel choose $v_i\\in V$ with $f_0^*v_i=u_i$. Then $y_0v_i=0$. Lift $v_i$ to $\\widetilde v_i$ in the actual kernel of $y$ by the pivot calculation. The $N-r$ vectors $f^*\\widetilde v_i$ lie in $\\ker f$ and reduce to the independent $u_i$. Extend them to a basis by lifting the remaining $r$ basis vectors of $W$. Their determinant is a unit. The first $N-r$ columns of $f$ in this basis vanish, and the remaining $r$ have a unit minor. This proves split rank over the ring itself. No nilpotence assumption on its maximal ideal is needed.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The factorization through $f$ bounds $x$ by $r$ as a matrix identity, and $x^{j+1}=f^*y^j f$ bounds the next powers by $r_{j+1}$ by expansion of minors. In each case a minor of the indicated size is a unit by reduction. Apply the pivot rule to each power, including the eventual zero equation. For odd $x$ the kernels of its powers are graded, so lifts of homogeneous kernel elements can be taken with the required sign by projecting to that sign. This argument places no grading requirement on $V$. Multiplication of $x,y$ by nonzero constants does not alter the minor tests.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      },
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      }
+    ]
+  }
+}

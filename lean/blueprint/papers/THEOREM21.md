@@ -115,6 +115,10 @@ In [J5](../../../sheaf/dag/nodes/ACJ5.json) use
 [the fixed fibre](../../../sheaf/dag/nodes/UnitaryJointScheme.json),
 [its Cayley transporter](../../../sheaf/dag/nodes/UnitaryIsometryChart.json)
 and [evaluation on both sheets](../../../sheaf/dag/nodes/UnitaryJointEvaluation.json).
+[The moving scheme](../../../sheaf/dag/nodes/UnitaryJointTop.json)
+uses [split ranks](../../../sheaf/dag/nodes/UnitaryJointRanks.json) and
+[the tangent calculation](../../../sheaf/dag/nodes/UnitaryTangentEquations.json).
+For (OQ5) use [the ungraded source fibre](../../../sheaf/dag/nodes/OrdinaryFixedEvaluation.json).
 
 ## Start at chapter 8
 

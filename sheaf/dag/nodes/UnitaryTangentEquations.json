@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryTangentEquations",
+  "kind": "statement",
+  "source": "A-2.1, joint top equations in (J5) and (OQ4)",
+  "statement": "Let I be an ideal at a complex point of an affine space. If derivations preserving I span the entire kernel of the differentials of I there, a list from I with independent differentials spanning the conormal space generates I locally. The quotient is smooth and reduced there.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACCoordinateInjective",
+    "ACCoordinateCut",
+    "ACFA2",
+    "ACCoordinateReduced"
+  ],
+  "bmsz": {
+    "issue": 54,
+    "scope": "Local polynomial presentations at complex points, using the coordinate derivations of I172–174 with the actual ideal of equations.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, joint top equations in (J5) and (OQ4).",
+  "proof": [
+    {
+      "text": "Use the local polynomial ring $R$ with maximal ideal $\\mathfrak m$, $I\\subseteq\\mathfrak m$. Let $b_1,\\ldots,b_c$ be the indicated equations, and choose derivations $D_1,\\ldots,D_d$ preserving $I$ whose values are a basis of the kernel of their differentials. Choose centered linear functions $t_i$ dual to these values. Then $b,t$ span $\\mathfrak m/\\mathfrak m^2$ and generate $\\mathfrak m$ by Nakayama. The determinant of $(D_j t_i)$ is a unit. Dualizing by its inverse as in ACCoordinateInjective gives derivations preserving $I$ and sending the $t_i$ to the Kronecker entries. Apply ACCoordinateCut to $I\\subset R$ to obtain\n$$\n I\\cap(t)R=(t)I .\n$$\nFor $a\\in I$ write $a$ as a combination of $b,t$. Subtract the $b$ terms and use the intersection equality. Hence $I=(b)+(t)I$, so $I=(b)$ by Nakayama on $I/(b)$. This applies to the given scheme ideal, with no prior reducedness assumption.",
+      "uses": [
+        "ACCoordinateInjective",
+        "ACCoordinateCut",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The independent differentials give reducedness by ACCoordinateReduced. The equality of ideals and an invertible Jacobian minor persist on a principal neighborhood by clearing the finitely many denominators. On that presentation the smooth lifting test is direct. Lift the coordinates arbitrarily across a square-zero ideal, keeping the denominators invertible since lifts of units are units. The values of $b$ lie in that ideal. Correct the selected $c$ coordinates by the negative inverse Jacobian minor times the column of these values. Taylor expansion has no higher term because the correction is square-zero. This gives a lift, and iteration gives lifts across nilpotent ideals. The localized presentation is finite, with inversion expressed by adjoining a variable times the denominator equal to one. Thus this is a smooth chart in the finite presentation and infinitesimal lifting convention, including either empty coordinate list.",
+      "uses": [
+        "ACCoordinateReduced",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      },
+      {
+        "query": "regular.?sequence|artin.?rees|associated.graded|Rees.?algebra|generic.?free|faithfully.?flat|Nakayama|Cohen.?Macaulay|formal.?completion",
+        "result": "457 hits on ideals, finite modules, flatness and graded constructions."
+      }
+    ]
+  }
+}
