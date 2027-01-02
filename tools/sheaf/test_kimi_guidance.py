@@ -84,6 +84,21 @@ class GuidanceTests(unittest.TestCase):
                           dict(prompt=f"{ty} X"), dict(prompt="Matrix κ κ ℂ")):
                 self.assertNotIn("matrix_borel", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_column_and_chart_hints_are_local_to_the_proof(self):
+        for mod, text, key, detail in (
+            ("JInduction.JPathKill", "x ∈ rankColumn P v", "column_membership", "x ∈ S.toSubmodule"),
+            ("LeviExtension.InducedCoverLaw", "Continuous f, radicalCorrection",
+             "chart_composition", "Function.comp_def"),
+        ):
+            req = request(module="CombUnipotent." + mod, prompt=text)
+            got = guided(req, self.filter)
+            self.assertIn(key, got["guidance"])
+            self.assertIn(detail, got["prompt"])
+            self.assertTrue(got["prompt"].endswith(text))
+            for patch in (dict(role="statement"), dict(prompt="Continuous f"),
+                          dict(module="CombUnipotent.Unitary.UFTest")):
+                self.assertNotIn(key, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_typed_real_multiplier_for_matrix_continuity(self):
         req = request(module="CombUnipotent.LeviExtension.InducedGradeField",
                       prompt="Continuous (fun p => radicalBracket p.1 p.2)")

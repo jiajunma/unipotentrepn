@@ -2509,6 +2509,41 @@ the hypotheses of the individual declarations.
 | K874A | bc69398d07 | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946669, record check 4946695. |
 | K874B | bc69398d07 | 28 | 31 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946659, record check 4946695. |
 | K874C | bc69398d07 | 26 | 28 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946660, record check 4946695. |
+| K875A | c08d8fdd14 | 18 | 18 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946837, record check 4946863. |
+| K875B | c08d8fdd14 | 23 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946832, record check 4946863. |
+| K875C | c08d8fdd14 | 17 | 18 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946833, record check 4946863. |
+
+K875A through K875C cover [the column path test](joseph/column-paths.md)
+for [#879](https://github.com/jiajunma/unipotentrepn/issues/879),
+[the power lift](parabolic/radical-power.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[the Rayleigh threshold](lifts/rayleigh-threshold.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4946737 checked the sources of `c08d8fdd141b980a32719e59a93efa6d56abb28b` by strict coverage, the
+library build, Audit on 166,027 declarations in 18,725 modules, Reader on
+67,827 names in 816 chapters and the downstream test. All 59 targets
+passed fresh kernel replay with only the permitted axioms.
+Jobs 4946861 and 4946863 checked the source comparison and records.
+
+SHEAF 4946584 and 4946714, export 4946727 and attribution audit
+4946791 cover 56 Kimi proofs in 57 deliveries and 30 ordinary
+statements in 30 deliveries. Codex supplied 26 key statements
+and three definitions. The [resource review](../../../sheaf/PRODUCTION.md#the-column-paths-and-the-continuous-radical-product)
+records the original and adjusted hashes for `InducedCoverLaw`.
+Its locally scoped transparency attribute preserved the declaration
+and proof. Read-only check 4946703 made no new request.
+
+Under the rank-one hypotheses the sandwich is tested in the
+representation. Directness holds for pairwise different spaces.
+Verifying the row or column condition on the signed basal arrows
+and the geometric comparison remain open. The lift requires the
+specified discrete central fibre, exponent, sections and coordinate
+law. Its application needs the concrete group, conjugation action
+and modulus. The selection extends an attainable family of errors
+stable under normalized perturbation. The concrete stability, full
+list and exceptional sequence argument remain open. Integration
+in [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+is still needed for the application to the positive pair.
 
 K874A through K874C cover [the rank-one column](joseph/rank-column.md) for
 [#878](https://github.com/jiajunma/unipotentrepn/issues/878),

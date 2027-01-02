@@ -89,6 +89,9 @@ the quotient kernel hold with the stated support conditions.
 [A rank-one operator](joseph/rank-column.md) identifies a simple
 column occurring once. Its translates give the equality criterion
 for two such spaces in the same representation.
+[The sandwich test](joseph/column-paths.md) identifies equal
+columns, separates distinct ones and propagates equality on
+paths preserving the specified lines.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -147,6 +150,9 @@ fixed-radius bound and dyadic alternative under the stated unitary,
 displacement, compact model and finite multiplicity hypotheses.
 [One symmetric perturbation](lifts/rayleigh-step.md) controls the
 original residual and the previous errors under the stated bounds.
+[The Rayleigh threshold](lifts/rayleigh-threshold.md) supplies
+another approximate eigenvalue when perturbation preserves the
+old errors. A lower witness is retained at the first selection.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -194,8 +200,10 @@ inverse. The [upper isometry chart](parabolic/matrix-radical.md)
 identifies the real upper locus with identity diagonal and gives
 both translation laws for its pushed product measure.
 [The diagonal factorization](parabolic/levi-diagonal.md) includes
-all real upper isometries in the given three levels. The frame,
-cover and induction comparison remain open.
+all real upper isometries in the given three levels.
+[The power lift](parabolic/radical-power.md) preserves multiplication
+and the prescribed linear conjugations given the fibre and section
+conditions. The actual frame, cover and induction comparison are open.
 The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.

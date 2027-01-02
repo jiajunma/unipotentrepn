@@ -271,6 +271,19 @@ POSITIVE_DIVISION = (
      "For one positive denominator use div_le_iff₀ hb or le_div_iff₀ hb. "
      "Keep the subscript zero in this Mathlib version. Check positivity first."),
 )
+COLUMN_MEMBERSHIP = (
+    ("column_membership", "For a subrepresentation S, membership x ∈ S and "
+     "x ∈ S.toSubmodule are definitionally equal. After a scalar cancellation "
+     "establish membership in S.toSubmodule first, then use change or exact "
+     "to pass to S. A final simpa can leave distinct membership predicates."),
+)
+CHART_COMPOSITION = (
+    ("chart_composition", "For continuity of a pair of projections composed with "
+     "radicalCorrection, first give the projections explicit product domains. "
+     "Use have h := hc.comp (h₁.prodMk h₂) with the inferred conclusion, "
+     "then simplify only Function.comp_def in h. Keep radicalCorrection folded "
+     "when matching the composite. Preserve the given resource settings."),
+)
 INTERTWINERS = (
     ("intertwiners", "In this Mathlib version use IntertwiningMap.isIntertwining X Y F g v "
      "with both representations explicit. The field F.isIntertwining' g gives equality "
@@ -356,10 +369,15 @@ def guided(request, sensitive):
                 and any(k in text for k in ("Matrix.one_apply", "mixColumns", "columnEvaluate"))):
             rules = MATRIX_EVALUATION + rules
         if module.startswith("CombUnipotent.JInduction."):
+            if "rankColumn" in text and ("∈" in text or ".toSubmodule" in text):
+                rules = COLUMN_MEMBERSHIP + rules
             if "Submodule.iSup_induction" in text:
                 rules = SUBMODULE_SUPREMUM + rules
             if "∃!" in text and ".1" in text and ".2" in text and " - " in text:
                 rules = PAIR_PROJECTIONS + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and "Continuous" in text and "radicalCorrection" in text):
+            rules = CHART_COMPOSITION + rules
         if ("open Matrix" in text and "mul_inv_rev" in text
                 and module.startswith(("CombUnipotent.Unitary.UF", "CombUnipotent.LeviExtension."))):
             rules = GROUP_INVERSE + rules

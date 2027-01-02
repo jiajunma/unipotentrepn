@@ -460,6 +460,43 @@ steps. Jobs 4946506 and 4946558 checked the rules. Export 4946552
 checked the parents before selecting the 80 new modules. The final
 library uses the qualified matrix transport name recorded for K873.
 
+## The column paths and the continuous radical product
+
+Job 4946578 checked the 150 earlier modules and the new declarations.
+Plan 4946581 led to controller 4946584. All 18 column path modules
+and 17 threshold modules passed. On the real radical 21 of 23
+modules passed. The remaining proof of `InducedCoverLaw` was still
+active after reaching the default 200000 heartbeats. Its only
+dependent was `InducedCoverMatrixProduct`.
+
+The original statement came from 4946635 and the proof from 4946646
+with request `b008e4cbbbffbd8e551669e5`. In the [coordinate law](../lean/blueprint/papers/parabolic/radical-power.md)
+the existing continuity theorem for the half commutator composes
+with a pair of projections. In probe 4946680, even an isolated
+increase to 800000 heartbeats failed. In 4946686 a local
+`irreducible` attribute on
+`BMSZ.Theory.LeviExtension.radicalCorrection` let the composite
+elaborate at the original limit. The declaration and proof are
+unchanged. The original file hash is
+`3a2945171b461f6d0dcbed1322ad9b6e943ddf101bd2486a2a39c37ce4b18192`.
+The file with the local attribute has hash
+`f5c2e29874c0d4873e25979460fd7f7512e3781d20f6e682fd9cac5712e1fc76`.
+
+[SHEAF db34a125e](https://github.com/jiajunma/SHEAF/commit/db34a125e63c28199df03ac160a779c1d6165631)
+validates a single qualified name for this proof review and rejects
+mixed hints. The [runtime pin](https://github.com/jiajunma/unipotentrepn/commit/94aa021e8be5025045881348ed8da20be1022545)
+passed 4946705 after 42 template tests in 4946696. Jobs 4946698
+and 4946700 prepared a plan differing only at this review.
+Read-only check 4946703 verified 207 modules with zero requests and
+no change to the ledger. Live controller 4946714 accepted the active
+delivery and requested just the successor. Job 4946725 passed on the
+first proof. Export 4946727 checked the parent sources, original
+receipts and hashes before selecting 58 modules.
+
+The guidance tested in 4946740 explains the composed continuity
+argument and the definitional membership comparison from
+`JPathKill`. The latter passed on its second proof.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)
