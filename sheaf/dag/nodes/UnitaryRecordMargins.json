@@ -1,0 +1,90 @@
+{
+  "id": "UnitaryRecordMargins",
+  "kind": "statement",
+  "source": "A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), orders at successive deletions",
+  "statement": "At a positive deletion the preceding order of (I87) gives $D=x-y+\\delta$ when the preceding test space was itself obtained by a lift. At a starting line one can arrange $D\\ge\\delta$. In every case the auxiliary size in (PI9) is permitted for a noncompact input. With the stated positive preceding test space, the first radical quotient therefore gives the next such space of order $n-\\nu$ and the specified compact-finite projection, allowing the zero space.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSPairedBound",
+    "JAMSAlgebraicLift"
+  ],
+  "proof_deps": [
+    "UnitaryRecordDescent",
+    "ClassicalRadialWords",
+    "UnitaryRecordStart",
+    "UnitaryDoubleMargins",
+    "UnitarySplitOscillators",
+    "UnitaryPositiveIteration",
+    "ACV5",
+    "ACV6"
+  ],
+  "bmsz": {
+    "issue": 368,
+    "scope": "Prescribed good records on the full six isometry families of Table 2.1 with the ordered signatures, the genuine sector and the empty lines of I88.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), orders at successive deletions.",
+  "proof": [
+    {
+      "text": "Write $s,s'$ for target and source type and $\\lambda_s$ for their dimension offsets. With two or more rows, first rows $x\\ge y>0$ and total $R$, put $N=R+\\lambda_s,\\ n=R-x+\\lambda_{s'},\\ t=R-x-y+\\lambda_s$. The type returns to $s$ after two deletions. The preceding order is $t-\\nu_{s'}(n)$. Put $h_{s'}=n-\\nu_{s'}(n)$. Then\n$$\n D=t+N-2\\nu_{s'}(n)=x-y+2(\\lambda_s-\\lambda_{s'}+h_{s'}).\n$$\nIn target order $B,D,C,M,D^*,C^*$, the partners are $M,C,D,B,C^*,D^*$. The offset differences are $1,1,-1,-1,1,-1$ and the values of $h_{s'}$ are $0,0,2,2,1,3$. This gives $2$ extra in ordinary type and $4$ extra in starred type, including equality at a tie.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "With only one row choose the preceding order large enough by the starting-line argument. In the same order of targets, the auxiliary sizes are $n,n,n-2,n-1,n,n-2$. Their differences from $\\nu_{s'}(n)$ are $0,0,0,1,1,1$ and the unused dimensions in $N$ are $x+1,x+1,x+1,x,x+1,x+1$. These choices are nonnegative when used. In particular $n\\ge2$ for a noncompact even orthogonal group or a noncompact starred group. For the metaplectic target $n$ is odd and $n-1$ is even. The two starred choices are even. For compact sources use the compact fixed-space projection directly. A determinant twist preserves the norm bound and the covering sector.",
+      "uses": [
+        "UnitaryRecordStart",
+        "UnitaryDoubleMargins",
+        "UnitaryRecordDescent",
+        "UnitarySplitOscillators"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the actual preceding Fréchet action with its continuous invariant positive form, smoothness, moderate growth, conjugate pairing with the indicated bound and admissible finite-length compact-finite pair $X$. By the margins just verified the first form is positive semidefinite and $L(D)=0$. The descended form and the next order on the Hausdorff radical quotient therefore come with precisely these same properties. On compact-finite vectors the surjection sends $[p\\otimes v]$ to $[v\\otimes e_P(p)]$ with the actual Gaussian embedding. This supplies the next test space before any assertion of occurrence. A post-twist acts on both sides of that projection and on the conjugate by the inverse character.",
+      "uses": [
+        "UnitaryDoubleMargins",
+        "UnitaryPositiveIteration",
+        "ACV5",
+        "ACV6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

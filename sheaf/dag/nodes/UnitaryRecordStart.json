@@ -1,0 +1,85 @@
+{
+  "id": "UnitaryRecordStart",
+  "kind": "statement",
+  "source": "A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), starting lines",
+  "statement": "Every empty admissible good list has the stated simple positive starting line at each allowed signature. The full stable ideal annihilates this pair, the symbol at zero is its prescribed line, and its pairing with its conjugate has every order in (PI3).",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSAlgebraicLift"
+  ],
+  "proof_deps": [
+    "ACH2",
+    "ACC1",
+    "ACC8m",
+    "UnitaryRecordReflections",
+    "UnitaryRecordDescent",
+    "JAMSOrderTest",
+    "UnitaryGroupHaar"
+  ],
+  "bmsz": {
+    "issue": 368,
+    "scope": "Prescribed good records on the full six isometry families of Table 2.1 with the ordered signatures, the genuine sector and the empty lines of I88.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), starting lines.",
+  "proof": [
+    {
+      "text": "The defining dimension is the sum of the dual rows plus $1$ in $B$, minus $1$ in $C,C^*$ and unchanged in the other rows. Thus an empty list gives an orthogonal real line in $B$, the zero space in $D,D^*$ and the two-element covering kernel over the zero symplectic space in $M$. There is no admissible empty $C,C^*$ list. The singleton $[1]$ in those types is a deletion from the empty orthogonal seed, with a positive row of length one even though the output space has dimension zero.",
+      "uses": [
+        "ACH2",
+        "ACC1",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $B$ use the trivial character at $(1,0)$ and the determinant at $(0,1)$, before multiplying by the total determinant to the final bit. This is precisely the negative-block exponent one at the seed. Its sole reflection has sign $+$ or $-$ before that last bit, respectively. In $M$ take the sign on the kernel, and in $D,D^*$ the trivial line. These are characters of the entire group. Each line is simple with the positive absolute-square form, its compact action is the given one and all differential actions vanish. A constant good filtration gives exactly this compact line at the unique point. The enveloping algebra is the scalar field, so the full stable greatest proper ideal is zero, with the unique scalar character.",
+      "uses": [
+        "UnitaryRecordReflections",
+        "UnitaryRecordDescent"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The line is itself a complete finite-dimensional test space. The dual test is its conjugate with the usual evaluation, and all actions are locally constant and norm preserving. The group is finite, so the radial sum and the index sum vanish. The product of the two absolute values bounds the pairing for every order. No preceding lift is needed in these cases.",
+      "uses": [
+        "JAMSOrderTest",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      }
+    ]
+  }
+}

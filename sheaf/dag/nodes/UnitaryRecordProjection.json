@@ -1,0 +1,96 @@
+{
+  "id": "UnitaryRecordProjection",
+  "kind": "statement",
+  "source": "A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), injectivity of the actual projection",
+  "statement": "For a positive deletion let $X$ be a simple admissible shorter input with the prescribed stable ideal acting by zero, including any input twist. If the actual polynomial projection is onto a positive pair, both modules are bounded by the new orbit, and their top ranks agree with positive total, then the projection is an isomorphism. Its image is simple in the prescribed stable packet.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSAlgebraicLift",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "JAMSLemma84",
+    "HoweSimpleHead",
+    "ACV5",
+    "ACO6a",
+    "ACO3",
+    "GoodStablePBW",
+    "UnitaryOrbitTest",
+    "UnitaryRankLength",
+    "ACB6",
+    "UnitaryRecordDescent",
+    "ACV4",
+    "JAMSOscillator"
+  ],
+  "bmsz": {
+    "issue": 368,
+    "scope": "Prescribed good records on the full six isometry families of Table 2.1 with the ordered signatures, the genuine sector and the empty lines of I88.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), injectivity of the actual projection.",
+  "proof": [
+    {
+      "text": "First undo any common output twist on the two modules. The source of the projection is $A(X)$, with the specified action of the full compact group. The good polynomial filtration and finite length apply because $X$ is simple. Positive total rank gives a nonzero image. Thus the simple-head assertion applies to this actual positive quotient. It gives simplicity of the image, with no conclusion yet about a possible kernel.",
+      "uses": [
+        "JAMSLemma84",
+        "HoweSimpleHead",
+        "ACV5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The shorter stable ideal contains the full invariant character equations. Hence those equations act by zero on $X$. Moving the source generator in each diagonal relation to the other tensor factor with a minus sign reverses the order of the word. The antipode fixes the full invariant center, so the larger half-neutral equations hold on all of $A(X)$ by ACO6a. Its bounded symbol and the PBW variety of the larger stable greatest ideal therefore give the rank test on the source of the projection. With kernel $J$, the induced filtrations give\n$$\n R(J)=R(A(X))-R(I(X))=0\n$$\nfor the same sum of top ranks. Every nonzero subquotient of $A(X)$ would contribute positive rank. Thus $J=0$, and the simple image is killed by the prescribed ideal. Its own annihilator variety is contained in that ideal's variety by the inclusion of filtered ideals.",
+      "uses": [
+        "ACO6a",
+        "ACO3",
+        "GoodStablePBW",
+        "UnitaryOrbitTest",
+        "UnitaryRankLength",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The projection on the oscillator has the specified vacuum multiplier. In particular in a metaplectic output the deck acts by the sign since the opposite orthogonal dimension is odd. For a metaplectic input that sign cancels against the given genuine input on the diagonal. Restoring a common determinant twist preserves all kernels, annihilators and positivity and gives the asserted full compact action.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "ACV4",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "Gelfand.?Kirillov|Goldie.?rank|primitive.?ideal|orbit.?method|group.?character.*distribution|nilpotent.*orbit|Kirillov.*orbit|Springer.?correspondence|highest.?weight.?module|Verma.?module|universal.?enveloping.?algebra.*basis|Poincar[eé].?Birkhoff",
+        "result": "Three hits, two comments on PBW and one comment on the term primitive ideal. No orbit dimension theorem from this query."
+      }
+    ]
+  }
+}

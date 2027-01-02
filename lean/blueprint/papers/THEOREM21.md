@@ -278,7 +278,7 @@ uses this equality as follows.
    Retain the positive radical quotient for the next step.
 
 Use [the records](lifts/good-records.md) to separate construction
-and exhaustion. For the [single-line test](lifts/record-lines.md)
+and exhaustion. Start with [the seed lines](../../../sheaf/dag/nodes/UnitaryRecordStart.json) and [the orders at each deletion](../../../sheaf/dag/nodes/UnitaryRecordMargins.json). Use [survival and class equality](../../../sheaf/dag/nodes/UnitaryRecordClassStep.json) before [the polynomial kernel test](../../../sheaf/dag/nodes/UnitaryRecordProjection.json). For the [single-line test](lifts/record-lines.md)
 read the stabilizer action on each occurring term by trace.
 At excess zero the [length-two reflection](../../../sheaf/dag/nodes/UnitaryRecordReflections.json)
 gives the shorter length-one reflection including the input twist.
@@ -286,7 +286,7 @@ For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
 the positive first cut at a tie recovers the two ordered
 signature coordinates in (PT5). The two positive tests
 need not hold on a common term. Cancel the twists before
-applying the reverse polynomial correspondence.
+[recovering the preceding pair](../../../sheaf/dag/nodes/UnitaryRecordPrevious.json) by the reverse polynomial correspondence.
 
 For the reverse inequality use the
 [coupled simple](../../../sheaf/dag/nodes/OrdinaryCoupledSimple.json)
