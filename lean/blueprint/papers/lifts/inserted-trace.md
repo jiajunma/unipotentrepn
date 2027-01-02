@@ -238,10 +238,9 @@ For a product the diagonal trace on the unit factors by E1
 and the multinomial formula. Its orders add in the common
 variable $t$, using independent Cartan entries. Equations
 (3)–(7) concern the direct sum and the **given** ideal.
-The open nilpotent orbit in U1 is a product, its tangent
-and normal spaces split, and the element giving dilation
-in U2 is the tuple of the individual elements. The last
-nonzero layer is taken once for the full ideal. These facts
-give the same Euler estimate. For an empty algebra the
+At any point of the support the bracket spaces and the
+normal traces split over the factors. Apply [I191–194](rank-euler.md)
+at one maximum of their total rank, taking the last nonzero
+layer once for the whole cyclic module. For an empty algebra the
 unit and its functional give the result with $d=0$.
 The dimension estimate alone selects no orbit component.

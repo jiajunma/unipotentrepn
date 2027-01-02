@@ -143,9 +143,9 @@ give the Weyl action for U4. Its infinitesimal conjugation
 vanishes by the commutator recursion and the Euler
 eigenvalue is $-d$. Nilpotence follows from E1. On a product
 the unit trace factors on the direct sum exponential and the
-recursion uses all letters, including mixed words in the ideal. Tangent and
-normal spaces in U2 are direct sums, and a single last
-nonzero ideal layer in U1 works for the entire orbit.
+recursion uses all letters, including mixed words in the ideal. The maximum
+bracket rank argument in [I191–194](../lifts/rank-euler.md)
+uses a single last radical layer on the full cyclic module.
 Thus the Euler estimate gives
 $$
    \dim V(\operatorname{gr}J)\ \ge\ 2d\

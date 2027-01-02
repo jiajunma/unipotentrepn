@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryRankProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/rank-euler.md §I191",
+  "statement": "At a point of maximal bracket rank r on the cyclic support, dualized conjugation fields preserve the local radical and supply a dense projection by r linear coordinates.",
+  "stmt_deps": [
+    "AffineEulerData"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3",
+    "ACCoordinateInjective"
+  ],
+  "bmsz": {
+    "issue": 384,
+    "scope": "A Weyl module with a nonzero infinitesimally invariant Euler eigenvector of eigenvalue d−m and nilpotent cyclic polynomial support, on products of complex classical matrix Lie algebras",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/rank-euler.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/Annihilator/ProjectionDimension.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Maximum bracket rank and the two actions on one radical layer in lean/blueprint/papers/lifts/rank-euler.md §I191.",
+  "proof": [
+    {
+      "text": "Let $V=\\mathfrak g$ be a direct sum of the complex general\nlinear, orthogonal and symplectic matrix algebras, $m=\\dim V$.\nUse a nondegenerate invariant trace pairing to identify $V$\nwith its dual. In a Weyl module with coordinates $y_i$ on $V$\ntake $v\\ne0$ with\n$$\n E v=(d-m)v,\\qquad L_Bv=0\\quad(B\\in V),\n \\qquad E=y\\cdot\\partial,\\quad L_B=[B,y]\\cdot\\partial .\n$$\nTake $d$ real. Put $S=\\mathbf C[V]$, $I=\\operatorname{Ann}_S v$\nand $Y=V(I)$. Assume every point of $Y$ is nilpotent. It is\nnonempty by FA3. The module\n$Sv$ is cyclic over $S$, even when the ambient Weyl module\nis infinite over $S$.\n\nThe derivations $L_B,E$ preserve $I$ by the product rule\nand the scalar action on $v$. They preserve its radical.\nIndeed for such a derivation $\\delta$ and $f^n\\in I$ with\n$n>0$, expand $\\delta^n(f^n)$. Modulo $\\sqrt I$ only\n$n!(\\delta f)^n$ can remain, and the original derivative\nbelongs to $I$. Hence $\\delta f\\in\\sqrt I$. These derivations\nextend by the quotient rule to the local polynomial ring\n$R=S_x$ at any $x\\in Y$, preserving $J=(\\sqrt I)_x$.\n\nChoose $x$ maximizing $r=\\dim [V,x]$ on $Y$. Write\n$P=[V,x]$, choose a complement $Q$ and centered linear\ncoordinates $t_i$ on $P$ extended by zero on $Q$ in\n$y-x=p+q$. Choose $B_i$ so $[B_i,x]$ is the matching\nbasis. Then $(L_{B_j}t_i)$ specializes to the identity.\nIts inverse over $R$ gives combinations $\\delta_i$ of\nthe fields preserving $J$ with $\\delta_i t_j=\\delta_{ij}$,\nas in dual_apply.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACCoordinateInjective"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The $r$ corresponding **linear** coordinates give a dense\nprojection of $Y$. Indeed any polynomial relation on $Y$\nlies in $J$ locally by FA3. A relation in the linear\ncoordinates is a relation in $t$ after an invertible\nconstant translation. Apply the $\\delta_i$ according to\nthe exponents of a monomial of largest total degree in a\nputative nonzero relation. All other monomials vanish\nand this one gives a nonzero constant, impossible in $J$.\nCommutation is needed only on polynomials in $t$, where\nthese are ordinary partials. Thus every dimension bound\non a set containing $Y$ is at least $r$.",
+      "uses": [
+        "ACFA2",
+        "ACFA3",
+        "ACCoordinateInjective"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

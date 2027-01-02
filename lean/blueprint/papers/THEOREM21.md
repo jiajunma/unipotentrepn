@@ -31,7 +31,8 @@ the precise objects shared between the three family arguments.
    coefficient on every symbol space. At (NR8w) in
    [chapter 41](../src/chapters/written_rankclosure.tex),
    cycling the last root letter gives the commutator recursion.
-   Apply [U4](ac/euler.md) on the linear dual. The direct proof
+   Apply [U4](ac/euler.md) on the linear dual and
+   [I191–194](lifts/rank-euler.md) at maximum bracket rank. The direct proof
    needs no regular conjugation chart.
    Use the finite projection of [I178–179](lifts/finite-projection.md)
    on the symbol itself. Apply I39–41 to pass from the ideal

@@ -45,7 +45,11 @@ Use [I186–190](lifts/inserted-trace.md) to obtain
 and [a functional on symbols](../../../sheaf/dag/nodes/UnitarySymbolTrace.json).
 [The Weyl action](../../../sheaf/dag/nodes/UnitaryWeylVector.json)
 gives [the ideal estimate](../../../sheaf/dag/nodes/UnitaryIdealDimension.json)
-via U4 on one vector.
+via U4 on one vector. [I191–194](lifts/rank-euler.md)
+derive the [Euler estimate](../../../sheaf/dag/nodes/UnitaryRankEuler.json)
+from [rank](../../../sheaf/dag/nodes/UnitaryRankProjection.json),
+[normal trace](../../../sheaf/dag/nodes/UnitaryNormalTrace.json)
+and [the radical](../../../sheaf/dag/nodes/UnitaryRankRadical.json).
 [I178–179](lifts/finite-projection.md) give the [growth
 bound](../../../sheaf/dag/nodes/UnitarySymbolEstimate.json)
 on arbitrary finite symbols directly from linear coordinates.

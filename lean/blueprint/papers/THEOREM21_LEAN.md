@@ -122,7 +122,11 @@ With the determinant inverted take
 local ring as both algebras. In characteristic zero a
 Noetherian module with a Leibniz operator for $\partial t=1$
 has no $t$-torsion. The remaining operators descend one
-coordinate at a time. This proves both the intersection
+coordinate at a time. At [I191–194](lifts/rank-euler.md)
+take the same dual operators at a point of maximum bracket
+rank. The first target is [Dense](../../CombUnipotent/Annihilator/ProjectionDimension.lean)
+for the resulting linear forms, followed by the last radical
+layer at that point. This gives U4 directly. This proves both the intersection
 with a stable ideal used in U2 and the pair relations of SR2.
 
 For the actual source differential use
