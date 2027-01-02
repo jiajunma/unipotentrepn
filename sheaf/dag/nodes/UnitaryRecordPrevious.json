@@ -1,0 +1,95 @@
+{
+  "id": "UnitaryRecordPrevious",
+  "kind": "statement",
+  "source": "A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), recovering the previous pair",
+  "statement": "For two nonempty ordinary records with the same ordered group and dual rows, isomorphism of their constructed full pairs identifies the last input group, the two last twists and the preceding constructed pairs before their input twists. This conclusion is valid also when the preceding space or the joint map space has dimension zero.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSMarkedData",
+    "JAMSAlgebraicLift",
+    "HowePolynomialActions"
+  ],
+  "proof_deps": [
+    "UnitaryRecordPairs",
+    "UnitaryRecordLine",
+    "ACB6",
+    "UnitaryRecordBits",
+    "UnitaryRecordDescent",
+    "ACV3",
+    "JAMSOscillator",
+    "ACC8m",
+    "HoweCorrespondence",
+    "HoweRestrictedDual"
+  ],
+  "bmsz": {
+    "issue": 368,
+    "scope": "Ordinary positive deletions in B,C,D,M for a fixed ordered output group, including compact groups, both determinant factors, positive ties and the genuine metaplectic sector.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Homogeneous/LabelRecovery.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, Good lists (I87)–(I90) and (PT3)–(PT5), recovering the previous pair.",
+  "proof": [
+    {
+      "text": "Transport a good filtration across the given isomorphism. Comparison of good filtrations gives equal classes, which are precisely the two predictions. Since each occupied signed term is a single line, tracing the stabilizer element on the two fibres gives the same scalar. Apply UnitaryRecordBits to these data. On an orthogonal output this recovers the post-twist $\\det_-^\\epsilon\\det^e$, with no input twist. The source type is $M$ for $B$ and $C$ for $D$ and its size determines the group. On an alternating output there is no post-twist. The ordered orthogonal source and the input twist $\\det^\\delta$ are both recovered, including the forced zero bit over empty $D$ or at a tie.",
+      "uses": [
+        "UnitaryRecordPairs",
+        "UnitaryRecordLine",
+        "ACB6",
+        "UnitaryRecordBits"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the same matrix frames on these equal ordered groups. The form, grading, real structure and compact square root when present are now the same. In the joint polarization identify the two polynomial spaces by matching the vacuum and applying the same creator words. The commutation relations intertwine the annihilators. The common quadratic derivatives and vacuum multipliers give the same actions on the entire compact groups, including the kernel. This also works for a scalar vacuum with no creation variables. Write $X_i,Y_i$ for the preceding and final pairs, and $\\alpha,\\beta$ for the recovered input and output characters. The two actual projections yield nonzero arrows\n$$\n A(X_i\\otimes\\alpha)\\longrightarrow Y_i\\otimes\\beta^{-1}.\n$$\nTensor the given isomorphism with $\\beta^{-1}$ to view both targets as one simple pair $Y$.",
+      "uses": [
+        "UnitaryRecordDescent",
+        "UnitaryRecordPairs",
+        "ACV3",
+        "JAMSOscillator",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The sources $X_i\\otimes\\alpha$ are simple admissible with the common required sector. Since both arrows occur for the very same polynomial actions, the reverse injection of the Howe relation identifies $X_1\\otimes\\alpha$ with $X_2\\otimes\\alpha$. In its restricted-dual formulation this uses the canonical bidual on each finite compact isotype. Cancel the common character on the full compact group and on the Lie algebra. The result is an isomorphism $X_1\\simeq X_2$ of preceding pairs. Equality of their geometric records will follow by descending the number of rows.",
+      "uses": [
+        "HoweCorrespondence",
+        "HoweRestrictedDual",
+        "UnitaryRecordPairs"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      }
+    ]
+  }
+}

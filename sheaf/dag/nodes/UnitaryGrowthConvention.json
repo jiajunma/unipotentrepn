@@ -1,0 +1,74 @@
+{
+  "id": "UnitaryGrowthConvention",
+  "kind": "statement",
+  "source": "A-2.1, (I39)–(I41), finite tests and the word filtration",
+  "statement": "For a two-sided ideal $A$ in $U=U(\\mathfrak g)$ put $h_A(V,n)=\\dim\\operatorname{im}(V^n\\to U/A)$, where a power is a span of ordered products, and $B=\\mathbf C1+\\mathfrak g$. For an integer $d\\ge0$, $h_A(B,n)=O((n+1)^d)$ is equivalent to the Growth bound of MixedBound on every finite-dimensional $V$ containing $1$. If $A$ is proper, this is equivalent to $\\dim V(\\operatorname{gr} A)\\le d$. The ring satisfies both ascending chain conditions on one-sided ideals.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "PBWFilteredBasis",
+    "ACFA2",
+    "UnitarySymbolEstimate"
+  ],
+  "bmsz": {
+    "issue": 386,
+    "scope": "Complex matrix Lie algebras of Table 2.1 and their products, at one exact central character or the corresponding matrix-invariant restriction. Keep the full group when it acts on the central data and use the connected group at an exact extension.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/finite-projection.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/CombUnipotent/AC/LinearDetection.lean",
+      "lean/CombUnipotent/Theory/MixedBoundPower.lean",
+      "lean/CombUnipotent/Theory/MixedBoundRegular.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthSteps.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthRecursion.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthTelescope.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthDrop.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryRanks.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryEstimates.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I39)–(I41), finite tests and the word filtration.",
+  "proof": [
+    {
+      "text": "Here $V^0=\\mathbf C1$ and $B^n$ includes words of every length at most $n$. For a finite-dimensional $V$ take the maximum $r\\ge1$ of one and the word orders of a basis. Then $V^n\\subseteq B^{rn}$, and $rn+1\\le r(n+1)$. Thus the given bound supplies an integer constant for this $V$ after increasing it to cover finitely many small indices and rounding up. The converse uses the test $V=B$. The same PBW filtration makes each left or right ideal finitely generated on that side. Its leading ideal has finitely many homogeneous generators over the polynomial ring. Lift the generators into the ideal and subtract a combination, on the appropriate side, to decrease the order of any element until it vanishes. Applying finite generation to the union of a chain proves stabilization on each side.",
+      "uses": [
+        "PBWFilteredBasis",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a proper ideal the graded quotient is the nonzero cyclic module $S(\\mathfrak g)/\\operatorname{gr}A$. Its cumulative dimensions are exactly $h_A(B,n)$ by summing filtration increments. The upper and lower bounds of UnitarySymbolEstimate give the equivalence with the support dimension, including exponent zero. For the unit ideal the functions are identically zero. Passing to a larger ideal can only decrease every $h_A(V,n)$ by the natural quotient map.",
+      "uses": [
+        "UnitarySymbolEstimate",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Gelfand.?Kirillov|Goldie.?rank|primitive.?ideal|orbit.?method|group.?character.*distribution|nilpotent.*orbit|Kirillov.*orbit|Springer.?correspondence|highest.?weight.?module|Verma.?module|universal.?enveloping.?algebra.*basis|Poincar[eé].?Birkhoff",
+        "result": "Three hits, two comments on PBW and one comment on the term primitive ideal. No orbit dimension theorem from this query."
+      },
+      {
+        "query": "regular.?sequence|artin.?rees|associated.graded|Rees.?algebra|generic.?free|faithfully.?flat|Nakayama|Cohen.?Macaulay|formal.?completion",
+        "result": "457 hits on ideals, finite modules, flatness and graded constructions."
+      }
+    ]
+  }
+}

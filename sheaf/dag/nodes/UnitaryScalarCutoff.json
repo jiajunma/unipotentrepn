@@ -1,0 +1,89 @@
+{
+  "id": "UnitaryScalarCutoff",
+  "kind": "statement",
+  "source": "A-2.1, (RI2)–(RI11) and (RB4)–(RB16), positivity and vanishing by compact cutoffs",
+  "statement": "For the scalar position action there are real tests $h_j\\in C_c^\\infty(Z)$ such that $0\\le w_j(z)=\\int_S h_j(sz)\\,ds\\le1$, $w_j\\to1$ almost everywhere and $w_j$ is invariant. For every Schwartz wave the form (RI3) is nonnegative on its diagonal, and every radical vector has zero integral.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "UnitaryScalarPosition",
+    "UnitaryProductIntegral",
+    "UnitaryDensityChange",
+    "UnitaryGroupHaar",
+    "UnitaryVectorIntegrals",
+    "UnitaryScalarMargin"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The four rows of (RB3) with N≥2 on the prescribed split group. Include both covers, the determinant twist and all even lower signatures of size N−2 in C*, including zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFamily.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisStarCompact.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (RI2)–(RI11) and (RB4)–(RB16), positivity and vanishing by compact cutoffs.",
+  "proof": [
+    {
+      "text": "For $B,D$ take the injections with nondegenerate image of codimension one, and otherwise the surjections. These conditions have full measure. In the first case the Gram determinant is nonzero on a coordinate hyperplane of a diagonal frame. Otherwise a coordinate projection has full rank, also in the quaternionic case by taking its real matrix. The vanishing set of a nonzero real polynomial is null on boxes by induction on the dimension, deleting the null set on which every coefficient in the last variable vanishes. In the empty matrix case the condition holds everywhere. Denote this open set by $U$.",
+      "uses": [
+        "UnitaryScalarPosition",
+        "UnitaryProductIntegral",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For compact $C,C'\\subset U$, all $s$ carrying some $z\\in C$ to some $z'\\in C'$ belong to a common compact set. In the surjective case locally choose right inverses by a pivot, so $s=z' z^{\\rm right}$ is uniformly bounded by finite covers. For the injections append a vector in the orthogonal line by subtracting the projection of a fixed vector onto the frame with the inverse Gram matrix. Normalize by the square root of its absolute squared norm. On finitely many relatively compact such patches the resulting square frames and their inverses are bounded, and $s$ takes one completed frame to the other up to the sign of the last vector. Bounded isometries have bounded inverses by their form equation, and limits are isometries. Compactness follows in the matrix group and persists under a finite cover.",
+      "uses": [
+        "UnitaryScalarPosition"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Exhaust $U$ by compact sets using balls and distance to the complement. Cover each by finitely many balls with closures in $U$. Take bumps in $[0,1]$ supported there, one on smaller balls still covering, for example by using $e^{-1/t}$ extended by zero at $t\\le0$ on the two sides of a radial transition and dividing by their sum. Its derivatives at zero vanish by exponential decay. Let $\\eta_j$ be one minus the product of the first $j$ groups of complements. Put $d_j(z)=\\int_S\\eta_j(sz)\\,ds$ on $U$ and $h_j=\\eta_j/(d_j+1/j)$ there, zero outside. Locally the integration uses a fixed compact set by the preceding bound, so differentiation under it gives smoothness. The numerator has compact support in $U$, giving smooth extension. Unimodularity gives $w_j=d_j/(d_j+1/j)$ on $U$. The denominating integral is eventually positive at every such point by positivity on an identity neighborhood and then increases weakly. Outside $U$ the integrals of $h_j$ vanish.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral",
+        "UnitaryVectorIntegrals"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $A\\phi(z)=\\int_S\\phi(s^{-1}z)\\,ds$ wherever absolutely defined. On $h_j(z)\\,dz$ this holds almost everywhere since the integral of $h_j A|\\phi|$ is $\\int_Z w_j|\\phi|$ by substitution. Moreover\n$$\n\\int_Z h_j |A\\phi|^2\n =\\int_{S\\times Z}w_j(u)\\phi(s^{-1}u)\\overline{\\phi(u)}\\,ds\\,du.\n$$\nExpand in variables $a,b$ on the left, put $z=bu,\\ a=bs$, and integrate $b$. First do this for absolute values. The resulting bound by the absolute double integral in UnitaryScalarMargin justifies the complex identity. Dominated convergence on its right gives $B_S(\\phi,\\phi)\\ge0$. Also $B_S(\\phi,h_j)=\\int w_j\\phi$ by $z=su$. A radical vector therefore has integral zero by the same limit. No orbit-space integration or choice of invariant complement to the radical is required.",
+      "uses": [
+        "UnitaryScalarMargin",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "SchwartzMap.*fourier|analytic.*exp.*matrix|analytic.*matrix.*exp|schwartzmap.*integral|norm_of_strong.*integral|differentiable.*vector.*representation|convolution.*integrable|integral.*convolution|weakly.*contained|weak.containment|translate.*L[pP]|casimir.*central",
+        "result": "74 hits in the measure and analysis libraries. We give the group comparison explicitly."
+      }
+    ]
+  }
+}

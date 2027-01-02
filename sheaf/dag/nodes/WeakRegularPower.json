@@ -7,18 +7,21 @@
     "WeakRegularMatrix"
   ],
   "proof_deps": [
-    "UnitaryProductIntegral",
-    "UnitaryGroupHaar",
-    "UnitaryDensityLp",
-    "UnitaryVectorIntegrals",
-    "ACFA1"
+    "UnitaryConvolutionAction",
+    "UnitaryRegularColumns",
+    "UnitaryProductIntegral"
   ],
   "bmsz": {
     "scope": "JAMS §6.16 on any real reductive group with the stated Cartan and Iwasawa factorizations, compact K with Haar mass one, left Haar measure and continuous unitary actions. The weak containment test applies to any second countable locally compact unimodular group.",
     "issue": 2,
     "mode": "split",
     "sources": [
-      "lean/blueprint/src/chapters/written_paintednorm.tex"
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/WeakRegular.lean",
+      "lean/CombUnipotent/Analysis/RegularGram.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -29,16 +32,27 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_paintednorm.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "PI7 in written_paintednorm. Direct proof by a compact support estimate on regular columns in the DAG.",
   "proof": [
     {
-      "text": "We supply an operator proof on the unitary spaces.\nThe point of the endpoint argument is that square\nintegrability of both factors can fail at equality.\nOn a unimodular group $H$ use the left regular\nrepresentation $\\lambda$ and a unitary representation\n$\\tau$ having a dense linear space of vectors whose\ncoefficients are in $L^{2+\\epsilon}(H)$ for every\n$\\epsilon>0$. We claim that for a Hermitian convolution\nmatrix $h$ of continuous compactly supported functions\nand real scalar $z$,\n$$\n   \\|zI+\\tau(h)\\|\\le\n             \\max(|z|,\\|zI+\\lambda(h)\\|).                    \\tag{PI7}\n$$\nHere $h_{ij}(g)=\\overline{h_{ji}(g^{-1})}$ and use\nthe same matrix size in both direct sums.  Write\n$(zI+h)^k=z^k I+h_k$ using a formal convolution unit.\nFor $M=\\max(|z|,\\|zI+\\lambda(h)\\|)$ the sum of squared\n$L^2$ norms of entries, followed by a square root,\nsatisfies\n$$\n                      \\|h_k\\|_2\\le k M^{k-1}\\|h\\|_2.\n$$\nIndeed use the difference of powers with one factor\n$h$ on the right and act by the regular operators on\nits columns. The sum of $L^1$ norms is bounded by\n$(|z|+\\sum\\|h_{ij}\\|_1)^k$ by expansion. For\n$p=2+\\epsilon$ and $1/q+1/p=1$, interpolate these\ntwo bounds by Hölder, with $1/q=\\theta+(1-\\theta)/2$.\nFor a unit tuple from the dense space,\n$|(\\tau(h_k)v,v)|\\le C_{p,v}\\|h_k\\|_q$ by Hölder\non its finitely many coefficients. For $k$ a power\nof two, repeated Cauchy--Schwarz bounds\n$|((zI+\\tau(h))v,v)|^k$ by the absolute value of\nthe $k$-th power paired with $v$. Take $k$-th roots,\nlet $k$ tend to infinity, and then $p$ decrease to\ntwo, so $\\theta$ tends to zero. This proves (PI7)\nby density and the norm formula for a self-adjoint\noperator. In the estimate one can replace $M$ by\n$M+\\eta$ and let $\\eta$ decrease to zero to include\n$M=0$. The norm formula follows by compression to\nthe span of a vector and its image and diagonalization\non that finite space.",
+      "text": "Let $h=h^*$ be a compactly supported continuous $r$ by $r$ convolution matrix, $z$ real and $\\tau$ the stated unitary action. Set $B=zI+\\tau(h)$ and $M>\\max(|z|,\\|zI+\\lambda(h)\\|)$. For a unit tuple $v$ from the dense linear space put $c_{ij}(g)=(\\tau(g)v_j,v_i)$. The column calculation gives\n$$\n B^k=z^k I+\\tau(h_k),\\qquad\n \\|h_k\\|_2\\le kM^{k-1}\\|h\\|_2,\\qquad\n |\\operatorname{supp}h_k|\\le b^{k-1}|K|.\n$$\nThe last support bound is for the union of the supports. It has a fixed base $b$ independent of $k$, of $v$ and of the integrability exponent.",
       "uses": [
-        "UnitaryProductIntegral",
-        "UnitaryGroupHaar",
-        "UnitaryDensityLp",
-        "UnitaryVectorIntegrals",
-        "ACFA1"
+        "UnitaryConvolutionAction",
+        "UnitaryRegularColumns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $p>2$ let $a=1/2-1/p$. Hölder on $K^k$, with exponents $p/2,p/(p-2)$ for $|c_{ij}|^2$ and $1$, gives\n$$\n \\|1_{K^k}c_{ij}\\|_2\\le (b^{k-1}|K|)^a\\|c_{ij}\\|_p .\n$$\nThis uses only the scalar inequality proved in UnitaryProductIntegral. Apply Cauchy–Schwarz over the entries and the integration variable to bound\n$$\n |(B^k v,v)|\\le |z|^k+\n k M^{k-1}\\|h\\|_2(b^{k-1}|K|)^a\n       \\left(\\sum_{ij}\\|c_{ij}\\|_p^2\\right)^{1/2}.\n$$\nAll coefficient norms here are finite at this fixed $p$.",
+      "uses": [
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Hermitian symmetry gives $|(B^l v,v)|^2\\le\\|B^l v\\|^2=(B^{2l}v,v)$. Iterate with $k=2^m$, then take $k$th roots of the preceding estimate. For fixed $p$ the right hand side has upper limit at most $M b^a$, since the fixed constants and the factor $k$ have upper root limit at most one. Now let $p$ decrease to two, and only then let $M$ decrease to the specified maximum. This includes zero maximum without division by zero. Extend the form bound by density and apply the two-vector norm calculation in UnitaryConvolutionAction. This proves\n$$\n \\|zI+\\tau(h)\\|\\le\\max\\bigl(|z|,\\|zI+\\lambda(h)\\|\\bigr). \\tag{PI7}\n$$\nIf the Hilbert space or the tuple is empty the inequality is immediate.",
+      "uses": [
+        "UnitaryConvolutionAction"
       ],
       "elementary": false
     }

@@ -1,0 +1,80 @@
+{
+  "id": "UnitaryTraceBands",
+  "kind": "statement",
+  "source": "A-2.1, I135 and the compact test calculation in S2",
+  "statement": "For a strongly continuous unitary representation with compact multiplicities ≤ C dim E, and a smooth compactly supported test f, the integral U(f) is trace class with trace norm bounded by C′ ‖D_K^j f‖₁ whenever the integer j exceeds half the real compact dimension. The sum of the compact projections converges in that norm.",
+  "stmt_deps": [
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "UnitaryGroupHaar",
+    "UnitaryVectorIntegrals",
+    "UnitaryIsotypeSmoothing",
+    "PositiveCompactGrid",
+    "UnitaryTraceSeries",
+    "UnitaryCharacterBall",
+    "ACV1"
+  ],
+  "bmsz": {
+    "issue": 782,
+    "scope": "The full isometry groups of I135 and their actual linear and isometry Levi factors, with component actions, all specified sheets and compatible central quotients. Use a fixed positive Haar normalization, with compact Haar probability.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, I135 and the compact test calculation in S2.",
+  "proof": [
+    {
+      "text": "Let $P_E$ be the orthogonal projection for the full compact type $E$, and take $d_E$ the scalar of $1-\\sum_i X_i^2$ there for an invariant compact orthonormal frame. On functions define\n$$\n L_X f(g)=\\left.\\frac{d}{dt}\\right|_0 f(\\exp(-tX)g),\n \\qquad D_K=1-\\sum_i L_{X_i}^2.\n$$\nUnder the integral $U(f)=\\int f(g)U(g)\\,dg$, left translation of $f$ is multiplication on the left by the corresponding operator. One can take any fixed number of derivatives of the test in $L^1$ since supports lie in a common compact set locally in the parameters and each derivative converges there uniformly by smoothness. As $\\|U(h)\\|\\le\\|h\\|_1$, these are operator norm differentiations. The finite range of $P_E$ is smooth and $P_E$ commutes with compact elements. Differentiating on this range gives\n$$\n P_E U(D_K^j f)=d_E^j P_E U(f),\\quad\n \\|P_E U(f)\\|\\le d_E^{-j}\\|D_K^j f\\|_1 .\n$$",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryVectorIntegrals",
+        "UnitaryIsotypeSmoothing"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The rank is at most $C(\\dim E)^2$. Write $m=\\dim_{\\mathbf R}K$. In the band $2^a\\le d_E<2^{a+1}$ for $a\\ge0$, sum the rank times the norm. By UnitaryCharacterBall, the quantitative form of PositiveCompactGrid the result is at most\n$$\n C_1\\,2^{-aj} 2^{(a+1)m/2}\\|D_K^j f\\|_1 .\n$$\nOnly finitely many types occur per band and this geometric series converges for $j>m/2$. Thus UnitaryTraceSeries gives the claimed bound and convergence. This also works for a finite compact group with $d_E=1$.",
+      "uses": [
+        "PositiveCompactGrid",
+        "UnitaryTraceSeries",
+        "UnitaryCharacterBall"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The operator sum equals $U(f)$ because its projections agree with those of $U(f)$ in every compact type, and finite compact spans are dense. A fixed compact test support has finite mass. On a finite chart cover all the coefficients of the differential operator $D_K^j$ are bounded on the compact pieces. Thus the bound is continuous in test derivatives through order $2j$. In particular $f\\mapsto\\operatorname{tr}U(f)$ is a distribution on these tests. The invariant trace pairing on the real Lie algebra gives unimodularity here, so conjugating the test conjugates $U(f)$ without a density factor. The trace is unchanged by cyclicity.",
+      "uses": [
+        "ACV1",
+        "UnitaryTraceSeries",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      }
+    ]
+  }
+}

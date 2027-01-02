@@ -6,7 +6,9 @@
   "stmt_deps": [
     "ClassicalCentralData"
   ],
-  "proof_deps": [],
+  "proof_deps": [
+    "UnitaryCentralTraceWords"
+  ],
   "bmsz": {
     "issue": 806,
     "scope": "M1–M3 for a faithful real matrix Lie algebra stable under adjoint and compact group as specified. M4 uses the smooth derivative identities, Casimir and trace scalars, polar factorization and irreducibility on the given space. M5–M8 check the original ten Table 2.1 models with the full invariant kernel and both sheet conditions.",
@@ -47,8 +49,10 @@
   "proof": [
     {
       "text": "Use the three complex matrix families\nof (2.1) in the adapted basis. The invariant trace words\nand the trace Casimir are central and fixed by every\nFamily.Adjoint. Indeed the complex trace pairing and\ntrace powers are invariant under every matrix conjugation,\nso this is true of the symmetrized tensors. Commutation\nwith a Lie letter follows either by differentiating\nmatrix conjugation or by the derivation rule on every\nfactor. This includes the full even orthogonal group.\nThere is no inference that a Pfaffian of an individually\nchosen sign is fixed.\n\nHere is a direct check that a fixed central word $z$\nacts by a scalar in Family.Killed. Let $J$ be the left\nideal Family.verma for the prescribed list, $u=1+J$\nand $\\mu$ the actual diagonal functional Family.weight.\nThe inclusion $J=U$ is impossible, since then the\ninvariant central kernel contains one but is required\nto lie inside a proper ideal. Let\n$$\n                 H_0=\\operatorname{diag}(n-1-2i)_{0\\le i<n}.\n$$\nFor both antidiagonal forms this is a skew letter since\nopposite diagonal entries sum to zero. In the linear\nfamily there is no constraint. The bracket with $H_0$\nacts on entry $(i,j)$ by $2(j-i)$. Decomposition by\nthese eigenvalues preserves the Lie space, either by\nthe entry relation with its antidiagonal mate or by\nthe spectral projections, polynomials in the bracket.\nNegative, zero and positive eigenspaces thus give the\nstrictly lower, diagonal and strictly upper parts.",
-      "uses": [],
-      "elementary": true
+      "uses": [
+        "UnitaryCentralTraceWords"
+      ],
+      "elementary": false
     },
     {
       "text": "Every word can be reordered with the strictly lower\nletters first and the other letters last. Interchanging\nan inverted adjacent pair gives the swapped word and a\nbracket of shorter length. Induct on length and then\non inversions. The nonnegative letters on the right\nact on $u$ by $\\mu$, with the strictly upper ones acting\nby zero. Every nonempty remaining product of negative\nletters has $H_0$-eigenvalue $\\mu(H_0)$ decreased by\na positive integer, if its value on $u$ is nonzero.\nSince distinct eigenspaces are linearly independent,\nthe $\\mu(H_0)$ space is exactly $\\mathbf C u$. This\nuses only spanning, including if there are no strictly\nlower letters. Therefore $zu=c_z u$, so $z-c_z$ lies\nin $J$ and is invariant and central. It belongs to\nFamily.kernel, hence to the ideal in Family.Killed,\nso $z$ acts by $c_z$ on all vectors. Rank zero gives\nthe scalar algebra immediately. Maximality of the ideal\nis not used for this particular implication.",

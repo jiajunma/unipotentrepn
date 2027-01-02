@@ -1,0 +1,84 @@
+{
+  "id": "UnitaryWindowSpan",
+  "kind": "statement",
+  "source": "A-2.1, (I135) and (I142)–(I145), realizing the compressions",
+  "statement": "Let $U_i$ be finitely many strongly continuous unitary actions with admissible compact-finite pairs $V_i$. For a common finite set of compact types let $e_i$ project onto their sum $E_i$ in the $i$th action. The joint image of $f\\mapsto(e_iU_i(f)|_{E_i})_i$ for $f\\in C_c^\\infty(O)$ contains the corresponding compressions of every finite sum of Lie words times compact elements, for every open neighborhood $O$ of the whole compact subgroup.",
+  "stmt_deps": [
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "UnitaryCompactRows",
+    "UnitaryIsotypeSmoothing",
+    "UnitaryFiniteDetection",
+    "UnitaryGroupHaar",
+    "UnitaryVectorIntegrals",
+    "IntegratePositivePair"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "The actual positive simples used in A-2.1 for the full isometry groups and their residual and linear factors, including the compact preimages and finite central quotients. Only a finite family is used at once.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/projected-traces.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/LeviExtension/WindowDensityIsolate.lean",
+      "lean/CombUnipotent/LeviExtension/WindowTraceMultiplicity.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I135) and (I142)–(I145), realizing the compressions.",
+  "proof": [
+    {
+      "text": "Admissibility makes all $E_i$ finite dimensional and their elements are smooth in the given actions. The map on scalar tests is linear. Its image $L$ is a subspace of the finite-dimensional space $\\prod_i\\operatorname{End}_{\\mathbf C}(E_i)$, hence closed. We work only in this space of matrices, with no topology imposed on the algebra of Lie words.",
+      "uses": [
+        "UnitaryCompactRows",
+        "UnitaryIsotypeSmoothing",
+        "UnitaryFiniteDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $g\\in O$ take nonnegative chart bumps $f_n$ of Haar mass one shrinking to $g$ inside $O$. In a discrete component use the normalized point mass. On each chosen basis vector $v$ the norm error of $U_i(f_n)v$ from $U_i(g)v$ is at most the supremum of $\\|U_i(x)v-U_i(g)v\\|$ on that support. Thus $L$ contains $F(g)=(e_iU_i(g)|_{E_i})_i$ for every $g\\in O$, simultaneously for all $i$.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryVectorIntegrals",
+        "UnitaryIsotypeSmoothing"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix $k$ in the full compact subgroup and real Lie letters $X_1,\\ldots,X_m$. On a small cube about zero the map\n$$\n(t_1,\\ldots,t_m)\\longmapsto F(\\exp(t_1X_1)\\cdots\\exp(t_mX_m)k)\n$$\nis smooth and takes values in $L$. Its mixed derivative at zero lies in $L$, by taking differences there and using closedness at each step. Differentiate from the rightmost parameter to the leftmost at zero. Each resulting vector remains in the compact-finite pair by covariance. The derivative is the joint compression of $dU_i(X_1)\\cdots dU_i(X_m)U_i(k)$ in that order. The empty word is already included. Complex linearity supplies arbitrary words and sums. As $L$ is the actual image, one scalar test attains any such resulting tuple of matrices exactly.",
+      "uses": [
+        "UnitaryIsotypeSmoothing",
+        "IntegratePositivePair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "SchwartzMap.*fourier|analytic.*exp.*matrix|analytic.*matrix.*exp|schwartzmap.*integral|norm_of_strong.*integral|differentiable.*vector.*representation|convolution.*integrable|integral.*convolution|weakly.*contained|weak.containment|translate.*L[pP]|casimir.*central",
+        "result": "74 hits in the measure and analysis libraries. We give the group comparison explicitly."
+      },
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      }
+    ]
+  }
+}

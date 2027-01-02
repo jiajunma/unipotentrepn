@@ -1,0 +1,85 @@
+{
+  "id": "UnitaryWindowTest",
+  "kind": "statement",
+  "source": "A-2.1, (I135) and (I142)–(I145), a single smooth test for each simple",
+  "statement": "For a finite family of pairwise nonisomorphic simple positive pairs with their unitary actions, each index $j$ and each open neighborhood $O$ of the full compact group $K$ admit one smooth compactly supported test $f_j$ in $O$, finite under both compact translations, with\n$$\n U_i(f_j)=\\begin{cases}e_j&i=j,\\\\0&i\\ne j,\\end{cases}\n$$\nwhere $e_j$ is a nonzero finite sum of compact isotypic projections. In particular $\\operatorname{tr}U_i(f_j)=\\delta_{ij}\\dim E_j$ for $E_j=\\operatorname{im}e_j$.",
+  "stmt_deps": [
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "IntegratePositivePair",
+    "UnitaryCompactRows",
+    "UnitaryGroupHaar",
+    "UnitaryWindowIsolation",
+    "UnitaryWindowSpan",
+    "UnitaryProductIntegral",
+    "UnitaryVectorIntegrals",
+    "UnitaryCompactTests",
+    "UnitaryTraceSeries"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "The actual positive simples used in A-2.1 for the full isometry groups and their residual and linear factors, including the compact preimages and finite central quotients. Only a finite family is used at once.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/projected-traces.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/LeviExtension/WindowDensityIsolate.lean",
+      "lean/CombUnipotent/LeviExtension/WindowTraceMultiplicity.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I135) and (I142)–(I145), a single smooth test for each simple.",
+  "proof": [
+    {
+      "text": "Take the union of one occurring compact type for each of the finitely many pairs, without repetitions. Each compact span decomposes by averaging a metric and taking orthogonal complements. For the resulting list let $b(k)=\\sum_\\tau\\dim(\\tau)\\overline{\\operatorname{tr}\\tau(k)}$. With compact Haar probability, the average against $b$ is $e_i$ in each action by matrix orthogonality on the dense compact-finite subspace, followed by continuity. The projection is orthogonal by $b(k^{-1})=\\overline{b(k)}$. The range $E_i$ has dimension at least one and is finite by admissibility. The list uses the entire compact preimage, so the projector respects deck and component characters.",
+      "uses": [
+        "IntegratePositivePair",
+        "UnitaryCompactRows",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is an open neighborhood $O'$ of $K$ with $K O' K\\subset O$. For each point of $K$ use continuity of multiplication and a finite cover of $K\\times K$ to obtain an open neighborhood whose double translates lie in $O$, and take the union. Isolate $E_j$ algebraically and then apply UnitaryWindowSpan to $O'$. It gives a single $\\phi\\in C_c^\\infty(O')$ with $e_i U_i(\\phi)|_{E_i}$ equal to the identity for $i=j$ and zero for $i\\ne j$.",
+      "uses": [
+        "UnitaryWindowIsolation",
+        "UnitaryWindowSpan"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Set\n$$\n f_j(g)=\\int_{K\\times K} b(k)b(h)\\phi(k^{-1}g h^{-1})\\,dk\\,dh.\n$$\nIts support lies in $K(\\operatorname{supp}\\phi)K\\subset O$. Smoothness follows by differentiating on compact sets, and the two compact translation spans are finite by changing variables in $k,h$ and expanding the matrix coefficients of $b$. Right translation by $h$ preserves group Haar since the positive modular character is trivial on $K$. Substituting $g=kxh$ and integrating the compact factors yields $U_i(f_j)=e_iU_i(\\phi)e_i$ on the whole Hilbert space. This gives the stated operators and traces by finite-dimensional calculation. All integrals have compact supports. The result applies without any trace assertion for arbitrary smooth tests.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral",
+        "UnitaryVectorIntegrals",
+        "UnitaryCompactTests",
+        "UnitaryTraceSeries"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

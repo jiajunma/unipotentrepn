@@ -1,0 +1,88 @@
+{
+  "id": "UnitaryResidualSupports",
+  "kind": "statement",
+  "source": "A-2.1, (I135) and (I142)–(I145), support and sheets for the residual test",
+  "statement": "For any finite set of smooth compactly supported tests on the full good residual group, one choice of disjoint bands in (I134) admits every one of the tests as a residual factor in (I142)–(I143). There is no regular-support condition inside the residual group. At a metaplectic extension the residual variable runs over its whole inverse image, including the two-point case.",
+  "stmt_deps": [
+    "FullAxisData",
+    "MixedCutData",
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "FullAxisRestriction",
+    "UnitaryGroupHaar",
+    "UnitaryProductIntegral",
+    "UnitaryDensityChange",
+    "UnitaryVectorIntegrals",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseLevi",
+    "JAMSSectionPhaseFlags",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "The actual positive simples used in A-2.1 for the full isometry groups and their residual and linear factors, including the compact preimages and finite central quotients. Only a finite family is used at once.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/projected-traces.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/LeviExtension/WindowDensityIsolate.lean",
+      "lean/CombUnipotent/LeviExtension/WindowTraceMultiplicity.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I135) and (I142)–(I145), support and sheets for the residual test.",
+  "proof": [
+    {
+      "text": "Let $C$ be the union of the supports. Take finitely many relatively compact coordinate balls with smaller concentric balls covering $C$. Choose smooth cutoffs supported in the balls, equal to one on the smaller balls, by a smooth scalar transition in the squared radius. Multiplying each cutoff by the product of one minus each earlier cutoff gives a finite family with sum one near $C$. It suffices to treat these localized tests. Choose $B>1$ bounding the matrix norm and inverse norm on all closed balls in the given defining action. On the zero space any $B>1$ works. All residual eigenvalues have log modulus strictly between $-\\log B$ and $\\log B$. Place the innermost positive interval above $\\log B+1$ and the remaining bounded intervals in strictly increasing order outwards with positive gaps. These choices apply simultaneously to all unit parts and all the tests. No condition has been imposed on coincidences among residual eigenvalues.",
+      "uses": [
+        "FullAxisRestriction",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On a frame chart the separated test is a product of a log-variable bump, the indicated unit tests and the local residual test. The quaternionic unit factor is compact and can also be partitioned by the same cutoffs. In the normalized frame formula insert a bump in the quotient variable of integral one and divide by the smooth nonvanishing $D_{G/L}$. On a support contained in the chart this gives an ambient test by extension by zero. Its normalized frame integral is the prescribed product. Sum the partition if necessary. The log derivatives on the test preserve these support conditions. This proves that vanishing on ambient tests can be used with each of the selected residual factors.",
+      "uses": [
+        "FullAxisRestriction",
+        "UnitaryDensityChange",
+        "UnitaryVectorIntegrals"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In $M$ fix the real signs and a lift of each one-dimensional axis factor, using root $1$ or $\\mathrm i$ times its positive path. In the product presentation of the centralizer preimage the kernel consists of changes of sheets with total sign one. Once these axis lifts are fixed, each class has a representative with those lifts, by compensating on the residual factor. That representative is unique since a sign change in just the residual factor is not in the kernel. Thus the residual coordinate is the full residual inverse image. Its second sheet remains distinct and its Haar weight is the prescribed one by pushforward. This applies also when the residual matrix group is trivial. In the other rows the full group frames use the residual group itself.",
+      "uses": [
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseFlags",
+        "ACC8m",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      }
+    ]
+  }
+}

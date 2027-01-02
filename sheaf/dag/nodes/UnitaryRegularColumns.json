@@ -1,0 +1,63 @@
+{
+  "id": "UnitaryRegularColumns",
+  "kind": "statement",
+  "source": "A-2.1, the PI7–8 tests for the painted integral",
+  "statement": "For a Hermitian compact convolution matrix h and a real z, the nonconstant part hₖ of (zI+h)ᵏ is supported in Kᵏ of at most exponential Haar mass. Its entrywise L² norm is at most k Mᵏ⁻¹ times that of h for M ≥ max(|z|, ‖zI+λ(h)‖), M positive.",
+  "stmt_deps": [
+    "WeakRegularMatrix"
+  ],
+  "proof_deps": [
+    "UnitaryConvolutionAction"
+  ],
+  "bmsz": {
+    "issue": 2,
+    "scope": "Finite matrices, continuous unitary operators and a fixed positive unimodular Haar measure. PI7 allows any second countable locally compact Hausdorff group with this measure. PI8 uses the spherical function of the actual source with its specified preimages.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/CombUnipotent/Analysis/WeakRegular.lean",
+      "lean/CombUnipotent/Analysis/RegularGram.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the PI7–8 tests for the painted integral.",
+  "proof": [
+    {
+      "text": "Choose a compact neighborhood $K$ of the identity containing the supports of all entries, by finite union. Convolution multiplies supports by inclusion, so the nonconstant terms\n$$\n (zI+h)^k=z^k I+h_k,\\qquad k\\ge1,\n$$\nare supported in $K^k$. Cover $K^2$ by $b\\ge1$ left translates of the interior of $K$ using compactness. From $K^2\\subseteq\\bigcup_i g_i K$ it follows inductively that $K^k$ is covered by $b^{k-1}$ left translates of $K$. Thus $|K^k|\\le b^{k-1}|K|$.",
+      "uses": [
+        "UnitaryConvolutionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "View each column $h_{\\bullet j}$ itself as a vector in the direct sum of the regular spaces. Subtraction of successive powers or telescoping gives the exact test-column identity\n$$\n (h_k)_{\\bullet j}=\n \\sum_{l=0}^{k-1} z^{k-1-l}(zI+\\lambda(h))^l h_{\\bullet j}.\n$$\nHere a left factor $h$ acts by convolution, and the last factor is a column of functions. Hence the norm of this column is at most $kM^{k-1}\\|h_{\\bullet j}\\|_2$. Square and sum over the columns. This never requires the scalar convolution unit to be a function or a vector of $L^2$.",
+      "uses": [
+        "UnitaryConvolutionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "SchwartzMap.*fourier|analytic.*exp.*matrix|analytic.*matrix.*exp|schwartzmap.*integral|norm_of_strong.*integral|differentiable.*vector.*representation|convolution.*integrable|integral.*convolution|weakly.*contained|weak.containment|translate.*L[pP]|casimir.*central",
+        "result": "74 hits in the measure and analysis libraries. We give the group comparison explicitly."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

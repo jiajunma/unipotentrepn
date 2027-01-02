@@ -7,17 +7,20 @@
     "PositiveMatrixPair"
   ],
   "proof_deps": [
-    "PositiveCompactCompletion",
-    "PositiveLocalProduct",
-    "PositiveWordRadius",
-    "ACV1"
+    "UnitaryPolarOrbits",
+    "UnitaryClosedPairs",
+    "UnitaryIsotypeSmoothing",
+    "ACFA1"
   ],
   "bmsz": {
     "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
     "issue": 808,
     "mode": "split",
     "sources": [
-      "lean/blueprint/src/chapters/written_hilbert.tex"
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -25,55 +28,29 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_hilbert.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "UH4 in written_hilbert, obtained by the finite polar argument without a period or path theorem.",
   "proof": [
     {
-      "text": "For a path from one in $G^0$, subdivide and multiply\nthe operators (UH3) for the successive increments\n$g_i^{-1}g_{i+1}$ in a small identity chart. Use\nsubintervals on which \\emph{all} relative increments\nare sufficiently small, possible by uniform continuity\non the parameter interval. Further subdivisions do\nnot change the product by (UH3) and a common refinement\ngives independence. A homotopy fixing endpoints does\nnot change it either. Subdivide the parameter square\nfinely enough that all pairwise relative increments\ninside each little square lie in the chart of (UH3).\nThe two products from one corner to its opposite\nequal the diagonal operator. Multiply along rows\nand cancel neighbouring vertical edges. This gives\nequality on the two paths.\n\nThe polar deformation $k\\exp X\\mapsto k\\exp(tX)$,\n$1\\ge t\\ge0$, fixes $K$ pointwise. It pushes every\nloop based at one to a loop in $K^0$. That loop\nhas operator one since the small increments there\nalready act by the given representation. Thus paths\nwith the same endpoint have equal products, by\nconcatenating with a reversed path. Left translation\npreserves increments, so concatenating with a left\ntranslated path proves multiplication on $G^0$.\nThis gives a strongly continuous unitary action\n$\\pi_0$, agreeing with the given compact action on\n$K\\cap G^0=K^0$ by the same deformation. Conjugate\nthe increments to see that every $k\\in K$ satisfies\n$k\\pi_0(g)k^{-1}=\\pi_0(kgk^{-1})$.",
+      "text": "Take the unique action of UnitaryPolarOrbits. Equivalently, if $g=kh$ with $k$ compact and $h\\in G^\\circ$, the group law gives $\\Pi(g)=P(k)\\Pi(h)$ for every such factorization, as in UH4. The action keeps every compact matrix and covering kernel. UnitaryClosedPairs gives simplicity exactly for irreducibility, with both requiring a nonzero space. In the reverse direction for a given admissible unitary action use UnitaryIsotypeSmoothing first. In particular in the irreducible case any nonzero compact span generates the pair.",
       "uses": [
-        "PositiveCompactCompletion",
-        "PositiveLocalProduct",
-        "PositiveWordRadius",
-        "ACV1"
+        "UnitaryPolarOrbits",
+        "UnitaryClosedPairs",
+        "UnitaryIsotypeSmoothing"
       ],
       "elementary": false
     },
     {
-      "text": "Every $g\\in G$ can be written $k h$ with $k\\in K$\nand $h\\in G^0$. Define\n$$\n                          \\pi(kh)=k\\pi_0(h).                  \\tag{UH4}\n$$\nChanging the factorization uses only $K\\cap G^0$,\nso is harmless. The conjugation rule gives the group\nlaw, and continuity follows on each open component.\nThis keeps \\emph{every} compact element and in particular\neach deck operator or component character. The derivative\nis the given Lie action on $M$ by the series. Thus\nthe representation is of the specified group itself.\nA common central subgroup acting trivially in a\nconstruction with products also acts trivially on\nthe completion by density, giving descent to the\nspecified quotient.\n\nUniqueness on this Hilbert space needs no uniqueness\ntheorem for unbounded differential operators. If an\naction has the stated differential on $M$ then along\na real one-parameter group the successive derivatives\non $v$ are its translates of $X^j v$. By unitarity\nand the integral remainder the error after order $r-1$\nat time one is at most $\\|X^r v\\|/r!$. It tends to\nzero on the common ball. Thus (UH3) and (UH4) are\nforced.",
+      "text": "For two invariant positive forms on a simple pair define their ratio operator separately on each finite full compact isotype by finite-dimensional duality. Distinct isotypes are orthogonal for both forms. The direct sum $T$ therefore satisfies $(Tv,w)_1=(v,w)_2$ for all vectors and commutes with all compact elements. Moving each real letter across either form gives $TXv=XTv$ by nondegeneracy. An eigenvalue on any nonzero isotype exists by FA1 and is positive by evaluating on an eigenvector. Its eigenspace is a nonzero subpair and hence the entire pair. Thus an isomorphism rescales to a unitary pair map and extends by UnitaryClosedPairs.",
       "uses": [
-        "PositiveCompactCompletion",
-        "PositiveLocalProduct",
-        "PositiveWordRadius",
-        "ACV1"
+        "UnitaryClosedPairs",
+        "ACFA1"
       ],
       "elementary": false
     },
     {
-      "text": "A pair submodule $M_1$ of a positive pair splits\northogonally. Split on each finite isotype. Distinct\nisotypes are orthogonal by compact averaging and\n(UH1) makes the algebraic perpendicular stable under\nthe real letters, hence under their complex span.\nThe series shows that $\\overline{M_1}$ is invariant\nunder small $U_X$ and therefore under the entire group,\nand the projections $e_E$ recover exactly $M_1$ from it.\nConversely a closed invariant subspace has dense\ncompact-finite vectors by the compact approximations\nabove. Its intersection with $M$ is stable\nunder the Lie letters by taking difference quotients\ninside a closed space. This proves simplicity on\nthe pair exactly when the Hilbert representation is\nirreducible.",
+      "text": "In a finite composition series use the algebraic perpendicular at each step. This splits the pair as a finite orthogonal sum of simple pairs. Any pair map between two such sums has components zero or isomorphisms by the kernel and image test on simples. Each is bounded by the preceding calculation, and there are finitely many, so the map extends to a bounded intertwiner. A common simple factor gives an isometry of the two selected copies after rescaling. Extend it by zero on the orthogonal complement for the required partial isometry.",
       "uses": [
-        "PositiveCompactCompletion",
-        "PositiveLocalProduct",
-        "PositiveWordRadius",
-        "ACV1"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "If one starts with an admissible unitary action having\nfinite-dimensional compact isotypes, these isotypes\nconsist of differentiable vectors to every order.\nIndeed averaging any vector against a smooth bump\non the group gives an orbit differentiable in Hilbert\nnorm by differentiating the translates of the compactly\nsupported bump in $L^1$. A shrinking mass-one bump\napproximates the vector by strong continuity. Apply\n$e_E$. The projection preserves such differentiability\nby differentiating under the compact integral, and\ndensity on a finite-dimensional range gives the assertion\nfor every projected vector. Lie letters preserve compact\nfiniteness by adjoint covariance. In an irreducible\nadmissible unitary representation a nonzero compact\nspan therefore generates the pair, by the preceding\nsubmodule argument. This proves precisely the converse\non the admissible unitary objects occurring here.",
-      "uses": [
-        "PositiveCompactCompletion",
-        "PositiveLocalProduct",
-        "PositiveWordRadius",
-        "ACV1"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "Two positive forms on the same simple pair are proportional\nby a positive scalar. On each isotype form the ratio\noperator using finite-dimensional duality. Their algebraic\nsum commutes with $K$ and with real Lie letters by\n(UH1) for both forms. An eigenvalue on any nonzero\nisotype gives an invariant nonzero kernel for the\ndifference with that scalar, hence the entire simple.\nSo an isomorphism of such pairs rescales to an isometry\nand extends to a unitary intertwiner by (UH3)--(UH4).\nBetween finite-length positive pairs each pair map\nis bounded. Split into finitely many orthogonal simples\nas above, and its component maps are either zero or\nscalar multiples of such isometries. In particular a\ncommon simple summand gives a partial isometry between\nthe completions, zero on the orthogonal complement\nof the chosen copy.",
-      "uses": [
-        "PositiveCompactCompletion",
-        "PositiveLocalProduct",
-        "PositiveWordRadius",
-        "ACV1"
+        "UnitaryClosedPairs"
       ],
       "elementary": false
     }

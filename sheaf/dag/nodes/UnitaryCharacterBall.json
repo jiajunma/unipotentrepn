@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryCharacterBall",
+  "kind": "statement",
+  "source": "A-2.1, quantitative compact character estimate for I135",
+  "statement": "For any real T ≥ 1 and compact dimension m the sum of (dim E)² for d_E ≤ T is finite and bounded by a fixed constant times T^(m/2), counting irreducibles of the full compact preimage.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "PositiveCompactCompletion",
+    "ACV1",
+    "ACFA1",
+    "ACFA4",
+    "UnitaryGroupHaar",
+    "UnitaryPolarChart"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The full compact matrix groups in Table 2.1 and their Levi factors, allowing their compact preimages, products, and specified central quotients. Use an invariant orthonormal frame and compact probability.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, quantitative compact character estimate for I135.",
+  "proof": [
+    {
+      "text": "Write $m=\\dim_{\\mathbf R} K$. For each compact simple $E$ the operator $D_K=1-\\sum X_i^2$ of an invariant orthonormal compact frame commutes with all components, hence is scalar $d_E$ by an eigenvalue. Unitarize on a finite span by averaging. The action is smooth there by V1. For a unit vector $v$ and any real compact letter $X$, skew symmetry gives\n$$\n \\sum_i\\|X_i v\\|^2=d_E-1,\\qquad\n \\|Xv\\|\\le |X|\\sqrt{d_E-1}.\n$$\nThus $d_E\\ge1$. By integrating the derivative of $E(\\exp(tX))v$ for $0\\le t\\le1$, unitarity gives $\\|E(\\exp X)-1\\|\\le |X|\\sqrt{d_E-1}$.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "ACV1",
+        "ACFA1",
+        "ACFA4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $T\\ge1$ take any finite set of inequivalent types with $d_E\\le T$. Put $D=\\sum(\\dim E)^2$ and $b(k)=\\sum\\dim E\\,\\chi_E(k)$. Compact character orthogonality for probability Haar gives $\\int |b|^2=D$. Choose a fixed $0<r\\le1/2$ with the closed compact Lie ball of radius $r$ in the identity chart. On $|X|\\le r/\\sqrt T$ the preceding estimate gives $\\operatorname{Re} b(\\exp X)\\ge D/2$ by taking the trace on orthonormal bases. In exponential coordinates compact Haar has a continuous positive density with positive lower bound on the fixed ball. The smaller ball therefore has mass at least $c T^{-m/2}$ with $c>0$ independent of the set and $T$. For $m=0$ use the mass of the identity in the finite compact group.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "UnitaryGroupHaar",
+        "UnitaryPolarChart"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Hence $D\\ge c T^{-m/2}D^2/4$. The bound $D\\le4c^{-1}T^{m/2}$ also holds if $D=0$. Since each summand is at least one and the set was arbitrary, there are only finitely many such types and the same estimate holds for their entire sum. For $T<1$ it is empty. This proof uses a ball only at the identity, and orthogonality over the **full** compact, including all sheet and component distinctions.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      }
+    ]
+  }
+}

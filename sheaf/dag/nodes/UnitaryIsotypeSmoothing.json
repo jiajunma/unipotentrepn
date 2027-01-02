@@ -1,0 +1,80 @@
+{
+  "id": "UnitaryIsotypeSmoothing",
+  "kind": "statement",
+  "source": "A-2.1, UH1–4 and I0–5 on the specified positive pair",
+  "statement": "For an already given strongly continuous unitary action on a Hilbert space with finite compact multiplicities, every compact-finite vector is smooth. The resulting positive pair recovers that action under integration.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryPolarChart",
+    "UnitaryGroupHaar",
+    "UnitaryVectorIntegrals",
+    "UnitaryDensityLp",
+    "ACV1",
+    "PositiveCompactCompletion",
+    "UnitaryPolarOrbits"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "Already given continuous unitary Hilbert actions on the specified matrix groups and covers, with finite compact multiplicities. No finite length or irreducibility hypothesis.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, UH1–4 and I0–5 on the specified positive pair.",
+  "proof": [
+    {
+      "text": "For a smooth compactly supported $f$ and a vector $v$ put $v_f=\\int f(x)U(x)v\\,dx$. Then\n$$\n U(g)v_f=\\int f(g^{-1}x)U(x)v\\,dx .\n$$\nOn a relatively compact coordinate neighborhood of $g$ the supports lie in a common compact set. Every derivative in the parameters of the scalar factor is continuous there, and difference quotients converge uniformly on smaller compact sets by the one-variable integral identity along coordinate segments. Multiplying by $\\|v\\|$ and the support mass bounds the integrated errors. This proves smoothness to every order. Use nonnegative chart bumps of mass one supported in shrinking identity balls. The error $\\|v_f-v\\|$ is bounded by the supremum of $\\|U(x)v-v\\|$ on the support, tending to zero. On a discrete group use the normalized point mass.",
+      "uses": [
+        "UnitaryPolarChart",
+        "UnitaryGroupHaar",
+        "UnitaryVectorIntegrals",
+        "UnitaryDensityLp"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any compact type the orbit of $e_E v_f$ is the compact integral of the orbits at $gk$ of $v_f$, with the fixed character weight. Differentiate as above, now using uniform convergence in $k$ on the compact group. Thus the smooth vectors in $e_E\\mathcal H$ are dense by continuity of the projection. They form a linear subspace and this range is finite dimensional by the hypothesis on multiplicity. Hence every vector in it is smooth. Every compact-finite vector lies in the sum of finitely many such ranges, and these vectors are dense by compact averaging.",
+      "uses": [
+        "ACV1",
+        "UnitaryVectorIntegrals",
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A real derivative on this space remains compact-finite, since translating $Xv$ by $k$ gives $(\\operatorname{Ad}(k)X)U(k)v$, in the span of the finitely many derivatives of a basis of the compact span. Differentiating the latter covariance at the identity of the full group gives the bracket law on smooth vectors. Indeed the derivative at zero of $U(\\exp(tY))XU(\\exp(-tY))v$ is $YXv-XYv$ by mixed smooth derivatives of the orbit, and the matrix derivative of the conjugate letter is $[Y,X]$. Unitarity gives the two identities UH1. The compact differential is the restriction of this derivative. The dense positive pair therefore returns the same Hilbert action by uniqueness in UnitaryPolarOrbits.",
+      "uses": [
+        "UnitaryPolarOrbits",
+        "UnitaryPolarChart"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

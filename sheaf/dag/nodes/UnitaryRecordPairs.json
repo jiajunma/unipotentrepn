@@ -10,18 +10,13 @@
     "UnitaryRecordData"
   ],
   "proof_deps": [
-    "UnitaryDoubleMargins",
-    "UnitaryTwoSymbolBounds",
-    "UnitaryFirstEquality",
+    "UnitaryRecordStart",
     "UnitaryRecordDescent",
-    "UnitaryRecordSurvival",
     "UnitaryStarredSurvival",
-    "GoodStablePBW",
-    "ACO6a",
-    "UnitaryOrbitTest",
-    "UnitaryRankLength",
-    "HoweSimpleHead",
-    "ACB6"
+    "UnitaryRecordMargins",
+    "UnitaryRecordClassStep",
+    "UnitaryPositiveIteration",
+    "UnitaryRecordProjection"
   ],
   "bmsz": {
     "issue": 368,
@@ -56,59 +51,32 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Use the signed comparison (DC1)–(DC5), the scalar lower bound on pairs and the polynomial Howe graph at the given quotient in lean/blueprint/papers/lifts/doubled-pairs.md §I87.",
+  "proof_origin": "Induction on the actual positive test spaces, separating existence, the two rank calculations and injectivity in (I87).",
   "proof": [
     {
-      "text": "Fix a record of I88 for a good list. Take the\nordinary signatures and bits, or the starred\nsigned diagram at the prescribed signature.\nInduct on the number of positive dual rows. At\neach prefix we obtain the prescribed simple pair,\na polynomial presentation of it, its positive\ntest space and pairing, and its predicted class.\nThe proof uses no count of competitors.\n\nStart with the scalar lines of the seed. Use the\ntrivial line at $(1,0)$ and the determinant at\n$(0,1)$ in $B$ before the final bit, the genuine\nline at the kernel in $M$, and the trivial line\nat the empty $D,D^*$ spaces. There is no extra lift\nat a formal empty successor. The Lie algebras\nthere vanish. A constant filtration gives precisely\nthat line at zero.\n\nUse the prescribed pre-twist on the previous\nspace. For two or more rows let $x,y$ be the first\ntwo, $R_0$ their sum with the remaining rows and\n$t_0$ the size after two deletions. Set $\\lambda_B=1$,\n$\\lambda_C=\\lambda_{C^*}=-1$ and zero otherwise.\nWith source type $s'$ the sizes are\n$$\n  N=R_0+\\lambda_s,\\quad n=R_0-x+\\lambda_{s'},\n  \\qquad t_0=R_0-x-y+\\lambda_s .\n$$\nWhen the preceding step is a lift it gives the\nincoming order $\\mu=t_0-\\nu'$. Thus\n$D=t_0+N-2\\nu'=x-y+\\delta\\ge\\delta$\nby (PI1), also at a tie. At a finite seed take\nan order with this inequality directly. In\nparticular (PI9) has nonnegative slack $x$ for\n$M$ and $x+1$ in the other rows. This verifies\nthe inputs to I84, so the prescribed integral\nquotient carries a positive form and the next\norder $n-\\nu$. Up to this point zero is allowed.",
+      "text": "Induct on the number of positive dual rows, simultaneously in the six types. At each record retain the following objects together. There is an actual smooth moderate Fréchet action with continuous invariant positive form and conjugate partner satisfying (PI3). Its compact-finite part is simple admissible, in the stated sector and killed by the prescribed stable ideal. It has the predicted signed class. At a lift the actual polynomial projection, with the given twists, is an isomorphism onto this pair and the order is the immediately preceding size minus the current $\\nu$. At an empty list use UnitaryRecordStart with every order. There is no lift at the empty seed. For a positive deletion the preceding record is allowed by the ordinary recursion or by shortening the starred diagram. This shortens the list even if the two group dimensions agree.",
       "uses": [
-        "UnitaryDoubleMargins",
-        "UnitaryTwoSymbolBounds",
-        "UnitaryFirstEquality",
+        "UnitaryRecordStart",
         "UnitaryRecordDescent",
-        "UnitaryRecordSurvival",
-        "UnitaryStarredSurvival",
-        "GoodStablePBW",
-        "ACO6a",
-        "UnitaryOrbitTest",
-        "UnitaryRankLength",
-        "HoweSimpleHead",
-        "ACB6"
+        "UnitaryStarredSurvival"
       ],
       "elementary": false
     },
     {
-      "text": "The preceding pair has the required ideal and\ntherefore the preceding annihilator bound by\nthe stable PBW calculation (SR). By I89 deleting\nthe first row gives the good descent,\nincluding a possible excess one. In the two\n$C,M$ tests also use the input determinant twist.\nThe sector and absolute estimates are unchanged.\nApply I85–86 and then restore the prescribed\noutput twist. The first class is the geometric\none for the record. At least one term survives\nat the prescribed signature by (PT3)–(PT4) in\nthe ordinary cases and I90 in the starred cases. This is where\nnonvanishing enters.\n\nThe source is simple. Apply HoweSimpleHead to the source after its pre-twist. The nonzero positive integral pair before the post-twist is the simple head. One can then apply the same prescribed post-twist to both sides of the polynomial projection. This changes neither submodules nor kernels, since the twist is invertible. Explicitly it is a quotient of the polynomial\nlift by I85. Split a composition series of the\npositive image by the orthogonal complements on\nits finite compact isotypes. The real Lie letters\npreserve these complements by skew invariance.\nTwo nonzero simple summands would give two\ndifferent maximal kernels of the polynomial lift,\ncontrary to the graph result. This invocation\nrequires the nonzero image just proved.",
+      "text": "Use the preceding action with its input twist. When there are at least two rows the preceding order is $t-\\nu'$ with $t$ the size after two deletions, by induction. Otherwise use a starting line. The first radical quotient has the asserted properties of a test space and order $n-\\nu$ by UnitaryRecordMargins. The shorter annihilation, sector and class are those established by induction, so UnitaryRecordClassStep gives equal nonzero predicted classes on the polynomial pair and its compact-finite image, with both symbol bounds. The two totals of top ranks are therefore equal and positive. Apply UnitaryRecordProjection to this very surjection with its positive image. It is an isomorphism, its image is simple and the larger stable ideal kills it. This also proves that the test space is nonzero. Keep the given radical quotient with its topology and conjugate partner as supplied by UnitaryPositiveIteration for the next deletion in reverse order.",
       "uses": [
-        "UnitaryDoubleMargins",
-        "UnitaryTwoSymbolBounds",
-        "UnitaryFirstEquality",
-        "UnitaryRecordDescent",
-        "UnitaryRecordSurvival",
-        "UnitaryStarredSurvival",
-        "GoodStablePBW",
-        "ACO6a",
-        "UnitaryOrbitTest",
-        "UnitaryRankLength",
-        "HoweSimpleHead",
-        "ACB6"
+        "UnitaryRecordMargins",
+        "UnitaryRecordClassStep",
+        "UnitaryPositiveIteration",
+        "UnitaryRecordProjection"
       ],
       "elementary": false
     },
     {
-      "text": "On the **entire** polynomial lift the invariant\ncentral scalar is the larger half-neutral one\nby O6a, since the preceding scalar is prescribed.\nIt is unchanged by the allowed determinant twists.\nThe polynomial symbol is bounded by I85. Apply\nI40–41 with the greatest\nstable ideal and its orbit of (SR). Every nonzero\nsubquotient meets the top. Use the actual surjection of I85. B6 computes its kernel class by subtracting the integral class from the polynomial class, on the same bound. This difference is zero by I86. A nonzero kernel would have a simple factor with positive rank on some top orbit by I40–41. Every other factor there has nonnegative rank, contradicting the zero difference. Therefore the surjection itself is an isomorphism. The simple\npair is killed by the prescribed ideal and its\nannihilator has the required bound. This proves\nthe polynomial presentation for the next step.\n\nKeep the actual radical quotient as the next\ntest space. Its form and estimates were proved\nthere in I84. No identification of topologies\nvia the polynomial presentation is used. All\nallowed post-twists, including a last determinant,\npreserve positivity and transport the class by\nthe indicated compact character. The result\nconstructs the positive pairs one by one. Which\npairs exhaust a fixed signature is a separate\nquestion.",
+      "text": "Every output twist multiplies the action on the quotient, with its inverse on the conjugate, and transports the whole filtered symbol by the compact character. The input twist at the next stage acts on that transported pair. These are the signs of the record, including the final determinant when allowed. This completes all inductive assertions without a count of competitors or an identification of arbitrary topological realizations.",
       "uses": [
-        "UnitaryDoubleMargins",
-        "UnitaryTwoSymbolBounds",
-        "UnitaryFirstEquality",
         "UnitaryRecordDescent",
-        "UnitaryRecordSurvival",
-        "UnitaryStarredSurvival",
-        "GoodStablePBW",
-        "ACO6a",
-        "UnitaryOrbitTest",
-        "UnitaryRankLength",
-        "HoweSimpleHead",
-        "ACB6"
+        "UnitaryRecordMargins"
       ],
       "elementary": false
     }

@@ -1,0 +1,70 @@
+{
+  "id": "UnitaryScalarMargin",
+  "kind": "statement",
+  "source": "A-2.1, (RI2)–(RI11) and (RB4)–(RB16), absolute scalar integral",
+  "statement": "For the position spaces of UnitaryScalarPosition, the double integral of $|\\phi(s^{-1}z)\\psi(z)|$ in (RI3) is bounded by a constant times two continuous Schwartz seminorms. The values of $2\\ell-2\\nu_s(d)$ are $2,2,6,2$ on the four upper rows and $6$ on the lower row.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "UnitaryScalarPosition",
+    "ClassicalRadialWords",
+    "UnitaryProductIntegral",
+    "ClassicalPolarIntegration"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The four rows of (RB3) with N≥2 on the prescribed split group. Include both covers, the determinant twist and all even lower signatures of size N−2 in C*, including zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFamily.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisStarCompact.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (RI2)–(RI11) and (RB4)–(RB16), absolute scalar integral.",
+  "proof": [
+    {
+      "text": "Set $d=\\dim_{\\mathbf C}V_S$. Fix a radial Schwartz seminorm $\\sup (1+\\|z\\|^2)^L|\\phi(z)|$ with $L\\ge\\dim_{\\mathbf R}Z$, and likewise for $\\psi$. After removing the compact factors by orthogonal change of coordinates, either radial majorant is bounded by the product of $(1+x^2)^{-1}$ over the real coordinates of its argument. In a direction where $s^{-1}$ has singular value $e^{t_i}\\ge1$, integrate just the first factor using $x\\mapsto e^{t_i}x$. In all other directions integrate the second. The omitted factors are bounded by one. For each expanding $\\mathbf F$-row there are $c^2\\ell/c=c\\ell$ real entries. This gives $C e^{-c\\ell T}$, $T=\\sum_i t_i$, also on the walls.",
+      "uses": [
+        "UnitaryScalarPosition",
+        "ClassicalRadialWords",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The Haar bound gives at most $C'\\exp(c\\nu_s(d)T-2c^2\\sum_{i\\ge0}i t_i)$. In order $(B,D),(C,M),D^*,C^*$ the pairs $(\\ell,\\nu_s(d))$ are $(N-1,N-2),(N+1,N),(N,N-3),(N,N-1)$. At $d=N-2$ the last pair becomes $(N,N-3)$ because the ambient plane stays fixed. Thus the row margins are as asserted. Integration of the remaining product of decaying exponentials over the nonnegative orthant is finite. With empty chamber coordinates use finite compact mass, including the trivial group and a zero position space.",
+      "uses": [
+        "ClassicalRadialWords",
+        "ClassicalPolarIntegration",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "SchwartzMap.*fourier|analytic.*exp.*matrix|analytic.*matrix.*exp|schwartzmap.*integral|norm_of_strong.*integral|differentiable.*vector.*representation|convolution.*integrable|integral.*convolution|weakly.*contained|weak.containment|translate.*L[pP]|casimir.*central",
+        "result": "74 hits in the measure and analysis libraries. We give the group comparison explicitly."
+      }
+    ]
+  }
+}

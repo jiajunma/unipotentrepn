@@ -7,14 +7,18 @@
     "PositiveCompactHeight"
   ],
   "proof_deps": [
-    "PositiveCompactCompletion"
+    "UnitaryCharacterBall"
   ],
   "bmsz": {
     "scope": "JAMS §2.1. The ten Table 2.1 groups on the stated real or quaternionic defining spaces, full compact groups, covering preimages and kernels. Also allow determinant-one subgroups with the stated matrix form. No central character is needed for integration.",
     "issue": 809,
     "mode": "split",
     "sources": [
-      "lean/blueprint/src/chapters/written_givenform.tex"
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -22,12 +26,12 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_givenform.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Direct replacement for the compact grid argument in written_givenform. Use the full compact character sum on one small identity ball.",
   "proof": [
     {
-      "text": "For clarity the sum of $(\\dim E)^2$ over $d_E\\le T$\nis at most polynomial in $1+T$. On the compact group\nuse the span of all matrix coefficients of an arbitrary\nfinite selection of these types, orthogonal across\ntypes by compact averaging. In the regular $L^2$ norm\neach compact derivative has norm at most $\\sqrt T$\nby $D_K$. In finitely many compact charts the\nmixed-derivative bound therefore bounds the\nfirst derivatives of any unit vector uniformly by a\nfixed polynomial in $1+T$. Values on grids of reciprocal\npolynomial mesh determine each such function. Otherwise\na unit vector vanishing there would have supremum\nstrictly below one by the first derivative bound, in\ncontradiction to normalized compact measure. Hence\nthe number of grid points bounds the dimension,\nwhich is the indicated sum by matrix orthogonality.\nUse every point for a finite compact group.\n\nIndeed on a box multiply by a cutoff equal to one on a smaller box and integrate from outside the support once per coordinate, taking the mixed derivative on the integrand. Apply Cauchy–Schwarz on the box, where the volume density has bounded inverse. Coordinate derivatives of a fixed finite order on it are combinations with bounded smooth coefficients of words in the compact frame. Apply this also to first derivatives and cover by finitely many smaller boxes.",
+      "text": "Use UnitaryCharacterBall for the same compact and invariant orthonormal frame. For $T\\ge1$ its bound $C T^{m/2}$ is at most $C(1+T)^m$ with $m=\\dim_{\\mathbf R}K$. The sum is empty below one. This yields the required polynomial estimate on all nonnegative cutoffs.",
       "uses": [
-        "PositiveCompactCompletion"
+        "UnitaryCharacterBall"
       ],
       "elementary": false
     }

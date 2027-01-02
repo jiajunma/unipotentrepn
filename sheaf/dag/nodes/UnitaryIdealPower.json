@@ -7,13 +7,11 @@
     "ClassicalCentralData"
   ],
   "proof_deps": [
+    "UnitaryGrowthConvention",
+    "UnitaryCoreBound",
     "StableCentralCore",
-    "ACZ1",
-    "ACN3",
-    "JosephDimension",
-    "ACFA2",
-    "PBWFilteredBasis",
-    "ClassicalIdentityGroup"
+    "UnitaryPrimeIncrement",
+    "UnitaryProductPower"
   ],
   "bmsz": {
     "issue": 386,
@@ -42,44 +40,30 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "The ordered basis and direct growth argument of chapter 41, adapted to both central kernels in lean/blueprint/papers/lifts/packet-growth.md §I39.",
+  "proof_origin": "Direct proof of (I39) using the finite-word Growth convention, the right multiplier in the prime quotient and ordered products.",
   "proof": [
     {
-      "text": "Let $U$ be the enveloping algebra of the complex matrix\nLie algebra or product. Write $B=\\mathbf C1+\\mathfrak g$,\n$B^0=\\mathbf C1$ and $H_A(j)=\\dim (B^j+A)/A$.\nUse either the connected complex inner action with the\nexact central kernel, or the full matrix action with the\nkernel on the invariant center. Call the chosen group $D$\nand write $C$ for the kernel. Let $I$ be the greatest\nproper $D$-stable ideal over $C$. Its existence follows from\nZ1 and E1.\nFix an integer $b\\ge0$ with $\\dim V(\\operatorname{gr}I)\\ge b$.\nFor **any** proper two-sided $J\\supseteq C$ we claim\n$$\n H_J(j)=O((j+1)^b)\\quad\\Longrightarrow\\quad\n              I^m\\subseteq J\\quad\\text{for some }m\\ge1.\n$$\n\nFirst take any proper two-sided $A\\supseteq C$.\nIts connected translates equal $A$ since on each word\nspace the intersection is invariant under all adjoint\nletters and therefore under their exponentials.\nThere are $t<\\infty$ distinct translates $A_i$ by $D$.\nTheir intersection is stable, proper and over $C$.\nIt lies in $I$. Its quotient embeds by the diagonal map\nin the sum of the $U/A_i$, and conjugation preserves $B$.\nConsequently\n$$\n \\binom{j+b}{b}\\le H_I(j)\\le H_{\\cap A_i}(j)\\le t H_A(j).\n$$\nFor the first inequality choose $b$ algebraically independent\ncoordinates on a component of dimension at least $b$, by a\nmaximal independent sublist of the coordinate generators.\nTheir monomials through degree $j$ remain independent on\nlifting to $U/I$, by taking the highest degree in any\nrelation. For $b=0$ use the unit. This argument also handles\nproducts with several independent component groups.",
+      "text": "Write $U$ for the enveloping algebra, $B=\\mathbf C1+\\mathfrak g$, $C$ for the exact or invariant central kernel, and $I$ for the greatest proper stable ideal over $C$ in that convention. Fix $b\\ge0$ with $\\dim V(\\operatorname{gr}I)\\ge b$. For any proper $A\\supseteq C$, the diagonal bound of UnitaryCoreBound implies\n$$\n \\dim V(\\operatorname{gr}A)\\ge \\dim V(\\operatorname{gr}I)\\ge b.\n$$\nIndeed the finite constant on word dimensions does not change the growth exponent. This uses the actual filtration on the quotient, with no radicality assumption on the graded ideal.",
       "uses": [
-        "StableCentralCore",
-        "ACZ1",
-        "ACN3",
-        "JosephDimension",
-        "ACFA2",
-        "PBWFilteredBasis",
-        "ClassicalIdentityGroup"
+        "UnitaryGrowthConvention",
+        "UnitaryCoreBound",
+        "StableCentralCore"
       ],
       "elementary": false
     },
     {
-      "text": "Now let $P\\supseteq J$ be an ordinary prime two-sided ideal.\nThe sum $P+I$ is proper. Otherwise each translate $P_i$\ncontains a $p_i$ congruent to one modulo $I$. Their ordered\nproduct is congruent to one and belongs to $\\bigcap P_i$\nby two-sidedness, contradicting $\\bigcap P_i\\subseteq I$.\nIf $P+I$ strictly contains $P$, the growth degree drops.\nHere is the proof in the required ring. PBW and polynomial\nNoetherianity give both ascending chain conditions on $U$\nby taking leading ideals and reducing the order of each\nelement. In the prime ring $U/P$, N3\nwith the trivial group gives an element of $(P+I)/P$ with\ninjective left multiplication. Choose $s\\ge1$ bounding its\nword order. Multiplication embeds the order-$j$ space for\n$P$ in the kernel of the projection in order $j+s$, so\n$$\n H_{P+I}(j+s)\\le H_P(j+s)-H_P(j).\n$$\nApply this at $j,j+s,\\ldots,j+js$. By monotonicity and\ntelescoping,\n$$\n (j+1)H_{P+I}(j)\\le H_P(j+(j+1)s)\n                  \\le H_J(j+(j+1)s)=O((j+1)^b).\n$$\nThis contradicts the lower bound at $A=P+I$, also when\n$b=0$. Thus $I\\subseteq P$ for every such prime.\n\nIf some ideal above $J$ contains no power of $I$, take\na maximal such ideal. It is proper and cannot be prime,\nso there are two strictly larger ideals whose product\nit contains. Each contains a power and their product\ncontains the power with the sum of the exponents. This\ncontradiction proves the claim.",
+      "text": "Let $J$ be proper over $C$ with $h_J(B,n)=O((n+1)^b)$. For every ordinary two-sided prime $P\\supseteq J$ the bound of degree $b$ passes to $P$. Put $A=P+I$. It is proper by UnitaryCoreBound and is over the same central kernel. If $P\\subsetneq A$, UnitaryPrimeIncrement gives impossibility for $b=0$ and a Growth bound of degree $b-1$ otherwise. This contradicts the displayed dimension bound for $A$. Hence $I\\subseteq P$. The argument permits a disconnected matrix group moving both $P$ and $J$.",
       "uses": [
-        "StableCentralCore",
-        "ACZ1",
-        "ACN3",
-        "JosephDimension",
-        "ACFA2",
-        "PBWFilteredBasis",
-        "ClassicalIdentityGroup"
+        "UnitaryGrowthConvention",
+        "UnitaryCoreBound",
+        "UnitaryPrimeIncrement"
       ],
       "elementary": false
     },
     {
-      "text": "In drop\nthe growth condition quantifies over every finite-dimensional\ntest space containing one. Any such space lies in $B^k$ for\na fixed $k$ by choosing a basis. Replace $j$ by $kj$ and\nincrease the constant to a natural number. The prime\ncondition above is exactly the product test in\npower_of_primes.\nIts conclusion on ordered lists extends by linearity\nto the entire ideal power. This is the argument of\nchapter 41, (NR8a)\nfor both center conventions.",
+      "text": "The ordered product criterion now gives $I^m\\subseteq J$ for some $m\\ge1$. In particular the ordinary-prime test works with the full stable ideal throughout, without selecting an extension under a disconnected component.",
       "uses": [
-        "StableCentralCore",
-        "ACZ1",
-        "ACN3",
-        "JosephDimension",
-        "ACFA2",
-        "PBWFilteredBasis",
-        "ClassicalIdentityGroup"
+        "UnitaryProductPower"
       ],
       "elementary": false
     }

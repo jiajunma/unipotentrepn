@@ -8,7 +8,7 @@
 
 [Start the Lean comparison](THEOREM21_LEAN.md) with the residual quantifiers of the existing reductions. The [declaration table](jams21-calls.tsv) selects the particular names used at each direct local reference. The comparison records which neighboring proofs still depend on additional assumptions.
 
-**SHEAF proof.** [U3–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [pair positivity](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). Use [the four type A rows](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json) and [the six full isometry rows](../../../sheaf/dag/nodes/UnitaryFullIsometry.json). The latter combine a finite-list bound with [real](../../../sheaf/dag/nodes/UnitaryRealAxes.json) and [quaternionic](../../../sheaf/dag/nodes/UnitaryQuaternionAxes.json) tests on the positive columns. These tests need traces only for constructed unitary actions.
+**SHEAF proof.** [All ten groups and duals](../../../sheaf/dag/nodes/UnitaryTableRows.json), [the original action tests](../../../sheaf/dag/nodes/UnitaryOriginalTests.json) and [the comparison with Special](../../../sheaf/dag/nodes/UnitaryTableRange.json) fix the input before passing to pairs. [U3–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [pair positivity](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). Use [the four type A rows](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json) and [the six full isometry rows](../../../sheaf/dag/nodes/UnitaryFullIsometry.json). The latter combine a finite-list bound with [real](../../../sheaf/dag/nodes/UnitaryRealAxes.json) and [quaternionic](../../../sheaf/dag/nodes/UnitaryQuaternionAxes.json) tests on the positive columns. These tests need traces only for constructed unitary actions.
 
 The [two-coset argument](lifts/full.md#u5-a-nonzero-orthogonal-remainder) is also available for [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json), using [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) treats the action before completion. Neither stronger conclusion is required for A-2.1. The formal target remains conditional.
 
@@ -35,7 +35,7 @@ the precise objects shared between the three family arguments.
    [I191–194](lifts/rank-euler.md) at maximum bracket rank. The direct proof
    needs no regular conjugation chart.
    Use the finite projection of [I178–179](lifts/finite-projection.md)
-   on the symbol itself. Apply I39–41 to pass from the ideal
+   on the symbol itself. Match [the growth convention](../../../sheaf/dag/nodes/UnitaryGrowthConvention.json) and [the finite core bound](../../../sheaf/dag/nodes/UnitaryCoreBound.json). For ordinary primes use [right multiplication](../../../sheaf/dag/nodes/UnitaryPrimeIncrement.json) and [ordered products](../../../sheaf/dag/nodes/UnitaryProductPower.json). For pairs use [detection on a single layer](../../../sheaf/dag/nodes/UnitaryWordDetection.json) and [the maximal orbit dimension](../../../sheaf/dag/nodes/UnitaryPairUpper.json). Apply I39–41 to pass from the ideal
    to the symbol bound for competitors and back to annihilation
    for constructed simple pairs. In I35–36 apply these steps directly
    with [the transpose identity](../../../sheaf/dag/nodes/ACPB3.json).
@@ -54,6 +54,8 @@ the precise objects shared between the three family arguments.
    In $C^*,D^*$ separate whole quaternionic lines. Apply I133
    to get every simple from at least one column.
 3. Integrate the positive pair by [I0–5](lifts/polar.md).
+   [Finite polar products](../../../sheaf/dag/nodes/UnitaryPolarOrbits.json) work for each admissible positive pair.
+   [Closure and intersection](../../../sheaf/dag/nodes/UnitaryClosedPairs.json) identify its subpairs with closed invariant subspaces.
    Fix **one** unit vector of one compact isotype. Use
    [L1–5](lifts/local-casimir.md) to compare its coefficient and
    [I146–148](lifts/one-coordinate.md) for the polynomial estimate.
@@ -252,8 +254,9 @@ induction. The [pair argument I83–87](lifts/doubled-pairs.md)
 uses this equality as follows.
 
 1. Pair each preceding space with its conjugate as in
-   [I154–159](lifts/same-integral.md). Use (PI7)–(PI9) to prove
-   positivity for the first pairing. Its [radical quotient](../../../sheaf/dag/nodes/UnitaryPositiveIteration.json)
+   [I154–159](lifts/same-integral.md). [Regular columns](../../../sheaf/dag/nodes/UnitaryRegularColumns.json) give [PI7](../../../sheaf/dag/nodes/WeakRegularPower.json) at the endpoint.
+   [PI8](../../../sheaf/dag/nodes/UnitaryCutIntegral.json) bounds the error for each finite cutoff.
+   Use the splittings of (PI9) for positivity of the first pairing. Its [radical quotient](../../../sheaf/dag/nodes/UnitaryPositiveIteration.json)
    may still be zero. Use this very pairing at order $n-\nu$
    for the [second integral](../../../sheaf/dag/nodes/UnitaryAuxiliaryPairing.json).
    Its ordinary convergence and the absolute double integral
@@ -275,7 +278,7 @@ uses this equality as follows.
    Retain the positive radical quotient for the next step.
 
 Use [the records](lifts/good-records.md) to separate construction
-and exhaustion. For the [single-line test](lifts/record-lines.md)
+and exhaustion. Start with [the seed lines](../../../sheaf/dag/nodes/UnitaryRecordStart.json) and [the orders at each deletion](../../../sheaf/dag/nodes/UnitaryRecordMargins.json). Use [survival and class equality](../../../sheaf/dag/nodes/UnitaryRecordClassStep.json) before [the polynomial kernel test](../../../sheaf/dag/nodes/UnitaryRecordProjection.json). For the [single-line test](lifts/record-lines.md)
 read the stabilizer action on each occurring term by trace.
 At excess zero the [length-two reflection](../../../sheaf/dag/nodes/UnitaryRecordReflections.json)
 gives the shorter length-one reflection including the input twist.
@@ -283,7 +286,7 @@ For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
 the positive first cut at a tie recovers the two ordered
 signature coordinates in (PT5). The two positive tests
 need not hold on a common term. Cancel the twists before
-applying the reverse polynomial correspondence.
+[recovering the preceding pair](../../../sheaf/dag/nodes/UnitaryRecordPrevious.json) by the reverse polynomial correspondence.
 
 For the reverse inequality use the
 [coupled simple](../../../sheaf/dag/nodes/OrdinaryCoupledSimple.json)
@@ -377,7 +380,7 @@ simple which it contains. It needs linear independence
 of the multiplicity columns, automatic for $bh\le1$.
 
 [The full trace argument](lifts/full-axes.md) supplies
-this independence. At I135 the trace is the actual trace
+this independence. [Uniform multiplicity](../../../sheaf/dag/nodes/UnitaryOrbitMultiplicity.json) and the [compact character sum](../../../sheaf/dag/nodes/PositiveCompactGrid.json) give [trace norm convergence](../../../sheaf/dag/nodes/UnitaryTraceBands.json) with $j>\dim K/2$ powers of $D_K$. At I135 the trace is the actual trace
 on a positive column, so a relation among multiplicities
 would give a relation of distributions. Use normalized
 restriction to bands and partition the fixed flags by
@@ -390,8 +393,7 @@ integral root, whereas every leading entry on the linear
 side is even. Its coefficient survives averaging even
 at zero and at repeated levels. These two tests recover
 a relation on the residual traces for each block label.
-I144 compresses to one finite sum of compact isotypes
-and separates the classes by the actual pair algebra.
+I144 uses [finite isolation](../../../sheaf/dag/nodes/UnitaryWindowIsolation.json), [the joint image of compactly supported tests](../../../sheaf/dag/nodes/UnitaryWindowSpan.json) and [one smooth test per residual class](../../../sheaf/dag/nodes/UnitaryWindowTest.json). [The support argument](../../../sheaf/dag/nodes/UnitaryResidualSupports.json) places all these tests in a common choice of intervals with both residual sheets retained.
 
 ## The given representation and the pair
 
@@ -411,12 +413,12 @@ As an alternative to [I146–152](lifts/one-coordinate.md), [chapter 30](../src/
 |---|---|
 | Definition 3.14 and §§11.2–11.5 | Use the whole segment of the first left column in type D. At repeated ties use the two separate survival tests and the minimum of the first signed coordinate, followed by reverse polynomial recovery. No unrestricted version of Lemma 11.10 is used. |
 | §§4, 6, 8 and 9 | Retain the vacuum character in the symbol calculation. [M1–M5](ac/marks.md) transport the two determinant tests. [Y1–Y7](ac/minors.md) compute the weak induction lengths including the exceptional primitive plane. The projection to a position space in [SC1](ac/symplectic-source.md) uses [DL5](ac/differential.md) with coefficients. |
-| Lemmas 6.3, 6.4 and 6.16 | [Chapter 44](../src/chapters/written_spherical.tex) computes the real root multiplicities, compares both triangular conventions and proves the spherical estimate up to the chamber walls. Apply (XI4) to the middle compact average in (PI8) and (RB12). For (RI3) only the density bound (XI3) is needed. In Lean use [the matrix model](../../CombUnipotent/Analysis/SphericalRootsNative.lean) with the matched signature, [the actual extension](../../CombUnipotent/Analysis/SphericalRootsExtension.lean) and [the radial lemmas](../../CombUnipotent/Analysis/NativeRadial.lean). |
+| Lemmas 6.3, 6.4 and 6.16 | [Chapter 44](../src/chapters/written_spherical.tex) computes the real root multiplicities, compares both triangular conventions and proves the spherical estimate up to the chamber walls. The DAG gives [the triangular coordinates](../../../sheaf/dag/nodes/UnitaryWittFlags.json), [the conull cell on the identity orbit](../../../sheaf/dag/nodes/UnitaryFlagPivots.json) and [the flag density](../../../sheaf/dag/nodes/UnitaryOppositeDensity.json). Apply (XI4) to the middle compact average in (PI8) and (RB12). For (RI3) only the density bound (XI3) is needed. In Lean use [the matrix model](../../CombUnipotent/Analysis/SphericalRootsNative.lean) with the matched signature, [the actual extension](../../CombUnipotent/Analysis/SphericalRootsExtension.lean) and [the radial lemmas](../../CombUnipotent/Analysis/NativeRadial.lean). |
 | Lemma 7.11 and Theorems 7.12, 10.2 and 10.9 | Use the corrected loss in (PI10). For two or more rows the first margin is $R_1-R_2+2c$ with $2c=2$ or $4$. Thus the first loss vanishes even at equality. One row starts from a compact source. The smaller starred term uses the strict inequality $D-2>0$. |
 | Lemma 10.6 | [Chapter 42](../src/chapters/written_scalarimage.tex) gives the required part of 7.9 and 7.10 on the original ambient cover. The maps are evaluation at zero after translation, with the prescribed twists. The proof uses the Haar radical and compact images. No strict sequence of smooth spaces is required. [RP1–RP5](ac/rallis-pairs.md) explain (RB1)–(RB16). On the actual compact types the second integral sum accounts for every top rank. The smaller polynomial quotients contribute zero there, including size zero. |
 | Theorem 12.5 | Use $V\otimes\overline W=\operatorname{Hom}(W,V)$ and $F\mapsto gFh^{-1}$. The two bounds in [the unitary calculation](ac/unitary-pairs.md) force rank one at the specified signature. This supplies occurrence directly. |
 
-**Scalar comparison in the double lift.** [SQ1–SQ6](ac/scalar-image.md) start with the generic frames in the position space. Integrating compact cutoffs proves that the scalar Haar radical is killed by the section map. Compact elimination and the Gaussian creation identity then give the required spanning statement. For $C^*$, paired highest weights either cross the thresholds in (RI10) strictly or meet exactly one of them. Equality singles out an image at size $N-2$ in the reciprocal series. Transpose these maps using the Haar forms. The compact orthogonal projection in (RI11) produces the precise polynomial surjection used at (RB16).
+**Scalar comparison in the double lift.** The SHEAF route uses [the position calculation](../../../sheaf/dag/nodes/UnitaryScalarPosition.json), [absolute margins](../../../sheaf/dag/nodes/UnitaryScalarMargin.json), [the cutoffs](../../../sheaf/dag/nodes/UnitaryScalarCutoff.json) and [the compact tests](../../../sheaf/dag/nodes/UnitaryScalarCompactTests.json). The [reciprocal pairing](../../../sheaf/dag/nodes/UnitaryScalarReciprocal.json) gives the [lower polynomial arrow](../../../sheaf/dag/nodes/UnitaryScalarLowerArrow.json) and the [minor calculation](../../../sheaf/dag/nodes/UnitarySmallerMinors.json) kills its contribution at every doubled top. [SQ1–SQ6](ac/scalar-image.md) start with the generic frames in the position space. Integrating compact cutoffs proves that the scalar Haar radical is killed by the section map. Compact elimination and the Gaussian creation identity then give the required spanning statement. For $C^*$, paired highest weights either cross the thresholds in (RI10) strictly or meet exactly one of them. Equality singles out an image at size $N-2$ in the reciprocal series. Transpose these maps using the Haar forms. The compact orthogonal projection in (RI11) produces the precise polynomial surjection used at (RB16).
 
 For Lean keep [the actual rows and block maps](../../CombUnipotent/Analysis/NativeRallisFamily.lean). Use [finite surjectivity](../../CombUnipotent/Theory/GoodIntegralOscillatorCWUpperDirect.lean) and injectivity to see that a preimage of a compact-finite vector is compact finite. In the remaining row use [compact exactness on these upper copies](../../CombUnipotent/Analysis/NativeRallisStarCompact.lean). This proves the cokernel assertion for (RB4). The pullback of a compact-finite test is represented by the actual Haar form. The last section of chapter 42 explains why these choices work through (RB16) without asserting that an arbitrary Frobenius map is literally evaluation at zero.
 

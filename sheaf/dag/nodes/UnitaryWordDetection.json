@@ -1,0 +1,84 @@
+{
+  "id": "UnitaryWordDetection",
+  "kind": "statement",
+  "source": "A-2.1, (I39)–(I41), the short letters and the action on one layer",
+  "statement": "For any finitely generated left $U$-module $M$ and any good finite filtration $F$ with $F_b$ generating, one can choose $r$ Lie letters spanning $\\mathfrak g$ such that\n$$\n B^j/(B^j\\cap\\operatorname{Ann}M)\n   \\hookrightarrow\\operatorname{Hom}(F_{b+4rj}M,F_{b+(4r+1)j}M)\n$$\nby the actual action. No compact action is needed. Here $B=\\mathbf C1+\\mathfrak g$.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 386,
+    "scope": "Complex matrix Lie algebras of Table 2.1 and their products, at one exact central character or the corresponding matrix-invariant restriction. Keep the full group when it acts on the central data and use the connected group at an exact extension.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/finite-projection.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/CombUnipotent/AC/LinearDetection.lean",
+      "lean/CombUnipotent/Theory/MixedBoundPower.lean",
+      "lean/CombUnipotent/Theory/MixedBoundRegular.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthSteps.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthRecursion.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthTelescope.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthDrop.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryRanks.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryEstimates.lean",
+      "lean/CombUnipotent/AC/ShortSkew.lean",
+      "lean/CombUnipotent/AC/ShortAction.lean",
+      "lean/CombUnipotent/AC/AllWords.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I39)–(I41), the short letters and the action on one layer.",
+  "proof": [
+    {
+      "text": "Choose a spanning list each of whose letters is central or has cube zero in the defining representation. For a nondegenerate form of symmetry $\\epsilon$ the skew matrices are spanned by\n$$\n T(v,w)z=B_0(w,z)v-\\epsilon B_0(v,z)w ,\n$$\nwhere $B_0$ denotes the form. Indeed rank-one operators span all matrices by nondegeneracy, and subtraction of the form adjoint gives twice the identity map on the skew subspace. In alternating type polarize $T(v,v)$, whose square is zero. In symmetric type choose a complex orthonormal basis by successively splitting off nonisotropic vectors and rescaling. A nonzero symmetric form has some nonzero diagonal value by polarization. For $i\\ne j$ and a third index $k$, average $T(e_i+\\mathrm i e_k,e_j)$ and $T(e_i-\\mathrm i e_k,e_j)$. Both have cube zero since the first argument is isotropic and orthogonal to the second, so they take values in the span of the two arguments, take that span into the first line, and kill that line. This gives every $T(e_i,e_j)$. In symmetric dimension at most two the algebra is abelian.",
+      "uses": [
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For general linear matrices take the off-diagonal matrix units and $(e_i+e_j)(e_i^\\vee-e_j^\\vee)$ for distinct indices. All have square zero and the latter, modulo the former, give the diagonal differences. Add the central scalar if needed. Use the union for a product, and take an empty list in dimension zero. Denote its length by $r$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For a listed letter $x$ let $D_x u=ux-xu$. On Lie letters its fifth power is zero, because either the commutator is zero or every term in its matrix expansion has at least three copies of $x$ on one side. Only this Lie-letter calculation uses the matrix cube. On $B^j$ the derivation rule gives $D_x^{4j+1}=0$ by distributing the applications among at most $j$ factors. The commutators of the $D_x$ are again linear combinations of listed derivations by Jacobi. Any product longer than $4rj$ therefore reduces on $B^j$ to a sum of shorter products. Some $x$ occurs more than $4j$ times. Move those factors to act first, at each interchange adding only a shorter commutator term. The sorted term vanishes and induction handles the others. For the empty list only the empty product occurs.",
+      "uses": [
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If $u\\in B^j$ kills $F_{b+4rj}M$, expansion of each short repeated commutator places at most $4rj$ letters on the right of $u$, hence it kills $F_bM$. This holds for every iterated commutator by the reduction. Move $u$ past any generator word using $ux=xu+D_xu$. All resulting terms vanish on $F_bM$, so $u$ annihilates $M$. Conversely the annihilator kills this test space. Compatibility gives the displayed target degree, proving injectivity.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      },
+      {
+        "query": "Gelfand.?Kirillov|Goldie.?rank|primitive.?ideal|orbit.?method|group.?character.*distribution|nilpotent.*orbit|Kirillov.*orbit|Springer.?correspondence|highest.?weight.?module|Verma.?module|universal.?enveloping.?algebra.*basis|Poincar[eé].?Birkhoff",
+        "result": "Three hits, two comments on PBW and one comment on the term primitive ideal. No orbit dimension theorem from this query."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "UnitaryOriginalTests",
+  "kind": "definition",
+  "source": "A-2.1, Table 2.1 and the original action of (2.2)",
+  "statement": "On a row of UnitaryTableRows, take a nonzero Hausdorff complex Fréchet space $F$ and a group homomorphism $\\pi$ to its continuous linear automorphisms. Assume continuous orbit maps, smooth scalar coefficients on each continuous real one-parameter subgroup for every vector and continuous linear functional, and no proper nonzero closed invariant linear subspace. For every continuous seminorm $p$ require a continuous seminorm $q$ and integer $b\\ge0$ such that\n$$\n p(\\pi(g)v)\\le w(g)^b q(v)\n$$\nfor all $g,v$. In the four linear and unitary models $w$ is one plus the sum of the absolute matrix entries of $g$ and its inverse. In the six isometry models take $w=\\exp\\sum_i|t_i|$ from the defining polar axes. Use the prescribed covering action. Let $K_0$ be the full compact preimage in the positive defining frame. On the subspace of vectors with finite-dimensional $K_0$ span use the two chain conditions on subspaces stable under $K_0$ and the Lie action. No closure is imposed on those subspaces.\n\nFor each dual row length $s$ form the string $s-1,s-3,\\ldots,1-s$. Use the list of all entries in type A. In the skew families use the positive entries and half the zeros rounded down. Divide by two to get $\\lambda$, with the full orthogonal sign convention. Let $U$ be the enveloping algebra of the complexified real Lie algebra and $Z_0$ its subalgebra fixed by the full complex matrix group on the representation side. Use the character on $Z_0$ of the highest line for $\\lambda-\\rho$, with upper triangular positives and $\\rho$ their half sum. The action differentiated on $F$ kills a maximal member among proper two-sided ideals stable under all these matrix conjugations and containing the kernel on $Z_0$. Test annihilation on every vector. The goal is a jointly continuous Hermitian form, linear first, strictly positive on nonzero vectors, invariant under all of $\\pi(G)$, with irreducible unitary completion.",
+  "stmt_deps": [
+    "UnitaryTableRows",
+    "UnitaryMatrixVerma",
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 707,
+    "scope": "All ten rows of the published JAMS statement, including empty dimensions, all allowed signatures and the specified preimages. Use the whole compact in the positive frame.",
+    "mode": "split",
+    "sources": [
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/IntegralGradedDifferential.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

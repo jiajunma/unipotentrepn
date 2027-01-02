@@ -1,0 +1,74 @@
+{
+  "id": "UnitaryGrowthOnAction",
+  "kind": "statement",
+  "source": "A-2.1, Table 2.1 and the original action of (2.2)",
+  "statement": "For every one of the ten actions in UnitaryOriginalTests the given growth bound is equivalent to the bound with H(g)=1+‖g‖²_HS+‖g⁻¹‖²_HS. Only the original defining frame or a fixed equivalent norm is used.",
+  "stmt_deps": [
+    "UnitaryOriginalTests"
+  ],
+  "proof_deps": [
+    "ClassicalPolarIntegration",
+    "ClassicalRadialWords"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "All ten rows of the published JAMS statement, including empty dimensions, all allowed signatures and the specified preimages. Use the whole compact in the positive frame.",
+    "mode": "split",
+    "sources": [
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/IntegralGradedDifferential.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, Table 2.1 and the original action of (2.2).",
+  "proof": [
+    {
+      "text": "Write $H$ in the stated positive defining frame. For the entrywise height on the first four groups,\n$$\n H\\le w^2,\\qquad w\\le 1+2d^2+\\|g\\|_{\\rm HS}^2+\\|g^{-1}\\|_{\\rm HS}^2\n$$\nby the finite expansion of the square and $x\\le1+x^2$ on nonnegative numbers.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "On the six remaining rows the defining singular values are $e^{t_i},e^{-t_i}$ with the stipulated copies and the remaining ones equal to one. Left and right compact factors preserve the positive metric. If there are $r$ axes, then $w=\\exp\\sum_i|t_i|\\le H^{r}$ since each expanding singular value is at most $\\sqrt H$. Conversely each singular value of either matrix is bounded by $w$, giving $H\\le(1+2d)w^2$. This also holds at rank zero or dimension zero and on all sheets.",
+      "uses": [
+        "ClassicalPolarIntegration",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Changing the defining frame by a fixed invertible matrix bounds each matrix norm by a fixed multiple of the old one in both directions, by applying the operator norms of the change and its inverse. Raise the comparison to the given exponent and absorb each constant in the continuous seminorm on the right. No exponent is required to work for all output seminorms at once.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

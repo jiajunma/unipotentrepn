@@ -4,7 +4,11 @@
   "source": "lean/blueprint/papers/lifts/projection.md §P4a",
   "statement": "On a real adjoint-stable faithful matrix Lie algebra the symmetrized real trace symbols, with complex coefficients allowed, are full-group invariant. Their scalar actions on a dense stable smooth pair extend to every smooth vector by adjoints.",
   "stmt_deps": [],
-  "proof_deps": [],
+  "proof_deps": [
+    "UnitaryCentralTraceWords",
+    "PBWFilteredBasis",
+    "ACFA1"
+  ],
   "bmsz": {
     "issue": 809,
     "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
@@ -25,14 +29,19 @@
   "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P4a.",
   "proof": [
     {
-      "text": "Take a supplied unitary action. Suppose its real\nLie algebra $\\mathfrak g_0$ is represented faithfully by matrices,\nis stable under Hermitian adjoint, and the group acts on it by\nconjugation through the matrix projection. The group projection\nmay have a kernel. Set\n$B(A,Y)=\\operatorname{Re}\\operatorname{tr}(AY)$ on this real algebra.\nIt is invariant and nondegenerate since $B(A,A^\\dagger)>0$ for\n$A\\ne0$. For a real covector $\\xi$ write $\\xi(Y)=B(A_\\xi,Y)$.\nFor $1\\le j\\le N$, the matrix size, form the homogeneous complex\npolynomial on the real dual\n$$\n               P_j(\\xi)=\\operatorname{tr}(A_\\xi^j).\n$$\nExtend the polynomial by complexifying its coefficients and\nvariables. Invariance on the real group follows by conjugation.\nIts symmetric tensor therefore gives, on averaging the orderings\nof its letters, a full-group-invariant word $z_j$ of degree at\nmost $j$ with degree-$j$ symbol $P_j$. Lie commutation follows\nby differentiating the invariance, as commutators are derivations.\nThis construction works with complex-valued traces even when\nthe matrix representation after complexification has a kernel.",
-      "uses": [],
-      "elementary": true
+      "text": "Take a supplied unitary action. For the adjoint-stable real defining Lie algebra use $B(A,Y)=\\operatorname{Re}\\operatorname{tr}(AY)$ and $A_\\xi$ defined by $\\xi=B(A_\\xi,-)$. UnitaryCentralTraceWords gives the invariant words $z_j$ from $P_j(\\xi)=\\operatorname{tr}(A_\\xi^j)$, including complex-valued traces. In the associated graded of the enveloping algebra these have the indicated degree-$j$ symbols by the ordered basis theorem. A kernel of the matrix projection on the group has no effect.",
+      "uses": [
+        "UnitaryCentralTraceWords",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
     },
     {
       "text": "Assume there is a dense subspace $S$ of smooth vectors stable\nunder the Lie algebra on which these words act by scalars $\\lambda_j$,\nas in the invariant character hypothesis of (UF7). This also follows\nfor a simple admissible pair of smooth vectors with its full compact\naction. Each invariant word preserves a nonzero finite compact\nisotype, has an eigenvalue there, and its eigenspace in $S$ is a\nnonzero subpair. For any smooth $v$ one has $z_jv=\\lambda_jv$.\nIndeed the formal adjoint word, reversing the real letters and\nnegating each with conjugated coefficients, acts on $S$ by\n$\\overline{\\lambda_j}$ by testing against $S$ and skew symmetry.\nTest the claimed equality for $v$ against $S$ once more. This\nuses no continuity of an unbounded word on the Hilbert completion.",
-      "uses": [],
-      "elementary": true
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
     }
   ],
   "mathlib_searches": {

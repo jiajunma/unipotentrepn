@@ -1,0 +1,82 @@
+{
+  "id": "UnitaryOppositeDensity",
+  "kind": "statement",
+  "source": "A-2.1, compact flags and integration in XI4–7",
+  "statement": "On the compact identity-component flag orbit the probability density in the opposite cell is C exp(−2ρ(H(y))) dy for left Haar dy on the lower unipotent. Here H is from y=kan, and C is a fixed positive constant.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "UnitaryWittFlags",
+    "ACC1",
+    "ACFA5",
+    "UnitaryDensityChange",
+    "UnitaryGroupHaar",
+    "UnitaryProductIntegral",
+    "UnitaryFlagPivots",
+    "ClassicalRadialWords"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "The six ordinary and starred isometry types in XI1, with the full matrix compact group and all prescribed preimages. Isotropic flags have every dimension through the Witt index over the indicated real division algebra.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaQuotient.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactCayleyBasic.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact flags and integration in XI4–7.",
+  "proof": [
+    {
+      "text": "Let $P=M_0AN$, write $\\mathfrak p_P$ for its Lie algebra and let $o=P$ be the standard flag. The tangent of $G/P$ there is $\\mathfrak g/\\mathfrak p_P$, identified with the negative weight spaces. Indeed multiplication of small negative coordinates by $P$-coordinates has bijective derivative at one, so gives the flag chart by FA5. The compact tangent surjects there by the direct sum in UnitaryWittFlags, and the stabilizer in $K^\\circ$ is $K^\\circ\\cap M_0$. Hence this compact orbit is open, with smooth local sections by applying FA5 to a complement of the stabilizer tangent.",
+      "uses": [
+        "UnitaryWittFlags",
+        "ACC1",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The positive metric on matrices gives a quotient metric at $o$ invariant by this compact stabilizer. Translate its density by $K^\\circ$ using the local sections and normalize by its finite positive mass. It equals pushforward of compact probability. Indeed for each nonnegative Borel test, first average over $K^\\circ$ at each flag. The average is constant by transitivity and right invariance, with value the pushforward integral at $o$. Integrating in the other order against the normalized invariant density gives its integral of the original test.",
+      "uses": [
+        "UnitaryDensityChange",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use $y\\in\\bar N$, $y=k a n$. Project the left translated negative basis, given by the curves $y\\exp(sZ)$, and move the flag back by $k^{-1}$. Modulo $\\mathfrak p_P$ its image is $\\operatorname{Ad}(a n)Z$ because $a n$ fixes $o$. The logarithm of $n$ is a sum of positive weights, so each nonconstant commutator in its adjoint exponential strictly raises the weight on a regular positive direction. The determinant on the quotient is one for this factor. The diagonal factor contributes the product of all negative weights with multiplicities, namely $e^{-2\\rho(H(y))}$. The left translated basis has constant volume for $dy$. The asserted positive constant thus depends only on the normalizations. By UnitaryFlagPivots the chart is injective and has full measure for this orbit. In dimension zero the density is a point mass.",
+      "uses": [
+        "UnitaryFlagPivots",
+        "UnitaryWittFlags",
+        "ClassicalRadialWords",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

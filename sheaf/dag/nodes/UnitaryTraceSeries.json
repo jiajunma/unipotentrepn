@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryTraceSeries",
+  "kind": "statement",
+  "source": "A-2.1, I135 and the compact test calculation in S2",
+  "statement": "If bounded finite-rank operators Tⱼ on a Hilbert space satisfy ∑ rank(Tⱼ) ‖Tⱼ‖ < ∞, their sum is trace class with trace norm at most this bound. The trace is the sum of the finite traces, independent of the expansion. Products with a bounded operator satisfy cyclicity.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryHilbertAdjoint",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 782,
+    "scope": "Hilbert operators arising from compact projections in I135, including zero rank and finite-dimensional spaces. The proof applies to any complex Hilbert space.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, I135 and the compact test calculation in S2.",
+  "proof": [
+    {
+      "text": "Use the trace norm given by the supremum of $\\sum_{i=1}^n |(Tu_i,v_i)|$ for two finite orthonormal lists of the same length. This dominates the operator norm by lists of length one. For a rank-one map $x\\mapsto(x,b)a$ it is at most $\\|a\\|\\|b\\|$, by Cauchy–Schwarz and the two finite projection inequalities. Equality follows using directions along $b,a$ when both are nonzero. For a finite-rank $T$ expand in an orthonormal basis $a_l$ of its image using $b_l=T^*a_l$. The sum of these rank-one bounds is at most $\\operatorname{rank}(T)\\|T\\|$. The norm agrees with the sum of singular values there, by using eigenvectors of $T^*T$ on the finite space $(\\ker T)^\\perp$ and their normalized images for the lower bound and the corresponding rank-one expansion for the upper bound.",
+      "uses": [
+        "UnitaryHilbertAdjoint",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The given series therefore has an expansion $\\sum_l(\\cdot,b_l)a_l$ with $\\sum_l\\|a_l\\|\\|b_l\\|$ bounded by the stated sum, converging in operator norm by completeness on vectors. Taking limits on each finite orthonormal test shows convergence in trace norm with the same tail estimate. Define its trace as $\\sum_l(a_l,b_l)$. To check independence, combine two expansions of the same operator with opposite signs. For a zero sum compress to the finite span of the first $n$ output vectors, with orthogonal projection $P_n$. The finite-dimensional trace gives $0=\\sum_l(P_n a_l,b_l)$ by norm convergence. Since $P_n a_l=a_l$ for $l\\le n$, the absolute error in the proposed trace is bounded by the tail of $\\sum_l\\|a_l\\|\\|b_l\\|$. This proves independence. The same compressions give $|\\operatorname{tr}T|\\le\\|T\\|_1$ by the defining supremum.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For any bounded $B$, multiplying on the left changes $a_l$ to $B a_l$ and on the right changes $b_l$ to $B^*b_l$. Both expansions still have a summable bound and the two trace sums coincide term by term. This proves cyclicity, and includes conjugation by a unitary. Orthogonal finite direct sums give sums of traces by concatenating the expansions.",
+      "uses": [
+        "UnitaryHilbertAdjoint"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

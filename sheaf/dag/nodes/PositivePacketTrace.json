@@ -8,11 +8,15 @@
   ],
   "proof_deps": [
     "NilpotentCompactMultiplicity",
+    "ACB2",
     "ACA2",
-    "PositiveCompactGrid",
     "ACV1",
-    "IntegratePositivePair",
-    "PositiveWordRadius"
+    "UnitaryOrbitMultiplicity",
+    "ACD1",
+    "UnitaryTraceBands",
+    "UnitaryCompactTests",
+    "UnitaryTraceSeries",
+    "IntegratePositivePair"
   ],
   "bmsz": {
     "scope": "On the six classical isometry groups of Counting and their linear and isometry Levi factors with full compact and kernel actions take unitary realizations of positive pairs of finite length. Use Haar densities with probability compact measure and smooth compactly supported scalar tests.",
@@ -21,7 +25,10 @@
     "sources": [
       "lean/blueprint/src/chapters/written_separation.tex",
       "papers/BMSZ_counting_reduction_v4.pdf#page=63",
-      "papers/BMSZ_JEMS_correction.tex"
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -30,29 +37,27 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "The trace in S2 and I135, using a uniform orbit evaluation estimate and norm bounds on the compact bands.",
   "proof": [
     {
-      "text": "We justify use of arbitrary smooth compactly supported\ntests below. On the compact group let $D_K=1-\\sum_i X_i^2$\nfor an invariant orthonormal basis of the real Lie\nalgebra. On a simple compact type $E$ it is the positive\nscalar $d_E\\ge1$, by invariance and the norm identity.\nThere is a constant $C$ with\n$\\operatorname{mult}(E)\\le C\\dim E$ on each of the\nmodules in question. Indeed in the orbit argument of\nW1, evaluation on an open orbit embeds the quotient\nof the space of intertwiners by its kernel into maps\nfrom $E$ to a fixed finite fibre. The submodule of\nsections vanishing on the orbit is fixed independently\nof $E$. Sum over the finite layers and successively\nsmaller supports. In a cover the same proof works\nwith the specified compact action on the fibres.\n\nIntegration by parts on the left gives the operator norm\nbound $d_E^{-j}\\|D_K^j f\\|_1$ on the projection of\n$\\pi(f)$ into $E$-isotypic vectors, since the action\nis unitary. The preceding bounds and dyadic summation\ngive absolute trace norm convergence for large $j$,\nby bounding the trace norm of each projected operator\nby its rank times its norm. This defines a continuous\ntrace distribution $\\Theta$ on test functions. It is\nconjugation invariant by cyclicity, first for finite rank\noperators and then by the norm limit. The compact-finite\ntest functions are dense with all derivatives on a\nfixed enlarged compact support, by convolution on both\nsides with the kernels of V1.",
+      "text": "For the given finite-length positive pairs W1 gives $\\operatorname{mult}(E)\\le C\\dim E$. On a linear Levi or a product use a finite compact generating space and its degree filtration. Each simple factor is countable dimensional, and the scalar endomorphism argument in W1 applies unchanged. Symmetrize the homogeneous characteristic coefficients of the defining matrix in each block separately. They are invariant and central, so the product of their scalar differences over the composition factors annihilates the pair. Its top symbol is the corresponding power. By B2 the support of the symbol is therefore in the product of the nilpotent slices. Take the product of the finite locally closed lists of A2 and D1 and apply UnitaryOrbitMultiplicity with V1 on all compact factors. Equivalently one can pull a compact representation or test back to the product before a finite central quotient. Pullback preserves the intertwiner space and dimension, since the map is onto. A covering kernel acts trivially on the slice, and is retained on the module and on the tested type.",
       "uses": [
         "NilpotentCompactMultiplicity",
+        "ACB2",
         "ACA2",
-        "PositiveCompactGrid",
         "ACV1",
-        "IntegratePositivePair",
-        "PositiveWordRadius"
+        "UnitaryOrbitMultiplicity",
+        "ACD1"
       ],
       "elementary": false
     },
     {
-      "text": "Here the polynomial grid estimate is applied to the compact group itself. On the band $2^a\\le d_E<2^{a+1}$ the sum of the ranks is at most $C$ times that grid bound for $2^{a+1}$. Summing the projections gives the operator weakly by compact density, thus also the operator represented by the absolutely converging series. On a Levi product one can use the product of the separate nilpotent-orbit lists in W1. A finite central quotient keeps exactly the trivial kernel types. The orthogonal splittings of UH4 give additivity, including for subquotients.\n\nPair isomorphisms between unitary simple\nrealizations preserve the trace: the two positive\nforms are proportional, since their ratio on the\nfinite compact spaces gives a commuting pair operator\nand hence a scalar. The resulting isometry intertwines\non each small exponential by (UH2), then on the entire\ngroup by (UH4).",
+      "text": "UnitaryTraceBands now gives trace norm convergence and continuity on every compact test support. UnitaryCompactTests gives approximation by tests finite on both sides if needed. Use cyclicity and additivity from UnitaryTraceSeries. A subquotient in a positive finite-length pair is an orthogonal summand by UH4, so these traces are additive on the stated classes. The same result rescales an isomorphism of positive simple pairs to a unitary intertwiner of the given group actions. Hence their traces agree.",
       "uses": [
-        "NilpotentCompactMultiplicity",
-        "ACA2",
-        "PositiveCompactGrid",
-        "ACV1",
-        "IntegratePositivePair",
-        "PositiveWordRadius"
+        "UnitaryTraceBands",
+        "UnitaryCompactTests",
+        "UnitaryTraceSeries",
+        "IntegratePositivePair"
       ],
       "elementary": false
     }

@@ -7,11 +7,12 @@
     "PositiveMatrixPair"
   ],
   "proof_deps": [
-    "UnitaryPolarRadius"
+    "UnitaryPolarRadius",
+    "UnitaryHilbertAdjoint"
   ],
   "bmsz": {
     "issue": 808,
-    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "scope": "A-2.1, Table 2.1 and UH1–4 with the full compact action, all components and covering kernels. For I0–3 use any admissible positive pair, including zero. I4 uses only its stated polar hypotheses and local laws. Simplicity is required at I5.",
     "mode": "split",
     "sources": [
       "lean/blueprint/papers/lifts/polar.md",
@@ -32,7 +33,8 @@
     {
       "text": "Let $b$ bound the bracket by $b|X||Y|$.\nChoose $r_0>0$ with $2Cr_0\\le1/2$ and\n$br_0\\le1/2$. For $|Z|\\le r_0$ put\n$$\n         S_N(Z)v=\\sum_{j=0}^N Z^j v/j!.\n$$\nSince $(a)_j/j!=\\binom{a+j-1}{j}\\le 2^{a+j-1}$\nby binomial expansion, each summand has\nnorm at most $2^{a-1-j}\\|v\\|$. Thus the\nsums converge uniformly on this ball on\neach $E$ to a continuous linear-in-$v$\nexpression $U_Zv$. We always use such an\n$E$ containing the input vector. For one\nadditional letter there is the uniform bound\n$$\n \\|Z^j Wv/j!\\|\\le A_E 2^{-j}|W|\\|v\\|,\\qquad\n                   A_E=C a\\,2^a.                               \\tag{I2}\n$$\nIndeed $(a)_{j+1}/j!=a\\binom{a+j}{j}$.\nIn particular\n$\\|(U_Z-S_N(Z))Wv\\|\\le A_E2^{-N}|W|\\|v\\|$.\n\nFor $t\\in[0,1]$ the derivative of\n$S_N(tZ)v$ differs from $Z S_N(tZ)v$\nby $-t^N Z^{N+1}v/N!$, of norm at most\n$A_E2^{-N}|Z|\\|v\\|$. In the derivative\nof its squared norm the term involving\n$Z S_N(tZ)v$ has zero real part by (UH1).\nThe norm of the polynomial is at most\n$2^a\\|v\\|$. The real mean value inequality\nnow gives\n$$\n  \\left|\\|S_N(Z)v\\|^2-\\|v\\|^2\\right|\n       \\le 2^{a+1} A_E 2^{-N}|Z|\\|v\\|^2 .\n$$\nLetting $N$ grow gives an isometry on $M$.\nIt extends by completion. On $M$ moving\npowers across the form shows that the\nadjoint of this extension equals $U_{-Z}$\nby density. Since both are isometries,\nboth are unitary. On a general vector $w$\nstrong continuity follows by comparison\nwith $v\\in M$ at cost $2\\|w-v\\|$.\nCovariance follows on every polynomial\nby conjugation by $P(k)$ and passes to\nthe limit. For $Z\\in\\mathfrak k_0$ the\npolynomial limit acts on each compact\nspan by its usual matrix exponential, so\n$U_Z=P(\\exp Z)$ there and on completion.",
       "uses": [
-        "UnitaryPolarRadius"
+        "UnitaryPolarRadius",
+        "UnitaryHilbertAdjoint"
       ],
       "elementary": false
     }

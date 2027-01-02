@@ -8,12 +8,11 @@
     "JAMSMarkedData"
   ],
   "proof_deps": [
-    "UnitaryRecordSurvival",
-    "UnitaryRecordPairs",
-    "ACB6",
-    "UnitaryRecordLine",
+    "UnitaryRecordStart",
     "UnitaryRecordBits",
-    "HoweCorrespondence"
+    "UnitaryRecordSurvival",
+    "UnitaryRecordReflections",
+    "UnitaryRecordPrevious"
   ],
   "bmsz": {
     "issue": 368,
@@ -38,29 +37,29 @@
       "papers/BMSZ_JEMS_correction.tex"
     ]
   },
-  "proof_origin": "The positive cuts and recovery in the written proof of Theorem 2.1, chapter 40 (PT5).",
+  "proof_origin": "Direct recovery from the single-line tests and the two nonzero polynomial arrows, followed by induction on the number of positive rows.",
   "proof": [
     {
-      "text": "Suppose two constructed pairs for the same group\nand list are isomorphic. By chapter 32 they have\nthe predicted classes. By B6 and I164 these\ngive identical signed terms with the same\nreflection scalars. Use the tests of I167.\nWe use the full stabilizer character on each orbit.\nAn unsigned rank would lose the following test.\n\nFor $B$ or nonempty $D$, the total determinant\nnegates both coordinates of the marked first\npair. If there is any $A>0$ before the twist,\nthat reversal is impossible between two inner\ncycles by (PT3). If all $A=0$, then $t_+=0$,\nso $t_-=0$ by the ranges and $B<0$ on every\nterm. A reversal cannot identify two such\nnonempty cycles either. This determines the\nfinal bit $e$. Cancel it. A term with positive\nsecond mark now exists exactly for $\\epsilon=0$.\nThis determines the post-twist even if the two\ntests require distinct terms. See also\nProposition 11.12.\n\nFor $C,M$ delete the first pair on each term\nas in the distinctness argument. Forget the\nmarks and compute the signature on what remains.\nIn the strict case the sole result is $(u,v)$.\nIn the tied case the set of results satisfies\n$$\n \\{(u-1,v)\\}\\ \\subseteq\\ \\mathcal S\\\n                \\subseteq\\ \\{(u-1,v),(u,v-1)\\}.               \\tag{PT5}\n$$\nThe first inclusion uses the required positive\ncut of (PT1), proved in (PT3). Thus adding one\nto the first coordinate at its minimum recovers\nthe ordered pair, including when the set is a\nsingleton. At a tie $\\delta=0$. In the strict\ncase test length two and undo the common\nfactor in (I166). This recovers the shorter\nlength-one signs with their input determinant. The preceding test gives\n$\\delta$, which is fixed at zero for empty $D$.\nThis is the\nrecovery in Proposition 11.17(b).",
+      "text": "Prove injectivity by induction on the number of positive rows for each ordered signature. At the empty $D$ or $M$ record all choices are fixed. At empty $B$ the two final exponents give distinct characters on the nonzero block, even at a definite signature. This settles the starting lines.",
       "uses": [
-        "UnitaryRecordSurvival",
-        "UnitaryRecordPairs",
-        "ACB6",
-        "UnitaryRecordLine",
-        "UnitaryRecordBits",
-        "HoweCorrespondence"
+        "UnitaryRecordStart",
+        "UnitaryRecordBits"
       ],
       "elementary": false
     },
     {
-      "text": "In an orthogonal target the smaller symplectic\nsignature is fixed by size. We now have the\nsame two groups and the same twists in both\nconstructions. Cancel the outer characters.\nThe nonzero polynomial maps of chapter 32 give\nthe two occurrences with the same target, so the\nreverse direction of (JH1) identifies the two\ninput pairs. Cancel the equal input characters\nand apply induction on the shorter list, with\nits final exponent zero. It recovers the entire\nearlier parameter. Equations (PT1)--(PT2)\ntherefore recover the present one. At the empty\nseeds use the specified lines. This proves the\ninjection of PG1 without assuming that equality\nof cycles determines the full painting. The\nisomorphism of pairs is used a second time in\n(JH1), after extracting exactly these bits.\nOnly these reflection values on the actual\nlines are required from the fibre comparison.",
+      "text": "For a positive list, (PT3) determines both outer bits on an orthogonal output by the length-one scalars, including the case with no positive first multiplicity. For a tied alternating output, removing one-chains and shortening the rest gives a set of ordered signatures with\n$$\n \\{(u-1,v)\\}\\subseteq\\mathcal S\\subseteq\\{(u-1,v),(u,v-1)\\}.\n \\tag{PT5}\n$$\nThe first cut survives by the defining positive test. Hence $\\min_{(a,b)\\in\\mathcal S}a+1=u$, and the second coordinate over the minimum is $v$. This needs no second cut. The input bit is zero. With a strict first pair there is no cut. The length-two scalars give the shorter length-one scalars after dividing by the common phase, with the input determinant retained. Thus the ordered source and bit are known in either case.",
       "uses": [
-        "UnitaryRecordSurvival",
-        "UnitaryRecordPairs",
-        "ACB6",
-        "UnitaryRecordLine",
         "UnitaryRecordBits",
-        "HoweCorrespondence"
+        "UnitaryRecordSurvival",
+        "UnitaryRecordReflections"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "UnitaryRecordPrevious now gives an isomorphism of the two preceding pairs before the recovered input twist. Apply induction at their common ordered signature to the strictly shorter records, viewed as complete records with final bit zero whenever they are inner orthogonal records. It gives all their earlier signatures and bits. The current ordered signature, input and output bits and the recovered shorter record are precisely the data of the given record. The choices of a witness for a positive test or a surviving cut are not extra parameters. This proves injectivity even when distinct witnesses are needed for the two tests.",
+      "uses": [
+        "UnitaryRecordPrevious"
       ],
       "elementary": false
     }

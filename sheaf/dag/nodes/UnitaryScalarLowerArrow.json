@@ -1,0 +1,83 @@
+{
+  "id": "UnitaryScalarLowerArrow",
+  "kind": "statement",
+  "source": "A-2.1, (RI2)–(RI11) and (RB4)–(RB16), the lower arrow of (RI11)",
+  "statement": "In the last row let $W\\subset D$ be the sum of upper evaluation images. The direct sum of the scalar polynomial coinvariants of all lower signatures maps onto $D/W$ as an $R$-pair. The arrow only uses the transpose of the lower evaluations on compact types and orthogonal projection on their scalar Haar quotients.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ2",
+    "ACSQ4",
+    "UnitaryScalarReciprocal",
+    "UnitaryScalarCompactTests",
+    "ACSQ1",
+    "UnitaryCompactRows",
+    "ACV5"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The four rows of (RB3) with N≥2 on the prescribed split group. Include both covers, the determinant twist and all even lower signatures of size N−2 in C*, including zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFamily.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisStarCompact.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (RI2)–(RI11) and (RB4)–(RB16), the lower arrow of (RI11).",
+  "proof": [
+    {
+      "text": "Let $Q$ be the finite direct sum of the lower $Q_{S_-}$, $B$ its direct sum of positive forms, and $j_-:Q\\to D^\\sharp$ the sum of the lower maps. For a given $F\\in D$ the functional $q\\mapsto\\overline{(F,j_-q)_K}$ is linear and supported on the finitely many types of $F$. Finite-dimensional Gram inversion on those types and zero on the others define the unique $TF\\in Q$ satisfying\n$$\nB(TF,q)=(F,j_-q)_K.\n$$\nThus $T$ is linear, with no complex conjugation on $F$. Its kernel is exactly $W$. Indeed the strict crossings and equalities of (RI10) give complementary orthogonal sums in the very same compact picture, so annihilating all $j_-q$ is equivalent to lying in the first sum.",
+      "uses": [
+        "ACSQ2",
+        "ACSQ4",
+        "UnitaryScalarReciprocal",
+        "UnitaryScalarCompactTests"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $k\\in K_R$ the identity with $kF$ equals the identity with $k^{-1}q$ in the second slot, giving $T(kF)=kTF$. For every real Lie letter $A$,\n$$\n B(T(AF),q)=-(F,j_-(Aq))_K=-B(TF,Aq)=B(A(TF),q).\n$$\nSkewness on $Q$ follows by differentiating the invariant form on the waves. Nondegeneracy, followed by complex linear extension, gives the whole pair action. Thus $T$ identifies $D/W$ with a subpair $E\\subset Q$.",
+      "uses": [
+        "UnitaryScalarReciprocal",
+        "ACSQ2",
+        "ACSQ1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Both $E$ and $Q$ are algebraic sums of their finite isotypes. For $E$, compact projection preserves each finite orbit span inside it. In each type decompose into the part of $E$ there and its orthogonal complement. Summing gives $Q=E\\oplus E^\\perp$ on compact-finite vectors. For $v\\in E^\\perp$ and $w\\in E$ one has $B(Av,w)=-B(v,Aw)=0$ for every real letter, so projection to $E$ is a pair map. Follow the polynomial projections onto $Q$ by this projection and by the inverse of $D/W\\simeq E$. All three arrows are onto. At $N=2$ the sole lower wave is a scalar, the trivial group has positive Haar mass, and evaluation of its constant wave is nonzero. Its compact weight is the unique equality of (RI10) at $r=1$.",
+      "uses": [
+        "UnitaryScalarCompactTests",
+        "UnitaryCompactRows",
+        "ACV5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      }
+    ]
+  }
+}

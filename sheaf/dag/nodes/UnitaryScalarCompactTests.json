@@ -1,0 +1,96 @@
+{
+  "id": "UnitaryScalarCompactTests",
+  "kind": "statement",
+  "source": "A-2.1, (RI2)–(RI11) and (RB4)–(RB16), test functionals",
+  "statement": "Let $E$ be the Schwartz waves modulo the radical of (RI3), with the quotient topology. Its compact-finite subspace equals the polynomial image $Q_S$, is a quotient of the scalar algebraic lift, and has finite compact multiplicities. Every continuous linear form on $E$ of finite compact span is given on all waves by $B_S(-,q)$ for a polynomial class $q$. The same holds after a unitary determinant twist.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ1",
+    "JAMSOscillator",
+    "ACV3",
+    "ACV5",
+    "JAMSLemma84",
+    "NilpotentCompactMultiplicity",
+    "UnitaryCompactRows",
+    "UnitaryVectorIntegrals",
+    "UnitaryGroupHaar",
+    "UnitaryFiniteDetection"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The four rows of (RB3) with N≥2 on the prescribed split group. Include both covers, the determinant twist and all even lower signatures of size N−2 in C*, including zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFamily.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisStarCompact.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (RI2)–(RI11) and (RB4)–(RB16), test functionals.",
+  "proof": [
+    {
+      "text": "The radical is closed by continuity. The quotient map kills every source difference by separate invariance and every infinitesimal source image by differentiation in the Schwartz topology. Restricted to the polynomials it is therefore a pair map out of the scalar algebraic lift. At source type $M$ the two actions have cancelling kernels, so the scalar lift uses the matrix source with the trivial input. The ambient action preserves the form and hence its radical. The positive form on the resulting quotient is nondegenerate, since positivity on $v+t w$ for all complex $t$ forces a vector of zero square to pair to zero with every $w$.",
+      "uses": [
+        "ACSQ1",
+        "JAMSOscillator",
+        "ACV3",
+        "ACV5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Filter the trivial source line in degree zero. It is a finite-length pair with zero positive symbols. The good image filtration of the polynomial lift is finite over the output symbol ring. In (W4) the input equation is $zz^*=0$, whence $(z^*z)^2=0$. In particular the nilpotent support gives finite compact multiplicities, inherited by the image by finite compact projections. This includes the zero source, with only the constant polynomial on its joint space. Tensoring the output by the determinant just permutes compact types and does not change the underlying form.",
+      "uses": [
+        "JAMSLemma84",
+        "NilpotentCompactMultiplicity",
+        "UnitaryCompactRows"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply the compact coefficient projectors first on Schwartz waves. These integrals are continuous for each output seminorm by continuity of the joint action, compactness and a finite cover of the parameter group. They preserve the closed radical by averaging and preserve the polynomial space by finite orbit spans. Hence they act continuously on $E$. The projection of the dense polynomial image to a fixed type is finite dimensional and closed in $E$ by the Hausdorff quotient topology. It contains the projection of all of $E$ by density. Decomposition on a finite orbit span now puts every compact-finite vector in the polynomial image. This argument requires no completeness assertion for $E$.",
+      "uses": [
+        "ACV3",
+        "UnitaryCompactRows",
+        "UnitaryVectorIntegrals",
+        "UnitaryGroupHaar",
+        "UnitaryFiniteDetection"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Given a functional $\\lambda$ of finite compact span, take the sum $p$ of projections to types dual to the finitely many types of that span. On the polynomial image $\\lambda p=\\lambda$ by the matrix unit identities applied to the evaluation pairing with the dual, hence on $E$ by continuity. In a basis of the finite-dimensional range of $p$, solve the nonsingular Gram system to obtain $q$ with $\\lambda(v)=B_S(v,q)$ for $v\\in pE$. These projectors are self-adjoint for $B_S$, by inversion of the unitary compact matrices in the integral. Thus $B_S(pv,q)=B_S(v,q)$ on every wave. For $\\lambda=0$ take $q=0$.",
+      "uses": [
+        "UnitaryCompactRows",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}
