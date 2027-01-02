@@ -2535,6 +2535,33 @@ the hypotheses of the individual declarations.
 | K880B | 0f92beca14 | 10 | 10 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949511, record check 4949647. |
 | K881A | 3f1efa2cb5 | 19 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950092, record check 4950119. |
 | K881B | 3f1efa2cb5 | 6 | 6 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950091, record check 4950119. |
+| K882A | 1da537a172 | 12 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950326, record check 4950504. |
+| K882B | 1da537a172 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950322, record check 4950504. |
+
+K882A and K882B check [the actual right quotient](joseph/right-quotient.md)
+for [#886](https://github.com/jiajunma/unipotentrepn/issues/886)
+and [the first output](lifts/frequency-output.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4950173 checked the sources of `1da537a172118c6eded3d71fe3e17227b027aa02`. Strict coverage, the
+library build, Audit on 166,381 declarations in 19,035 modules, Reader
+on 68,146 names in 837 chapters and the downstream test passed.
+All 23 declarations passed fresh replay with only the allowed axioms.
+Job 4950425 compared the frozen and integrated sources. Job 4950504
+checked the exact records. Export 4950093 and role audit 4950223
+cover four definitions and 19 Kimi proofs from 23 deliveries.
+Kimi supplied 12 ordinary statements in 13 deliveries. Codex
+supplied seven selected statements. One interrupted service call
+returned no candidate. See the
+[controller review](../../../sheaf/PRODUCTION.md#the-right-quotient-and-the-first-output).
+
+The lift works at every integral subgroup. Support of the dual
+uses the full integral group. Exclusion for the dual retains the
+rank, line and order conditions. Comparing the original type and
+the geometric data are separate steps. A single tail suffices for
+the normalized units and the shorter words on the invariant domain.
+Constructing the test operators and establishing the domain,
+covariance, scalar equations and positive pairing remain open here.
 
 K881A and K881B check [the frame determinant](parabolic/radical-frame-determinant.md)
 for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)

@@ -337,6 +337,33 @@ class GuidanceTests(unittest.TestCase):
                       dict(role="statement"), dict(module="CombUnipotent.Other")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_two_basis_images_and_dual_maps_are_role_specific(self):
+        for module, role, prompt, hint, text in (
+                ("LeviExtension.InducedBasisPull", "proof", "OrthonormalBasis",
+                 "basis_pair", "Module.Basis.map_apply"),
+                ("LeviExtension.InducedBasisChoose", "proof", "levi_basis_pull",
+                 "basis_pair", "hF.comp hL"),
+                ("LeviExtension.InducedBasisEntries", "statement", "(κ : Type)",
+                 "basis_index", "explicit (κ : Type)"),
+                ("JInduction.JPowerDualPoint", "proof", "symmetricCovector",
+                 "cartan_evaluation", "K.form"),
+                ("JInduction.JPowerDualTranspose", "proof", "R.dualElement",
+                 "cartan_evaluation", "on weights"),
+                ("JInduction.JPowerDualUpgrade", "proof", "Representation.Equiv.mk",
+                 "dual_map", "LinearMap.ext"),
+                ("JInduction.JColumnBidual", "proof", "Representation.Equiv.mk",
+                 "dual_map", "LinearMap.ext")):
+            req = request(module="CombUnipotent." + module, role=role, prompt=prompt)
+            got = guided(req, self.filter)
+            self.assertIn(hint, got["guidance"])
+            self.assertIn(text, got["prompt"])
+            for key in ("goal", "previous_attempt", "kimi_attempt", "role"):
+                self.assertEqual(got[key], req[key])
+            other = "statement" if role == "proof" else "proof"
+            for patch in (dict(module="CombUnipotent.Other"), dict(role=other),
+                          dict(prompt="Tendsto atTop cellRightQuotient")):
+                self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_quotient_and_domain_review_is_scoped_to_the_role(self):
         for module, role, prompt, hint, text in (
                 ("JInduction.JRightQuotLiftRight", "proof",

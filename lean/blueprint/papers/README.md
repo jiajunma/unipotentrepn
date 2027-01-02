@@ -105,6 +105,9 @@ conditions.
 other supported simple types through that degree at full integral group.
 [The right dual](joseph/right-dual.md) detects the dual of a simple
 constituent of the principal span and applies this separation bound.
+[The right quotient](joseph/right-quotient.md) lifts a nonzero
+intertwiner to this span for any integral subgroup. Dual support
+then applies at the full integral group.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -184,6 +187,9 @@ simultaneous witnesses when the trace and transport hypotheses hold.
 [The common invariant domain](lifts/frequency-domain.md) transfers
 the test and the transported derivatives to the Hilbert space under
 the specified covariance and isometry conditions.
+[The first output](lifts/frequency-output.md) yields normalized units
+and bounds for all shorter words on a single tail under the
+given output estimates.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.

@@ -698,6 +698,37 @@ the domain. The test and the final contraction are in the Hilbert
 space. Job 4949744 passed 53 guidance tests including quotient
 parameters, real scalars and explicit domain arguments.
 
+## The right quotient and the first output
+
+K882A for [#886](https://github.com/jiajunma/unipotentrepn/issues/886)
+and K882B for [#809](https://github.com/jiajunma/unipotentrepn/issues/809)
+bring four definitions and 19 proofs into the library. Exports
+4950022 and 4950093 agree byte for byte. Job 4950223 checked 23
+proof deliveries, 13 statement deliveries for 12 ordinary statements
+and seven selected statements by Codex.
+
+The first lift into the actual coherent span exhausted the default
+heartbeat limit. Checks at 800,000 and 1,000,000 heartbeats in
+4949597 exposed the same application mismatch at the same argument.
+The controller confirmed that diagnosis in 4949885. Kimi supplied
+a second proof with the source, ambient space and quotient data
+fixed at the application. The support and exclusion theorems used
+this lift. The full integral subgroup condition enters at support.
+
+The proof of `UFOutputExclude` used the homogeneity result from
+`UFOutputTest` without importing its module. The original receipt
+from 4949369 passed with that single import in 4949471. The service
+interruption in 4949391 returned no proof. The reviewed dependency
+in 4949885 kept the original statement and proof byte for byte.
+The role record counts one delivery and one service failure. The
+test still needs the specified action, domain and output estimates.
+
+Job 4950162 passed 54 guidance tests. Two mapped basis vectors at
+different indices require both images to be exposed. Rewriting the
+first image alone left the second unchanged in two attempts. The
+updated guidance also covers the order of composed injections and
+explicit arguments for Cartan and dual maps.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

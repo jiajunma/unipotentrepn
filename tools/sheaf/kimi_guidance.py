@@ -277,6 +277,29 @@ COLUMN_ZERO = (
      "space and use Module.finrank_eq_zero_of_subsingleton ℂ _. "
      "Module.finrank_pos_iff requires a finite module."),
 )
+BASIS_PAIR = (
+    ("basis_pair", "With two mapped basis vectors at distinct indices, use "
+     "simp only [Module.Basis.map_apply, OrthonormalBasis.coe_toBasis] "
+     "to expose both images before rewriting an inverse. In a proof of "
+     "injectivity of F.comp L put the outer injection first, hF.comp hL."),
+)
+BASIS_INDEX = (
+    ("basis_index", "Copy the explicit (κ : Type) and its instances when "
+     "the requested theorem binds them, despite any implicit section "
+     "variables with the same names."),
+)
+CARTAN_EVALUATION = (
+    ("cartan_evaluation", "State the exact evaluated expression with change "
+     "before rewriting. For symmetricCovector expose K.form on the two "
+     "underlying vectors. For an inverse subgroup element first name the "
+     "equality on weights with the same coercions as the goal."),
+)
+DUAL_MAP = (
+    ("dual_map", "Fix the two representation parameters explicitly in "
+     "Representation.Equiv.mk. Prove the equality of composed linear maps "
+     "at that type, then use LinearMap.ext at the vector. Keep the "
+     "equivalence attached to its specified underlying linear map."),
+)
 QUOTIENT_PARAMETERS = (
     ("quotient_parameters", "For cell_quotient_ambient bind the integral group G, "
      "the ambient carrier X and the source carrier Z explicitly. Fix A, V and "
@@ -493,6 +516,10 @@ def guided(request, sensitive):
             and module.startswith("CombUnipotent.Unitary.UF")
             and "(W : Type) [NormedAddCommGroup W] [InnerProductSpace ℂ W]" in text):
         rules = DOMAIN_BINDERS + rules
+    if (request["role"] == "statement"
+            and module.startswith("CombUnipotent.LeviExtension.InducedBasis")
+            and "(κ : Type)" in text):
+        rules = BASIS_INDEX + rules
     if request["role"] == "proof":
         if (module.startswith("CombUnipotent.LeviExtension.Induced") and
                 any(k in text for k in ("MeasurableMul₂", "OrbitModel", "orbit_slice_decomposition",
@@ -653,6 +680,17 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.Unitary.UF")
                 and "Tendsto" in text and "Complex.I •" in text):
             rules = DOMAIN_LIMIT + rules
+        if (module.startswith("CombUnipotent.LeviExtension.InducedBasis")
+                and ("OrthonormalBasis" in text or "levi_basis_pull" in text)):
+            rules = BASIS_PAIR + rules
+        if module.startswith("CombUnipotent.JInduction.JPowerDual"):
+            if "symmetricCovector" in text or "R.dualElement" in text:
+                rules = CARTAN_EVALUATION + rules
+            if "Representation.Equiv.mk" in text:
+                rules = DUAL_MAP + rules
+        if (module.startswith("CombUnipotent.JInduction.JColumn")
+                and "Representation.Equiv.mk" in text):
+            rules = DUAL_MAP + rules
     if (module.startswith("CombUnipotent.CountingProof.HOneF") and
             "Resolution " in text and "S.action" in text):
         rules = RIGHT_TYPES + rules
