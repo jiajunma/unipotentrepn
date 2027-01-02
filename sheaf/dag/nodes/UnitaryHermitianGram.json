@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryHermitianGram",
+  "kind": "statement",
+  "source": "A-2.1, the two unitary jumps in (UT7)–(UT11)",
+  "statement": "For square complex T and J of signature V, the map T ↦ H=T†JT has product density C dH dv on the invertible locus for a single C>0. Every smooth bump inside the signature chamber is an orbital integral of a smooth compactly supported wave. The statement includes the one point square.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "UnitaryFlagMinor",
+    "UnitaryDensityChange",
+    "UnitaryGroupHaar",
+    "UnitaryMatrixPolar",
+    "UnitaryDensityLp"
+  ],
+  "bmsz": {
+    "issue": 431,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the two unitary jumps in (UT7)–(UT11).",
+  "proof": [
+    {
+      "text": "Take Lebesgue measures on the complex square and on the real space of Hermitian forms. Both determinant zero sets are null by the affine part of UnitaryFlagMinor. For an invertible $H_0$ choose a basis orthogonal with norms $\\pm1$ and ordered by sign. One chooses a vector of nonzero norm by polarization, splits off its line and repeats on the perpendicular. The number of positive lines is intrinsic since a positive subspace projects injectively to their span and this span realizes the maximum. Apply orthogonalization to this same ordered basis for $H$ near $H_0$. All the successive norms remain of their given signs, and division by the positive square roots of their absolute values varies smoothly. Thus $R(H)^\\dagger H R(H)=J$ locally on the chamber of $V$. Write $T_H=R(H)^{-1}$. Then $(H,v)\\mapsto vT_H$ has the smooth inverse $(T^\\dagger JT,T T_H^{-1})$ on its image with $v$ in the matrix group. This proves both the local product and openness of each chamber.",
+      "uses": [
+        "UnitaryFlagMinor",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The ratio of the smooth densities $dT$ and $dH\\,dv$ in the chart is positive. It is independent of $v$ by $|\\det v|=1$. A change of section is right translation in the fibre depending on $H$, with block triangular derivative and determinant factor one by unimodularity. For any $a\\in\\mathrm{GL}_N(\\mathbf C)$ the change $T\\mapsto Ta$ sends $H$ to $a^\\dagger H a$. Both maps have absolute real determinant $|\\det a|^{2N}$. For the latter it suffices to take positive diagonal $a$ since unitary congruence is orthogonal and one diagonalizes the positive polar factor. Each diagonal coordinate contributes $a_i^2$ and each off-diagonal complex coordinate contributes $(a_i a_j)^2$. The moving frame again gives only right translation on the fibre. Congruence is transitive on the chamber by the first paragraph. This proves the constant $C$. Normalize $dv$ on the cover by pushforward, using the matrix group for the free orbits. A different Haar scale changes $C$ accordingly.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryMatrixPolar",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Define $G_\\Phi(H)=\\int\\Phi(vT_H)\\,dv$ on this chamber and zero outside. For a test function supported compactly in a single chart, multiply its pullback by a nonnegative smooth group bump of mass one in the $v$ coordinate, using the matrix group. Its support stays compact in the product chart, so extension by zero is smooth. The resulting $G_\\Phi$ is the given test. In general cover the compact support by finitely many inner coordinate balls with larger closed balls inside the charts. Choose smooth nonnegative cutoffs in the larger balls positive on the smaller ones, using $\\exp(-1/t)$ for $t>0$ extended by zero. Multiply the test by each cutoff divided by their sum near the support and extend these pieces by zero. Add their lifts. For the empty square take point measures, or rescale the unique bump by the group mass. This also shows explicitly why no singular orbit enters the lifting statement.",
+      "uses": [
+        "UnitaryDensityLp",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

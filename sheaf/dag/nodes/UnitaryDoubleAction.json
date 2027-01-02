@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryDoubleAction",
+  "kind": "statement",
+  "source": "A-2.1, the two unitary jumps in (UT7)–(UT11)",
+  "statement": "The combined oscillator on Hom(D,V), with D=W⊕(−Z), is defined on the full prescribed group of D, although dim D=2N≥dim V. Its V action is ordinary substitution on both sheets. Restricted to W and Z it is the product of the two oscillators transported by (A,B) ↦ (A,B*).",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "UnitarySplitFactors",
+    "UnitaryMatrixPolar",
+    "SchwartzSymplecticPaths",
+    "UnitaryOscillator",
+    "GaussianPolynomials"
+  ],
+  "bmsz": {
+    "issue": 431,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the two unitary jumps in (UT7)–(UT11).",
+  "proof": [
+    {
+      "text": "First construct the action of $D$ alone. In UnitarySplitFactors take the source to be $D$ and the short summand to be $V$. For instance, use an auxiliary signed space of dimension $2N$ as the first summand and width $N$ for the second. This application only constructs a source action. It makes no assumption on the width of an input module. The generators of the resulting representation on $\\operatorname{Hom}_{\\mathbf C}(D,V)$ are the symmetrized source operators. The action on the vacuum over the compact of $D$ is $(z_D/\\det d_+)^{p-q}$ for signature $(p,q)$ of $V$. Its deck sign is $(-1)^N$ as required. The unused first summand has disappeared from the formula. Pass to the linear group if $N$ is even.",
+      "uses": [
+        "UnitarySplitFactors",
+        "UnitaryMatrixPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the square coordinates from two dual isotropic bases of $D$ the left $V$ action preserves position and momentum separately. The transformation of the position $T\\mapsto vT$ has real determinant $|\\det v|^{2N}=1$. Thus $\\Phi(T)\\mapsto\\Phi(v^{-1}T)$ implements the action, has the required symmetrized derivative, and ignores the sheet. It commutes with the whole source action. Indeed it conjugates each source quadratic to itself by covariance. Differentiate on smooth paths in the connected matrix group of $D$ and use scalar action on the kernel. Here a unitary group of any signature is connected by the polar retraction and diagonalization on the compact blocks, and paths lift in the finite cover. Thus paths and the deck element suffice, including an empty matrix group.",
+      "uses": [
+        "SchwartzSymplecticPaths",
+        "UnitaryMatrixPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now take $A:W\\to V$ and $B:V\\to Z$. The real linear bijection $(A,B)\\mapsto(A,B^*)$ conjugates the Hermitian trace pairing on the second summand, whose sign in $D$ is reversed. Hence it preserves the real symplectic form. Moreover $(g_Z Bv^{-1})^*=v B^*g_Z^{-1}$ since the adjoint uses the two original forms. Transport the two test spaces by a symplectic implementer. The sum of the two quadratic generators is the generator of the direct sum, since the inverse symplectic tensor is block diagonal. On the common group of $V$ the two deck signs multiply to $(-1)^{n+(n+2k)}=1$. On $W,Z$ both signs are $(-1)^N$ and the embedding uses $z_D=z_W z_Z$ whenever a sheet occurs. Thus the derivatives and deck actions agree independently on each factor. Compare along lifted paths by differentiating the product with the inverse on Schwartz vectors. This proves the claimed restriction. At $N=0$ the empty tensor space is a line and all required signs are trivial. Product Gaussian polynomials give density for the transported tensor span in the Schwartz topology.",
+      "uses": [
+        "UnitaryOscillator",
+        "SchwartzSymplecticPaths",
+        "GaussianPolynomials"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      },
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      }
+    ]
+  }
+}

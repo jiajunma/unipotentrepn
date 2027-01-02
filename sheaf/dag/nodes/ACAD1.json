@@ -7,10 +7,7 @@
     "UnitaryDoubleSpace"
   ],
   "proof_deps": [
-    "UnitaryOscillator",
-    "SchwartzSymplecticPaths",
-    "GaussianPolynomials",
-    "ACAP3"
+    "UnitaryDoubleAction"
   ],
   "bmsz": {
     "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
@@ -28,15 +25,12 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "The direct source construction and transport of UnitaryDoubleAction in the normalization of (UT7).",
   "proof": [
     {
-      "text": "Adjoin $k$ hyperbolic planes to $W$ to obtain $Z$.\nThen $D=W\\oplus(-Z)$ has signature $(N,N)$.\nUse bit $N\\bmod 2$ on $W,Z,D$ and $n\\bmod 2$ on\neach signature of $V$ of dimension $N$. Both\nsuccessive steps thus have the correct bits.\nWe prove a unitary isomorphism\n$$\n \\bigoplus_{\\dim V=N} H_Z(H_V)\n     \\simeq \\operatorname{Ind}_{P_Z}^{G_Z}\n                          ({\\bf1}\\otimes H_W)               \\tag{UT7}\n$$\nwith the iterated test spaces just defined. The\nsum has one summand per signature. Here $P_Z$\nstabilizes an isotropic $k$-plane and the induction\nis normalized. Neither occurrence at a particular\nsignature nor simplicity of this induction is\nassumed.\n\nUnder $(A,B)\\mapsto(A,B^*)$ the two Hom spaces\ncombine into $\\operatorname{Hom}(D,V)$. Taking\nthe adjoint with the original forms reverses\nthe imaginary trace pairing and the minus on $Z$\ncancels this reversal. The $V$ actions combine to\nleft multiplication, the other two to inverse\nright multiplication. The two $V$ signs cancel,\nwhile $z_D=z_W z_Z$ on the other side. The\nHeisenberg formulas and H1 and D2 identify the two\noscillators in these coordinates by the symplectic\nchange of polarization just constructed. The\nderivatives and kernel signs determine the lifts\nby compact contraction, including $W=0$.\nThe tensor span is Schwartz dense by V3.",
+      "text": "With $Z=W$ plus $k$ hyperbolic planes the dimension of $Z$ is $n+2k$ and $D=W\\oplus(-Z)$ has signature $(N,N)$. The two bits at $V$ coincide since $n+2k\\equiv n\\bmod 2$. Use the whole $D$ action of UnitaryDoubleAction on the short target $V$. The transport $(A,B)\\mapsto(A,B^*)$ identifies the two oscillators with its restriction, with ordinary left action at $V$, inverse right actions of $W,Z$, root $z_W z_Z$ when covered and Schwartz-dense tensor span. This is valid separately at every signature, even when the eventual quotient vanishes. In (UT7) take one space of each signature, keeping the given $W$ and $Z$ fixed.",
       "uses": [
-        "UnitaryOscillator",
-        "SchwartzSymplecticPaths",
-        "GaussianPolynomials",
-        "ACAP3"
+        "UnitaryDoubleAction"
       ],
       "elementary": false
     }

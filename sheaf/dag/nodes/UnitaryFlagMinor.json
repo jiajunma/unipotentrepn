@@ -1,0 +1,65 @@
+{
+  "id": "UnitaryFlagMinor",
+  "kind": "statement",
+  "source": "A-2.1, the two unitary jumps in (UT7)–(UT11)",
+  "statement": "In the graph model of the maximal isotropic planes of D, the zero set of any polynomial in the graph entries and their conjugates which is nonzero somewhere has compact Haar measure zero. In particular a chart missing only failed transversality, and the locus of planes projecting onto W, have full measure.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "UnitaryProductIntegral",
+    "UnitaryDensityChange",
+    "UnitaryGroupHaar"
+  ],
+  "bmsz": {
+    "issue": 431,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the two unitary jumps in (UT7)–(UT11).",
+  "proof": [
+    {
+      "text": "On real affine space the zero set of a nonzero real polynomial is null. Take a nonvanishing coefficient polynomial in the last-variable expansion. Outside its null set by induction, each slice has only finitely many roots by division by the linear factors. Integrate on increasing boxes. Use the squared modulus for complex values. Dimension zero is immediate.",
+      "uses": [
+        "UnitaryProductIntegral",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "A maximal null plane is the graph of an isometry $U$ from the positive to the negative block. Injectivity of the first projection follows from definiteness and its rank is $N$. Near each $U_0$ take the chart $U_0(I-X)(I+X)^{-1}$ on skew-Hermitian $X$. Its inverse is given by the same fraction on $U_0^{-1}U$, defined wherever $-1$ is absent. The polynomial does not vanish identically on this chart. Indeed if $U_*$ has nonzero value, so does $tU_*$ for unit scalars $t$ near one, and $\\det(I+t U_0^{-1}U_*)$ excludes only finitely many such $t$. Clear the never zero denominators and use the affine assertion with the smooth density on each chart. Finitely many translated charts cover the compact group. Compact frames induce this measure up to scale since left and right changes of graph coordinates are transitive unitary translations. Finite sheets leave null sets null.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryDensityChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Transversality to a fixed plane is full rank of the juxtaposed frames and holds for a complementary plane. Surjectivity to $W$ is a rank condition on the graph frame. Take $E$ equal to the span of one null line in each added hyperbolic plane, and $j:W\\to Z$ the given orthogonal inclusion. The plane of $(w,jw+e)$ with $e\\in E$ has dimension $N$, is null, and projects onto $W$. Apply the polynomial assertion to the sum of the squared absolute maximal minors. Use the empty minor one for a zero target.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

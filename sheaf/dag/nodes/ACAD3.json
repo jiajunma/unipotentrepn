@@ -7,14 +7,12 @@
     "UnitaryDoubleSpace"
   ],
   "proof_deps": [
+    "UnitaryDoubleAction",
     "ACAD2",
+    "UnitaryHermitianGram",
+    "UnitaryGramAverage",
     "SchwartzFourier",
-    "ACAP1",
-    "ACV1",
-    "GaussianPolynomials",
-    "UnitaryDensityChange",
-    "UnitaryProductIntegral",
-    "UnitaryDensityLp"
+    "UnitarySiegelImages"
   ],
   "bmsz": {
     "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
@@ -32,41 +30,29 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "The square formula with the positive product density and the two distinct density assertions in UnitarySiegelImages.",
   "proof": [
     {
-      "text": "Over the invertible matrices $T$, the fibres of\n$H$ are free left orbits of $\\mathrm U(V)$.\nSigned orthogonalization gives local sections at\nevery nonsingular form of signature $V$. In these\ncharts\n$$\n dT=C_V\\,dH\\,dv,\\qquad\n G_\\Phi(H)=\\int\\Phi(vT_H)\\,dv,\\qquad C_V>0.\n$$\nIndeed the density is independent of $v$ by left\ninvariance and independent of the local frame by\nunimodularity. Right multiplication by $a$ changes\n$dT$ and $dH$ by the same $|\\det a|^{2N}$ and acts\ntransitively on forms of the fixed signature.\nUse zero extension to the other signatures. The\nsingular loci are null.",
+      "text": "Write $dT=C_V\\,dH\\,dv$ in the invertible charts of UnitaryHermitianGram, with $C_V>0$. UnitaryGramAverage justifies the integral of absolute values, including the integral in $T$, and gives the first equality\n$$\n \\int_{G_V}(\\Omega(v)\\Phi,\\Psi)\\,dv\n = C_V\\int G_\\Phi(H)\\overline{G_\\Psi(H)}\\,dH\n = c_V(F_\\Phi,F_\\Psi)_\\Pi,\\qquad c_V>0 .                    \\tag{UT9}\n$$\nHere $\\Omega(v)$ on the square is the ordinary substitution of UnitaryDoubleAction. For the last equality take the unitary Fourier convention on the real trace space. On $wn(Y)$, (UT8) gives $F_\\Phi=a_V\\widehat{G_\\Phi}$ with $a_V\\ne0$ incorporating the Fourier constant for interchange, the trace-coordinate scale and $C_V$. The density in that frame is $b\\,dY$ with $b>0$. Thus $c_V=C_V/(b|a_V|^2)$ in these measures, including the point case. Rescaling $\\Phi$ by a unitary phase has no effect on this constant.",
       "uses": [
+        "UnitaryDoubleAction",
         "ACAD2",
+        "UnitaryHermitianGram",
+        "UnitaryGramAverage",
         "SchwartzFourier",
-        "ACAP1",
-        "ACV1",
-        "GaussianPolynomials"
+        "UnitarySiegelImages"
       ],
       "elementary": false
     },
     {
-      "text": "Here $G_\\Phi$ belongs to $L^1\\cap L^2$. For the\nsquare, bound each of two Schwartz functions by\n$C(1+\\|T\\|^2)^{-b}$ for large $b$. In the first\nat $v^{-1}T$ retain only the expanding singular\ncoordinates, and in the second at $T$ retain\nthe rest. Integration gives a bound\n$C'e^{-2N\\sum_i s_i}$ for Cartan parameters $s_i$\nof $v$, since there are $N$ complex columns.\nThis integrates by the radial upper measure in\ndimension $N$. Apply the product chart formula\nto the absolute values first, translating the\ngroup coordinate in the other integral. This\ngives square integrability and then\n$$\n \\int_{G_V}(\\Omega(v)\\Phi,\\Psi)\\,dv\n   = C'_V\\int G_\\Phi(H)\\overline{G_\\Psi(H)}\\,dH\n   = c_V(F_\\Phi,F_\\Psi),\\qquad c_V>0 .                      \\tag{UT9}\n$$\nThe last equality uses (UT8) and Fourier evaluation\nat zero. In the $wn(Y)$ chart the section is a\nfixed nonzero multiple of the Fourier transform of\n$G_\\Phi$. The norm identity follows by inserting\nGaussian cutoffs and using the $L^2$ approximate\nidentity as in AD3. All changes of measure and\nsquared constants are positive.",
+      "text": "By UnitarySiegelImages the signature images are mutually orthogonal and their sum is dense in $\\Pi$. The same sum approximates continuous sections uniformly, even using only the transported tensor spans. This stronger assertion will be used to pass through the overlap integral in (UT10).",
       "uses": [
+        "UnitaryDoubleAction",
         "ACAD2",
+        "UnitaryHermitianGram",
+        "UnitaryGramAverage",
         "SchwartzFourier",
-        "ACAP1",
-        "ACV1",
-        "GaussianPolynomials",
-        "UnitaryDensityChange",
-        "UnitaryProductIntegral"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "The different signature images are orthogonal\nby disjoint inverse Fourier supports. Their sum\nis Hilbert dense since every smooth bump within\na signature set lifts by local sections, a finite\npartition of unity and group bumps of mass one.\nIt is also uniformly dense in continuous compact\nsections. Each compact projection of the Hilbert\nspace has finite rank by the compact coefficient\nkernel and the scalar covariance. It preserves\neach image by averaging the Schwartz functions\nbefore evaluation. Thus the sum contains all\ncompact-finite sections. Apply the uniform kernels\nof V1. The same density holds for the linear\nspan from the original two Schwartz tensors\nby continuity of evaluation on the compact group.",
-      "uses": [
-        "ACAD2",
-        "SchwartzFourier",
-        "ACAP1",
-        "ACV1",
-        "GaussianPolynomials",
-        "UnitaryDensityLp"
+        "UnitarySiegelImages"
       ],
       "elementary": false
     }

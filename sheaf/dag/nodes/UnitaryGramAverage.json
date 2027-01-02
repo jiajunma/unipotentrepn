@@ -1,0 +1,70 @@
+{
+  "id": "UnitaryGramAverage",
+  "kind": "statement",
+  "source": "A-2.1, the two unitary jumps in (UT7)–(UT11)",
+  "statement": "For arbitrary Schwartz waves Φ and Ψ on the square the double integral of |Φ(v⁻¹T)Ψ(T)| in v,T is finite. The zero extended orbital averages are in L¹∩L². Averaging their matrix coefficient over the actual V group gives C times their L² pairing with the same C as in the Gram density.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAP1",
+    "UnitaryMatrixPolar",
+    "UnitaryProductIntegral",
+    "UnitaryHermitianGram",
+    "UnitaryGroupHaar",
+    "UnitaryDoubleAction"
+  ],
+  "bmsz": {
+    "issue": 431,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the two unitary jumps in (UT7)–(UT11).",
+  "proof": [
+    {
+      "text": "Let $s_1,\\ldots,s_r$ be the nonnegative Cartan coordinates of $v$ in dimension $N$. In the singular bases for $v^{-1}$ put its expanding rows first. The Hilbert–Schmidt norm of $T$ is unchanged by either unitary basis change. For a fixed integer $b>N^2$ bound the absolute product by a product of Schwartz seminorms times\n$$\n (1+\\sum_{i\\le r}e^{2s_i}\\|T_i\\|^2)^{-b}\n (1+\\sum_{i>r}\\|T_i\\|^2)^{-b}.\n$$\nThis discards rows only from denominators. Scaling the first $r$ complex rows leaves a fixed finite integral times $\\exp(-2N\\sum_i s_i)$, since each row has $N$ complex entries. The two remaining polynomial weights are integrable by summing over dyadic shells of dimension at most $2N^2$. With the radial upper bound in AP1 the margin in coordinate $i$ is $2N-2(N-2i+1)=4i-2$. Enlarging to the whole positive orthant proves absolute convergence. A compact group contributes only its mass when $r=0$.",
+      "uses": [
+        "ACAP1",
+        "UnitaryMatrixPolar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The density formula gives $C\\int G_{|\\Phi|}=\\int|\\Phi|$, so each orbital integral exists almost everywhere. Apply that formula inside the nonnegative double integral above, writing $T=uT_H$. The integral in $v$ of $|\\Phi(v^{-1}uT_H)|$ is $G_{|\\Phi|}(H)$ by inversion and right invariance. Integration in $u$ then gives $C\\int G_{|\\Phi|}G_{|\\Psi|}$. In particular the absolute average is square integrable by taking $\\Psi=\\Phi$. The same order of integration now works with phases. By UnitaryDoubleAction the averaged operator coefficient is exactly $C\\int G_\\Phi(H)\\overline{G_\\Psi(H)}\\,dH$. On the cover the substitution is through the matrix group, and the two integrations use the same pushforward normalization. No value on the null boundary was used.",
+      "uses": [
+        "UnitaryHermitianGram",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral",
+        "UnitaryDoubleAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

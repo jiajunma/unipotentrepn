@@ -1,0 +1,87 @@
+{
+  "id": "UnitarySiegelImages",
+  "kind": "statement",
+  "source": "A-2.1, the two unitary jumps in (UT7)–(UT11)",
+  "statement": "In the compact picture of Π the sum over signatures of the evaluation images of Schwartz waves is uniformly dense in continuous sections. The sum of the transported tensor images has the same density. The full Schwartz images for distinct signatures are mutually orthogonal in Π.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "UnitaryHermitianGram",
+    "UnitaryGramAverage",
+    "ACAD2",
+    "SchwartzFourier",
+    "UnitaryDensityLp",
+    "UnitaryFlagMinor",
+    "ACV1",
+    "UnitaryVectorIntegrals",
+    "UnitaryDoubleAction",
+    "UnitaryGroupHaar"
+  ],
+  "bmsz": {
+    "issue": 431,
+    "scope": "The Hermitian Hom model of A08. Take N=n+k, k≥0, W of dimension n, Z of dimension n+2k and V of every signature of dimension N. Use the prescribed determinant covers, including their action in dimension zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-double.md",
+      "lean/blueprint/src/chapters/written_unitarylift.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the two unitary jumps in (UT7)–(UT11).",
+  "proof": [
+    {
+      "text": "On the conull $wn(Y)$ chart the map $F\\mapsto F(wn(Y))$ identifies the section Hilbert space with $L^2(dY)$ up to positive scale. Indeed the frame is nonzero and the squared density is constant there. Smooth compactly supported functions on the chart extend as sections by zero and are dense. By (UT8), Fourier evaluation at zero and the Gram density, the image of $\\Phi$ on this chart is a fixed nonzero multiple, for each signature, of\n$$\n \\int G_\\Phi(H)e^{-i\\operatorname{tr}(YH)}\\,dH .\n$$\nThis is the ordinary integral and agrees with the $L^2$ transform by UnitaryGramAverage. The trace pairing is positive definite on Hermitian matrices. Disjoint chambers give orthogonality. All bumps inside them occur by UnitaryHermitianGram. They span a dense subspace on their union by cutoff and chart approximation, and its complement is null. Fourier surjectivity gives density of the sum in the section Hilbert space.",
+      "uses": [
+        "UnitaryHermitianGram",
+        "UnitaryGramAverage",
+        "ACAD2",
+        "SchwartzFourier",
+        "UnitaryDensityLp",
+        "UnitaryFlagMinor"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use right translations on the compact picture with left covariance. For each matrix polynomial kernel $b_m$ of V1 the convolution sends a scalar $L^2$ section $F$ to\n$$\n k\\longmapsto \\int b_m(k^{-1}u) F(u)\\,du .\n$$\nThe lift to the compact group has the same norm up to scale by integration along its compact stabilizer. Expansion of the kernel as a finite sum of products of a function of $k$ and a function of $u$ gives a bounded finite-rank map with continuous values. Covariance is preserved. On each Schwartz image it is induced by the average of $\\Omega(h)\\Phi$ with weight $b_m(h)$, since the action is continuous in the Schwartz topology and compact evaluation intertwines. Thus each convolution of the dense sum is contained in that sum and, as a linear subspace of a finite-dimensional range, closed. By Hilbert density it contains the convolution of every section. Equality in $L^2$ of the continuous outputs is pointwise equality because nonempty opens have positive measure.",
+      "uses": [
+        "ACV1",
+        "UnitaryVectorIntegrals",
+        "ACAD2",
+        "UnitaryDoubleAction",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The kernels concentrate at the identity and have mass one, so these particular outputs tend uniformly to any given continuous section by uniform continuity of its compact lift. This proves uniform density without a decomposition theorem for the compact group. Each individual wave can now be approximated in Schwartz topology by the transported finite sums of pure tensors. Evaluation is continuous to compact supremum norm by (UT8) and compactness. Apply this to the finitely many waves in a given approximant. The argument concerns the sum over all signatures and does not assert density for one signature alone.",
+      "uses": [
+        "ACV1",
+        "ACAD2",
+        "UnitaryDoubleAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

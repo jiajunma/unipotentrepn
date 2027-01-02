@@ -87,6 +87,11 @@ and [the two norm limits](../../../sheaf/dag/nodes/UnitaryRegularSquare.json)
 at [AP4](../../../sheaf/dag/nodes/ACAP4.json). The
 [short second summand](../../../sheaf/dag/nodes/UnitarySplitFactors.json)
 has its own source action even below the rectangle range.
+For (UT9) use [the doubled action](../../../sheaf/dag/nodes/UnitaryDoubleAction.json),
+[Gram charts](../../../sheaf/dag/nodes/UnitaryHermitianGram.json) and
+[absolute integration](../../../sheaf/dag/nodes/UnitaryGramAverage.json).
+[Uniform density](../../../sheaf/dag/nodes/UnitarySiegelImages.json)
+uses the sum over signatures.
 
 ## Start at chapter 8
 

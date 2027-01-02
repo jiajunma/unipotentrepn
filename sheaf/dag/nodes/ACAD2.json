@@ -14,7 +14,9 @@
     "UnitaryOscillator",
     "UnitaryDensityChange",
     "UnitaryProductIntegral",
-    "UnitaryGroupHaar"
+    "UnitaryGroupHaar",
+    "UnitaryDoubleAction",
+    "UnitaryFlagMinor"
   ],
   "bmsz": {
     "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
@@ -35,18 +37,19 @@
   "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
   "proof": [
     {
-      "text": "Take complementary maximal isotropics $L,L'$ in\n$D$, with cross pairing the identity. In the\nSchwartz model on the square complex matrix $T$\nof the first restriction put $H(T)=T^\\dagger J_VT$\nwhere $J_V$ is the signature matrix. The momentum\n$U$ pairs by $\\operatorname{Im}_{\\mathbf R}\n\\operatorname{tr}(U^\\dagger J_V T)$. Write $w$ for\ninterchange and $n(Y)$ for the upper shear $iY$,\n$Y=Y^\\dagger$. Then\n$$\n\\begin{aligned}\n \\Omega(v)\\Phi(T)&=\\Phi(v^{-1}T),\\\\\n \\Omega(\\operatorname{diag}(a,a^{-\\dagger}))\\Phi(T)\n        &=|\\det a|^N\\Phi(Ta),\\\\\n \\Omega(n(Y))\\Phi(T)&=e^{-i\\operatorname{tr}(YH(T))}\\Phi(T).\n\\end{aligned}                                               \\tag{UT8}\n$$\nUse the splitting $\\det a/|\\det a|$ on the diagonal\nLevi. Indeed the real determinant of right\nmultiplication is $|\\det a|^{2N}$. The shear sends\n$(T,U)$ to $(T,U-TiY)$, giving the indicated phase\nby conjugating translations with the quadratic\nmultiplier, as in AD2. The scalar derivative of a\nlinear change is half its divergence by H1 and D2,\nand a shear has only its quadratic multiplication.\nThe other sheet acts by the prescribed sign.\nInterchange acts by the Fourier transform up to\na nonzero constant by the translation and modulation\nlaws proved above.",
+      "text": "Take complementary maximal isotropics $L,L'$ in\n$D$, with cross pairing the identity. In the\nSchwartz model on the square complex matrix $T$\nof the first restriction put $H(T)=T^\\dagger J_VT$\nwhere $J_V$ is the signature matrix. The momentum\n$U$ pairs by $\\operatorname{Im}_{\\mathbf R}\n\\operatorname{tr}(U^\\dagger J_V T)$. Write $w$ for\ninterchange and $n(Y)$ for the upper shear $iY$,\n$Y=Y^\\dagger$. Then\n$$\n\\begin{aligned}\n \\Omega(v)\\Phi(T)&=\\Phi(v^{-1}T),\\\\\n \\Omega(\\operatorname{diag}(a,a^{-\\dagger}))\\Phi(T)\n        &=|\\det a|^N\\Phi(Ta),\\\\\n \\Omega(n(Y))\\Phi(T)&=e^{-i\\operatorname{tr}(YH(T))}\\Phi(T).\n\\end{aligned}                                               \\tag{UT8}\n$$\nUse the splitting $\\det a/|\\det a|$ on the diagonal\nLevi. Indeed the real determinant of right\nmultiplication is $|\\det a|^{2N}$. The shear sends\n$(T,U)$ to $(T,U-TiY)$, giving the indicated phase\nby conjugating translations with the quadratic\nmultiplier, as in AD2. The scalar derivative of a\nlinear change is half its divergence by the diagonal operator in SchwartzSymplecticPaths,\nand a shear has only its quadratic multiplication.\nThe other sheet acts by the prescribed sign.\nInterchange acts by the Fourier transform up to\na nonzero constant by the translation and modulation\nlaws proved above.",
       "uses": [
         "ACAD1",
         "PositiveParabolicInduction",
         "SchwartzSymplecticPaths",
         "SchwartzFourier",
-        "UnitaryOscillator"
+        "UnitaryOscillator",
+        "UnitaryDoubleAction"
       ],
       "elementary": false
     },
     {
-      "text": "The section $F_\\Phi(d)=(\\Omega(d)\\Phi)(0)$ has\nthe normalized left covariance for the stabilizer\nof $L$. Its half modulus is $|\\det a|^N$ by the\nJacobian of $Y\\mapsto aYa^\\dagger$. Thus its squared\nnorm integrates as a density on the maximal\nisotropic planes. In the chart $wn(Y)$ this is\na fixed multiple of Lebesgue measure by translation.\nIn compact coordinates every plane is the graph\nof $U\\in\\mathrm U(N)$ from the positive to the\nnegative space and the measure in compact frames\nis Haar. Missing transversality is null. In fact\na nontrivial determinant condition gives a\nnonzero polynomial after clearing denominators\nin Cayley coordinates. It cannot vanish on a\nwhole translated chart since the group is\nconnected by exponential paths and the determinant\nis analytic along them. A nonzero real polynomial\nhas null zero set by induction and Fubini.\nWe use this argument also for rank failures below.\n\nFor (UT8) write the position translation by\n$q$ as displacement by $q$ in the canonical symplectic\nspace and by $\\sqrt2 q$ in the function argument of D1.\nUse $T=x/\\sqrt2$ as matrix argument, with the constant\nchange of measure. Then the lower shear multiplier\n$\\exp(-i x^t C x/2)$ is exactly\n$\\exp(-i\\operatorname{tr}(Y T^\\dagger J_V T))$ for\n$C$ defined by the indicated momentum pairing, since\n$\\operatorname{Im}\\operatorname{tr}((-TiY)^\\dagger\nJ_VT)=\\operatorname{tr}(Y T^\\dagger J_VT)$.\nThis fixes the scale in the Gram transform. Right\ntranslation on the compact flag in (UT9) is the\ninduction of D3 in inverse coordinates.",
+      "text": "The section $F_\\Phi(d)=(\\Omega(d)\\Phi)(0)$ has\nthe normalized left covariance for the stabilizer\nof $L$. Its half modulus is $|\\det a|^N$ by the\nJacobian of $Y\\mapsto aYa^\\dagger$. Thus its squared\nnorm integrates as a density on the maximal\nisotropic planes. In the chart $wn(Y)$ this is\na fixed multiple of Lebesgue measure by translation.\nIn compact coordinates every plane is the graph\nof $U\\in\\mathrm U(N)$ from the positive to the\nnegative space and the measure in compact frames\nis Haar. Missing transversality is null by UnitaryFlagMinor. Its translated Cayley charts also apply to the projection onto $W$.\n\nFor (UT8) write the position translation by\n$q$ as displacement by $q$ in the canonical symplectic\nspace and by $\\sqrt2 q$ in the function argument of D1.\nUse $T=x/\\sqrt2$ as matrix argument, with the constant\nchange of measure. Then the lower shear multiplier\n$\\exp(-i x^t C x/2)$ is exactly\n$\\exp(-i\\operatorname{tr}(Y T^\\dagger J_V T))$ for\n$C$ defined by the indicated momentum pairing, since\n$\\operatorname{Im}\\operatorname{tr}((-TiY)^\\dagger\nJ_VT)=\\operatorname{tr}(Y T^\\dagger J_VT)$.\nThis fixes the scale in the Gram transform. Right\ntranslation on the compact flag in (UT9) is the\ninduction of D3 in inverse coordinates.",
       "uses": [
         "ACAD1",
         "PositiveParabolicInduction",
@@ -55,7 +58,8 @@
         "UnitaryOscillator",
         "UnitaryDensityChange",
         "UnitaryProductIntegral",
-        "UnitaryGroupHaar"
+        "UnitaryGroupHaar",
+        "UnitaryFlagMinor"
       ],
       "elementary": false
     }
