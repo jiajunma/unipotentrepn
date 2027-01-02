@@ -73,3 +73,5 @@ The hypothesis here describes a constituent in the actual span.
 The lift from the quotient, comparison of the degrees of dual
 types, geometric inputs, specialness and a proper integral subgroup
 require additional arguments.
+
+[The right quotient](right-quotient.md) supplies the ambient map by lifting the given constituent.

@@ -1,0 +1,85 @@
+\chapter{Right constituents on the actual double cell quotient}
+\label{chap:j_right_quotient}
+
+For Counting v4 Proposition 3.22(a) and issue \#886 write $G$ for the Weyl group,
+$H$ for the integral subgroup and $E$ for the coherent family space with its right
+$H$ action. At the chosen label let $A$ and $A_0$ be the principal and strict spans.
+
+\begin{definition}[The quotient action]
+  \label{def:jrq_model}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.cellRightSpan, BMSZ.Counting.Continuation.AV.Standards.cellRightStrict, BMSZ.Counting.Continuation.AV.Standards.cellRightFactor}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.cellRightQuotient}
+  \leanok
+  Take the right subrepresentation $A$, the inverse image $N$ of $A_0$ under
+  $A\hookrightarrow E$ and the quotient representation on $A/N$. The quotient action
+  sends $[v]$ to $[hv]$ for $h\in H$.
+\end{definition}
+
+\begin{lemma}[The strict span inside the principal span]
+  \label{thm:jrq_image}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_quotient_le, BMSZ.Counting.Continuation.AV.Standards.verma_right_quotient_image}
+  \leanok
+  \uses{def:jrq_model}
+  We have $A_0\subseteq A$, and the image of $N$ under the inclusion into $E$ is
+  exactly $A_0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The principal span is the sum of the span of the double cell and the strict span.
+  Thus every element of the strict span defines an element of $A$ lying in $N$. The
+  other inclusion follows from the defining preimage.
+\end{proof}
+
+\begin{lemma}[Equivariant lifts over a finite group]
+  \label{thm:jrq_lift}
+  \lean{BMSZ.Counting.JInduction.cell_quotient_lift, BMSZ.Counting.JInduction.cell_quotient_projection, BMSZ.Counting.JInduction.cell_quotient_into}
+  \leanok
+  For a finite group over $\mathbb C$, every intertwiner $i:X\to C$ lifts along any
+  surjective intertwiner $f:B\to C$. In particular an intertwiner into $A/N$ lifts
+  along the canonical projection.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The group cardinal is invertible in $\mathbb C$. Maschke gives an invariant
+  complement of the kernel. Restriction to the complement is injective, and
+  decomposing any preimage proves surjectivity. Compose the inverse with $i$ and
+  include into $B$. The module maps give intertwiners with the same values. The
+  canonical projection is surjective by representatives and intertwines by the
+  formula for the action.
+\end{proof}
+
+\begin{lemma}[A nonzero map into the actual coherent span]
+  \label{thm:jrq_ambient}
+  \lean{BMSZ.Counting.JInduction.cell_quotient_nonzero, BMSZ.Counting.JInduction.cell_quotient_include, BMSZ.Counting.JInduction.cell_quotient_ambient}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_quotient_lift}
+  \leanok
+  \uses{thm:jrq_image,thm:jrq_lift}
+  At any integral subgroup a nonzero intertwiner into the double cell quotient gives
+  a nonzero intertwiner into $E$ with image in $A$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the lift just constructed. It is nonzero because its composite with the
+  quotient map is nonzero. Including the principal span into $E$ preserves
+  nonvanishing by injectivity and intertwines by restriction. This also covers a
+  zero strict span. A zero quotient admits no such nonzero map.
+\end{proof}
+
+\begin{lemma}[Support and degree exclusion on the quotient]
+  \label{thm:jrq_support}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_quotient_supported, BMSZ.Counting.Continuation.AV.Standards.verma_right_quotient_exclude}
+  \leanok
+  \uses{thm:jrq_ambient}
+  Assume $H=G$. If a finite dimensional simple $G$ module $U$ maps nontrivially into
+  this right quotient, the principal Verma image acts nontrivially on $U^*$. Under
+  the rank, line and order hypotheses, if $U^*$ is inequivalent to the first column
+  it occurs with multiplicity zero in every symmetric power through the given order.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the preceding lift to the restricted module. The right dual support result
+  for a map into the actual principal span gives the first assertion. Apply the
+  separation result for this supported simple dual, including the endpoint of the
+  range. This step leaves comparison with the original type and the geometric
+  hypotheses separate.
+\end{proof}

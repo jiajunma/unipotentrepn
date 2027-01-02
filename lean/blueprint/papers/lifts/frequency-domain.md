@@ -67,3 +67,5 @@ scalar identities, the construction and estimates of the selected
 vectors and the original nonzero projection. The positive integrated
 pair in [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
 is a separate input.
+
+[The first output](frequency-output.md) supplies the units and bounds on one common tail.

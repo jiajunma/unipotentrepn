@@ -1,0 +1,74 @@
+\chapter{The first output on the invariant domain}
+\label{chap:uf_output}
+
+For JAMS A-2.1 and issue \#809 let $J:W\to V$ be the complex linear isometry of the
+common invariant domain, with the two group actions intertwined. Keep the same
+compact test $p$, derivatives $D_j$, height and nonnegative scales $h_n,C_n$. Set
+$b_n(w)=C_n p(Jw)$.
+
+\begin{lemma}[Real normalization in the complex domain]
+  \label{thm:ufo_real}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_output_test, BMSZ.Theory.Paper.JAMS.frequency_output_imaginary, BMSZ.Theory.Paper.JAMS.frequency_output_scalar}
+  \leanok
+  The test $b_n$ is absolutely homogeneous for real scalars. Multiplication by
+  $\mathrm i$ is a real linear isometry and its product with a real ratio $t/s$ acts
+  as the corresponding complex scalar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move the embedded real scalar through $J$ and apply absolute homogeneity of the
+  test. The complex structure commutes with real scalars and preserves norms because
+  $|\mathrm i|=1$. Associativity gives the scalar identity.
+\end{proof}
+
+\begin{lemma}[One sequence for the entire real covector]
+  \label{thm:ufo_units}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_output_family, BMSZ.Theory.Paper.JAMS.frequency_output_tail}
+  \leanok
+  \uses{thm:ufo_real}
+  Let $v_n$ be units with $b_n(v_n)\to0$. Suppose $x_n-sv_n\to0$ with $s>0$,
+  $z_{jn}-t_jv_n\to0$, $h_nD_j x_n-\mathrm i z_{jn}\to0$ and eventually $b_n(x_n)\le
+  K b_n(v_n)$. Put $u_n=\|x_n\|^{-1}x_n$. Then $b_n(u_n)\to0$ and $h_nD_j
+  u_n-\mathrm i(t_j/s)u_n\to0$. Eventually $\|u_n\|=1$ and $\|x_n\|^{-1}\le1/s+1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use finite family normalization over the reals on the maps $h_n D_j$ and the
+  isometry given by the complex structure. The preceding scalar identities identify
+  all the residuals. Since $\|x_n\|\to s>0$, the inverse norms converge to $1/s$ and
+  the two eventual assertions hold together.
+\end{proof}
+
+\begin{lemma}[Uniform tail for ordered words]
+  \label{thm:ufo_words}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_output_linear, BMSZ.Theory.Paper.JAMS.frequency_output_bounds}
+  \leanok
+  \uses{thm:ufo_units}
+  If for each word shorter than the defining matrix size the norm on $x_n$ is
+  uniformly bounded, then on a common tail the same holds on $u_n$, with a new
+  constant for each word.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each factor is complex linear. By induction the word commutes with the real
+  normalizing scalar, starting with the empty word. Multiply the original bound in
+  absolute value by $1/s+1$ using the preceding tail independent of the word.
+\end{proof}
+
+\begin{lemma}[Contradiction from the first output]
+  \label{thm:ufo_exclude}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_output_exclude}
+  \leanok
+  \uses{thm:ufo_words}
+  Under the domain test for all vectors, the height and projection bounds,
+  transport, skew symmetry, $h_n\to0$ and the prescribed scalar equations on the
+  domain, the preceding output estimates cannot hold simultaneously.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Shift all inputs by the same tail index. The all-vector inequality persists. Apply
+  the scalar equations to the shifted units. The preceding convergence and word
+  bounds supply the hypotheses of the domain contradiction with the same covector
+  throughout. Producing the output estimates and establishing integrated positivity
+  remain separate.
+\end{proof}
