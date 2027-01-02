@@ -10,9 +10,11 @@
     "ACAP3",
     "ACAP5",
     "GaussianPolynomials",
-    "ACV1",
+    "UnitaryTestTransfer",
+    "UnitaryTestDerivative",
     "UnitaryRectangleBound",
-    "UnitaryRectangleAction"
+    "UnitaryRectangleAction",
+    "PositiveCompactCompletion"
   ],
   "bmsz": {
     "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
@@ -30,17 +32,33 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Compact averaging in the Hilbert input and fixed-vector differentiation at (UT5). Both steps apply before iterating the integral quotient.",
   "proof": [
     {
-      "text": "Its compact-finite pair is a quotient of\n$\\mathcal A(M)$ where $M$ is the compact-finite part\nat the preceding step. Indeed polynomial Gaussians\nare Schwartz dense by V3. The preceding compact\ntypes are dense on the test space by applying\ncompact polynomial kernels (V1) on each outer\nSchwartz factor before taking the quotient.\nThus their algebraic tensor has dense image in\n$H_V$. Projection to any specified large compact\ntype preserves that image since the polynomial\nGaussians are compact finite. It has finite rank\nthere by admissibility of the balanced pair in H3.\nIts Hilbert range is\ntherefore already the polynomial image. All those\nvectors have the indicated Lie derivatives by\n(UT5). The same reasoning applies at the second\nstep, since the first output is zero or a quotient\nof the first algebraic pair. This proves the\ncompact comparison for the actual test spaces at\nboth stages, without a choice of globalization.",
+      "text": "Write $D$ for the image of the polynomial Gaussians tensored with $M$ in the first positive radical quotient. Here $M$ is the compact-finite pair of smooth vectors of the unitary input and lies in its test space. At each fixed test input $w$, the estimate in AP3 and positivity in AP5 make the map from a Schwartz wave to the quotient continuous for the Hilbert norm. Approximate the wave by polynomial Gaussians. For each such polynomial use UnitaryTestTransfer to replace $w$ by an element of $M$ in the quotient itself. This proves density of $D$ in the completion without any density assumption on $M$ in a finer test topology.",
       "uses": [
         "ACAP3",
         "ACAP5",
         "GaussianPolynomials",
-        "ACV1",
+        "UnitaryTestTransfer",
+        "UnitaryTestDerivative",
         "UnitaryRectangleBound",
-        "UnitaryRectangleAction"
+        "UnitaryRectangleAction",
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The polynomial tensor map kills compact differences by AP3 and the small diagonal Lie images by UnitaryTestDerivative. It intertwines the full large compact preimage and the large Lie letters because only the outer Schwartz factor is differentiated, continuously by AP3. Repeated derivatives on that factor give smooth Hilbert orbit maps. The large action preserves the polynomial pair at the level of the compact and infinitesimal operators by H1. Thus $D$ is a pair quotient of $\\mathcal A(M)$, admissible and of finite length by H3. Its positive form satisfies (UH1) by simultaneous invariance and differentiation. By PositiveCompactCompletion its Hilbert completion has exactly $D$ as compact-finite vectors. All of them are still in the test quotient by construction. The new coefficient bound is (UT6). Consequently the same proof applies at the next allowed width, including the case of zero image.",
+      "uses": [
+        "ACAP3",
+        "ACAP5",
+        "GaussianPolynomials",
+        "UnitaryTestTransfer",
+        "UnitaryTestDerivative",
+        "UnitaryRectangleBound",
+        "UnitaryRectangleAction",
+        "PositiveCompactCompletion"
       ],
       "elementary": false
     }

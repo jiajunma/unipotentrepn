@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryTestDerivative",
+  "kind": "statement",
+  "source": "A-2.1, (UT5), (UT7) and I33–35",
+  "statement": "On tensors of polynomial Gaussians with the smooth input pair M, the radical projection in (UT5) kills the diagonal small Lie images. This follows from the estimate at fixed test vectors even if differentiability on the smaller test space has not been proved.",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "ACAP3",
+    "UnitaryOscillator",
+    "UnitaryProductIntegral",
+    "UnitaryGroupHaar"
+  ],
+  "bmsz": {
+    "issue": 410,
+    "scope": "Both unitary jumps of width k at the selected signature. The test space is an invariant dense subspace of a given unitary input with (UT4) and contains its compact-finite pair of smooth vectors. Use the full compact preimage and the bits of A08.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/ac/unitary-integral.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT5), (UT7) and I33–35.",
+  "proof": [
+    {
+      "text": "Let $X$ be a real small Lie letter, $\\gamma_s=\\exp(sX)$, $w\\in M$, $u=d\\sigma(X)w\\in M$. Fix a test $\\psi\\otimes t$ in the second slot and write $B(\\phi,w)$ for its (UT5) pairing at $g=1$. By the translation identity,\n$$\n B(\\omega(\\gamma_s)\\phi,w)=B(\\phi,\\sigma(\\gamma_{-s})w).\n$$\nThe left side is differentiable at zero by Schwartz differentiability and (UT5) with $w$ fixed. For the right side, the Hilbert coefficient difference at $h$ equals $-\\int_0^s(\\sigma(h\\gamma_{-r})u,t)\\,dr$ by smoothness of $w$ in its unitary action.",
+      "uses": [
+        "ACAP3",
+        "UnitaryOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Integrate this difference against $(\\omega(h)\\phi,\\psi)$. For absolute integrability on a bounded $r$ interval change $h$ to $h\\gamma_{-r}$ in the inner integral. The new wave $\\omega(\\gamma_r)\\phi$ is bounded in every needed Schwartz seminorm, so AP3 with the fixed pair $u,t$ bounds the integral uniformly. Fubini gives the difference as $-\\int_0^s B(\\omega(\\gamma_r)\\phi,u)\\,dr$. Its derivative at zero is $-B(\\phi,u)$ by continuity. Therefore $d\\omega(X)\\phi\\otimes w+\\phi\\otimes u$ pairs to zero against every test. Complex linearity gives the result for all small letters. Compact differences already vanish by translation. This calculation needs no derivative of a curve with values in the test topology.",
+      "uses": [
+        "ACAP3",
+        "UnitaryProductIntegral",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

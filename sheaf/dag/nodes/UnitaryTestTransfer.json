@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryTestTransfer",
+  "kind": "statement",
+  "source": "A-2.1, (UT5), (UT7) and I33–35",
+  "statement": "For a polynomial Gaussian φ in the Hom oscillator, a single finite-translate kernel on the small compact group replaces every test input w by a compact-finite input w₀ without changing [φ⊗w] in the radical quotient (UT5). The only vector integral in the input is taken in its Hilbert space.",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryOscillator",
+    "UnitaryGroupHaar",
+    "UnitaryVectorIntegrals",
+    "ACAP3",
+    "UnitaryProductIntegral"
+  ],
+  "bmsz": {
+    "issue": 410,
+    "scope": "Both unitary jumps of width k at the selected signature. The test space is an invariant dense subspace of a given unitary input with (UT4) and contains its compact-finite pair of smooth vectors. Use the full compact preimage and the bits of A08.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/ac/unitary-integral.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT5), (UT7) and I33–35.",
+  "proof": [
+    {
+      "text": "Write $H=G_W$, let $C$ be its full compact preimage, and put $\\omega(h)=\\omega_{V,W}(1,h)$. The orbit of $\\phi$ under $C$ spans a finite-dimensional subspace of the polynomial Gaussians. On the finite-dimensional space of coefficients of $k\\mapsto\\omega(k^{-1})$ on that span choose a continuous function $b$ such that\n$$\n \\int_C b(k)f(k)\\,dk=f(1)\n$$\nfor every coefficient. Indeed the Gram matrix of a basis for the normalized compact integral is positive definite since nonempty opens have positive measure. Solve for $b$ in the conjugate basis. Its left and right translates have finite span by matrix multiplication. For $\\phi=0$ take $b=0$. For any $w$ in the dense invariant test space take $w_0=\\int_C b(k)\\sigma(k)w\\,dk$ in the input Hilbert space. Its orbit is obtained by left translations of $b$, so $w_0$ lies in the compact-finite pair $M$ and hence in the test space by hypothesis.",
+      "uses": [
+        "UnitaryOscillator",
+        "UnitaryGroupHaar",
+        "UnitaryVectorIntegrals"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Pair against $\\psi\\otimes t$ in (UT5) at $g=1$. Inserting $w_0$ and changing $h$ to $h'=hk$ gives the integral in $k,h'$ of\n$$\n b(k)(\\omega(h')\\omega(k^{-1})\\phi,\\psi)\n       (\\sigma(h')w,t).\n$$\nTo justify this order first integrate the absolute value using $h'=hk$ for each fixed $k$. Expand $\\omega(k^{-1})\\phi$ on its finite span. Its coefficients and $b$ are bounded, and (UT5) for each basis vector with $w,t$ gives a finite majorant after integration. Fubini now applies. The defining identity for $b$ recovers $\\phi$ in the inner $k$ integral. Thus every test pairing agrees with that of $\\phi\\otimes w$, proving equality in the radical quotient. This uses both compact sheets and does not require convergence of compact averages in the original test topology.",
+      "uses": [
+        "ACAP3",
+        "UnitaryProductIntegral",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

@@ -91,7 +91,11 @@ For (UT9) use [the doubled action](../../../sheaf/dag/nodes/UnitaryDoubleAction.
 [Gram charts](../../../sheaf/dag/nodes/UnitaryHermitianGram.json) and
 [absolute integration](../../../sheaf/dag/nodes/UnitaryGramAverage.json).
 [Uniform density](../../../sheaf/dag/nodes/UnitarySiegelImages.json)
-uses the sum over signatures.
+uses the sum over signatures. [Compact transfer](../../../sheaf/dag/nodes/UnitaryTestTransfer.json)
+and [Lie differentiation](../../../sheaf/dag/nodes/UnitaryTestDerivative.json)
+identify the polynomial image in each quotient.
+[The coefficient at the doubled diagram](../../../sheaf/dag/nodes/UnitaryDoubledSelection.json)
+then isolates one signature.
 
 ## Start at chapter 8
 

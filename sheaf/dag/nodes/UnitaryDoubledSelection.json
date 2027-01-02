@@ -1,0 +1,82 @@
+{
+  "id": "UnitaryDoubledSelection",
+  "kind": "statement",
+  "source": "A-2.1, (UT5), (UT7) and I33–35",
+  "statement": "Suppose k>0, k≥k′ and k≥the first height of c′. In the two unitary integral steps of width k with admissible finite-length compact-finite input M bounded by c′, the rank of the first radical quotient at every signed top F of columns (k,c′) equals m_{F⁻}(M) if its shortening has the input signature and is zero otherwise. This also holds with zero and higher multiplicities.",
+  "stmt_deps": [
+    "UnitaryDoubleSpace"
+  ],
+  "proof_deps": [
+    "ACAP3",
+    "ACAP5",
+    "UnitaryTestImage",
+    "ACAD7",
+    "PositiveParabolicInduction",
+    "UnitaryLeadingRank",
+    "UnitaryScalarRanks",
+    "UnitaryScalarSigns",
+    "ACB6"
+  ],
+  "bmsz": {
+    "issue": 410,
+    "scope": "Both unitary jumps of width k at the selected signature. The test space is an invariant dense subspace of a given unitary input with (UT4) and contains its compact-finite pair of smooth vectors. Use the full compact preimage and the bits of A08.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/ac/unitary-integral.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT5), (UT7) and I33–35.",
+  "proof": [
+    {
+      "text": "Use a unitary input on $W$ with the test space of (UT4) containing its smooth compact-finite pair $M$. Let $V'$ range once over each signature in dimension $N=n+k$, and let $Z$ be $W$ plus $k$ hyperbolic planes. Take the two actual radical quotients, with compact-finite parts $L_{V'}$ and $L_{Z,V'}$. Both times UnitaryTestImage applies. At the second step the preceding width and the bound's first height are $k$, and the bit on $V'$ is unchanged since $\\dim Z=n+2k$. Thus the bounds are $(k,c')$ and $(k,k,c')$, allowing zero. Taking compact-finite vectors in (UT7) identifies the direct sum of the $L_{Z,V'}$ with the normalized pair induction from $M$ and the trivial complex linear character in the prescribed split coordinates.",
+      "uses": [
+        "ACAP3",
+        "ACAP5",
+        "UnitaryTestImage",
+        "ACAD7",
+        "PositiveParabolicInduction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take $F$ at a fixed signature $V$. If $F^-$ has the wrong signature the first inequality I33 already gives zero. Otherwise write $E=F^-$. Add one kernel letter to every row of $F$ to obtain $D_F$. Its columns are $(k,k,c')$. From $E$ padded to $k$ rows it is obtained by lengthening every row by two, keeping each old generator and using the length-one generators of $F$ for the new length-two rows. Thus the increase in signature is $(k,k)$ as required for $Z$. I81–82 give the rank $m_E(M)$ on this precise signed orbit on the induced side. When $k=c'_1$ there are no new rows. At $n=0$ all final rows have length two, and the residual rank is the dimension at the point with its specified sheet.",
+      "uses": [
+        "UnitaryLeadingRank",
+        "UnitaryScalarRanks",
+        "UnitaryScalarSigns"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the coefficient at $D_F$ on the sum side. By additivity in the common bound it is the sum of the coefficients on the $L_{Z,V'}$. By I33 for the second quotient all terms are zero unless $V'$ has the signature of $D_F^-=F$. There is exactly one index of that signature. Using I33 once more for the first quotient gives\n$$\n m_E(M)=m_{D_F}(L_{Z,V})\\ \\le\\ m_F(L_V)\\ \\le\\ m_E(M).\n$$\nThis forces equality even when the common integer is zero. No isomorphism from the polynomial balanced pair onto either integral quotient is needed. The two surjections and this one coefficient of the actual comparison suffice.",
+      "uses": [
+        "UnitaryLeadingRank",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      },
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      }
+    ]
+  }
+}

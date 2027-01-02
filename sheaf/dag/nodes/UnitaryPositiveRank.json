@@ -9,17 +9,11 @@
     "UnitaryTestQuotient"
   ],
   "proof_deps": [
-    "UnitaryLeadingRank",
+    "UnitaryDoubledSelection",
     "UnitaryTestImage",
     "ACAP3",
     "ACAP5",
-    "ACAD7",
-    "UnitaryScalarSigns",
-    "UnitaryScalarRanks",
-    "ACB6",
-    "PositiveParabolicInduction",
-    "ACV1",
-    "GaussianPolynomials"
+    "UnitaryLeadingRank"
   ],
   "bmsz": {
     "issue": 410,
@@ -51,56 +45,27 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Use the symbol inequality and the two positive integral comparisons in lean/blueprint/papers/lifts/unitary-columns.md §I34.",
+  "proof_origin": "Rank one in the first quotient as a specialization of UnitaryDoubledSelection for the actual pair comparison (UT7).",
   "proof": [
     {
-      "text": "Assume that $M$ is realized on the compact-finite vectors\nof a unitary action of the prescribed group of $W$, with\nthe dense invariant test space, seminorms and coefficient\nbound (UT4) of chapter 35.\nSuppose the preceding width $k'$ satisfies $0\\le k'\\le k$,\nand that $M$ has a single top $E$ of rank one. Fix an\nalternating signed diagram $F$ with $F^-=E$, columns\n$(k,c')$ and signature that of $V$. We prove that the\n**first positive integral quotient** at this signature has\na single top $F$ of rank one, and is an allowed input for\nany next width at least $k$.\n\nFirst form the tests at every signature of dimension $N$.\nBy AP3–5 take the radical\nquotient for the semidefinite integral and complete it.\nFor the first and second steps the widths are both $k$.\nThe absolute estimate is on the representatives before\ntaking the radical. In the first integral the two squared\ncoefficient bounds after Haar have margins $2(2i-1)$ and\n$2(k-k'+1)$, $i\\ge1$, both positive. For the bound at a\ntranslate, writing $R=v_1$, the exponent in $u_i$ after\nsubtracting $2\\sum_{j>i}v_j$ is at most\n$-2i(u_i-R)_+$ since $k-k'\\ge0$. Integrating its polynomial\nfactor costs only a power of $1+R$. Adding back all the\nsubtractions and $-n\\sum_jv_j$ gives (UT6), which is\n(UT4) with $N,k$ in place of $n,k'$. This proves both\nthe estimate for the new test quotient, by taking infima,\nand absolute integrability for applying the same argument\nto the next original tensor. There is no strict inequality\nbetween consecutive widths. Empty radial lists incur no\ncost. Compact projections preserve the test space. Indeed\nthey act on the outer Schwartz factor of each representative.",
+      "text": "Take the unitary input with the hypotheses of (UT4) and H3. In particular its compact-finite pair $M$ lies in the test space, is smooth in the given Hilbert action and has the prescribed sector. Suppose $M$ is bounded by $c'$ with a unique signed top $E$ of rank one. Let $k\\ge\\max(k',c'_1)$, with first height zero for an empty list. At a specified extension $F$ of columns $(k,c')$ and signature $V$, shortening deletes one kernel letter per row, so $F^-=E$. For $k>0$, AP3 and AP5 and UnitaryTestImage give the actual first quotient with its next coefficient bound and compact-finite pair $L_V$. UnitaryDoubledSelection at $D_F$ gives\n$$\n 1=m_{D_F}(L_{Z,V})\\ \\le\\ m_F(L_V)\\ \\le\\ m_E(M)=1 .       \\tag{I35}\n$$\nThis proves nonvanishing at the specified signature independently of any simplicity assertion.",
       "uses": [
-        "UnitaryLeadingRank",
+        "UnitaryDoubledSelection",
         "UnitaryTestImage",
         "ACAP3",
         "ACAP5",
-        "ACAD7",
-        "UnitaryScalarSigns",
-        "UnitaryScalarRanks",
-        "ACB6",
-        "PositiveParabolicInduction",
-        "ACV1",
-        "GaussianPolynomials"
+        "UnitaryLeadingRank"
       ],
       "elementary": false
     },
     {
-      "text": "Let $L_V$ and $L_{Z,V}$ denote the compact-finite parts after\none and two lifts, respectively. The polynomial tensors are\ndense by Gaussian approximation on the new factor and\ncompact approximation on the preceding tests. Their image\nis stable under the large compact group. By H3 it has finite\nmultiplicities as a quotient of the balanced pair, since\nthe pairing kills the compact differences and diagonal Lie\nimages. Thus applying a compact type projection to this\ndense image gives a closed finite-dimensional space and\nfills the whole corresponding type in the Hilbert completion.\nThe orbit derivatives agree by the same absolute estimate\non Schwartz derivatives. This proves the required quotient\nstatement twice, allowing zero as an intermediate output.\nIn particular I33 applies at both steps.\n\nAdjoin $k$ hyperbolic planes to $W$ to form $Z$.\nIts size is $n+2k$ and its bit is $N\\bmod 2$. Thus the\ntwo successive Hom actions use the same group at $V$\nsince $n+2k\\equiv n\\bmod2$. Apply\n(UT7)\nto this single input. The square Gram integrals give a\npositive scalar per signature and the conull flag pairing\nidentifies the orthogonal sum with the normalized induction\nfrom $W$ and the trivial linear character. Taking compact\ntypes gives a pair identity by the preceding projection\nargument on the left and D3 on\nthe right. In particular **all** signatures are included.\nLinearity of the argument allows the zero representation.",
+      "text": "Any other contributing top must also shorten to $E$ by I33. Each nonempty row of $E$ determines the row one longer with the same generator, including the added alternating sign. These are all rows of length at least two. The remaining numbers of positive and negative one-letter rows are obtained by subtracting their signature from that of $V$. They are therefore fixed. This proves uniqueness even when rows of $E$ coincide. When $k=0$, the height bound forces $n=0$ and both prescribed bits are zero. The empty oscillator is the scalar line and (UT5) is the original form times the positive mass of the trivial group. The unique diagram is empty, its rank is unchanged and (UT4) has no radial variable. This handles the identity case separately from the positive-width use of I33.",
       "uses": [
-        "UnitaryLeadingRank",
+        "UnitaryDoubledSelection",
         "UnitaryTestImage",
         "ACAP3",
         "ACAP5",
-        "ACAD7",
-        "UnitaryScalarSigns",
-        "UnitaryScalarRanks",
-        "ACB6",
-        "PositiveParabolicInduction",
-        "ACV1",
-        "GaussianPolynomials"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "Add one kernel letter to each of the $k$ rows of $F$.\nThe resulting $D_F$ has generator counts $(0,F_1,F_2,\\ldots)$\nand columns $(k,k,c')$. Its signature is that of $W$ plus\n$(k,k)$, since it adds two letters to each of $k$ rows\nof $E$ padded with zeros. On the induced side use\nI81–82 at width $k\\ge c'_1$.\nEach extended row of $E$ keeps its generator, and the\nnew length-two rows have the signs $F_1$. This gives\ncoefficient one at $D_F$. On the other side of (UT7),\nI33 forces $m_{D_F}(L_{Z,V'})=0$ unless $V'$ has the\nsignature of $D_F^-=F$. There is only one summand of\nthat signature. Hence\n$$\n  1=m_{D_F}(L_{Z,V})\\ \\le\\ m_F(L_V)\\\n                         \\le\\ m_E(M)=1 .                        \\tag{I35}\n$$\nAll coefficients are at the same bound on the relevant\nspace. A second contributing first top at this signature\nwould have the same shortening $E$. Its rows of length\nat least two would coincide with those of $F$. Its rows\nof length one are then fixed by the two signature indices.\nThis proves uniqueness of the top and nonvanishing of the\nfirst positive pair. When $k=c'_1$ there are no new length-two\nrows in the double. For $W=0$ all $k$ final rows have\nlength two. The same argument applies at both endpoints.",
-      "uses": [
-        "UnitaryLeadingRank",
-        "UnitaryTestImage",
-        "ACAP3",
-        "ACAP5",
-        "ACAD7",
-        "UnitaryScalarSigns",
-        "UnitaryScalarRanks",
-        "ACB6",
-        "PositiveParabolicInduction",
-        "ACV1",
-        "GaussianPolynomials"
+        "UnitaryLeadingRank"
       ],
       "elementary": false
     }
