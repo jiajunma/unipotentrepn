@@ -8,13 +8,15 @@
   ],
   "proof_deps": [
     "ACSQ1",
+    "UnitaryScalarPosition",
+    "JAMSOscillator",
     "ACV3",
     "ACV4",
-    "ACV5",
+    "UnitaryMatrixPolar",
     "ACC1",
-    "JAMSLemma84",
-    "NilpotentCompactMultiplicity",
-    "JAMSOscillator"
+    "ClassicalRadialWords",
+    "UnitaryScalarCompactTests",
+    "UnitaryGroupHaar"
   ],
   "bmsz": {
     "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
@@ -34,58 +36,41 @@
   "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
   "proof": [
     {
-      "text": "For a wave $\\phi$ set\n$$\n             (j_S\\phi)(g)=(\\Omega(g^{-1})\\phi)(0) .           \\tag{RI5}\n$$\nThis is equivariant for the left action. The map\non waves is continuous for all derivatives on the\ncompact picture by smoothness of the given\noscillator and continuity of point evaluation.\nIt descends by (RI4). For $C,M$ multiply the\nright side by $\\det_R(g)$ on the extra copy.\n\nLet $p$ stabilize $L_0$ with matrix $a$ there.\nThe unipotent part acts by multiplication by a\nquadratic phase with value one at zero. This is\nobtained by conjugating the translations and\nmodulations by the phase, with differential the\nposition quadratic of V4. The Levi acts on\npositions by $z\\mapsto za^{-1}$. Its absolute\nreal determinant is $|\\det_{\\mathbf C}a|^{-d}$,\nby complexifying the real space of such maps,\nalso for the quaternionic matrices. Thus the\nvalue at zero of $\\Omega(p)\\phi$ acquires the\nfactor\n$$\n       |\\det_{\\mathbf C}a|^{d/2}\\ \\xi(p)\n       =\\Delta_R(p)^{1/2}\\chi(p),\\qquad\n       \\chi(p)=|\\det_{\\mathbf C}a|^{(d-l+\\epsilon)/2}\\xi(p).\n                                                               \\tag{RI6}\n$$\nIndeed the normalized substitution acquires the\ninverse square root of its Jacobian. The remaining\ncharacter has derivative zero on the Levi by the\nsame symmetrized quadratic calculation. Positive\npolar paths reduce it to the compact stabilizer,\non which $\\xi$ is the vacuum character by (RI5)\napplied to the Gaussian. Here the nilradical is the exterior square in the orthogonal case and the symmetric square in the symplectic case, by the upper block adjoint equation. Its real determinant is computed on its complexification. In a triangular basis each pair contributes its two diagonal weights, including the diagonal pair just in the symmetric case, giving $|\\det_{\\mathbf C} a|^{l-\\epsilon}$.",
+      "text": "For a wave $\\phi$ set\n$$\n             (j_S\\phi)(g)=(\\Omega(g^{-1})\\phi)(0) .           \\tag{RI5}\n$$\nThis is equivariant for the left action. The map\non waves is continuous for all derivatives on the\ncompact picture by smoothness of the given\noscillator and continuity of point evaluation.\nIt descends by (RI4). For $C,M$ multiply the\nright side by $\\det_R(g)$ on the extra copy.\n\nLet $p$ stabilize $L_0$ with matrix $a$ there.\nIn the position frame a unipotent element of the stabilizer fixes the position coordinate and the pure momentum vectors. It is $(q,p')\\mapsto(q,p'+Cq)$ with real symmetric $C$ by preservation of the symplectic form. Multiplication by $\\exp(-i x^t C x/2)$ conjugates $\\partial_q$ to $\\partial_q+i(Cq)\\cdot x$ and fixes the multipliers. Its derivative along $tC$ is exactly the symmetrized momentum product of V4, so the possible scalar ratio is one on this path. In particular the phase has value one at zero. The Levi acts on\npositions by $z\\mapsto za^{-1}$. Its absolute\nreal determinant is $|\\det_{\\mathbf C}a|^{-d}$,\nby complexifying the real space of such maps,\nalso for the quaternionic matrices. Thus the\nvalue at zero of $\\Omega(p)\\phi$ acquires the\nfactor\n$$\n       |\\det_{\\mathbf C}a|^{d/2}\\ \\xi(p)\n       =\\Delta_R(p)^{1/2}\\chi(p),\\qquad\n       \\chi(p)=|\\det_{\\mathbf C}a|^{(d-l+\\epsilon)/2}\\xi(p).\n                                                               \\tag{RI6}\n$$\nIndeed the normalized substitution acquires the\ninverse square root of its Jacobian. The remaining\ncharacter has derivative zero on the Levi by the\nsame symmetrized quadratic calculation. Positive\npolar paths reduce it to the compact stabilizer,\non which $\\xi$ is the vacuum character by (RI5)\napplied to the Gaussian. Here the nilradical is the exterior square in the orthogonal case and the symmetric square in the symplectic case, by the upper block adjoint equation. Its real determinant is computed on its complexification. In a triangular basis each pair contributes its two diagonal weights, including the diagonal pair just in the symmetric case, giving $|\\det_{\\mathbf C} a|^{l-\\epsilon}$.",
       "uses": [
         "ACSQ1",
+        "UnitaryScalarPosition",
+        "JAMSOscillator",
         "ACV3",
         "ACV4",
-        "ACV5",
-        "ACC1",
-        "JAMSLemma84",
-        "NilpotentCompactMultiplicity",
-        "JAMSOscillator"
+        "UnitaryMatrixPolar"
       ],
       "elementary": false
     },
     {
       "text": "In the two rows with $K_R^{\\rm mat}={\\rm U}(l)$\nlet $E$ denote the positive grading space. Use\nthe notation\n$$\n       u=s_-,\\quad v=s_+,\\qquad\n       \\alpha=(u-v)/2,\\qquad\n       \\zeta_S(k)=\\det_E(k)^\\alpha .                          \\tag{RI7}\n$$\nFor a half-integral exponent this denotes the\n$(u-v)$th power of the specified compact root.\nEquation (RI7) is the first vacuum character of\nV4 with the doubled space first in the Hom model.\nThe stabilizer in the first line of (RI1) acts\non $E$ by its real orthogonal matrix in the split\nframe, so its determinant is the sign of the\nreal determinant on the plane. The two possible\ncharacters there differ by this sign. Their\nsquares are respectively the sign for both\nchoices in $B$, and one for both choices in $D$.\nIncreasing $u$ by one and decreasing $v$ by one\ninterchanges them. In the last line the compact\nsymplectic determinant is one. In each product\nrow of (RI1) the vacuum character on $K_R$ is\ntrivial by the orthogonal convention or the\ncompact symplectic determinant. The extra\ndeterminant on $R$ is also trivial on the\nSiegel parabolic, since $a$ and its inverse\ntranspose occur together. These checks on\n$\\xi$ and the powers in (RI6) give exactly the\nparameters of (RB3), and the reciprocal value\n$-1/2$ at lower size in $C^*$.\nConsequently the right covariance in (RI5)\nis $\\Delta_R(p)^{-1/2}\\chi(p)^{-1}$.",
       "uses": [
-        "ACSQ1",
-        "ACV3",
-        "ACV4",
-        "ACV5",
         "ACC1",
-        "JAMSLemma84",
-        "NilpotentCompactMultiplicity",
-        "JAMSOscillator"
+        "ACV4",
+        "JAMSOscillator",
+        "UnitaryScalarPosition"
       ],
       "elementary": false
     },
     {
       "text": "For completeness the compact quotients in (RI1)\ncan be read directly from the planes. In the\ntwo product rows projection of a maximal plane\nto each definite summand is an isomorphism by\ndefiniteness and dimension. The resulting graph\nis an isometry. In the unitary compact rows\nthe plane with its positive metric is a real\nor quaternionic frame space. An orthonormal\nframe there and its compact rotation form a\nfull frame by isotropy and dimension, using\nquaternionic pairs in the last line. The compact\ngroup carries one such frame to any other, and\nthe stabilizer is precisely the frame changes\non the plane. Projecting to $E$ identifies\nthese with real orthogonal or compact symplectic\nmatrices. In fact the two halves of a rotated\northonormal pair give the two conjugate\neigenvectors after complexification. This proves\nthe assertions about the compact models, including\ntransport from a particular $L_0$ in (RB6).",
       "uses": [
-        "ACSQ1",
-        "ACV3",
-        "ACV4",
-        "ACV5",
         "ACC1",
-        "JAMSLemma84",
-        "NilpotentCompactMultiplicity",
-        "JAMSOscillator"
+        "ClassicalRadialWords",
+        "UnitaryScalarPosition"
       ],
       "elementary": false
     },
     {
-      "text": "Here are the compact multiplicities needed to\nrepresent functionals by (RI3). The image of the\npolynomial waves modulo its radical is a quotient\nof $(P_S)_{(\\mathfrak s,K_S)}$ by invariance\nand differentiation. It is admissible by V5 and W4. More explicitly the input is the\ntrivial line, the symbols have $zz^*=0$ on\npoints and hence $(z^*z)^2=0$. The invariant\ngenerators give finiteness over the output\npolynomial ring, and W1 gives the compact\nmultiplicities. This argument applies when\nthe scalar source in $M$ is taken on the matrix\nquotient. There are no genuine scalar relations\nleft in that source. By V3 polynomial waves\nare dense. Projection to any compact isotype\npreserves them. Their images on that type are\nfinite dimensional and therefore closed in the\nHausdorff quotient of the waves by the radical.\nThey are consequently the entire projected\nspace. Thus $Q_S$ is exactly the compact-finite\nmodule of this quotient. A functional on it\nsupported on finitely many compact types is\nrepresented by (RI3) with a polynomial wave\nby finite dimensional linear algebra. For a\ncontinuous functional on the test quotient\nsupported on those types the representation\nextends to all waves by projecting first.\nIn particular it applies to a pairing of (RI5)\nwith a compact-finite reciprocal section.",
+      "text": "UnitaryScalarCompactTests identifies the polynomial images with the full compact-finite subspaces of the positive quotients and represents all continuous tests there of finite compact span. In particular integration on $K_R$ against a compact-finite reciprocal section is continuous in the compact supremum norm and changes under $K_R$ in a finite span by translating that test. By equivariance of (RI5) its pullback has the required polynomial representative. The statement covers a zero pullback and both choices of determinant bit.",
       "uses": [
-        "ACSQ1",
-        "ACV3",
-        "ACV4",
-        "ACV5",
-        "ACC1",
-        "JAMSLemma84",
-        "NilpotentCompactMultiplicity",
-        "JAMSOscillator"
+        "UnitaryScalarCompactTests",
+        "UnitaryGroupHaar"
       ],
       "elementary": false
     }

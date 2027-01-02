@@ -1,0 +1,81 @@
+{
+  "id": "UnitarySmallerMinors",
+  "kind": "statement",
+  "source": "A-2.1, (RI2)–(RI11) and (RB4)–(RB16), vanishing on the doubled top",
+  "statement": "For $C^*$ in (RB3), take any finite-length input pair on $A$ in the indicated sector. The direct sum of the two successive polynomial lifts through the signatures of size $N-2$, and every quotient of this sum, has zero symbol localized at every point of rank at least $N-1$ on the final slice. This applies to all signed doubled tops.",
+  "stmt_deps": [
+    "JAMSScalarSeries",
+    "JAMSPairedBound",
+    "JAMSDoubledMembers"
+  ],
+  "proof_deps": [
+    "JAMSLemma84",
+    "ACV5",
+    "ACV4",
+    "ACB6",
+    "JAMSLemma103",
+    "UnitaryDoubleGeometry"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The four rows of (RB3) with N≥2 on the prescribed split group. Include both covers, the determinant twist and all even lower signatures of size N−2 in C*, including zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFamily.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisStarCompact.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (RI2)–(RI11) and (RB4)–(RB16), vanishing on the doubled top.",
+  "proof": [
+    {
+      "text": "Use a good filtration on the input, for instance words of bounded length on a finite compact generating span. Apply (W4) twice. The first lift has finite length and a good filtration even with no regularity of its moment map. On the final graded quotient target symbols act by the entries of $z^*z$ in trace coordinates, with $z:V_U\\to V_{S_-}$ on the complex polarized variables. Each slot of the product factors through the very same complex space of dimension $N-2$. In particular star here denotes the form adjoint and both matrices have polynomial entries.",
+      "uses": [
+        "JAMSLemma84",
+        "ACV5",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $(N-1)$st exterior powers the middle module over the polynomial ring is zero, by expansion on its $N-2$ basis elements. Every corresponding minor is consequently the zero polynomial after substitution, even before dividing out by the input equations or taking compact coinvariants. Thus the ideal of these minors annihilates the graded sum, including its nonreduced structure. On a quotient take the image filtration. Its graded is a quotient of that sum, so at a point with a nonzero such minor it is killed by a unit. Good filtration comparison gives this vanishing for every good filtration. At $N=2$ the minors are entries and the last moment is identically zero.",
+      "uses": [
+        "JAMSLemma84",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the last row $n=N-p$, $\\kappa=p$, $m=N+p$, and the first doubled column has height $p$. The dimension of the kernel is the number of Jordan chains, hence $p$ for every marking. Each top therefore has rank $m-p=N$, so the preceding localization applies independently of the signed orbit and of the lower signature.",
+      "uses": [
+        "JAMSLemma103",
+        "UnitaryDoubleGeometry"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "regular.?sequence|artin.?rees|associated.graded|Rees.?algebra|generic.?free|faithfully.?flat|Nakayama|Cohen.?Macaulay|formal.?completion",
+        "result": "457 hits on ideals, finite modules, flatness and graded constructions."
+      },
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      }
+    ]
+  }
+}

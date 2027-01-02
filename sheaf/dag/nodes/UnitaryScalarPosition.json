@@ -1,0 +1,85 @@
+{
+  "id": "UnitaryScalarPosition",
+  "kind": "statement",
+  "source": "A-2.1, (RI2)–(RI11) and (RB4)–(RB16), position and rotation",
+  "statement": "Write $V_R=L_0\\oplus L_0^\\perp$ using the positive metric. On $Z=\\operatorname{Hom}_{\\mathbf F}(L_0,V_S)$ the actual scalar oscillator has source action $\\phi(z)\\mapsto\\phi(s^{-1}z)$, including on all components. The ambient compact element $L_R$ exchanges the two Lagrangians, and evaluation at zero after a lift of it equals a nonzero scalar times the Lebesgue integral on $Z$.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ClassicalRadialWords",
+    "ACV3",
+    "JAMSOscillator",
+    "UnitaryMatrixPolar",
+    "ACV4",
+    "UnitaryGroupHaar",
+    "SchwartzFourier"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The four rows of (RB3) with N≥2 on the prescribed split group. Include both covers, the determinant twist and all even lower signatures of size N−2 in C*, including zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFamily.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisStarCompact.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (RI2)–(RI11) and (RB4)–(RB16), position and rotation.",
+  "proof": [
+    {
+      "text": "Use the right spaces over $\\mathbf F=\\mathbf R,\\mathbf H$ of the real forms, with $c=1,2$ respectively. The positive orthogonal complement of $L_0$ is $L_R L_0$ since the form has matrix $L_R$ up to sign, and $L_R^2=\\pm1$. It is again isotropic. Thus in maps from $V_R$ to $V_S$ the two subspaces supported on one or the other summand are Lagrangian. In the trace formula for the alternating form the form adjoint of a map supported on one summand lands in the other, so two maps on the same summand pair to zero. Each has half the real dimension. Take the first as position $Z$, and use its metric orthonormal basis and its mates under $Df=-\\eta_R L_S f L_R^{-1}$ as the position and momentum basis. In particular the annihilator equations and the polynomial times Gaussian space are those of the chosen metric.",
+      "uses": [
+        "ACC1",
+        "ClassicalRadialWords",
+        "ACV3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The source has absolute determinant one on $Z$ by the isometry equation, first on its defining space and then on each of the $\\ell/c$ columns, where $\\ell=\\dim_{\\mathbf C}L_0$. It acts on the dual space by inverse transpose. Substitution implements precisely these two transformations of derivatives and linear multipliers. Two such implementers on the Schwartz space agree up to scalar since their quotient preserves the joint annihilator line, commutes with all creators and agrees with that scalar on a dense subspace. On the compact part the substitution fixes the Gaussian. The source vacuum factor is one by the orthogonal convention in $B,D$, by the equal two grading dimensions of $R$ in $C,M,D^*$, and by the compact symplectic determinants in $C^*$. In $M$ the two deck signs cancel and Haar pushes forward with kernel mass one. Infinitesimally the symmetrization contributes minus half the real trace of the position letter to the substitution derivative, zero here by the determinant. The scalar ratio therefore has zero derivative and is one on the full compact subgroup. Polar contraction proves the assertion on every sheet.",
+      "uses": [
+        "JAMSOscillator",
+        "UnitaryMatrixPolar",
+        "ACV3",
+        "ACV4",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The element $L_R$ preserves the form, real structure and positive metric. Acting by inverse on the domain it exchanges the two summands. Hence in the paired coordinates its symplectic matrix has form $\\left(\\begin{smallmatrix}0&B\\\\-B^{-t}&0\\end{smallmatrix}\\right)$ with $B$ invertible. Factor it into $\\operatorname{diag}(B,B^{-t})$ following the quarter turn. Substitution with the inverse square root of the absolute Jacobian implements the first factor. Fourier transformation in the paired coordinates implements the second with the corresponding choice of sign, by integration by parts on derivatives and differentiation on multipliers. Its value at zero is a nonzero multiple of the integral. Uniqueness on the Gaussian and creator span gives the result for either lift. In dimension zero all three operations are nonzero scalars.",
+      "uses": [
+        "JAMSOscillator",
+        "SchwartzFourier",
+        "ACV3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "SchwartzMap.*fourier|analytic.*exp.*matrix|analytic.*matrix.*exp|schwartzmap.*integral|norm_of_strong.*integral|differentiable.*vector.*representation|convolution.*integrable|integral.*convolution|weakly.*contained|weak.containment|translate.*L[pP]|casimir.*central",
+        "result": "74 hits in the measure and analysis libraries. We give the group comparison explicitly."
+      }
+    ]
+  }
+}

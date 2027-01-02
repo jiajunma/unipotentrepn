@@ -1,0 +1,72 @@
+{
+  "id": "UnitaryScalarReciprocal",
+  "kind": "statement",
+  "source": "A-2.1, (RI2)–(RI11) and (RB4)–(RB16), pairing of reciprocal sections",
+  "statement": "For the actual Siegel parabolic of (RB3), let the reciprocal character be $\\chi^\\sharp=\\overline\\chi^{-1}$. The compact integral of $F(k)\\overline{H(k)}$ pairs the two normalized series invariantly, is nondegenerate on compact types, and yields continuous compact-finite tests from compact-finite $H$. In $C^*$ the lower series on the same $R$ is exactly this reciprocal.",
+  "stmt_deps": [
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "ACSQ2",
+    "JAMSSectionUpperReal",
+    "JAMSSectionJacobian",
+    "UnitaryGroupHaar",
+    "UnitaryVectorIntegrals",
+    "UnitaryCompactRows"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The four rows of (RB3) with N≥2 on the prescribed split group. Include both covers, the determinant twist and all even lower signatures of size N−2 in C*, including zero.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisFamily.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisStarCompact.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (RI2)–(RI11) and (RB4)–(RB16), pairing of reciprocal sections.",
+  "proof": [
+    {
+      "text": "The plane is real or quaternionic and maximal, so use the one-plane factorization with no residual coordinates. Write $f(k)=F(k^{-1})$, $h(k)=H(k^{-1})$. For $kg=p l$ the translate by $g$ has first value $F(l^{-1}p^{-1})=\\delta(p)^{1/2}\\chi(p) f(l)$. For the second value use $\\chi^\\sharp$. Their product after conjugating the second is $\\delta(p) f(l)\\overline{h(l)}$. This is exactly the absolute Jacobian of $k\\mapsto l$ in the full compact group. Apply the change of variables and invariance of compact Haar under inversion. A compact stabilizer, including its deck elements, has $\\delta=1$ and identical values of the two characters, so the two compact function spaces coincide. For $C^*$ the stabilizer determinant is one. The exponent changes from $1/2$ to $-1/2$ when $d$ changes from $N$ to $N-2$ at $\\ell=N$, including $N=2$.",
+      "uses": [
+        "ACSQ2",
+        "JAMSSectionUpperReal",
+        "JAMSSectionJacobian"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The product of the compact supremum norms bounds the integral for Haar probability. Test a nonzero section by the same compact function in the other picture. The square has strictly positive integral by positivity on an open set. Compact equivariance preserves the finite span of a test in the second variable, conjugating its scalars. Distinct compact types are orthogonal by the coefficient projectors. Differentiating the group identity in any real direction gives opposite signs for the two infinitesimal actions since all derivatives are continuous on the compact domain.",
+      "uses": [
+        "UnitaryGroupHaar",
+        "UnitaryVectorIntegrals",
+        "UnitaryCompactRows"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      }
+    ]
+  }
+}

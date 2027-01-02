@@ -8,8 +8,11 @@
   ],
   "proof_deps": [
     "ACSQ2",
+    "UnitaryScalarCompactTests",
     "ACSQ4",
-    "ACSQ5"
+    "ACSQ5",
+    "UnitaryScalarReciprocal",
+    "UnitaryScalarLowerArrow"
   ],
   "bmsz": {
     "scope": "JAMS 7.9 and 7.10 with A02–A04. N≥2, odd for B and even otherwise. Use all of (RB3) including both ordinary signs or genuine roots, cancellation on the scalar matrix source in M, both orthogonal twists and the lower size N−2 on the same ambient group.",
@@ -24,23 +27,24 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_scalarimage.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Assembly of (RI2) from the explicit evaluation maps and the transpose (RI11) on pairs.",
   "proof": [
     {
-      "text": "It remains to obtain the arrow from the smaller\npolynomial spaces in (RI2). For $C^*$ denote\nthe reciprocal series by $D'$, and let\n$j_-:\\bigoplus Q_{S_-}\\to D'$ be the sum of the\nlower evaluation maps. On the two compact\npictures the integral\n$$\n         (F,H)_K=\\int_{K_R}F(k)\\overline{H(k)}\\,dk\n$$\nfor $F\\in D,H\\in D'$ is invariant for the pair.\nIndeed the two powers\nof the positive determinant cancel and the half\nmoduli give the density on the flag. Define the\nmap $T:D\\to\\bigoplus Q_{S_-}$ by\n$$\n       B_-(TF,q)=(F,j_- q)_K,\\qquad\n                     B_-=\\bigoplus_{S_-} B_{S_-}.           \\tag{RI11}\n$$\nFor each $F$ the right side only sees finitely\nmany compact types. The representation by the\npositive scalar Haar form was proved after\n(RI7), so this gives a unique $TF$. Compact\ncovariance is immediate. For a real Lie letter\n$A$, differentiating the pairing gives\n$$\n   B_-(T(AF),q)=-(F,j_-(Aq))_K\n                 =-B_-(TF,Aq)=B_-(A(TF),q).\n$$\nThis proves Lie covariance. By (RI10) and\ndisjointness, $\\ker T=W$ on the nose. Indeed\nthe lower images are the compact orthogonal\ncomplement of the upper ones. Consequently $T$\nidentifies $D/W$ with a submodule of the positive\ndirect sum.",
+      "text": "Take as maps on waves the evaluations (RI5) with the twist from (RI6)–(RI7). They descend to the specified positive quotients and pull compact-finite functionals back to pairings with polynomial classes. Their compact-finite images are exactly those computed by the creation polynomials. For $B,D$ the two series are exhausted separately by ACSQ4. For $C,M$ ACSQ5 uses both copies on the same source to account for both parities. It gives the single series for $D^*$ as well. Hence $W=D$ in the first three rows.",
       "uses": [
         "ACSQ2",
+        "UnitaryScalarCompactTests",
         "ACSQ4",
         "ACSQ5"
       ],
       "elementary": false
     },
     {
-      "text": "Finally project orthogonally onto $\\operatorname{im}T$\nin each finite compact isotype. This is a map\nof pairs, since the perpendicular is stable\nunder all real Lie letters by skew adjointness\nand then under their complex span. Compose\nthe smaller polynomial quotient maps with this\nprojection and $T^{-1}$ on the image. This is\nthe required surjection in (RI2), including\nthe scalar line for $N=2$. \nIn particular the lower bound (RB2) can use\nthe scalar maps on this one split space, with\nno claim about closedness of images of a\ncompleted tensor product.",
+      "text": "For $C^*$ the series with the smaller sources is the reciprocal on the very same compact quotient. The complementary weight lists of (RI10) identify the kernel of the lower transpose with $W$. The pair projection and inverse on its image in UnitaryScalarLowerArrow give the last surjection of (RI2), including the trivial source at $N=2$. This is exactness at $D$ and $D/W$. No joint injectivity assertion is required.",
       "uses": [
-        "ACSQ2",
         "ACSQ4",
-        "ACSQ5"
+        "UnitaryScalarReciprocal",
+        "UnitaryScalarLowerArrow"
       ],
       "elementary": false
     }

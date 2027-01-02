@@ -13,8 +13,12 @@
     "ACSQ1",
     "ACSQ2",
     "ACSQ6",
+    "UnitaryScalarReciprocal",
+    "UnitaryScalarCompactTests",
+    "UnitaryScalarLowerArrow",
     "ACC1",
-    "ACC8m"
+    "ACC8m",
+    "UnitaryScalarPosition"
   ],
   "bmsz": {
     "issue": 3,
@@ -45,26 +49,27 @@
   "proof_origin": "The two orders of integration on the specified block system of JAMS Section 7, on compact-finite modules as in chapter 39 (RB4–RB5).",
   "proof": [
     {
-      "text": "Use the compact-finite statement (RI2) of\nchapter 42. It gives on these spaces\n$$\n   \\bigoplus_i Q_i \\xrightarrow{\\ j\\ } D=\\bigoplus_j D_j\n          \\longrightarrow D_-\\longrightarrow 0 .             \\tag{RB4}\n$$\nHere $D_-$ denotes the cokernel. It is zero\nexcept possibly in $C^*$, where it is covered\nby the sum of the scalar polynomial coinvariants\nfor the even signatures of size $N-2$. Size zero\nis included. This is right exact. The calculation\nof $j$ in (RI5) uses the prescribed oscillator\non the actual test waves. In particular a compact\ntest on the Siegel series pulls back continuously\non the waves and is represented by a polynomial\ntest under scalar Haar averaging, by SQ1 and\nSQ2. The compact images are computed in\nSQ3--SQ5, and SQ6 gives the asserted\nsurjection from the lower terms.\nThe last section of chapter 42 also proves\nthese properties for the maps already constructed\nin Lean. One may use those maps for $j$ throughout,\nincluding the tests in (RB14)--(RB15) and the\nmatching projection to $D_-$ in (RB16). The\npullback test uses the pairing and equivariance,\nwith no prescribed scalar on an intertwiner.",
+      "text": "Use the actual maps $j_i$ of (RI5), including the specified determinant on the extra copy. Put $W=\\sum_i j_i Q_i$ and $D_-=D/W$. Then\n$$\n \\bigoplus_i Q_i\\xrightarrow{\\sum j_i} D=\\bigoplus_j D_j\\longrightarrow D_-\\longrightarrow0 .\n \\tag{RB4}\n$$\nBy ACSQ6 the quotient vanishes in the first three rows. In $C^*$ take the arrow from all even signatures of size $N-2$ given by UnitaryScalarLowerArrow on this same $R$. For every compact-finite reciprocal section $H$, (RI5) and compact pairing pull the test back continuously to Schwartz waves, killing the Haar radical by ACSQ1. Its compact span is finite by UnitaryScalarReciprocal. By UnitaryScalarCompactTests the pullback is precisely $B_S(-,q)$ for a polynomial class $q$. Thus (RB14)–(RB15) may use these maps and (RB16) the quotient by their joint image. This construction needs neither equality of the radical with the closed span of source differences nor a normalization of another intertwiner.",
       "uses": [
         "UnitaryDoubleGeometry",
         "ACSQ1",
         "ACSQ2",
         "ACSQ6",
-        "ACC1",
-        "ACC8m"
+        "UnitaryScalarReciprocal",
+        "UnitaryScalarCompactTests",
+        "UnitaryScalarLowerArrow"
       ],
       "elementary": false
     },
     {
-      "text": "Here are the checks on the specialization. The\nsignature rules give $N$ odd in $B$ and even\notherwise, and the balanced form on $R$ has\nexactly the half dimension in (RB3). The two\northogonal odd summands in the $M$ row give\nthe full even group. In the $B$ row use the\ncompact root on $R$ and the inverse root for\nthe sign-reversed $A$ block, since $L$ has\nchanged sign there. The compact determinant\nidentities extend along the positive polar paths\nas in C8. A matrix group has its subspace\ntopology, the signatures are those of the forms\nby C1, and the real Lie directions lift through\nthe identity on the finite cover. Changing the exterior\nblocks keeps the scalar quotient on the same\nsplit space. To see it, choose the split isometry\nby mapping orthonormal paired frames and use the\nsame ambient Schwartz space. The scalar quotient\nuses only the intermediate action. Transport the\nSiegel plane by a compact element. Right translation\nin the left action model identifies the sections\nand conjugates the scalar characters by their\ndeterminants, as in (RI6). This proves (RB4)\non the chosen plane.\n\nOn each upper oscillator the scalar quotient\npairing is, up to positive Haar normalization,\n$$\n    ([\\Phi],\\overline{[\\Psi]})_{Q_i}\n          =\\int_S (\\Omega_i(s)\\Phi,\\Psi)\\,ds .              \\tag{RB5}\n$$\nHere the integral uses the matrix source as\njust specified. It is the absolutely convergent\nintegral (RI3). The kernel used here is its\nradical by definition. We need only the implication\nin (RI4) to descend the section maps. The argument\nfor all four rows uses the same doubled group\nand the prescribed signatures.",
+      "text": "Here are the checks on the specialization. The\nsignature rules give $N$ odd in $B$ and even\notherwise, and the balanced form on $R$ has\nexactly the half dimension in (RB3). The two\northogonal odd summands in the $M$ row give\nthe full even group. In the $B$ row use the\ncompact root on $R$ and the inverse root for\nthe sign-reversed $A$ block, since $L$ has\nchanged sign there. The compact determinant\nidentities extend along the positive polar paths\nas in ACC8m. A matrix group has its subspace\ntopology, the signatures are those of the forms\nby C1, and the real Lie directions lift through\nthe identity on the finite cover. Changing the exterior\nblocks keeps the scalar quotient on the same\nsplit space. To see it, choose the split isometry\nby mapping orthonormal paired frames and use the\nsame ambient Schwartz space. The scalar quotient\nuses only the intermediate action. Transport the\nSiegel plane by a compact element. If $L'_0=kL_0$, identify the position frames by $k$ and transport evaluation by $\\operatorname{ev}'=\\operatorname{ev}\\circ\\Omega(k^{-1})$. Then $j'(\\phi)(g)=j(\\phi)(gk)$, with the same identity for the twisted action when transport includes its determinant. A change of normalization of the vacuum only introduces a nonzero constant. Conjugation takes the stabilizer character and half modulus to the ones in (RI6). This proves (RB4)\non the chosen plane.\n\nOn each upper oscillator the scalar quotient\npairing is, up to positive Haar normalization,\n$$\n    ([\\Phi],\\overline{[\\Psi]})_{Q_i}\n          =\\int_S (\\Omega_i(s)\\Phi,\\Psi)\\,ds .              \\tag{RB5}\n$$\nHere the integral uses the matrix source as\njust specified. It is the absolutely convergent\nintegral (RI3). The kernel used here is its\nradical by definition. We need only the implication\nin (RI4) to descend the section maps. The argument\nfor all four rows uses the same doubled group\nand the prescribed signatures.",
       "uses": [
         "UnitaryDoubleGeometry",
+        "ACC1",
+        "ACC8m",
         "ACSQ1",
         "ACSQ2",
-        "ACSQ6",
-        "ACC1",
-        "ACC8m"
+        "UnitaryScalarPosition"
       ],
       "elementary": false
     }
