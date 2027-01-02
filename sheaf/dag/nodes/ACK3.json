@@ -6,28 +6,38 @@
   "stmt_deps": [
     "ACReesSpecialization"
   ],
-  "proof_deps": [],
+  "proof_deps": [
+    "UnitaryReesCokernel",
+    "UnitaryReesClearing"
+  ],
   "bmsz": {
     "scope": "Finite modules over finite type complex algebras, with rational actions of the indicated algebraic groups. Retain components.",
     "issue": 363,
     "mode": "split",
     "sources": [
-      "lean/blueprint/papers/ac/strictness.md"
+      "lean/blueprint/papers/ac/strictness.md",
+      "lean/CombUnipotent/AC/FirstSymbolHomology.lean",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/SymbolLocalization.lean"
     ],
     "corrections": [],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/ac/strictness.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Filtered cokernel comparison by clearing individual numerator certificates. The connecting map agrees with first_kernel and the fraction formula with symbol_isomorphism.",
   "proof": [
     {
-      "text": "This is the algebraic step of #363. Let $C_2\\to C_1\\to C_0$ be a complex of modules with exhaustive increasing filtrations, compatible with an action of a filtered ring. Assume the differentials preserve the indicated levels and commute with that action. Write $B$ for the commutative associated graded ring. Give $H_0$ the image filtration. Then\n$$\n H_1(\\operatorname{gr}C_\\bullet)_S=0\n \\quad\\Longrightarrow\\quad\n H_0(\\operatorname{gr}C_\\bullet)_S\n \\ \\xrightarrow{\\ \\sim\\ }\\ (\\operatorname{gr} H_0)_S\n \\tag{K3}\n$$\nfor every multiplicative subset $S$ of $B$. Subscripts in (K3) denote commutative localization. No finiteness of the $C_j$ is required.\n\nForm the Rees terms $L_i=\\sum_n F_nC_i\\,t^n\\subseteq C_i[t,t^{-1}]$, allowing all integers and only finite Laurent sums. Write $H=\\operatorname{coker}(L_1\\to L_0)$. The central parameter $t$ is injective on each $L_i$. Reduction modulo $t$ identifies $H/tH=H_0(\\operatorname{gr} C_\\bullet)$. There are two distinct statements to prove about torsion.",
-      "uses": [],
-      "elementary": true
+      "text": "Let $C_2\\xrightarrow i C_1\\xrightarrow d C_0$ have the indicated exhaustively filtered compatible action. Take $B$ to be the commutative associated graded ring and use the image filtration on $H_0=C_0/dC_1$. The comparison is induced by projecting coefficients in the same degree. By UnitaryReesCokernel it is onto, with kernel the image of shift torsion in the Rees cokernel modulo $t$.",
+      "uses": [
+        "UnitaryReesCokernel"
+      ],
+      "elementary": false
     },
     {
-      "text": "1. $H_1(\\operatorname{gr} C_\\bullet)$ maps onto $T_1=\\ker(t:H\\to H)$. For a lifted cycle $z\\in L_1$ write $d z=t u$ with $u\\in L_0$. Send the cycle to the class of $u$. Changing a lift by $t v$ adds $d v$. Adding a lifted boundary does not affect the value since $d^2=0$. Conversely any class killed by $t$ has such an expression. This is a $B$-linear map, with the evident degree shift, since the differentials commute with the filtered action.\n2. Let $T_j=\\ker(t^j:H\\to H)$ and $T=\\bigcup_j T_j$. The Rees module of $H_0$ with its image filtration is $H/T$. Indeed $H$ maps onto it by the filtration definition. A lifted element mapping to zero is a boundary after inverting $t$, since exhaustion recovers the original modules there. Clearing its finitely many denominators puts it in $T$. The converse holds by injectivity of $t$ on the image Rees module.\n\nThe kernel of the map in (K3) before localization is the image of $T$ in $H/tH$. The successive quotients $T_j/T_{j-1}$, $j\\ge1$, embed in $T_1$ by multiplication by $t^{j-1}$. They are $B$-modules. Each successive quotient of the images of the $T_j$ in $H/tH$ is a quotient of the corresponding $T_j/T_{j-1}$. These quotients vanish upon localization by step 1. By finite induction the image of each $T_j$ vanishes there, and each element of the union belongs to one such image. This proves (K3) since the comparison is always onto. In particular the argument never localizes the noncommutative Rees ring and never assumes that a single power of $t$ kills $T$.",
-      "uses": [],
-      "elementary": true
+      "text": "For every homogeneous symbol of degree $r$ choose a representative $a$ of filtration degree at most $r$. On a finite Rees sum let it act by $v t^n\\mapsto (a v)t^{n+r}$. This commutes with the shift and intertwines $d$. A different representative changes the result by a shift multiple. Every symbol is a finite sum of homogeneous symbols, so adding lifts gives the individual denominator lifts for every multiplicative set $S$ in $B$. If $H_1(\\operatorname{gr} C_\\bullet)_S=0$, UnitaryReesClearing now gives\n$$\n H_0(\\operatorname{gr} C_\\bullet)_S\n \\xrightarrow{\\sim}(\\operatorname{gr} H_0)_S .\n \\tag{K3}\n$$\nIn particular $S$ may be the complement of a nonhomogeneous maximal ideal. No finite generation, common shift bound, or localization of the filtered operator algebra is needed.",
+      "uses": [
+        "UnitaryReesClearing"
+      ],
+      "elementary": false
     }
   ],
   "mathlib_searches": {

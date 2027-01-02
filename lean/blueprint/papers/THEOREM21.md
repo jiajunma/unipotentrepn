@@ -136,7 +136,7 @@ the reduced orbit ideal. Its action on the last nonzero layer
 of the cyclic module still detects nilpotent thickness.
 In [SR2](ac/single-reduction.md) differentiate only in the
 matrix variables. First relations hold over the whole smaller
-symbol ring at the joint points. [SR5](ac/single-reduction.md)
+symbol ring at the joint points. Use [the Rees cokernel](../../../sheaf/dag/nodes/UnitaryReesCokernel.json) and [individual denominator lifts](../../../sheaf/dag/nodes/UnitaryReesClearing.json) in (K3). For (DC3f)–(DC3g) use [exact completion](../../../sheaf/dag/nodes/UnitaryAdicExact.json), [the flat extension](../../../sheaf/dag/nodes/UnitaryAdicFlat.json) and [the coordinate test](../../../sheaf/dag/nodes/UnitaryAdicChart.json) at the specified point. [SR5](ac/single-reduction.md)
 uses the second induction assertion only after proving the
 support equality, as in [GQ4](parabolic/reduction.md).
 
