@@ -1,0 +1,65 @@
+{
+  "id": "UnitaryCompactDenseRange",
+  "kind": "statement",
+  "source": "A-2.1, compact images in (V6)",
+  "statement": "For a continuous Fréchet action of a compact matrix group, a dense invariant locally finite subspace with finite compact multiplicities equals the compact-finite subspace. For a continuous equivariant surjection between such Fréchet actions, every compact-finite vector has a compact-finite preimage, without an admissibility requirement on either space.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [
+    "UnitaryCompactRows",
+    "ACCFM1",
+    "ACFA4",
+    "ACV1"
+  ],
+  "bmsz": {
+    "issue": 342,
+    "scope": "The compact groups and full preimages used in the actual oscillator and radical quotients. All spaces in the assertion are Hausdorff.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/quotients.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact images in (V6).",
+  "proof": [
+    {
+      "text": "For a simple compact type $\\tau$ use the sum $p_\\tau$ of the diagonal averages from UnitaryCompactRows. This is a continuous operator on a continuous Fréchet action. Indeed on the compact parameter set each output seminorm on the family of translates is bounded by a continuous input seminorm by equicontinuity. Integration against the finite coefficient function is bounded by the same seminorm times a fixed constant. For an arbitrary vector the translates of $p_\\tau v$ lie in a finite span since the translated kernel has that property. On the dense compact-finite subspace the finite matrix calculation shows $p_\\tau^2=p_\\tau$, hence also on the whole space by continuity. Applying the same calculation to the finite span of $p_\\tau v$ shows that it consists only of copies of $\\tau$. The argument includes a full compact preimage with multiple components.",
+      "uses": [
+        "UnitaryCompactRows",
+        "ACCFM1",
+        "ACFA4",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the given dense subspace $D$ the range $p_\\tau D$ is finite dimensional. It is closed in the ambient Hausdorff space. Indeed on a finite-dimensional subspace choose a continuous seminorm bounded below on a Euclidean unit sphere, by covering the sphere by finitely many neighborhoods of positive seminorm and taking their sum. Convergence in the ambient space then forces convergence of the coordinates. Consequently $p_\\tau D$ contains $p_\\tau v$ for every $v$ by density. Each compact-finite vector is a finite sum of these projections on its finite orbit span, proving the first claim. For a surjection lift such a vector arbitrarily. Apply to the lift the finite sum of the projections corresponding to the types of the vector. Integration commutes with the given continuous map, so the resulting compact-finite vector maps to the original vector. Neither passage requires a choice of smooth realization of an abstract pair.",
+      "uses": [
+        "UnitaryCompactRows"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      }
+    ]
+  }
+}

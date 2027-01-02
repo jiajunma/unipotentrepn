@@ -1,0 +1,64 @@
+{
+  "id": "UnitaryCompactRows",
+  "kind": "statement",
+  "source": "A-2.1, (JH1)–(JH4) on the polynomial lift",
+  "statement": "For each irreducible compact type τ, its coefficient averages act as matrix units on all copies of τ and as zero on the other types. If e is a diagonal unit, v≠0 belongs to eD and D is a finite compact module, every vector of eP for a locally finite compact module P is T(v) for an equivariant T:D→P.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [
+    "ACCFM1",
+    "ACFA1",
+    "ACV1"
+  ],
+  "bmsz": {
+    "issue": 316,
+    "scope": "Classical isometry pairs in Table 2.1. Use admissible modules with the full compact actions and the prescribed deck characters. Work on algebraic tensor products throughout the graph comparison.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (JH1)–(JH4) on the polynomial lift.",
+  "proof": [
+    {
+      "text": "On finite compact modules use invariant norms from ACCFM1 and orthonormal bases. Put $d=\\dim\\tau$. The averages\n$$\n e_{ab}=d\\int\\overline{\\tau(k)_{ab}}\\,\\pi(k)\\,dk\n$$\nare defined on finite orbit spans and commute with intertwiners. To evaluate them on a simple $\\pi$, average the map $T$ sending the $b$th basis vector of $\\tau$ to the $j$th basis vector of $\\pi$ and the others to zero, using $\\pi(k)T\\tau(k)^{-1}$. The average intertwines, so is zero for inequivalent simples by its kernel and image. For $\\pi=\\tau$ it is scalar by subtracting an eigenvalue and taking the kernel. Its trace equals the trace of $T$, so it is $(\\delta_{bj}/d)I$. Reading the $(i,a)$ entry gives precisely the action of $e_{ab}$ on the $j$th basis vector. This proves the assertion on every finite span, hence on their union, and uses all components of the compact group.",
+      "uses": [
+        "ACCFM1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix $e=e_{aa}$. Take a finite invariant span of the desired vector of $eP$ and split this span and $D$ into orthogonal sums of simple modules. On the $\\tau$ parts use coordinates $\\tau\\otimes U$ and $\\tau\\otimes U'$ for the two multiplicity spaces. The vector $v$ is the $a$th basis vector tensored with a nonzero $u\\in U$, and the desired vector has the same first factor with some $u'\\in U'$. Send $u$ to $u'$ by a linear map on the multiplicity spaces, use identity on $\\tau$, and set the map zero on the other types. This gives $T$. The real compact intertwiners are also intertwiners of the regular complexifications by ACV1. If the target was one homogeneous component this construction stays in that component.",
+      "uses": [
+        "ACCFM1",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "invariant.?tensor|tensor.?invariant|harmonic.?tensor|trace.?free.?tensor|Wick.?formula|Brauer.?algebra|orthogonal.?invariant|unitary.?invariant|symplectic.?invariant|Schur.?Weyl|First.?Fundamental.?Theorem.*Invariant|compact.?symplectic|Weyl.?contraction",
+        "result": "89 lines, all in RepresentationTheory/Coinvariants.lean, Induced.lean and three GroupHomology files. They concern coinvariants and induced modules. The compact tensor spanning assertion is proved here."
+      }
+    ]
+  }
+}

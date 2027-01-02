@@ -8,7 +8,9 @@
   ],
   "proof_deps": [
     "ACV5",
-    "JAMSLemma84"
+    "JAMSLemma84",
+    "UnitaryCompactRows",
+    "ACCFM1"
   ],
   "bmsz": {
     "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
@@ -23,13 +25,25 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "The finite compact support of each contracted vector and the balanced algebraic presentation in V5.",
   "proof": [
     {
-      "text": "Let $X^\\vee$ be the sum of the duals of its compact\nisotypes, extended by zero on the others. Give it the\ninverse transpose compact action and negative transpose\ninfinitesimal action. For each compact type only finitely\nmany other types can map to it by Lie letters, by\ntensoring with the dual of the finite adjoint module.\nThus $X^\\vee$ is a pair. Its restricted bidual is $X$\nby finite multiplicities. A proper submodule misses a\nsubspace in some finite isotype, and hence has a nonzero\nannihilator in the restricted dual. This proves simplicity\nof $X^\\vee$.\n\nThere is a linear identification\n$$\n  \\operatorname{Hom}_{(\\mathfrak y,K_Y)}(A(X),Y)\n   \\simeq\n  \\operatorname{Hom}_{\\rm pairs}(P,X^\\vee\\otimes Y).           \\tag{JH2}\n$$\nContract the first factor with $X$. Conversely the\nmap $x\\mapsto b(p,x)$ coming from a balanced bilinear\nmap vanishes on every compact type of $X$ except the\nduals of the types in the finite source compact span\nof $p$. Indeed on this span the pairing with $X$ is\ninvariant, with trivial source action on $Y$. This\ngives an ordinary finite tensor for each $p$. The\nbalancing identities are exactly equivariance with\nthe two dual actions just specified.",
+      "text": "Write $X$ as the algebraic sum of its compact isotypes using UnitaryCompactRows. Each is finite dimensional by admissibility. Let $X^\\vee$ be the sum of their ordinary duals extended by zero outside that isotype. Use inverse transpose on the compact and negative transpose on Lie letters. For any fixed receiving compact type $\\tau$, a type $\\rho$ contributing through Lie letters has a nonzero map $\\mathfrak g\\otimes\\rho\\to\\tau$ by covariance, hence occurs in the finite $\\mathfrak g^*\\otimes\\tau$ by adjunction. Finitely many types suffice for every element of the restricted dual. Thus the transposed action stays in that sum. The bracket and covariance follow by transposition. Evaluation identifies $X$ with its restricted bidual. If a nonzero proper subpair of $X^\\vee$ existed, it would miss a subspace in a finite isotype because it is stable under the isotypic projections. A nonzero vector in the bidual would annihilate it. This annihilator is a proper nonzero subpair of $X$, impossible.",
       "uses": [
         "ACV5",
-        "JAMSLemma84"
+        "JAMSLemma84",
+        "UnitaryCompactRows",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the algebraic quotient $A(X)$ of V5 and W4. Contract the first tensor factor of a product arrow $P\\to X^\\vee\\otimes Y$ against $X$. This gives a bilinear map balanced for the compact and Lie relations, because contragredient action makes evaluation invariant. For the converse let $b(p,x)$ be the resulting balanced map obtained from an arrow $A(X)\\to Y$. On the finite first-compact span $D$ of $p$, it vanishes against every compact type of $X$ except duals of types in $D$. Indeed a scalar test on $Y$ gives a compact intertwiner into $D^*$, and scalar tests separate vectors. Thus $x\\mapsto b(p,x)$ is supported on a finite sum of finite-dimensional isotypes and corresponds to an ordinary tensor in $X^\\vee\\otimes Y$. The identifications on larger finite spans agree by evaluation. The two balancing relations give the two source equivariances and target equivariance is unchanged. These inverse linear maps give\n$$\n \\operatorname{Hom}(A(X),Y)\\simeq\n \\operatorname{Hom}_{\\rm product}(P,X^\\vee\\otimes Y).          \\tag{JH2}\n$$\nNo full algebraic dual or completed tensor is required.",
+      "uses": [
+        "ACV5",
+        "JAMSLemma84",
+        "UnitaryCompactRows",
+        "ACCFM1"
       ],
       "elementary": false
     }

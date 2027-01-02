@@ -105,6 +105,12 @@ give the two [homogeneous invariant identities](../../../sheaf/dag/nodes/Unitary
 They apply in [the Howe argument](../../../sheaf/dag/nodes/HoweTensorContractions.json),
 [the unitary rectangle](../../../sheaf/dag/nodes/ACAH2i.json)
 and [the commutative lift](../../../sheaf/dag/nodes/JAMSLemma83.json).
+For the six isometry types use [the two row ranks](../../../sheaf/dag/nodes/HoweDoubleImage.json)
+for [uniqueness](../../../sheaf/dag/nodes/HoweCorrespondence.json),
+[compact projections](../../../sheaf/dag/nodes/UnitaryCompactDenseRange.json)
+for [the actual quotient maps](../../../sheaf/dag/nodes/ACV6.json),
+and [the signed classes](../../../sheaf/dag/nodes/UnitaryRecordPairs.json)
+for occurrence and injectivity of the polynomial projection.
 
 ## Start at chapter 8
 

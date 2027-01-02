@@ -1,0 +1,68 @@
+{
+  "id": "HoweDoubleImage",
+  "kind": "statement",
+  "source": "A-2.1, (JH1)–(JH4) on the polynomial lift",
+  "statement": "For product arrows from the polynomial oscillator onto U⊗Y₁ and U⊗Y₂ with U,Y₁,Y₂ simple admissible, the combined map cannot be onto U⊗(Y₁⊕Y₂). The same holds after exchanging the two sides.",
+  "stmt_deps": [
+    "HowePolynomialActions"
+  ],
+  "proof_deps": [
+    "HoweFirstPiece",
+    "UnitaryCompactRows"
+  ],
+  "bmsz": {
+    "issue": 316,
+    "scope": "Classical isometry pairs in Table 2.1. Use admissible modules with the full compact actions and the prescribed deck characters. Work on algebraic tensor products throughout the graph comparison.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/CombUnipotent/Howe/AlgebraicHarmonics.lean",
+      "lean/CombUnipotent/Howe/AlgebraicMultiplicity.lean",
+      "lean/CombUnipotent/Howe/AlgebraicHead.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (JH1)–(JH4) on the polynomial lift.",
+  "proof": [
+    {
+      "text": "Suppose it were onto, put $Q=Y_1\\oplus Y_2$ and write $F:P\\to U\\otimes Q$ for the joint map, $L=\\ker F$. Take the first surviving homogeneous complement $D$ for $L$. It is nonzero and $F|_D$ is injective. The commuting compact actions on $D$ have diagonal matrix units $e,f$ for the two groups with $efD\\ne0$, since the respective sums over the finitely many types and rows are the identity. Choose $0\\ne v\\in efD$. Thus $0\\ne F(v)\\in eU\\otimes fQ$. Write $\\mathcal R_i$ for the algebra of the corresponding compact and Lie operators. On each homogeneous piece $P_j$, every vector in $eP_j$ is the value at $v$ of a first-compact map $D\\to P_j$. Hence $eP\\subset L+\\mathcal R_2 v$ by HoweFirstPiece. The same proof gives $fP\\subset L+\\mathcal R_1 v$.",
+      "uses": [
+        "HoweFirstPiece",
+        "UnitaryCompactRows"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Surjectivity and commutation with the row operators give\n$$\n eU\\otimes Q=\\mathcal R_2F(v),\\qquad\n U\\otimes fQ=\\mathcal R_1 F(v).\n$$\nFor example the first inclusion follows by lifting any desired vector and applying $e$ upstairs. The reverse inclusion holds since $e$ fixes $v$ and commutes with the second operators. Both $eU$ and $fQ$ are finite dimensional by admissibility. If the matrix of $F(v)$ in these row spaces has column space $A\\subset eU$ and row space $B\\subset fQ$, second-side operators keep the first factors in $A$ and first-side operators keep the other factors in $B$. Thus the equalities force $A=eU$ and $B=fQ$, since $Q,U$ are nonzero. Row and column ranks coincide by elementary elimination, so $\\dim eU=\\dim fQ>0$.",
+      "uses": [
+        "UnitaryCompactRows"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Project the same two equalities to each $Y_i$. The first gives $eU\\otimes Y_i$ from the projected vector, so that vector is nonzero. The second gives $U\\otimes fY_i$. The rank calculation now forces $\\dim fY_i=\\dim eU$ for both $i$. But $fQ=fY_1\\oplus fY_2$, contradicting $\\dim fQ=\\dim eU>0$. Both uses of the row argument were symmetric in the groups. This works even if the only surviving degree is zero.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      },
+      {
+        "query": "invariant.?tensor|tensor.?invariant|harmonic.?tensor|trace.?free.?tensor|Wick.?formula|Brauer.?algebra|orthogonal.?invariant|unitary.?invariant|symplectic.?invariant|Schur.?Weyl|First.?Fundamental.?Theorem.*Invariant|compact.?symplectic|Weyl.?contraction",
+        "result": "89 lines, all in RepresentationTheory/Coinvariants.lean, Induced.lean and three GroupHomology files. They concern coinvariants and induced modules. The compact tensor spanning assertion is proved here."
+      }
+    ]
+  }
+}
