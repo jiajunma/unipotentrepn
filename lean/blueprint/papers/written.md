@@ -10,7 +10,15 @@
 
 [Proof and scope](THEOREM21.md) · [Lean reductions and assumptions](THEOREM21_LEAN.md) · [Read the ten rows](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.html) · [Theorem 2.1 PDF](https://bmsz-proof-atlas-95.hoxide.chatgpt.site/jams21.pdf)
 
-**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the given action](../../../sheaf/dag/nodes/JAMSGivenPositive.json). In the ordinary mixed rows the [occurrence step](../../../sheaf/dag/nodes/JAMSSpecialPositive.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
+**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). In the ordinary mixed rows the [occurrence step](../../../sheaf/dag/nodes/UnitaryPositiveSpan.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
+
+For the direct application start with [I21–24](lifts/theorem21-input.md)
+and [M0–8](lifts/trace-finiteness.md). The mixed tests [I25–29](lifts/paired-tests.md)
+separate the split even orientations and retain the two roots in a
+zero-dimensional metaplectic remainder. For the current proof of the
+projection bound follow [S1–8](lifts/one-frequency.md) and
+[I30–32](lifts/frequency-application.md). The last step is
+[L8–9](lifts/compact-sum.md) on the given space.
 
 The separate reader starts at chapter 8, keeps the original chapter numbers and ends with the form on the given action in chapter 30. The [open verification task](https://github.com/jiajunma/unipotentrepn/issues/707) concerns the formal proof.
 

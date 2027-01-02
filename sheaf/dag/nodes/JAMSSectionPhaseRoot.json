@@ -1,0 +1,74 @@
+{
+  "id": "JAMSSectionPhaseRoot",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-phase.md §J140",
+  "statement": "For a matrix with positive Hermitian part the polar unitary in (J174) supplies a smooth root of the determinant phase. It is one on the real domain and multiplies on block sums.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 689,
+    "scope": "The actual metaplectic double cover with compact half determinant on the positive i-space of L in JAMS (4.7). The zero-rank cover has both central points.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelRealization.lean",
+      "lean/CombUnipotent/LeviExtension/Registered.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/Theory/SectionContinuity.lean",
+      "lean/CombUnipotent/Theory/SectionCompactModel.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactExtensionSmooth.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelInvariants.lean",
+      "lean/blueprint/papers/parabolic/evaluation-law.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoSign.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoFormula.lean",
+      "lean/CombUnipotent/LeviExtension/WittGrading.lean",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaChange.lean",
+      "lean/blueprint/papers/parabolic/triangular-haar.md",
+      "lean/blueprint/papers/parabolic/polar-haar.md",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalModel.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalBoth.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalHaar.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalTest.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameSection.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameModel.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A square root from a positive Hermitian part, the two contraction inequalities and the compact comparison in lean/blueprint/papers/parabolic/mp-phase.md §J140.",
+  "proof": [
+    {
+      "text": "Use $\\phi(A)=\\det A/|\\det A|$ for a nonsingular square\ncomplex matrix. Assume $A+A^\\dagger>0$, which implies\ninvertibility by the quadratic form test. Put\n$$\n U_A=A(A^\\dagger A)^{-1/2},\\qquad\n                 r(A)=\\phi(1+U_A).\n                                                               \\tag{J174}\n$$\nIndeed $U_A$ is unitary and has no vector with eigenvalue\n$-1$. If $U_A v=-v$, then $U_A^\\dagger v=-v$, so on a\nnonzero such $v$ the real part of $\\langle v,Av\\rangle$\nwould be $-\\langle v,(A^\\dagger A)^{1/2}v\\rangle<0$.\nThe two identities\n$$\n \\overline{\\det(1+U_A)}\n     =\\det(U_A)^{-1}\\det(1+U_A),\\qquad \\det U_A=\\phi(A)\n$$\ngive $r(A)^2=\\phi(A)$. The function is smooth by positive\nsquare roots. For instance scale $A^\\dagger A$ by a fixed\npositive scalar near any point so the difference from the\nidentity has norm less than a fixed number below one. The\nbinomial series for the inverse square root and its termwise\nderivatives converge there, and the scalar identity on\neigenvalues gives the formula. The spectral decomposition\nof positive Hermitian matrices here follows by maximizing\nthe quadratic form and restricting to perpendicular spaces.\n\nThis root equals one on real matrices in its domain. The\nstraight line from $1$ stays in the real domain, the real\ndeterminant stays positive, and the root starts at one.\nIt multiplies on block sums and respects unitary conjugation\nby the same properties of positive roots and determinants.\nThe empty matrix has phase and root one.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "UnitaryMaximalSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/paired-tests.md §I27",
+  "statement": "In either chosen entirely bad positive split D component, the chamber with relative sign (−1)^(m/2) retains every assignment needed for the leading vector. Thus the positive scalar flag traces for distinct marked lists are independent there.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "UnitarySignedCoefficient",
+    "PositiveInductionTrace",
+    "PositiveInductionHaar",
+    "ACFC3",
+    "SpecialOrthogonalOrientation",
+    "CountingBadConstituents",
+    "CountingPositiveColumn"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "JAMS 2.1 on the six isometry groups with the prescribed sector in the Counting determinant convention. I25–26 are finite tests on the indicated chamber, I27 uses each orientation separately in split D with zero residual dimension, I28 uses B,C,M and positive residual D. For the starred cases I29 uses only the disjoint supports of S4.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/bad.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite selection of one sign and one exponent, followed by coverage of the positive columns in lean/blueprint/papers/lifts/paired-tests.md §I27.",
+  "proof": [
+    {
+      "text": "Suppose $D$ has a positive entirely bad partition.\nThe relevant real group in the Counting convention is\n$\\mathrm{SO}(m,m)$ with its full determinant-one compact\ngroup. The dual rows are $k_1,k_1,\\ldots,k_l,k_l$ with\nevery $k_j$ even. Fix the **one** component of maximal\nisotropic planes specified by the exact parameter in\nP11–12. Use the ordered flag\nin that component. The other component will receive\na separate test.\n\nChoose real dual null bases $e_i,f_i$ with pairing\n$\\delta_{ih}$. Put $t_i=s_i\\exp(u_i)$ with\n$u_1>\\cdots>u_m>0$ and use the element $g$ with\nentries $t_i,t_i^{-1}$ on $e_i,f_i$. It lies in the\nspecial group for **every** choice of the signs.\nAll eigenvalues are distinct, and the Lie centralizer\nis the split diagonal $\\mathfrak t$. Indeed an\nendomorphism commuting with $g$ is diagonal and the\nform condition negates the entries on opposite\npositions. Each invariant subspace is a sum of\neigenlines by interpolation. Thus the invariant flags\nare exactly the assignments of I26 taking the line\n$e_i$ for $\\epsilon_i=1$ and $f_i$ otherwise, subject\nto the chosen final component. An isotropic subspace of maximal\ndimension must take one line per pair.",
+      "uses": [
+        "UnitarySignedCoefficient",
+        "PositiveInductionTrace",
+        "PositiveInductionHaar",
+        "ACFC3",
+        "SpecialOrthogonalOrientation",
+        "CountingBadConstituents",
+        "CountingPositiveColumn"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here and below the component means the orbit under the\nwhole real determinant-one group. Every isometry\nstabilizing the reference maximal plane has determinant\none by the two diagonal blocks $A,A^{-\\mathsf t}$.\nA basis change inside that plane realizes any smaller\nflag of the indicated dimensions, with inverse transpose\non the dual plane. Each interchange of $e_i,f_i$ has\ndeterminant $-1$. Consequently the component relative\nto the plane spanned by all $e_i$ is\n$(-1)^{\\#\\{i:\\epsilon_i=-1\\}}$. There are exactly two\nchoices for the component of the reference plane,\nsince a single interchange realizes the other one.\nChoose the bases so that the prescribed component\nis at relative sign $(-1)^{m/2}$. This can be done\nfor either prescribed parameter. The choice fixes\nthe chamber used for the test. It does not change\nthe parabolic being induced from.\n\nWe compute the actual trace here, without using (S5)\nor a formula for positive residual dimension. In\n(S2) the inducing character is the smooth scalar\n$\\chi_\\delta=\\prod_j\\operatorname{sgn}(\\det_j)^{\\delta_j}$.\nFor a fixed flag $y$ let $A_y$ be the differential\nof the action of $g$ on the tangent to the flag\nvariety there, $m_y$ the diagonal in an adapted\nframe and $\\Delta$ the modulus of its radical.\nThere is no eigenvalue one on the tangent. In\nthe filtration of the algebra by the flag, the\ndiagonal $\\mathfrak t$ is contained in the Levi\nand all off-diagonal weights are nontrivial on $g$.\nThe trace is a smooth function near $g$ with value\n$$\n       \\sum_{gy=y}\n        \\frac{\\Delta(m_y)^{-1/2}\\chi_\\delta(m_y)}\n                             {|\\det(1-A_y)|}.                 \\tag{I28}\n$$",
+      "uses": [
+        "UnitarySignedCoefficient",
+        "PositiveInductionTrace",
+        "PositiveInductionHaar",
+        "ACFC3",
+        "SpecialOrthogonalOrientation",
+        "CountingBadConstituents",
+        "CountingPositiveColumn"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To check the coefficient, use compact probability\non the flag and the measures of (S2a). Locally at\na reference flag write the group variable as a\ncompact flag section times $mn$. The quotient flag\ncoordinate of the image of the reference flag is\nthe first variable, and the density at its zero\nis $\\Delta(m)\\,dm\\,dn$ times that flag density.\nFor a variable flag conjugate by its compact\nrepresentative. Evaluating on the incidence of\na fixed flag thus divides this group density by\nthe flag density of the image. Multiplying by\n$\\Delta(m)^{-1/2}\\chi_\\delta(m)$ gives (S2).\nEquivalently impose the difference between image\nand starting flag coordinates, measured with the\nflag density at the common point. Its derivative\nin the starting flag variable is $A_y-1$ and in\nthe group direction is onto. Changing the eliminated\nvariable to the starting flag now gives (I28).\nThe ratio is unchanged under a change of flag\ncoordinates. The inverse function theorem at each\nsolution and compactness of the flag space ensure\nthat these are all the contributions on a neighbourhood.\nIn particular equality of the trace distributions\non this open implies equality of the smooth functions\nat these elements by testing small bumps.",
+      "uses": [
+        "UnitarySignedCoefficient",
+        "PositiveInductionTrace",
+        "PositiveInductionHaar",
+        "ACFC3",
+        "SpecialOrthogonalOrientation",
+        "CountingBadConstituents",
+        "CountingPositiveColumn"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Multiply (I28) by\n$|\\det(1-\\operatorname{Ad}(g)|_{\\mathfrak g/\\mathfrak t})|^{1/2}$.\nThe tangent, Levi modulo $\\mathfrak t$ and the\nradical account for this determinant. The last\nfactor is dual to the first, and\n$|\\det A_y|=\\Delta(m_y)^{-1}$. Hence\n$$\n |\\det(1-A_y)\\det(1-A_y^{-1})|^{1/2}\n       \\frac{|\\det A_y|^{1/2}}{|\\det(1-A_y)|}=1 .\n$$\nOn a linear block the remaining paired entries\n$x_i/x_h,x_h/x_i$ give exactly (I25). The determinant\nsign gives the marked positions of I26. We have\ntherefore obtained (S6) with unit weights and with\n**only** the assignments from the chosen component.\n\nFor an assignment contributing at $a$, each block\nhas exactly $k_j/2$ negative slots and no zero slots.\nThus precisely $m/2$ reciprocal choices are negative.\nBy our choice of bases **every** contributing\nassignment lies in the prescribed component. Use\n(I23) with $P=1$. The restriction has removed none\nof the summands counted in (I27). The test for\neach marked list is nonzero on its own column and\nzero on the others. This proves independence within\neither fixed exact packet. It would be incorrect to\nuse the same ordered split frame for extracting\nthis coefficient on both components.",
+      "uses": [
+        "UnitarySignedCoefficient",
+        "PositiveInductionTrace",
+        "PositiveInductionHaar",
+        "ACFC3",
+        "SpecialOrthogonalOrientation",
+        "CountingBadConstituents",
+        "CountingPositiveColumn"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

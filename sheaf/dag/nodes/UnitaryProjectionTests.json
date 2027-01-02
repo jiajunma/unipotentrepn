@@ -1,0 +1,57 @@
+{
+  "id": "UnitaryProjectionTests",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P3",
+  "statement": "Given the second alternative of P2, every fixed scaled word on B_i equals the corresponding product of negative constant derivatives on the test up to a norm error tending to zero. For each fixed g this gives (UF6).",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryProjectionDyadic"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P3.",
+  "proof": [
+    {
+      "text": "For the bad sequence of P2 in positive dimension, take $B_i,Q,\\chi$\nas in (UF5), with $h_i,C_i$ as above. Assume the height is continuous,\nsymmetric and submultiplicative as there. For each fixed $g$,\n$$\n C_i p(U(g)B_i(\\phi))\\le\n H(g)^a \\max_{u\\in\\operatorname{supp}\\chi}H(\\exp Y(u))^a\n              \\|\\phi\\|_1 C_i p(w_i)\\longrightarrow0.\n$$\nIndeed apply the translate inequality to the integrand and use\ncontinuity of $p$. The maximum is independent of $i$.\n\nFor a **fixed** ordered word $Z_1,\\ldots,Z_m$ form its scaled\nderivative on $B_i$ before taking limits. On a chart the transpose\noperator on tests for a single letter is\n$T_{Z,h}f=-\\sum_j\\partial_j(b_Z^j(hx) f)$, where $b_Z$ is\nthe velocity of left multiplication by $\\exp(tZ)$ in exponential\ncoordinates. It has value $Z$ at zero. The formula follows by\nintegration by parts against Lebesgue measure, with the factor $h$\nfrom the scaled derivative. After the first integration every\ntest is still smooth and supported in the same compact chart\nin the variable $hx$. Thus the iterated formula uses\n$T_{Z_1,h}\\cdots T_{Z_m,h}(\\chi(hx)\\phi)$, with the rightmost\noperator applied first. Expand by the product rule. Each term\nis a bounded smooth coefficient evaluated at $hx$, times\n$h^r\\partial^\\beta\\phi(x)$, $r+|\\beta|=m$, where derivatives\nof the cutoff count in $r$. The coefficients have compact\nsupport inside the chart because each contains the cutoff or a\nderivative of it. All terms with $r>0$ tend to zero in $L^1$.\nFor $r=0$ subtract $\\chi(hx)(-1)^m\\partial_{Z_1}\\cdots\n\\partial_{Z_m}\\phi$. The remaining coefficients tend pointwise\nto zero and the Schwartz derivatives dominate integrably.\nUnitarity bounds the vector error by that $L^1$ error.\nNo derivative of an unspecified small vector is taken.",
+      "uses": [
+        "UnitaryProjectionDyadic"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply (P) to $U(g)B_i(\\phi)$. Unitarity moves each differentiated\nletter to $\\operatorname{Ad}(g^{-1})Y_j$, with unchanged norm.\nFor fixed $g$ and the finite list of letters the limsup of the\nmaximum equals the maximum of the limsups. This gives (UF6).\nObtaining the polynomial conclusion in positive dimension still\nuses the invariant character equations, contraction and the\nfrequency cutoff in the remaining argument.\nThe preceding steps start with a supplied action. Construction\nof that action from a positive pair is #808.",
+      "uses": [
+        "UnitaryProjectionDyadic"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

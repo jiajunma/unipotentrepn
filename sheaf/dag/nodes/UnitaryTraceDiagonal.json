@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryTraceDiagonal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/trace-finiteness.md §M1",
+  "statement": "The compact conjugates of one maximal abelian real Hermitian subspace cover the whole Hermitian part. Restriction of complex polynomial invariants to its complexification is injective.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 807,
+    "scope": "M1–M3 for a faithful real matrix Lie algebra stable under adjoint and compact group as specified. M4 uses the smooth derivative identities, Casimir and trace scalars, polar factorization and irreducibility on the given space. M5–M8 check the original ten Table 2.1 models with the full invariant kernel and both sheet conditions.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSNativeDerived.lean",
+      "lean/CombUnipotent/Homogeneous/DataCover.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyRecognition.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyHeightRay.lean",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite extension of the restricted trace algebra, then local uniqueness on each generated subpair in lean/blueprint/papers/lifts/trace-finiteness.md §M1.",
+  "proof": [
+    {
+      "text": "Let $\\mathfrak g_0$ be a finite-dimensional real Lie algebra\nfaithfully represented in complex $N$ by $N$ matrices, stable\nunder Hermitian adjoint. Write $\\mathfrak k_0$ for its\nskew-Hermitian and $\\mathfrak p_0$ for its Hermitian part.\nThus it is the real direct sum of these spaces. Assume a\ncompact Lie group $K$, with Lie algebra $\\mathfrak k_0$,\nacts by unitary conjugations in this frame, with derivative\nthe stated brackets. Faithfulness of this **group** action\nis unnecessary. Write $\\mathfrak p$ for the complexification\nof $\\mathfrak p_0$. The real form\n$B(X,Y)=\\operatorname{Re}\\operatorname{tr}(XY)$ is invariant,\npositive definite on $\\mathfrak p_0$, negative definite on\n$\\mathfrak k_0$ and pairs the two to zero, by taking adjoints.\n\nTake a maximal abelian real subspace $\\mathfrak a_0$ of\n$\\mathfrak p_0$, for instance one of greatest dimension.\nIts commuting Hermitian operators are simultaneously\ndiagonal in a unitary basis. Indeed one can diagonalize\neach successive operator in a finite basis on the common\neigenspaces already constructed. Let $\\lambda_i$ be the\ndiagonal linear forms there. Choose $H\\in\\mathfrak a_0$\nseparating all distinct $\\lambda_i$. This is possible since\nthe product of their nonzero pairwise differences is a\nnonzero polynomial on a real vector space. If the list of\ndifferences is empty, take $H=0$. Every matrix commuting\nwith $H$ commutes with $\\mathfrak a_0$, by the equality\npattern of these entries. Hence the centralizer of $H$ in\n$\\mathfrak p_0$ is exactly $\\mathfrak a_0$ by maximality.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For $X\\in\\mathfrak p_0$ maximize $B(kX,H)$ over the compact\ngroup, writing $kX$ for its adjoint action. At a maximizer\nwith $Y=kX$ the derivatives are\n$$\n        0=B([Z,Y],H)=B(Z,[Y,H])\n                          \\qquad(Z\\in\\mathfrak k_0).\n$$\nSince $[Y,H]$ is skew-Hermitian, taking $Z=[Y,H]$ gives\n$[Y,H]=0$. Thus $Y\\in\\mathfrak a_0$. Consequently\nrestriction is injective from complex polynomial invariants\non $\\mathfrak p$ to the polynomials on\n$\\mathfrak a=\\mathbf C\\otimes_{\\mathbf R}\\mathfrak a_0$.\nVanishing on $\\mathfrak a_0$ implies vanishing on all of\n$\\mathfrak p_0$, and a polynomial zero on a real form is\nzero by the one-variable identity applied in each coordinate.\nIf $\\mathfrak p_0=0$, both polynomial rings consist of\nconstants and this proof still applies.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "JAMSSectionPhaseLevi",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-levi.md §J144",
+  "statement": "The full Levi preimage obeys (J179). The two preimages commute and have one common central involution. Each real linear sheet squares to the sign of the determinant.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "JAMSSectionPhaseCorner",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseRoot"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "Real isotropic parabolics of the metaplectic row of A-9.5, full component groups and both sheets. A-10.5 retains its genuine hypothesis where applicable.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelRealization.lean",
+      "lean/CombUnipotent/LeviExtension/Registered.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/Theory/SectionContinuity.lean",
+      "lean/CombUnipotent/Theory/SectionCompactModel.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactExtensionSmooth.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelInvariants.lean",
+      "lean/blueprint/papers/parabolic/evaluation-law.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoSign.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoFormula.lean",
+      "lean/CombUnipotent/LeviExtension/WittGrading.lean",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaChange.lean",
+      "lean/blueprint/papers/parabolic/triangular-haar.md",
+      "lean/blueprint/papers/parabolic/polar-haar.md",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalModel.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalBoth.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalHaar.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalTest.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameSection.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameModel.lean",
+      "lean/blueprint/papers/parabolic/mp-phase.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compression of the strict contraction to the isotropic coordinates, followed by diagonal projection in lean/blueprint/papers/parabolic/mp-levi.md §J144.",
+  "proof": [
+    {
+      "text": "Use $\\ell(a,g)$ for the diagonal matrix in these real\nblocks. The two complex parts of its first complex\nblock are\n$$\n                 (a+a^{-\\mathsf t})/2,\\qquad\n                 (a-a^{-\\mathsf t})/2.\n$$\nIn fact the real and imaginary parts of $q+\\mathrm i t$\ngo to $a q$ and $a^{-\\mathsf t}t$, respectively.\nThus $D_{\\ell(a,g)}$ is real and $r(D_{\\ell(a,g)})=1$\nby J140. The Levi in (J177) is exactly\n$$\n \\begin{split}\n   &(a,g,z),\\qquad z^2=\\operatorname{sgn}(\\det a)\\phi(C_g),\\\\\n   &(a,g,z)(b,f,w)=(ab,gf,zw\\,r(1+Z_g W_f)).                \\tag{J179}\n \\end{split}\n$$\nThe first line follows from (J178). In the correction\nfor the second line, the first block is real with\npositive Hermitian part and contributes one. This uses\nall invertible real $a,b$, including opposite signs of\ntheir determinants.\n\nIn particular the real linear preimage has the exact\ndescription\n$$\n           (a,\\lambda),\\qquad\n           \\lambda^2=\\operatorname{sgn}(\\det a),\n$$\nwith ordinary product in both coordinates. Its elements\nover negative determinant have $\\lambda=\\pm\\mathrm i$.\nFor a reflection of order two the lifts square to the\nnonidentity deck element. The linear preimage and the\nresidual preimage commute. The product map\n$((a,\\lambda),(g,\\xi))\\mapsto(a,g,\\lambda\\xi)$ is onto\nby choosing either $\\lambda$ and setting $\\xi=z/\\lambda$.\nIts kernel is the simultaneous sign, so the two\nindividual deck elements represent the same nonidentity\ncentral element. If the residual dimension vanishes,\nboth residual roots over the identity are still used.\nThese statements include $k=0$ with the same convention.",
+      "uses": [
+        "JAMSSectionPhaseCorner",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseRoot"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryPolarRadius",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/polar.md §I0",
+  "statement": "On a finite sum of full compact types the degree bound is (I1) with C independent of the sum. One compact operator at a time suffices.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "PositiveCompactCompletion",
+    "PositiveWordRadius"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct argument with finite derivatives and polar products in lean/blueprint/papers/lifts/polar.md §I0.",
+  "proof": [
+    {
+      "text": "Use the real matrix groups of Table 2.1,\ntheir specified covers and the indicated\ndeterminant-one subgroups. Let $M$ be a\nnonzero simple admissible finitely generated\npair with the **full** compact action, smooth\non each finite compact span, with the given\ncompact differential and covariance. Give\nit a positive definite Hermitian form with\n(UH1) for every compact element and real\nLie letter. Write $\\mathcal H$ for its\ncompletion, with $M$ identified with its\ndense image, and $P(k)$ for the continuous\nunitary compact action there. We give the\nintegration argument with two finite\nestimates and a local comparison along the\npolar decomposition. It gives the action\non this very Hilbert space, and in particular\nan input to the estimate of P7. It does\nnot assert that a given smooth action on a\ndifferent space is its space of smooth vectors.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveWordRadius"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the real Lie algebra with a compact\ninvariant norm $|\\,|$ and write $Xv$ for the\ngiven derivative. The compact completion,\nmatrix polar decomposition, and the bound\n(UH2) are the inputs from\nchapter 28.\nRecall how to read their constants. For a finite\nsum $E$ of full compact types, the degree\n$m$ span on $E$ is compact stable. Each of the\nskew operators of an orthonormal compact basis\nhas norm there bounded by $a_E+bm$ for $b$\nindependent of $E$. One can see this one\noperator at a time. Diagonalize it on $E$ and\non the complex Lie algebra with its compact\ninvariant metric. Words of length at most\n$m$ in these eigenletters on the eigenvectors\nspan. Their eigenvalues are sums by the\nbracket rule, and unequal eigenvalues are\northogonal in the given form. The signed\nCasimir is symmetric, preserves $E$ by\ncompact invariance and commutes with the\nletters. Its eigenvalues on this span are\namong its eigenvalues on $E$. Therefore\nthe identity before (UH2) bounds the sum\nof the squared norms of noncompact letters\nby a quadratic in $m$ with leading coefficient\nindependent of $E$. Cauchy–Schwarz and\niteration give\n$$\n     \\|X_1\\cdots X_r v\\|\\le C^r(a)_r\n                            |X_1|\\cdots|X_r|\\|v\\|,\\qquad v\\in E,\n                                                               \\tag{I1}\n$$\nwhere $(a)_0=1$, $(a)_{r+1}=(a+r)(a)_r$,\n$C\\ge1$ independent of $E$ and $a=a_E'$\na positive integer. No generator bound is\ntaken over the entire infinite module.\nIn particular spectra can be estimated\nwithout choosing a norm on a quotient.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveWordRadius"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For comparison, Neeb, Theorem 6.8, p. 22\nintegrates a star representation on a\ndense domain for a 1-connected BCH Lie\ngroup under the Banach and analytic vector\nhypotheses or the equianalytic hypothesis.\nThe form and (I1) give precisely skew action\nand a common ball of convergent exponential\nseries here. Passing from a simply connected\nintegration theorem to the specified group\nwould still require its periods and its\ncomponents. I4–I5 below use only the two\npolar coordinates and a finite product of\nlocal unitaries.",
+      "uses": [
+        "PositiveCompactCompletion",
+        "PositiveWordRadius"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

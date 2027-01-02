@@ -1,0 +1,51 @@
+{
+  "id": "UnitaryProjectionOrbit",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P5",
+  "statement": "For a faithful adjoint-stable real matrix Lie algebra each real frequency has a neighborhood with either a nonvanishing trace polynomial or all the finitely many transformed linear functions strictly smaller than one half for one common group element.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P5.",
+  "proof": [
+    {
+      "text": "A frequency with some $P_j(\\xi)\\ne0$ has an open neighborhood with\nthe same property. Otherwise $A_\\xi$ is nilpotent. Indeed for\n$D(t)=\\det(1-tA_\\xi)$, expansion of the inverse in the logarithmic\nderivative gives $D'(t)=-D(t)\\sum_{r\\ge1}P_r(\\xi)t^{r-1}$,\nwhere higher traces have the same definition. The first $N$\ncoefficients on the right vanish and $\\deg D'\\le N-1$, so\n$D=1$. Cayley–Hamilton gives $A_\\xi^N=0$.\n\nFor every nilpotent $A_\\xi$ the closure of its **real** adjoint\norbit contains zero. Minimize the squared Hilbert–Schmidt norm\non the intersection of the closure with the closed ball of\nradius $\\|A_\\xi\\|_{\\rm HS}$. It is a global minimum since the\nball already contains an orbit point. The minimum matrix $A$\nis still nilpotent. Put $Z=[A,A^\\dagger]$. It is Hermitian and\nbelongs to $\\mathfrak g_0$ by adjoint stability. The curve\n$\\operatorname{Ad}(\\exp(tZ))A$ lies in the closure by continuity\nand the group law, even if it leaves the ball. Its squared norm\nhas derivative zero at the minimum. By cyclicity this derivative is\n$$\n 2\\operatorname{Re}\\operatorname{tr}([Z,A]A^\\dagger)\n       =2\\operatorname{Re}\\operatorname{tr}(Z[A,A^\\dagger])\n       =2\\|Z\\|_{\\rm HS}^2.\n$$\nThus $A$ is normal and nilpotent. Directly,\n$\\ker A=\\ker A^\\dagger$ by equality of the two norms on each\nvector, so $\\operatorname{im}A$ intersects $\\ker A$ trivially.\nDescending the nilpotence exponent gives $A=0$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Choose one $g$ in the actual group for which all\n$|\\xi(\\operatorname{Ad}(g^{-1})Y_j)|<1/2$, possible by the\norbit closure statement and invariance of $B$. The same **fixed**\n$g$ works on a neighborhood of $\\xi$ by continuity. One can\nminimize over the identity component throughout, so no change\nof component or choice of global lift is needed.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

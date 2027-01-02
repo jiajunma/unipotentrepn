@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryFixedSmooth",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/fixed-operator.md §F6",
+  "statement": "The fixed-radius operator preserves smooth vectors. For a dense stable compact-finite smooth pair its entire Hilbert range already lies in the pair. The dyadic tests can use the inherited real norm on the smooth subspace.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryFixedAtRadius",
+    "ACFA5"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "F1–F4 use a unitary action, compact faithful test, and a compact-invariant seminorm dominated by the Hilbert norm. F4 uses finite compact multiplicities and separation only at the indicated steps. F5–F6 apply on smooth vectors for the specified group. The resulting constant can depend on the radius.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/blueprint/papers/lifts/fixed-image.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "One finite-rank operator from simultaneous Hilbert projection and scalar concentration in lean/blueprint/papers/lifts/fixed-operator.md §F6.",
+  "proof": [
+    {
+      "text": "Suppose first that a dense $K$-stable subspace $M$\nof compact-finite smooth vectors is given, as for the\ncompletion in I5. For $w\\in M$ each\ncombination $z$ in F3 lies in the finite-dimensional\nspan of its compact translates. This span is closed\nin the Hilbert space, so $B_Rw\\in M$. Since $B_R$\nis bounded, $B_R M$ is dense in $B_R V$. It is a\nlinear subspace of a finite-dimensional space by F4,\nhence closed. In particular **every** $B_Rw$ lies in\n$M$ in this case, even if $w$ has no derivatives.\n\nThe dyadic tests only need smooth input. Even without\nthe additional density assumption, $B_R$ takes smooth\nvectors to smooth vectors. For a fixed smooth $w$ the\norbit functions $g\\mapsto U(gk)w$ depend continuously\non $k\\in K$ with values in smooth functions of $g$\non a small closed coordinate box about one. Use the\nseminorms of uniform convergence of each finite order\nof derivatives there. Indeed the orbit of $w$ is\nsmooth, multiplication is smooth and every such\nderivative is uniformly continuous on the product\nof the box and $K$. Their family is compact in\neach of these norms. For a fixed order, approximate\nthe family by a finite net. Nonnegative combinations\nof mass at most one are approximated to the same\naccuracy by combinations of this net, a compact\nsimplex image. Thus these combinations are totally\nbounded in each order. The sequence of combinations\nfrom F3 has a diagonal subsequence converging uniformly\nwith derivatives of every order. The uniform limits\nhave the indicated derivatives in the interior, by\nintegrating first derivatives along coordinate\nsegments and then inducting on order. Its pointwise\nlimit is $g\\mapsto c U(g)B_R w$ by the Hilbert space\nlimit and boundedness of each $U(g)$. This proves\nsmoothness near one, hence everywhere by translation.",
+      "uses": [
+        "UnitaryFixedAtRadius",
+        "ACFA5"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use the smooth subspace with its inherited Hilbert\nnorm as a real normed vector space for the dyadic\nargument. There $p,L$ are defined on every vector\nand are absolutely homogeneous. The restriction\nof $B_R$ has finite-dimensional image in this\nsubspace and (F5)–(F7) still hold. If a smaller\ntest space is desired in the first case, one may\ntake the finite-dimensional range itself inside $M$.\nThis application needs neither completeness of the\nsmooth subspace in the Hilbert norm nor values of\n$L$ on nonsmooth vectors.",
+      "uses": [
+        "UnitaryFixedAtRadius",
+        "ACFA5"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

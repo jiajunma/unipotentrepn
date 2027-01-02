@@ -1,0 +1,58 @@
+{
+  "id": "UnitaryPolarTriangle",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/polar.md §I2",
+  "statement": "For a C¹ curve inside the common ball, the derivative of the finite polynomial is (I4). It differs from the right side of (I3) by at most (I5), giving the logarithmic derivative on the pair.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryPolarPolynomial"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct argument with finite derivatives and polar products in lean/blueprint/papers/lifts/polar.md §I2.",
+  "proof": [
+    {
+      "text": "For a $C^1$ curve $Z=Z(t)$ in the indicated\nball put $W=Z'(t)$ and define in the\nfinite-dimensional Lie algebra\n$$\n           L(Z,W)=\\sum_{m\\ge0}\\frac{(-1)^m}{(m+1)!}\n                                      (\\operatorname{ad} Z)^m W .\n$$\nOn every compact parameter interval one has\n$$\n \\frac{d}{dt} U_{Z(t)}v=U_{Z(t)} L(Z(t),W(t))v\\qquad (v\\in M).    \\tag{I3}\n$$\nFor a finite sum the exact identity is\n$$\n \\frac{d}{dt} S_{N+1}(Z)v=\n \\sum_{m=0}^N \\frac{(-1)^m}{(m+1)!}\n                   S_{N-m}(Z)((\\operatorname{ad} Z)^m W)v .\n                                                               \\tag{I4}\n$$\nIndeed $WZ^i=\\sum_{m=0}^i(-1)^m\\binom{i}{m}\n Z^{i-m}((\\operatorname{ad} Z)^mW)$ by\none commutation and Pascal induction.\nIn the derivative of $Z^{n+1}$ sum this\nover the $n+1$ insertions. The finite\nsum of the coefficients $\\binom{i}{m}$\nover $m\\le i\\le n$ is $\\binom{n+1}{m+1}$\nby telescoping. Dividing by $(n+1)!$\nand collecting the finite triangle proves\n(I4).",
+      "uses": [
+        "UnitaryPolarPolynomial"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $0\\le m\\le N$ the error of replacing\n$S_{N-m}$ by $U_Z$ in that term is at most\n$A_E2^{-(N-m)}2^{-m}|W|\\|v\\|$ by (I2).\nThe missing tail of $U_Z L(Z,W)v$ has\nnorm at most $A_E2^{-N}|W|\\|v\\|$ since\n$\\|W'v\\|\\le A_E|W'|\\|v\\|$ and $U_Z$ is\nunitary. The total error is bounded by\n$$\n                  A_E(N+2)2^{-N}|W|\\|v\\|.                      \\tag{I5}\n$$\nThis tends to zero uniformly. Hence the\nderivatives converge to the continuous\nexpression on the right of (I3). For\ninstance integrate (I4) from any fixed\ntime and take the uniform limit, using\n(I5) times the length of the interval.\nThis proves (I3) using only a finite\nreindexing. The same computation for\nthe defining matrices gives\n$(\\exp Z)'=\\exp Z\\, L(Z,W)$. In the\nlast estimate use the ordinary matrix\nbound for $\\exp Z$ on the ball in place\nof isometry. Equivalently (I4) in\nfinite dimension tends to this identity\nby the exponential norm majorant.",
+      "uses": [
+        "UnitaryPolarPolynomial"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

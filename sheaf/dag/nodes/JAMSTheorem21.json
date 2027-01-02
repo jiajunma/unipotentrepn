@@ -10,8 +10,10 @@
   "proof_deps": [
     "JAMSPacketPositive",
     "JAMSGivenQuotient",
-    "JAMSGivenPositive",
-    "IntegratePositivePair"
+    "UnitaryLocalPullback",
+    "UnitaryPolarSimple",
+    "UnitaryPacketOnGiven",
+    "UnitaryOriginalForm"
   ],
   "bmsz": {
     "scope": "Table 2.1, JAMS §§2,12. On the full pairs including the orthogonal components, ordinary or genuine as prescribed. For D* use the invariant centre of the full complex isometry group in JAMS and the actual connected central characters in Counting. Include all zero ranks. Use the original spaces and hypotheses of JAMS (2.2), with A03, A04, A06 and A08.",
@@ -23,7 +25,10 @@
       "lean/blueprint/papers/lifts/forms.md",
       "lean/blueprint/src/chapters/written_givenform.tex",
       "papers/BMSZ_counting_reduction_v4.pdf#page=63",
-      "papers/BMSZ_JEMS_correction.tex"
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/lifts/polar.md"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -35,12 +40,20 @@
   "proof_origin": "Written argument in lean/blueprint/papers/lifts/full.md, split by assertion and adapted to the full pair action.",
   "proof": [
     {
-      "text": "Let $F$ be the particular irreducible representation in\n(2.2), with the topology and growth required there. By\nF1 its compact-finite space $M$ is nonzero,\ndense, admissible and of finite length. Choose a simple\npair quotient $r:M\\to S$. The given ideal and sheet act\nas required on $S$, since the word and compact identities\ndescend. Thus U3 applies to $S$.\n\nUse UF2–UF9 on this $F,r,S$ with the positive Hilbert\ncompletion of $S$. The invariant trace Casimir is scalar\non $F$ by F1, including with only $p^2$ fixed. Finite\ncompact projections identify the coordinates of the\naction on this quotient, and the polynomial estimate\ngives a continuous extension of $r$ to a map from\n$F$ to the Hilbert completion. It intertwines, is\nnonzero, and its closed invariant kernel vanishes by\nirreducibility of $F$. In particular $r$ was already\ninjective. Pull back the inner product along this map.\nThe image contains $S$, so the completion is the same\nirreducible unitary representation. This proves A-2.1\non the original action as well as on the pair.",
+      "text": "For the original action use the proof of UF2–UF9 by L1–L9, with the single covector of S1–S8 for UF3.\n\nLet $F$ be the particular irreducible representation in\n(2.2), with the topology and growth required there. By\nF1 its compact-finite space $M$ is nonzero,\ndense, admissible and of finite length. Choose a simple\npair quotient $r:M\\to S$. The given ideal and sheet act\nas required on $S$, since the word and compact identities\ndescend. Thus U3 applies to $S$.\n\nUse UF2–UF9 on this $F,r,S$ with the positive Hilbert\ncompletion of $S$. The invariant trace Casimir is scalar\non $F$ by F1, including with only $p^2$ fixed. Finite\ncompact projections identify the coordinates of the\naction on this quotient, and the polynomial estimate\ngives a continuous extension of $r$ to a map from\n$F$ to the Hilbert completion. It intertwines, is\nnonzero, and its closed invariant kernel vanishes by\nirreducibility of $F$. In particular $r$ was already\ninjective. Pull back the inner product along this map.\nThe image contains $S$, so the completion is the same\nirreducible unitary representation. This proves A-2.1\non the original action as well as on the pair.",
       "uses": [
         "JAMSPacketPositive",
         "JAMSGivenQuotient",
-        "JAMSGivenPositive",
-        "IntegratePositivePair"
+        "UnitaryLocalPullback",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In this application use I21–23 on each of the four constructors of Special. In particular the kernel computed from the stored list gives the full stable ideal on this same action, even in the two Pfaffian branches. I24 verifies the resulting continuous form on the given space with the sign and the group quantifier of form_iff, using a single fixed nonzero compact projection for the growth exponent. This also explains why a vacuous packet requires no choice of model.",
+      "uses": [
+        "UnitaryPacketOnGiven",
+        "UnitaryOriginalForm"
       ],
       "elementary": false
     }

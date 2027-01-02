@@ -1,0 +1,55 @@
+{
+  "id": "UnitaryLocalMaximum",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/local-casimir.md §L3",
+  "statement": "At a maximum of F_{j+1}+(C+1)(j+2)² F_j one obtains the recurrence on the whole ball in (L4), and hence local factorial bounds on every fixed-direction derivative.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryLocalInequality"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L1–L4 on a Lie group with the indicated compact letters and invariant form. The given smooth scalar family has the right derivative identity and one trace Casimir scalar. L4 requires polar factorization. L5 uses a positive simple quotient in (2.2).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two adjacent orders in a single local maximum estimate in lean/blueprint/papers/lifts/local-casimir.md §L3.",
+  "proof": [
+    {
+      "text": "Let $M_j=\\max F_j$ on the closed ball. For each $j\\ge0$\ntake a point maximizing\n$$\n            Q=F_{j+1}+(C+1)(j+2)^2 F_j .\n$$\nAt a boundary maximum $F_{j+1}=0$. At an interior\nmaximum $\\Delta Q\\le0$ by the second derivative test\nalong every curve $g\\exp(tY_i)$. Applying (L3) twice,\nat that point we have\n$$\n 0\\ge F_{j+2}+(j+2)^2 F_{j+1}\n          -C(C+1)(j+2)^2(j+1)^2 F_j .\n$$\nHence in either case $F_{j+1}$ at the maximizing point\nis at most $C(C+1)(j+1)^2 M_j$. Since $M_{j+1}\\le\\max Q$,\n$$\n \\begin{split}\n   M_{j+1}&\\le (C+1)(C+4)(j+1)^2 M_j,\\\\\n   \\sqrt{M_j}&\\le \\sqrt{M_0}\\,D^j j!,\n       \\qquad D=\\sqrt{(C+1)(C+4)}.                           \\tag{L4}\n \\end{split}\n$$\nThe two-order maximum is necessary for this inference.\nA maximum of $F_j$ alone would control $F_{j+1}$ only\nat that particular point.\n\nFor $v=\\sum v_a w_a$, write $|v|$ for the Euclidean norm\nof these coefficients and $|X|$ for the norm in the\nchosen Lie basis. Wherever $\\rho\\ge\\delta>0$ in the ball,\nexpanding $X^j$ and applying Cauchy–Schwarz to the array\ngives\n$$\n           |D_X^j f_v(g)|\n       \\le |v|\\sqrt{M_0}\\,(D|X|/\\delta)^j j! .              \\tag{L5}\n$$\nIndeed the sum of squares of the coefficients of the\nexpansion is $|v|^2 |X|^{2j}$ even though the letters\nneed not commute. The case $X=0$ follows separately\nby constancy.",
+      "uses": [
+        "UnitaryLocalInequality"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

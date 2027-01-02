@@ -1,0 +1,57 @@
+{
+  "id": "UnitaryLocalUnique",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/local-casimir.md §L4",
+  "statement": "On a group with polar factorization the smooth family of L1 is identically zero if all its functions vanish on the compact subgroup. No multiplicity, function norm or growth bound is required.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryLocalLetters",
+    "UnitaryLocalMaximum"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L1–L4 on a Lie group with the indicated compact letters and invariant form. The given smooth scalar family has the right derivative identity and one trace Casimir scalar. L4 requires polar factorization. L5 uses a positive simple quotient in (2.2).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two adjacent orders in a single local maximum estimate in lean/blueprint/papers/lifts/local-casimir.md §L4.",
+  "proof": [
+    {
+      "text": "Assume also that $f_v(k)=0$ for all $v\\in M$ and $k\\in K$,\nand that every $g$ is of the form $k\\exp X$ with $X$ real.\nThen $f_v=0$ for every $v$. To see this fix $v\\ne0$, its\nfinite compact span $W$, $k$ and $X$. The function\n$t\\mapsto f_v(k\\exp(tX))$ has $j$-th derivative\n$D_X^j f_v(k\\exp(tX))$. About any point of this line\none can fit a closed coordinate ball as in L2, and a short\nclosed interval of the line lies inside $\\rho\\ge\\delta>0$.\nBy (L5) the Taylor remainder after order $m-1$ is bounded\nthere by\n$$\n        |v|\\sqrt{M_0}\\,(D|X|\\,|t-t_0|/\\delta)^m .\n$$\nThis follows from the integral remainder, or the scalar\nreal remainder after applying a real unit functional on\n$\\mathbf C$ attaining the norm of the error. It tends\nto zero on a short enough interval. The set of points\nwhere all derivatives vanish is closed by continuity\nand open by this estimate. It contains zero since each\nderivative there is $f_{X^j v}(k)=0$. Connectedness of\nthe line gives equality at $t=1$, as required. Each\ncomponent is handled from its own compact elements.\nIn dimension zero the stated factorization gives $G=K$\nand the conclusion is immediate.",
+      "uses": [
+        "UnitaryLocalLetters",
+        "UnitaryLocalMaximum"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

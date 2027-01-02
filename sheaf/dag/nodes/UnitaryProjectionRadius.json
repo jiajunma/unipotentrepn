@@ -1,0 +1,57 @@
+{
+  "id": "UnitaryProjectionRadius",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P1",
+  "statement": "For any compact-invariant separating norm p dominated by the Hilbert norm and every fixed R≥1, one constant A_R works for every smooth w with L(w)≤R‖w‖. If the real Lie algebra vanishes the bound at R=1 suffices.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "ACV1"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P1.",
+  "proof": [
+    {
+      "text": "Let $U$ be a strongly continuous unitary action on a complex Hilbert\nspace with finite multiplicities on the full compact group $K$.\nUse the faithful finite-dimensional unitary compact embedding of V1\nincluding the extra coordinate on either double cover, and normalized\nHaar measure. Let $p$ be any norm with $p(w)\\le\\|w\\|$ and\n$p(U(k)w)=p(w)$ for $k\\in K$. In (UF3) take\n$p(w)=\\sup_g H(g)^{-a}\\|eU(g)w\\|$ for $a\\ge0$, a nonzero orthogonal\ncompact projection $e$, bi-compact-invariant height $H\\ge1$ and\nirreducible $U$. Right translation preserves the height on $K$,\nand the common kernel is closed, invariant and misses any nonzero\nvector in the image of $e$. These facts give the two norm properties.\n\nFix a real Lie basis $Y_1,\\ldots,Y_d$, and put\n$L(w)=\\max_j\\|dU(Y_j)w\\|$ on smooth Hilbert vectors, with the\nempty maximum zero. For every real $R\\ge1$ there exists $A_R\\ge1$\nsuch that every such $w$ with $L(w)\\le R\\|w\\|$ satisfies\n$\\|w\\|\\le A_R p(w)$. The vector may have infinitely many compact\ntypes. Here is a proof keeping $R$ fixed throughout.\n\nFor $Z=\\sum z_jY_j\\in\\operatorname{Lie}K$ the derivative along\n$\\exp(tZ)$ has norm $\\|dU(Z)w\\|\\le(\\sum|z_j|)L(w)$ by unitarity.\nIntegrating from zero to one bounds the translation error by the\nsame quantity. Choose an open neighborhood $O$ of one in $K$\ncovered by these exponentials with $\\sum|z_j|\\le1/(4R)$.\nFor a discrete compact group take $O=\\{1\\}$.",
+      "uses": [
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a faithful unitary embedding of dimension $n\\ge1$ put\n$b(k)=(1+\\operatorname{Re}\\operatorname{tr}(k)/n)/2$.\nOne can always add a trivial line. Then $0\\le b\\le1$ and equality\nto one forces $k=1$ by the squared Hilbert–Schmidt distance to\nthe identity. For nonempty $K\\setminus O$ choose\n$\\max_{K\\setminus O} b<r<1$. The open set $b>r$ has positive\nmeasure by a finite translate cover. For the probability density\n$f_m=b^m/\\int_K b^m$ the mass off $O$ is at most\n$(\\max_{K\\setminus O}b/r)^m/\\operatorname{vol}\\{b>r\\}$.\nChoose one $m$ with mass at most $1/8$, also possible when the\ncomplement is empty. For $B w=\\int_K f_m(k)U(k)w\\,dk$ we get\n$$\n \\|Bw-w\\|\\le(1/4+2/8)\\|w\\|,\\qquad p(Bw)\\le p(w).\n$$\nFor the second inequality pass from positive finite sums to the\nintegral using $|p(v)-p(w)|\\le\\|v-w\\|$.\n\nAll left translates of $f_m$ belong to one finite-dimensional\ntranslation-invariant space of polynomials of bounded degree in\nentries and their conjugates. For each $w$, sending such a test\n$f$ to $\\int f(k)U(k)w\\,dk$ intertwines left translation with $U|_K$\nby substitution. Hence **all** $Bw$ lie in the sum $E$ of the\nisotypes of that one test space. Complete reducibility there follows\nby compact averaging, and $E$ is finite-dimensional by the given\nfinite multiplicities. If $E\\ne0$, $p$ has a positive minimum $\\mu$\non the Hilbert unit sphere of $E$ by continuity and separation.\nThus $\\|w\\|\\le2\\|Bw\\|\\le 2p(w)/\\mu$. If $E=0$ the first bound\nforces every eligible vector to vanish, and $A_R=1$ works.\nIf $d=0$ the bound at $R=1$ is already uniform in $R$.",
+      "uses": [
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

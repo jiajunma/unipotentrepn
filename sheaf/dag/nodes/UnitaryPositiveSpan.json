@@ -1,0 +1,115 @@
+{
+  "id": "UnitaryPositiveSpan",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/paired-tests.md §I29",
+  "statement": "For the six isometry groups each simple pair in the exact packet used by U1 inherits a positive invariant form on its full prescribed compact group. Only coverage by positive columns is used at mixed parity.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "UnitaryMaximalSigns",
+    "UnitarySplitSigns",
+    "CountingMixedSize",
+    "CountingPositiveColumn",
+    "CountingColumnSupport",
+    "CountingBadConstituents",
+    "PositiveParabolicInduction",
+    "PositivePacketTrace",
+    "IntegratePositivePair",
+    "CountingStarInduction",
+    "JAMSTheorem24",
+    "JAMSTheorem52"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "JAMS 2.1 on the six isometry groups with the prescribed sector in the Counting determinant convention. I25–26 are finite tests on the indicated chamber, I27 uses each orientation separately in split D with zero residual dimension, I28 uses B,C,M and positive residual D. For the starred cases I29 uses only the disjoint supports of S4.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/bad.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite selection of one sign and one exponent, followed by coverage of the positive columns in lean/blueprint/papers/lifts/paired-tests.md §I29.",
+  "proof": [
+    {
+      "text": "Let $\\mathcal P$ be a finite set of simple admissible\npairs on one prescribed group. Suppose one has at\nleast $|\\mathcal P|$ positive finite-length columns,\nevery simple factor of which belongs to $\\mathcal P$.\nSuppose their traces are independent, as in I27–28,\nor their classes are independent. Then every member\nof $\\mathcal P$ has a positive invariant form.\nHere a positive column means a pair with an actual\npositive definite invariant form, preserving the\ncompact components and any prescribed covering\nkernel.\n\nIndeed a subpair of a column splits as an orthogonal\nsummand. On each isotype split its intersection by\nordinary finite-dimensional orthogonality and take\nthe algebraic sum. Real Lie letters preserve the\nperpendicular by the skew identity and the compact\noperators preserve it by invariance. Thus every\nsimple factor is a summand, and inherits the form\nwith the specified actions. In particular this\nargument asserts positivity only for factors which\nhave occurred so far.",
+      "uses": [
+        "UnitaryMaximalSigns",
+        "UnitarySplitSigns",
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingColumnSupport",
+        "CountingBadConstituents",
+        "PositiveParabolicInduction",
+        "PositivePacketTrace",
+        "IntegratePositivePair",
+        "CountingStarInduction",
+        "JAMSTheorem24",
+        "JAMSTheorem52"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Form the matrix with rows in $\\mathcal P$, columns\nas above, and entries the multiplicities of the\nsimple summands. A column relation in that matrix\nwould give a trace relation, since on this finite\nsum the traces add and isomorphic positive simples\nhave equal traces. For the last assertion the ratio\nof two positive invariant forms is a scalar by\nthe finite isotype argument of UH4, so the unitary\nactions are identified by integration. No form on\na missing row is being assumed. Independence of\nclasses works directly using additivity. A matrix\nwith independent columns has at least as many rows\nas columns, and deleting a zero row cannot change\nits column rank. Together with the assumed count\nthis excludes any missing row. The assertion for\nthe empty set is immediate. No bound on the sizes\nof the nonzero multiplicities was needed.",
+      "uses": [
+        "UnitaryMaximalSigns",
+        "UnitarySplitSigns",
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingColumnSupport",
+        "CountingBadConstituents",
+        "PositiveParabolicInduction",
+        "PositivePacketTrace",
+        "IntegratePositivePair",
+        "CountingStarInduction",
+        "JAMSTheorem24",
+        "JAMSTheorem52"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For U1 take the exact packet on the Counting group\nat the relevant plane. S1\ngives equality of the counts and emptiness in the\nnon-relevant range. Use the positive normalized\nsections of S2 and the membership part of S3 in\nI28. At the entirely bad $D$ end use instead the\nmembership part B1 on the\nspecified component, and positive normalized\ninduction of the scalar lines. Use I27 to give\nindependence there. This proves the required\npositivity on all four split-axis families with\n$m>0$. With $m=0$ use the good pairs of A-2.4\nand their restrictions of A-5.2, using the single\nprescribed line at an empty space. In $C^*,D^*$\nuse S4 for $m>0$. There\nthe nonempty disjoint sets of simple factors and\nthe same count already imply the coverage, so\nno axis test is used. This supplies the input of\nU3 in the Counting convention. In particular the two\ncomputations of I27 apply separately to the two exact\nrestrictions needed there.",
+      "uses": [
+        "UnitaryMaximalSigns",
+        "UnitarySplitSigns",
+        "CountingMixedSize",
+        "CountingPositiveColumn",
+        "CountingColumnSupport",
+        "CountingBadConstituents",
+        "PositiveParabolicInduction",
+        "PositivePacketTrace",
+        "IntegratePositivePair",
+        "CountingStarInduction",
+        "JAMSTheorem24",
+        "JAMSTheorem52"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

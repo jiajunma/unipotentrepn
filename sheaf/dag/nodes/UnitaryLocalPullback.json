@@ -1,0 +1,81 @@
+{
+  "id": "UnitaryLocalPullback",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/compact-sum.md §L9",
+  "statement": "A positive pair form on one simple quotient of the compact-finite module yields a continuous invariant positive definite form on the given action in (2.2). The extension has dense image and the stated unitary completion.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryLocalDimension",
+    "UnitaryLocalEstimate",
+    "UnitaryGivenPair",
+    "UnitaryLocalComparison",
+    "UnitaryPolarSimple"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L6 and L7 on any compact Lie group of dimension l with invariant compact metric. L8 and L9 on the original actions of Table 2.1 given a positive form on a simple pair quotient, with the stated full group and sector.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite coverings, character orthogonality and the extension of the specified quotient in lean/blueprint/papers/lifts/compact-sum.md §L9.",
+  "proof": [
+    {
+      "text": "Choose $m=b+l+1$. In a band $2^j\\le d_E<2^{j+1}$,\n(L6) bounds the sum of the coefficients $n_E^2 d_E^{b-m}$\nin (UF8) by\n$$\n       4C_K 2^l\\, 2^{(j+1)l/2} 2^{-j(l+1)}\n                   \\le C_2\\,2^{-j}\\qquad(j\\ge0).\n$$\nEach $r(v)$ for $v\\in M$ has just finitely many compact\ntypes. Sum by the triangle inequality over these types.\nThe upper bound on any finite sum of $2^{-j}$ is two.\nConsequently\n$$\n                  \\|r(v)\\|\\le\n             2C_1 C_2\\,q(d\\pi(D_K^m)v)\\quad(v\\in M).\n$$\nThis works for $l=0$ too. The entire dependence on $v$\nis through one continuous seminorm.\n\nSince $M$ is dense in the given Fréchet space $F$, any\nsequence there tending to $v\\in F$ has a Cauchy image\nunder $r$. Its limit in $\\mathcal H$ is independent of\nthe sequence by the same inequality on differences.\nThis defines the continuous linear extension $J$ with\nthe same bound. For every $E$, $e_E^U J=T_E$ on $F$\nby continuity, since this holds on $M$. Thus for\n$v\\in M$ and $g$ arbitrary,\n$$\n          e_E^U J\\pi(g)v\n              = T_E\\pi(g)v=e_E^U U(g)Jv .\n$$\nVanishing of every compact projection of the difference\nimplies orthogonality to their ranges. Those ranges span\nthe dense pair $S$. Hence $J\\pi(g)v=U(g)Jv$ on $M$ and\nthen on $F$ by continuity for fixed $g$. This step\ndoes not assert that $\\pi(g)$ preserves $M$.",
+      "uses": [
+        "UnitaryLocalDimension",
+        "UnitaryLocalEstimate",
+        "UnitaryGivenPair",
+        "UnitaryLocalComparison",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The kernel of $J$ is closed and invariant. The map is\nnonzero since $r$ is onto a simple pair. By irreducibility\non the original space the kernel is zero, so $r$ is now\ninjective as well. For the convention conjugate linear\nin the first slot, take\n$$\n                    B(x,y)=\\langle Jx,Jy\\rangle .\n$$\nIts diagonal is real nonnegative and positive away from\nzero. It is jointly continuous and invariant under the\ngiven group, including the prescribed action of every\ncomponent and sheet. These are exactly the hypotheses\ntogether with simplicity in series_unitary_simple.\nThe form linear in the first slot is $Q(x,y)=B(y,x)$.\nIt satisfies the unitarizability predicate\nin JAMS.form_iff\non the original space. Its completion is identified by\n$J$ with the given $\\mathcal H$ since $J(M)=S$ is dense.\n\nThis proves the positive-quotient implication. It requires\nthe original smooth action, moderate growth, irreducibility,\nthe packet ideal and compact-finite hypotheses used in\nthe quotient argument, and the positive pair\nform on that quotient. Construction of the positive pair\nform in the various families is a separate step.",
+      "uses": [
+        "UnitaryLocalDimension",
+        "UnitaryLocalEstimate",
+        "UnitaryGivenPair",
+        "UnitaryLocalComparison",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

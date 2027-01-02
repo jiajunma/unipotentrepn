@@ -1,0 +1,63 @@
+{
+  "id": "UnitaryFrequencyTraces",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-frequency.md §S6",
+  "statement": "For these vectors all ordered scaled word expectations converge to the corresponding product. Hence every positive degree scalar symbol vanishes at this covector, including the N trace polynomials.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryFrequencyVector",
+    "UnitaryProjectionScalar"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "S1–S2 on real or complex inner product spaces, with varying seminorms. S3–S7 on the smooth subspace of a supplied unitary action, with scalar trace words and the real matrix assumptions in S6–S7. S8 on the specified groups for every nonzero compact type projection and exponent a≥0.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicAlternative.lean",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/frequency-sequence.md",
+      "lean/blueprint/papers/lifts/frequency-words.md",
+      "lean/blueprint/papers/lifts/frequency-traces.md",
+      "lean/blueprint/papers/lifts/frequency-conjugates.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct finite-family selection, scaled derivatives on both sides and scalar word expectations in lean/blueprint/papers/lifts/one-frequency.md §S6.",
+  "proof": [
+    {
+      "text": "For any smooth unit vectors satisfying (S9) and the fixed\nword bounds of S5, the expectation of any ordered scaled\nword converges to the product of the corresponding scalars.\nIndeed let $W_m$ be the word after removing its first letter\nand put $D=h_i dU(Z)$. Skew symmetry gives\n$$\n \\langle u_m,D W_m u_m\\rangle\n   =-\\langle D u_m,W_m u_m\\rangle\n   =\\mathrm i\\xi(Z)\\langle u_m,W_m u_m\\rangle+o(1).\n$$\nThe error is bounded by the norm in (S9) times the bounded\nnorm of $W_m u_m$. Induction starts with the empty word of\nexpectation one. This calculation needs only the bounds on\nthe shorter words and no convergence of differentiated errors.\n\nTake the invariant scalar words of P4a, or more generally\nany scalar word polynomial of filtration degree at most $r>0$\nwith homogeneous degree-$r$ symbol $P$. Multiply the scalar\nidentity by $h_i^r$ and take expectations. Every shorter\nword vanishes in the limit by its extra positive power of\n$h_i$, and the scalar on the right tends to zero. The top\nexpectation tends to $\\mathrm i^r P(\\xi)$ independently of\nthe ordering of the letters. Therefore $P(\\xi)=0$. In\nparticular\n$$\n        \\operatorname{tr}(A_\\xi^r)=0\n                         \\qquad(1\\le r\\le N)                 \\tag{S10}\n$$\nwith the real trace identification and matrix size of P4a.\nOnly finitely many word bounds, through length $N-1$ for\nthe error terms, are needed here.",
+      "uses": [
+        "UnitaryFrequencyVector",
+        "UnitaryProjectionScalar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

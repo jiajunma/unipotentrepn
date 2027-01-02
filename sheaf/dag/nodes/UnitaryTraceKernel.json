@@ -1,0 +1,70 @@
+{
+  "id": "UnitaryTraceKernel",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/trace-finiteness.md §M5",
+  "statement": "For the named invariant central kernel of each of the two antidiagonal matrix models or the unrestricted linear model, the proper ideal in Family.Killed forces every invariant central word to act by a scalar.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 806,
+    "scope": "M1–M3 for a faithful real matrix Lie algebra stable under adjoint and compact group as specified. M4 uses the smooth derivative identities, Casimir and trace scalars, polar factorization and irreducibility on the given space. M5–M8 check the original ten Table 2.1 models with the full invariant kernel and both sheet conditions.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSNativeDerived.lean",
+      "lean/CombUnipotent/Homogeneous/DataCover.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyRecognition.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyHeightRay.lean",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite extension of the restricted trace algebra, then local uniqueness on each generated subpair in lean/blueprint/papers/lifts/trace-finiteness.md §M5.",
+  "proof": [
+    {
+      "text": "Use the three complex matrix families\nof (2.1) in the adapted basis. The invariant trace words\nand the trace Casimir are central and fixed by every\nFamily.Adjoint. Indeed the complex trace pairing and\ntrace powers are invariant under every matrix conjugation,\nso this is true of the symmetrized tensors. Commutation\nwith a Lie letter follows either by differentiating\nmatrix conjugation or by the derivation rule on every\nfactor. This includes the full even orthogonal group.\nThere is no inference that a Pfaffian of an individually\nchosen sign is fixed.\n\nHere is a direct check that a fixed central word $z$\nacts by a scalar in Family.Killed. Let $J$ be the left\nideal Family.verma for the prescribed list, $u=1+J$\nand $\\mu$ the actual diagonal functional Family.weight.\nThe inclusion $J=U$ is impossible, since then the\ninvariant central kernel contains one but is required\nto lie inside a proper ideal. Let\n$$\n                 H_0=\\operatorname{diag}(n-1-2i)_{0\\le i<n}.\n$$\nFor both antidiagonal forms this is a skew letter since\nopposite diagonal entries sum to zero. In the linear\nfamily there is no constraint. The bracket with $H_0$\nacts on entry $(i,j)$ by $2(j-i)$. Decomposition by\nthese eigenvalues preserves the Lie space, either by\nthe entry relation with its antidiagonal mate or by\nthe spectral projections, polynomials in the bracket.\nNegative, zero and positive eigenspaces thus give the\nstrictly lower, diagonal and strictly upper parts.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Every word can be reordered with the strictly lower\nletters first and the other letters last. Interchanging\nan inverted adjacent pair gives the swapped word and a\nbracket of shorter length. Induct on length and then\non inversions. The nonnegative letters on the right\nact on $u$ by $\\mu$, with the strictly upper ones acting\nby zero. Every nonempty remaining product of negative\nletters has $H_0$-eigenvalue $\\mu(H_0)$ decreased by\na positive integer, if its value on $u$ is nonzero.\nSince distinct eigenspaces are linearly independent,\nthe $\\mu(H_0)$ space is exactly $\\mathbf C u$. This\nuses only spanning, including if there are no strictly\nlower letters. Therefore $zu=c_z u$, so $z-c_z$ lies\nin $J$ and is invariant and central. It belongs to\nFamily.kernel, hence to the ideal in Family.Killed,\nso $z$ acts by $c_z$ on all vectors. Rank zero gives\nthe scalar algebra immediately. Maximality of the ideal\nis not used for this particular implication.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

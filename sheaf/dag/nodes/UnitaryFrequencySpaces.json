@@ -1,0 +1,74 @@
+{
+  "id": "UnitaryFrequencySpaces",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/frequency-application.md §I30",
+  "statement": "The bad alternative on the smooth vectors gives a single sequence of smooth unit vectors satisfying (S9), all fixed scaled word bounds and the rescaled test limit, on the same underlying real and complex normed space.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryPolarSimple",
+    "UnitaryFixedSmooth",
+    "UnitaryProjectionAlternative",
+    "UnitaryFrequencyVector",
+    "UnitaryFrequencySelect",
+    "UnitaryFrequencyFamily",
+    "UnitaryFrequencyChart"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "For one supplied positive simple pair of I5 in the original sector, with the invariant equations of I23, one nonzero compact isotype and a fixed height exponent. I30–32 exclude the bad alternative in positive Lie dimension. The zero Lie dimension case uses the fixed radius alone.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/frequency-sequence.md",
+      "lean/blueprint/papers/lifts/frequency-traces.md",
+      "lean/blueprint/papers/lifts/frequency-words.md",
+      "lean/blueprint/papers/lifts/frequency-conjugates.md",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFTraceThrough.lean",
+      "lean/CombUnipotent/Unitary/UFConjugateExclude.lean",
+      "lean/CombUnipotent/Unitary/UFWordLimit.lean",
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Match the domains, directions and constants in the three frequency implications in lean/blueprint/papers/lifts/frequency-application.md §I30.",
+  "proof": [
+    {
+      "text": "Use F5–6 and P2a on $V$. In its bad alternative\ntake $h_i,C_i,w_i$ of (P). For the real inner product on $V$ take\nthe real part of the Hilbert product. This preserves the norm.\nIn the sequence lemma\ntake the finite list with one distinguished index for $A$ and\none further index per real Lie basis element for $B_j$ of S4.\nAct on this **real** space also when $B_j$ contains multiplication\nby $\\mathrm i$. The operators are complex linear and symmetric\non $V$ by S3–4, hence real linear and symmetric for this product.\nTake $b_i=C_i p$, restricted to $V$. Finiteness gives one bound\non all operator norms, one bound on their action on $b_i$ and\none constant $C$ for the errors $C h_i$ in the commutators.\nUse a tail where $h_i$ lies in the chart. If necessary, use\nzero operators before that tail since the operator hypotheses\nonly apply from a fixed index onward. The witnesses have real\nexpectation at least $3/4$ for $A$ there. Thus S2 and the\nincreasing choice give a single strictly\nincreasing $i(n)$ and a joint sequence for the **whole** list.\n\nUse $u_n=A v_n/\\|A v_n\\|$ of S5 at $h=h_{i(n)}$. Drop an initial\nsegment once for all so that $\\|A v_n\\|\\ge1/2$. Relabel\n$h_{i(n)},C_{i(n)}$ by $h_n,C_n$. This gives smooth unit vectors,\n$C_n p(u_n)\\to0$, (S9) and (S5) on this same sequence. For (S5)\ndivide the bound for $A v_n$ by at least $1/2$. For (S9) use\nthe eigenvalue $\\alpha\\ge3/4$ **before** normalization for\n$\\xi_j=\\beta_j/\\alpha$. Passing to complex $V$ leaves every\nnorm error unchanged. No completeness or closed extension of\nany derived operator has been used.",
+      "uses": [
+        "UnitaryPolarSimple",
+        "UnitaryFixedSmooth",
+        "UnitaryProjectionAlternative",
+        "UnitaryFrequencyVector",
+        "UnitaryFrequencySelect",
+        "UnitaryFrequencyFamily",
+        "UnitaryFrequencyChart"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

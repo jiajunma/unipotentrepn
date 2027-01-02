@@ -1,0 +1,105 @@
+{
+  "id": "UnitaryStableWitness",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/theorem21-input.md §I22",
+  "statement": "Every maximal witness in Family.Killed is the same greatest stable ideal at the given half-neutral parameter, including after a change of adapted basis and at a very even parameter.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryStoredWeights",
+    "ACZ1",
+    "StableCentralCore",
+    "JosephVermaBasis",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "The original actions of JAMS (2.1)–(2.2) in all ten rows, over the full compact groups and on each prescribed cover, including every zero-dimensional case. Use the actual witness for membership and no choice of model for the original action.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenNeutral.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenHarishChandra.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Unitary/Infinitesimal.lean",
+      "lean/CombUnipotent/Orbit/Neutral.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_unitarity.tex",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Comparison of the two list conventions, the invariant kernel and the given-action formula in lean/blueprint/papers/lifts/theorem21-input.md §I22.",
+  "proof": [
+    {
+      "text": "For any of the witnesses in I21 the ideal in\nFamily.Killed\nis the stable greatest ideal $I_\\lambda^{\\rm st}$\nof Z1, transported to the chosen\ncoordinates. This identifies *every* maximal witness.\n\nIndeed every matrix in the full complex matrix group\nacts on the prescribed Lie algebra by conjugation.\nThe inverse matrix induces the inverse enveloping\nmap. Conversely the equation $yg=gx$ in Family.Adjoint\nforces that conjugation on each generator. Since the\ngenerators and the scalars generate the entire algebra,\nthis is exactly the list of automorphisms used by Z1.\nIn the linear case the Gram condition is empty because\nthe Gram matrix is zero. In the other cases it includes\nall isometries of the antidiagonal form. Invariance by\ninclusion for every such automorphism is equality, by\nalso using its inverse.",
+      "uses": [
+        "UnitaryStoredWeights",
+        "ACZ1",
+        "StableCentralCore",
+        "JosephVermaBasis",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $J$ be the Verma left ideal in the test and $v=1+J$.\nBy I21 and the ordered negative root basis, $v$ is\nnonzero, spans the highest line and generates $U/J$.\nA central element $z$ acts there by its scalar\n$\\chi_\\lambda(z)$. In particular\n$$\n z\\in J\\quad\\Longleftrightarrow\\quad zv=0\n       \\quad\\Longleftrightarrow\\quad\\chi_\\lambda(z)=0 .\n                                                               \\tag{I21}\n$$\nThe group-fixed elements of $U$ are central by\ndifferentiation. Thus the additional central and fixed\ntests in Family.kernel select precisely the kernel on\n$Z_0=U^{G_{\\mathbf C}}$. For completeness, the scalar\non this algebra does not depend on ordering the list.\nFor a simple reflection and a positive integral value\n$m=\\lambda(h_\\alpha)$ the vector $f_\\alpha^m v$ is\nnonzero by the ordered basis. It is highest of weight\n$s_\\alpha\\lambda-\\rho$ by the rank one commutator\nand commutation with the other simple raising letters.\nThe two central values agree there. Each is polynomial\nin $\\lambda$ by ordered projection, so equality on all\nthese parallel hyperplanes implies equality everywhere.\nFor the remaining orthogonal sign use the antidiagonal\nmiddle interchange preserving the diagonal and positive\nroot system, with the full fixed test on $z$. In\ndimension two it reverses the sole diagonal coordinate\nand there are no roots.",
+      "uses": [
+        "UnitaryStoredWeights",
+        "ACZ1",
+        "StableCentralCore",
+        "JosephVermaBasis",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that Family.Over is exactly the set of\nproper stable ideals containing this invariant kernel.\nBy Z1 their sum is a proper member containing every\nmember. Hence a maximal member equals that sum. This\nproof does not assume that an arbitrary maximal ideal\nover one extension of the character is stable. In\nparticular when the two Pfaffian values are nonzero we\nobtain the intersection of the two exact greatest ideals\nby the stable core calculation.\nThe splitting of a module into its two Pfaffian images\nis made in U2 only **after** this identification. Changing\nadapted basis conjugates the entire test by one of the\nsame full isometries, which fixes this ideal even if\nit interchanges the images. At zero Lie algebra $U$\nis the scalar field, the Verma module is the line and\nthe stable ideal is zero.",
+      "uses": [
+        "UnitaryStoredWeights",
+        "ACZ1",
+        "StableCentralCore",
+        "JosephVermaBasis",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

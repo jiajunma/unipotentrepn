@@ -1,0 +1,103 @@
+{
+  "id": "UnitaryTraceTypeA",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/trace-finiteness.md §M6",
+  "statement": "On the four type A rows the actual compact-finite space in the length witness is itself a nonzero simple admissible pair with the required ideal and sheet, giving the required quotient.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryTraceCyclic",
+    "UnitaryTraceKernel",
+    "ACV1",
+    "ACV2",
+    "ACA1",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "issue": 807,
+    "scope": "M1–M3 for a faithful real matrix Lie algebra stable under adjoint and compact group as specified. M4 uses the smooth derivative identities, Casimir and trace scalars, polar factorization and irreducibility on the given space. M5–M8 check the original ten Table 2.1 models with the full invariant kernel and both sheet conditions.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSNativeDerived.lean",
+      "lean/CombUnipotent/Homogeneous/DataCover.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyRecognition.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyHeightRay.lean",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite extension of the restricted trace algebra, then local uniqueness on each generated subpair in lean/blueprint/papers/lifts/trace-finiteness.md §M6.",
+  "proof": [
+    {
+      "text": "Use SpecialA and SpecialUnitary\nfor the four specified matrix models. In the action definitions,\nthe set of compact elements is the inverse image of the\nunitary matrices. On the real linear row it is the full\northogonal group. On the quaternionic row the displayed\ncomplex matrix is\n$\\begin{pmatrix}a&-b\\\\\\bar b&\\bar a\\end{pmatrix}$ on\n$\\mathbf C^{2n}$. Its adjoint product is one exactly\nwhen the quaternionic columns are orthonormal, by block\nmultiplication. On the unitary rows preserving the positive\nand the signed Hermitian forms is equivalent to commuting\nwith the signature operator inside the ordinary unitary\ngroup, giving the two blocks. In the covered row keep\nthe square root of the **product** of the determinants.\nEach compact matrix has both lifts. The product rule on\nthe compact and the positive definite frame give the\nfaithful compact test after adjoining the root coordinate.\nAt empty size the two lifts remain distinct. A definite\nsignature has no noncompact letters.",
+      "uses": [
+        "UnitaryTraceCyclic",
+        "UnitaryTraceKernel",
+        "ACV1",
+        "ACV2",
+        "ACA1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The submodule of the given length witness is precisely\n$F_K$ by the equivalence with finiteVector in its\ndefinition. Write $M$ for this same space, with its\noriginal inclusion. The hypotheses on continuity,\ncompleteness, first countability and local convexity give\nthe density and word derivative arguments of V1–V2,\nincluding scalar differentiation along one-parameter\nsubgroups. In particular the closed invariant subspace\ncondition is Action.Simple.\nOn every real letter use the exponential in the matrix\nmodel, lifted through one if necessary. The uniqueness\nof scalar derivatives in Differentiates and separation\nby continuous functionals identify the action of that\nletter with the actual derivative. These real velocities\nspan the indicated complex Lie algebra after complexification.\nIndeed they are the fixed points of the antilinear\ninvolution given respectively by conjugation, quaternionic\nconjugation on the blocks, and negative signed adjoint.\nSplitting $A$ as $(A+\\tau A)/2+\\mathrm i(A-\\tau A)/(2\\mathrm i)$\nfor that involution proves the assertion on all letters,\nthen on all words. Compact derivatives agree on each\nfinite span. In particular the pair stability condition\non a subspace is exactly the original Stable condition.",
+      "uses": [
+        "UnitaryTraceCyclic",
+        "UnitaryTraceKernel",
+        "ACV1",
+        "ACV2",
+        "ACA1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "These real matrix algebras are adjoint-stable in the\npositive frame. On them $\\operatorname{tr}(XY)$ is real\nfor real Lie letters. For the first two rows this follows\nby conjugation and for the signed unitary row by taking\nthe adjoint and cycling the two factors. Thus the\ncomplexification of $B$ used above is the ordinary trace\npairing. The packet ideal for linearValues gives all the\nscalars in M5, retaining the linear trace direction. The\npolar factorization follows from diagonalizing $g^*g$\nin the positive frame as in A1, with\nthe remaining factor on the original compact preimage\non the cover. Hence M4 applies, with **no** prior\npositivity assumption on the action. The actual $F_K$\nis a nonzero simple admissible pair, so the identity\nonto this pair gives the required simple quotient. The\nideal and the given genuine character restrict on the\noriginal vectors, including in dimension zero.",
+      "uses": [
+        "UnitaryTraceCyclic",
+        "UnitaryTraceKernel",
+        "ACV1",
+        "ACV2",
+        "ACA1",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

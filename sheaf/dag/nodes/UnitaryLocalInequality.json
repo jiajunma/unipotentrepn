@@ -1,0 +1,55 @@
+{
+  "id": "UnitaryLocalInequality",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/local-casimir.md §L2",
+  "statement": "On a closed coordinate ball the weighted sums F_j of absolute squares satisfy ρ² Δ F_j ≥ F_{j+1}−C(j+1)² F_j at interior points, with one C.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryLocalLetters"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L1–L4 on a Lie group with the indicated compact letters and invariant form. The given smooth scalar family has the right derivative identity and one trace Casimir scalar. L4 requires polar factorization. L5 uses a positive simple quotient in (2.2).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two adjacent orders in a single local maximum estimate in lean/blueprint/papers/lifts/local-casimir.md §L2.",
+  "proof": [
+    {
+      "text": "Write $\\nabla f=(D_{Y_i} f)_i$, just a list of directional\nderivatives. On the whole group, for some fixed $C_0$,\n$$\n  |\\nabla A_j|\\le 2\\sqrt{A_j A_{j+1}},\\qquad\n  \\Delta A_j\\ge 2 A_{j+1}-C_0(j+1)^2 A_j .                  \\tag{L2}\n$$\nThe first estimate is Cauchy–Schwarz on each derivative\nof the sum of squares followed by (L1). For the second,\nthe product rule gives $2 A_{j+1}$ and twice the real\npart of the pairing of $\\Delta U_j$ with $U_j$. Apply\n(L1) and the constant matrix bounds. One can take\n$C_0=2|c|+4\\sum_b C_b^2$. No division by $A_j$ occurs.\n\nWork on a closed unit ball in smooth coordinates whose\nclosure lies in one chart, rescaling and translating the\ncoordinates as necessary. Put $\\rho=1-|x|^2$ there.\nIt vanishes on the boundary, lies between zero and one\nand has bounded $|\\nabla\\rho|$ and $|\\Delta\\rho|$ by\ncompactness. Put $F_j=\\rho^{2j}A_j$, with $F_0=A_0$.\nAt every interior point,\n$$\n         \\rho^2\\Delta F_j\\ge\n                   F_{j+1}-C(j+1)^2 F_j                    \\tag{L3}\n$$\nfor a single $C\\ge1$. Indeed the contribution of\n$\\Delta A_j$ is at least $2F_{j+1}-C_0(j+1)^2 F_j$.\nFor $j>0$ the second derivative of the power contributes\na nonnegative term from $|\\nabla\\rho|^2$ and a term bounded\nbelow by $-2j|\\Delta\\rho| F_j$. The absolute cross term\nis bounded by\n$$\n 8j|\\nabla\\rho|\\sqrt{F_j F_{j+1}}\n \\le F_{j+1}+16j^2|\\nabla\\rho|^2 F_j .\n$$\nThis proves (L3), also for $j=0$ directly by (L2).",
+      "uses": [
+        "UnitaryLocalLetters"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryProjectionBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P7",
+  "statement": "On a supplied action with the indicated matrix groups and dense scalar pair, (UF3) holds uniformly on all smooth vectors and real R≥1. The proof proceeds directly on compact frequency tests.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryProjectionRadius",
+    "UnitaryProjectionDyadic",
+    "UnitaryProjectionTests",
+    "UnitaryProjectionLocal"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P7.",
+  "proof": [
+    {
+      "text": "Choose a nonzero nonnegative smooth compactly supported $\\psi$\nand $\\widetilde\\psi(\\xi)=\\overline{\\psi(-\\xi)}$. Fubini on the\ntwo compact supports gives\n$F_{\\psi*\\widetilde\\psi}=|F_\\psi|^2$. This is nonnegative, integrable\nand positive at zero. Divide by its positive integral to get\n$\\phi$ with integral one. Each\n$\\phi_\\epsilon(x)=\\epsilon^{-d}\\phi(x/\\epsilon)$, $\\epsilon>0$,\nis again the inverse integral of a compact smooth test by changing\nvariables in frequency. Thus $Q(\\phi_\\epsilon)=0$ by P6.\n\nOn the other hand, integrating along the one-parameter subgroup\nand using P2 gives\n$$\n \\|(U(\\exp(h_iY(x)))-1)w_i\\|\n     \\le h_i\\sum_j|x_j|L(w_i)\\le2\\sum_j|x_j|.\n$$\nSince $0\\le\\chi\\le1$, the difference between $B_i(\\phi_\\epsilon)$\nand $w_i$ has norm at most\n$$\n  2\\epsilon\\int \\sum_j|x_j|\\phi(x)\\,dx\n      +\\int (1-\\chi(h_ix))\\phi_\\epsilon(x)\\,dx.\n$$\nChoose **one** $\\epsilon$ making the first term less than $1/4$\nby rapid decay. Then the second tends to zero by dominated convergence.\nThe unit norm of $w_i$ implies $Q(\\phi_\\epsilon)\\ge3/4$,\na contradiction. This excludes exactly the second alternative of P2,\nand proves (UF3) with a natural exponent uniformly for $R\\ge1$\nand every smooth vector. P1 already handled $d=0$.",
+      "uses": [
+        "UnitaryProjectionRadius",
+        "UnitaryProjectionDyadic",
+        "UnitaryProjectionTests",
+        "UnitaryProjectionLocal"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The hypotheses on matrices hold in the positive compact frames of\n(UH1). In those frames\nthe Cartan involution is negative Hermitian adjoint on the Lie\nalgebra. The determinant-one restriction is adjoint-stable and\nthe differential of a finite cover is an isomorphism. Heights\nuse the matrix projection and the compact embedding in P1 keeps\nthe extra sheet coordinate. The dense pair and its derivatives\nare the ones supplied by integration when applying this argument\nto a positive simple pair. The proof for a given action neither\nrequires a construction of a different action nor proves the\ncomparison (UF2) for an original smooth model.",
+      "uses": [
+        "UnitaryProjectionRadius",
+        "UnitaryProjectionDyadic",
+        "UnitaryProjectionTests",
+        "UnitaryProjectionLocal"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

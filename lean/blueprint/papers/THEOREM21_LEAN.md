@@ -26,6 +26,23 @@ The small and compact cases eliminated by these equivalences remain part of the 
 3. **For the good-parity lift** [the polynomial Howe theorem](../../CombUnipotent/Howe/AlgebraicHowe.lean) gives uniqueness and recovery in case of occurrence. It allows the zero lift. The lower bound on the top cycle in (DC1)–(DC5) needs the actual two maps, the common projection and the upper bound on its kernel. See [#3](https://github.com/jiajunma/unipotentrepn/issues/3). The [positive form calculation](../../CombUnipotent/Analysis/NativePositive.lean) uses the specified integral, its normalization, the dense antilinear comparison and the two inequalities. Identify its radical quotient with the nonzero simple just obtained.
 4. **Back on the original space** integrate the positive pair for the specified group by [28 through (UH4)](../src/chapters/written_hilbert.tex) and [#808](https://github.com/jiajunma/unipotentrepn/issues/808). Prove the bound for a single compact projection in [#809](https://github.com/jiajunma/unipotentrepn/issues/809). Use it in [30, (UF1)–(UF9)](../src/chapters/written_givenform.tex) to extend the map, check the group law on the dense subspace and remove the kernel by irreducibility of the original action. This is [#810](https://github.com/jiajunma/unipotentrepn/issues/810). No equivalence of representation categories enters this route.
 
+### How the inputs of the frequency lemmas meet
+
+Use [I30–32](lifts/frequency-application.md) in the fourth step.
+The order of the rows matters. Each Lean implication still requires
+its data on the specified action.
+
+| Written argument | Existing implication | Data at the call |
+|---|---|---|
+| [F5–6](lifts/fixed-operator.md), [P2a](lifts/projection.md) | [Fixed radii](../../CombUnipotent/Unitary/UFFixedRadii.lean), [dyadic alternative](../../CombUnipotent/Unitary/UFDyadicAlternative.lean) | Work on the smooth subspace with the inherited norm. Use a nonzero compact type projection for the test. |
+| [S1–5](lifts/one-frequency.md), I30 | [Selection](../../CombUnipotent/Unitary/UFIndexSequence.lean), [normalization](lifts/frequency-sequence.md) | Use the real inner product and the single test with its imaginary first derivatives. Preserve the first expectation and smooth the selected vectors once. |
+| [S6](lifts/one-frequency.md), I31 | [Ordered words](../../CombUnipotent/Unitary/UFWordLimit.lean), [trace through the matrix size](../../CombUnipotent/Unitary/UFTraceThrough.lean) | Use the complex smooth space, the real trace-dual matrix basis and the unscaled derived operators. Control scaled words of length strictly less than the matrix size. |
+| [S7](lifts/one-frequency.md), I32 | [One lower bound for every conjugation](lifts/frequency-conjugates.md), [exclusion](../../CombUnipotent/Unitary/UFConjugateExclude.lean) | Include the vector values in the completed Hilbert space. Use the derivative of the translated smooth vectors and one conjugation from the real orbit in P5. |
+
+[L8–9](lifts/compact-sum.md) use the conclusion with the original
+seminorm and height. This supplies the mathematical application
+of the estimates. No end-to-end Lean verification is claimed.
+
 ## Which proofs can be selected safely?
 
 Use one row of [the declaration table](jams21-calls.tsv) per written chapter and directly cited local label. The place is an equation or section at which to inspect the application. The last column specifies which part to use and what the caller has to supply. A single label often collects several propositions.

@@ -1,0 +1,113 @@
+{
+  "id": "UnitaryOriginalForm",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/theorem21-input.md §I24",
+  "statement": "For every original input the positive pair theorem and the one fixed compact projection give the form in form_iff on X.V. Its completion is the irreducible Hilbert action with the same compact and kernel operators.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryPacketOnGiven",
+    "JAMSPacketPositive",
+    "UnitaryPolarSimple",
+    "UnitaryLocalComparison",
+    "UnitaryFrequencyBound",
+    "UnitaryLocalPullback",
+    "UnitaryFrequencyApplication"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "The original actions of JAMS (2.1)–(2.2) in all ten rows, over the full compact groups and on each prescribed cover, including every zero-dimensional case. Use the actual witness for membership and no choice of model for the original action.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenNeutral.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenHarishChandra.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Unitary/Infinitesimal.lean",
+      "lean/CombUnipotent/Orbit/Neutral.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_unitarity.tex",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Comparison of the two list conventions, the invariant kernel and the given-action formula in lean/blueprint/papers/lifts/theorem21-input.md §I24.",
+  "proof": [
+    {
+      "text": "Use U3 on $M_F$, or on a chosen simple\nquotient $r:M_F\\to S$ as in I23. In the first case\nwrite $S=M_F$ and $r=1$. There is an important\ndistinction between an invariant form on one of the\nconstructed models and continuity for the given\ntopology. Here is the complete transfer at this\napplication.\n\nChoose a **pair** isomorphism from $S$ to the\nrepresentative in the positive construction.\nTransport the form by that map. It is positive\ndefinite, skew for every real infinitesimal letter\nand invariant for the whole compact group since\nthe isomorphism respects precisely these actions.\nApply I0–I5, using the compact completion and word radius,\nto this form. It gives an irreducible unitary\ncompletion $U$ on $\\mathcal H$ with compact-finite\nspace $S$, on the specified group with the prescribed\nkernel. In particular a type occurring in $S$\nhas a nonzero compact projection $e$ on $\\mathcal H$.\nFix just one such type. This does not assert that\nthe trivial type occurs.",
+      "uses": [
+        "UnitaryPacketOnGiven",
+        "JAMSPacketPositive",
+        "UnitaryPolarSimple",
+        "UnitaryLocalComparison",
+        "UnitaryFrequencyBound",
+        "UnitaryLocalPullback",
+        "UnitaryFrequencyApplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each compact type $E$, the map $T_E=r e_E^F$\nis continuous on $F$ with finite-dimensional image,\nby I23 and M0. Apply the coefficient identity (UF2) in L5\non $M_F$.\nIts hypotheses hold for this $U$ and $r$ because\nthe real trace Casimir is fixed under the full\nadjoint action and hence has the same scalar on\n$F$ and on $S$ by (I21). It follows for the one\nchosen type, with exponent $a\\ge0$ and continuous\nseminorm $q$ from (UF1) applied to that $T_E$, that\n$$\n p(r v)=\\sup_g H(g)^{-a}\\|eU(g)r v\\|\\le q(v)\n                              \\qquad(v\\in M_F).                 \\tag{I22}\n$$\nThe compact finite multiplicities, real trace\nequations and original frame give exactly the\nhypotheses of (UF3) in S8. Use I30–32\nfor the smooth domain, trace coefficients and the single real\nconjugation in that argument. The calculation\nin L6–L9, with the conventions of\n(UF8)–(UF9), yields a\ncontinuous linear extension $J:F\\to\\mathcal H$ of\n$r$ intertwining these actions. In particular the\nnonzero projection used in (I22) stays fixed as\nthe summation type in (UF8) varies. A choice of\nmoderate growth exponents separately for infinitely\nmany types would not give this conclusion.",
+      "uses": [
+        "UnitaryPacketOnGiven",
+        "JAMSPacketPositive",
+        "UnitaryPolarSimple",
+        "UnitaryLocalComparison",
+        "UnitaryFrequencyBound",
+        "UnitaryLocalPullback",
+        "UnitaryFrequencyApplication"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The kernel of $J$ is closed invariant and proper\nsince the image contains $S$. Thus\nthe original simplicity condition\ngives $\\ker J=0$. Use the inner product linear\nin its first variable and set\n$$\n                         Q(v,w)=(Jv,Jw) .\n$$\nThis is a Hermitian form\nwith continuous joint evaluation by composition.\nOn every nonzero $v\\in F$ its real diagonal value\nis $\\|Jv\\|^2>0$, giving Definite with sign $1$ on\nthe whole space. For every $g$, unitarity of $U(g)$\ngives equality of the two values of $Q$ in\nform_iff.\nThis includes all component and kernel elements.\nSince the image contains the dense space $S$, the\ncompletion for $Q$ is the same irreducible unitary\nrepresentation. If no such pair exists, I23 excludes\nan input $X$ for those data. This proves the\nconclusion for each constructor of Special with no\nextra model parameter.",
+      "uses": [
+        "UnitaryPacketOnGiven",
+        "JAMSPacketPositive",
+        "UnitaryPolarSimple",
+        "UnitaryLocalComparison",
+        "UnitaryFrequencyBound",
+        "UnitaryLocalPullback",
+        "UnitaryFrequencyApplication"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

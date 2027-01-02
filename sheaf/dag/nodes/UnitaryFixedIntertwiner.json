@@ -1,0 +1,60 @@
+{
+  "id": "UnitaryFixedIntertwiner",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/fixed-operator.md §F1",
+  "statement": "Orthogonal projections of a scalar functional and the associated rank-one map onto their respective intertwining spaces are simultaneous limits of finite real convex combinations of their translates.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "F1–F4 use a unitary action, compact faithful test, and a compact-invariant seminorm dominated by the Hilbert norm. F4 uses finite compact multiplicities and separation only at the indicated steps. F5–F6 apply on smooth vectors for the specified group. The resulting constant can depend on the radius.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/blueprint/papers/lifts/fixed-image.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "One finite-rank operator from simultaneous Hilbert projection and scalar concentration in lean/blueprint/papers/lifts/fixed-operator.md §F1.",
+  "proof": [
+    {
+      "text": "Let $U$ act unitarily on a complex Hilbert space $V$ and\nlet $T$ be a unitary action of the same group $K$ on a\nfinite-dimensional space $W$. Write $\\mathcal H(W,V)$\nfor linear maps with squared norm $\\sum_i\\|A e_i\\|^2$\non an orthonormal basis. This is a Hilbert space, a\nfinite sum of copies of $V$. Precomposition with a unitary\nmatrix preserves that sum by expanding and using row\northogonality. Therefore\n$$\n          k\\cdot A=U(k)A T(k)^{-1}\n$$\nis a unitary action, with closed fixed subspace exactly\n$\\operatorname{Hom}_K(W,V)$. Let $\\Pi_V$ be orthogonal\nprojection onto that subspace. Evaluation at $v\\in W$ is\nbounded by $\\|v\\|$ times the displayed norm, by expanding\nin the basis and applying Cauchy–Schwarz.\n\nWe recall the convexity fact in the required simultaneous\nform. For any vector of a unitary representation its\northogonal projection to the fixed space lies in the\nnorm closure of the finite real convex combinations of\nits translates. Indeed take the infimum of squared norms\non that convex hull and choose a minimizing sequence.\nThe parallelogram identity at midpoints shows this\nsequence is Cauchy. Its limit is the unique minimizer\nin the closure by the same identity. The group permutes\nthe closure isometrically, so this vector is fixed.\nPairing against any fixed vector is constant on the\nclosure, proving the orthogonal projection assertion.\nThe same minimum argument on a translate of a closed\nsubspace gives the ordinary orthogonal projection.\nTo verify this, vary by real and imaginary multiples\nof each vector of the subspace to get orthogonality. This characterization\ngives linearity and the norm bound one.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Use the trivial group action on $\\mathbf C$ and let\n$\\ell:W\\to\\mathbf C$ be linear. For each $w\\in V$ define\n$A_w(u)=\\ell(u)w$. Apply the convexity fact to the **pair**\n$(\\ell,A_w)\\in\\mathcal H(W,\\mathbf C)\\oplus\\mathcal H(W,V)$.\nThe projected pair is $(\\Pi_{\\mathbf C}\\ell,\\Pi_V A_w)$\nbecause the action is diagonal. Thus a single sequence\nof finite convex combinations approximates both maps,\nwith identical weights and group elements at each step.\nThe sequence may depend on $w$. The scalar projection and\nthe operator $w\\mapsto\\Pi_V A_w$ do not depend on these\nchoices. The latter is bounded linear since\n$\\|A_w\\|=\\|\\ell\\|\\|w\\|$ in the displayed Hilbert norms.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "UnitaryFixedImage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/fixed-operator.md §F4",
+  "statement": "Finite compact multiplicities put all outputs of the same operator into one finite-dimensional compact-stable space. Separation gives (F7) on vectors with small translations, including the zero range.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryFixedOperator"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "F1–F4 use a unitary action, compact faithful test, and a compact-invariant seminorm dominated by the Hilbert norm. F4 uses finite compact multiplicities and separation only at the indicated steps. F5–F6 apply on smooth vectors for the specified group. The resulting constant can depend on the radius.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/blueprint/papers/lifts/fixed-image.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "One finite-rank operator from simultaneous Hilbert projection and scalar concentration in lean/blueprint/papers/lifts/fixed-operator.md §F4.",
+  "proof": [
+    {
+      "text": "Assume the restriction to $K$ has finite multiplicities.\nThen $\\operatorname{Hom}_K(W,V)$ is finite dimensional.\nIndeed split $W$ by orthogonal complements into finitely\nmany simple unitary summands. The intertwiners are the\nfinite sum of the corresponding multiplicity spaces.\nIf finite multiplicities are stated only for continuous\ncompact types, use the continuous representation in F2.\nEquivalently the FiniteTypes\ncondition immediately bounds the images of all these\nmaps in a single finite-dimensional space.\n\nBy (F4) the range of $B$ lies in the image of\n$\\operatorname{Hom}_K(W,V)$ under evaluation at the\n**fixed** $v$. It also lies in the compact-stable space\n$E$ spanned by the values of all these maps on the\nwhole of $W$. This latter space is finite dimensional\nby taking the images of bases of the two spaces. These\nstatements concern one common space for every $w$.\nIn particular they do not follow from compact\nfiniteness of each individual $Bw$ alone.\n\nIf $p$ is separating and $E\\ne0$, its minimum $\\mu$\non the Hilbert unit sphere of $E$ is positive by\ncontinuity and compactness. For every $w$ in (F6),\n$$\n                 \\|w\\|\\le 2\\|Bw\\|\\le (2/\\mu)p(w).             \\tag{F7}\n$$\nFor $E=0$ all these $w$ are zero and the constant\none works. The argument up to (F6) did not require\nfinite compact multiplicities or separation by $p$.",
+      "uses": [
+        "UnitaryFixedOperator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

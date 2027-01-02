@@ -1,0 +1,115 @@
+{
+  "id": "UnitaryTraceClassical",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/trace-finiteness.md §M7",
+  "statement": "On the six isometry rows of SpecialClassical, (JP3) with its original inclusion is simple and admissible in the indicated pair coordinates. The ideal, compact preimage, differential and kernel agree in every adapted basis.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryTraceCyclic",
+    "UnitaryTraceKernel",
+    "ACC1",
+    "ACV1",
+    "ACV2",
+    "RealPairPolar"
+  ],
+  "bmsz": {
+    "issue": 806,
+    "scope": "M1–M3 for a faithful real matrix Lie algebra stable under adjoint and compact group as specified. M4 uses the smooth derivative identities, Casimir and trace scalars, polar factorization and irreducibility on the given space. M5–M8 check the original ten Table 2.1 models with the full invariant kernel and both sheet conditions.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSNativeDerived.lean",
+      "lean/CombUnipotent/Homogeneous/DataCover.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyRecognition.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyHeightRay.lean",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite extension of the restricted trace algebra, then local uniqueness on each generated subpair in lean/blueprint/papers/lifts/trace-finiteness.md §M7.",
+  "proof": [
+    {
+      "text": "For SpecialClassical\ntake the native compact preimage in the specified standard\ngroup. We spell out the input to M4 since the positive frame\nand the arbitrary adapted basis have different purposes.\nThe matrix spaces of C1 are the real\nforms of the complex isometry algebra fixed by the real\nor quaternionic structure. They are adjoint-stable in\nthe positive compact frame. Equivalently in the native\npolar splitting the compact letters are skew-Hermitian\nand the perpendicular letters Hermitian. In the defining\nrealization, if $X,Y$ commute with the antilinear structure\nthen so does $XY$. Conjugating its matrix by that structure\nshows that its trace is real. Complexification, by splitting\nat this structure, therefore gives the ordinary trace pairing\non the full complex skew algebra. It is nondegenerate by\nthe real sign test of M1. The polar decomposition on all\ncomponents follows by positive powers of $g^*g$, as in\nthe group calculation.\nIndeed the form pairs reciprocal eigenvalues and both real\nstructures preserve the positive functional calculus.\nThus these powers preserve the bilinear and reality\nconditions and the logarithm is in the real Lie algebra.\nFor a finite cover lift the exponential first, leaving\nthe residue in the compact preimage.",
+      "uses": [
+        "UnitaryTraceCyclic",
+        "UnitaryTraceKernel",
+        "ACC1",
+        "ACV1",
+        "ACV2",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the compact action use (JP3)–(JP5) on the same $F$.\nIn dataCover\nthe exponent is $-1$ in type M and zero elsewhere, so\nthe vacuum times the compact root is one. The complex\ncompact isometry together with a sheet $r$ satisfies\n$r^2=\\delta$ on M for the determinant on the positive\ngrading space, and $r=1$ on the other rows. The inverse\ndeterminant is computed by the inverse isometry, polynomial\nby its form equation. This is exactly the normalization\nin dataCover_classical. The real compact lift has the\nnative matrix and both roots on type M. Off M the\nmatrix already determines it. In type M the algebraic\nroot character is continuous on the compact by the\nfollowing descent. The map\n$$\n              Z_{\\rm deck}\\times K\\longrightarrow K,\\qquad\n                       (z,k)\\longmapsto z k^2\n$$\nis onto since each unitary matrix downstairs has a unitary\nsquare root and one lifts it arbitrarily. It is a closed\nmap by compactness and the Hausdorff property. The composite\nof the root character with it is $r(z)\\delta(k)$, continuous\nsince the kernel is finite and the determinant is continuous.\nThus the root and inverse root are continuous. The matrix\nand this extra coordinate distinguish the two sheets even\nat rank zero. The compact test in V1 is now available after\nadjoining a trivial coordinate. The shared compact model\nused for real_shared\nhas these very same projected matrices\nand lifts, and its vacuum is the inverse root by the\nproduct identity. Thus the continuity test agrees on\npullback.",
+      "uses": [
+        "UnitaryTraceCyclic",
+        "UnitaryTraceKernel",
+        "ACC1",
+        "ACV1",
+        "ACV2",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "V1–V2 on the given scalar smooth action identify the\nnonzero dense compact-finite space and its derivatives on\nevery word. They give covariance and the derivative on\ncompact letters. To compare with classicalDerived\nin **each** adapted basis $b$, test a real letter $X$\nby its exponential through one. The matrix velocity in\nthat basis is $b^{-1}Xb$ by differentiating its columns.\nEvaluating by a continuous functional gives the same\nscalar derivative in the native coordinates, in the\nDifferentiates witness and in classicalDerived. Separation\nproves equality on the original vectors. Extend to all\ncomplex skew letters by the real structure and then to\nall enveloping words. Changing $b$ conjugates by an\nisometry of the fixed Gram matrix, including a possible\northogonal component change. It transports the ideal by\nthe full adjoint test. In particular neither the matrix\nheight nor the maximal compact group is to be recomputed\nas a positive frame in an arbitrary adapted basis.",
+      "uses": [
+        "UnitaryTraceCyclic",
+        "UnitaryTraceKernel",
+        "ACC1",
+        "ACV1",
+        "ACV2",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now the original ideal for Neutral.values supplies M5,\nand M4 gives simplicity, finite generation and finite\nmultiplicities for all real compact tests on this very\nspace. The algebraic compact action in AC.HC agrees by\nV1 on each finite span. The real\ncompact points detect the regular matrix coefficients\non each component and sheet by polar continuation.\nThus every real compact stable subspace is stable under\nthis extension, by testing finite spans modulo their\nintersections with the subspace. Covariance continues\non the same finite spans. This gives the simple admissible\npair in those coordinates, with its original inclusion.\nIts identity quotient keeps the ideal and the specified\nkernel. The two chain conditions follow also from\nsimplicity. For a later oscillator exponent $e$ the\nvacuum ratio is $\\delta^{(e+1)/2}$ when $e$ is odd\non M, and $\\delta^e$ on the other rows. Both the ratio\nand its inverse are polynomial on the compact group.\nMultiplying the matrix coefficient test including its\nvacuum by this ratio gives the other test, with the\nsame vectors, Lie letters and deck action.",
+      "uses": [
+        "UnitaryTraceCyclic",
+        "UnitaryTraceKernel",
+        "ACC1",
+        "ACV1",
+        "ACV2",
+        "RealPairPolar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

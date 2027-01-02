@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryFixedCover",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/fixed-operator.md §F2",
+  "statement": "With a faithful finite-dimensional unitary compact embedding a single finite test satisfies (F2), and a finite covering gives the positive normalization and tail ratio in (F3).",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryFixedIntertwiner"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "F1–F4 use a unitary action, compact faithful test, and a compact-invariant seminorm dominated by the Hilbert norm. F4 uses finite compact multiplicities and separation only at the indicated steps. F5–F6 apply on smooth vectors for the specified group. The resulting constant can depend on the radius.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/blueprint/papers/lifts/fixed-image.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "One finite-rank operator from simultaneous Hilbert projection and scalar concentration in lean/blueprint/papers/lifts/fixed-operator.md §F2.",
+  "proof": [
+    {
+      "text": "Assume now that $K$ is compact with a continuous faithful\nunitary representation $D$ of dimension $n\\ge1$. A trivial\nline can be added if necessary. Set\n$$\n b(k)=\\tfrac12+\\frac{\\operatorname{Re}\\operatorname{tr}D(k)}{2n}.\n$$\nThen $0\\le b\\le1$ by unitarity, and\n$4n(1-b(k))=\\|D(k)-1\\|_{\\rm HS}^2$, so equality to one\nforces $k=1$. The inverse has the same value.\nFor an identity neighbourhood $O$ choose $0\\le a<r<1$\nwith $b(k)\\le a$ outside $O$. Take $O$ open, shrinking\nit if necessary, and use the maximum on the compact\ncomplement or $a=0$ if that set is empty. Choose\n$h_1,\\ldots,h_N$ so the left translates of $\\{b>r\\}$\nby these elements cover $K$. Here $N\\ge1$.\nFix a positive integer $m$ such that\n$$\n                    N(a/r)^m\\le 1/8 .                         \\tag{F1}\n$$\n\nThere are finite-dimensional unitary $T$, $v\\in W$\nand complex linear $\\ell$ such that\n$$\n                \\ell(T(k)^{-1}v)=b(k)^m.                      \\tag{F2}\n$$\nFor power one use\n$W_1=\\mathbf C\\oplus M_n(\\mathbf C)\\oplus M_n(\\mathbf C)$,\nwith $D(k)$ and $\\overline{D(k)}$ acting by left\nmultiplication on the two matrix summands. Use $v_1=(1,1_n,1_n)$\nand the functional\n$(z,A,B)\\mapsto z/2+(\\operatorname{tr}A+\\operatorname{tr}B)/(4n)$.\nThis avoids taking a real part inside a complex linear\nfunctional. For power $m$ use the tensor powers of all\nthree data. Equivalently index rows by words of length\n$m$ in an orthonormal basis, and use products of matrix\nentries, coordinates and dual coordinates. Row\northogonality, the product law and (F2) each follow\nby factoring a finite sum into its $m$ separate sums.\nNo completed tensor product is involved.",
+      "uses": [
+        "UnitaryFixedIntertwiner"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $c=(\\Pi_{\\mathbf C}\\ell)(v)$. For any finite convex\ncombination of translates of $\\ell$ its value at $v$ is\nreal in $[0,1]$ by (F2). Its sum of values at $T(h_j)v$\nis at least $r^m$, since for each translate indexed by $k$\nthese values are $b(h_j^{-1}k)^m$ and the translates cover.\nPass to the projection by F1. The projected functional is\ninvariant, so each of the $N$ values is $c$. Thus\n$$\n                 1\\ge c\\ge r^m/N>0,\\qquad a^m\\le c/8.         \\tag{F3}\n$$\nAll scalars used to choose this one test are independent\nof the vectors to be approximated.",
+      "uses": [
+        "UnitaryFixedIntertwiner"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

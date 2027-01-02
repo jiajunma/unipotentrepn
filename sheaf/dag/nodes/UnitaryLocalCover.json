@@ -1,0 +1,56 @@
+{
+  "id": "UnitaryLocalCover",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/compact-sum.md §L6",
+  "statement": "For any compact Lie group of dimension l at most C r^(−l) translates of the exponential ball of radius r suffice for 0<r≤1.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L6 and L7 on any compact Lie group of dimension l with invariant compact metric. L8 and L9 on the original actions of Table 2.1 given a positive form on a simple pair quotient, with the stated full group and sector.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite coverings, character orthogonality and the extension of the specified quotient in lean/blueprint/papers/lifts/compact-sum.md §L6.",
+  "proof": [
+    {
+      "text": "Let $K$ be a compact Lie group with Lie algebra of dimension\n$l$ and an invariant Euclidean norm on that algebra. For\n$0<r\\le1$ put $O_r=\\{\\exp X: |X|\\le r\\}$. Then $K$ is\ncovered by at most $C_K r^{-l}$ left translates of $O_r$.\nWhen $l=0$ take all the points of the finite group.\n\nOtherwise choose a small closed cube $B$ about zero in the\nLie algebra, small enough that\n$$\n        (x,y)\\longmapsto\\log(\\exp(-x)\\exp y)\n$$\nis defined and smooth on a neighborhood of $B\\times B$.\nIt vanishes at $y=x$ so its norm is bounded by $C|y-x|$\non that product, by the derivative in $y$ and convexity.\nDivide each side into at most $C'/r$ equal intervals so\nevery small cube has diameter at most $r/\\max(C,1)$.\nFor its center $x$ the exponential image of that small\ncube lies in $\\exp(x)O_r$. Finitely many translates of\nthe exponential of the original open cube cover $K$ by\ncompactness, proving the bound. These translates include\nall components without a connectedness assumption.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "JAMSSectionPhaseCorner",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-levi.md §J143",
+  "statement": "The compression D_p has positive Hermitian part and determines the determinant of the linear part by (J178) without computing a radical logarithm.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "JAMSSectionPhaseFactors",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "Real isotropic parabolics of the metaplectic row of A-9.5, full component groups and both sheets. A-10.5 retains its genuine hypothesis where applicable.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelRealization.lean",
+      "lean/CombUnipotent/LeviExtension/Registered.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/Theory/SectionContinuity.lean",
+      "lean/CombUnipotent/Theory/SectionCompactModel.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactExtensionSmooth.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelInvariants.lean",
+      "lean/blueprint/papers/parabolic/evaluation-law.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoSign.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoFormula.lean",
+      "lean/CombUnipotent/LeviExtension/WittGrading.lean",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaChange.lean",
+      "lean/blueprint/papers/parabolic/triangular-haar.md",
+      "lean/blueprint/papers/parabolic/polar-haar.md",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalModel.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalBoth.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalHaar.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalTest.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameSection.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameModel.lean",
+      "lean/blueprint/papers/parabolic/mp-phase.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compression of the strict contraction to the isotropic coordinates, followed by diagonal projection in lean/blueprint/papers/parabolic/mp-levi.md §J143.",
+  "proof": [
+    {
+      "text": "Let the real isotropic space have dimension $k$ and\nchoose an orthonormal real frame on it. Its $L$-multiple\nis perpendicular for $B(L-,-)$ by isotropy. Take the\ncomplex span of the frame, of dimension $k$ with complex\nstructure $L$, followed by the orthogonal residual space.\nIn these coordinates $E$ denotes the rectangular injection\ninto the first $k$ coordinates. Its entries are real.\nIn particular $E q$ for **real** $q$ describes precisely\nthe isotropic space.\n\nLet $p$ preserve this space, $a$ its real action there,\n$g$ its residual symplectic action, so the diagonal blocks\nin the real three-space order are $a,g,a^{-\\mathsf t}$.\nIndeed the symplectic perpendicular is the sum of the\nisotropic and residual blocks, and preservation of the\npairing identifies the last action. The matrix $C_p$ of\nJ141 has lower right block $C_g$. To see this, evaluate\non a residual vector and on its $L$-multiple and project\nto the residual space. The projected real map is $g$.\nDefine\n$$\n                    D_p=1+E^\\dagger Z_p E .\n$$\nIt has positive Hermitian part by (J175). Evaluating\non the real frame gives $C_p E+B_p E=E a$. This is\nan equality of complex matrices by testing all real\ncoordinate columns. Therefore\n$$\n        (E^\\dagger C_p^{-1}E)a=D_p,\\qquad\n                 \\det C_p=\\frac{\\det a\\,\\det C_g}{\\det D_p}.\n                                                               \\tag{J178}\n$$\nFor the determinant, eliminate the lower left block of\n$C_p$ by multiplying on the right by a lower unit\ntriangular matrix with lower entry minus $C_g^{-1}$\ntimes that block. The upper left block of the result\nis the Schur complement. Its inverse is the upper\nleft block of $C_p^{-1}$, by inverting this product.\nThis proves (J178) also with an empty residual block.",
+      "uses": [
+        "JAMSSectionPhaseFactors",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

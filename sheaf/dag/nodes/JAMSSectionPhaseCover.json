@@ -1,0 +1,93 @@
+{
+  "id": "JAMSSectionPhaseCover",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-phase.md §J142",
+  "statement": "The actual metaplectic group has the global coordinates and multiplication in (J177). The sheet on the compact is the prescribed half determinant, including the two-point convention at zero.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "JAMSSectionPhaseRoot",
+    "JAMSSectionPhaseFactors",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "The actual metaplectic double cover with compact half determinant on the positive i-space of L in JAMS (4.7). The zero-rank cover has both central points.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelRealization.lean",
+      "lean/CombUnipotent/LeviExtension/Registered.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/Theory/SectionContinuity.lean",
+      "lean/CombUnipotent/Theory/SectionCompactModel.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactExtensionSmooth.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelInvariants.lean",
+      "lean/blueprint/papers/parabolic/evaluation-law.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoSign.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoFormula.lean",
+      "lean/CombUnipotent/LeviExtension/WittGrading.lean",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaChange.lean",
+      "lean/blueprint/papers/parabolic/triangular-haar.md",
+      "lean/blueprint/papers/parabolic/polar-haar.md",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalModel.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalBoth.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalHaar.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalTest.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameSection.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameModel.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A square root from a positive Hermitian part, the two contraction inequalities and the compact comparison in lean/blueprint/papers/parabolic/mp-phase.md §J142.",
+  "proof": [
+    {
+      "text": "On the given double cover one can use coordinates\n$(g,\\zeta)$ with\n$$\n \\zeta^2=\\phi(C_g),\\qquad\n (g,\\zeta)(h,\\xi)=\\big(gh,\\zeta\\xi\\,r(1+Z_g W_h)\\big).        \\tag{J177}\n$$\nHere is the comparison, starting only with the compact\ndescription of the given cover. Write $g=k p$ by real\npolar decomposition, $p$ positive symmetric. The factors\nare symplectic by C8. Indeed the adjoint of a symplectic\nmatrix is obtained by conjugating its inverse by $L$.\nPositive powers of the resulting positive symplectic\nmatrix preserve the form by pairing its reciprocal\neigenspaces. The compact $k$ is unitary. The linear part\nof $p$ is positive Hermitian, since as a real map it is\nthe mean of $p$ and $L p L^{-1}$. Hence\n$\\phi(C_g)=\\det_{\\mathbb C} k$.\n\nThere is a canonical lift $\\widehat p$ of every such $p$,\nthe square of **either** lift of $p^{1/2}$. The two squares\ncoincide by centrality and order two of the kernel. This\nchoice is smooth by local sheets, and $\\widehat 1=1$.\nFor $\\widetilde g$ over $g$ take the value of the compact\nhalf determinant on $\\widetilde g\\widehat p^{-1}$ as\n$\\zeta$. By C1 it gives exactly the two roots. Given\n$(g,\\zeta)$ recover that compact lift and multiply on the\nright by $\\widehat p$. These are mutually inverse smooth\nmaps in the indicated coordinates.",
+      "uses": [
+        "JAMSSectionPhaseRoot",
+        "JAMSSectionPhaseFactors",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a pair of inputs the claimed product and the actual\none have the same squared coordinate by (J174) and (J176).\nTheir ratio is a continuous sign. Keep the two compact\nlifts and contract each positive factor to one through\nits positive powers with the indicated lifts. At the\ncompact endpoints $B_k=0$ and the compact half determinant\nis a character, so the sign is one. This proves (J177)\non the actual group. Associativity thus holds on the\nwhole formula, with no choice of arguments of complex\ndeterminants. In rank zero the formulas give the two\npoints $(1,\\pm1)$ with their given multiplication.\nTaking the opposite compact half determinant conjugates\nboth sheet coordinates and the correction factor.",
+      "uses": [
+        "JAMSSectionPhaseRoot",
+        "JAMSSectionPhaseFactors",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

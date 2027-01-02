@@ -1,0 +1,67 @@
+{
+  "id": "UnitaryFrequencyChart",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-frequency.md §S3",
+  "statement": "A scaled derivative on either side of a fixed compact test gives minus its coordinate derivative with a uniform error O(h) on the smooth subspace. Every fixed scaled word after the test is uniformly bounded there.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "S1–S2 on real or complex inner product spaces, with varying seminorms. S3–S7 on the smooth subspace of a supplied unitary action, with scalar trace words and the real matrix assumptions in S6–S7. S8 on the specified groups for every nonzero compact type projection and exponent a≥0.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicAlternative.lean",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/frequency-sequence.md",
+      "lean/blueprint/papers/lifts/frequency-words.md",
+      "lean/blueprint/papers/lifts/frequency-traces.md",
+      "lean/blueprint/papers/lifts/frequency-conjugates.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct finite-family selection, scaled derivatives on both sides and scalar word expectations in lean/blueprint/papers/lifts/one-frequency.md §S3.",
+  "proof": [
+    {
+      "text": "Work on the smooth vectors $V$ of a strongly continuous\nunitary action $U$ of a finite-dimensional real Lie group.\nUse the inherited Hilbert norm. Write $Y(x)=\\sum_{j=1}^d x_jY_j$\nfor a real Lie basis with $d>0$. Fix a compact coordinate\nball $B$ about zero and take $h>0$ sufficiently small that\n$hB$ lies in a compact subball of an exponential chart.\nFor any smooth complex $f$ supported in $B$ put\n$$\n A_h(f)v=\\int_{\\mathbf R^d} f(x)U(\\exp(hY(x)))v\\,dx,\\qquad\n D_j=h\\,dU(Y_j).\n$$\nLebesgue measure in these coordinates is used throughout.\nThe operator has norm at most $\\|f\\|_1$, preserves smooth\nvectors and has adjoint $A_h(f^\\vee)$ on this subspace for\n$f^\\vee(x)=\\overline{f(-x)}$. Indeed differentiate the\norbit of the integral using the smooth orbit of $v$ on the\ncompact domain. On each small closed coordinate ball of the\ngroup, the partial derivatives of the integrand are uniformly\ncontinuous and bounded there, so the difference quotients\nconverge uniformly by integration on line segments. Repeat\nfor any fixed order. The adjoint formula follows by unitarity\nand substitution $x\\mapsto-x$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "In this proof $O(h)$ in an operator formula means the norm\nof its value on every $v\\in V$ is at most $C h\\|v\\|$.\nThe constant may depend on the fixed tests and basis. We have\n$$\n \\begin{split}\n     D_j A_h(f)&=-A_h(\\partial_j f)+O(h),\\\\\n     A_h(f)D_j&=-A_h(\\partial_j f)+O(h).                      \\tag{S3}\n \\end{split}\n$$\nIn chart coordinates $y$ write $a_j^+(y)$ for the derivative\nat zero in $t$ of the coordinates of\n$\\exp(t Y_j)\\exp(Y(y))$. Use $a_j^-(y)$ for multiplication\nby $\\exp(tY_j)$ on the right. Both are smooth and both\nhave value the $j$-th unit vector at zero. The chain rule\non the integrand changes $D_j$ on the left or right to\n$\\sum_l a_{jl}^{\\pm}(hx)\\partial_{x_l}$ acting on the\norbit map in $x$. The factor $h$ is exactly the one from\nthe substitution $y=h x$. Integrating by parts gives the\nexact replacement test\n$$\n            f\\longmapsto\n        -\\sum_l\\partial_{x_l}\\big(a_{jl}^{\\pm}(hx)f(x)\\big).\n                                                               \\tag{S4}\n$$\nOne can pair with any Hilbert vector to justify the\nintegration by parts. The product extends by zero from\nthe chart. On the fixed support the coefficient differs\nfrom its value at zero by at most $C h$, and its first\n$x$-derivative is bounded by $C h$. Thus the $L^1$ difference\nof (S4) from $-\\partial_j f$ is $O(h)$, proving (S3).\nIn particular the estimate for the second line uses the\nnorm of $v$, even if its individual derivatives are large.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For each fixed word we also have the crude bound\n$$\n            \\|D_{j_1}\\cdots D_{j_r}A_h(f)v\\|\n                      \\le C_{f,j_1,\\ldots,j_r}\\|v\\| .         \\tag{S5}\n$$\nApply (S4) on the left starting with the rightmost letter.\nOn tests supported in $B$ the sum of $L^1$ norms through\norder $s$ of (S4) is at most a constant times the analogous\nsum through $s+1$ of the input. This follows by the product\nrule and bounded derivatives of the coefficients on the\nsame compact chart, since $0<h\\le1$. Iteration proves (S5).\nThe bound never requires applying a derivative to a norm\nerror.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

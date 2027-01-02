@@ -1,0 +1,77 @@
+{
+  "id": "UnitaryFixedAtRadius",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/fixed-operator.md §F5",
+  "statement": "For the irreducible unitary model and every R≥1 the same finite-rank contraction works for all eligible smooth vectors with first derivatives bounded by R times the norm. This supplies the fixed-radius hypothesis for the dyadic argument.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryFixedImage",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "F1–F4 use a unitary action, compact faithful test, and a compact-invariant seminorm dominated by the Hilbert norm. F4 uses finite compact multiplicities and separation only at the indicated steps. F5–F6 apply on smooth vectors for the specified group. The resulting constant can depend on the radius.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/blueprint/papers/lifts/fixed-image.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "One finite-rank operator from simultaneous Hilbert projection and scalar concentration in lean/blueprint/papers/lifts/fixed-operator.md §F5.",
+  "proof": [
+    {
+      "text": "Use the specified compact group, the given irreducible\nstrongly continuous unitary action with finite compact\nmultiplicities, and the height and nonzero projection\nof the weighted test.\nThe matrix compact factors act faithfully on the defining\nspace in the linear cases. For the square-root covers\ninclude the extra sheet coordinate as in C8. The\ndeterminant root on the compact preimage works also\nfor the determinant cover. For the rank-zero two-element\ngroup use the sign line.\nA compact group on a positive space has unitary matrices\nin an orthonormal frame. Thus F2 applies to the full group.\nFor the height $H$ of chapter 30, the supremum norm\n$p$ of P1 is invariant on $K$ by the bijection\n$g\\mapsto gk$ and $H(gk)=H(g)$. This uses the\nunitary compact frame on both the matrix and its\ninverse. In fact $H(k)=1+2n_0$ for defining dimension\n$n_0$, so a lemma requiring $H(k)=1$ alone would\nnot give this step. The norm is dominated by the\nHilbert norm and separating by irreducibility.\nThe common kernel\nof the translated test is closed and invariant, and the\nnonzero projection prevents it from being the whole space.",
+      "uses": [
+        "UnitaryFixedImage",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix $R\\ge1$. In a real Lie basis $Y_j$ put\n$L(w)=\\max_j\\|dU(Y_j)w\\|$ on smooth Hilbert vectors.\nTake $O$ in the compact exponential chart so every point\nhas the form $\\exp Z$ with $Z=\\sum_j z_jY_j$ and\n$\\sum_j|z_j|\\le1/(4R)$. The exponential on the compact\nLie algebra has identity differential at zero, so such\na neighbourhood exists for this basis of the ambient\nreal Lie algebra. For a discrete compact use $\\{1\\}$.\nFor $L(w)\\le R\\|w\\|$, the derivative on the path\n$U(\\exp(t Z))w$ has norm at most\n$\\sum_j|z_j| L(w)\\le\\|w\\|/4$ by linearity and\nunitarity. The small translation bound follows by the\nscalar mean value estimate after pairing with a unit\nvector in the direction of the difference and taking\nthe real part. A zero difference already satisfies it.\nIn the empty basis case use $L=0$.\n\nWe have thus produced one finite-dimensional $E_R$\nand one bounded linear $B_R:V\\to V$ with range there,\n(F5) for every vector and (F6) for the stated derivative\nclass. The choices depend on $R$ but are simultaneous\nin the vector. Equation (F7) supplies the fixed-radius\nbound of P1 and therefore the input to P2. The dyadic\nand frequency arguments remain necessary to make the\nbound polynomial in $R$.",
+      "uses": [
+        "UnitaryFixedImage",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For compactApproxAt\ntake $W$ to be the smooth subspace with its inherited real\nnorm, $V$ the real restriction of the whole Hilbert space\nand $j$ the inclusion. The witnesses are $E_R$ restricted\nto real scalars and $B_R\\circ j$. A finite complex spanning\nlist together with its multiples by $\\mathrm i$ spans the\nrange space over the reals. The three tests are membership,\nthe bound by half the norm in (F6), and (F5). Thus\ncompact_image_all_radii\napplies, since $p$ is nonnegative, separating, continuous\nby $|p(v)-p(w)|\\le\\|v-w\\|$, and homogeneous for positive\nreal scalars. The output need not be known smooth at this\npoint. This accounts for the separate domains in the\nfixed image argument.",
+      "uses": [
+        "UnitaryFixedImage",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

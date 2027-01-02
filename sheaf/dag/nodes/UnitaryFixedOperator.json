@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryFixedOperator",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/fixed-operator.md §F3",
+  "statement": "The bounded linear operator (F4) contracts the Hilbert norm and p on all vectors. On vectors with the stated small translations its error is at most half the Hilbert norm.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryFixedCover",
+    "UnitaryFixedIntertwiner"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "F1–F4 use a unitary action, compact faithful test, and a compact-invariant seminorm dominated by the Hilbert norm. F4 uses finite compact multiplicities and separation only at the indicated steps. F5–F6 apply on smooth vectors for the specified group. The resulting constant can depend on the radius.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/blueprint/papers/lifts/fixed-image.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "One finite-rank operator from simultaneous Hilbert projection and scalar concentration in lean/blueprint/papers/lifts/fixed-operator.md §F3.",
+  "proof": [
+    {
+      "text": "Let $p$ be a seminorm on $V$ with $p(w)\\le\\|w\\|$ and\n$p(U(k)w)\\le p(w)$ for $k\\in K$. Define the bounded\ncomplex linear operator\n$$\n                 B w=c^{-1}(\\Pi_V A_w)(v).                    \\tag{F4}\n$$\nFor every vector one has\n$$\n                 \\|Bw\\|\\le\\|w\\|,\\qquad p(Bw)\\le p(w).           \\tag{F5}\n$$\nFor every $w$ with $\\|U(k)w-w\\|\\le\\|w\\|/4$ on $O$ one has\n$$\n                         \\|Bw-w\\|\\le\\|w\\|/2.                 \\tag{F6}\n$$\nTo prove all three bounds evaluate the simultaneous\ncombinations in F1 at $v$. With nonnegative coefficients\n$\\alpha_i$ of sum one, their values are\n$$\n    d=\\sum_i\\alpha_i b(k_i)^m,\\qquad\n    z=\\sum_i\\alpha_i b(k_i)^m U(k_i)w.\n$$\nThus $\\|z\\|\\le d\\|w\\|$ and $p(z)\\le d\\,p(w)$. In the\nlast assertion subtract $dw$ before passing to the\nlimit. By the small translation bound inside $O$ and\nthe bound $2\\|w\\|$ elsewhere,\n$$\n                \\|z-dw\\|\\le(d/4+2a^m)\\|w\\|.\n$$\nPass to $(c,cBw)$ using continuity of evaluation and\n$|p(x)-p(y)|\\le\\|x-y\\|$. Divide by $c$ using (F3).\nThis proves (F5)–(F6) even for $w=0$.",
+      "uses": [
+        "UnitaryFixedCover",
+        "UnitaryFixedIntertwiner"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

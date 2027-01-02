@@ -1,0 +1,133 @@
+{
+  "id": "UnitarySplitSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/paired-tests.md §I28",
+  "statement": "For B,C,M and for D with positive residual dimension the same finite tests recover every fixed linear mark list and its distribution on the actual good group. The column traces are independent including the genuine sector and the zero residual kernel.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "UnitaryChamberFunctional",
+    "UnitarySignedCoefficient",
+    "CountingAxisCoefficient",
+    "CountingScalarAxis",
+    "CountingFrameRestriction",
+    "CountingAxisEquation",
+    "CountingLemma66",
+    "HalfNeutralStrings",
+    "CountingPositiveColumn",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseLevi",
+    "PositiveTraceSeparation"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "JAMS 2.1 on the six isometry groups with the prescribed sector in the Counting determinant convention. I25–26 are finite tests on the indicated chamber, I27 uses each orientation separately in split D with zero residual dimension, I28 uses B,C,M and positive residual D. For the starred cases I29 uses only the disjoint supports of S4.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/bad.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite selection of one sign and one exponent, followed by coverage of the positive columns in lean/blueprint/papers/lifts/paired-tests.md §I28.",
+  "proof": [
+    {
+      "text": "Use a relevant plane and $m>0$ in $B,C,M$, or in $D$\nwith positive residual dimension. Let $R$ be the trace\nof a good simple factor in S2.\nUse all residual test densities, first on any relatively\ncompact open in a coordinate chart. Choose the box in\nI25 with $u_m$ sufficiently large for this support,\nsimultaneously for every sign. This is possible by\nbounding the operator norms of the residual matrices\nand their inverses on a compact neighbourhood. All\nassignments of the $m$ axes to the linear blocks are\navailable. In the two determinant-one groups the\nremaining dimension is positive. A needed determinant\ncorrection can be made there. In odd dimension one\ncan use the central negative identity, including on\na line, and in even dimension the good class extends\nby S2. Thus conjugation used for correction preserves\nthe actual good trace.",
+      "uses": [
+        "UnitaryChamberFunctional",
+        "UnitarySignedCoefficient",
+        "CountingAxisCoefficient",
+        "CountingScalarAxis",
+        "CountingFrameRestriction",
+        "CountingAxisEquation",
+        "CountingLemma66",
+        "HalfNeutralStrings",
+        "CountingPositiveColumn",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "PositiveTraceSeparation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are the lift choices for $M$ in this application.\nIn the diagonal group of\nJ144 a real matrix $A$\nhas a lift with scalar $\\zeta^2=\\operatorname{sgn}\\det A$.\nIts product with a residual lift represents the actual\nelement modulo simultaneous negation. Both actions\non that kernel are $-1$, so their product has value\none there. For each sign choose $\\zeta_i=1$ at $+1$\nand $\\zeta_i=\\mathrm i$ at $-1$ and use\n$\\prod_i\\zeta_i$ as the scalar lift of the linear\ndiagonal. On a positive diagonal exponential the\nlift starting at one has scalar one, by the discrete\npossibilities in J144. On the $i$-th plane a compact\nquarter turn inverts that positive exponential. The\nconjugate lift is the lift of the inverted path from\none by uniqueness. The lift of the sign commutes\nwith the turn since on that compact circle the\naction law is the square root of determinant with\nordinary multiplication by J142.\nThe turn and the residual group commute also on the\ncover. This follows directly from the block diagonal\nlaw in (J177). For elements supported in separate\nblocks each mixed product of the antilinear parts\nis zero, so the correction factor is one in both\norders. Permuting the planes preserves the product\nof the $\\zeta_i$ by conjugation in the linear\npreimage. Thus the all-linear readings use the\n**same** factor $\\prod_i\\zeta_i$ for every assignment.\nDivide it out at each $s$ before averaging. Changing\nthe residual lift changes both the lifted test and\nthe genuine reading by the same sign. These statements\nstill hold for the two-point residual group.",
+      "uses": [
+        "UnitaryChamberFunctional",
+        "UnitarySignedCoefficient",
+        "CountingAxisCoefficient",
+        "CountingScalarAxis",
+        "CountingFrameRestriction",
+        "CountingAxisEquation",
+        "CountingLemma66",
+        "HalfNeutralStrings",
+        "CountingPositiveColumn",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "PositiveTraceSeparation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the residual list take the half-neutral coordinates\nof the good part. On $B,M$ the bad lengths are odd\nand good lengths even. On $C,D$ the bad lengths are\neven and good lengths odd. Hence the two sets of\ncoordinates have opposite residues modulo $\\mathbf Z$\neven under sign changes. The required disjointness\nin I25 follows, including when $a$ has zeros.\nTake the full polynomial $P$ of (S5), with value\none for a rank-zero good group. By the incidence\nidentity preceding (S6), any reading with an axis\nin the good factor is killed by $P(\\partial_i)$\nfor such an axis. To apply this after testing,\nchoose that axis first. The smaller flag conditions\nfor the other axes are independent of its logarithm\non the box. The determinant factors multiply by\nthe successive quotients. Hence the equation holds\nas a distribution on the product, before pairing\nwith $f$. No such reading exists at good rank zero.\nThe others are exactly (S6) times $R$, with the\ncommon phase just handled.",
+      "uses": [
+        "UnitaryChamberFunctional",
+        "UnitarySignedCoefficient",
+        "CountingAxisCoefficient",
+        "CountingScalarAxis",
+        "CountingFrameRestriction",
+        "CountingAxisEquation",
+        "CountingLemma66",
+        "HalfNeutralStrings",
+        "CountingPositiveColumn",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "PositiveTraceSeparation"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a restriction in (S3) the local frame bump\nof quotient integral one realizes (I24) on the\noriginal group. Cover its support by finitely many\nsuch charts and use a partition before lifting the\ntest. This gives a finite sum of smooth compact\ndensities on the group. Apply (I24) and the sign\naverage of I26. For each\nchosen mark list the resulting value on a column\nis a fixed nonzero multiple of $R(f)$ for that\nlist and zero otherwise. The multiplier is independent\nof the good simple. The identity holds for every\ncompact residual test density by a partition into\ncharts. If a linear combination of column traces\nis zero, this gives a zero combination of good\ntraces for **each** mark list. Good inputs for one\nlist are pairwise inequivalent positive simple\npairs of the same group. The finite compact\nprojection argument of\nPositiveTraceSeparation\ntherefore kills all coefficients. It applies to\none-dimensional and finite groups as well, by the\nfull compact action. This proves independence using\nonly traces on the indicated positive modules.",
+      "uses": [
+        "UnitaryChamberFunctional",
+        "UnitarySignedCoefficient",
+        "CountingAxisCoefficient",
+        "CountingScalarAxis",
+        "CountingFrameRestriction",
+        "CountingAxisEquation",
+        "CountingLemma66",
+        "HalfNeutralStrings",
+        "CountingPositiveColumn",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "PositiveTraceSeparation"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

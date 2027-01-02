@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryFrequencyApplication",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/frequency-application.md §I32",
+  "statement": "The included sequence satisfies the translated inequalities in the Hilbert completion. One element of the actual real group shrinks all coordinates below one half, so the bad sequence cannot occur.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryFrequencySpaces",
+    "UnitaryFrequencyDirections",
+    "UnitaryProjectionOrbit",
+    "UnitaryFrequencyContradiction"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "For one supplied positive simple pair of I5 in the original sector, with the invariant equations of I23, one nonzero compact isotype and a fixed height exponent. I30–32 exclude the bad alternative in positive Lie dimension. The zero Lie dimension case uses the fixed radius alone.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/frequency-sequence.md",
+      "lean/blueprint/papers/lifts/frequency-traces.md",
+      "lean/blueprint/papers/lifts/frequency-words.md",
+      "lean/blueprint/papers/lifts/frequency-conjugates.md",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFTraceThrough.lean",
+      "lean/CombUnipotent/Unitary/UFConjugateExclude.lean",
+      "lean/CombUnipotent/Unitary/UFWordLimit.lean",
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Match the domains, directions and constants in the three frequency implications in lean/blueprint/papers/lifts/frequency-application.md §I32.",
+  "proof": [
+    {
+      "text": "For the exclusion implication\nuse the **complete** space $\\mathcal H$. Retain $u_n$ under\ninclusion, take $P=e$ and put\n$$\n \\operatorname{Ad}(g^{-1})Y_j=\\sum_i b(g,j,i)Y_i,\\qquad\n y(n,g,j)=h_n\\,dU(Y_j)U(g)u_n .\n$$\nThe norm $p$ on $V$ was the restriction of this very Hilbert\ntest. Only the displayed values of the derivatives are required\nin $\\mathcal H$. Smoothness is preserved by translation. Moving\n$g$ to the left of $\\exp(tY_j)$ gives\n$y(n,g,j)=U(g)\\sum_i b(g,j,i)y(n,1,i)$, and I30 gives the\nerror at $1$. When $\\|y(n,g,j)\\|\\le r$ for all $j$, (P) on\n$U(g)u_n$ gives $1\\le C_n p(U(g)u_n)+r$. Thus the\ntranslated lower bound holds for\nevery fixed $g$ and this same list $\\xi$.\n\nBy I31 and P5 the real adjoint orbit of $A_\\xi$ has zero in\nits closure. To apply that minimum argument in these frames,\nthe adjoint of a real Lie matrix is again in the algebra\nby the compact Cartan involution. The direction\n$[A,A^\\dagger]$ at the minimizing matrix therefore has its\nreal exponential in the specified group, using its lifted\none-parameter subgroup in either cover. Now the finite\nintersection of $|B(X,Y_j)|<1/2$ is open and contains zero.\nChoose **one** $g$ with $\\operatorname{Ad}(g)A_\\xi$ in it.\nInvariance gives, for all $j$,\n$$\n \\left|\\sum_i b(g,j,i)\\xi_i\\right|\n     =|B(\\operatorname{Ad}(g)A_\\xi,Y_j)|<1/2 .\n$$\nThis is the required shrinking conjugation. It contradicts\nthe lower bound. This last argument does not identify a\ncomplex orbit with a real one or assume a uniform height\nover the group. It excludes the second alternative of P2a\non the smooth space and hence proves (UF3) there.",
+      "uses": [
+        "UnitaryFrequencySpaces",
+        "UnitaryFrequencyDirections",
+        "UnitaryProjectionOrbit",
+        "UnitaryFrequencyContradiction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

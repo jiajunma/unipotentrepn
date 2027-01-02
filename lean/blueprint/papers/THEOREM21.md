@@ -8,7 +8,41 @@
 
 [Start the Lean comparison](THEOREM21_LEAN.md) with the residual quantifiers of the existing reductions. The [declaration table](jams21-calls.tsv) selects the particular names used at each direct local reference. The comparison records which neighboring proofs still depend on additional assumptions.
 
-**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the given action](../../../sheaf/dag/nodes/JAMSGivenPositive.json). In the ordinary mixed rows the [occurrence step](../../../sheaf/dag/nodes/JAMSSpecialPositive.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
+**SHEAF proof.** [U1–U4](lifts/full.md) give [A-2.1](../../../sheaf/dag/nodes/JAMSTheorem21.json) from [positive pairs in all ten rows](../../../sheaf/dag/nodes/JAMSPacketPositive.json) and [the form on the given action](../../../sheaf/dag/nodes/UnitaryOriginalForm.json). In the ordinary mixed rows the [occurrence step](../../../sheaf/dag/nodes/UnitaryPositiveSpan.json) needs independence of columns and the count. It does not use the common-constituent argument, C-9.5 or A-2.3. The stronger [A-2.3](../../../sheaf/dag/nodes/JAMSTheorem23.json) uses [C-2.20](../../../sheaf/dag/nodes/CountingTheorem220.json) with the [two-coset calculation](lifts/full.md#u5-a-nonzero-orthogonal-remainder). The [determinant criterion](../../../sheaf/dag/nodes/JAMSProposition121.json) also treats the action before completion. These are written proofs. The formal target remains conditional.
+
+## A direct route through the written DAG
+
+Start with one actual input of (2.2). The following steps identify
+the precise objects shared between the three family arguments.
+
+1. [I21–23](lifts/theorem21-input.md) and [M0–8](lifts/trace-finiteness.md)
+   give the admissible pair on the original compact-finite space.
+   The trace equations on one cyclic subpair precede admissibility.
+   The stable ideal and the sector descend to every simple quotient.
+2. Prove positivity on these **pairs** by the family constructions
+   below. For the non-type-A mixed step use [I25–29](lifts/paired-tests.md)
+   in U3. A test on one separated box suffices. In split $D$ with
+   zero remainder fix the orientation before summing the flags.
+   In $M$ use [J140–142](parabolic/mp-phase.md) and
+   [J143–144](parabolic/mp-levi.md) to retain the lift sign.
+   The number of packet members and the independent positive columns
+   together ensure coverage. Independence alone would not suffice.
+3. Integrate the positive pair by [I0–5](lifts/polar.md). Apply
+   [L1–5](lifts/local-casimir.md) separately to each compact projection,
+   then fix **one** nonzero projection for the growth seminorm.
+   Obtain the fixed-radius bound by [F1–6](lifts/fixed-operator.md),
+   apply [P2a, P4a and P5](lifts/projection.md) with the
+   [single covector](lifts/one-frequency.md) and use
+   [I30–32](lifts/frequency-application.md) for the precise
+   application of the frequency lemmas. P6–7 give a separate proof.
+4. [L6–9](lifts/compact-sum.md) sum the bounds for all output types
+   using that fixed seminorm. [I24](lifts/theorem21-input.md)
+   gives the form with the convention of the target. The extension
+   and its injectivity concern the very action we started with.
+
+Keep the two uses of the local Casimir comparison in order.
+M4 uses L4 before a positive form is available. L5 uses the resulting finite multiplicities **after**
+integrating a positive quotient.
 
 ## Start at chapter 8
 

@@ -1,0 +1,52 @@
+{
+  "id": "UnitaryPolarSteps",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/polar.md §I4",
+  "statement": "In a group with the stated continuous polar factors, a compact-covariant local unitary map agreeing with the given compact action integrates by (I8) to a strongly continuous unitary action. The transition (I10) follows from the finite equalities (I9).",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 808,
+    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct argument with finite derivatives and polar products in lean/blueprint/papers/lifts/polar.md §I4.",
+  "proof": [
+    {
+      "text": "This part needs no series. Suppose\n$g=k(g)\\exp X(g)$ are continuous unique\npolar coordinates on $G$, $X(g)\\in\\mathfrak p_0$,\nwith $\\mathfrak p_0$ compact invariant.\nLet $P$ be a strongly continuous unitary\naction of $K$. Suppose $F$ is a strongly\ncontinuous unitary map on an identity\nchart, $F(1)=1$, equal to $P$ on compact\nelements there, covariant for conjugation\nby $K$, and multiplicative for sufficiently\nsmall factors as in (I7). Fix an open\nidentity neighborhood $V$ such that for\nany $a,b\\in V$ the product is in the\nchart and $F(ab)=F(a)F(b)$. Take\n$\\delta>0$ with $\\exp\\{X:|X|<\\delta\\}$\ninside $V$, for a compact invariant norm.\nDefine\n$$\n        \\Pi(g)=P(k(g))\\,F(\\exp(X(g)/N))^N ,\n        \\qquad N\\ge1,\\quad |X(g)|<N\\delta .                   \\tag{I8}\n$$\nThen $\\Pi$ is a strongly continuous unitary\nrepresentation. It restricts to $P$, and\ncoincides with $F$ near one.\n\nFirst the expression does not depend on\n$N$. On refining to $Nm$ all partial products\nwithin one old step are exponentials of\nmultiples $j/(Nm)$ of $X(g)$ for\n$0\\le j\\le m$, so stay in $V$. Induction\nand multiplicativity give the same factor.\nCompare two choices by their product as a\ncommon refinement. Locally one $N$ works\nby strict inequality. Finite products of\nstrongly continuous unitaries are strongly\ncontinuous, by adding and subtracting one\nmixed product and using isometry. This\nproves continuity. At one both polar\nfactors are in $V$ on a sufficiently small\nneighborhood and $N=1$ is allowed. Hence\n$\\Pi=F$ there. For compact $k$ use $X(k)=0$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For fixed $g$ choose $N$ as in (I8).\nFor $g'$ close to $g$ keep this $N$ and\nwrite\n$$\n   a=\\exp(X(g)/N),\\qquad b=\\exp(X(g')/N),\\qquad\n   h_j=(k(g)a^j)^{-1}k(g')b^j,\\quad 0\\le j\\le N .\n$$\nAll $h_j$ belong to $V$ after shrinking\naround $g$, since this is a finite list\nand every $h_j$ equals one at $g'=g$.\nUse the group identity $a h_{j+1}=h_j b$\nto get\n$$\n    F(a) F(h_{j+1})=F(h_j) F(b),\\qquad\n    F(a)^N F(h_N)=F(h_0) F(b)^N .                              \\tag{I9}\n$$\nThe second equality follows by induction\nstarting with $F(h_0)$. Here $h_0=k(g)^{-1}k(g')$\nis compact and $h_N=g^{-1}g'$. Consequently\n$$\n                     \\Pi(g')=\\Pi(g) F(g^{-1}g')                \\tag{I10}\n$$\nfor $g'$ near $g$. The size of this\nneighborhood can depend on $g$.\n\nFor real $Y$ the function\n$\\Pi(g\\exp(tY))\\Pi(\\exp(tY))^{-1}$\nis locally constant on $\\mathbf R$.\nIndeed (I10) at both base points adds\nthe same small right factor $F(\\exp(sY))$\nin numerator and denominator for a shift\nby $s$. By connectedness it equals $\\Pi(g)$.\nThus the multiplication law holds on\nthe right by every exponential. On the\nright by $k\\in K$, the new polar coordinates\nare $k(g)k$ and $\\operatorname{Ad}(k^{-1})X(g)$.\nUse covariance in (I8) to obtain the law\nthere too. Every element has these two\nfactors, proving the assertion. This\nfinite calculation works component by\ncomponent and uses no choice of a\ncontracting homotopy or lift of a loop.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

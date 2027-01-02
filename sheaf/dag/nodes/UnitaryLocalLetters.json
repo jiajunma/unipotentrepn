@@ -1,0 +1,56 @@
+{
+  "id": "UnitaryLocalLetters",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/local-casimir.md §L1",
+  "statement": "For smooth coefficient functions with D_X f_v=f_Xv and a scalar Casimir, the derivative arrays satisfy (L1) and each compact letter acts on order j by a matrix of norm at most C(j+1).",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L1–L4 on a Lie group with the indicated compact letters and invariant form. The given smooth scalar family has the right derivative identity and one trace Casimir scalar. L4 requires polar factorization. L5 uses a positive simple quotient in (2.2).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two adjacent orders in a single local maximum estimate in lean/blueprint/papers/lifts/local-casimir.md §L1.",
+  "proof": [
+    {
+      "text": "Let a real Lie group have a compact subgroup $K$ and a real\nLie basis $Y=(K_1,\\ldots,K_l,P_1,\\ldots,P_s)$ as in (UH1).\nThus the compact letters are orthonormal for the negative\nof an invariant form and the complementary ones for the\nform itself. Put\n$$\n Z=\\sum_a P_a^2-\\sum_b K_b^2,\\qquad\n D_X f(g)=\\left.\\frac d{dt}\\right|_0 f(g\\exp(tX)),\\qquad\n \\Delta=\\sum_i D_{Y_i}^2 .\n$$\nTake a complex pair module $M$ on which $Z$ acts by a fixed\nscalar $c$. Suppose given a linear family of smooth complex\nfunctions $v\\mapsto f_v$ on the group, satisfying\n$D_X f_v=f_{Xv}$ for all real letters and all $v\\in M$.\nNo injectivity of this family is needed. Fix a nonzero\nfinite-dimensional compact-stable subspace $W\\subset M$\nwith basis $w_a$. Such a space contains any given nonzero\nvector by compact finiteness. Form the array $U_j$ of\nfunctions\n$$\n        f_{Y_{i_1}\\cdots Y_{i_j}w_a}\n          \\quad (i_1,\\ldots,i_j,a),\\qquad\n        A_j=|U_j|^2 .\n$$\nHere the squared norm is the sum of the absolute squares\nof **all** entries with repetitions. With the empty word\nthis gives $U_0=(f_{w_a})_a$. Then\n$$\n \\sum_i|D_{Y_i}U_j|^2=A_{j+1},\\qquad\n \\Delta U_j=c U_j+2\\sum_b D_{K_b}^2 U_j.                     \\tag{L1}\n$$\nThe first equality prepends a letter, and the second uses\nthe scalar action on the resulting vectors of $M$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For each compact letter $K_b$, the array $D_{K_b}U_j$\nis obtained from $U_j$ by a fixed matrix of norm at most\n$C_b(j+1)$, uniformly in the point of the group. Indeed\nmove $K_b$ to the right across the word. There is one\nterm acting by its matrix on $W$, and one term in each\nposition acting by the bracket matrix on the Lie basis.\nEach of the $j+1$ matrices changes just one index. Its\nnorm on the entire array is bounded by the corresponding\nfixed matrix norm, by summing the squared estimate with\nthe other indices held fixed. Transposing a coefficient\nmatrix has the same bound, or use its finite sum of squared\nentries for a bound on the squared norm. Thus\n$|D_{K_b}^2 U_j|\\le C_b^2(j+1)^2 |U_j|$ by applying that\nconstant matrix twice. In particular this argument does\nnot require an estimate in a function-space norm.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

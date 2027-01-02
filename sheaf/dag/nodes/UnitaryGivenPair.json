@@ -1,0 +1,73 @@
+{
+  "id": "UnitaryGivenPair",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/trace-finiteness.md §M8",
+  "statement": "On all ten original rows the compact-finite module itself is simple and admissible with the prescribed ideal and sector. The compact projections and (UF1) are available on the original space. No positive form is assumed.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryTraceProject",
+    "UnitaryTraceTypeA",
+    "UnitaryTraceClassical"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "M1–M3 for a faithful real matrix Lie algebra stable under adjoint and compact group as specified. M4 uses the smooth derivative identities, Casimir and trace scalars, polar factorization and irreducibility on the given space. M5–M8 check the original ten Table 2.1 models with the full invariant kernel and both sheet conditions.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/JAMSNativeDerived.lean",
+      "lean/CombUnipotent/Homogeneous/DataCover.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyRecognition.lean",
+      "lean/CombUnipotent/Analysis/NativeCategory.lean",
+      "lean/CombUnipotent/Analysis/SymplecticGrowthOscillator.lean",
+      "lean/CombUnipotent/Analysis/Joint.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyHeightRay.lean",
+      "lean/blueprint/papers/lifts/local-casimir.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite extension of the restricted trace algebra, then local uniqueness on each generated subpair in lean/blueprint/papers/lifts/trace-finiteness.md §M8.",
+  "proof": [
+    {
+      "text": "Consequently on all ten rows of the original problem\nthe compact-finite submodule $M$ is simple and admissible\nand retains the given invariant ideal and sector. For\nany selected simple quotient the map $r$ is already an\nisomorphism of pairs by M4. By M0 every projection $e_E^F$ is continuous on $F$\nand takes values in $M$. Thus the restriction of\n$r$ after this projection is continuous, as required in\nL5. Continuity of $r$ itself for\nthe topology on $M$ induced by $F$ still requires the\nestimate of L8–L9 when one equips the\nquotient with the chosen Hilbert norm.\n\nFor (UF1) use the given uniform moderate growth hypothesis\nwith the original seminorms, converting heights as in L8.\nIn type A, $1+\\sum_{i,j}(|g_{ij}|+|(g^{-1})_{ij}|)$\nis at most $1+2N^2+\\|g\\|_{\\rm HS}^2+\\|g^{-1}\\|_{\\rm HS}^2$\nby $|x|\\le1+|x|^2$. The native action\nuses the exponential weight\nwith unweighted mass.\nIn the expanding direction\nfor each coordinate $i$, a unit vector has image of norm\n$\\exp |t_i|$. Indeed the polar diagonal has this eigenvalue\non the chosen slot, and the compact factor preserves the\nnorm. Thus $\\exp |t_i|\\le\\|g\\|_{\\rm HS}\\le\\sqrt{H(g)}$\nand $\\exp(\\sum_i |t_i|)\\le H(g)^{\\mathrm{rank}}$.\nFor a zero rank the empty product is one. A fixed equivalent\ndefining frame changes the norms by fixed constants.\nThis also treats compact and zero rank groups. The\npositive form on the simple pair in the specified\nsector remains the separate family input.",
+      "uses": [
+        "UnitaryTraceProject",
+        "UnitaryTraceTypeA",
+        "UnitaryTraceClassical"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

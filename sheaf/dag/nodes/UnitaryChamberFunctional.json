@@ -1,0 +1,58 @@
+{
+  "id": "UnitaryChamberFunctional",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/paired-tests.md §I25",
+  "statement": "With disjoint exponent sets as in I25, the compact test (I24) annihilates the terms killed by the indicated good polynomial on any axis, and extracts exactly the prescribed exponential on a fixed separated box.",
+  "stmt_deps": [
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 322,
+    "scope": "JAMS 2.1 on the six isometry groups with the prescribed sector in the Counting determinant convention. I25–26 are finite tests on the indicated chamber, I27 uses each orientation separately in split D with zero residual dimension, I28 uses B,C,M and positive residual D. For the starred cases I29 uses only the disjoint supports of S4.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/counting/mixed.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/bad.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite selection of one sign and one exponent, followed by coverage of the positive columns in lean/blueprint/papers/lifts/paired-tests.md §I25.",
+  "proof": [
+    {
+      "text": "Let $k_1,\\ldots,k_l>0$ be the fixed ordered sizes,\n$m=\\sum_j k_j>0$. In block $j$ put a slot at each entry\nof the string\n$$\n       \\rho(k_j)=((k_j-1)/2,(k_j-3)/2,\\ldots,(1-k_j)/2).\n$$\nLet $a=(a_i)_{i=1}^m$ be the decreasing list of all\nabsolute entries, with repetitions. Here the values are\n**not doubled**. Let $A$ be the set of distinct entries\nof the original strings, closed under negation. Let\n$\\lambda=(\\lambda_h)$ be the list of residual Cartan\ncoordinates. Assume $A\\cap\\{\\pm\\lambda_h\\}=\\varnothing$.\nPut\n$$\n P(z)=\\prod_h(z^2-\\lambda_h^2),\\qquad\n D_a=\\prod_{i=1}^m\n   \\left(\\frac{P(\\partial_i)}{P(a_i)}\n      \\prod_{\\nu\\in A,\\ \\nu\\ne a_i}\n         \\frac{\\partial_i-\\nu}{a_i-\\nu}\\right).                \\tag{I23}\n$$\nThe first product retains every multiplicity among\nthe $\\lambda_h$, including repeated zero. The second\nuses a set, so ties among the slots never cause\ndivision by zero.\n\nTake any box with compact closure in the open region\n$u_1>\\cdots>u_m>0$ on which the separation from the\nchosen residual test support holds. On this box\n$D_a$ kills every distribution killed by $P(\\partial_i)$\nfor **some** $i$, since all operators commute.\nFor $x\\in A^m$ and a residual distribution $R$ independent\nof $u$ it sends $e^{\\langle x,u\\rangle}R$ to zero unless\n$x=a$, in which case it fixes that term. This follows\nby substitution in each factor. No distinctness of\nthe $a_i$ is needed. With $P=1$ the assertion involving\nan annihilated distribution concerns only zero.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "For a compact smooth bump $b$ in the box with integral\none in $du$, and a residual test density $f$, the single\ntest on the unprocessed distribution is\n$$\n        D_a(-\\partial)\\bigl(b(u)e^{-\\langle a,u\\rangle}\\bigr)\n                           \\,du\\otimes f .                      \\tag{I24}\n$$\nHere $D_a(-\\partial)$ denotes the same polynomial with\neach derivative negated. Distributional transposition\nshows that (I24) extracts $R(f)$ exactly in the surviving\ncase. The operations do not enlarge support. Though\nthe box may depend on $\\operatorname{supp}f$, the\noperator and the scalar extracted do not.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

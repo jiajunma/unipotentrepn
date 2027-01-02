@@ -1,0 +1,44 @@
+{
+  "id": "UnitaryProjectionAlternative",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P2a",
+  "statement": "For homogeneous nonnegative tests on a real normed space with estimates at each fixed radius, there is either a polynomial bound with natural exponent or the normalized dyadic witnesses and uniform two-term inequality (P).",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P2a.",
+  "proof": [
+    {
+      "text": "The following implication only uses homogeneity, nonnegativity and\nthe fixed-radius bounds on a vector space stable under scaling.\nFor each natural $n$ let $c_n$ be the least natural $c$ for which\n$$\n \\forall w,\\qquad L(w)\\le 2^n\\|w\\|\\ \\Longrightarrow\\\n                   \\|w\\|\\le 2^c p(w).\n$$\nExistence follows from the assumed fixed-radius bounds\nand unboundedness of powers of two.\nIf $c_{n+1}\\le c_n+B$ for some natural $B$ and every $n$, induction\ngives $c_n\\le c_0+nB$. Given $R\\ge1$, the least $n$ with $R\\le2^n$\nhas $2^n\\le2R$, also for $n=0$. Thus (UF3) holds with\n$C=2^{c_0+B}$ and exponent $B$.\n\nOtherwise for every natural $i$ there is $n_i\\ge i$ with\n$c_{n_i+1}>c_{n_i}+i$. Indeed a bound on a tail extends over\nthe initial segment by increasing it to dominate all the finitely\nmany earlier $c_{n+1}$. Failure of the defining estimate at\n$n_i+1$ with exponent $c_{n_i}+i$ gives a nonzero witness.\nDivide by its norm. Writing $h_i=2^{-n_i}$ and $C_i=2^{c_{n_i}}$\nwe have $h_i\\to0$ and smooth vectors satisfying\n$$\n \\|w_i\\|=1,\\qquad h_iL(w_i)\\le2,\\qquad C_i p(w_i)<2^{-i}.\n$$\nFor **every** smooth $u$ and each $i$,\n$$\n              \\|u\\|\\le C_i p(u)+h_i L(u).                   \\tag{P}\n$$\nIf $L(u)\\le2^{n_i}\\|u\\|$ use the first term alone by definition.\nOtherwise the second term is larger than the left side.\nThis is (UF4) with no attainment or division by $p$ required.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "UnitaryProjectionScalar",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P4a",
+  "statement": "On a real adjoint-stable faithful matrix Lie algebra the symmetrized real trace symbols, with complex coefficients allowed, are full-group invariant. Their scalar actions on a dense stable smooth pair extend to every smooth vector by adjoints.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P4a.",
+  "proof": [
+    {
+      "text": "Take a supplied unitary action. Suppose its real\nLie algebra $\\mathfrak g_0$ is represented faithfully by matrices,\nis stable under Hermitian adjoint, and the group acts on it by\nconjugation through the matrix projection. The group projection\nmay have a kernel. Set\n$B(A,Y)=\\operatorname{Re}\\operatorname{tr}(AY)$ on this real algebra.\nIt is invariant and nondegenerate since $B(A,A^\\dagger)>0$ for\n$A\\ne0$. For a real covector $\\xi$ write $\\xi(Y)=B(A_\\xi,Y)$.\nFor $1\\le j\\le N$, the matrix size, form the homogeneous complex\npolynomial on the real dual\n$$\n               P_j(\\xi)=\\operatorname{tr}(A_\\xi^j).\n$$\nExtend the polynomial by complexifying its coefficients and\nvariables. Invariance on the real group follows by conjugation.\nIts symmetric tensor therefore gives, on averaging the orderings\nof its letters, a full-group-invariant word $z_j$ of degree at\nmost $j$ with degree-$j$ symbol $P_j$. Lie commutation follows\nby differentiating the invariance, as commutators are derivations.\nThis construction works with complex-valued traces even when\nthe matrix representation after complexification has a kernel.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Assume there is a dense subspace $S$ of smooth vectors stable\nunder the Lie algebra on which these words act by scalars $\\lambda_j$,\nas in the invariant character hypothesis of (UF7). This also follows\nfor a simple admissible pair of smooth vectors with its full compact\naction. Each invariant word preserves a nonzero finite compact\nisotype, has an eigenvalue there, and its eigenspace in $S$ is a\nnonzero subpair. For any smooth $v$ one has $z_jv=\\lambda_jv$.\nIndeed the formal adjoint word, reversing the real letters and\nnegating each with conjugated coefficients, acts on $S$ by\n$\\overline{\\lambda_j}$ by testing against $S$ and skew symmetry.\nTest the claimed equality for $v$ against $S$ once more. This\nuses no continuity of an unbounded word on the Hilbert completion.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

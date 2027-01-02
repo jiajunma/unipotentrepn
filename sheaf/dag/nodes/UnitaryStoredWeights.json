@@ -1,0 +1,105 @@
+{
+  "id": "UnitaryStoredWeights",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/theorem21-input.md §I21",
+  "statement": "On each constructor of Special, the stored list divided by two gives the parameter of (2.1) up to the full symmetry. Family.weight is its shift by minus ρ on that Cartan. The zero multiplicities, list lengths and the possible final orthogonal sign are as in I21.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "HalfNeutralStrings",
+    "ACZ2",
+    "ACG1",
+    "ACA1",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "The original actions of JAMS (2.1)–(2.2) in all ten rows, over the full compact groups and on each prescribed cover, including every zero-dimensional case. Use the actual witness for membership and no choice of model for the original action.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenNeutral.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenHarishChandra.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Unitary/Infinitesimal.lean",
+      "lean/CombUnipotent/Orbit/Neutral.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_unitarity.tex",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Comparison of the two list conventions, the invariant kernel and the given-action formula in lean/blueprint/papers/lifts/theorem21-input.md §I21.",
+  "proof": [
+    {
+      "text": "Use the half-neutral strings and\nthe root coordinates Z2. In the order of\nthe diagonal in Family.weight\nthe list in the witness for the original action, divided\nby two, represents the parameter of (2.1) up to the Weyl\naction and the full orthogonal symmetry. More explicitly\nthe three sizes are as follows, with $r$ the length of\nthat stored list.\n\n| Row | $d$ | $d^\\vee$ | $r$ |\n|---|---:|---:|---:|\n| $A_{\\mathbf R}$ | $n$ | $n$ | $n$ |\n| $A_{\\mathbf H}$ | $2n$ | $2n$ | $2n$ |\n| $A,\\widetilde A$ | $p+q$ | $p+q$ | $p+q$ |\n| $B$ | $2n+1$ | $2n$ | $n$ |\n| $D,D^*$ | $2n$ | $2n$ | $n$ |\n| $C,C^*$ | $2n$ | $2n+1$ | $n$ |\n| $M$ | $2n$ | $2n$ | $n$ |\n\nThe size and partition conditions in the constructors\nare imposed on the indicated dual spaces. For a row of\nlength $s$ write $a_j=s-1-2j$ for $0\\le j<s$. These\nare the eigenvalues of the neutral letter itself on the\nstring. In type A the summand of\nparameter\nuses twice\non exactly those indices. Multiset addition retains\nall repetitions and sorting changes only the order.\nIt follows that linearValues is the whole list, with\nno extra sign reversal of just one block.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACZ2",
+        "ACG1",
+        "ACA1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the six other rows the positive terms of this string\nhave exactly the indices $0\\le j<\\lfloor s/2\\rfloor$.\nThus there is no truncated subtraction in\nrowWeights.\nThe opposite indices $s-1-j$ give the negatives, and the\nremaining index exists exactly for odd $s$ and has value\nzero. With $o$ the number of odd rows, the total number\n$u$ of positive entries satisfies $2u+o=d^\\vee$.\nThe number of appended zeros is\n$\\lfloor d^\\vee/2\\rfloor-u=\\lfloor o/2\\rfloor$.\nConsequently values\nhas length $\\lfloor d^\\vee/2\\rfloor=\\lfloor d/2\\rfloor$.\nIt records one entry per opposite pair, omitting just\nthe unpaired middle zero when $d^\\vee$ is odd. For $M$\nuse the half trace on the paired diagonal, where each\npair contributes its coordinate once. This gives the\nsame coordinate rule. If a skew list is unsorted, a\npermutation of the pairs suffices. In even orthogonal\ntype a sign change on one nonzero entry can be offset\non a zero when one exists. Without a zero, the two\nsign classes have the same value on the **full fixed**\ncentre. Conjugation by the other component interchanges\nthem. We use this last equality only for that centre.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACZ2",
+        "ACG1",
+        "ACA1",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $0\\le i<r$ the stored twiceRho is $d-1-2i$ in\ntype A, $d-2-2i$ on the orthogonal side and $d-2i$\non the symplectic side. These are exactly twice the\ncoordinates of Z2 after changing its indices to start\nat zero. Hence on upper triangular letters Family.weight\nis the functional $\\lambda-\\rho$ for the stated choice\nof $\\lambda$, vanishing on the strictly upper letters.\nThe other diagonal entries of a skew matrix are already\nforced and are not counted a second time. This includes\nthe one-dimensional Cartan of the orthogonal plane,\nwhere $\\rho=0$, and an empty list. In particular the\nrank-zero dual odd orthogonal space contributes no\nstored coordinate.",
+      "uses": [
+        "HalfNeutralStrings",
+        "ACZ2",
+        "ACG1",
+        "ACA1",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "UnitaryLocalDimension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/compact-sum.md §L7",
+  "statement": "The sum of squared compact dimensions over d_E≤T is bounded by C T^(l/2) for T≥1, including disconnected and finite compact groups.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryLocalCover",
+    "UnitaryFixedIntertwiner"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L6 and L7 on any compact Lie group of dimension l with invariant compact metric. L8 and L9 on the original actions of Table 2.1 given a positive form on a simple pair quotient, with the stated full group and sector.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite coverings, character orthogonality and the extension of the specified quotient in lean/blueprint/papers/lifts/compact-sum.md §L7.",
+  "proof": [
+    {
+      "text": "Let $K_1,\\ldots,K_l$ be orthonormal for this norm and set\n$D_K=1-\\sum_j K_j^2$. For each finite-dimensional simple\nunitary compact type $E$ write $n_E=\\dim E$ and denote by\n$d_E$ the scalar of $D_K$. The scalar exists because the\nbasis sum is invariant under the full group. For each vector\n$w$ the sum of the squared compact derivative norms equals\n$(d_E-1)\\|w\\|^2$ by skew symmetry, in particular $d_E\\ge1$.\nTake any finite list of pairwise inequivalent types with\n$d_E\\le T$, $T\\ge1$, and write\n$$\n           D=\\sum_E n_E^2,\\qquad\n           f(k)=\\sum_E n_E\\operatorname{tr}(E(k)).\n$$\nBy Cauchy–Schwarz and the derivative identity, the operator\nnorm of $dE(X)$ is at most $|X|\\sqrt{T}$. Integrating along\n$t\\mapsto\\exp(tX)$ gives $\\|E(\\exp X)-1\\|\\le1/2$ whenever\n$|X|\\le r=1/(2\\sqrt{T})$. Thus\n$\\operatorname{Re} f(k)\\ge D/2$ on $O_r$.",
+      "uses": [
+        "UnitaryLocalCover",
+        "UnitaryFixedIntertwiner"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For normalized Haar measure the mean of $|f|^2$ is $D$.\nIndeed the mean of $E\\otimes\\overline{E'}$ is the projection\nonto intertwiners from $E'$ to $E$. It fixes invariants and\ntakes values in them by translation. Its trace is one for\nequal simple types and zero otherwise by the kernel, image\nand scalar endomorphism tests over $\\mathbf C$. With the\n$N$ translates supplied by L6 we have\n$$\n      D^2/4\\le\\sum_{j=1}^N |f(k_j^{-1}k)|^2\n                  \\quad(k\\in K),\\qquad D^2/4\\le ND .\n$$\nThe empty list is harmless. Otherwise cancel $D$ to get\n$$\n       \\sum_{d_E\\le T} n_E^2\n                        \\le 4 C_K\\,2^l T^{l/2}.             \\tag{L6}\n$$\nThe uniform estimate for finite lists proves finiteness\nof the entire set in the indicated range since each\nsummand is at least one. In particular it is unnecessary\nto bound derivatives of every element of a regular\ncoefficient space.\n\nEquivalently, in the finite direct sum representation on\nthe spaces of linear maps $E'\\to E$, take $n_E n_{E'}$\ncopies of each summand. The resulting character is $|f|^2$.\nBy F1 applied to left multiplication\non operators, a single net of convex combinations of the\nrepresentation matrices converges to projection onto the\ninvariants. Indeed start at the identity operator, for which\northogonal projection onto maps with invariant image is\npostcomposition by that projection. Its trace is $D$.\nThe same combinations of the translated characters above\nalso tend to $D$ for each fixed $j$, since $k_j^{-1}$\nacts identically on the invariant image. This proves the\nsame inequality by finite averaging if preferred.",
+      "uses": [
+        "UnitaryLocalCover",
+        "UnitaryFixedIntertwiner"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

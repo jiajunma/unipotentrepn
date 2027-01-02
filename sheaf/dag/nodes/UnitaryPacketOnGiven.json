@@ -1,0 +1,97 @@
+{
+  "id": "UnitaryPacketOnGiven",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/theorem21-input.md §I23",
+  "statement": "The actual compact-finite space lies in precisely the packet to which U3 applies. Already a simple quotient has that ideal and sector. The original compact group and height remain in the native frame.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryStableWitness",
+    "UnitaryGivenPair",
+    "UnitaryTraceKernel",
+    "ACV1",
+    "ACV2",
+    "JAMSGivenQuotient"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "The original actions of JAMS (2.1)–(2.2) in all ten rows, over the full compact groups and on each prescribed cover, including every zero-dimensional case. Use the actual witness for membership and no choice of model for the original action.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/full.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSPacket.lean",
+      "lean/CombUnipotent/Theory/JAMSCharacter.lean",
+      "lean/CombUnipotent/Theory/JAMSAction.lean",
+      "lean/CombUnipotent/Theory/Continuous.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenNeutral.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenHarishChandra.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Unitary/Infinitesimal.lean",
+      "lean/CombUnipotent/Orbit/Neutral.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_unitarity.tex",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Comparison of the two list conventions, the invariant kernel and the given-action formula in lean/blueprint/papers/lifts/theorem21-input.md §I23.",
+  "proof": [
+    {
+      "text": "Apply M6–8 to the given action,\nwith V1–2. The actual compact-finite\nspace $M_F$ is nonzero, simple and admissible. The\nfollowing facts check the input of U3 simultaneously.\n\n* In the four type A rows, use the positive compact\n  frame of the indicated defining map. In the six other\n  rows the compact group and the height come from the\n  native frame. The adapted basis only specifies the Lie\n  algebra coordinates for the ideal. It need not be\n  orthonormal in a positive metric. Equating the compact\n  groups by using the same positive-coordinate formula\n  in an arbitrary adapted basis would be unjustified.\n* In particular the space of the finite-length test is\n  $M_F$. Evaluating the given differential at the\n  exponential of a real letter, the scalar identity\n  for every continuous functional is the derivative\n  of this very orbit map. Separation and V2 give the\n  same operator on $M_F$. These letters complexify to\n  all the required letters, so their products and\n  linear combinations give the prescribed enveloping\n  action. Thus I22 and the annihilation in the original\n  witness apply to this pair. The scalar equations used\n  before proving equivalence of the ideals require\n  only M5.\n* On the unitary cover\n  the two elements over the identity have second\n  coordinate $1,-1$. The tested character gives those\n  respective scalars. Without the cover the kernel is\n  trivial. In the six native rows\n  the only nontrivial requirement is the scalar $-1$\n  at the nonidentity element over one in $M$. Each\n  element lies in the compact preimage and hence has\n  that same action on $M_F$. The real and quaternionic\n  linear groups use the ordinary action. At dimension\n  zero the compact group is the whole group, possibly\n  the two lifts, and the prescribed simple pair is the\n  corresponding single line.",
+      "uses": [
+        "UnitaryStableWitness",
+        "UnitaryGivenPair",
+        "UnitaryTraceKernel",
+        "ACV1",
+        "ACV2",
+        "JAMSGivenQuotient"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that $M_F$ belongs to the packet of U3\non the original full group. In particular the use of\nU3 requires no surjectivity of a list of **topological**\nactions onto (2.2). If using only\nF1 instead of simplicity in M8, every simple\npair quotient of $M_F$ still satisfies these tests by\npassing the operators to the quotient. That weaker\nargument also suffices for the next step.",
+      "uses": [
+        "UnitaryStableWitness",
+        "UnitaryGivenPair",
+        "UnitaryTraceKernel",
+        "ACV1",
+        "ACV2",
+        "JAMSGivenQuotient"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

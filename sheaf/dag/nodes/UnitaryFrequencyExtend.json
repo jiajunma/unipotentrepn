@@ -1,0 +1,62 @@
+{
+  "id": "UnitaryFrequencyExtend",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-frequency.md §S1",
+  "statement": "In a uniformly bounded finite family of symmetric operators with (S1), every attainable initial list extends by the next extremal real expectation, preserving the small seminorm constraint.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "S1–S2 on real or complex inner product spaces, with varying seminorms. S3–S7 on the smooth subspace of a supplied unitary action, with scalar trace words and the real matrix assumptions in S6–S7. S8 on the specified groups for every nonzero compact type projection and exponent a≥0.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicAlternative.lean",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/frequency-sequence.md",
+      "lean/blueprint/papers/lifts/frequency-words.md",
+      "lean/blueprint/papers/lifts/frequency-traces.md",
+      "lean/blueprint/papers/lifts/frequency-conjugates.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct finite-family selection, scaled derivatives on both sides and scalar word expectations in lean/blueprint/papers/lifts/one-frequency.md §S1.",
+  "proof": [
+    {
+      "text": "Let $V$ be a real or complex inner product space. For\neach natural $i$ let $b_i$ be a nonnegative seminorm on\n$V$. Take a finite ordered family of symmetric operators\n$T_{j,i}:V\\to V$, uniformly bounded for the given norm\nand with\n$$\n  b_i(T_{j,i}v)\\le K b_i(v),\\qquad\n  \\|[T_{j,i},T_{k,i}]v\\|\\le e_i\\|v\\|,\\qquad e_i\\to0 .\n                                                               \\tag{S1}\n$$\nNo norm comparison for $b_i$ uniform in $i$ is required.\nAll bounds may hold just on a tail. Call a real list\n$\\lambda_0,\\ldots,\\lambda_{l-1}$ attainable if, for\narbitrarily large indices, the following errors can be made\nsimultaneously arbitrarily small on a unit vector. We use\nthe errors\n$$\n          b_i(v),\\qquad\n          \\|(T_{j,i}-\\lambda_j)v\\|\\quad(0\\le j<l).\n$$\nPrecisely, for each $m\\ge1$ require some $i\\ge m$ and\nunit $v$ with all these errors at most $1/m$.\nAssume the current list is attainable and let $T_i=T_{l,i}$\nbe the next operator.\n\nOn the indicated pairs $(i,v)$ at accuracy $1/m$ take the\nsupremum $\\beta_m$ of the real numbers $\\langle T_i v,v\\rangle$.\nThe sets decrease and are nonempty. The numbers lie in one\nbounded interval, so $\\beta_m$ decreases to a real $\\beta$.\nChoose such pairs $(i_m,v_m)$ within $1/m$ of $\\beta_m$.\nTheir expectations tend to $\\beta$. For **any** sequence of\nunit vectors and indices tending to infinity in the index\nvariable, with the old errors tending to zero, the upper\nlimit of the expectations is at most $\\beta$. Indeed for\neach fixed $m$ all sufficiently late pairs belong to its\nadmissible set, even if the rate of convergence has changed.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Write $D=T_{i_m}-\\beta$ and $v=v_m$. Choose a fixed\n$t>0$ with $t\\|D\\|\\le1/2$ for the whole sequence, using\nthe uniform bound. Put $u=v+tDv$, so\n$1/2\\le\\|u\\|\\le3/2$. The normalized $u$ still has all\nthe old errors tending to zero. For $b$ use subadditivity\nand (S1), and for each old $j$ use\n$$\n (T_{j,i_m}-\\lambda_j)u\n  =(1+tD)(T_{j,i_m}-\\lambda_j)v+t[T_{j,i_m},T_{i_m}]v .\n$$\nThe preceding upper bound on expectations gives\n$\\limsup\\langle Du,u\\rangle\\le0$ by the uniform bound on\n$\\|u\\|$. Symmetry gives the reverse estimate\n$$\n \\begin{aligned}\n  \\langle Du,u\\rangle\n   &=\\langle Dv,v\\rangle+2t\\|Dv\\|^2+t^2\\langle D(Dv),Dv\\rangle\\\\\n   &\\ge \\langle Dv,v\\rangle+t\\|Dv\\|^2 .\n \\end{aligned}\n$$\nAs $\\langle Dv,v\\rangle\\to0$, we get $\\|Dv\\|\\to0$.\nThus the original selected pairs show attainability of\nthe extended list with $\\lambda_l=\\beta$. This uses the\nperturbed vectors only to prove the estimate.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

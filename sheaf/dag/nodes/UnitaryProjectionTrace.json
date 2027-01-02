@@ -1,0 +1,52 @@
+{
+  "id": "UnitaryProjectionTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P4",
+  "statement": "With the scalar action on the dense smooth pair, symmetrized trace polynomials act by the same scalars on all smooth vectors, and Q annihilates the constant differential operators of (T).",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryProjectionTests",
+    "UnitaryProjectionScalar"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P4.",
+  "proof": [
+    {
+      "text": "Use the hypotheses of P4a. With the bad sequence of P2,\napply the scalar identity of P4a to $B_i(\\phi)$\nand multiply by $h_i^j$. The scalar term tends to zero by boundedness\nof the integrals. Terms of smaller word length also vanish since\nP3 gives boundedness after scaling by the corresponding lower power.\nFor the terms of length $j$, P3 gives\n$$\n                    Q(P_j(-\\partial)\\phi)=0.                \\tag{T}\n$$\nOrderings agree on the constant derivatives. Only finitely many\nfixed words occur, so the error remains small in norm.",
+      "uses": [
+        "UnitaryProjectionTests",
+        "UnitaryProjectionScalar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

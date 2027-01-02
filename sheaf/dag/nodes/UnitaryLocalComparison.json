@@ -1,0 +1,73 @@
+{
+  "id": "UnitaryLocalComparison",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/local-casimir.md §L5",
+  "statement": "The continuous operators T_E=r e_E on the original representation satisfy (UF2) on its compact-finite space for every compact type and every group element. No continuity of r on this subspace is assumed.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryLocalUnique",
+    "UnitaryGivenPair",
+    "UnitaryPolarSimple",
+    "ACV2"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L1–L4 on a Lie group with the indicated compact letters and invariant form. The given smooth scalar family has the right derivative identity and one trace Casimir scalar. L4 requires polar factorization. L5 uses a positive simple quotient in (2.2).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Two adjacent orders in a single local maximum estimate in lean/blueprint/papers/lifts/local-casimir.md §L5.",
+  "proof": [
+    {
+      "text": "Let $F$ have the given smooth action $\\pi$ in (2.2),\n$M=F_K$, and let $r:M\\to S$ be the chosen simple quotient\nwith a positive pair form. Use the pair comparison\nfor the finite multiplicities, scalar action of $Z$ on\n$M$ and the identification of the prescribed derivatives.\nUse I5 for the unitary action $U$ on the\ncompletion $\\mathcal H$ of $S$, with smooth dense $S$\nand those same derivatives. The real trace form in the\ncompact frame is nondegenerate by stability under adjoint.\nIts inverse tensor is invariant under all components, so\nsymmetrization gives exactly the full invariant Casimir\n$Z$ used here. The single scalar hypothesis on $M$\nsuffices even when the compact-finite space is reducible.\nIt follows from the invariant character of the packet ideal,\nincluding on a determinant-one group or a cover in the\nindicated sector. This step does not require a scalar\naction of the Pfaffian with a chosen sign.",
+      "uses": [
+        "UnitaryLocalUnique",
+        "UnitaryGivenPair",
+        "UnitaryPolarSimple",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix **any** irreducible compact type $E$. Denote the\ncorresponding projections on $F$ and $\\mathcal H$ by\n$e_E^F,e_E^U$. The image of the former is finite\ndimensional and lies in $M$. Thus\n$$\n                      T_E=r e_E^F:F\\longrightarrow e_E^U S\n$$\nis continuous, by continuity of the compact projection\nand automatic continuity on its finite-dimensional range.\nOn $M$ the projections commute with $r$ by compact\nequivariance, for instance by the isotypic decomposition\nof each finite compact span. For each complex linear\ncoordinate $\\ell$ on $e_E^U S$ and $v\\in M$, put\n$$\n          f_v(g)=\\ell\\big(T_E\\pi(g)v-e_E^U U(g)r(v)\\big).\n$$\nThis is smooth on $G$ by the two given orbit maps and\ncontinuity of the displayed operators. The finite compact\nspace is Lie-stable in the sense that $Xv$ remains compact\nfinite, since its translates are obtained using the finite\nadjoint span of $X$ and the compact span of $v$. Therefore\n$dU(X)r(v)=r(d\\pi(X)v)$ and differentiation on the right\ngives exactly $D_X f_v=f_{Xv}$. No map $r$ is applied to\nan arbitrary translate $\\pi(g)v$ without first projecting\nit to a finite type.\n\nFor $k\\in K$ both terms agree by full compact equivariance.\nThe polar factorization used in I5 includes all components\nand kernel elements. Apply L4 for all the coordinates to\nobtain\n$$\n                 T_E\\pi(g)v=e_E^U U(g)r(v)\n                     \\quad (g\\in G,\\ v\\in M).                \\tag{UF2}\n$$\nThe equality is automatic for a zero target space. This\nproves the comparison on precisely the domain needed for\nthe weighted norm. It has not yet extended $r$ to $F$.\nThat step uses the uniform estimate and\ncompact summation.",
+      "uses": [
+        "UnitaryLocalUnique",
+        "UnitaryGivenPair",
+        "UnitaryPolarSimple",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

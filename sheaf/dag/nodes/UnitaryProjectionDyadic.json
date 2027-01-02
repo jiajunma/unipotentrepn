@@ -1,0 +1,52 @@
+{
+  "id": "UnitaryProjectionDyadic",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P2",
+  "statement": "The fixed-radius bounds imply either (UF3) with natural exponent or the bad unit vectors, dyadic scales and uniform two-term estimate (P) of P2. No extremizer is required.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryProjectionRadius",
+    "UnitaryProjectionAlternative"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P2.",
+  "proof": [
+    {
+      "text": "Use the entire space of smooth vectors, which is stable under\nscalar multiples. The two functions in P2a are absolutely\nhomogeneous there, and P1 supplies the fixed-radius bounds.\nHence P2a gives either the asserted polynomial bound or the\nunit witnesses and inequality (P) on that space. Alternatively\nF5–F6 supply the same input to P2a directly.",
+      "uses": [
+        "UnitaryProjectionRadius",
+        "UnitaryProjectionAlternative"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

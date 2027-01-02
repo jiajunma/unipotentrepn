@@ -1,0 +1,63 @@
+{
+  "id": "UnitaryProjectionLocal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/projection.md §P6",
+  "statement": "Under (UF6) and (T), Q vanishes on the inverse integral of every smooth compactly supported frequency test.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryProjectionTests",
+    "UnitaryProjectionTrace",
+    "UnitaryProjectionOrbit"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, (UF3)–(UF7). Take a supplied irreducible strongly continuous unitary action with finite compact multiplicities and the nonzero isotype projection. For the final estimate assume the dense smooth pair with the invariant scalar hypothesis. Keep full compact components and all covering kernels.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct uniform estimate for the given action in lean/blueprint/papers/lifts/projection.md §P6.",
+  "proof": [
+    {
+      "text": "In dimension $d>0$ it suffices to use\n$F_\\eta(x)=\\int_{\\mathbb R^d}e^{i x\\cdot\\xi}\\eta(\\xi)\\,d\\xi$\nfor $\\eta$ smooth of compact support. This normalization does\nnot require any Fourier inversion theorem. Derivatives of\n$F_\\eta$ insert the corresponding linear factors, and integration\nby parts any fixed number of times in a largest coordinate of\n$x$ gives rapid decay for each derivative. For a test supported\nin one neighborhood of the first kind in P5, the quotient\n$\\eta/((-i)^jP_j)$ extended by zero is a smooth compact test.\nIts inverse integral acted on by $P_j(-\\partial)$ equals $F_\\eta$,\nso $Q(F_\\eta)=0$ by (T).\n\nOn a neighborhood of the second kind write\n$\\ell_j(\\xi)=\\xi(\\operatorname{Ad}(g^{-1})Y_j)$ for the fixed $g$.\nUse (UF6) of P3 $m$ times. Then $Q(F_\\eta)$ is at most the maximum\nover words of length $m$ of\n$\\|F_{\\eta\\prod_{\\nu=1}^m i\\ell_{j_\\nu}}\\|_1$, since\n$Q(\\phi)\\le\\|\\phi\\|_1$. Put $s=d+1$. Derivatives up to order $s$\nof any of these new tests are bounded by\n$C_{\\eta,g}(1+m)^s 2^{-m}$, with support in the same compact set.\nIn each product rule step there are at most $1+m$ choices.\nAt most $s$ distinct linear factors can be hit, each at most\nonce, their derivatives are uniformly bounded for this finite\nlist, and all unhit factors have modulus at most $1/2$ there.\nUse the undifferentiated estimate for $\\|x\\|\\le1$ and $s$\nintegrations by parts in a largest coordinate otherwise.\nThe resulting bound for the absolute inverse integral is\n$C'_{\\eta,g}(1+m)^s 2^{-m}(1+\\|x\\|)^{-s}$, integrable with\nnorm tending to zero independently of the word. Hence\n$Q(F_\\eta)=0$ in this case too.",
+      "uses": [
+        "UnitaryProjectionTests",
+        "UnitaryProjectionTrace",
+        "UnitaryProjectionOrbit"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Cover the compact support of an arbitrary $\\eta$ by finitely\nmany smaller balls with closures inside such neighborhoods.\nUse a nonnegative bump in each neighborhood equal to one\non the respective smaller ball. Multiply $\\eta$ by each bump\nand divide by their sum where positive, extending by zero.\nThis is smooth since the support of $\\eta$ lies inside that\nopen set. The resulting finite decomposition and subadditivity\ngive $Q(F_\\eta)=0$ for every compact frequency test.",
+      "uses": [
+        "UnitaryProjectionTests",
+        "UnitaryProjectionTrace",
+        "UnitaryProjectionOrbit"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

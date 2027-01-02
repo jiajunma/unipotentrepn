@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryFrequencySelect",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-frequency.md §S2",
+  "statement": "If the first expectation stays at least c>0 on unit vectors with b_i→0, there are simultaneous approximate eigenvectors at unbounded indices with seminorm tending to zero and first eigenvalue at least c.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryFrequencyExtend"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "S1–S2 on real or complex inner product spaces, with varying seminorms. S3–S7 on the smooth subspace of a supplied unitary action, with scalar trace words and the real matrix assumptions in S6–S7. S8 on the specified groups for every nonzero compact type projection and exponent a≥0.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicAlternative.lean",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/frequency-sequence.md",
+      "lean/blueprint/papers/lifts/frequency-words.md",
+      "lean/blueprint/papers/lifts/frequency-traces.md",
+      "lean/blueprint/papers/lifts/frequency-conjugates.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct finite-family selection, scaled derivatives on both sides and scalar word expectations in lean/blueprint/papers/lifts/one-frequency.md §S2.",
+  "proof": [
+    {
+      "text": "Suppose there are unit $w_i$ with $b_i(w_i)\\to0$ and\n$\\langle T_{0,i}w_i,w_i\\rangle\\ge c>0$ eventually. Then\nthe empty list is attainable, and every supremum in its\nfirst extension is at least $c$. Apply S1 successively\nto get real $\\lambda_j$ for the whole finite family,\nwith $\\lambda_0\\ge c$. Choosing once more a witness at\neach accuracy gives $i_m\\to\\infty$ and unit vectors $v_m$\nsuch that\n$$\n b_{i_m}(v_m)\\longrightarrow0,\\qquad\n \\|T_{j,i_m}v_m-\\lambda_j v_m\\|\\longrightarrow0\n                              \\quad\\text{for every }j.        \\tag{S2}\n$$\nIncreasing the required lower bound for the index when\nselecting each witness also gives strictly increasing\nindices if desired. No derivative bound on the new unit\nvectors is part of this conclusion.",
+      "uses": [
+        "UnitaryFrequencyExtend"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

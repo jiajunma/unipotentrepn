@@ -1,0 +1,56 @@
+{
+  "id": "UnitaryPolarProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/polar.md §I6",
+  "statement": "For this completion the trace scalars and all hypotheses of P7 hold. Thus the estimate (UF3) holds for each nonzero compact type projection and every nonnegative height exponent.",
+  "stmt_deps": [
+    "PositiveMatrixPair",
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryPolarSimple",
+    "UnitaryProjectionBound",
+    "UnitaryProjectionTrace"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct argument with finite derivatives and polar products in lean/blueprint/papers/lifts/polar.md §I6.",
+  "proof": [
+    {
+      "text": "In the action of I5 the Lie algebra of\nthe matrix image is adjoint-stable in\nthe positive frame. The trace polynomials\nof P4 are therefore\navailable, and their symmetrizations in\nthe enveloping algebra are invariant\nunder all components, by conjugation in\nthe matrix projection and the permutation\nof factors in symmetrization. They\ncommute with Lie letters by differentiating\ninvariance. On $M$ each is scalar. Indeed\nit preserves a nonzero finite-dimensional\ncompact isotypic subspace by full compact\ninvariance. The kernel after subtraction\nof an eigenvalue there is a nonzero\nsubpair. This checks the scalar input\nof P4 directly. The dense pair consists\nof smooth vectors with the given derivatives\nby I5. All compact multiplicities are the\noriginal finite ones.\n\nFix any occurring compact type and its\nnonzero orthogonal projection $e$. For\nthe height and derivative norm of P1,\nand any $a\\ge0$, all hypotheses of P7\nnow hold. In particular the weighted\nsupremum is separating, since a vector\nwhose entire orbit is killed by $e$\nhas closed invariant span contained in\n$\\ker e$ and I5 gives irreducibility.\nHence for some $C>0$ and integer $d\\ge0$\n$$\n   \\|w\\|\\le C R^d \\sup_{g\\in G} H(g)^{-a}\\|e\\Pi(g)w\\|\n   \\quad\\text{if}\\quad R\\ge1,\\quad L(w)\\le R\\|w\\|\n$$\nfor every smooth $w$ in this completion.\nThis supplies the actual pair application\nof (UF3), also for a positive simple\nquotient once its form is constructed.\nThe comparison of the original given\nsmooth action with its pair remains\nthe separate argument of F1–F3.",
+      "uses": [
+        "UnitaryPolarSimple",
+        "UnitaryProjectionBound",
+        "UnitaryProjectionTrace"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

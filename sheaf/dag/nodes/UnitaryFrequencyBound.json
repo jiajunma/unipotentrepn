@@ -1,0 +1,79 @@
+{
+  "id": "UnitaryFrequencyBound",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-frequency.md §S8",
+  "statement": "For the unitary actions with the stated compact multiplicity and scalar character hypotheses, (UF3) holds on the entire smooth subspace, uniformly for R≥1 with a natural exponent, including zero Lie algebra.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryFrequencyContradiction",
+    "UnitaryProjectionAlternative",
+    "UnitaryProjectionScalar",
+    "UnitaryFixedAtRadius"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "S1–S2 on real or complex inner product spaces, with varying seminorms. S3–S7 on the smooth subspace of a supplied unitary action, with scalar trace words and the real matrix assumptions in S6–S7. S8 on the specified groups for every nonzero compact type projection and exponent a≥0.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicModel.lean",
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean",
+      "lean/CombUnipotent/Unitary/UFDyadicAlternative.lean",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/frequency-sequence.md",
+      "lean/blueprint/papers/lifts/frequency-words.md",
+      "lean/blueprint/papers/lifts/frequency-traces.md",
+      "lean/blueprint/papers/lifts/frequency-conjugates.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct finite-family selection, scaled derivatives on both sides and scalar word expectations in lean/blueprint/papers/lifts/one-frequency.md §S8.",
+  "proof": [
+    {
+      "text": "Take a strongly continuous irreducible unitary action of\none of the specified groups with finite multiplicities for\nthe full compact group, a nonzero orthogonal compact type\nprojection and the dense smooth pair with the invariant\nscalar character of P4a. Use the weighted supremum norm\n$p$ of F5 for any fixed $a\\ge0$. The height is continuous,\nsymmetric, at least one and submultiplicative. Replacing\n$g$ by $g h$ in the supremum and using\n$H(gh)\\le H(g)H(h)$ gives the translate bound of S4.\nThis is the translation inequality\non the Hilbert space. The projection is contractive, so $p\\le\\|\\cdot\\|$.\nF5 gives the fixed-radius estimates for the full smooth\nsubspace. If $d=0$, use the single estimate at $R=1$\nsince $L=0$.",
+      "uses": [
+        "UnitaryFrequencyContradiction",
+        "UnitaryProjectionAlternative",
+        "UnitaryProjectionScalar",
+        "UnitaryFixedAtRadius"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $d>0$ apply P2a on this subspace with the inherited\nreal norm. In the dyadic alternative\nthe second outcome uses $h_i=(2^{n(i)})^{-1}$ and\n$C_i=2^{c(n(i))}$. They are positive, $h_i\\to0$ and\n$0\\le C_i p(w_i)<2^{-i}$ gives precisely the convergence\nin S5. Its all-vector inequality is (S8). This use of\nreal scalars leaves the complex action and the operators\n$\\mathrm i A_h(\\partial_j\\kappa)$ on the same subspace.\nFor the matrix\nhypothesis of P4a, in the positive compact frame the\nCartan involution on the real Lie algebra is negative\nHermitian adjoint. Restricting to the traceless\nsubalgebra retains this property. A finite covering\nhas isomorphic Lie algebra and lifts the required\nexponentials. Thus the real orbit argument applies\nin all these cases. S5–S7 exclude the bad alternative.\nConsequently some $C>0$ and natural $b$ satisfy\n$$\n  \\forall R\\ge1,\\quad\n      L(w)\\le R\\|w\\|\\quad\\Longrightarrow\\quad\n                   \\|w\\|\\le C R^b p(w)\n$$\nfor all smooth $w$, including $w=0$. This is (UF3).\nIt is a result on the supplied action. For a positive\nsimple pair the integration argument supplies\nthat action separately. The comparison (UF2) for a\nprescribed original action uses its own hypotheses.\n\nThe proof replaces the inverse-integral and cutoff steps\nof P6–P7. Its group-specific inputs after\nthe fixed-radius estimate are just the translate bound,\nthe finitely many scalar symbols and contraction on their\ncommon real zero set. In particular (S11) needs no choice\nof neighborhoods in frequency space.",
+      "uses": [
+        "UnitaryFrequencyContradiction",
+        "UnitaryProjectionAlternative",
+        "UnitaryProjectionScalar",
+        "UnitaryFixedAtRadius"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -98,6 +98,13 @@ if neither real plane is possible no full simple exists.
 
 ## U3. Positive forms for the ten pairs
 
+For the positivity assertion of U1 use the direct
+[finite test and coverage argument I25–29](paired-tests.md).
+At the entirely bad $D$ end it uses only membership of
+the constituents in the selected exact packet and
+separate split frames. U1 also records the proof via
+the stronger classification on that end.
+
 In $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.
 For a simple full orthogonal pair of positive dimension,
 the special restriction in U2 is a finite direct sum of
@@ -135,13 +142,19 @@ complement. Thus the completion is irreducible.
 
 ## U4. The action in (2.2)
 
+[The original test and resulting form](theorem21-input.md) ·
+[#810](https://github.com/jiajunma/unipotentrepn/issues/810)
+
 Let $F$ be the particular irreducible representation in
 (2.2), with the topology and growth required there. By
 [F1](forms.md) its compact-finite space $M$ is nonzero,
 dense, admissible and of finite length. Choose a simple
 pair quotient $r:M\to S$. The given ideal and sheet act
 as required on $S$, since the word and compact identities
-descend. Thus U3 applies to $S$.
+descend. For the precise passage from each constructor of
+Special to the ideal in U3 use [I21–23](theorem21-input.md).
+In particular the invariant kernel and the maximal ideal
+are transported together. Thus U3 applies to $S$.
 
 Use UF2–UF9 on this $F,r,S$ with the positive Hilbert
 completion of $S$. The invariant trace Casimir is scalar

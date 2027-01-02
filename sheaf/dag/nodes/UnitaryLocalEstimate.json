@@ -1,0 +1,84 @@
+{
+  "id": "UnitaryLocalEstimate",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/compact-sum.md §L8",
+  "statement": "One fixed compact test and (UF2) on the given action imply (UF8) for every output compact type, with one continuous seminorm and constants independent of that type.",
+  "stmt_deps": [
+    "JAMSGivenAction"
+  ],
+  "proof_deps": [
+    "UnitaryGivenPair",
+    "UnitaryLocalComparison",
+    "UnitaryPolarSimple",
+    "UnitaryProjectionScalar",
+    "UnitaryFrequencyBound",
+    "ACV2"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "L6 and L7 on any compact Lie group of dimension l with invariant compact metric. L8 and L9 on the original actions of Table 2.1 given a positive form on a simple pair quotient, with the stated full group and sector.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/src/chapters/written_finitepair.tex",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Unitary/Whittaker.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Finite coverings, character orthogonality and the extension of the specified quotient in lean/blueprint/papers/lifts/compact-sum.md §L8.",
+  "proof": [
+    {
+      "text": "Take the original group and action of (2.2), with the\ncompact frame and height of (UF1). Assume one simple\nquotient $r:M\\to S$ has a positive pair form, and write\n$U$ for the unitary completion of I5.\nChoose **one** compact projection $e$ with $eS\\ne0$.\nLet $T=r e^F:F\\to eS$ be the continuous operator of\nL5. Applying (UF1) to $\\|T(\\cdot)\\|$\ngives $a\\ge0$ and a continuous seminorm $q$ on $F$.\nThe height is unchanged on either side by the compact\ngroup and dominates the matrix entry norms and inverse\nnorms in the defining coordinates. If using the radial\nheight, each absolute logarithm of a singular value is\nat most $\\log H(g)$, so the exponential of the sum is\nbounded by a fixed power of $H(g)$. Finite covers use\nthe defining matrix downstairs and the sector upstairs.\nThus these height conventions all give (UF1) after\nadjusting the exponent and seminorm. By (UF2) we get\n$$\n           p(r(v))=\\sup_g H(g)^{-a}\\|eU(g)r(v)\\|\n                                 \\le q(v)\\quad(v\\in M).      \\tag{L7}\n$$\nThe supremum uses the one chosen projection throughout.",
+      "uses": [
+        "UnitaryGivenPair",
+        "UnitaryLocalComparison",
+        "UnitaryPolarSimple",
+        "UnitaryProjectionScalar",
+        "UnitaryFrequencyBound",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now take **any** compact type $E$ and $w=e_E^U r(v)$.\nIt belongs to $S$, hence is smooth. With $c$ the scalar\nof $Z$, skew symmetry gives\n$$\n        \\sum_i\\|dU(Y_i)w\\|^2\n                       =(2(d_E-1)-c)\\|w\\|^2 .\n$$\nIndeed subtracting the noncompact squared norms from the\ncompact ones gives $c\\|w\\|^2$. For $w\\ne0$ this also forces\n$c$ to be real. Thus $L(w)\\le C_0 d_E\\|w\\|$ with the single\nconstant $C_0=1+\\sqrt{2+|c|}$. On $S$ every full invariant\ntrace word acts by a scalar by P4a and\nsimplicity. The compact multiplicities and derivatives\nare the ones of I5. Apply S8 with\n$R=C_0 d_E$ to obtain $\\|w\\|\\le C_1 d_E^b p(w)$ for one\nnatural $b$ independent of $E$. The harmless loss of a\nhalf power in the derivative bound keeps the exponents\nintegral.\n\nFor the character projection $p(e_E^U u)\\le n_E^2 p(u)$.\nIndeed it is the integral of $n_E\\overline{\\chi_E(k)}U(k)$,\nand $p$ is compact invariant and continuous. On each finite\ncompact span the formula follows by the same trace calculation\nas in L7 and conjugation invariance of the character. For\n$v\\in M$, the pair map $r$ commutes with $D_K$ and on\nthe target $e_E^U D_K^m=d_E^m e_E^U$. Apply (L7) to\n$D_K^m v$ and multiply by $d_E^{-m}$ to get\n$$\n   \\|e_E^U r(v)\\|\\le\n        C_1 n_E^2 d_E^{\\,b-m}\\,q(d\\pi(D_K^m)v)\n                           \\qquad(m=0,1,\\ldots).             \\tag{UF8}\n$$\nAll seminorms $q\\circ d\\pi(D_K^m)$ are continuous on $F$\nby the word derivative argument.",
+      "uses": [
+        "UnitaryGivenPair",
+        "UnitaryLocalComparison",
+        "UnitaryPolarSimple",
+        "UnitaryProjectionScalar",
+        "UnitaryFrequencyBound",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

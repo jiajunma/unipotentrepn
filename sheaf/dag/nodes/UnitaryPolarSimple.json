@@ -1,0 +1,67 @@
+{
+  "id": "UnitaryPolarSimple",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/polar.md §I5",
+  "statement": "A positive simple pair integrates uniquely on its completion for the original group. Its compact-finite part is the supplied smooth pair, with the original compact and Lie actions. The representation is irreducible.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryPolarPolynomial",
+    "UnitaryPolarLocal",
+    "UnitaryPolarSteps",
+    "PositiveCompactCompletion"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "A-2.1, Table 2.1 and (UH1)–(UH4). The specified groups, full compact action including components and covering kernels, and a nonzero simple admissible pair with positive invariant form. In I4 only the stated polar hypotheses and local laws are required.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/src/chapters/written_givenform.tex",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/projection.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct argument with finite derivatives and polar products in lean/blueprint/papers/lifts/polar.md §I5.",
+  "proof": [
+    {
+      "text": "Take $F(\\exp X)=U_X$ on a small invariant\nchart from I1–I3. If an element of this\nchart is in $K$, its logarithm is compact\nby the adjoint-inverse matrix equation on\nthe identity sheet. Thus every hypothesis\nof I4 holds by the polar calculation of I0.\nAll products in (I9) take place in the\ngiven group. In particular every compact\ncomponent and each deck operator has\nits prescribed action by (I8). A common\nkernel acting trivially on the pair still\nacts trivially on completion. The case\n$G=K$, including a finite group, simply\nuses the given compact action.\n\nFor $v\\in M$ we have\n$\\Pi(\\exp X)v=v+Xv+O_v(|X|^2)$\non a smaller ball by the binomial\nestimate of I1, summing from degree two.\nThis gives the derivative along all\nreal directions at once. In group charts\nthe derivative at $g$ on a tangent vector\n$W$ is\n$$\n            \\Pi(g)\\big((dL_{g^{-1}}W)v\\big).\n$$\nIndeed left translation reduces the\ndifference quotient to the identity.\nIn a fixed Lie basis this is a finite sum\nof smooth scalar coefficients linear in\n$W$ times the continuous orbit maps of\n$X_i v\\in M$. Thus the maps on $M$ are\n$C^1$. Inductively if all are $C^j$ the\nsame formula makes all of them $C^{j+1}$.\nThis proves smoothness on the dense\npair. Any other strongly continuous\nunitary action with the same compact\naction and derivatives has derivative\n$A(t)Yv$ on each small one-parameter\nsubgroup by multiplication. This is\ncontinuous on $M$ as a function of $t$.\nApply (I6) and then (I8) to prove equality\non the entire group.",
+      "uses": [
+        "UnitaryPolarPolynomial",
+        "UnitaryPolarLocal",
+        "UnitaryPolarSteps",
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By the compact completion assertion of I0,\nthe compact-finite vectors are exactly $M$.\nFor irreducibility let $Q$ be the orthogonal\nprojection onto a closed invariant subspace.\nThe orthogonal complement is invariant\nby unitarity, so $Q$ commutes with the\naction. It preserves the compact-finite\npart by taking the finite orbit span to\nits image. Differentiating on $M$ shows\nthat $Q(M)$ is a subpair. Simplicity\ngives zero or $M$. By density and $Q^2=Q$\nthis gives zero or identity on completion.\nThis proves precisely the integration\nassertion for a positive simple pair.",
+      "uses": [
+        "UnitaryPolarPolynomial",
+        "UnitaryPolarLocal",
+        "UnitaryPolarSteps",
+        "PositiveCompactCompletion"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

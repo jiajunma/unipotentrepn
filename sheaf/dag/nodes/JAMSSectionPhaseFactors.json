@@ -1,0 +1,80 @@
+{
+  "id": "JAMSSectionPhaseFactors",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-phase.md §J141",
+  "statement": "In the adapted complex coordinates the symplectic condition implies the two strict contractions of (J175) and hence the factorization (J176) with accretive middle matrix.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "The actual metaplectic double cover with compact half determinant on the positive i-space of L in JAMS (4.7). The zero-rank cover has both central points.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/parabolic/one-plane.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelRealization.lean",
+      "lean/CombUnipotent/LeviExtension/Registered.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/Theory/SectionContinuity.lean",
+      "lean/CombUnipotent/Theory/SectionCompactModel.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactDirection.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactExtensionSmooth.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelInvariants.lean",
+      "lean/blueprint/papers/parabolic/evaluation-law.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoSign.lean",
+      "lean/CombUnipotent/LeviExtension/InducedJTwoFormula.lean",
+      "lean/CombUnipotent/LeviExtension/WittGrading.lean",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaChange.lean",
+      "lean/blueprint/papers/parabolic/triangular-haar.md",
+      "lean/blueprint/papers/parabolic/polar-haar.md",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalModel.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalBoth.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalHaar.lean",
+      "lean/CombUnipotent/LeviExtension/InducedRadicalTest.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameSection.lean",
+      "lean/CombUnipotent/LeviExtension/InducedFrameModel.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A square root from a positive Hermitian part, the two contraction inequalities and the compact comparison in lean/blueprint/papers/parabolic/mp-phase.md §J141.",
+  "proof": [
+    {
+      "text": "In orthonormal complex coordinates on the real symplectic\nspace write a real matrix as $g z=C_g z+B_g\\bar z$. Thus\non the complexification its two-by-two matrix is\n$$\n             G=\\begin{pmatrix} C_g & B_g\\\\\n                       \\overline{B_g}&\\overline{C_g}\\end{pmatrix}.\n$$\nThe symplectic condition gives\n$G^\\dagger\\operatorname{diag}(1,-1)G=\\operatorname{diag}(1,-1)$.\nIndeed on vectors $(z,\\bar z),(w,\\bar w)$ the form is the\ndifference of a Hermitian pairing and its conjugate, a fixed\nnonzero scalar times the real symplectic form. This follows\nfrom the metric $B(L-,-)$ and the choice of $L$. These real\nvectors span the complexification since we can also insert\n$\\mathrm i z$ in the first position with its conjugate in\nthe second. Inverting gives the identity with $G,G^\\dagger$\ninterchanged. In particular\n$$\n           C_g^\\dagger C_g-B_g^{\\mathsf t}\\overline{B_g}=1,\n                 \\qquad C_g C_g^\\dagger-B_g B_g^\\dagger=1 .\n$$\nThus $C_g$ is invertible. For\n$Z_g=C_g^{-1}B_g$ and $W_g=\\overline{B_g}C_g^{-1}$,\n$$\n  1-Z_g Z_g^\\dagger=C_g^{-1}(C_g^{-1})^\\dagger,\\qquad\n  1-W_g^\\dagger W_g=(C_g^{-1})^\\dagger C_g^{-1}.             \\tag{J175}\n$$\nBoth are positive definite, so $Z_g,W_g$ are strict\ncontractions by the unit sphere bound and equality of\nthe two adjoint norms. The zero space is immediate.\nThe linear part of the product now has the factorization\n$$\n              C_{g h}=C_g(1+Z_g W_h)C_h .                    \\tag{J176}\n$$\nThe middle matrix has strictly positive Hermitian part\nby Cauchy–Schwarz. All conjugations in (J175)–(J176)\nare ordinary complex matrix conjugations in this frame.",
+      "uses": [
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
