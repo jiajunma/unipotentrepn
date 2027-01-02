@@ -34,6 +34,11 @@ and [one resolvent scale](../../../sheaf/dag/nodes/UnitaryResolventScale.json).
 Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
 [I180–181](lifts/center-values.md) separate the [fixed
 central values](../../../sheaf/dag/nodes/UnitaryCentralValues.json).
+[I182–185](lifts/confluent-trace.md) give [the fixed line](../../../sheaf/dag/nodes/UnitaryListMoment.json),
+[the signed confluence](../../../sheaf/dag/nodes/UnitarySignedConfluence.json)
+and the [single coefficient](../../../sheaf/dag/nodes/UnitaryPoleMonomial.json)
+that supplies a [finite translation grid](../../../sheaf/dag/nodes/UnitaryPoleGrid.json)
+for the half-neutral bound.
 [I178–179](lifts/finite-projection.md) give the [growth
 bound](../../../sheaf/dag/nodes/UnitarySymbolEstimate.json)
 on arbitrary finite symbols directly from linear coordinates.

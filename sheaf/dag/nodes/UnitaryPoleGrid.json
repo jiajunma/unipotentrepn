@@ -1,0 +1,65 @@
+{
+  "id": "UnitaryPoleGrid",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/confluent-trace.md §I185",
+  "statement": "For every half-integral list one choice of signs and translations from zero to the largest row order gives a shifted quotient of order at most D minus the positive root count and preserves every ideal equation. This includes empty lists and products.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "UnitaryPoleMonomial",
+    "UnitarySignedConfluence",
+    "ACQ3",
+    "ACZ3",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 385,
+    "scope": "Half-neutral characters of the matrix algebras in A-2.1, including nonsorted doubled lists, both even orthogonal signs and the metaplectic convention",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/confluent-trace.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/shift.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/CombUnipotent/Howe/WeylListTrace.lean",
+      "lean/CombUnipotent/Howe/WeylResidue.lean",
+      "lean/CombUnipotent/Howe/WeylContinuation.lean",
+      "lean/CombUnipotent/Howe/WeylDet.lean",
+      "lean/CombUnipotent/Howe/WeylDimension.lean",
+      "lean/CombUnipotent/Theory/JAMSNeutralFunctional.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Extraction along the original rho line followed by a single translated monomial in lean/blueprint/papers/lifts/confluent-trace.md §I185.",
+  "proof": [
+    {
+      "text": "Let $K$ be the largest row order in I183 or zero for an empty\nlist. The unprojected numerator after specialization admits\na **single** choice\n$$\n    s_j\\in\\{-1,1\\},\\qquad a_j\\in\\{0,1,\\ldots,K\\}\n$$\nfor which its coefficient of $t^D$ is nonzero as a polynomial\nin the independent $u_j$. Indeed extract the prescribed\n$u$-monomial of I184 at that degree. Its sign projection has\na nonzero translation coefficient, so for some signs it is a\nnonzero polynomial in the $a_j$. Each such variable occurs\nin only one column in a determinant term. Its degree is at\nmost $K$. A polynomial of these separate degrees vanishing\non the displayed grid vanishes identically by applying the\none-variable root bound in each variable. This proves the\nchoice without any search. For rank zero take $D=K=0$, the\nempty choice and numerator one.\n\nThe denominator is $e^\\rho\\prod_{\\alpha>0}(1-e^{-\\alpha})$\nby Z3. Root-triviality gives its coefficient of lowest degree\nas $\\xi^{2\\rho}\\prod_{\\alpha>0}\\alpha(u)$ at degree $N$,\nthe number of positive roots. This is nonzero in the polynomial\nring. Hence the quotient has order at most $D-N$ in the\nLaurent field with rational coefficients in $u$. Products\nuse disjoint variables and the orders add. In particular a\ndiagonal scalar shift in type A has not been discarded, and\nthe two components at an even orthogonal central value require\nno average. Q3 transports **all** ideal equations by the same\nchoice. The leading vector in Q4 is taken\nat the actual order, which can be smaller. The identification\n$D=N-\\dim\\mathcal O/2$ for the required lists is the separate\ncolumn calculation in L2–4.",
+      "uses": [
+        "UnitaryPoleMonomial",
+        "UnitarySignedConfluence",
+        "ACQ3",
+        "ACZ3",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

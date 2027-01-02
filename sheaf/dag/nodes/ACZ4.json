@@ -7,6 +7,7 @@
     "ClassicalCentralData"
   ],
   "proof_deps": [
+    "UnitarySignedConfluence",
     "ACZ3",
     "ACZ2",
     "ACFA1"
@@ -16,7 +17,8 @@
     "issue": 382,
     "mode": "split",
     "sources": [
-      "lean/blueprint/papers/ac/trace.md"
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/lifts/confluent-trace.md"
     ],
     "corrections": [],
     "hypotheses": []
@@ -26,6 +28,7 @@
     {
       "text": "For distinct complex numbers $a_i$ let $\\Delta_A(a)=\\prod_{i<j}(a_i-a_j)$. In the following formulas fixed nonzero constants and row ordering signs can be recorded from Z3. We need only their nonvanishing and, in the last case, one common multiplier for both determinants.\n\n| Type | Numerator $A_\\nu$ up to a fixed nonzero factor | $\\Delta(\\nu)$ up to a fixed nonzero factor |\n|---|---|---|\n| $A$ | $\\det(e^{\\nu_i h_j})$ | $\\Delta_A(\\nu)$ |\n| $B,C$ | $\\det(\\sinh(\\nu_i h_j))$ | $\\Delta_A(\\nu^2)\\prod_i\\nu_i$ |\n| $D$, $r>0$ | $\\det(\\cosh(\\nu_i h_j))+\\det(\\sinh(\\nu_i h_j))$ | $\\Delta_A(\\nu^2)$ |\n\nHere $\\nu^2$ means the list of squares. Expand independent signs in the alternating sum. In $D$ the even-sign projector is half the sum of the trivial and the product-of-signs characters, giving the plus sign. An odd reversal of a parameter sign changes the relative sign in $D$. The rank-zero numerator is one.",
       "uses": [
+        "UnitarySignedConfluence",
         "ACZ3",
         "ACZ2",
         "ACFA1"
@@ -33,8 +36,9 @@
       "elementary": false
     },
     {
-      "text": "Take the nonnegative half-neutral list in the skew cases, using a single parameter sign reversal as needed in $D$. For a repeated positive value $r_0$ of multiplicity $b$ replace its rows by the derivatives of orders $k=0,\\ldots,b-1$ in the parameter. They are of the form $h_j^k$ times the original function or its parity switch. The same rule applies at every distinct value in type A. At $z$ zero entries in $B,C$ use rows $h_j^{2k+1}$, $0\\le k<z$. At $z>0$ zeros in $D$ only the cosh determinant remains, with rows $h_j^{2k}$. To prove this, expand each row at its common value. The first possible nonzero alternating coefficient uses distinct successive Taylor orders. Their coefficient determinant is a Vandermonde in the parameter differences, which cancels the within-block factor of the denominator, up to a nonzero factor at a nonzero common magnitude. At zero expand in $\\nu_i^2$, first dividing the odd rows by $\\nu_i$ in $B,C$. For the odd determinant in $D$ this last factor remains in the numerator and vanishes at any zero. Cross-block denominators are units. Equivalently one can approach each block along distinct linear increments multiplied by a common indeterminate and take the constant term of the divided identity. The factorials and the extra powers of $2r_0$ at nonzero entries only rescale by nonzero constants. These calculations turn the right side of (Z3) into an actual exponential polynomial with polynomial coefficients in $h$.",
+      "text": "Take the nonnegative half-neutral list in the skew cases, using a single parameter sign reversal as needed in $D$. For a repeated positive value $r_0$ of multiplicity $b$ replace its rows by the derivatives of orders $k=0,\\ldots,b-1$ in the parameter. They are of the form $h_j^k$ times the original function or its parity switch. The same rule applies at every distinct value in type A. At $z$ zero entries in $B,C$ use rows $h_j^{2k+1}$, $0\\le k<z$. At $z>0$ zeros in $D$ only the cosh determinant remains, with rows $h_j^{2k}$. To prove this, expand each row at its common value. The first possible nonzero alternating coefficient uses distinct successive Taylor orders. Their coefficient determinant is a Vandermonde in the parameter differences, which cancels the within-block factor of the denominator, up to a nonzero factor at a nonzero common magnitude. At zero expand in $\\nu_i^2$, first dividing the odd rows by $\\nu_i$ in $B,C$. For the odd determinant in $D$ this last factor remains in the numerator and vanishes at any zero. Cross-block denominators are units. For the exact coefficient use I182–183 on the line $\\eta+x\\rho$. Carry each sign change and permutation through the slopes as well as the constant terms. The squares of the slopes at a skew zero are distinct. A possible zero slope in $D$ is allowed in the even determinant. The factorials and the extra powers of $2r_0$ at nonzero entries only rescale by nonzero constants. These calculations turn the right side of (Z3) into an actual exponential polynomial with polynomial coefficients in $h$.",
       "uses": [
+        "UnitarySignedConfluence",
         "ACZ3",
         "ACZ2",
         "ACFA1"

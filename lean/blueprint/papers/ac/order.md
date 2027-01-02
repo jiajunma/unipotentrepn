@@ -43,7 +43,7 @@ $$
  \tag{L}
 $$
 
-When $D$ denotes the Lie type and $z=0$, the other determinant uses the opposite parity at **every** $k$. For the same monomial and sign allocation its coefficient as a series has opposite parity in every $u_j$ from the first determinant. Thus it cannot cancel the exhibited coefficient, for either sign of the last parameter. At rank zero take one empty determinant. The independent signs now give a choice with a nonzero polynomial coefficient in the translations, and over $\mathbf C$ one can choose actual translations keeping that coefficient nonzero. This proves the required existence once we identify (L) with $D_*$.
+When $D$ denotes the Lie type and $z=0$, the other determinant uses the opposite parity at **every** $k$. For the same monomial and sign allocation its coefficient as a series has opposite parity in every $u_j$ from the first determinant. Thus it cannot cancel the exhibited coefficient, for either sign of the last parameter. At rank zero take one empty determinant. For a direct choice argument [I184–185](../lifts/confluent-trace.md) prescribe a single monomial in the $u_j$ and prove existence on the grid from zero to the largest row order in each translation variable. The coefficient is taken at degree (L) even if earlier coefficients survive. This proves the required existence once we identify (L) with $D_*$.
 
 ## L2. Column dimensions with the paper's normalization
 
@@ -101,7 +101,7 @@ The bad parameters are of the other kind in L1. They can therefore be counted in
 
 The argument for $D$ also covers an empty good part with only even dual rows. There the two determinants have different column parities as in L1. The proof retains both possible extensions through the ordinary center.
 
-For the general linear algebra take **all** entries of the row lists, with their signs. Again separate integers and half-odd-integers by the sign cube. Within each kind the lists are nested. For order $k$ the number of distinct entries with multiplicity greater than $k$ is the length of row $k+1$ of that kind. The highest translation monomial leaves a determinant of $\exp(t r u_j)$ for those distinct signed $r$. Its first distinct orders are $0,\ldots,d_k-1$ and the same Vandermonde computation uses the entries themselves, giving order $\binom{d_k}{2}$. Summing gives $\sum_i\binom{l_i}{2}$ for the original dual row lengths $l_i$. The prescribed transpose has columns $l_i$, so this is $(\dim\mathfrak g_x-n)/2$ by L2. This calculation permits arbitrary linear partitions without a parity condition.
+For the general linear algebra take **all** entries of the row lists, with their signs. The prescribed column powers and finite translation grid of [I184–185](../lifts/confluent-trace.md) also apply here. Again separate integers and half-odd-integers by the sign cube. Within each kind the lists are nested. For order $k$ the number of distinct entries with multiplicity greater than $k$ is the length of row $k+1$ of that kind. The highest translation monomial leaves a determinant of $\exp(t r u_j)$ for those distinct signed $r$. Its first distinct orders are $0,\ldots,d_k-1$ and the same Vandermonde computation uses the entries themselves, giving order $\binom{d_k}{2}$. Summing gives $\sum_i\binom{l_i}{2}$ for the original dual row lengths $l_i$. The prescribed transpose has columns $l_i$, so this is $(\dim\mathfrak g_x-n)/2$ by L2. This calculation permits arbitrary linear partitions without a parity condition.
 
 ## L5. Conclusion and numerical checks
 

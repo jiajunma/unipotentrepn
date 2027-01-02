@@ -566,6 +566,19 @@ Use one row of [the declaration table](jams21-calls.tsv) per written chapter and
 
 In [chapter 41](../src/chapters/written_rankclosure.tex) first form the stable core. The two [list theorems](../../CombUnipotent/Howe/WeylListTrace.lean#L66-L74) require the length, the relevant size condition in skew type and `Family.Over` on this core. They give vanishing there and the coefficient of the numerator on the same line through the singular weight. No division by the vanishing product at that weight is required. See [#382](https://github.com/jiajunma/unipotentrepn/issues/382) and batches THBU, THBV and TWC in the [ledger](VERIFICATION.md).
 
+Continue with [I182–185](lifts/confluent-trace.md). Divide each
+identity in `listFormula` by the factorial of the moment degree.
+Use [the coefficient of the line moment](../../CombUnipotent/Howe/WeylContinuation.lean)
+at [the wall order](../../CombUnipotent/Howe/WeylResidue.lean).
+Keep the original direction through signed reordering. The product
+of the slope determinants cancels against the residual product
+at zero. This gives the exact constants even at opposite entries
+with the same absolute value. For [#385](https://github.com/jiajunma/unipotentrepn/issues/385)
+the next targets are one specified dilation monomial and separate
+degree bounds for each translation. Then [Q4](ac/shift.md) needs
+the first nonzero coefficient at or below the exhibited degree.
+The list theorem alone does not extract this coefficient.
+
 The name `BMSZ.Counting.Continuation.AV.OrdinaryBasis` occurs inside the proof of [the diagonal formula](../../CombUnipotent/Howe/WeylAlternant.lean#L52-L65). Its [only field](../../CombUnipotent/Annihilator/VermaWords.lean#L64-L65) is `R.VermaPBW`. In [`numerator_support`](../../CombUnipotent/Howe/WeylSupport.lean#L19-L39) the constructor takes [`R.verma_pbw`](../../CombUnipotent/Annihilator/VermaMonomials.lean#L83-L88). This theorem proves the basis for a cyclic generator with exactly the Verma relations. The three uses in [the eigenbasis](../../CombUnipotent/Annihilator/VermaEigen.lean#L33-L36) and [the two profile lemmas](../../CombUnipotent/Annihilator/ClassProfile.lean#L36-L49) therefore require no assumption from the caller. For a proof term avoiding the record, pass the same word basis to `of_words`, [`profile_of_words` and `delta_of_words`](../../CombUnipotent/Annihilator/VermaProfile.lean#L37-L54) as explained in (NR8t).
 
 Before the namespace move in [ee69e84fd](https://github.com/jiajunma/unipotentrepn/commit/ee69e84fd09b7db565120507b99d274801a49351), job 4923803 followed the types and bodies of the seven selected results in this calculation that touch the former namespace, across 7,299 project constants on the same compiled snapshot. The only three names there were `OrdinaryBasis`, its constructor and its projection. No type of the seven requires that class. This comparison does not remove the need for [#383](https://github.com/jiajunma/unipotentrepn/issues/383), [#384](https://github.com/jiajunma/unipotentrepn/issues/384) and [#385](https://github.com/jiajunma/unipotentrepn/issues/385) in a formal proof of the growth bound [#386](https://github.com/jiajunma/unipotentrepn/issues/386).

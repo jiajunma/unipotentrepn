@@ -24,7 +24,10 @@ the precise objects shared between the three family arguments.
    sector act on it by the original operators.
 2. Use [I38](lifts/packet-growth.md) and [I180–181](lifts/center-values.md)
    to check central values by the highest line, including the last
-   orthogonal sign. Use the finite projection of [I178–179](lifts/finite-projection.md)
+   orthogonal sign. In the half-neutral dimension bound use
+   [I182–185](lifts/confluent-trace.md) with the actual list moments,
+   [L2–4](ac/order.md) to identify the degree, and [Q4](ac/shift.md)
+   at the first surviving degree. Use the finite projection of [I178–179](lifts/finite-projection.md)
    on the symbol itself. Apply I39–41 to pass from the ideal
    to the symbol bound for competitors and back to annihilation
    for constructed simple pairs. At [J2](counting/linear.md)
