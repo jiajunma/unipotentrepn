@@ -1,0 +1,115 @@
+{
+  "id": "UnitaryLeadingRank",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-columns.md §I33",
+  "statement": "For every quotient of the balanced polynomial lift in the specified range, its top rank at F is at most the input rank at the shortening of F and is zero for incompatible signature. No strictness of the diagonal relations is required.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "UnitaryRectangle",
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryRectangleAction",
+    "UnitaryRectangleBound",
+    "ACA2",
+    "ACB4",
+    "ACB6",
+    "ACCFM1",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 410,
+    "scope": "The two unitary rows of JAMS Theorem 2.1, with the A08 Hom convention and actual determinant kernels. Use compact-finite pairs of the specified positive models. I33 allows any quotient of the balanced polynomial pair. I34 uses a single top of rank one on an input satisfying (UT4).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/blueprint/papers/ac/type-induction.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/src/chapters/written_unitarycount.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the symbol inequality and the two positive integral comparisons in lean/blueprint/papers/lifts/unitary-columns.md §I33.",
+  "proof": [
+    {
+      "text": "Let $W,V$ have dimensions $n,N=n+k$, $k>0$. Give their groups\nbits $N,n$ modulo two respectively, with a nontrivial kernel\nrequired to act by its sign. Use $gTh^{-1}$ on complex\n$\\operatorname{Hom}(W,V)$, or $g\\otimes\\bar h$ with conjugation\non the second sheet as in A08. Let $M$ be an admissible\nfinite-length input bounded by columns $c'$ with $c'_1\\le k$.\nThe empty list has first column zero. For **any** quotient $L$\nof the balanced polynomial pair $\\mathcal A(M)$ of\nH1–3, including zero, we have the\nbound $(k,c')$ and\n$$\n        m_F(L)\\le\n     \\begin{cases}\n       m_{F^-}(M)&\\text{if }F^-\\text{ has the signature of }W,\\\\\n       0&\\text{otherwise}.\n     \\end{cases}                                               \\tag{I33}\n$$\nHere and below the space and the operator on the right are\nread in the original signature order.\n\nIndeed, with $P=\\operatorname{gr}M$, (33) in H3 is a\n**surjection** onto the output symbol, also after passing to\n$L$ with the image filtration. The source is\n$$\n \\big(\\chi\\otimes\\mathbf C[A,B]\\otimes_{\\mathbf C[\\mathfrak p_W]}\n                 P\\big)^{K_W},\n \\qquad x=AB,\\quad y=BA ,\n$$\nwhere $B:V\\to W$ is even and $A:W\\to V$ is odd.\nThe sign in the second equation comes from the two summands\nof the leading diagonal relation $-BA+y=0$. Here $K_W$ denotes\nthe complexified compact group. The kernel character in\n$\\chi$ cancels that on $P$. The rank inclusions for\n$x^{j+1}=A y^j B$ and finiteness are those of H3. We compute\nthe top ranks of the **source** of this surjection.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACA2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a top $x$, $\\operatorname{rank}x=n$. Every factorization on\nthis open set has $A$ injective and $B$ surjective, with\n$\\ker B=\\ker x$. Hence $W$ has the graded dimensions of\n$V/\\ker x$. For a mismatch the open over this orbit is empty.\nEquivalently a full minor in a grade with too few intermediate\nindices vanishes identically. Otherwise choose a graded\ncoordinate subspace $U$ complementary to $\\ker x$ and a fixed\ngraded complement $U'$ to $U$ in $V$. Choose the pivot rows\non which $x|_U$ is invertible as a map to its selected coordinates.\nUse the corresponding open set. Then $B|_U$ is invertible\nsince the chosen minor is the product of the two square minors.\nUse it as a frame and identify $U$ with $W$, giving\n$$\n B=(1,B_1),\\qquad A=\\binom{A_0}{A_1},\\qquad\n x=\\begin{pmatrix}A_0&A_0 B_1\\\\ A_1&A_1B_1\\end{pmatrix},\\qquad\n y=A_0+B_1 A_1 .                                                \\tag{I34}\n$$\nThese are ring identities. Recover $A$ from $x|_U$ and $B_1$\nfrom the selected rows by the pivot inverse. All further\ncolumns are forced by the vanishing Schur complement, since\nthe $(n+1)$-minors vanish identically on factorizations.\nIn particular this describes the coordinate algebra of the\nimage on the pivot open even with module coefficients.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACA2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Keeping the frame gives a product with the two general linear\ngroups acting on the graded pieces of $W$. After cancellation\nof the two kernel actions the twisted coefficient is an\nordinary rational module on this frame group. Its invariant\nsections on the product identify by evaluation at the identity\nframe with the coefficient module on (I34). In the other\ndirection transport the value by the frame action. These\nmaps are regular since every coefficient has finite span and\nthe inverse frame has the pivot denominator. Localizing\nbefore invariants gives the same result since the pivot is\ninvariant and compact averaging commutes with its powers.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACA2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In (I34) replace $A_0$ by $y-B_1 A_1$. Before inverting\nthe pivot this is a polynomial change with independent\nvariables $y,A_1,B_1$. Consequently pullback from the\nmiddle matrix is polynomial extension and localization.\nBoth are exact. Filter $P$ by powers of the ideal of its\nreduced rank bound. Near $F^-$ each layer is locally free\non that orbit, of the rank entering $m_{F^-}(M)$. On the\nchart the inverse image of this reduced orbit is reduced\nby the polynomial description. It is precisely the open\npart of $F$. Indeed $B$ identifies the induced operator\non $V/\\ker x$ with $y$. Its chains recover the lengths and\ngenerator signs of all rows of $x$ of length at least two,\nand the signature of $V$ forces the remaining rows of\nlength one. This proves the assertion also on coordinate\nrings by the radical test. Thus pullback and the vacuum\nline preserve the contribution of every layer. Their sum\nis the claimed upper bound by additivity for the surjection.\nFor $n=0$ use the empty pivot of determinant one, the\none-point middle matrix space and the same kernel cancellation.\nNo equality of the two graded modules in (33) is needed.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "UnitaryRectangleBound",
+        "ACA2",
+        "ACB4",
+        "ACB6",
+        "ACCFM1",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

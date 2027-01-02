@@ -215,6 +215,13 @@ induction of D3 in inverse coordinates.
 
 ## D5. All the pairs of the four rows
 
+For A-2.1 alone use [the direct construction I33–37](../lifts/unitary-columns.md)
+on the two unitary rows. The argument uses the quotient
+in (33) only in the direction of the upper bound. The double
+then proves the required lower bound for the integral
+quotient. The stronger identification below retains the
+comparison for A-12.5 and the mixed bijection of C-2.16.
+
 Identify the signed generator convention in H5 with
 (12.3). Delete the first box of every row in the
 painting and shift the rest left. A surviving $r$

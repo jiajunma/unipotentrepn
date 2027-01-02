@@ -20,6 +20,12 @@ projection bound follow [S1–8](lifts/one-frequency.md) and
 [I30–32](lifts/frequency-application.md). The last step is
 [L8–9](lifts/compact-sum.md) on the given space.
 
+For the two unitary rows use [I33–37](lifts/unitary-columns.md)
+at [the type A application](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json).
+Only the leading symbol inequality and the double integral are
+needed for the good columns. Scalar flag insertions give positive
+columns for the paired bad heights.
+
 For the weak lower bound see [chapter 32, (DC3a)–(DC3j)](../src/chapters/written_paintedcycle.tex).
 [The ten claims](../../../sheaf/dag/nodes/DoubledRankInduction.json)
 feed the [two sums](../../../sheaf/dag/nodes/ACE5.json).

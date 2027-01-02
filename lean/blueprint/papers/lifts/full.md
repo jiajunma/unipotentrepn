@@ -122,9 +122,9 @@ preserves the real Lie algebra. Therefore this is a positive
 pair form without choosing either extension sign. At zero
 dimension take the scalar form.
 
-For the four remaining rows use the positive linear and
-unitary constructions in [D5](../counting/positive.md)
-with [H8](../counting/unitary.md). In the quaternionic
+Use [D5](../counting/positive.md) on the two general linear
+rows and [I33–37](unitary-columns.md) on the unitary group
+and its determinant cover. In the quaternionic
 linear row a forbidden odd length has empty packet. In
 the unitary rows the signature and pairing tests in A4
 are necessary. All nonempty cases keep the given ordinary
