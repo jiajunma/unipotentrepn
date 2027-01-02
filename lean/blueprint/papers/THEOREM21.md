@@ -380,7 +380,7 @@ simple which it contains. It needs linear independence
 of the multiplicity columns, automatic for $bh\le1$.
 
 [The full trace argument](lifts/full-axes.md) supplies
-this independence. At I135 the trace is the actual trace
+this independence. [Uniform multiplicity](../../../sheaf/dag/nodes/UnitaryOrbitMultiplicity.json) and the [compact character sum](../../../sheaf/dag/nodes/PositiveCompactGrid.json) give [trace norm convergence](../../../sheaf/dag/nodes/UnitaryTraceBands.json) with $j>\dim K/2$ powers of $D_K$. At I135 the trace is the actual trace
 on a positive column, so a relation among multiplicities
 would give a relation of distributions. Use normalized
 restriction to bands and partition the fixed flags by

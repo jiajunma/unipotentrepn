@@ -1,0 +1,77 @@
+{
+  "id": "UnitaryCompactTests",
+  "kind": "statement",
+  "source": "A-2.1, I135 and the compact test calculation in S2",
+  "statement": "Smooth compactly supported tests with finite spans under both compact translations approximate every smooth compactly supported test with all derivatives on one fixed enlarged compact support. The resulting operators have finite rank on any admissible unitary action.",
+  "stmt_deps": [
+    "PositiveCharacterTest"
+  ],
+  "proof_deps": [
+    "ACV1",
+    "PositiveCompactCompletion",
+    "UnitaryVectorIntegrals",
+    "UnitaryGroupHaar",
+    "UnitaryProductIntegral"
+  ],
+  "bmsz": {
+    "issue": 782,
+    "scope": "The full isometry groups of I135 and their actual linear and isometry Levi factors, with component actions, all specified sheets and compatible central quotients. Use a fixed positive Haar normalization, with compact Haar probability.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, I135 and the compact test calculation in S2.",
+  "proof": [
+    {
+      "text": "Use a faithful finite-dimensional unitary compact matrix realization, adjoining the root coordinate on a sheet as in V1. For a compact quotient of a product by a finite common central subgroup one can work on the product and push its kernels down by averaging over the finite fibres. Normalize the powers of $\\frac12+\\operatorname{Re}\\operatorname{tr}(k)/(2d)$, for a faithful realization of dimension $d>0$, to probability densities $q_l$. Their masses outside any neighborhood of one tend to zero by the strict maximum argument of PositiveCompactCompletion. Finite left and right translate spans follow by multiplying matrix entries, and these two properties pass to the quotient. Define\n$$\n f_l(g)=\\int_{K\\times K}q_l(k)q_l(h) f(k^{-1}g h)\\,dk\\,dh .\n$$\nChanging $k,h$ in their compact groups transfers the two compact translations to the kernels. Hence $f_l$ has finite span on both sides.",
+      "uses": [
+        "ACV1",
+        "PositiveCompactCompletion",
+        "UnitaryVectorIntegrals",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "All supports lie in $K(\\operatorname{supp} f)K$. For any fixed derivative order take finitely many relatively compact coordinate charts covering this set. On smaller compact pieces the coordinate derivatives of $f(k^{-1}g h)$ in $g$ are continuous jointly with $(k,h)$, uniformly bounded, and tend uniformly to the corresponding derivatives of $f(g)$ as $(k,h)$ tends to $(1,1)$. The same compact bounds one order higher justify differentiation through the average by difference quotients. Inside a small product neighborhood use uniform closeness, and outside it use the uniform bound times the vanishing mass. This proves the asserted convergence simultaneously for every fixed order.",
+      "uses": [
+        "UnitaryVectorIntegrals",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a left compact-finite test, take its finite span of left translates. On any vector evaluation of the integrated operators gives an intertwiner of that span for the compact action. Its image lies in the sum of the finitely many isotypes represented in the span, independently of the vector. These are finite dimensional by admissibility. The right condition gives the same statement for the adjoint by inversion, so finite projections suffice on both sides. No fixed finite list of types as $l$ varies is required.",
+      "uses": [
+        "ACV1",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      },
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      }
+    ]
+  }
+}

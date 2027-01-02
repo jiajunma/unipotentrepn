@@ -9,16 +9,17 @@
   ],
   "proof_deps": [
     "UnitaryMixedColumns",
+    "NilpotentCompactMultiplicity",
+    "UnitaryOrbitMultiplicity",
+    "IntegratePositivePair",
     "PositivePacketTrace",
+    "PositiveTraceSmoothing",
+    "UnitaryTraceBands",
+    "UnitaryCompactTests",
     "PositiveInductionHaar",
     "PositiveInductionTrace",
-    "PositiveTraceSmoothing",
-    "PositiveCompactGrid",
-    "IntegratePositivePair",
-    "NilpotentCompactMultiplicity",
     "PositiveParabolicInduction",
-    "ACV1",
-    "ACCFM1"
+    "UnitaryVectorIntegrals"
   ],
   "bmsz": {
     "issue": 322,
@@ -61,36 +62,22 @@
   "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I135.",
   "proof": [
     {
-      "text": "Use the compact estimates and integration\nfor I132. Here are the details extending the arguments\nthrough (S2) to the full orthogonal groups as well.\nOn each compact type $E$ put $d_E=1-\\sum X_i^2$\nin an orthonormal real compact frame for an invariant\nmetric, reading its scalar there. It is at least one.\nFor every module used here the multiplicity of $E$\nis at most $C\\dim E$ for a fixed $C$. Indeed the\ngood pair and the finite-length column are admissible\nwith finite symbols on the nilpotent slice. Apply\nthe orbit evaluation to the finitely\nmany reduced layers, using a fixed fibre over each\nopen orbit. On intertwiners the kernel is the\ncorresponding space of maps to the submodule\nvanishing there, with smaller support. Each fibre\nestimate is at most its dimension times $\\dim E$.\nFor the inducing pair take products with the\nscalar characters and retain the common sign. Full\ncompact isotypic projection and averaging are exact.\nAll these bounds use only finite lists of orbits and\napply also on a disconnected compact group.",
+      "text": "Use the actual positive pairs and finite-length columns of I132. Their good symbols are on the nilpotent slices of W1. UnitaryOrbitMultiplicity gives $\\operatorname{mult}(E)\\le C\\dim E$ from the finitely many full signed orbits, with one constant for all simple compact tests. For the inducing data take the product with the unitary scalar block characters. Tensoring a compact representation by a character permutes the simple types without changing their dimensions. Matching the kernel on the product and passing to the quotient keep the same multiplicities. Use the original full compact action throughout.",
       "uses": [
         "UnitaryMixedColumns",
-        "PositivePacketTrace",
-        "PositiveInductionHaar",
-        "PositiveInductionTrace",
-        "PositiveTraceSmoothing",
-        "PositiveCompactGrid",
-        "IntegratePositivePair",
         "NilpotentCompactMultiplicity",
-        "PositiveParabolicInduction",
-        "ACV1",
-        "ACCFM1"
+        "UnitaryOrbitMultiplicity",
+        "IntegratePositivePair"
       ],
       "elementary": false
     },
     {
-      "text": "For any smooth compactly supported scalar test $f$,\nintegration by parts bounds the norm of the projection\nof $U(f)$ into the isotype by $d_E^{-j}\\|D_K^j f\\|_1$,\n$D_K=1-\\sum X_i^2$ on tests. Its rank is at most\n$C(\\dim E)^2$. Sum by dyadic bands using the compact\ngrid estimate of chapter 30\nand choose $j$ large. This gives absolute trace norm\nconvergence and a continuous trace on any fixed test\nsupport. Compact convolution on both sides approximates\nthe test with all derivatives on one enlarged compact\nsupport by V1. Thus the trace is\ninvariant by conjugation, additive under the orthogonal\nsplittings in I132 and unchanged by pair isomorphism\nof positive simples. For the latter the ratio of forms\non finite isotypes commutes with the pair by invariance\nand is scalar by the eigenvalue test. Integration then\nintertwines the specified groups by UH4. For a full\ninvariant central word $z$ acting on the pair by\n$\\chi(z)$ we have\n$\\Theta(z*f)=\\chi(z)\\Theta(f)$, with\n$X*f(y)=\\left.\\frac{d}{dt}\\right|_0 f(\\exp(-tX)y)$.\nFirst use tests finite on both compact sides. Their\noperators have compact-finite range and differentiation\nof the integral uses differentiation in $L^1$ of the\ntest. Then pass to the same approximation.",
+      "text": "Apply UnitaryTraceBands to both groups. The input in each case is precisely the bound just obtained. Hence on every fixed test support the trace norm is controlled by the $L^1$ norm of $D_K^j f$ for $j>\\dim K/2$ on that group. This proves continuity, and PositivePacketTrace gives invariance, additivity and equality for pair isomorphisms. By PositiveTraceSmoothing a full invariant central word acting by $\\chi(z)$ on the pair gives $\\Theta(z*f)=\\chi(z)\\Theta(f)$, where $X*f(y)$ is the derivative of $f(\\exp(-tX)y)$ at zero. In particular the argument uses smooth tests on the group and requires no density formula for a pointwise character. The approximation of UnitaryCompactTests is on one enlarged compact support.",
       "uses": [
-        "UnitaryMixedColumns",
         "PositivePacketTrace",
-        "PositiveInductionHaar",
-        "PositiveInductionTrace",
         "PositiveTraceSmoothing",
-        "PositiveCompactGrid",
-        "IntegratePositivePair",
-        "NilpotentCompactMultiplicity",
-        "PositiveParabolicInduction",
-        "ACV1",
-        "ACCFM1"
+        "UnitaryTraceBands",
+        "UnitaryCompactTests"
       ],
       "elementary": false
     },
@@ -98,16 +85,12 @@
       "text": "Write $P=AU$ for the actual inducing parabolic with\nLevi $A$ and unipotent radical $U$, and $\\Delta$ for\nits modulus on the radical, as in I132. Use real compact\nprobability $dk$, with\n$$\n           dg=dk\\,\\Delta(a)\\,da\\,dn,\\qquad g=kan .\n$$\nIndeed this measure is left compact and right parabolic\ninvariant, by the determinant on the radical. These\ntranslations are transitive by the orthonormal frames\nof I132. The fibre is compact Levi probability and a\nsingle choice of the scale of $dn$ gives Haar density,\nalso for a point radical. All reductive groups here are\nunimodular by their invariant trace pairings. For the\ninducing action $\\tau$ the required formula is\n$$\n \\Theta_Y(f)=\\Theta_\\tau\\left(\n       a\\longmapsto\\Delta(a)^{1/2}\n        \\int_{K_0\\times U} f(kan k^{-1})\\,dk\\,dn\\right).\n$$\nTo see it write the translated section at $k$ as an\nintegral with $f(ky^{-1})$ and put $y=k'an$. Invert\nthe Levi and change $n$ to $a n^{-1}a^{-1}$ with\nJacobian $\\Delta(a)$. This gives the kernel (S2b)\nwith $f(kan{k'}^{-1})$, the displayed half modulus\nand $\\tau(a)$. For a test finite on both compact sides\nthe translates in $k,k'$ have finite spans. Compact\nLevi covariance thus puts all kernel values between\nfixed finite sums of compact Levi isotypes, of finite\ndimension. Expand in the $k'$ coefficients and input\nmatrix functionals. Every term has form\n$b(k')\\,v(k)\\,d(-)$ with $v$ a continuous covariant\nsection, by choosing independent coefficients and\nfunctionals. Its trace on sections is\n$\\int b(k)d(v(k))\\,dk$, exactly the trace after\nintegrating the diagonal kernel on the inducing\nspace. The functional on sections is bounded in\nthe integral norm by Cauchy–Schwarz. This computation\nuses only evaluation on continuous sections.\nThe supports of $a,n$ involved are compact, by\ncompactness of both frames and closedness and product\ncoordinates of the parabolic. The transform is\ncontinuous in all test derivatives there, so the\nformula extends by the preceding approximation.\nThis proves (S2) here for the full groups and actual\ncovers, without a restriction on the number of\ncomponents.",
       "uses": [
         "UnitaryMixedColumns",
-        "PositivePacketTrace",
         "PositiveInductionHaar",
         "PositiveInductionTrace",
-        "PositiveTraceSmoothing",
-        "PositiveCompactGrid",
-        "IntegratePositivePair",
-        "NilpotentCompactMultiplicity",
         "PositiveParabolicInduction",
-        "ACV1",
-        "ACCFM1"
+        "UnitaryCompactTests",
+        "UnitaryTraceBands",
+        "UnitaryVectorIntegrals"
       ],
       "elementary": false
     }
