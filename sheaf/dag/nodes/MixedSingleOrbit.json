@@ -1,0 +1,102 @@
+{
+  "id": "MixedSingleOrbit",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-operators.md §I116",
+  "statement": "With one pair of bad rows a simple lift meets the nondegenerate open orbit. It has a real point and its fibre is the compact Levi module of the indicated character and residual simple, with the common sign in M.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedTableRecovery",
+    "MixedPositionTables",
+    "MixedFlagFibre",
+    "MixedResidualFibre",
+    "ACC1",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseLevi",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 642,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/ac/insertion.md",
+      "lean/blueprint/papers/ac/levi.md",
+      "lean/blueprint/papers/ac/parabolic-core.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual full operator image, recovery and one-pair embedding for A-2.1 in lean/blueprint/papers/lifts/mixed-operators.md §I116.",
+  "proof": [
+    {
+      "text": "Suppose $s=1$ and a simple pair $M$ exists. In\nI116–117 distinguish this module from the row\nlabel $M$ denoting the metaplectic group. Then $u=0$ by\nI115, so that $R=0$ as well. The only possible\ndense position is\n$$\n           O=\\{E:\\det B(L-,-)|_E\\ne0\\}.\n$$\nThis is open by Gram minors and is a single full\ncompact-complex orbit by FO1. It has a real point.\nHere is a common construction using C1.\nTake a positive Hermitian space $A$ of complex\ndimension $k_1$ with an antiunitary $J_A$ of square\n$\\epsilon\\eta$ and a nondegenerate form $b$ of\nthat symmetry for which $b(-,J_A-)$ is the given\nHermitian form, linear in its first variable.\nUse ordinary real frames in the symmetric case.\nIn the alternating case use orthonormal pairs\n$u,J_Au$ with $J_A^2u=-u$ and $b(u,J_Au)=1$.\nOn $A\\oplus LA$ put $L(v,Lw) = (\\eta w,Lv)$\nin the two summands, that is, $L^2=\\eta$.\nUse $J_A$ on both copies, make both isotropic and\nput $B(Lv,w)=b(v,w)$ with reverse pairing given\nby $\\epsilon$. Then $L$ preserves $B$, since\n$\\eta\\epsilon\\,b(w,v)=b(v,w)$, and $B(L-,J-)$\nis the orthogonal sum of the positive forms.\nAdjoin the residual model, of the dimensions\nforced by I115. The elementary orthonormal frame\nclassification of C1 identifies this space with\nthe given one, respecting $B,J,L$. The first $A$\nis the required $J$-stable plane. This includes\nthe maximal plane. In $D^*$ it is transverse to\n$V_i$ since $A\\cap LA=0$. The other component\ncannot support the simple. In full $D$ the open\norbit can contain both components of real maximal\nplanes, permuted by $K$.",
+      "uses": [
+        "MixedTableRecovery",
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedResidualFibre",
+        "ACC1",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The stabilizer $H$ of this plane in $K$ is the\ncompact Levi of C1. There is no normal determinant\non $O$. In FO2 the linear Lie trace vanishes on\n$\\mathfrak h$ since it preserves $b$. Thus the\nfibre $T$ has the actual linear bit and residual\naction of I115. Extend the bit to the character\n$\\operatorname{sgn}(\\det)^e$ of the real linear\nfactor, and take the trivial character on a\nquaternionic factor. Both have zero differential.\nFor $M$ of metaplectic type use also the linear\nroot $z$ with $z^2=\\operatorname{sgn}\\det$ in\nJ179. Its restriction to the\ncompact Levi is the root removed in FO4, using\nthe same coordinate (inverting it changes the\nbit). The product of the linear and residual\nactions is trivial on the simultaneous sign,\nso descends to the actual Levi, with the required\ngenuine action, even in residual rank zero.",
+      "uses": [
+        "MixedTableRecovery",
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedResidualFibre",
+        "ACC1",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

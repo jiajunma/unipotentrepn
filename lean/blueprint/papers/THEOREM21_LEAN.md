@@ -219,6 +219,32 @@ painting index needs the record-to-label equivalence.
 The packet inequalities in Lean still take the geometric
 descent and the rank controls as hypotheses.
 
+### The one-pair injection
+
+For [I110–117](lifts/mixed-operators.md) start with the
+quotient word filtration on the global image. The symbol
+on a chart uses the local order filtration. Identify them
+at a top prime by I111. In I112 evaluation at the finite
+right generators is the same map as in the chapter 37
+row of [the declaration table](jams21-calls.tsv).
+One can use support inclusion here. The [Noetherian
+symbol result](../../CombUnipotent/Theory/MixedBoundFilteredSymbol.lean)
+applies after constructing the filtration and its symbol
+action. Compare the induced lattice with the quotient word
+lattice before taking the support of the image.
+
+For I117 supply the actual section, parabolic covariance,
+flag determinant and Haar data to [the integral
+comparison](../../CombUnipotent/Theory/InducedUnitaryPicture.lean)
+as in the chapter 38 rows. For a pair proof restrict its
+invariant norm to the explicitly injected compact-finite
+vectors. Prove invariance for the real Lie algebra by
+differentiation on those smooth vectors. This use requires
+neither surjectivity of evaluation nor simplicity of the
+induced representation. The flag lift, fibre comparison
+and realization of the induction data are written inputs
+still to be constructed in Lean.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

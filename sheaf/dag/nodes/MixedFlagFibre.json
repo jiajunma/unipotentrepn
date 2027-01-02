@@ -1,0 +1,124 @@
+{
+  "id": "MixedFlagFibre",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/flag-orbits.md §FO2",
+  "statement": "For a simple strong equivariant flag module the dense orbit and its normal-kernel fibre with residual algebra and full stabilizer recover the module. After normal determinant division the stabilizer differential is (FO2).",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedPositionTables",
+    "ArrowOrbitChart",
+    "ArrowPositionSupport",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "MixedOperatorFrames",
+    "ACG5a"
+  ],
+  "bmsz": {
+    "issue": 628,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified. Use U,R,C,D₁,Z of (FO1), the jumps kⱼ and hⱼ of (FO2). For A-2.1 take the full compact group, without a determinant-one refinement.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The last plane and the strong action for A-2.1 in lean/blueprint/papers/ac/flag-orbits.md §FO2.",
+  "proof": [
+    {
+      "text": "Here are details ensuring that the flag calculation can use DL2–DL3 with the algebra of FL1. The list of orbits is finite. Each full matrix orbit is locally closed by the fixed ranks in FO1, successively imposing rank conditions on bundles on earlier constant-rank charts. Over an orbit these bundles have bases and splittings on minors. The construction in FO1 therefore supplies local transporters. One calculates the intersections by pivoting, chooses complements by the same minors and uses $S$-images or eigenspace projections for the other members of each pair. The only roots required for the isometric frames are square roots of units for symmetric pivots. In $M$ one further unit root gives a lift of a transporter. For determinant one, the determinant of a transporter is locally constant after the frame choices. If the stabilizer has a reflection use it to adjust the transporter. Otherwise the two orientations separate on the orbit. Indeed the determinant of the transporter is then independent of the choices, hence descends by DL3 as a function with square one. This proves the same claims on each of the resulting orbits.",
+      "uses": [
+        "MixedPositionTables",
+        "ArrowOrbitChart",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedOperatorFrames",
+        "ACG5a"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We record a useful chart argument for these and the later orbit decompositions. Take the reduced local vanishing ideal $I$ of the orbit in a smooth ambient pivot chart at $x$. The tangent vectors killing $I$ are exactly the action tangents. For the reverse inclusion differentiate a local transporter on the orbit through $x$, lifting the dual numbers through the roots by $2r\\,dr=d(r^2)$ and translating a constant frame if needed. Choose equations $t_1,\\ldots,t_l\\in I$ with independent linear parts spanning this conormal space, then complementary coordinates $z$. They generate $I$ locally. To verify generation, pass to formal series at $x$. The invertible linear part gives the coordinates $(z,t)$ by recursively inverting one degree at a time. Restrict to as many independent group directions as there are $z$'s, using Cayley, triangular and ordinary matrix charts. Their orbit map has invertible linear part in $z$ and kills all $t$. Hence every equation of the orbit belongs to $(t)$ in the completed ring. Truncating and using separatedness in the local quotient as in G5 proves membership in the local ring. Shrink by finite generation. The tangent and normal derivatives obtained by inverting the Jacobian commute, since their brackets vanish on $(z,t)$. The commutator extraction of DL2 now applies, also with local equations in place of a global polynomial change of variables.",
+      "uses": [
+        "MixedPositionTables",
+        "ArrowOrbitChart",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedOperatorFrames",
+        "ACG5a"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is one dense full orbit in the nonzero position support of a simple equivariant module. In fact the support is closed on charts by DL1, and a finite orbit decomposition has an open union of maximal orbits in the support. A proper selection of these orbits would give a submodule on the open by taking just the selected pieces. Its contraction contradicts simplicity, by the finite-cover proof in DL1. The same contraction proves that the restriction is simple and determines the original extension. For the flag version of this argument cover the ambient space by affine charts and contract on each by clearing denominators. Contractions agree on the intersections since they are defined by local membership.\n\nUse the normal kernel on the dense orbit and then evaluate at the given flag. The resulting space $T$ is nonzero and simple for the residual quotient and the flag stabilizer together. The action on $T$ determines the equivariant module. Indeed the relative transport in (DL5) now uses the Levi component of the change of frame (FL2) on coefficients. The tangential derivatives preserve the transported submodules and graphs by solving for them in (FL1), since the remaining terms are coefficient operators and scalars. The normal-kernel expansion extends these submodules and graphs, proving both assertions by simplicity and contraction.",
+      "uses": [
+        "MixedPositionTables",
+        "ArrowOrbitChart",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedOperatorFrames",
+        "ACG5a"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a stabilizer letter $Y$ write $Y_j$ for the action on the $j$th linear quotient and $Y_0$ for that on $V_0$. Divide the action on $T$ by the determinant of the normal space. Its differential becomes\n$$\n            b(Y_0)+\\sum_j h_j\\operatorname{tr}(Y_j),\\qquad\n            h_j=\\frac{D-2\\sum_{i<j}k_i-k_j-\\epsilon}{2}.\n \\tag{FO2}\n$$\nIndeed the trace summand from the normal space has positive sign by DL2. At step $j$ the radical contributes the maps from the remaining middle into the new plane and the skew-form corner on the plane. Their traces on a plane letter are its trace times the middle dimension and times $k_j-\\epsilon$ respectively, using $\\bigwedge^2$ in orthogonal type and $\\operatorname{Sym}^2$ in symplectic type. Earlier steps use the new letter on a skew middle, of trace zero. This proves (FO2) from the actual half modulus. The determinant division has no effect on the coefficient algebra.",
+      "uses": [
+        "MixedPositionTables",
+        "ArrowOrbitChart",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedOperatorFrames",
+        "ACG5a"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

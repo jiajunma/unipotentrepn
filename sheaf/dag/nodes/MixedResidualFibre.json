@@ -1,0 +1,144 @@
+{
+  "id": "MixedResidualFibre",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/flag-orbits.md §FO4",
+  "statement": "After FO3 the stabilizer acts through the factors (FO7) with the normal and scalar characters and covering convention specified there. The remaining data are the bits on symmetric diagonal slots and one simple residual good pair, of the required signature.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedPositionTables",
+    "MixedFlagFibre",
+    "MixedExcessExcluded",
+    "MixedSimpleLift",
+    "ClassicalIdentityGroup",
+    "NilpotentCompactMultiplicity",
+    "SpecialOrthogonalOrientation",
+    "ACC1",
+    "ACC8m",
+    "GoodStablePBW",
+    "ArrowFlagCharts"
+  ],
+  "bmsz": {
+    "issue": 628,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified. Use U,R,C,D₁,Z of (FO1), the jumps kⱼ and hⱼ of (FO2). For A-2.1 take the full compact group, without a determinant-one refinement.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The last plane and the strong action for A-2.1 in lean/blueprint/papers/ac/flag-orbits.md §FO4.",
+  "proof": [
+    {
+      "text": "After FO3 use $u_{ii}=0$. The two symmetric nonnegative tables $u,a$ satisfy\n$$\n                         k_i=\\sum_j(u_{ij}+a_{ij}).\n \\tag{FO6}\n$$\nFor $\\epsilon\\eta=-1$ each $a_{ii}$ is even. For the ordinary matrix compact group the stabilizer maps onto the following factors, omitting dimension zero,\n$$\n   \\prod_{i<j}\\mathrm{GL}_{u_{ij}}\n   \\ \\times\\prod_{i<j}\\mathrm{GL}_{a_{ij}}\n   \\ \\times\\prod_i \\operatorname{Isom}_{\\epsilon\\eta}(a_{ii})\n   \\ \\times K_Z .\n \\tag{FO7}\n$$\nOn the first pairs the two actions are matched by $L$. On the second they are inverse adjoints for $b_E$. The group $K_Z$ is the compact-complex matrix group of the remaining $L$-space $Z$ of (FO1), now $V_0=Z$. A section acts in the split model. To check the kernel, first use the filtration by $H=U$, $H^\\perp$ and $V$. On its middle quotient the two subspaces from $C$ and $LC$ are preserved, hence so is their perpendicular $Z$. On $U$ the two increasing flags allow entries only towards weakly smaller values of each of the two indices. On $C$ the two orders are opposite by RO1. The dual actions are prescribed on the opposite slots. After taking the diagonal quotients this leaves a unitriangular group. The finite logarithm preserves all flag conditions, is skew and commutes with $L$, so its exponential curves stay in the kernel. Its action on the normal-divided fibre is trivial by (FO2). On the metaplectic inverse image one uses the lift with root one along these curves.",
+      "uses": [
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedExcessExcluded",
+        "MixedSimpleLift",
+        "ClassicalIdentityGroup",
+        "NilpotentCompactMultiplicity",
+        "SpecialOrthogonalOrientation",
+        "ACC1",
+        "ACC8m",
+        "GoodStablePBW",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In ordinary orthogonal types the determinant of a stabilizer is exactly the determinant on $Z$. In fact the paired spaces contribute mutually inverse determinants, and on $C+LC$ the determinant is a square of an isometry determinant. Thus for the special group impose determinant one just on $K_Z$. With $D_0>0$ the orbit stays single under the special group because a reflection on $Z$ is available. With $D_0=0$ and $D>0$ the two possible compact orientations correspond exactly to the components of the maximal plane $E$, since an arbitrary isometry preserving a maximal plane has determinant one. On a specified component only one remains. At the empty total space there is a single point.\n\nThe matrix flag data force the expected remaining signature. For $\\eta=1$ the pair $C+LC$ takes $\\dim C$ from each eigen dimension. The space $U+U^\\vee$ takes $\\dim U$ from each by (FO5). Thus each dimension drops by $m$. For $\\eta=-1$ the same statement is automatic by duality. These dimensions must be nonnegative and the alternating eigenforms in $C^*$ require even dimensions. For $D^*$ with $D_0=0$, the plane $E$ meets the $i$-eigenspace in dimension $\\sum_{i<j}u_{ij}$. Indeed an eigenvector of $E$ belongs to $U$. Its component is the real flag component exactly when this dimension is even, by comparison with the transverse real plane in F4. This last parity must be checked when using the table.\n\nDivide the stabilizer action by the following characters in addition to the already removed normal determinant.",
+      "uses": [
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedExcessExcluded",
+        "MixedSimpleLift",
+        "ClassicalIdentityGroup",
+        "NilpotentCompactMultiplicity",
+        "SpecialOrthogonalOrientation",
+        "ACC1",
+        "ACC8m",
+        "GoodStablePBW",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On each general linear factor of (FO7) for $i<j$ use $\\det^{h_i+h_j}$ on the first list and $\\det^{h_i-h_j}$ on the second. The two exponents are integral because $k_i,k_j$ have the same parity. These choices have exactly the differentials in (FO2).\n* In $M$ the determinant of the $i$-eigenspace of $V$ on (FO7) is the product of its determinant on $Z$ with $\\det(g_C)$, the total determinant on $C$. To check it, the two eigenparts of $U$ have identical representations on the paired slots, so one and the dual of the other cancel. The $i$-eigenspace in $C+LC$ is a copy of $C$. Thus the preimage of (FO7) is covered by the product of the residual cover and the root $w_C^2=\\det(g_C)$, with roots multiplied and kernel the simultaneous sign. Pull back and divide out $w_C$ on that product. This has zero differential, makes the action ordinary on the $C$-groups and leaves the prescribed genuine action on the residual cover. This also works at zero residual rank.\n\nAfter these divisions, (FO2) has just the residual differential. All general linear and symplectic factors outside $K_Z$ act trivially by M1, and the full orthogonal groups outside $K_Z$ act through commuting determinant involutions. These commute with the residual algebra and group. Their simultaneous character spaces are submodules for the entire problem. Simplicity leaves exactly one joint character and a simple residual pair module $M_g$ killed by its good ideal. This is a Harish-Chandra module. It is finite over the residual enveloping algebra since the compact orbit span of a vector is finite, and nilpotent support gives admissibility as in FL5.",
+      "uses": [
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedExcessExcluded",
+        "MixedSimpleLift",
+        "ClassicalIdentityGroup",
+        "NilpotentCompactMultiplicity",
+        "SpecialOrthogonalOrientation",
+        "ACC1",
+        "ACC8m",
+        "GoodStablePBW",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus the original simple, when it exists, is determined by\n$$\n               (u,a),\\quad (\\sigma_i)_{a_{ii}>0},\\quad M_g\n \\tag{FO8}\n$$\nand the orientation when necessary. Here $\\sigma_i$ is a bit in the symmetric case. There are no bits on alternating slots. To recover the stabilizer action multiply back the characters just listed and the normal determinant. The extensions use the diagonal quotient maps and the canonical inverse-image convention, so no extra character of a connected kernel occurs. Apply FO2, then FL5.",
+      "uses": [
+        "MixedPositionTables",
+        "MixedFlagFibre",
+        "MixedExcessExcluded",
+        "MixedSimpleLift",
+        "ClassicalIdentityGroup",
+        "NilpotentCompactMultiplicity",
+        "SpecialOrthogonalOrientation",
+        "ACC1",
+        "ACC8m",
+        "GoodStablePBW",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

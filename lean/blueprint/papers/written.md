@@ -65,6 +65,14 @@ a saturated axis apply the [formal Gram calculation](ac/gram-heat.md).
 Then the bit table I108 needs a single record per member.
 This completes the direct upper bound at good parity.
 
+For a nonempty half bad list [I110–115](lifts/mixed-operators.md)
+retain the actual operator kernel and just the injection on
+graded sections of [the lift](ac/flag-lift.md). The [dense
+flag](ac/flag-orbits.md) gives two tables and a single good
+simple. For one jump I116–117 pull the induction norm back
+along an injection. Several jumps require an additional
+argument since the common plane can have paired slots.
+
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).
 Use [the Schur calculation](ac/symmetric-derivative.md)

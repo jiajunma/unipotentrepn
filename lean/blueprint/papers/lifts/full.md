@@ -99,14 +99,21 @@ if neither real plane is possible no full simple exists.
 
 ## U3. Positive forms for the ten pairs
 
-For the positivity assertion of U1 use the direct
+In the six isometry rows let $s$ count the bad pairs
+with repetitions. Use I109 and I92 directly at $s=0$.
+For $s>0$, [I115](mixed-operators.md) excludes impossible signatures and
+empty residual packets. When $s=1$, I117 embeds the
+simple in the normalized sections on the real open
+orbit. Its pulled-back form suffices.
+
+For $s\ge2$ in U1 use the direct
 [finite test and coverage argument I25–29](paired-tests.md).
 At the entirely bad $D$ end it uses only membership of
 the constituents in the selected exact packet and
 separate split frames. U1 also records the proof via
 the stronger classification on that end.
 
-In $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.
+Still with $s\ge2$, in $C,C^*,M$ use U1 unchanged, and in $D^*$ use U2 first.
 For a simple full orthogonal pair of positive dimension,
 the special restriction in U2 is a finite direct sum of
 pairs covered by U1. Use the sum of their positive forms

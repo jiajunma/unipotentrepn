@@ -1,0 +1,105 @@
+{
+  "id": "MixedSimpleLift",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-operators.md §I114",
+  "statement": "For a simple pair M killed by I the lift ℒ is nonzero. Every nonzero equivariant quotient has sections canonically M, with equality of symbol lengths on top components. There is a unique simple equivariant quotient and its class determines M.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedOperatorTop",
+    "MixedWordImage",
+    "MixedSectionBound",
+    "MixedOperatorFrames",
+    "MixedTensorTop",
+    "UnitaryOrbitTest",
+    "OrdinarySymbolChange",
+    "ACB4",
+    "NilpotentCompactMultiplicity"
+  ],
+  "bmsz": {
+    "issue": 627,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/ac/insertion.md",
+      "lean/blueprint/papers/ac/levi.md",
+      "lean/blueprint/papers/ac/parabolic-core.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual full operator image, recovery and one-pair embedding for A-2.1 in lean/blueprint/papers/lifts/mixed-operators.md §I114.",
+  "proof": [
+    {
+      "text": "Take a simple pair $M$ for the ideal $I$ in I112.\nWrite $\\mathcal L=\\mathcal A\\otimes_D M$.\nUse the sum filtration from any compact-stable\ngood filtration of $M$. It glues by FL1, is\ngood locally by a finite presentation, and has\nlevels finite over functions. Its compact action\nis strong. Indeed, the commutator action on\noperators and the action on $M$ cancel the\nright letter in the balanced tensor. Every\nsheet retains its original action. By I40\nand I111–112 the symbol of $M$ meets the top.\nFL3 identifies the symbol\nof $\\mathcal L$ there with that of $M$, so\n$\\mathcal L\\ne0$.\n\nLet $\\mathcal F$ be **any** nonzero equivariant\nquotient with the image filtration. The map\n$$\n      M\\longrightarrow\\Gamma(X,\\mathcal F),\\qquad\n               v\\longmapsto[1\\otimes v]\n$$\nis a pair map. Its images generate locally, so\nsimplicity gives injectivity. The target is a\nfinite pair module by I113, with the same strong\ncondition, central value and ideal. At each\ngeneric prime of a compact orbit component in\nthe top the following length inequalities hold\nin the common local ring of I111,\n$$\n   \\ell(\\operatorname{gr}\\Gamma\\mathcal F)\n         \\le \\ell(\\operatorname{gr}\\mathcal F)\n         \\le \\ell(\\operatorname{gr}M).\n$$\nThe first is I113 and the second is the graded\nquotient of FL3. These lengths are finite since\nsymbols of pairs are in the compact annihilator\nand the orbits there on the top have the same\nhalf dimension by I40. Use zero off the support,\nand one prime per component, without taking\ninvariants across components. The opposite\ninequality follows by additivity for the injection.\nUse the induced filtration and OQ4\nto compare with the original filtration of $M$.\nA nonzero cokernel would have positive length at\none of these primes by I40. Thus the map is an\nisomorphism and both inequalities are equalities.",
+      "uses": [
+        "MixedOperatorTop",
+        "MixedWordImage",
+        "MixedSectionBound",
+        "MixedOperatorFrames",
+        "MixedTensorTop",
+        "UnitaryOrbitTest",
+        "OrdinarySymbolChange",
+        "ACB4",
+        "NilpotentCompactMultiplicity"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Submodules satisfy the ascending chain condition\nby lifting from the Noetherian associated graded on\neach of finitely many charts, so there is a simple\nequivariant quotient $\\mathcal S_X(M)$. Two\ndifferent maximal kernels have sum the whole\nmodule. The quotient by their intersection would\nbe the direct sum of their two nonzero quotients.\nIts sections cannot be simple, a contradiction.\nThis proves uniqueness and recovery. The argument\nalso gives the top comparison on this quotient\nfor passage to a coarser flag. We do not need\nexactness of the sections functor.",
+      "uses": [
+        "MixedOperatorTop",
+        "MixedWordImage",
+        "MixedSectionBound",
+        "MixedOperatorFrames",
+        "MixedTensorTop",
+        "UnitaryOrbitTest",
+        "OrdinarySymbolChange",
+        "ACB4",
+        "NilpotentCompactMultiplicity"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

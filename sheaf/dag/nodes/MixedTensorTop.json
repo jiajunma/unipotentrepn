@@ -1,0 +1,82 @@
+{
+  "id": "MixedTensorTop",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/flag-lift.md §FL3",
+  "statement": "For a filtered map as in FL3 and a finite module with good filtration, the graded tensor surjection (FL4) is an isomorphism at a prime where the map of graded local rings is an isomorphism. This applies to the word algebra and its flag charts.",
+  "stmt_deps": [
+    "MixedOperatorData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "MixedOperatorFrames",
+    "MixedOperatorTop",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 627,
+    "scope": "Use the full groups of the last six rows of Table 2.1 with the indicated stable ideals, sectors and all components of the complex flag. In the flag formulae D denotes the defining dimension and in the operator arguments it denotes the image with its quotient word filtration. The residual quotient at the last plane is good. Use a proper prefix only where specified.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/one-bad-pair.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredGenerators.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The frame law and the strict local tensor comparison for A-2.1 in lean/blueprint/papers/ac/flag-lift.md §FL3.",
+  "proof": [
+    {
+      "text": "Here is the local algebra assertion used in lifting. Give $D$ its word filtration. On an affine chart put $A=\\mathcal A(\\text{chart})$ with its order filtration. Suppose a prime $\\mathfrak q$ of $\\operatorname{gr}A$ lies over $\\mathfrak p$ of $\\operatorname{gr}D$, with the local ring condition in FL2. For a finite left $D$-module $M$ with a good filtration take the image of the sum filtration on $A\\otimes_D M$. The natural surjection\n$$\n       \\operatorname{gr}A\\otimes_{\\operatorname{gr}D}\\operatorname{gr}M\n               \\longrightarrow \\operatorname{gr}(A\\otimes_D M)\n \\tag{FL4}\n$$\nis an isomorphism after localization at $\\mathfrak q$.\n\nTo prove this take a strict presentation\n$$\n           F_2\\xrightarrow{d_2}F_1\\xrightarrow{d_1}F_0\n                                \\longrightarrow M\\longrightarrow 0\n$$\nby finite filtered free modules with integer shifts. It need only be exact at $F_1,F_0,M$. Lift homogeneous generators of each successive graded kernel, with subspace filtrations on the kernels. Finiteness follows from Noetherianity and strictness from induction on the order, which is bounded below. The graded sequence is exact at these terms. Put $G_i=A\\otimes_D F_i$ and use the same letters for the induced maps. The graded sequence of the $G_i$ is exact at the middle $G_1$ after localization, by the local ring condition.",
+      "uses": [
+        "MixedOperatorFrames",
+        "MixedOperatorTop",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take $w=d_1 y$ of exact order $p$ in $G_0$ with $y$ of order $q\\ge p$ in $G_1$. We show its initial symbol lies in the localized image of $\\operatorname{gr}d_1$. For $q=p$ this is immediate. Otherwise the leading symbol of $y$ is a graded cycle. There exist a homogeneous $s\\notin\\mathfrak q$ and a homogeneous $z$ such that\n$$\n                    s\\,\\operatorname{in}(y)=(\\operatorname{gr}d_2)z.\n$$\nIndeed clear the localization denominators, then take a homogeneous part of the multiplier outside the prime and the corresponding part on the right. Take filtered lifts $b,\\tilde z$. Then $b y-d_2\\tilde z$ has order at most $q+\\deg s-1$ and maps to $b w$. If the initial symbol of $w$ is already zero at the prime the claim holds. Otherwise $s\\,\\operatorname{in}(w)\\ne0$, so $b w$ has order exactly $p+\\deg s$ with that symbol. Induct on the order difference and divide by $s$ **only in the localized graded ring**. This proves the claim. The reverse inclusion of graded images in the initial submodule holds directly. The quotient filtration from $G_0$ is the tensor filtration by strictness of $F_0\\to M$. This proves (FL4).\n\nThus if the symbol of $M$ meets the top, $\\mathcal A\\otimes_D M$ is nonzero. The construction is compatible with localization in chart functions. For instance use the finite presentation and localize its cokernel, observing that the transition operators commute with right multiplication by the global words. This proof needs no flatness assertion for $A$ away from the top.",
+      "uses": [
+        "MixedOperatorFrames",
+        "MixedOperatorTop",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
