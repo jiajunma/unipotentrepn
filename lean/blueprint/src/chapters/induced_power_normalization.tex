@@ -1,0 +1,62 @@
+\chapter{Forward normalization in the compact realization}
+\label{chap:induced_power_normalization}
+
+For JAMS Proposition 9.5 and issue \#689 keep the full group $H$ and the parabolic
+subgroup $P$. Let $q:L\times(X\times Z)\to P$ be the chart and $A$ the real linear
+action on its radical coordinates. Write $t(p)=(q^{-1}p)_1$, $J(p)=|\det_{\mathbf R}
+A(t(p))|$ and $r(p)=\sqrt{J(p)}$. Let $D$ denote a compact decomposition with
+coordinates $d,c$ in $P,K$ respectively.
+
+\begin{lemma}[The positive square root]
+  \label{thm:ipn_mod}
+  \lean{BMSZ.Theory.LeviExtension.levi_normalized_det, BMSZ.Theory.LeviExtension.levi_normalized_root}
+  \leanok
+  If $D.\delta$ equals the real value of the chart determinant factor on $P$, then
+  $D.\delta(p)=J(p)$ and its square root equals the half factor $r(p)>0$ with
+  $r(p)^2=J(p)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Evaluate the nonnegative determinant factor in the reals. The definition gives the
+  square root identity. Invertibility makes the determinant nonzero, so its absolute
+  value is positive and the square of its positive square root recovers it. This
+  includes zero radical dimension.
+\end{proof}
+
+\begin{lemma}[Translation in the compact model]
+  \label{thm:ipn_change}
+  \lean{BMSZ.Theory.LeviExtension.levi_normalized_section, BMSZ.Theory.LeviExtension.levi_normalized_action}
+  \leanok
+  \uses{thm:ipn_mod}
+  Under the same assumption, a given section realization $S$ with inducing action
+  $V$ and inducing representatives $\ell$ has covariance factor $r(p)$. Evaluation
+  of the translated vector at $k$ gives $r(d(kg))V(\ell(d(kg)))S(y)(c(kg))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the half factor in covariance at $pa$. Translation evaluates $S(y)$ at
+  $kg=d(kg)c(kg)$, so covariance gives the displayed formula without a new choice of
+  coordinates.
+\end{proof}
+
+\begin{theorem}[One decomposition on every sheet]
+  \label{thm:ipn_chart}
+  \lean{BMSZ.Theory.LeviExtension.levi_normalized_haar, BMSZ.Theory.LeviExtension.levi_normalized_power}
+  \leanok
+  \uses{thm:ipn_change}
+  Assume the locally compact second countable Hausdorff setting with the specified
+  two-sided Haar measures, closed $P$, compact $K$ and $H=PK$. Under the structural,
+  lifting and Haar hypotheses of the power chart, the lifted chart, projected
+  action, parabolic Haar measure and one decomposition give the translation formula
+  on every sheet and, for $g\in H$ and continuous real $f$, the identity $\int_K
+  J(d(kg))f(c(kg))\,dk=\int_K f(k)\,dk$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Construct the compact decomposition from Haar measures. Its real factor equals the
+  value of the intrinsic modular character. Use the pointwise modulus theorem for
+  the lifted power chart, take real values and substitute the determinant directly
+  in the compact Jacobian identity. Apply the preceding translation formula to the
+  same decomposition. The section model remains an input, as do the frame
+  identifications needed for the cycle formula.
+\end{proof}

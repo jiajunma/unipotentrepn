@@ -1,0 +1,76 @@
+\chapter{Separation by the first degree}
+\label{chap:j_cell_separation}
+
+In Counting (3.19) and issue \#884 let a subspace $I$ of the complex group algebra
+support a representation $U$ if some $a\in I$ acts nontrivially on $U$. Write $P_e$
+for the degree $e$ symmetric power. We first work with an arbitrary target $P$.
+
+\begin{lemma}[Detection on simple representations]
+  \label{thm:jse_detect}
+  \lean{BMSZ.Counting.JInduction.support_detect, BMSZ.Counting.JInduction.support_killed}
+  \leanok
+  Let $U$ be simple and supported. If $T:U\to P$ is a nonzero intertwiner, then
+  $P(a)Tx\ne0$ for some $a\in I$ and $x\in U$. If $I$ annihilates $P$, the
+  multiplicity is zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose $a,x$ with $U(a)x\ne0$. The kernel of $T$ is invariant and proper, hence
+  zero. Now $P(a)Tx=T(U(a)x)\ne0$. When $I$ kills $P$, all such maps vanish and
+  their space is a subsingleton of dimension zero.
+\end{proof}
+
+\begin{lemma}[Projection onto a simple column]
+  \label{thm:jse_other}
+  \lean{BMSZ.Counting.JInduction.support_projection, BMSZ.Counting.JInduction.support_equiv, BMSZ.Counting.JInduction.support_other}
+  \leanok
+  \uses{thm:jse_detect}
+  Assume that $S$ is simple, $i:S\to P$ and $q:P\to S$ intertwine and every $P(a)$
+  for $a\in I$ has the form $iB_aq$. A supported simple $U$ with a nonzero map to
+  $P$ is isomorphic to $S$. All other supported simple types have multiplicity zero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a nonzero intertwiner $T$ choose $a,x$ by detection. Then $qTx\ne0$, since
+  otherwise $iB_aqTx=0$. The kernel and image of $qT$ are invariant, so the nonzero
+  map between simples is bijective. In its absence all maps to $P$ vanish.
+\end{proof}
+
+\begin{lemma}[The actual principal image]
+  \label{thm:jse_principal}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_principal_mem, BMSZ.Counting.Continuation.AV.Standards.verma_principal_lower_kernel, BMSZ.Counting.Continuation.AV.Standards.verma_supported_lower}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_column_supported}
+  \leanok
+  \uses{thm:jse_detect}
+  Let $I$ be the image of the principal basal span in Verma coordinates and $d$ the
+  order at $u$. Assume the orders are at least $d$ on the double cell and strictly
+  greater on the strict part. Every supported simple type has zero multiplicity in
+  $P_e$ for $e<d$. A nonzero rank one coefficient at $u$ supports its own column.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Below $d$ the cell generators vanish by the order test, and so does the strict
+  space by strict vanishing. Their sum is the principal image, so detection applies.
+  The coefficient at $u$ belongs to the first summand. In the column it carries a
+  vector normalized by its row to the nonzero generator.
+\end{proof}
+
+\begin{theorem}[Exclusion through the first degree]
+  \label{thm:jse_degree}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_exclude, BMSZ.Counting.Continuation.AV.Standards.verma_cell_degree_separation}
+  \leanok
+  \uses{thm:jse_other,thm:jse_principal}
+  Assume also the full integral subgroup and the rank and line comparisons in $P_d$
+  for this cell. Its common simple column is supported and first occurs at $d$ with
+  multiplicity one. Every inequivalent supported simple type has zero multiplicity
+  in every degree at most $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Apply the first occurrence theorem and the support test to the column at $u$. In
+  degree $d$ the actual block equality supplies $iB_aq$ for each element of the
+  principal image. Projection excludes every inequivalent supported simple type in
+  this degree. The lower vanishing settles the other degrees, with none left when
+  $d=0$. Passage to right constituents, order growth and specialness remain
+  separate.
+\end{proof}

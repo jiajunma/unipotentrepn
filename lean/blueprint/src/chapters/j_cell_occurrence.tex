@@ -1,0 +1,74 @@
+\chapter{The first symmetric degree of the common column}
+\label{chap:j_cell_occurrence}
+
+For Counting (3.19) and issue \#883 take the column $S$ of a nonzero rank one
+coefficient $c$ in a complex representation of a finite group. Write $cx=f(x)v$ with
+$f,v$ nonzero. For the actual label $u$, use the standard hypotheses on roots,
+centre, highest characters and Verma multiplicities. Write $P_e$ for the degree $e$
+Cartan symmetric power.
+
+\begin{lemma}[Annihilated targets]
+  \label{thm:jco_zero}
+  \lean{BMSZ.Counting.JInduction.rank_column_hits_generator, BMSZ.Counting.JInduction.rank_column_map_generator_zero, BMSZ.Counting.JInduction.rank_column_map_point_zero}
+  \lean{BMSZ.Counting.JInduction.rank_column_map_zero}
+  \leanok
+  If $c$ kills $Q$, all equivariant maps $S\to Q$ vanish.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The normalized vector in $S$ has $f(z)=1$, so $cz=v$. Intertwining carries $v$ to
+  zero. Every $y\in S$ is $av$ for a group algebra element $a$, so it also maps to
+  zero. This proves vanishing on the entire column.
+\end{proof}
+
+\begin{lemma}[The actual first degree]
+  \label{thm:jco_first}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_rank_lower, BMSZ.Counting.Continuation.AV.Standards.verma_rank_first}
+  \leanok
+  \uses{thm:jco_zero}
+  Put $d$ equal to the order at $u$. If the actual coefficient has the indicated
+  rank one formula in $P_j$, its column has no maps into $P_e$ for $e<d$. For $j=d$
+  the column is simple and has first multiplicity one in degree $d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The lower coefficient operators vanish by the order comparison. Apply the
+  preceding test. Any two intertwiners are equal since both vanish. Thus their space
+  is a subsingleton and its finrank vanishes. The finite dimensional rank one
+  theorem in the power at $d$ gives simplicity and multiplicity one. The equality
+  case alone suffices when $d=0$.
+\end{proof}
+
+\begin{lemma}[Equality inside one power]
+  \label{thm:jco_path}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_rank_equal, BMSZ.Counting.Continuation.AV.Standards.verma_rank_all}
+  \leanok
+  \uses{thm:jco_first}
+  Fix a power. Suppose the coefficients of the actual double cell have nonzero rank
+  one formulas there, with proportional rows along left arrows and proportional
+  columns along right arrows inside the cell. All columns generate the same
+  subrepresentation. In degree $d$ they all have the preceding first occurrence.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Join each label to $u$ by the internal path from $u$. The two comparisons give the
+  two alternatives of the column path theorem. Apply this along the path and
+  transfer the occurrence statement across the equality.
+\end{proof}
+
+\begin{theorem}[The common simple type in the image]
+  \label{thm:jco_type}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_cell_first_type}
+  \leanok
+  \uses{thm:jco_path}
+  Assume these comparisons at $d$, the full integral subgroup and strictly larger
+  orders at all strictly reached labels. Then the principal image consists of the
+  endomorphisms of the common simple column extended by a projection and the
+  inclusion, with the same kernel on the principal span as the action on that
+  column.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Use the preceding identification with the column at $u$ and the exact first block
+  theorem on that column. Its retraction and inclusion give the required maps.
+\end{proof}

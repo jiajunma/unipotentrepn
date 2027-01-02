@@ -1,0 +1,73 @@
+\chapter{A lower bound along the whole conjugacy orbit}
+\label{chap:uf_conjugates}
+
+For S5 and S7 of issue \#809 let $U$ be the prescribed unitary action, $u_n$ unit
+vectors and $y(n,g,j)$ the supplied family over a finite index set. Use fixed real
+coordinates $\xi_i$ and real coefficients $b(g,j,i)$. Put $\eta(g,j)=\sum_i
+b(g,j,i)\xi_i$.
+
+\begin{lemma}[Finite linear combinations]
+  \label{thm:ufc_residual}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_conjugate_symbol, BMSZ.Theory.Paper.JAMS.frequency_conjugate_error, BMSZ.Theory.Paper.JAMS.frequency_conjugate_limit}
+  \leanok
+  If $y(n,1,i)-\mathrm i\xi_i u_n\to0$ for every $i$, the difference between $\sum_i
+  b(g,j,i)y(n,1,i)$ and $\mathrm i\eta(g,j)u_n$ tends to zero for any fixed $g,j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pull the common vector and the imaginary unit through the sum, using the real to
+  complex scalar map and commutativity. The difference becomes the same combination
+  of the given residuals. Each tends to zero after multiplication by its fixed
+  scalar, and there are finitely many.
+\end{proof}
+
+\begin{lemma}[Norm of a translated derivative]
+  \label{thm:ufc_norm}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_conjugate_distance, BMSZ.Theory.Paper.JAMS.frequency_conjugate_compare, BMSZ.Theory.Paper.JAMS.frequency_conjugate_transport}
+  \leanok
+  \uses{thm:ufc_residual}
+  If $y(n,g,j)=U(g)\sum_i b(g,j,i)y(n,1,i)$, then $\|y(n,g,j)\|\to|\eta(g,j)|$ under
+  the preceding convergence assumption.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The isometry leaves the norm of the sum unchanged. The comparison vector has norm
+  $|\eta(g,j)|$ since $u_n$ is a unit vector. By the reverse triangle inequality the
+  absolute difference of the two norms is bounded by the norm of the preceding
+  residual. Squeeze between zero and this vanishing bound.
+\end{proof}
+
+\begin{lemma}[A finite maximum with an error term]
+  \label{thm:ufc_max}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_conjugate_max, BMSZ.Theory.Paper.JAMS.frequency_conjugate_finite}
+  \leanok
+  Let $z_{nj}\ge0$ have limits $z_j$ and let $e_n\to0$. If $1\le e_n+r$ for every
+  nonnegative upper bound $r$ of the entries at $n$, some $z_j$ is at least one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  If all limits are smaller, take one $n$ with $e_n<1$ and $e_n+z_{nj}<1$ for every
+  $j$, using finiteness. For a nonempty family take the maximum as $r$. For the
+  empty family take zero. Either contradicts the bound.
+\end{proof}
+
+\begin{theorem}[One covector for all translates]
+  \label{thm:ufc_orbit}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_conjugate_upper, BMSZ.Theory.Paper.JAMS.frequency_conjugate_lower, BMSZ.Theory.Paper.JAMS.frequency_conjugate_exclude}
+  \leanok
+  \uses{thm:ufc_norm,thm:ufc_max}
+  Let $p$ be the weighted test norm for the given contractive projection,
+  submultiplicative height $H\ge1$ and exponent $a\ge0$. Suppose $C_n\ge0$,
+  $C_np(u_n)\to0$, and for each $g$ the upper bound test holds for $\|y(n,g,j)\|$
+  with error $C_np(U(g)u_n)$. Under the convergence and transport assumptions, for
+  each $g$ some $|\eta(g,j)|\ge1$. A single conjugation with every coordinate
+  smaller than $1/2$ in absolute value is impossible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Fix $g$ and increase the error to $H(g)^a C_np(u_n)$ using translation and
+  nonnegativity. It tends to zero for this $g$. Apply the finite maximum result to
+  the norm limits. The same $\xi$ works for every $g$, giving the contradiction at
+  the supplied shrinking conjugation. Existence of such a conjugation and the
+  derivative inputs are separate.
+\end{proof}

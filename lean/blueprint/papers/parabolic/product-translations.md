@@ -78,3 +78,5 @@ These identities still require the specified matrix and covering
 data when applied to an individual real group. The Haar and
 determinant comparisons and the weak cycle multiplicities have
 their own hypotheses.
+
+[The chart measure and the intrinsic modulus](product-modulus.md) use these two formulas on the skew coordinates.

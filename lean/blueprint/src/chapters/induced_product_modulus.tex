@@ -1,0 +1,72 @@
+\chapter{The positive factor in the real skew coordinates}
+\label{chap:induced_product_modulus}
+
+For JAMS Proposition 9.5 and issue \#689 let $X,Z$ be the real matrix subspaces with
+bracket correction $b:X\times X\to Z$ and law $B((x,z),(y,t))=(x+y,z+b(x,y)+t)$. Use
+their Borel structures and s-finite additive Haar measures $\nu,\eta$.
+
+\begin{lemma}[The two layer measures]
+  \label{thm:ipm_layers}
+  \lean{BMSZ.Theory.LeviExtension.levi_modulus_correction, BMSZ.Theory.LeviExtension.levi_modulus_law, BMSZ.Theory.LeviExtension.levi_modulus_additive_haar}
+  \lean{BMSZ.Theory.LeviExtension.levi_modulus_layer}
+  \leanok
+  The correction and law are jointly measurable. The product $\nu\times\eta$ is
+  additive Haar and both translations of $B$ preserve it.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use continuity and second countability to obtain measurability. Both translations
+  of the first layer preserve $\nu$. The shift on the second layer is measurable and
+  each fixed shift preserves $\eta$. Apply the triangular layer result to each
+  translation.
+\end{proof}
+
+\begin{lemma}[Left Haar measure in the chart]
+  \label{thm:ipm_chart}
+  \lean{BMSZ.Theory.LeviExtension.levi_modulus_shift, BMSZ.Theory.LeviExtension.levi_modulus_chart}
+  \leanok
+  \uses{thm:ipm_layers}
+  Let $P$ be locally compact and $P,L$ subgroups of a second countable Hausdorff
+  topological group with its Borel structure. Use a chart $q:L\times(X\times Z)\to
+  P$ and both translations as above with continuous left shift. For s-finite left
+  Haar $\mu$ on $L$, the pushforward of $\mu\times(\nu\times\eta)$ is left Haar.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $p=q(k,a)$ left translation shifts the radical by $A_t^{-1}a$ at $t\in L$.
+  Continuity gives a measurable shift. Apply the left chart lemma using the product
+  law and its left translations.
+\end{proof}
+
+\begin{lemma}[The intrinsic modulus]
+  \label{thm:ipm_point}
+  \lean{BMSZ.Theory.LeviExtension.levi_modulus_read, BMSZ.Theory.LeviExtension.levi_modulus_point, BMSZ.Theory.LeviExtension.levi_modulus_half}
+  \leanok
+  \uses{thm:ipm_chart}
+  Assume also that $\mu$ is right invariant. Put $k=(q^{-1}p)_1$. The intrinsic
+  modulus at $p$ is $|\det_{\mathbf R} A_k|$. Its square root is the positive half
+  factor with this square.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read the diagonal component by applying the inverse chart. Right translation uses
+  the fixed inverse $A_k^{-1}$ followed by a right translation of $B$. The right
+  chart formula for the preceding Haar measure gives the absolute determinant of the
+  forward map. Use positivity and the half factor identity.
+\end{proof}
+
+\begin{theorem}[Apply the chart on every sheet]
+  \label{thm:ipm_power}
+  \lean{BMSZ.Theory.LeviExtension.levi_modulus_power}
+  \leanok
+  \uses{thm:ipm_point}
+  Under the real slices, full preimages and central power lift hypotheses of the two
+  translation theorem and the preceding measure hypotheses, the lifted chart gives
+  Haar transport and the intrinsic modulus and half factor on all sheets, with $A_k$
+  given by diagonal conjugation on the two layers.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Take the chart and conjugation maps simultaneously from the power lift theorem.
+  Apply the two preceding assertions to its translation formulas at each point.
+\end{proof}

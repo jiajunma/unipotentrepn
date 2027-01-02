@@ -1,0 +1,73 @@
+\chapter{The symmetrized trace equations}
+\label{chap:uf_trace_words}
+
+For the polynomial bound in issue \#809 fix a finite letter set and complex matrices
+$B_i$ of size $N$. Write $B[a]$ for the ordered product along a list $a$, $s(a)$ for
+its scalar frequency product and $A=\sum_i\xi_i B_i$ for real frequencies $\xi_i$.
+
+\begin{lemma}[Labeled powers]
+  \label{thm:uft_expand}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_trace_cons, BMSZ.Theory.Paper.JAMS.frequency_trace_split, BMSZ.Theory.Paper.JAMS.frequency_trace_step}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_trace_power, BMSZ.Theory.Paper.JAMS.frequency_trace_scalar, BMSZ.Theory.Paper.JAMS.frequency_trace_terms}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_trace_expand}
+  \leanok
+  For every $r\ge0$ one has
+  $\operatorname{tr}(A^r)=\sum_a\operatorname{tr}(B[a])s(a)$ over all lists of
+  length $r$ represented by functions on the first $r$ indices.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For the empty list the matrix is the identity. Split a successor list into a first
+  letter and a tail. The bijection splits the sum into two sums, which multiply in
+  that order. Remove the scalar factors by induction and take traces.
+\end{proof}
+
+\begin{lemma}[Symmetrization]
+  \label{thm:uft_average}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_trace_permutation, BMSZ.Theory.Paper.JAMS.frequency_trace_card, BMSZ.Theory.Paper.JAMS.frequency_trace_normalize}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_trace_degree, BMSZ.Theory.Paper.JAMS.frequency_trace_average, BMSZ.Theory.Paper.JAMS.frequency_trace_identify}
+  \leanok
+  \uses{thm:uft_expand}
+  For each tuple $a$ and each permutation $\sigma$ use the ordered word
+  $a\circ\sigma$ with coefficient $\operatorname{tr}(B[a])/r!$. Its sum over all
+  such indices has symbol $\operatorname{tr}(A^r)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The tuple length stays $r$. The scalar product is invariant under the list
+  permutation. The sum of the equal terms over permutations cancels the nonzero
+  denominator. Apply the ordered expansion with the matrix order unchanged.
+\end{proof}
+
+\begin{lemma}[Vanishing at a positive degree]
+  \label{thm:uft_vanish}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_trace_zero}
+  \leanok
+  \uses{thm:uft_average}
+  Assume skew operators and unit vectors as in the ordered expectation estimate, a
+  real scale tending to zero and the approximate eigenvector limits with frequencies
+  $\xi_i$. Suppose all scaled words of length less than $r$ are bounded on these
+  vectors. If $r>0$ and the indicated differential sum acts on them by a fixed
+  scalar, then $\operatorname{tr}(A^r)=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply the positive degree symbol result to the finite product of tuples and
+  permutations. All the words have exactly the required degree. Identify the
+  resulting symbol by the preceding formula.
+\end{proof}
+
+\begin{theorem}[All degrees through the size]
+  \label{thm:uft_through}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_trace_through}
+  \leanok
+  \uses{thm:uft_vanish}
+  With bounds for lengths less than $N$ and scalar relations for all positive
+  degrees through $N$, all the traces $\operatorname{tr}(A^r)$ for $1\le r\le N$
+  vanish at the same frequencies.
+\end{theorem}
+\begin{proof}
+  \leanok
+  For each $r$ select its scalar and restrict the bounds using $r\le N$. Apply the
+  preceding result. The range is empty for $N=0$.
+\end{proof}

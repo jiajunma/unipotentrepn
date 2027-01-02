@@ -71,3 +71,5 @@ assertion does not identify $K$ with the entire kernel.
 Strict growth, the rank and line comparisons, the special type,
 the remaining constituents and passage from a proper integral
 subgroup to the ambient group require separate arguments.
+
+[The first occurrence of the column](first-column.md) uses lower vanishing to identify the degree of the common simple type.

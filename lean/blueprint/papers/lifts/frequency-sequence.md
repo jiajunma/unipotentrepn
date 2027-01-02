@@ -69,3 +69,5 @@ remain separate. Integrating the positive pair in
 precedes the final application of #809.
 
 [Ordered expectations](frequency-words.md) describe the symbol calculation once the scaled vectors and shorter word bounds are available.
+
+[The norm limit for each conjugation](frequency-conjugates.md) derives the coordinate lower bound from the scaled derivative test.

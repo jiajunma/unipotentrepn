@@ -85,3 +85,5 @@ domain, skew action, bounds for the shorter words, approximate
 eigenvectors, the scalar trace identities and the matrix interpretation
 of their symbols. Construction of the nonzero projected vector and
 positivity of the integrated pairing remain separate.
+
+[The symmetrized trace calculation](frequency-traces.md) gives the finite list of trace identities.
