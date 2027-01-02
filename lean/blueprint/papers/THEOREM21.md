@@ -393,8 +393,7 @@ integral root, whereas every leading entry on the linear
 side is even. Its coefficient survives averaging even
 at zero and at repeated levels. These two tests recover
 a relation on the residual traces for each block label.
-I144 compresses to one finite sum of compact isotypes
-and separates the classes by the actual pair algebra.
+I144 uses [finite isolation](../../../sheaf/dag/nodes/UnitaryWindowIsolation.json), [the joint image of compactly supported tests](../../../sheaf/dag/nodes/UnitaryWindowSpan.json) and [one smooth test per residual class](../../../sheaf/dag/nodes/UnitaryWindowTest.json). [The support argument](../../../sheaf/dag/nodes/UnitaryResidualSupports.json) places all these tests in a common choice of intervals with both residual sheets retained.
 
 ## The given representation and the pair
 

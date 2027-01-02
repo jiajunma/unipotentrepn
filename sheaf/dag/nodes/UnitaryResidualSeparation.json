@@ -10,9 +10,8 @@
   "proof_deps": [
     "UnitaryFullTrace",
     "PositiveTraceSeparation",
-    "IntegratePositivePair",
-    "ACV1",
-    "ACCFM1"
+    "UnitaryWindowTest",
+    "UnitaryResidualSupports"
   ],
   "bmsz": {
     "issue": 322,
@@ -43,7 +42,9 @@
       "lean/blueprint/src/chapters/written_givenform.tex",
       "lean/blueprint/src/chapters/written_separation.tex",
       "lean/blueprint/src/chapters/written_mixedspan.tex",
-      "lean/blueprint/papers/jams21-calls.tsv"
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/CombUnipotent/LeviExtension/WindowDensityIsolate.lean",
+      "lean/CombUnipotent/LeviExtension/WindowTraceMultiplicity.lean"
     ],
     "corrections": [
       "papers/BMSZ_JAMS_correction.tex",
@@ -52,27 +53,21 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I144.",
+  "proof_origin": "Direct application of finite smooth tests to I144, with support in the separated frame charts checked on the original residual group.",
   "proof": [
     {
-      "text": "Apply the last trace test in chapter 6\nto the actual full residual group. Here is a proof\nalso when the group is disconnected. A linear\nrelation from I142 or I143 holds for every smooth\ncompactly supported test, since we were free to\nchoose residual chart supports and sum by a finite\npartition. Let $e$ be a finite sum of compact\nisotypic projections meeting each of the finitely\nmany positive residual simples. Its range in each\nis finite dimensional. Each projection is integration\nagainst the compact character projector for the\nfull compact group, including the covering kernel.\n\nTake bumps of integral one shrinking to the identity\nwith nonnegative Haar densities. Translate on the\nleft by any $k$ in the compact group, differentiate\non the left by any enveloping word $a$ and convolve\non both sides with the measure for $e$. The resulting\nfunctions are again smooth compactly supported.\nTheir traces converge to\n$$\n                    \\operatorname{tr}(e\\,dU(a)U(k)e)\n$$\non the corresponding representations. In fact the\nbump operators converge strongly to the identity.\nThe map $e\\,dU(a)$ on smooth vectors extends boundedly\nby moving the adjoint word to the fixed finite\nsmooth range of $e$. There is only a finite trace\non that fixed range to take. Thus the same relation\nholds for all sums of words times compact letters,\nwhich form the acting algebra by covariance.",
+      "text": "Take the distinct positive good residual simples and their actual full-group unitary traces. They satisfy precisely the positive finite-length test hypotheses. For each residual index $j$ the finite compact projection in UnitaryWindowTest gives one test with trace $\\dim E_j>0$ there and zero trace at every other residual index. This proves the assertion of independence and the stronger separation on these finitely many chosen tests. The word algebra used by that argument includes the compact operators on every component. In the finite residual cases one can take the whole compact representation for each $E_j$.",
       "uses": [
         "UnitaryFullTrace",
         "PositiveTraceSeparation",
-        "IntegratePositivePair",
-        "ACV1",
-        "ACCFM1"
+        "UnitaryWindowTest"
       ],
       "elementary": false
     },
     {
-      "text": "Choose a basis of each $eN$ and put the basis\nvectors in separate copies of that simple.\nTheir combined tuple generates the finite direct\nsum over all the residual classes. Otherwise a\nnonzero map to one of the simples would kill\nthe tuple by semisimplicity of the finite sum.\nSuch a map is a scalar row on just the copies\nof that simple, since an endomorphism has an\neigenvalue on some nonzero finite isotype and\nthe kernel after subtraction is a subpair.\nThis contradicts linear independence of its basis.\nConsequently a sum of words times compact letters\ncan act on the chosen bases as identity on just\none and zero on the rest. The trace relation gives\nits coefficient times the positive dimension of\nthat basis equal to zero. This proves independence.\nIt covers a compact residual group, the trivial\ngroup and a residual two-point group as well.",
+      "text": "In particular it suffices to obtain a relation on these tests. By UnitaryResidualSupports all of them can be used simultaneously in the separated boxes of the full-group calculation, adding the results on finitely many chart pieces. Each test is a test on the entire residual preimage. Restricting to the identity component could identify distinct characters, and multiplying a residual lift by the deck involution is still detected on the genuine sector.",
       "uses": [
-        "UnitaryFullTrace",
-        "PositiveTraceSeparation",
-        "IntegratePositivePair",
-        "ACV1",
-        "ACCFM1"
+        "UnitaryResidualSupports"
       ],
       "elementary": false
     }

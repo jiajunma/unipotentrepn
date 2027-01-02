@@ -8,13 +8,14 @@
     "MixedCutData"
   ],
   "proof_deps": [
+    "UnitaryMixedColumns",
     "UnitaryFullTrace",
     "UnitaryQuaternionAxes",
     "UnitaryRealAxes",
+    "UnitaryResidualSupports",
     "UnitaryResidualSeparation",
-    "UnitaryMixedBound",
-    "UnitaryMixedColumns",
     "UnitaryMixedCriterion",
+    "UnitaryMixedBound",
     "UnitarySingleBadPair",
     "UnitaryStarredCoverage",
     "UnitaryOrdinaryCoverage",
@@ -58,18 +59,25 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "A direct trace test for the positive full-group columns in A-2.1 in lean/blueprint/papers/lifts/full-axes.md §I145.",
+  "proof_origin": "Direct assembly of the good construction and the mixed multiplicity test for the full pair, with single tests on the fixed residual preimages.",
   "proof": [
     {
-      "text": "Take any nonempty half bad list with $bh>0$.\nA relation among the multiplicity columns of\nI132 gives the same relation among their traces\nby the finite orthogonal decompositions and\nI135. For the starred rows apply I142. For the\nordinary rows apply I143 separately to each\nsign count, with all choices in $D$ and the\ntotal root in $M$. By I144 every coefficient\nis zero. Thus the multiplicity columns are\nindependent. By I133 every\nsimple pair occurs and has a positive invariant\nform. This uses only traces of the **constructed\npositive representations**. No candidate pair\nneeds a prior trace or realization.\n\nFor $bh=0$ use the emptiness in I131. For one\nbad pair the shorter argument I117\napplies directly. With no bad rows use\nI92 and\nI109 on the full good\npacket. In this last case the columns are precisely\none representative per simple and the multiplicity\nmatrix is the identity. This proves the six isometry rows on\npairs under precisely the prescribed ideal and\nsector. Use UH1–4 for integration and I21–24\nwith I30–32 to return to the given action.\nNeither irreducibility of each column nor the\ncomparison of signed cycles under induction\nis required for this implication.",
+      "text": "For a nonempty half bad list with $bh>0$ write the coefficient of a multiplicity column as $c_{r,i}$, where $r$ is the tuple of sign counts in equal sizes (the sole label in starred type) and $i$ is a good residual simple. A relation among the multiplicity vectors is a relation with those same coefficients among the positive column traces by finite orthogonal decomposition and additivity. Use the common separated intervals for the residual tests in UnitaryResidualSupports. On a starred group the quaternionic unit averages leave the residual relation times one positive multiplier. On an ordinary group the signed axis tests do so separately for each $r$, using all assignments in $D$ and the common root in $M$. Thus for each $r$ and each of the separating tests $f_j$,\n$$\n 0=\\sum_i c_{r,i}\\Theta_i(f_j)=c_{r,j}\\dim E_j .\n$$\nAll coefficients vanish. By UnitaryMixedCriterion every simple pair occurs and inherits a positive form on the full pair. Only the traces on the constructed positive actions enter this argument.",
       "uses": [
+        "UnitaryMixedColumns",
         "UnitaryFullTrace",
         "UnitaryQuaternionAxes",
         "UnitaryRealAxes",
+        "UnitaryResidualSupports",
         "UnitaryResidualSeparation",
+        "UnitaryMixedCriterion"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a nonempty half bad list with $bh=0$ the upper bound gives an empty packet. The independent one-bad-pair argument also applies when there is just one such pair. With no bad rows use the ordinary or starred good coverage. The columns in this case are one per simple, so the multiplicity matrix is the identity including the empty case. This proves all six rows for pairs in the prescribed stable packet and sector. The positive forms integrate on their own completions. Passing back to the given action is a separate step.",
+      "uses": [
         "UnitaryMixedBound",
-        "UnitaryMixedColumns",
-        "UnitaryMixedCriterion",
         "UnitarySingleBadPair",
         "UnitaryStarredCoverage",
         "UnitaryOrdinaryCoverage",

@@ -9,12 +9,7 @@
   "proof_deps": [
     "PositivePacketTrace",
     "IntegratePositivePair",
-    "ACV1",
-    "UnitaryIsotypeSmoothing",
-    "UnitaryGroupHaar",
-    "UnitaryDensityLp",
-    "UnitaryVectorIntegrals",
-    "ACFA1"
+    "UnitaryWindowTest"
   ],
   "bmsz": {
     "scope": "On the six classical isometry groups of Counting and their linear and isometry Levi factors with full compact and kernel actions take unitary realizations of positive pairs of finite length. Use Haar densities with probability compact measure and smooth compactly supported scalar tests.",
@@ -24,7 +19,9 @@
       "lean/blueprint/src/chapters/written_separation.tex",
       "lean/blueprint/papers/ac/projected-traces.md",
       "papers/BMSZ_counting_reduction_v4.pdf#page=63",
-      "papers/BMSZ_JEMS_correction.tex"
+      "papers/BMSZ_JEMS_correction.tex",
+      "lean/CombUnipotent/LeviExtension/WindowDensityIsolate.lean",
+      "lean/CombUnipotent/LeviExtension/WindowTraceMultiplicity.lean"
     ],
     "corrections": [
       "papers/BMSZ_correction.tex",
@@ -33,30 +30,14 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_separation.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Finite projection and exact realization by scalar tests on the given positive actions. This proof of the separation used at I144 applies also with the full compact and deck actions.",
   "proof": [
     {
-      "text": "Suppose a linear combination vanishes on every test.\n\nHere is a direct separation test\nfor the remaining unitary traces. Fix one finite sum\nof compact projections $e$ meeting every residual\nsimple under consideration. The trace relation can be\ntested after convolution on both sides with $e$, left\ntranslation by $k$ and left differentiation by any\nword $a$. Use a bump of integral one shrinking to the\nidentity before these operations. Its integrated\noperator tends strongly to the identity. On the\nleft, $e\\,dU(a)U(k)$ is bounded of finite rank on\nthe smooth vectors and extends to the Hilbert space\nby moving the adjoint word to the finite smooth\nrange of $e$. Thus one obtains the same relation on\n$\\operatorname{tr}(e\\,dU(a)U(k)e)$ for every $a,k$.\nTake one basis of each $eS$ and put its entries in\nseparate copies of the corresponding pair simple $S$.\nThe tuple generates the sum over all simples. Otherwise\na nonzero map to one simple would annihilate the\ntuple, a scalar row on its copies since a commuting map preserves each finite compact isotype and subtracting an eigenvalue there gives a nonzero kernel, contradicting independence.\nA sum of words times compact operators can therefore\nact by the identity on one of these bases and zero\non the others, since compact letters move past Lie\nletters by covariance. The trace relation forces the\ncoefficient at that simple times $\\dim eS$ to vanish.\nThis proves independence, with the original component\nand kernel actions retained.",
+      "text": "For any finite list of pairwise nonisomorphic simple positive pairs use their actual unitary completions. Their traces are distributions by PositivePacketTrace. Given $\\sum_i c_i\\Theta_i=0$, apply this equality to the test of UnitaryWindowTest for the index $j$. The result is $c_j\\dim E_j=0$ and $\\dim E_j>0$. Repeat for each $j$. This proves independence already on smooth tests finite on both compact sides supported in any one neighborhood of the full compact group. The empty list is independent as well.",
       "uses": [
         "PositivePacketTrace",
         "IntegratePositivePair",
-        "ACV1",
-        "UnitaryIsotypeSmoothing",
-        "UnitaryGroupHaar",
-        "UnitaryDensityLp",
-        "UnitaryVectorIntegrals",
-        "ACFA1"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "The translates, differential words and compact convolutions of the bump are again admissible scalar tests. With finite projections on the two sides the trace converges by taking the diagonal entries on a fixed finite basis, so this argument uses no uniform bound on unsmoothed Lie words.",
-      "uses": [
-        "PositivePacketTrace",
-        "IntegratePositivePair",
-        "ACV1",
-        "UnitaryIsotypeSmoothing",
-        "UnitaryVectorIntegrals"
+        "UnitaryWindowTest"
       ],
       "elementary": false
     }

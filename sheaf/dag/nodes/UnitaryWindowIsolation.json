@@ -1,0 +1,53 @@
+{
+  "id": "UnitaryWindowIsolation",
+  "kind": "statement",
+  "source": "A-2.1, (I135) and (I142)–(I145), simultaneous isolation on finite subspaces",
+  "statement": "Let $V_i$ be finitely many pairwise nonisomorphic simple pairs for one full group and $E_i\\subset V_i$ finite-dimensional complex subspaces. For any one index $j$ there is a common finite sum of Lie words followed on the right by compact group elements that acts on $E_j$ as the identity and on the other $E_i$ as zero.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 322,
+    "scope": "The actual positive simples used in A-2.1 for the full isometry groups and their residual and linear factors, including the compact preimages and finite central quotients. Only a finite family is used at once.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/projected-traces.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/blueprint/src/chapters/written_separation.tex",
+      "lean/CombUnipotent/LeviExtension/WindowDensityIsolate.lean",
+      "lean/CombUnipotent/LeviExtension/WindowTraceMultiplicity.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I135) and (I142)–(I145), simultaneous isolation on finite subspaces.",
+  "proof": [
+    {
+      "text": "Use the unital complex subalgebra $A$ of $\\prod_i\\operatorname{End}(V_i)$ generated diagonally by the common Lie and compact operators. Its invariant subspaces in a coordinate are precisely the subpairs. A linear isomorphism of its modules commutes with the full compact action and the Lie action, so the coordinate modules are simple and pairwise nonisomorphic over $A$. The relation $kX=(\\operatorname{Ad}k)X\\,k$ moves every compact operator to the right, including on other components. Thus the asserted sums span $A$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Choose bases of all $E_i$, put each basis vector in a separate copy of $V_i$, and write $v$ for their combined tuple in the finite direct sum $M$ of these copies. Let $B=Av$. Complement $B$ by adding coordinate copies one by one whenever the copy is not yet contained in the sum. Each such addition is direct by simplicity, and the final sum contains every coordinate copy. Let $p:M\\to B$ be the resulting module projection. Its entries between different indices vanish, since a nonzero map between simple modules is an isomorphism. Thus $p$ commutes with the coordinate projector $P_j$ onto all copies for $j$. It follows that $P_jv=pP_jv$ belongs to $B$. Choose $a$ with $av=P_jv$. This fixes precisely the specified basis vectors and kills the remaining lists. The argument works for empty subspaces, and the application chooses all $E_i\\ne0$. It proves the particular conclusion of window_density_isolate used here directly.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "schur.?orthogonality|jacobson.?density|double.?commutant|irreducible.*endomorphism|compact.*isotyp|isotypic.*projection|restricteddual|restricted.dual|semisimple.*isotypic",
+        "result": "19 matching lines on commutants and representations. The finite-dimensional argument needed here is given directly."
+      }
+    ]
+  }
+}
