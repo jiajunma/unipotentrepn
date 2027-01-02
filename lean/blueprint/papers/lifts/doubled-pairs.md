@@ -98,16 +98,17 @@ spaces are the scalar seed, or the Hausdorff quotient
 by the radical at the preceding step. At a finite
 seed choose the order as large as needed.
 
-The first integral of [A-6.12](../../src/chapters/written_paintednorm.tex)
-converges and its paired order is $n-\nu$, since
+For the first integral use [I154–157](same-integral.md) with the
+actual conjugate pairing. Its order on the same
+radical quotient is $n-\nu$, since
 $L(D)=\max(\delta-D,0)=0$. For noncompact $A$
 the sizes of the summands used in the positivity
 argument (PI9) are $n,n,n-2,n-1,n,n-2$ in
 $B,D,C,M,D^*,C^*$ in that order. In each case this
 size is at most $N$ for the painted step, has the
 required real or quaternionic parity and exceeds
-$\nu'$ by zero or one. Thus the strict margin in
-A-6.15 holds. In the split plane $O(1,1)$ one may
+$\nu'$ by zero or one. This gives the strict margin in
+I156 and I159. In the split plane $O(1,1)$ one may
 use the interval averages following (PI9).
 For a compact source use the orthogonal projection
 onto its fixed vectors, including all components.
@@ -130,8 +131,8 @@ $$
 $$
 In particular both signs of the scalar exponent
 in (RB9) leave a strict margin in (RB10).
-The second pairing satisfies the ordinary convergence
-test $n+m-2\nu>L(D)$. This also justifies the order
+For the second pairing I158 needs only the
+ordinary convergence test $n+m-2\nu>L(D)$. This also justifies the order
 of integration in (RB15) **before** either integral
 is performed. In the estimate of (PI6) retain the
 absolute value in the first variable. The one-sided

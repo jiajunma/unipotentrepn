@@ -39,6 +39,11 @@ at least two. In the determinant cover keep the sheet
 through [the parity calculation](lifts/signature-obstruction.md).
 
 At the good painted steps of A-2.1 use [I83–87](lifts/doubled-pairs.md).
+[I154–159](lifts/same-integral.md) pair the positive inputs
+with their conjugates. [The matrix cutoff](../../../sheaf/dag/nodes/UnitaryCutIntegral.json)
+and [the six splittings](../../../sheaf/dag/nodes/UnitarySplitOscillators.json)
+prove positivity for the actual integral at the endpoint.
+The auxiliary quotient needs only the second convergence test.
 The [two maps and the reciprocal pairing](../src/chapters/written_rallisbound.tex)
 give a map from the actual second quotients whose cokernel
 has zero top rank. Keep the smaller polynomial quotient of
@@ -119,14 +124,16 @@ The two inductions in $B,D$ and the two lift tests in $C,M$ have distinct roles.
 The separate reader starts at chapter 8, keeps the original chapter numbers and ends with the form on the given action in chapter 30. The [open verification task](https://github.com/jiajunma/unipotentrepn/issues/707) concerns the formal proof.
 
 [Integrating a positive pair](../../../sheaf/dag/nodes/IntegratePositivePair.json)
-uses the common exponential radius on the specified group. For an
-original action in (2.2), [F1](lifts/forms.md) selects one simple
+uses the common exponential radius on the specified group. In the
+alternative via summation for an original action in (2.2), [F1](lifts/forms.md) selects one simple
 quotient. The [polynomial estimate](../../../sheaf/dag/nodes/PositiveFrequencyBound.json)
 and [compact summation](../../../sheaf/dag/nodes/JAMSGivenPositive.json)
 then pull its form back to that action. [F2–F3](lifts/forms.md)
 use the same estimate on each simple unitary summand to compare the
 left radicals for a separately prescribed pairing in 6.15. The latter
 argument needs positivity on finite tensors, proved separately.
+A-2.1 uses the conjugate from the outset by I154, so F2–F3
+are unnecessary there.
 
 ## New written arguments
 

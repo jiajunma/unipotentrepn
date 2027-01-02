@@ -1,0 +1,137 @@
+{
+  "id": "UnitaryPositiveIteration",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/same-integral.md §I157",
+  "statement": "The actual left radical quotient is a smooth Fréchet space of moderate growth with continuous positive invariant form and a conjugate partner with bound of order n−ν. For admissible finite-length input its compact-finite part is the quotient pair of V6, of finite length and equal to the compact-finite part of its Hilbert completion.",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "UnitaryConjugateTensors",
+    "UnitaryPrescribedIntegral",
+    "UnitaryPositiveDiagonal",
+    "ACV1",
+    "ACV2",
+    "ACV3",
+    "ACV4",
+    "ACV5",
+    "ACV6",
+    "JAMSLemma84",
+    "JAMSOscillator"
+  ],
+  "bmsz": {
+    "issue": 695,
+    "scope": "The six good painted descents used for A-2.1. Use the positive pairing and its conjugate, the two normalized oscillators as applicable, any fixed positive Haar normalization and the given compact and kernel actions. The incoming smooth test space is the actual seed or preceding Hausdorff quotient. I155 uses D>0 and I156–157 assume D≥δ and the sizes of a painted deletion. For the second pairing require E_*>0. These are analytic implications, allowing a zero output.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyBar.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenPositive.lean",
+      "lean/CombUnipotent/Analysis/NativeConjugate.lean",
+      "lean/CombUnipotent/Analysis/NativeFirst.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeOscillator.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean",
+      "lean/CombUnipotent/Analysis/PositiveReal.lean",
+      "lean/CombUnipotent/Analysis/PositiveRealTensor.lean",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_spherical.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct restriction of the painted integral calculation to the test spaces chosen for A-2.1 in lean/blueprint/papers/lifts/same-integral.md §I157.",
+  "proof": [
+    {
+      "text": "Under I156 the two-vector inequality for the Hermitian\nform $I(y,Cx)$ identifies the null space with $V_0$\nbecause $C$ is onto. Indeed nonnegativity on\n$y+zx$ for every complex $z$ forces a vector of\nzero square to have zero pairing with $x$.\nThe descended form on $E_1=V/V_0$ is therefore\npositive definite, even if $E_1=0$. Its invariance\nand continuity follow from I155. Its unitary\ncompletion exists by the argument of I154. For\nthe next step take the conjugate space of $E_1$\nand the pairing given by the form just obtained.\nThe conjugate homeomorphism in I155 identifies\nthis pairing with precisely the pairing in (Q2)\nafter descent, so its order is $n-\\nu$.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryPositiveDiagonal",
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "ACV6",
+        "JAMSLemma84",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here are the remaining properties of $E_1$ in this\nuse. The completed projective tensor is Fréchet,\nby taking products of two countable defining\nfamilies of seminorms and then completing. The\nquotient by its closed radical is Hausdorff and\nFréchet. To see completeness use an increasing\nsequence of defining seminorms. On a Cauchy\nsequence in the quotient choose a subsequence\nwhose successive differences have lifts of size\nat most $2^{-j}$ in the first $j$ seminorms.\nThe sum of these lifts converges upstairs and\ngives the limit of the whole sequence downstairs.\nThe target acts on the wave factor alone and its\nSchwartz derivatives are continuous. On compact\ncoordinate sets any finite list of these derivatives\nis equicontinuous by the seminorm bounds for the\nSchwartz model, or by the uniform boundedness\nargument of V2. Tensoring with the identity and\nintegrating the derivative along a coordinate\nsegment give the same derivatives on the completion\nby density. Closed invariance passes them to the\nquotient by difference quotients. In particular the\nnext use can differentiate each **specified** orbit.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryPositiveDiagonal",
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "ACV6",
+        "JAMSLemma84",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For moderate growth, the seminorms of the waves\nare equivalent to the $L^2$ norms of words in\ncoordinate multiplications and derivatives. One\ndirection uses an integrable polynomial denominator.\nFor the other multiply a translated wave by a fixed\nsmooth cutoff equal to one at zero, integrate the\nmixed first derivative in all coordinates from\noutside the support up to zero and use Cauchy–Schwarz.\nExpanding by the product rule bounds the value by\nfinitely many global $L^2$ norms independently of\nthe translation. Apply this to each polynomial\nmultiple of each derivative, including the identity.\nThe zero-dimensional case is the scalar norm.\nThe letters are linear combinations of Heisenberg\nletters. Unitary covariance transforms each by the\ninverse linear change, whose entries are polynomially\nbounded in the defining matrices and inverses.\nThis gives polynomial bounds for every fixed word.\nTensor with the unchanged source and take the infima\nof the quotient seminorms to obtain moderate growth.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryPositiveDiagonal",
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "ACV6",
+        "JAMSLemma84",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Assume as in the recursion that the preceding pair\n$E_K$ on the **source** compact group is admissible\nof finite length. Use V5–6 with\nthis pair and the oscillator of I154. On generators\nthe arrow from the polynomial quotient is\n$$\n               [p\\otimes y]\\longmapsto[y\\otimes e_P(p)] .\n$$\nHere $e_P$ is the polynomial Gaussian realization\nwith its given vacuum. The source relations vanish\nby balance in I155 and differentiation, and V4\nidentifies the target actions. The image is dense\nby density in each factor. On each target compact\nisotype the finite multiplicity argument of V5 and\nW4 gives a **finite-dimensional** image,\nwhich is thus closed. Project the dense image by\nthe continuous compact projector to see that it\nis exactly that isotype of $E_1$. This also works\nin the Hilbert completion by continuity of the\ninclusion and the same projections there. Hence\nthe pair at the next stage is exactly the quotient\npair of V6. It is admissible and of finite length\nby the finite length of the polynomial lift in W4.\nNo positivity test above assumed finite length\nof its own output. Nonvanishing requires the\nseparate comparison in I86.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryPositiveDiagonal",
+        "ACV1",
+        "ACV2",
+        "ACV3",
+        "ACV4",
+        "ACV5",
+        "ACV6",
+        "JAMSLemma84",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

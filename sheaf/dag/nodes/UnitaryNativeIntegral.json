@@ -1,0 +1,100 @@
+{
+  "id": "UnitaryNativeIntegral",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/same-integral.md §I159",
+  "statement": "With the normalized pairs, concrete incoming positive spaces, orders and sizes above, the same integral and conjugation satisfy the test data for the native positive implication, the prescribed growth bound and the ensuing auxiliary test.",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "UnitaryConjugateTensors",
+    "UnitaryPrescribedIntegral",
+    "UnitaryPositiveDiagonal",
+    "UnitaryPositiveIteration",
+    "UnitaryAuxiliaryPairing",
+    "JAMSOrderTest",
+    "JAMSRadialEstimates",
+    "JAMSOscillator",
+    "ClassicalRadialWords",
+    "ACV4"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "The six good painted descents used for A-2.1. Use the positive pairing and its conjugate, the two normalized oscillators as applicable, any fixed positive Haar normalization and the given compact and kernel actions. The incoming smooth test space is the actual seed or preceding Hausdorff quotient. I155 uses D>0 and I156–157 assume D≥δ and the sizes of a painted deletion. For the second pairing require E_*>0. These are analytic implications, allowing a zero output.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyBar.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenPositive.lean",
+      "lean/CombUnipotent/Analysis/NativeConjugate.lean",
+      "lean/CombUnipotent/Analysis/NativeFirst.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeOscillator.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean",
+      "lean/CombUnipotent/Analysis/PositiveReal.lean",
+      "lean/CombUnipotent/Analysis/PositiveRealTensor.lean",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_spherical.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct restriction of the painted integral calculation to the test spaces chosen for A-2.1 in lean/blueprint/papers/lifts/same-integral.md §I159.",
+  "proof": [
+    {
+      "text": "Take the normalized Schrödinger pair\nwith the specified two compact vacuum lines and\ndual signatures. The comparison with V3–4 fixes\nboth the compact and infinitesimal actions. When\nchanging to product coordinates in I156, transport\nthe whole integral by the same isometric Schwartz\nidentification. If a character is carried on the\nsecond factor include it in the coefficient of\nthat factor. We use the following data for each\nnew row.\n\n* For the right vector space take Bar\n  and the conjugate action and pairing\n  of I154. The maps toBar and ofBar are continuous\n  mutually inverse conjugate-linear maps, so the\n  first has dense range. By (Q1) and realize_apply\n  the Lean form at $x,y$ on the input is $(y,x)_E$.\n  This is the required unitary form, including the\n  chosen source twist.\n* The orbit continuity required on the source holds\n  initially on the seed and subsequently by I157.\n  The native coefficient tests use the exponent\n  $\\mu$ of that same form. By (PI2) and the\n  comparison of $\\Psi$ with $e^{-aR}$ in (PI3),\n  the seminorm bound (PI3) is bounded by a polynomial\n  times $\\Psi^\\mu\\Xi$. This holds also for negative\n  $\\mu$ since the ratio of the two positive weights\n  is bounded above and below. A polynomial on the\n  full self-adjoint tangent space is available.\n  For source rank $r'$ use\n  $1+R\\le(1+r')(1+\\sum_j r_j^2)$ and\n  $\\sum_j r_j^2=\\operatorname{tr}_{\\mathbf C}(H^2)/(2c)$\n  on that space, by its polar eigenvalues.\n* The inequalities for positive\n  are $N\\ge\\nu'+e$ and $\\mu>\\nu'+e-N$. The first\n  holds by the last column of I156, also for compact\n  source since the subtraction is only numerical.\n  The second follows from $D\\ge\\delta>e$.\n  For the given Haar density\n  take the continuous integral $I$ characterized\n  by (Q1). The initial convergence witness for its\n  construction can be different. The product\n  tensors are dense, so two continuous extensions\n  with these pure values agree. Apply\n  prescribed_bound\n  with this $I$ and the **chosen** $\\mu$ to obtain\n  the bound at the next order. For the stored Haar\n  measure the single implication\n  ClassicalGroup.theorem_6_15\n  also returns an integral, positivity, the projection,\n  paired quotients and this bound together. In either\n  case the reduced pairing is the one in I157.\n* At the second integral use just $E_*>0$ and\n  the first integral reduction\n  with this new source. No assertion about a chosen\n  smooth dual of the second quotient enters the\n  projection of (RB14).",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryPositiveDiagonal",
+        "UnitaryPositiveIteration",
+        "UnitaryAuxiliaryPairing",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "JAMSOscillator",
+        "ClassicalRadialWords",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus the positivity theorem with a separately\nprescribed right module in #76\nis a stronger problem. For A-2.1 the direct proof\nof I154–158 and the inputs to the existing reductions\nrefer to the same two completed tensors at every step.\nThis does not assert that the reductions have been\ninstantiated in Lean.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryPositiveDiagonal",
+        "UnitaryPositiveIteration",
+        "UnitaryAuxiliaryPairing",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "JAMSOscillator",
+        "ClassicalRadialWords",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

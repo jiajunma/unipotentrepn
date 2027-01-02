@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryCutIntegral",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintednorm.tex (PI8)",
+  "statement": "For unitary σ,τ with τ satisfying the unital matrix inequality (PI7), assume the finite σ coefficient matrix is dominated by a common nonnegative bi-compact function integrable against Ξ. Its absolutely integrable diagonal pairing with the τ matrix is nonnegative.",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "WeakRegularMatrix"
+  ],
+  "proof_deps": [
+    "WeakRegularPower",
+    "ClassicalSphericalProduct",
+    "ClassicalPolarIntegration"
+  ],
+  "bmsz": {
+    "issue": 2,
+    "scope": "The positive painted steps in A-2.1. Use PI1–4 for the two actual matrix groups with any fixed positive Haar normalizations and the prescribed sheets. In PI8 take a unimodular group with the spherical product formula of XI4, a proper bi-compact symmetric height and τ satisfying PI7. In PI9–10 the fixed smooth source is paired with its conjugate using its continuous positive invariant form, including the prescribed twist. Its order μ satisfies D=μ+N−ν′≥δ.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/CombUnipotent/Analysis/NativeOscillator.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The matrix cutoff and the six splittings from the positive painted integral in chapter 31 (PI8).",
+  "proof": [
+    {
+      "text": "Let $\\sigma$ be another unitary action and\n$B_{ij}(g)=(\\sigma(g)u_j,u_i)$. Suppose all these\nentries are dominated in absolute value by a common\nnonnegative bi-compact function $F$ with\n$\\int F\\Xi_{s'}<\\infty$. We can make $F$ invariant\nunder inversion by adding its inverse translate\n$F(g^{-1})$. Convolution on $L^2(H)$ by any kernel\nbounded by $F$ has norm at most $\\int F\\Xi_{s'}$.\nIndeed for $w(x)=\\Xi_{s'}(x)>0$,\n$$\n \\int F(xy^{-1}) w(y)\\,dy\n       =w(x)\\int F(g)w(g)\\,dg .\n$$\nPut $g=xy^{-1}$, so $y=g^{-1}x$. This preserves\nHaar measure by the argument after (XI4).\nReplace $g$ by $kg$ using the left compact\ninvariance of $F$. Average $w(g^{-1}k^{-1}x)$\nin $k$ by (XI4) on the\nactual cover.\nThe result is $w(g)w(x)$ by inversion symmetry.\nThese changes hold first for nonnegative integrals,\nand the hypothesis makes the result finite.\nSymmetry of the kernel gives the identity with\n$x,y$ interchanged.\nCauchy--Schwarz in $y$ with factors $\\sqrt{w(y)}$\nand its reciprocal, followed by the two identities,\ngives the norm bound.",
+      "uses": [
+        "WeakRegularPower",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take compactly supported continuous bi-compact cutoffs\nbetween zero and one, symmetric and increasing to one,\nfor example from the matrix height in chapter 30.\nThe cutoffs times $B$ define self-adjoint matrices\n$h_j$ whose regular operators converge in norm to\na bounded positive operator $A$. Norm convergence\nfollows from the same bound applied to tails and\na finite sum of entries. Positivity follows by\ntesting on compactly supported vectors $\\phi_i$.\nThe limiting form is\n$$\n        \\left\\|\\sum_i\\int \\phi_i(x)\\,\n                       \\sigma(x^{-1})u_i\\,dx\\right\\|^2,\n$$\nby the kernel $B_{ij}(xy^{-1})$. Put $z=\\|A\\|$.\nApplying (PI7) to $-h_j$ gives\n$\\limsup\\|zI-\\tau(h_j)\\|\\le z$, since\n$0\\le A\\le zI$. Consequently\n$$\n            \\int_H\\sum_{i,j}\n                B_{ij}(g)(\\tau(g)v_j,v_i)\\,dg\\ge0           \\tag{PI8}\n$$\nwhenever the entries of this last integral are absolutely\nintegrable. Indeed take the limit of the quadratic\nforms for $\\tau(h_j)$ on the tuple of $v_i$.\nThis proves the matrix assertion directly and does\nnot infer positivity from pointwise bounds alone.",
+      "uses": [
+        "WeakRegularPower",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

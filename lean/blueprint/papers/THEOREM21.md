@@ -144,10 +144,14 @@ give the same signed coefficient, counted once per normalized
 induction. The [pair argument I83–87](lifts/doubled-pairs.md)
 uses this equality as follows.
 
-1. Supply the order on the preceding test space. The first
-   quotient is positive, possibly zero. Use that integral pair
-   as the source of the second quotient. The two applications
-   of (W4) bound the actual symbols.
+1. Pair each preceding space with its conjugate as in
+   [I154–159](lifts/same-integral.md). Use (PI7)–(PI9) to prove
+   positivity for the first pairing. Its [radical quotient](../../../sheaf/dag/nodes/UnitaryPositiveIteration.json)
+   may still be zero. Use this very pairing at order $n-\nu$
+   for the [second integral](../../../sheaf/dag/nodes/UnitaryAuxiliaryPairing.json).
+   Its ordinary convergence and the absolute double integral
+   follow from $n+m-2\nu>0$ and $D\ge\delta$ in I84.
+   The two applications of (W4) bound the actual symbols.
 2. Start from the scalar image on the given split space in
    [chapter 42](../src/chapters/written_scalarimage.tex).
    Use the two onto fibre maps (RB11), reciprocal test (RB12)

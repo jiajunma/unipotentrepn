@@ -1,0 +1,96 @@
+{
+  "id": "UnitaryPrescribedIntegral",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/same-integral.md §I155",
+  "statement": "The coefficient integral has a unique continuous pairing on the two completed tensors, still given by the absolutely convergent integral. Its radical quotients are conjugate and carry the translated order n−ν−max(δ−D,0) for this same integral.",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "UnitaryConjugateTensors",
+    "JAMSIntegralMargin",
+    "JAMSLemma68",
+    "JAMSOrderTest",
+    "ClassicalPolarIntegration"
+  ],
+  "bmsz": {
+    "issue": 2,
+    "scope": "The six good painted descents used for A-2.1. Use the positive pairing and its conjugate, the two normalized oscillators as applicable, any fixed positive Haar normalization and the given compact and kernel actions. The incoming smooth test space is the actual seed or preceding Hausdorff quotient. I155 uses D>0 and I156–157 assume D≥δ and the sizes of a painted deletion. For the second pairing require E_*>0. These are analytic implications, allowing a zero output.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyBar.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenPositive.lean",
+      "lean/CombUnipotent/Analysis/NativeConjugate.lean",
+      "lean/CombUnipotent/Analysis/NativeFirst.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeOscillator.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean",
+      "lean/CombUnipotent/Analysis/PositiveReal.lean",
+      "lean/CombUnipotent/Analysis/PositiveRealTensor.lean",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_spherical.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct restriction of the painted integral calculation to the test spaces chosen for A-2.1 in lean/blueprint/papers/lifts/same-integral.md §I155.",
+  "proof": [
+    {
+      "text": "Assume the coefficient bound (PI3) on $E$ of order\n$\\mu$ on the given pairing. Write\n$$\n D=\\mu+N-\\nu',\\quad \\delta=2c,\\quad\n a=c/2,\\quad b=c^2,\\quad L(D)=\\max(\\delta-D,0).\n$$\nHere $c=1,2$ in ordinary and starred type, and\n$\\nu',\\nu$ are from (PI1) on $A,S$. Let $D>0$.\nOn finite tensors use\n$$\n I(y\\otimes\\phi,C(x\\otimes\\psi))\n     =\\int_A (\\pi(g)y,x)_E\\,\n                (\\omega(1,g)\\phi,\\psi)\\,dg .                \\tag{Q1}\n$$\nFix one positive Haar normalization, also in the\nformation of the radical. For every $s\\in S$\nthe same integral with $\\omega(s,g)$ is the\ncoefficient after target translation of the left\ninput. By (PI2)–(PI6), including the absolute\nestimate JAMSIntegralMargin,\nits integral of absolute values is at most\n$$\n       p(y)p_1(\\phi)q(x)q_1(\\psi)\n            (1+T)^k e^{-a(n-L(D))T+bI(t)} .                  \\tag{Q2}\n$$\nHere $t$ denotes the nonnegative target polar variables,\n$T=\\sum_i t_i$ and $I(t)=\\sum_i i t_i$ with indices\nstarting at zero. The four seminorms are continuous.\nIn detail the off-diagonal minima in (PI4) cost at\nmost $I(t)+I(r)$ before multiplication by $b$, with\n$r$ the source variables. For the diagonal use\n$b\\min(t_i,r_i)\\le aL(D)t_i+aD\\min(r_i,T)$.\nAfter cancellation in the source density the decay\nin the excess is\n$\\exp(-aD\\sum_j(r_j-T)_+)$. Integrating the polynomial\nfactor on the box and its successive tails gives\nthe polynomial in (Q2). This also covers equality\n$D=\\delta$, for which $L(D)=0$.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "JAMSIntegralMargin",
+        "JAMSLemma68",
+        "JAMSOrderTest",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Sum over both finite decompositions. Taking their\ninfima gives a bound by a product of continuous\nprojective seminorms, uniform on compact sets of $s$.\nIn particular at fixed $s$ the map to $L^1(A)$ of\nthe integrand extends by completeness. For fixed\n$g,s$ the coefficient itself is a continuous\nbilinear form on the completed tensors by the\nprojective seminorm bound at those group elements.\nIt agrees almost everywhere with the $L^1$ limit.\nIndeed take convergent finite-tensor approximations\nto both inputs and a subsequence whose successive\n$L^1$ differences are summable. The sum of their\nabsolute differences is finite almost everywhere,\nand the pointwise limit is the indicated coefficient.\nThus (Q1) on the completions is still the actual\nintegral and (Q2) remains valid with projective\nseminorms. Density also gives uniqueness from (Q1).",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "JAMSIntegralMargin",
+        "JAMSLemma68",
+        "JAMSOrderTest",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The source group is unimodular by invariance of\nthe nondegenerate trace pairing on its Lie algebra.\nRight and left translations in (Q1) make simultaneous\nsource differences vanish on each side separately.\nThe target acts by the oscillator and preserves the\npairing by unitarity and commutation. On closed\nradicals put $V_0=\\ker_{\\rm left} I$ and\n$V'_0=\\ker_{\\rm right} I$. Inversion in (Q1) gives\n$$\n             I(y,Cx)=\\overline{I(x,Cy)}\\quad(x,y\\in V).\n$$\nIt suffices to check pure tensors and use continuity.\nThus $C V_0=V'_0$. The two open quotient maps give\na conjugate-linear homeomorphism on quotients, and\nthe induced pairing is nondegenerate. It is\ncontinuous since the product of the two quotient\nmaps is open. Taking infima of the two seminorms\nin the bound for the **integrated value** gives\norder $n-\\nu-L(D)$ on this pair. This last step\ndoes not require pointwise vanishing of the\nintegrand against a vector of the radical.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "JAMSIntegralMargin",
+        "JAMSLemma68",
+        "JAMSOrderTest",
+        "ClassicalPolarIntegration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

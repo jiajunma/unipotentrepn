@@ -1,0 +1,166 @@
+{
+  "id": "UnitaryPositiveDiagonal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/same-integral.md §I156",
+  "statement": "For the six painted jumps under D≥δ the integral (Q1) is nonnegative on the diagonal with the chosen conjugation, on the whole completed tensor. This includes d=ν′, the rank-zero chamber and the split plane.",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "UnitaryConjugateTensors",
+    "UnitaryPrescribedIntegral",
+    "UnitaryCutIntegral",
+    "UnitarySplitOscillators",
+    "WeakRegularPower",
+    "JAMSRadialEstimates",
+    "JAMSOrderTest",
+    "JAMSLemma68",
+    "ClassicalSphericalProduct",
+    "ClassicalSphericalBound",
+    "ACV3",
+    "ACV4",
+    "JAMSOscillator"
+  ],
+  "bmsz": {
+    "issue": 76,
+    "scope": "The six good painted descents used for A-2.1. Use the positive pairing and its conjugate, the two normalized oscillators as applicable, any fixed positive Haar normalization and the given compact and kernel actions. The incoming smooth test space is the actual seed or preceding Hausdorff quotient. I155 uses D>0 and I156–157 assume D≥δ and the sizes of a painted deletion. For the second pairing require E_*>0. These are analytic implications, allowing a zero output.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyBar.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenPositive.lean",
+      "lean/CombUnipotent/Analysis/NativeConjugate.lean",
+      "lean/CombUnipotent/Analysis/NativeFirst.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeOscillator.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean",
+      "lean/CombUnipotent/Analysis/PositiveReal.lean",
+      "lean/CombUnipotent/Analysis/PositiveRealTensor.lean",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_spherical.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct restriction of the painted integral calculation to the test spaces chosen for A-2.1 in lean/blueprint/papers/lifts/same-integral.md §I156.",
+  "proof": [
+    {
+      "text": "Use the assumptions of I155 with $D\\ge\\delta$\nand the sizes of a painted deletion. Write $x>0$\nfor the deleted row. The source and target size\nrules are $N=R_0+\\lambda_s$ and\n$n=R_0-x+\\lambda_{s'}$ for the dual size $R_0$.\nHere $\\lambda_B=1$, $\\lambda_C=\\lambda_{C^*}=-1$\nand the other shifts are zero. In a compact source\nuse the orthogonal projection onto simultaneous\ninvariants times its positive Haar mass. For a\nnoncompact source set $d=\\nu'+e$, with $e=1$ in\n**source** types $B,C^*,D^*$ and zero in the others.\nThe table of the actual splittings\nis obtained by subtracting the two size formulas.\n\n| Target | Source | $d$ | $N-d$ |\n|---|---|---|---|\n| $B$ | $M$ | $n$ | $x+1$ |\n| $D$ | $C$ | $n$ | $x+1$ |\n| $C$ | $D$ | $n-2$ | $x+1$ |\n| $M$ | $B$ | $n-1$ | $x$ |\n| $D^*$ | $C^*$ | $n$ | $x+1$ |\n| $C^*$ | $D^*$ | $n-2$ | $x+1$ |",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryCutIntegral",
+        "UnitarySplitOscillators",
+        "WeakRegularPower",
+        "JAMSRadialEstimates",
+        "JAMSOrderTest",
+        "JAMSLemma68",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The two target summands need only be nondegenerate,\nso the parity and size tests in (PI9) suffice. In the\nfirst row take the size $n$ oscillator through the\nlinear symplectic group and pull it back. The remaining\nodd block then carries the prescribed sign. For a\nproduct polarization the two Heisenberg actions factor,\nand the compact vacuum multipliers multiply by addition\nof the grading differences. Thus the scalar in comparing\nthe two implementations respects the actual compact\nand kernel action. Equivalently insert any unitary\nscalar character of comparison in the second factor,\nwhich leaves all estimates unchanged. Here the ratio\nis a scalar because the integrated Heisenberg kernels\ncontain all the rank-one Schwartz kernels, and the\ngroup law on the same preimage makes it a character\nas in (PI9). At $d=0$ this retains the scalar action.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryCutIntegral",
+        "UnitarySplitOscillators",
+        "WeakRegularPower",
+        "JAMSRadialEstimates",
+        "JAMSOrderTest",
+        "JAMSLemma68",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We detail the use of the matrix cutoff.\nFor $\\nu'>0$, take $\\tau$ the size $d$ factor on the\nsource. Its Schwartz coefficients are bounded by a\nconstant times $e^{-adR}$, $R=\\sum r_j$. For every\n$\\epsilon>0$, raising this bound to $2+\\epsilon$\nand multiplying by the source density leaves at\nmost $C_\\epsilon e^{-a\\epsilon d R}$, integrable\nsince $d\\ge\\nu'>0$. This is the dense space required\nin the convolution power proof of (PI7). Take\n$\\sigma$ the tensor of the input Hilbert action and\nthe other oscillator, retaining the character of\ncomparison. On any finite list of product vectors\nfrom the test spaces a common bi-compact majorant\nfor its coefficients is\n$$\n      C(1+R)^l e^{-a(\\nu'+\\mu+N-d)R+b I(r)}.\n$$\nThe product with $\\Xi_A$ and Haar density has at\nmost a polynomial times $e^{-a(D-e)R}$. This is\nintegrable even when $d=\\nu'$ and $D=\\delta$.\nFor the entries containing **both** factors use\nabsolute integrability from (Q2).",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryCutIntegral",
+        "UnitarySplitOscillators",
+        "WeakRegularPower",
+        "JAMSRadialEstimates",
+        "JAMSOrderTest",
+        "JAMSLemma68",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the matrix test only needs the\nspherical product identity and (PI7). Compressing\nto a compact cutoff gives a self-adjoint convolution\nmatrix since the cutoff is real and symmetric and\nthe coefficient matrix at the inverse is its adjoint.\nOne can take cutoffs equal to one for the defining\nheight at most $j$, linear down to zero at $2j$.\nTheir supports are compact since the matrices\nand inverses are bounded in closed matrix groups\nand the covers are finite. The Schur estimate in\n(PI8) shows that the regular matrices converge in\noperator norm. For the positive limit $A_0$, put\n$z=\\|A_0\\|$. Compression to the span of any vector\nand its image gives $\\|zI-A_0\\|\\le z$ by finite\nHermitian diagonalization. For any tuple $v$,\n(PI7) therefore gives\n$$\n \\liminf_j(\\tau(h_j)v,v)\n     \\ \\ge\\ \\big(z-\\limsup_j\\|zI-\\tau(h_j)\\|\\big)\\|v\\|^2\n     \\ \\ge\\ 0 .\n$$\nHere $h_j$ are the cutoff coefficient matrices\nincluding every cross entry. This works also at\n$z=0$. By absolute convergence their diagonal\npairings tend to the diagonal of (Q1) on the\ncorresponding finite tensor sum. The positivity\ncomes from the Gram square in (PI8). No claim\nthat the truncated coefficient matrices are\npositive convolution operators is needed.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryCutIntegral",
+        "UnitarySplitOscillators",
+        "WeakRegularPower",
+        "JAMSRadialEstimates",
+        "JAMSOrderTest",
+        "JAMSLemma68",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If the source is noncompact and $\\nu'\\le0$, (PI1)\nand the defining signatures leave just $O(1,1)$.\nIndeed a noncompact quaternionic pair requires at\nleast two quaternionic dimensions, and a noncompact\nsymplectic or odd orthogonal group has $\\nu'>0$.\nFor $O(1,1)$ average the whole unitary tensor over\n$\\lvert\\log\\lvert u\\rvert\\rvert\\le T$ on both signs and both swap pieces\nas at the end of (PI9). The normalized squared norm\nis the integral of the diagonal coefficient times\nthe overlap fraction, bounded by one and tending\nto one. Apply (Q2) and dominated convergence.\nThis proves nonnegativity here as well. Products\nof Schwartz waves span a dense subspace in the\njoint Schwartz topology by the product polynomial\nGaussians of V3. Use density in both projective\ntensors and continuity in I155 to obtain\n$I(y,Cy)\\ge0$ on the entire completion.",
+      "uses": [
+        "UnitaryConjugateTensors",
+        "UnitaryPrescribedIntegral",
+        "UnitaryCutIntegral",
+        "UnitarySplitOscillators",
+        "WeakRegularPower",
+        "JAMSRadialEstimates",
+        "JAMSOrderTest",
+        "JAMSLemma68",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -303,6 +303,33 @@ associated cycles play no role. The full-group restriction,
 projected equations and separation on these models still need
 formal proofs.
 
+### The conjugate at each positive step
+
+For [I154–159](lifts/same-integral.md), the corresponding
+entries of [the declaration table](jams21-calls.tsv)
+are PI3, PI5, PI6 and PI10 of chapter 31. Use [Bar.toBar](../../CombUnipotent/Analysis/IntegralCycleFamilyBar.lean)
+and [conjugatePair](../../CombUnipotent/Analysis/NativeConjugate.lean)
+with the invariant form on the preceding **actual** test
+space. Supply this surjective antilinear map to
+[SchrödingerPair.positive](../../CombUnipotent/Analysis/NativePositive.lean).
+For the stored Haar measure the declaration
+[ClassicalGroup.theorem_6_15](../../CombUnipotent/Analysis/IntegralTenPositive.lean)
+provides the integral and the bound together. For an existing
+integral retain it in [prescribed_bound](../../CombUnipotent/Analysis/NativeLift.lean)
+with the incoming exponent from (PI10). Compare the
+conjugate homeomorphism with [conjMap_pure](../../CombUnipotent/Analysis/PositiveRealTensor.lean)
+on all pure tensors and extend both inverse identities by density.
+
+The next input needs this bound on the reduced pairing,
+its order after transporting the right factor, continuity
+of the descended action and the projection of the polynomial
+pair onto all the finite types. I157 checks these separately.
+The second pairing in (RB15) uses just
+[ordinary convergence](../../CombUnipotent/Analysis/NativeFirst.lean).
+The independent dual comparison in [#76](https://github.com/jiajunma/unipotentrepn/issues/76)
+is outside this route. The identifications on the actual
+recursive inputs remain to be formalized.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use
