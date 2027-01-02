@@ -107,6 +107,21 @@ separately. It need not obstruct the positivity proof.
 See [#321](https://github.com/jiajunma/unipotentrepn/issues/321)
 and [#410](https://github.com/jiajunma/unipotentrepn/issues/410).
 
+### The scalar block on both sides of the double
+
+[I81](lifts/scalar-ranks.md) gives the rank at a signed
+top of the actual induced pair on the compact flag.
+For the combinatorial comparison use the singleton list
+in [signed_support_iff](../../CombUnipotent/Unitary/Saturation.lean).
+The two coordinates of [powers](../../CombUnipotent/Unitary/Profile.lean)
+count the two **domain** signs of a matrix power. The
+threshold in I82 is the number of old columns strictly
+higher than the inserted height, as in
+[Levi.cut](../../CombUnipotent/Orbit/LeviMerge.lean).
+The first and second tests are both equalities there.
+This avoids the full annihilator comparison at the uses
+in I34 and I36.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

@@ -50,9 +50,10 @@ two independent actions on the existing simple. The
 
 For the two unitary rows use [I33–37](lifts/unitary-columns.md)
 at [the type A application](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json).
-Only the leading symbol inequality and the double integral are
-needed for the good columns. Scalar flag insertions give positive
-columns for the paired bad heights.
+Use the leading symbol inequality and the double integral
+at the good columns. The [same scalar rank formula](lifts/scalar-ranks.md)
+gives the coefficient on the induced side of (UT7) and
+separates the flag insertions at paired bad heights.
 
 For the weak lower bound see [chapter 32, (DC3a)–(DC3j)](../src/chapters/written_paintedcycle.tex).
 [The ten claims](../../../sheaf/dag/nodes/DoubledRankInduction.json)

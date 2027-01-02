@@ -105,7 +105,10 @@ from the single doubled diagram in (UT12), with all intermediate
 signatures included in (UT7). Thus the positive test quotient
 itself has rank one, even at repeated widths. Insert the paired
 bad heights by trivial scalar characters on the individual
-complex linear blocks. The only numerical input about arbitrary
+complex linear blocks. [I81–82](lifts/scalar-ranks.md) give the
+rank in (UT7) and the disjoint supports at each insertion by
+one specialization calculation on the actual symbol. The
+ideal test then uses I40. The only numerical input about arbitrary
 competitors is the upper bound in I37. It is now supplied
 by [I76](lifts/unitary-upper.md) directly on the pairs.
 
