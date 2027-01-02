@@ -1,0 +1,160 @@
+{
+  "id": "DoubledRankInduction",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3j)",
+  "statement": "For each Y_j in (DC3) the two saturated reductions give the weak cycle of the actual induction. Summing the one-layer formula gives the prescribed signed induction on all signed indices with b copies in total, also for a zero source or a missing top.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankIndex",
+    "DoubledRankLayers",
+    "DoubledRankLattice",
+    "DoubledRankMultiplicity",
+    "DoubledRankAffine",
+    "ACS1",
+    "ACS2",
+    "ACS3",
+    "ACS4",
+    "ACB6",
+    "ACB4",
+    "ACY1",
+    "ACI1",
+    "ACD1",
+    "JAMSGoodSystem",
+    "DoubledFibreTable"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/LeviExtension/PencilSpecialRank.lean",
+      "lean/CombUnipotent/AC/ReesCycleOperators.lean",
+      "lean/CombUnipotent/LeviExtension/CycleOfAffineFamily.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3j), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "For the resulting lattice $L$, the two\npunctured identifications are on the whole\nspaces since they hold on every finite block.\nEquivalently, in each ambient block modulo\n$L$ the omitted parameter acts surjectively\nafter the other is inverted. On this Noetherian\nquotient it acts injectively by stabilization\nof the kernels of its powers. The kernel and\ncokernel sequence gives the identifications.\nFor instance after inverting $s$, put\n$C=(\\mathcal M/L)[1/s]$ in one isotype.\nSurjectivity of the chosen columns modulo $t$\ngives $C=tC$. If $tc=0$, write $c=t^m c'$\nwhere the kernels of $t^m$ and $t^{m+1}$\ncoincide. Then $t^m c'=0$, so $c=0$.\nThis gives both injectivity and surjectivity\nafter reduction of the inclusion $L[1/s]$\nmodulo $t$. The same argument with the axes\ninterchanged uses the lifts added at $(1,0)$.\nRemove $s$-power torsion from $L/tL$ to get\n$P_*$, and $t$-power torsion from $L/sL$ to\nget $Q_*$. The class comparison\nand its weak form\nuse the following equality of classes from\nS3 and S4,\n$$\n [P_*/sP_*]=[L/(s,t)L]-[(sL\\cap tL)/stL]\n           =[Q_*/tQ_*]=[\\operatorname{gr}Y_j].           \\tag{DC3j}\n$$\nIndeed multiplication by $s$ identifies the\nkernel on $L/tL$ with the intersection term,\nand $t$ gives the same term in the other order.\nFor a module killed by a power of one parameter\nthe cokernel and kernel of that parameter have\nequal classes by the successive power filtration.\nThis accounts for both torsion removals.\nThe graded embedding of $Q_*$ in\n$Y_j[t,t^{-1}]$ gives an exhaustive good\nfiltration by taking coefficients at each degree.",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankLattice",
+        "DoubledRankMultiplicity",
+        "DoubledRankAffine",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACB4",
+        "ACY1",
+        "ACI1",
+        "ACD1",
+        "JAMSGoodSystem",
+        "DoubledFibreTable"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally intersect $P_*$ with the successive\nsubmodules on the punctured axis induced by\n$(J')^iM'$. Each quotient embeds in the\ncorresponding localized module $M$ of (DC3e),\nand localizes onto it by clearing denominators.\nThus each is $s$-regular and exactness survives\nreduction. Its specialization class agrees\nwith that of $P$ by S2. Indeed both lattices\nembed in their sum and the two cokernels are\nkilled by powers of $s$, giving the same\nkernel and cokernel cancellation. The class\nidentity first holds on the nilpotent cone.\nThe symbol and compact finite multiplicity\nargument of S3 gives this common bound even\nfor the correction term. By S1 the equality\nof the two final actual modules in the class\ngroup descends to the closed rank bound of\n$x''$, since the sum of the specializations is\nsupported there. Now S5 reads each open\ncoefficient. Summing (DC3h) over (DC3b) gives\nexactly the coefficient of signed induction\nin (DC3), once for each $Y_j$. The comparison\nuses only the specified inducing characters\nand the given compact-finite modules.",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankLattice",
+        "DoubledRankMultiplicity",
+        "DoubledRankAffine",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACB4",
+        "ACY1",
+        "ACI1",
+        "ACD1",
+        "JAMSGoodSystem",
+        "DoubledFibreTable"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We check that this coefficient comparison\nalso gives equality as functions on *all*\nsigned indices. In (DC3a) put $k=\\kappa$ and\ntake the kind $\\xi^\\vee$. The\ntwo type identities\nare $Q.d=\\operatorname{ordinaryGrade}(\\xi^\\vee)$\nand $Q.\\epsilon=1$ for the orthogonal kinds,\n$-1$ otherwise. They follow by multiplying\nthe two signs in the row test above.\nEvery nonzero coefficient of $m$ comes from\na signed source diagram of columns $x'$,\nwith the middle signature and the primitive\nparities by D1. Thus $m$ satisfies the\nsupport hypothesis even when its support is\nempty. We have $\\kappa>0$, the second column\nof $x'$ is at most $\\kappa$, and $\\kappa$\nis even if the kind is starred. The two\ngrading spaces on $E+LE$ each have dimension\n$\\kappa$, by projecting $E$ to them.\nIn fact the projections are injective since\n$E\\cap LE=0$, and their images span because\n$E$ and $LE$ span the added block. Hence\nthe support calculation\ngives zero outside the fitted indices for\n$(Q,x'')$. Directly, in the insertion rule\nonly typed diagrams with the enlarged\nsignature can occur, and the chain models\nof D1 realize all of them. The weak reading\non the induced side is also zero off these\nindices by its definition. Together with\n(DC3h) this proves the required equality of\ncycles, including the zero cycle.",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankLattice",
+        "DoubledRankMultiplicity",
+        "DoubledRankAffine",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACB4",
+        "ACY1",
+        "ACI1",
+        "ACD1",
+        "JAMSGoodSystem",
+        "DoubledFibreTable"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In particular for intermediate $B,D$ use\n(DC3j) separately for each of the two inducing\ncharacters. Their weak coefficients agree\nsince the scalar does not change (DC3b).\nFor intermediate $C,M$ the two determinant\ntests belong to the lift side of (DC3).\nThere is one induction on its right. The\nexceptional degree two for the orthogonal\ndoubled space at odd positive $\\kappa-(q+d)$\nalready occurs in (DC3h). At excess one the\ndifference is $-1$ and each permitted sign\nhas coefficient one. For either starred type\nthere is again one induction, with every\nallowed split counted once. These counts\nexplain the factor $b$ in (DC3).",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankLattice",
+        "DoubledRankMultiplicity",
+        "DoubledRankAffine",
+        "ACS1",
+        "ACS2",
+        "ACS3",
+        "ACS4",
+        "ACB6",
+        "ACB4",
+        "ACY1",
+        "ACI1",
+        "ACD1",
+        "JAMSGoodSystem",
+        "DoubledFibreTable"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "DoubledRankCoordinates",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3g)",
+  "statement": "At each fitted target the reduced orbit ideal acts nilpotently on the completed central fibre. Its power layers have bases over the required orbit variables for every projection specified by the formula, including zero directions.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankIndex",
+    "DoubledRankLayers",
+    "DoubledRankCompletion",
+    "ACY1",
+    "ACY2",
+    "ACY4",
+    "ACD1",
+    "ACG5a",
+    "ACB3",
+    "ACB4",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 793,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/Orbit/Eigenflag/AffineLayerBasis.lean",
+      "lean/CombUnipotent/Orbit/Eigenflag/LinearModel.lean",
+      "lean/CombUnipotent/LeviExtension/PencilRankFormula.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3g), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "Write $O=K\\cdot T$ and let $J$ cut out\n$\\overline O\\times\\{0\\}$ in the ambient ring.\nThe image and slice equations vanish on it.\nIndeed each top matrix has an admissible plane\nby the zero-parameter paths above when the\nexceptional signs are opposite or the bit is\nzero. If the signs are equal in the exceptional\ncase, one must take some care. Over the full\ncomplex space a null plane still exists.\nTo see this, forget the grading, take all\nbottom lines from chains of length at least\n$h+2$, and in the exceptional pair of length\n$h+1$ take one isotropic line for the primitive\nsymmetric plane. The first lines are mutually\nperpendicular to the whole chosen space.\nQuotienting their perpendicular by them shortens\ntheir chains by two. On the pair, choose two\ndual isotropic generators. One loses its\nbottom and the other its top. The result is\ntwo chains of length $h$, discarded when\n$h=0$. This gives the prescribed residual\nranks in all cases. The incidence is taken\n*before* the Cartan equations.",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankCompletion",
+        "ACY1",
+        "ACY2",
+        "ACY4",
+        "ACD1",
+        "ACG5a",
+        "ACB3",
+        "ACB4",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $J_0$ be the image of $J$ in $B_0$ and\n$F=P/sP$. Its support is contained in the\ncentral fibre of the closure of (DC3d).\nIndeed every polynomial vanishing on the\nmoving bound annihilates $P$ by the Laurent\ncoefficient argument. By Y1 this gives the\nrank bounds of $x''$ on points. The exact\npower ranks hold in a neighbourhood of $T$\nin that bound, by inverting pivot minors.\nRanks on each of the two grading pieces can\nonly increase from their values at $T$ there,\nand their sums are fixed, so the signed orbit\nis fixed. Therefore a power $J^a$ kills $F$\nlocally at $T$. Use the radical criterion on\nfinitely many generators, clearing denominators\nnonzero at $T$, then complete. This proves\n$J_0^a\\widehat F=0$, including when $\\widehat F=0$.\n\nFor $u<a$ let $d_u$ be the dimension at $T$\nof the fibre of $J^uF/J^{u+1}F$.\nThese layers are locally free on $O$.\nIndeed on the reduced orbit choose a nonempty\nopen subset in one component away from all\nothers. Select a basis over its function field.\nClearing the denominators of the basis and\nof the expressions for finitely many module\ngenerators gives a free module after one more\nlocalization. Independence follows by passing\nto the field. Translation moves this open\nset to each point. Completion of a finite\npresentation now gives free modules of ranks\n$d_u$ over $B_0/J_0$, since ideal powers and\nsuccessive quotients commute with the exact\ncompletion in (DC3f).",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankCompletion",
+        "ACY1",
+        "ACY2",
+        "ACY4",
+        "ACD1",
+        "ACG5a",
+        "ACB3",
+        "ACB4",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It remains to check the *specified*\ncoefficient ring for these bases. In the\nnotation of the rank formula the\norbit directions\nin the slice satisfy\n$$\n [Q.\\mathfrak g,T]\\cap Q.\\mathfrak p\n     =[Q.\\mathfrak k,T],\\qquad\n \\mathbf C[[w_1,\\ldots,w_r]]\n       \\xrightarrow[\\ w_i\\mapsto W_i\\ ]{\\ \\simeq\\ }\n             B_0/J_0 .                                \\tag{DC3g}\n$$\nFor the first equality decompose the bracket\naccording to the involution. The bracket\nwith the noncompact summand lies in the\ncompact summand and must vanish. For the\nsecond, $B_0/J_0$ is the completion of the\nreduced orbit at $T$. By Y2 even the\nuniversal matrix over the dual numbers\nwith the orbit equations is conjugate to\n$T$. Normalize the transporter to be the\nidentity on the residue field. The argument\nworks over the dual numbers since every unit\nthere has a square root. It follows by taking\nthe linear term that all tangent vectors\ncome from the displayed compact bracket.\nConversely Cayley curves give all such vectors.\nThus the linear coordinates\n$W_i$ furnished by the theorem, whose projection\nrestricts to the identity on this tangent space,\nspan the cotangent space. They generate the\ncomplete algebra by lifting one degree at a\ntime. For injectivity restrict to the Cayley\nchart on a complement of the centralizer\nin $Q.\\mathfrak k$, with derivative the identity\nat zero. Conjugating $T$ gives a substitution\nwith invertible linear part. A nonzero series\nretains a nonzero first homogeneous term.\nThis also proves the claim with $r=0$.\nThe section in the theorem sends each $w_i$\nto precisely $W_i$ modulo $J_0$, and the\nparameter to zero on this orbit.",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankCompletion",
+        "ACY1",
+        "ACY2",
+        "ACY4",
+        "ACD1",
+        "ACG5a",
+        "ACB3",
+        "ACB4",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

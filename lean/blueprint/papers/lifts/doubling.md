@@ -353,7 +353,14 @@ $$
 Here $Y_j$ are the actual normalized inductions and the
 outside determinant on one summand preserves its weak
 ranks. The two linear characters in $B,D$ give identical
-weak cycles by 9.5. The full fibre computation of 10.5
+weak cycles by 9.5. For the precise equality on these
+$Y_j$ see [(DC3a)–(DC3j)](../../src/chapters/written_paintedcycle.tex)
+and the [layer comparison](../../../../sheaf/dag/nodes/DoubledRankInduction.json).
+There $b=r$ counts inductions. It never multiplies the two
+determinant tests for $C,M$ a second time. In the local
+rank formula take a reduced source layer. In the common
+lattice for the two axes take the whole source symbol.
+The full fibre computation of 10.5
 on the same signatures gives
 $$
                     \sum_i\operatorname{wk} L_iP_i=rY_0 .

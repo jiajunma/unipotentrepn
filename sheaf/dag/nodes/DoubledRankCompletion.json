@@ -1,0 +1,100 @@
+{
+  "id": "DoubledRankCompletion",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3f)",
+  "statement": "The image equations and the positive-coordinate slice quotient give the actual completion of this lattice with the shift in (DC3f). The parameter stays regular and reduction by it commutes with this completion.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankIndex",
+    "DoubledRankLayers",
+    "DoubledRankSections",
+    "DoubledRankLattice",
+    "ACG5a",
+    "ACFA2",
+    "PlaneReducedLayers"
+  ],
+  "bmsz": {
+    "issue": 793,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/LeviExtension/PencilRankFormula.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3f), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "The centred completion and its layers.\nLet $B$ be the completed image\nused in the formula, $I$ its\nCartan ideal and\n$B_0=B/I$. The map $R\\to B_0$ sends the\ncoordinate vector to its\ntranslate\nby $+b(T,0)$ and then to its class. We claim\n$$\n B_0\\otimes_R P=\\widehat P_{(T,0)},\\qquad\n  (\\widehat P_{(T,0)})/s=\\widehat{(P/sP)}_{(T,0)}.      \\tag{DC3f}\n$$\nHere and below these equalities are canonical\nisomorphisms. For the first it matters that the\nextra equations already annihilate $P$.\n\nIndeed in centred coordinates take the matrix\nin (DC3d) minus $T$. Its actual matrix has\n$kE$ as a null $s$-eigenplane of dimension\n$\\kappa$. On the orthogonal quotient the powers\nhave the ranks of the powers of $y$. This is\nprecisely the incidence condition\nfor every $y$ in the reduced middle bound.\nConsequently every image equation\nvanishes after this substitution, as do the\nslice equations\nsince $T$ and the total matrix are in $Q.\\mathfrak p$.\nFixing $k$ and varying $s\\ne0$ shows that\neach Laurent coefficient as a polynomial in\n$y$ is in $J'$. Indeed multiply by a power of\n$s$ and use that a nonzero polynomial in one\nvariable has only finitely many zeros. Thus\nthe substitution acts by zero on $N$ at each\n$k$, hence on $M$ and $P$. This argument\ndoes not assume that a polynomial vanishing\non the support kills an unreduced symbol.",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankSections",
+        "DoubledRankLattice",
+        "ACG5a",
+        "ACFA2",
+        "PlaneReducedLayers"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply exactness of completion for finite modules\nfrom G5a to these equations and a finite\npresentation of $P$. It identifies tensoring\nwith the ambient completion with completion\nof $P$, and the extra quotient has no effect\nby the preceding annihilation. In detail, localize\nthe polynomial module at $(T,0)$ and complete\nthe presentation. The completion of the ambient\nlocal ring maps onto $B$ with kernel generated\nby the translated image equations. Passing\nto $B_0$ adds the translated slice equations.\nEach of these generators acts by zero, so both\nquotients leave this completed module unchanged.\nApplying the same argument to multiplication by $s$ gives\n(DC3f) and injectivity of $s$ after completion.\nThis is the regularity condition of the rank\nformula. In particular no flatness of the\noperation of cutting by the Cartan slice has\nbeen assumed.\n\nFor a translation into Lean factor the map as\n$$\n R\\xrightarrow{\\alpha}\\overline R\n    \\longrightarrow B\\longrightarrow B_0.\n$$\nHere $\\overline R$ is the polynomial ring of\nthe centred chart modulo the image equations.\nThe first arrow substitutes $+b(T,0)$ and\ntakes a class. Translation by $-b(T,0)$ is\nits inverse substitution before passage to\nthe quotient. In particular $\\alpha$ is onto.\nFor $f\\in\\ker\\alpha$, its positive translate is\nan image equation. Apply the\ntwo translated vanishing statements\nto $f$ and to the *negative* translates\n$f_i$ of the differences of the coordinate\nvariables with their Cartan transforms.\nBoth use the same $T\\in Q.\\mathfrak p$ and\nthe inclusion $J'\\subseteq\\operatorname{Ann}N$\nfrom (DC3b). The resulting zero scalars\nannihilate $P$ by restriction.",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankSections",
+        "DoubledRankLattice",
+        "ACG5a",
+        "ACFA2",
+        "PlaneReducedLayers"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The middle arrow is flat. Indeed the finite\nmodule argument of G5a identifies its tensor\nfunctor on finite modules with exact completion.\nFor an arbitrary inclusion, a tensor in the\nkernel involves only finitely many vectors.\nA vanishing in the larger tensor product is a\nfinite sum of defining bilinear and balancing\nrelations. Take the submodule generated by\nall vectors appearing in those relations and\nin the tensor, intersected on the smaller\nside with the given submodule. Both terms of\nthis new inclusion are finite by Noetherianity,\nand the vanishing holds already there. Exactness\ntherefore gives injectivity in general. Apply\ntransfer of regularity\nto $\\alpha$, this flat arrow, $P$ and $s$.\nThe images of the $f_i$ in $B$ are precisely\nthe generators of $I$, by cancellation of the\ntwo shifts. The annihilation lemma\nthen gives $I(B\\otimes_R P)=0$. By\nregularity on the quotient\nwe may pass to $B_0$. The image of $s$ here\nis the scalar of the theorem because its value\non $(T,0)$ is zero. This checks the order of\nthe three maps in (DC3f).",
+      "uses": [
+        "DoubledRankIndex",
+        "DoubledRankLayers",
+        "DoubledRankSections",
+        "DoubledRankLattice",
+        "ACG5a",
+        "ACFA2",
+        "PlaneReducedLayers"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

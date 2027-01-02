@@ -1,0 +1,78 @@
+{
+  "id": "DoubledRankLayers",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3b)",
+  "statement": "The prescribed middle symbol M′ admits the reduced layers of (DC3b). Their ordinary fibres give the source weak cycle with its multiplicities and all the hypotheses of pencil_special_rank.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankIndex",
+    "ACB2",
+    "ACB4",
+    "PlaneReducedLayers",
+    "SmallerLeviFiltration",
+    "ACC8m",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/LeviExtension/PencilSpecialRank.lean",
+      "lean/CombUnipotent/Analysis/IntegralCycleOrbitRanks.lean",
+      "lean/CombUnipotent/Homogeneous/DataCover.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3b), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "Write $K$ for the full complexified compact\ncover (JP4), with the\nclassical cover property,\nand $H$ for its whole stabilizer of $E$.\nThus both subgroup inclusions in the formula\nhold, including on the real compact preimage.\nLet $M'$ be the good symbol of the specified\nmiddle input. Fix a compact-stable good filtration\nfrom a finite generating compact span. Its levels\nare preserved by the linear block, which acts here\nby a character. The degree-one symbol of every\nletter in that block is therefore zero. Take\n$J'$ to be the ideal of\n*all* polynomials vanishing on the middle\nCartan slice with power ranks bounded by $x'$.\nThis is the ideal in $\\mathtt{orbitRanks}$ even\nif the support of $M'$ omits some components.\nThe source bound and B4 give\n$$\n (J')^lM'=0,\\quad\n N_i=(J')^iM'/(J')^{i+1}M',\\qquad\n m=\\sum_{i<l}\\sum_v\\dim (N_i)_v\\,[v].                  \\tag{DC3b}\n$$\nHere $v$ runs over the indices of shape $x'$,\nand $(N_i)_v$ denotes the fibre at a representative.\nFor the first assertion each of finitely many\nideal generators has a power annihilating the\nfinite module. Sum their exponents. The layers\nare finite by Noetherianity. The last assertion\nfor $m=\\operatorname{wk} C_0$ is the reduced\nfiltration rule, or its intersection refinement\nwith a filtration using the actual support.\nThe same dimensions apply to every prescribed\nscalar twist. This proves the hypothesis\n$\\mathtt{reads}$ for\naddition over layers.\nFor each $N=N_i$ the\nslice and nilpotence tests\nfollow already from $J'N=0$. In particular the\nsingle layer cycle\nuses the ordinary fibre, with no additional\npower filtration.",
+      "uses": [
+        "DoubledRankIndex",
+        "ACB2",
+        "ACB4",
+        "PlaneReducedLayers",
+        "SmallerLeviFiltration",
+        "ACC8m",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -26,6 +26,33 @@ The small and compact cases eliminated by these equivalences remain part of the 
 3. **For the good-parity lift** [the polynomial Howe theorem](../../CombUnipotent/Howe/AlgebraicHowe.lean) gives uniqueness and recovery in case of occurrence. It allows the zero lift. The lower bound on the top cycle in (DC1)–(DC5) needs the actual two maps, the common projection and the upper bound on its kernel. See [#3](https://github.com/jiajunma/unipotentrepn/issues/3). The [positive form calculation](../../CombUnipotent/Analysis/NativePositive.lean) uses the specified integral, its normalization, the dense antilinear comparison and the two inequalities. Identify its radical quotient with the nonzero simple just obtained.
 4. **Back on the original space** integrate the positive pair for the specified group by [28 through (UH4)](../src/chapters/written_hilbert.tex) and [#808](https://github.com/jiajunma/unipotentrepn/issues/808). Prove the bound for a single compact projection in [#809](https://github.com/jiajunma/unipotentrepn/issues/809). Use it in [30, (UF1)–(UF9)](../src/chapters/written_givenform.tex) to extend the map, check the group law on the dense subspace and remove the kernel by irreducibility of the original action. This is [#810](https://github.com/jiajunma/unipotentrepn/issues/810). No equivalence of representation categories enters this route.
 
+### Which modules go into (DC3)
+
+In [chapter 32](../src/chapters/written_paintedcycle.tex) use
+the added rows of the [declaration table](jams21-calls.tsv) in
+the following order.
+
+* For the [affine family](../../CombUnipotent/LeviExtension/CycleOfAffineFamily.lean)
+  use **the entire symbol** at $(t,s)=(0,1)$.
+  Extract the isotypic coordinates before evaluating the shifts.
+  The other line $(1,z)$ uses ordinary coordinates over
+  $\mathbf C[z]_{(z)}$. A finite union of whole compact types
+  contains each specified constant section.
+* For the [local rank](../../CombUnipotent/LeviExtension/PencilRankFormula.lean)
+  use **one reduced source layer**. Take the inclusion (DC3e),
+  check annihilation before the quotient (DC3f), then use the
+  ideal of the reduced target orbit at parameter zero.
+  (DC3g) provides [bases](../../CombUnipotent/Orbit/Eigenflag/AffineLayerBasis.lean)
+  for the coordinates supplied by the theorem itself. (DC3h)
+  also follows by comparison with the enlarged lattice.
+* [Add over the layers](../../CombUnipotent/LeviExtension/PencilSpecialRank.lean)
+  only after the calculation at every fitted orbit. The
+  [two reductions](../../CombUnipotent/AC/ReesCycleOperators.lean)
+  in (DC3j) identify that sum with the weak coefficient of each
+  induced module. The applications to the actual sections remain
+  formalization tasks in [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+  and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
+
 ### How the inputs of the frequency lemmas meet
 
 Use [I30–32](lifts/frequency-application.md) in the fourth step.

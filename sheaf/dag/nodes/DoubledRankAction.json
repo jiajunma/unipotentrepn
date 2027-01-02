@@ -1,0 +1,73 @@
+{
+  "id": "DoubledRankAction",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3c)",
+  "statement": "Each reduced layer on the fixed compact stabilizer has a regular action with the precise inverse covariance (DC3c), including the two coinciding kernel elements on the product cover.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankLayers",
+    "ACC1",
+    "ACC8m",
+    "ACB2",
+    "JAMSSectionPhaseLevi",
+    "SmallerLeviFiltration"
+  ],
+  "bmsz": {
+    "issue": 793,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/LeviExtension/PencilRankFormula.lean",
+      "lean/CombUnipotent/AC/SliceAlgebra.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3c), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "The $H$-action $\\rho$ on $N$ includes the\nrestriction of the inducing scalar. The group\nstabilizes the opposite plane $LE$ as well,\nso restriction to the three blocks gives the\nmiddle and the linear actions. On the covering\nproduct the common kernel acts trivially by\nthe matching deck signs in C8m, hence this\ndefines a homomorphism on $H$. To see the\nregularity required on *that* subgroup,\nwork in a finite compact span. By C2a the\ncoefficients upstairs are polynomials in the\nblock entries, their inverses and the covering\ncoordinates with inverses. Inverse matrices are\nrestrictions of the bilinear adjoint on the full\nspace. For a square root use its equation to\nleave only exponents zero and one, absorbing\ninverse determinants by inverse entries. On the\nproduct average over the common deck kernel.\nOnly the simultaneous even or simultaneous odd\nterms survive. The two odd roots multiply to\nthe full root by the block determinant. A\nconstant determinant sign or its twist is itself\na block determinant. This puts every coefficient\nin the restricted ring,\nalso for a zero middle space. The ideal powers\nare stable since conjugation preserves all the\nrank bounds. If $r$ restricts the matrix of\n$h\\in H$ on the middle block, then for every\nlinear coordinate $b_0$ and $u\\in N$,\n$$\n \\rho(h^{-1})(X_{b_0}u)\n   =X_{b_0\\circ\\operatorname{Ad}(r)}\\,\\rho(h^{-1})u .\n                                                               \\tag{DC3c}\n$$\nIndeed symbols transform by pullback through\ninverse conjugation. Substituting $h^{-1}$\ngives the displayed order, and the same scalar\nmultiplies both sides.",
+      "uses": [
+        "DoubledRankLayers",
+        "ACC1",
+        "ACC8m",
+        "ACB2",
+        "JAMSSectionPhaseLevi",
+        "SmallerLeviFiltration"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

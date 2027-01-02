@@ -59,6 +59,19 @@ The central reduction for **unitarity** is (U1). Suppose the classes of positive
 | Full orthogonal, symplectic, metaplectic and both starred groups at good parity | [40](../src/chapters/written_tailtests.tex) gives the finite labels and two sign tests. [31](../src/chapters/written_paintednorm.tex), [42](../src/chapters/written_scalarimage.tex), [39](../src/chapters/written_rallisbound.tex) and [32](../src/chapters/written_paintedcycle.tex) give the positive, nonzero quotient with its prescribed class. [29](../src/chapters/written_polyhowe.tex) proves simplicity and recovers the input. | [33](../src/chapters/written_goodcount.tex) bounds any finite list of distinct simple pairs. The zero orbit, forbidden starred tie, last determinant choice and repeated positive tie are included. See [PG1–PG3](ac/good-pairs.md) and [PT1–PT6](ac/tail-tests.md). |
 | The same six groups after adding the paired bad rows | [38](../src/chapters/written_mixedspan.tex) constructs positive normalized inductions. Check (MS2) on continuous sections. On the ordinary rows use the separated traces of [6, §§2–5](../src/chapters/written_separation.tex). On the starred rows shorten each top diagram. | [37](../src/chapters/written_mixedbound.tex) uses [3 through (P6)](../src/chapters/written_planes.tex) on the relative flags. The number of independent columns equals the upper bound even when the residual group is empty or a line. See [MB1–MB4](ac/mixed-bound.md) and [MS1–MS4](ac/mixed-pairs.md). |
 
+### The lower bound for an occurring lift
+
+For the ordinary and starred good cases keep the lower bound
+in [(DC3)](../src/chapters/written_paintedcycle.tex) and the upper bound from (DC1) and (DC5)
+separate until the comparison on each signed orbit. The new
+[application at DC3](../../../sheaf/dag/nodes/DoubledRankInduction.json)
+uses the actual scalar extensions and (9.38) with correction A06.
+The local computation (DC3a)–(DC3h) and the two reductions (DC3i)–(DC3j)
+give the same signed coefficient, counted once per normalized
+induction. The upper bound and the geometric double count still
+enter [D6](lifts/doubling.md). Nonvanishing requires the final
+detection step on the first orbit.
+
 ## The given representation and the pair
 
 [Chapter 43](../src/chapters/written_finitepair.tex) gives two ways of entering the proof. For the uniform mathematical argument use all ten rows. For the formalization first use the proved reductions (JP1) and (JP2). They omit several entire series of parameters. A positive-dimensional metaplectic group still requires the principal dual case. The reduction on classical groups uses [the finite-piece criterion](../../CombUnipotent/Theory/JAMSPieceReduction.lean).

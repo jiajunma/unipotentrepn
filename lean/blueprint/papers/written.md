@@ -20,6 +20,11 @@ projection bound follow [S1–8](lifts/one-frequency.md) and
 [I30–32](lifts/frequency-application.md). The last step is
 [L8–9](lifts/compact-sum.md) on the given space.
 
+For the weak lower bound see [chapter 32, (DC3a)–(DC3j)](../src/chapters/written_paintedcycle.tex).
+[The ten claims](../../../sheaf/dag/nodes/DoubledRankInduction.json)
+feed the [two sums](../../../sheaf/dag/nodes/ACE5.json).
+The two inductions in $B,D$ and the two lift tests in $C,M$ have distinct roles.
+
 The separate reader starts at chapter 8, keeps the original chapter numbers and ends with the form on the given action in chapter 30. The [open verification task](https://github.com/jiajunma/unipotentrepn/issues/707) concerns the formal proof.
 
 [Integrating a positive pair](../../../sheaf/dag/nodes/IntegratePositivePair.json)

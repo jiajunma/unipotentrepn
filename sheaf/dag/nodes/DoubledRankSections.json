@@ -1,0 +1,88 @@
+{
+  "id": "DoubledRankSections",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3d)",
+  "statement": "On these actual sections the affine operator induces (DC3d) on the entire middle symbol. After inversion of s the induced reduced layers are exactly the Laurent covariants of the stated operator action.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankLayers",
+    "DoubledRankAction",
+    "CompactSectionAction",
+    "JointSymbolAction",
+    "ACC3",
+    "SmallerLeviFiltration",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "issue": 793,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/LeviExtension/CycleOfAffineFamily.lean",
+      "lean/CombUnipotent/LeviExtension/PencilRankFormula.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3d), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "Constructing the localization map.\nUse the induction on the fixed pair of C3.\nDenote the grading operator of the Witt blocks\nby $A$, with eigenvalues $1,0,-1$. Twist by\n$|\\det_{\\mathbf C}(p|_E)|^{2z}$, taking the\ngiven parameter as zero. Its derivative is\n$\\operatorname{tr}(AU)$ on the Levi, since\nthe two outside infinitesimal blocks are\nnegative transposes and the first trace is\nreal on the real Lie algebra. In the notation\nof C4 the operator $t\\pi_{s/t}(Y)$ is\n$$\n -tR_Z+t(d\\sigma(U)+d\\log D_{\\!P}(U))\n                  +s\\operatorname{tr}(AU).\n$$\nHere $D_{\\!P}$ is the positive half modulus,\nand $Z+U$ is $\\operatorname{Ad}(k^{-1})Y$\nmodulo the radical. On reducing the Rees\nmodule modulo $t$ only the raised middle\nsymbol and the last summand survive. The\ntrace pairings of $A,y$ with the compact\nand radical summands vanish. Thus the total\nmatrix and parameter on this axis are\n$$\n  (k,y,s)\\longmapsto\n       (\\operatorname{Ad}(k)(sA+\\widetilde y),s),       \\tag{DC3d}\n$$\nwhere $\\widetilde y$ is zero off the middle.\nThe sign is positive for $F(kh)=\\rho(h^{-1})F(k)$.\nThis calculation holds on the entire symbol,\nbefore reduction by $J'$.",
+      "uses": [
+        "DoubledRankLayers",
+        "DoubledRankAction",
+        "CompactSectionAction",
+        "JointSymbolAction",
+        "ACC3",
+        "SmallerLeviFiltration",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Invert $s$ and take the filtration (DC3b).\nCompact averaging is exact on the finite spans,\nso for $N=N_i$ the resulting piece $M$ is the\nregular covariant module\nwith values in $N[s,s^{-1}]$. More explicitly,\ntensoring the Laurent ring of the effective\ncoefficient algebra with $N$ gives a direct sum\nof copies of $N$ indexed by the integer powers\nof $s$. The degree action\nof $\\rho(h^{-1})$ is coefficientwise in this\nidentification and is invertible. Equations\n(DC3c) and (DC3d) show that the coefficients\nof the total matrix act on this space by\ncovariant multiplication.",
+      "uses": [
+        "DoubledRankLayers",
+        "DoubledRankAction",
+        "CompactSectionAction",
+        "JointSymbolAction",
+        "ACC3",
+        "SmallerLeviFiltration",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

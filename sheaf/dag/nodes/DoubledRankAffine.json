@@ -1,0 +1,144 @@
+{
+  "id": "DoubledRankAffine",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3i)",
+  "statement": "Using M′ before taking reduced layers, the constant sections, evaluation maps, two block coordinate systems and differential of (DC3i) meet the affine family hypotheses on the actual Y_j. A common lattice and finite length follow even at a reducibility point.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankLayers",
+    "DoubledRankAction",
+    "DoubledRankSections",
+    "ACC1",
+    "ACC3",
+    "ACC6",
+    "ACC7",
+    "ACCLF3",
+    "JointSymbolAction",
+    "CompactSectionAction",
+    "LeviPuncturedGenerators",
+    "ACFA2",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/LeviExtension/CycleOfAffineFamily.lean",
+      "lean/CombUnipotent/AC/SliceAlgebra.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3i), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "Which specialization computes the induced cycle.\nWe now identify the answer summed over $i$\nwith the weak coefficient of $Y_j$. In this\nstep use the whole $M'$ for the symbol of the\nmiddle input $X$, before the powers of $J'$.\nFor clarity we give the arguments of the\naffine family theorem.\nWrite $\\mathcal I$ for the constant vector\nspace of compact sections with action $\\pi_z$.\nThus $Y_j=(\\mathcal I,\\pi_0)$. Let\n$\\mathcal O=\\mathbf C[z]_{(z)}$ and take\n$$\n \\mathcal B=\\mathcal O\\otimes\\mathcal I,\\qquad\n \\mathcal M=\\left(\\mathbf C[K]\\otimes\n          \\bigoplus_{v\\ge0}F_vX\\,t^v\\right)^H[s]\n          \\ \\subset\\ \\mathbf C[t,s]\\otimes\\mathcal I .\n                                                               \\tag{DC3i}\n$$\nUse the local evaluation\nat $(t,s)=(1,z)$ followed by inclusion in\n$\\mathcal B$. The coefficient map is exactly\nthis substitution. Lie operators are\n$\\pi_z$ on $\\mathcal B$ and $t\\pi_{s/t}$\non $\\mathcal M$, with the same compact\ntranslations. Brackets and covariance on the\nline follow by differentiating the normalized\naction, or by comparing coefficients for\nall complex values of $z$. The restriction to\ncompact directions has no $z$ term. These\ngive the pair axioms over\n$\\mathbf C$ on $\\mathcal B$. Indeed the compact\ncoefficients, after multiplying by the vacuum,\nhave a polynomial term and a vacuum times a\npolynomial by (JP4) and the two-sheet reduction\nin (DC3c). For the derivative use the Cayley\ncurve with argument $uZ/2$ and the root\ncontinuous at one, extended arbitrarily away\nfrom zero. Constant compact coefficients have\nthe required derivative there, and multiplying\nby fixed elements of $\\mathcal O$ preserves it.\nBoth actions commute with the local scalars.\nMultiplication by $z$ is injective. Evaluation\nat zero identifies the fibre with $\\mathcal I$\nand its constant sections\nare equivariant and generate $\\mathcal B$.\nThe fibre has finite compact multiplicities\nby the evaluation bijection of C3. No such\nfiniteness over $\\mathbf C$ on the entire\nlocal module is required.",
+      "uses": [
+        "DoubledRankLayers",
+        "DoubledRankAction",
+        "DoubledRankSections",
+        "ACC1",
+        "ACC3",
+        "ACC6",
+        "ACC7",
+        "ACCLF3",
+        "JointSymbolAction",
+        "CompactSectionAction",
+        "LeviPuncturedGenerators",
+        "ACFA2",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use $\\mathcal I$ for the auxiliary coefficient\nspace of the embedding in (DC3i). Its compact\naction is rational by the same calculation.\nThe embedding is injective by the inclusions\n$F_vX\\subset X$. The\ntotal degree projections\nrestrict to $\\mathcal M$, and the operator\nformula preceding (DC3d) is $t$ times a fixed\nendomorphism of $\\mathcal I$ plus $s$ times\nanother. Choose bases in the finite multiplicity\nspaces adapted to the $F_vX$ filtration by\nevaluation at one. Include a basis of the\ncompact type itself. A vector first appearing\nat $v$ gives a free generator $t^vu$ of\nshift $v$. This follows by expanding the\ncoefficients of each monomial in that basis.\nTake blocks indexed by finite sets of whole\nisotypes. Extract the indicated rows and\nreinsert them with their shifts. Extraction\nafter insertion is identity. Total degree $a$\nextracts degree $a-v$ in a row of shift $v$,\nzero for $a<v$. The block projector sends\neach vector into the span of its translates\nby complete reducibility on that finite span.\nSum the singleton projectors over the support\nof a vector to recover it, and use the union\nof the support as a single block for its\nconstant section. This includes empty support.\nOn the local line all shifts evaluate to one,\nso ordinary basis coordinates on $\\mathcal B$\ngive the required rows at $(1,z)$.",
+      "uses": [
+        "DoubledRankLayers",
+        "DoubledRankAction",
+        "DoubledRankSections",
+        "ACC1",
+        "ACC3",
+        "ACC6",
+        "ACC7",
+        "ACCLF3",
+        "JointSymbolAction",
+        "CompactSectionAction",
+        "LeviPuncturedGenerators",
+        "ACFA2",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the other rows first reduce modulo $t$\n*inside* $\\mathcal M$ and then set $s=1$.\nThe resulting map $\\sigma$ takes values in\nregular functions on $K$ with values in $M'$,\nwith inverse right action of $H$. It kills\n$t\\mathcal M$ and is unchanged by multiplying\nby $s$. The shifted generator goes to the class\nof $u$ at its first level, including at positive\nshift. By exact compact projection these classes\nare a basis of the covariant space. Extend their\ncoordinate functionals from this subspace to\nall functions by a vector space complement.\nThey give exactly the block coordinates at\n$(0,1)$. The finite module $M'$ has nilpotent\nsupport by the source bound. Every equation\nof its linear Cartan slice acts by zero, since\ncompact directions preserve levels and the\nideal of a subspace is generated by its\nannihilating linear forms. To check this\nalso for the presentation with one variable\nfor every linear form, first impose the\nlinear relations expressing each such variable\nin a fixed coordinate basis. These relations\nact by zero by linearity of the symbol.\nIn coordinates adapted to the slice set the\ntransverse coordinates to zero. The remaining\npolynomial is identically zero since it vanishes\nat every complex point of a vector space. Thus\nthe original equation kills $M'$ itself, even\nif its nilpotent support has thickening.\nFor a matrix\nfunctional $\\lambda$ choose the trace direction\nof its restriction to $Q.\\mathfrak p$. This is\npossible by nondegeneracy of the trace pairing\nthere. Equation (DC3d) at $s=1$ gives its action\non $\\sigma$ as the scalar\n$\\lambda(\\operatorname{Ad}(k)A)$ plus the\nmiddle symbol for\n$\\lambda\\circ\\operatorname{Ad}(k)\\circ\n(y\\mapsto\\widetilde y)$. This verifies the\nlast operator hypothesis on the unreduced\nmodule.",
+      "uses": [
+        "DoubledRankLayers",
+        "DoubledRankAction",
+        "DoubledRankSections",
+        "ACC1",
+        "ACC3",
+        "ACC6",
+        "ACC7",
+        "ACCLF3",
+        "JointSymbolAction",
+        "CompactSectionAction",
+        "LeviPuncturedGenerators",
+        "ACFA2",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The theorem now gives finite length and a\ngraded finite operator lattice with both\npunctured comparisons. To explain why the\nfirst conclusion is available at a reducibility\npoint, C6 first chooses lifts generating after\ninverting $s$. A full minor at $(0,1)$ in\neach block is homogeneous with its prescribed\nshifts, hence is nonzero as a polynomial at\n$(1,z)$. Thus the image over $\\mathcal O$ is\na full lattice in each block. Its fibre modulo\n$z$ is finitely generated with finite compact\nmultiplicities, so CLF4 or the\nalgebraic length criterion\napplies to this auxiliary fibre. Its decreasing\nimages from intersection with $z^a\\mathcal B$\nvanish eventually on each block, hence vanish\nsimultaneously by finite length. Cancelling\n$z$ successively now puts a common power of\n$z$ times $\\mathcal B$ in the image. This\ngives finite generation at zero by Noetherianity.\nOne may adjoin lifts of actual generators at\nzero, as in C7. This avoids any prior length\nassumption on $Y_j$.",
+      "uses": [
+        "DoubledRankLayers",
+        "DoubledRankAction",
+        "DoubledRankSections",
+        "ACC1",
+        "ACC3",
+        "ACC6",
+        "ACC7",
+        "ACCLF3",
+        "JointSymbolAction",
+        "CompactSectionAction",
+        "LeviPuncturedGenerators",
+        "ACFA2",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

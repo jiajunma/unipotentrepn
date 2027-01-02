@@ -1,0 +1,101 @@
+{
+  "id": "DoubledRankMultiplicity",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintedcycle.tex (DC3h)",
+  "statement": "For a single reduced source layer the sum of completed layer ranks at T equals the signed induction coefficient (DC3h). This includes the missing branch and accounts for each surviving root once.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "ACPlaneFamily",
+    "ACReesSpecialization"
+  ],
+  "proof_deps": [
+    "DoubledRankLattice",
+    "DoubledRankCompletion",
+    "DoubledRankCoordinates",
+    "ACY5",
+    "ACY6",
+    "PlaneFreeFibre",
+    "LeviPuncturedFibres",
+    "ACB4",
+    "ACS2",
+    "ACS1",
+    "ParabolicPlaneWeak"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "Chapter 32, (DC3) in JAMS Theorem 2.1. Good descent, intermediate size at least two, source bounded by its stated shape, matching central sector and the specified scalar Levi extensions with the common twist. Work on all actual compact components. Use a single reduced source layer for (DC3c), (DC3e)–(DC3h) and the full middle symbol for (DC3i)–(DC3j).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/doubling.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/compact-fibres.md",
+      "lean/blueprint/papers/ac/compact-generation.md",
+      "lean/blueprint/papers/ac/compact-length.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/blueprint/papers/ac/induction-proof.md",
+      "lean/CombUnipotent/LeviExtension/PencilRankFormula.lean",
+      "lean/CombUnipotent/LeviExtension/PencilBranchFormula.lean",
+      "lean/CombUnipotent/LeviExtension/PencilSpecialRank.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex"
+    ]
+  },
+  "proof_origin": "Application on the actual doubled sections in chapter 32, (DC3h), with the integral signed coefficients of corrected A-9.5.",
+  "proof": [
+    {
+      "text": "Consequently the completed bases just\nconstructed are bases of the required layers\nfor the map in the theorem, for *every*\nchoice of its projection. Take $K$ in that\ntheorem to be $J_0$, $n$ there to be $a$,\nand extend $u\\mapsto d_u$ by zero. We obtain\n$$\n \\sum_{u<a}d_u=\n \\left(\\operatorname{Ind}_{\\kappa}\n           \\operatorname{pencilRankCycle}(N_i)\\right)_{[T]} .\n                                                               \\tag{DC3h}\n$$\nTo verify (DC3h) directly, pass back through\n(DC3f). Exactness of completion identifies\neach $d_u$ with the fibre dimension of the\ncorresponding layer of $F$ before completion.\nTheir sum is the weak coefficient of $P/sP$\nat $T$, by the same reduced filtration rule\nas in (DC3b). Compare $P$ with the enlarged\nlattice in the proof of (DC3) above. The\nquotient is killed by a power of $s$, so its\nkernel and cokernel for multiplication by $s$\nhave equal classes, by filtration by powers.\nHence the two specializations have equal\ncoefficients. On the enlarged lattice the\nspecial fibre is already reduced along this\norbit in the sense that the orbit ideal acts\nby zero. Its rank at $T$ is the sum over\nthe surviving roots, each contributing the\nordinary dimension of the corresponding\nmiddle fibre of $N_i$. If there is no root\nthe coefficient vanishes. The inverse diagram\nand these root counts are precisely the\nsigned induction on the right of (DC3h).\nThus the local calculation gives the same\ninteger whether we use the completed bases\nor the enlarged lattice.",
+      "uses": [
+        "DoubledRankLattice",
+        "DoubledRankCompletion",
+        "DoubledRankCoordinates",
+        "ACY5",
+        "ACY6",
+        "PlaneFreeFibre",
+        "LeviPuncturedFibres",
+        "ACB4",
+        "ACS2",
+        "ACS1",
+        "ParabolicPlaneWeak"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The left hand side reads all the layers\nat a point of one component. Multiplying by\nthe number of components or taking the\ndimension of $F/JF$ alone would change\nthis expression in general.",
+      "uses": [
+        "DoubledRankLattice",
+        "DoubledRankCompletion",
+        "DoubledRankCoordinates",
+        "ACY5",
+        "ACY6",
+        "PlaneFreeFibre",
+        "LeviPuncturedFibres",
+        "ACB4",
+        "ACS2",
+        "ACS1",
+        "ParabolicPlaneWeak"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
