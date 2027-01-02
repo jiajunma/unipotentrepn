@@ -337,6 +337,24 @@ class GuidanceTests(unittest.TestCase):
                       dict(role="statement"), dict(module="CombUnipotent.Other")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_coordinates_carriers_and_translates(self):
+        for module, prompt, hint, text in (
+                ("LeviExtension.InducedShearAbsolute",
+                 "realFrameEntry levi_frame_coordinate",
+                 "frame_coordinate", "Module.Basis.coord_apply"),
+                ("JInduction.JDualExclude", "rightAction right_dual_split",
+                 "coherent_carrier", "Coh (P.system c.χ lam)"),
+                ("Unitary.UFDomainTranslate", "smul_sum",
+                 "unitary_translate", "Finset.smul_sum")):
+            req = request(module="CombUnipotent." + module, prompt=prompt)
+            got = guided(req, self.filter)
+            self.assertIn(hint, got["guidance"])
+            self.assertIn(text, got["prompt"])
+            self.assertEqual(got["goal"], req["goal"])
+            for patch in (dict(module="CombUnipotent.Other"), dict(role="statement"),
+                          dict(prompt="radicalCoordinate rightAction smul_comm")):
+                self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_right_action_and_dual_prompts(self):
         for prompt, hint, text in (
                 ("Subgroup.mem_top", "subgroup_element", "Subgroup.mem_top (g⁻¹)"),

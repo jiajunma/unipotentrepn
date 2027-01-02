@@ -647,6 +647,33 @@ and reduction of integral expressions. The same tests cover explicit
 subgroup elements, the algebra basis in an induction and the
 orientation of the matrix power formula observed in the next scope.
 
+## Right duals and real contraction
+
+For [#885](https://github.com/jiajunma/unipotentrepn/issues/885)
+and [#809](https://github.com/jiajunma/unipotentrepn/issues/809),
+K880A and K880B cover 14 results on the right action and 10 on
+contraction. The 24 Kimi proofs took 32 deliveries. Kimi supplied
+all 14 ordinary statements on their first delivery. Codex supplied
+10 selected statements. The preview in 4949339 and export in
+4949491 agree byte for byte. The role audit ran in 4949500.
+The export from 4949269 covers only this selection.
+
+The original attempt to derive injectivity omitted a hypothesis at
+a call to a splitting lemma. Job 4949220 isolated the missing
+argument. The proof of support now uses simplicity on the full
+group to deduce injectivity from a nonzero map, then takes one
+retraction detecting every nonzero vector. The four attempts at
+the previous auxiliary remain charged. Neither the passage from
+the quotient nor the first degree of the original type follows
+from that retraction alone.
+
+The conjugation argument uses the same matrix coefficients in the
+test and in the contracting element. The trace identities are needed
+only up to the matrix size. The exclusion result keeps the hypotheses
+on the words, vectors and transport. Job 4949228 passed 52 prompt
+tests including explicit coherent carriers, real frame coordinates
+and scalar rewrites in the unitary translate.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

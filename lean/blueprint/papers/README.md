@@ -103,6 +103,8 @@ conditions.
 [The first column](joseph/first-column.md) attains the given degree.
 [The separation argument](joseph/degree-separation.md) excludes all
 other supported simple types through that degree at full integral group.
+[The right dual](joseph/right-dual.md) detects the dual of a simple
+constituent of the principal span and applies this separation bound.
 The [right multiplicity comparison](joseph/coset-types.md) transfers
 the two-witness order and sign reversal to the ambient basis.
 The [comparison with projectives](joseph/lefschetz.md)
@@ -177,6 +179,8 @@ bounds and approximate eigenvector estimates.
 powers. [The conjugation bound](lifts/frequency-conjugates.md) forces
 a coordinate of size at least one in each translate, under the stated
 hypotheses on the scaled words and vectors.
+[Real contraction](lifts/frequency-contraction.md) excludes those
+simultaneous witnesses when the trace and transport hypotheses hold.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.

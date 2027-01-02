@@ -2525,6 +2525,32 @@ the hypotheses of the individual declarations.
 | K879A | c2a93ec41e | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949124, record check 4949135. |
 | K879B | c2a93ec41e | 16 | 16 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949122, record check 4949135. |
 | K879C | c2a93ec41e | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949121, record check 4949135. |
+| K880A | 0f92beca14 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949533, record check 4949647. |
+| K880B | 0f92beca14 | 10 | 10 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949511, record check 4949647. |
+
+K880A and K880B check [the right dual](joseph/right-dual.md)
+for [#885](https://github.com/jiajunma/unipotentrepn/issues/885)
+and [real contraction](lifts/frequency-contraction.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4949384 checked the sources of `0f92beca14ea85de91b3adaad0a97367ac603db0`. Strict coverage, the
+library build, Audit on 166,314 declarations in 18,990 modules, Reader
+on 68,094 names in 833 chapters and the downstream test passed.
+All 24 theorems passed fresh replay with only the allowed axioms.
+Job 4949624 compared the frozen and integrated sources. Job 4949647
+checked the exact records. Export 4949491 and role audit 4949500
+cover 24 Kimi proofs from 32 deliveries, 14 ordinary Kimi statements
+from 14 deliveries and 10 selected statements by Codex. See the
+[controller review](../../../sheaf/PRODUCTION.md#right-duals-and-real-contraction).
+
+For the full integral group a nonzero intertwiner into the principal
+span detects the dual type. The separation bound still requires
+the line, order and rank hypotheses. Passage from the quotient,
+comparison of first degrees and identification of the geometric
+data remain separate. The contraction argument excludes the
+simultaneous scaled witnesses under the stated operator,
+trace and transport hypotheses. Construction of the witnesses,
+projection nonvanishing and integrated positivity remain open here.
 
 K879A through K879C check
 [the first column](joseph/first-column.md) and

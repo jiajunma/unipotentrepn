@@ -277,6 +277,28 @@ COLUMN_ZERO = (
      "space and use Module.finrank_eq_zero_of_subsingleton ℂ _. "
      "Module.finrank_pos_iff requires a finite module."),
 )
+FRAME_COORDINATE = (
+    ("frame_coordinate", "Use Module.Basis.coord_apply or b.coord_apply, "
+     "not the unqualified Basis.coord_apply. Comparing the two real trace "
+     "coordinates needs realFrameEntry and radicalCoordinate unfolded together. "
+     "After evaluating the equality of linear maps with LinearMap.congr_fun, "
+     "try exact before simp. Unfolding just one side can make simpa fail."),
+)
+COHERENT_CARRIER = (
+    ("coherent_carrier", "When applying a representation lemma to "
+     "rightAction P c lam, give its carrier explicitly, e.g. "
+     "(Y := ↥(Coh (P.system c.χ lam))) for the codomain of right_dual_split. "
+     "The instance for i ≠ 0 can otherwise be stuck. Use "
+     "Representation.IntertwiningMap.isIntertwining A B q g x "
+     "with both representation arguments."),
+)
+UNITARY_TRANSLATE = (
+    ("unitary_translate", "Use Finset.smul_sum and map_sum. Inside sum_congr, "
+     "rewrite just the chosen pair of scalars with rw [smul_comm a b]. "
+     "Using smul_comm as a general simp rule can loop. To simplify T 1 x "
+     "for a group action by linear isometry equivalences, apply congrArg "
+     "(fun L => L x) to map_one T with the type of L given, then use rfl."),
+)
 SUBGROUP_ELEMENT = (
     ("subgroup_element", "Subgroup.mem_top takes the element explicitly. "
      "For g⁻¹ ∈ (⊤ : Subgroup G), use exact Subgroup.mem_top (g⁻¹). "
@@ -468,7 +490,17 @@ def guided(request, sensitive):
                 and "LinearMap.toMatrix" in text
                 and ("toMatrix_pow" in text or "Matrix.trace" in text and "^" in text)):
             rules = MATRIX_POWER + rules
+        if (module.startswith("CombUnipotent.LeviExtension.Induced")
+                and "realFrameEntry" in text
+                and ("radicalCoordinate" in text or "levi_frame_coordinate" in text)):
+            rules = FRAME_COORDINATE + rules
+        if (module.startswith("CombUnipotent.Unitary.UF")
+                and ("smul_sum" in text or "frequency_domain_translate" in text)):
+            rules = UNITARY_TRANSLATE + rules
         if module.startswith("CombUnipotent.JInduction."):
+            if ("rightAction" in text and ("right_dual_split" in text
+                                           or "Coh (P.system" in text)):
+                rules = COHERENT_CARRIER + rules
             if ("Subgroup.mem_top" in text or
                     "integralGroup" in text and "= ⊤" in text and "⁻¹" in text):
                 rules = SUBGROUP_ELEMENT + rules
