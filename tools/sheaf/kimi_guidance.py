@@ -283,9 +283,24 @@ SPAN_STEPS = (
      "For a subrepresentation S, change each membership goal to membership "
      "in S.toSubmodule before applying its zero_mem, add_mem or smul_mem."),
 )
+BASAL_STABILITY = (
+    ("basal_stability", "Use the two projections of both_preserve for stability "
+     "of the principal span. The calls Z.double_left P c lam u and "
+     "Z.double_stable P c lam u use the two actions and the basis. If an old "
+     "interface requests VermaNumbers here, check the imported declaration "
+     "and report the mismatch. Keep the original hypotheses."),
+)
+BASAL_DISJOINT = (
+    ("basal_disjoint", "For disjoint spans of subsets of one basis b, pass "
+     "Set.disjoint_left.mpr to b.linearIndependent.disjoint_span_image "
+     "with explicit (s := S) (t := T). This avoids reducing the concrete "
+     "coordinate representation. For images use Submodule.disjoint_map "
+     "with the injectivity proof and then disjointness of the source spans."),
+)
 BASAL_SPACE = (
     ("basal_space", "For the coherent basis give (V := Coh (P.system c.χ lam)) "
-     "explicitly to basal, in_basal and basis_stable. For Preserves use "
+     "explicitly to basal, in_basal and basis_stable. In basis_stable pass "
+     "the implicit basis and label set as (b := b) (S := S). For Preserves use "
      "(E := Coh (P.system c.χ lam)). Retain the subtype module instance."),
 )
 CHART_COMPOSITION = (
@@ -387,6 +402,11 @@ def guided(request, sensitive):
             if "Coh (P.system c.χ lam)" in text and any(
                     k in text for k in ("basal", "Preserves", "strictSpan")):
                 rules = BASAL_SPACE + rules
+            if "doubleSpan" in text and any(
+                    k in text for k in ("double_left", "double_stable", "both_preserve", "Preserves")):
+                rules = BASAL_STABILITY + rules
+            if "Disjoint" in text and "basal" in text:
+                rules = BASAL_DISJOINT + rules
             if "Submodule.iSup_induction" in text:
                 rules = SUBMODULE_SUPREMUM + rules
             if "∃!" in text and ".1" in text and ".2" in text and " - " in text:

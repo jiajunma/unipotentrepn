@@ -2515,6 +2515,44 @@ the hypotheses of the individual declarations.
 | K876A | b0c71719fc | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946895, record check 4946912. |
 | K876B | b0c71719fc | 25 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946892, record check 4946912. |
 | K876C | b0c71719fc | 21 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946893, record check 4946912. |
+| K877A | 0caea13a4e | 21 | 22 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947187, record check 4947237. |
+| K877B | 0caea13a4e | 24 | 24 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947174, record check 4947237. |
+| K877C | 0caea13a4e | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947175, record check 4947237. |
+| K877D | 0caea13a4e | 7 | 37 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4947188, record check 4947237. |
+
+K877A through K877C check [the two actual basal spans](joseph/basal-split.md)
+for [#881](https://github.com/jiajunma/unipotentrepn/issues/881),
+[the product homeomorphism](parabolic/levi-homeomorphism.md)
+for [#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[the frequency sequence](lifts/frequency-sequence.md)
+for [#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+K877D rechecks the 37 declarations in Detection and its six
+downstream owners after removing the unused Verma multiplicity
+instance from the two principal stability signatures. The earlier
+authors and proof bodies are unchanged. The root import is included
+in the build and Audit.
+
+Job 4947089 checked the sources of `0caea13a4eaa89a11dae8e28f6b420e5d10f772b` with strict coverage, the
+library build, Audit on 166,167 declarations in 18,856 modules, Reader on
+67,959 names in 822 chapters and the downstream test. All 103 targets
+passed fresh replay with only the allowed axioms. Jobs 4947225 and
+4947237 checked the source comparison and the records. SHEAF 4946909
+and 4947066, export 4947087 and attribution check 4947132 give 63
+Kimi proofs in 74 deliveries and 42 ordinary Kimi statements in
+43 deliveries. Codex supplied 21 selected statements and three
+definitions. See the [controller review](../../../sheaf/PRODUCTION.md#basal-stability-and-the-lifted-chart)
+for the two unchanged rechecks and the archived resource failure.
+
+The actual principal span splits into the cell and strict spans.
+The right action is integral. The full right ideal assertion needs
+the full integral group. [#882](https://github.com/jiajunma/unipotentrepn/issues/882)
+applies this reduction on the first homogeneous space. The lift
+requires the stated real slices, group preimages and lift data.
+The two translations and weak cycles remain separate. The sequence
+uses the given uniform estimates and first positive output.
+The action, projection, estimates and the positive pair in
+[#808](https://github.com/jiajunma/unipotentrepn/issues/808)
+still need their application proofs.
 
 K876A through K876C cover [the first matrix block](joseph/path-block.md)
 for [#880](https://github.com/jiajunma/unipotentrepn/issues/880),

@@ -84,6 +84,25 @@ class GuidanceTests(unittest.TestCase):
                           dict(prompt=f"{ty} X"), dict(prompt="Matrix κ κ ℂ")):
                 self.assertNotIn("matrix_borel", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_basal_stability_and_support(self):
+        for key, prompt, needle in (
+            ("basal_stability", "Z.doubleSpan P c lam u, double_left", "both_preserve"),
+            ("basal_stability", "Preserves σ (Z.doubleSpan P c lam u)", "VermaNumbers"),
+            ("basal_disjoint", "Disjoint (basal b S) (basal b T)", "disjoint_span_image"),
+            ("basal_space", "Coh (P.system c.χ lam) and basal b S", "(b := b) (S := S)"),
+        ):
+            req = request(module="CombUnipotent.JInduction.JBasalMap", prompt=prompt)
+            before = req.copy()
+            got = guided(req, self.filter)
+            self.assertEqual(before, req)
+            self.assertIn(key, got["guidance"])
+            self.assertIn(needle, got["prompt"])
+            self.assertTrue(got["prompt"].endswith(prompt))
+            for patch in (dict(role="statement"), dict(module="CombUnipotent.Unitary.UFIndex"),
+                          dict(prompt="doubleSpan"), dict(prompt="Disjoint A B"),
+                          dict(prompt="Preserves σ S"), dict(prompt="basal b S")):
+                self.assertNotIn(key, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_span_hints_require_the_relevant_space(self):
         for text in ("Submodule.span ℂ C", "S : Subrepresentation P", "Preserves w U",
                      "Coh (P.system c.χ lam)", "basal b X"):

@@ -526,6 +526,50 @@ against the recorded source, request, delivery and the corresponding
 controller job. There was one statement delivery and one proof
 delivery. This check changed no receipt or retry count.
 
+## Basal stability and the lifted chart
+
+For [#881](https://github.com/jiajunma/unipotentrepn/issues/881),
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809), plan
+4946904 kept the preceding 274 modules. Controller 4946909 checked
+335 of 340 before draining. Its 82 child jobs finished normally.
+Audit 4947039 checked the receipts and unmodified task history.
+
+All four proofs of each of the two product statements failed on
+the same two calls. The section in
+[Detection](../lean/CombUnipotent/Annihilator/Detection.lean)
+gave both stability projections an unused Verma multiplicity
+hypothesis. The projections use only the basis and actions in
+[B4](../lean/blueprint/papers/joseph/basal-split.md).
+Two local `omit N in` commands remove precisely this parameter.
+The proof terms and both applications remain unchanged.
+Private base build 4947028 passed the library and reader checks.
+Audit 4947047 found 37 declarations in seven affected owners.
+K877D repeats those declarations under their original authorship.
+
+The auxiliary disjointness proof from 4946951 exhausted the default
+heartbeat limit. Diagnostic job 4946990 and isolated check 4947037
+both exited unsuccessfully. The latter built the two stability
+applications unchanged before the unsuccessful transparency probes.
+No probe supplied accepted evidence. The unused auxiliary is archived.
+The previously untouched map application uses Mathlib's
+`LinearIndependent.disjoint_span_image` on the two disjoint label sets.
+Its first two proofs tried to rewrite by a one-way implication.
+The third delivery 4947082 passed, followed by 4947085 for the
+direct sum. Job 4947059 ran 44 hint tests including implicit basis
+arguments, unused stability parameters and disjoint spans.
+
+Plan 4947057 kept the same ledger. Read-only check 4947058 verified
+337 modules without a request. Controller 4947066 accepted the
+original first proofs from 4946998 and 4947013 byte for byte with
+all eight earlier failures preserved. Only the map application and
+the final split needed new requests. The controller finished all
+339 retained modules. Export 4947087 checked sources, jobs and
+attribution, including the original attempts and the base change.
+K877A through K877C cover 63 Kimi proofs from 74 deliveries, 42
+ordinary Kimi statements from 43 deliveries, 21 selected statements
+and three definitions. The archived auxiliary is outside those totals.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)
