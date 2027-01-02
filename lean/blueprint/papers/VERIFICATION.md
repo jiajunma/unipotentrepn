@@ -2512,6 +2512,39 @@ the hypotheses of the individual declarations.
 | K875A | c08d8fdd14 | 18 | 18 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946837, record check 4946863. |
 | K875B | c08d8fdd14 | 23 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946832, record check 4946863. |
 | K875C | c08d8fdd14 | 17 | 18 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946833, record check 4946863. |
+| K876A | b0c71719fc | 20 | 20 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946895, record check 4946912. |
+| K876B | b0c71719fc | 25 | 25 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946892, record check 4946912. |
+| K876C | b0c71719fc | 21 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4946893, record check 4946912. |
+
+K876A through K876C cover [the first matrix block](joseph/path-block.md)
+for [#880](https://github.com/jiajunma/unipotentrepn/issues/880),
+[the diagonal action](parabolic/levi-action.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[finite selection](lifts/joint-selection.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+Job 4946848 checked the sources of `b0c71719fc5a0ad884a422bde528646c9fcf435b` with strict coverage, the
+library build, Audit on 166,096 declarations in 18,791 modules, Reader on
+67,893 names in 819 chapters and the downstream test. All 66 targets
+passed fresh replay with only the allowed axioms. Jobs 4946905 and
+4946912 checked the source comparison and records.
+
+SHEAF 4946757, export 4946847 and attribution audit 4946884 cover
+64 Kimi proofs in 68 deliveries and 35 ordinary statements in 35
+deliveries. Codex supplied 29 key statements and two definitions.
+The [controller review](../../../sheaf/PRODUCTION.md#the-first-block-the-diagonal-and-finite-selection)
+records the withdrawal of a duplicate before dispatch and the
+separate check of repeated compilation records.
+
+The first block uses a two-sided span, a family with rank-one
+action, the line condition along paths and strict vanishing.
+[#881](https://github.com/jiajunma/unipotentrepn/issues/881) addresses
+the actual basal spans. The real diagonal acts on the full skew
+slices. Lifting uses the stated central fibre and choices of lifts.
+The specified parabolic, cover and modulus still require comparison.
+Selection on a finite symmetric family uses the uniform bounds and
+commutator estimates. Passing to increasing indices and obtaining
+the estimates on the given action remain separate. The positive pair
+application still needs [#808](https://github.com/jiajunma/unipotentrepn/issues/808).
 
 K875A through K875C cover [the column path test](joseph/column-paths.md)
 for [#879](https://github.com/jiajunma/unipotentrepn/issues/879),

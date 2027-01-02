@@ -277,6 +277,17 @@ COLUMN_MEMBERSHIP = (
      "establish membership in S.toSubmodule first, then use change or exact "
      "to pass to S. A final simpa can leave distinct membership predicates."),
 )
+SPAN_STEPS = (
+    ("span_steps", "Use induction h using Submodule.span_induction with cases "
+     "mem, zero, add and smul. Avoid a named p argument to the eliminator. "
+     "For a subrepresentation S, change each membership goal to membership "
+     "in S.toSubmodule before applying its zero_mem, add_mem or smul_mem."),
+)
+BASAL_SPACE = (
+    ("basal_space", "For the coherent basis give (V := Coh (P.system c.χ lam)) "
+     "explicitly to basal, in_basal and basis_stable. For Preserves use "
+     "(E := Coh (P.system c.χ lam)). Retain the subtype module instance."),
+)
 CHART_COMPOSITION = (
     ("chart_composition", "For continuity of a pair of projections composed with "
      "radicalCorrection, first give the projections explicit product domains. "
@@ -371,6 +382,11 @@ def guided(request, sensitive):
         if module.startswith("CombUnipotent.JInduction."):
             if "rankColumn" in text and ("∈" in text or ".toSubmodule" in text):
                 rules = COLUMN_MEMBERSHIP + rules
+            if "Submodule.span" in text and "Subrepresentation" in text:
+                rules = SPAN_STEPS + rules
+            if "Coh (P.system c.χ lam)" in text and any(
+                    k in text for k in ("basal", "Preserves", "strictSpan")):
+                rules = BASAL_SPACE + rules
             if "Submodule.iSup_induction" in text:
                 rules = SUBMODULE_SUPREMUM + rules
             if "∃!" in text and ".1" in text and ".2" in text and " - " in text:

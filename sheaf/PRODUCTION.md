@@ -497,6 +497,35 @@ The guidance tested in 4946740 explains the composed continuity
 argument and the definitional membership comparison from
 `JPathKill`. The latter passed on its second proof.
 
+## The first block, the diagonal and finite selection
+
+During planning for [#880](https://github.com/jiajunma/unipotentrepn/issues/880)
+the proposed `JDoubleMaps` gave the same intertwiner equality
+as the exhausted `JRankMap`, with one binder moved. It was removed
+before any request. Job 4946747 checked the unchanged signatures of
+the other 20 Counting modules. Their proof uses the existing
+`matrix_lift_multiplicity_one`, `rank_column_simple_once` and
+`rank_column_include_ne`. All four earlier attempts remain recorded.
+
+Plan 4946748 kept 208 modules and added 20 Counting, 25 induction
+and 21 selection modules. Controller 4946757 finished the 274 modules
+in 67 new Kimi jobs with 103 calls. The new proof of `JDoubleSpan`
+passed on its third delivery. The first used a named argument absent
+from the span induction rule. The second left distinct membership
+predicates after simplification. The third used the induction cases
+and changed membership to the underlying submodule explicitly.
+The two diagonal retries corrected a rewrite and a slice membership
+conversion. The [guidance](../tools/sheaf/kimi_guidance.py) now
+covers span induction in a subrepresentation and the ambient space
+in the actual coherent basis. Job 4946894 passed 43 guidance tests.
+
+The inherited `InducedCoverLaw` proof had a second fresh compilation
+in 4946757. The first private export expected only the 4946714
+compilation. Job 4946847 verified both fresh results, matching each
+against the recorded source, request, delivery and the corresponding
+controller job. There was one statement delivery and one proof
+delivery. This check changed no receipt or retry count.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

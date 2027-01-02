@@ -84,8 +84,18 @@ class GuidanceTests(unittest.TestCase):
                           dict(prompt=f"{ty} X"), dict(prompt="Matrix κ κ ℂ")):
                 self.assertNotIn("matrix_borel", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_span_hints_require_the_relevant_space(self):
+        for text in ("Submodule.span ℂ C", "S : Subrepresentation P", "Preserves w U",
+                     "Coh (P.system c.χ lam)", "basal b X"):
+            req = request(module="CombUnipotent.JInduction.JBasalStrict", prompt=text)
+            self.assertFalse({"span_steps", "basal_space"} & set(guided(req, self.filter)["guidance"]))
+
     def test_column_and_chart_hints_are_local_to_the_proof(self):
         for mod, text, key, detail in (
+            ("JInduction.JDoubleSpan", "S : Subrepresentation P, h : a ∈ Submodule.span ℂ C",
+             "span_steps", "induction h using Submodule.span_induction"),
+            ("JInduction.JBasalStrict", "Coh (P.system c.χ lam), Preserves w U",
+             "basal_space", "(E := Coh (P.system c.χ lam))"),
             ("JInduction.JPathKill", "x ∈ rankColumn P v", "column_membership", "x ∈ S.toSubmodule"),
             ("LeviExtension.InducedCoverLaw", "Continuous f, radicalCorrection",
              "chart_composition", "Function.comp_def"),
