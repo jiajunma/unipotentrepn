@@ -2529,6 +2529,33 @@ the hypotheses of the individual declarations.
 | K879C | c2a93ec41e | 26 | 26 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949121, record check 4949135. |
 | K880A | 0f92beca14 | 14 | 14 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949533, record check 4949647. |
 | K880B | 0f92beca14 | 10 | 10 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4949511, record check 4949647. |
+| K881A | 3f1efa2cb5 | 19 | 23 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950092, record check 4950119. |
+| K881B | 3f1efa2cb5 | 6 | 6 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950091, record check 4950119. |
+
+K881A and K881B check [the frame determinant](parabolic/radical-frame-determinant.md)
+for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [the common domain](lifts/frequency-domain.md)
+for [#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4949851 checked the sources of `3f1efa2cb57b16fa5c4e27a5b67cb7490e448fb0`. Strict coverage, the
+library build, Audit on 166,354 declarations in 19,015 modules, Reader
+on 68,123 names in 835 chapters and the downstream test passed.
+All 29 declarations passed fresh replay with only the allowed axioms.
+Job 4950112 compared the frozen and integrated sources. Job 4950119
+checked the exact records. Export 4949857 and role audit 4950013
+cover five definitions, 24 Kimi proofs from 29 deliveries, 12 ordinary
+Kimi statements from 12 deliveries and 12 selected statements by Codex.
+See the [controller review](../../../sheaf/PRODUCTION.md#the-radical-determinant-and-the-common-domain).
+
+For the specified real orthonormal frame, the shear has absolute
+determinant one. The frame computes the modulus in the given chart
+for all sections satisfying the factored jet hypotheses. Construction
+of the frame, the actual cover and jets and the cycle comparison are
+separate. The common invariant domain result transfers the derivative
+bounds to the Hilbert space and rules out the simultaneous witnesses
+under covariance, the scalar identities and the word bounds. The
+projection, construction of the witnesses and integrated positivity
+remain separate inputs.
 
 K880A and K880B check [the right dual](joseph/right-dual.md)
 for [#885](https://github.com/jiajunma/unipotentrepn/issues/885)

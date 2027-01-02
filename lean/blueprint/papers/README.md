@@ -181,6 +181,9 @@ a coordinate of size at least one in each translate, under the stated
 hypotheses on the scaled words and vectors.
 [Real contraction](lifts/frequency-contraction.md) excludes those
 simultaneous witnesses when the trace and transport hypotheses hold.
+[The common invariant domain](lifts/frequency-domain.md) transfers
+the test and the transported derivatives to the Hilbert space under
+the specified covariance and isometry conditions.
 Excluding the exceptional alternative remains open.
 Integration of the positive pair and the polynomial estimate
 are separate steps.
@@ -242,7 +245,10 @@ coordinate action on the right.
 real determinant. [The normalized action](parabolic/power-normalization.md)
 uses the same factor in the compact integral and its square root in
 the translated section.
-The actual frame, cover and induction comparison are open.
+[The real determinant](parabolic/radical-frame-determinant.md)
+computes this modulus in a specified orthonormal frame for every
+section with the stated jets. The construction of the frame,
+the cover and the induction comparison remain open.
 The full weak cycle formula is open.
 
 The [associated cycle proof companion](ac/README.md) develops the direct approach to normalized induction in JAMS §§9–10. Use the [theorem guide](ac/guide.md) to find the signed formulas, the comparison of three lifts, the good packet count and the unitary case. The [mathematical index](ac/nodes.tsv) gives a reading order for each argument. It separates the mathematical arguments from the scope of the checked Lean declarations. For JAMS 9.5 start with the [standalone parabolic induction formula](ac/induction-proof.md#exact-target) and [the verified Lean steps](ac/induction-proof.md#checked-revisions). The [two-axis comparison](ac/specialization.md#s5-the-weak-reading-on-the-two-axes) now includes the weak cycle of each reduction. Identifying the normalized sections and computing the signed multiplicities remain open.

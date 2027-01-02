@@ -674,6 +674,30 @@ on the words, vectors and transport. Job 4949228 passed 52 prompt
 tests including explicit coherent carriers, real frame coordinates
 and scalar rewrites in the unitary translate.
 
+## The radical determinant and the common domain
+
+K881A for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and K881B for [#809](https://github.com/jiajunma/unipotentrepn/issues/809)
+contain 24 proofs and five definitions. Kimi supplied the 24 proofs
+in 29 deliveries and the 12 ordinary statements in 12 deliveries.
+Codex supplied the definitions and 12 selected statements. Exports
+4949808 and 4949857 from 4949269 agree byte for byte. Job 4950013
+checked the roles and deliveries.
+
+All four attempts at the earlier frame entry auxiliary remain on
+record. The isolated checks in 4949187 and the review in 4949225
+preceded the direct determinant argument. It uses the coordinate
+identity on each basis element in the absolute determinant formula.
+The resulting section derivative still requires the prescribed
+real frame, chart, factorization, jets and continuity.
+
+The unitary argument keeps the invariant domain separate from
+the ambient Hilbert space. The isometry relates the two norms and
+the action on each translate. The scalar identities are used on
+the domain. The test and the final contraction are in the Hilbert
+space. Job 4949744 passed 53 guidance tests including quotient
+parameters, real scalars and explicit domain arguments.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

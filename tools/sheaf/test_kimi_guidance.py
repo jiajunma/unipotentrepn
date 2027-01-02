@@ -337,6 +337,31 @@ class GuidanceTests(unittest.TestCase):
                       dict(role="statement"), dict(module="CombUnipotent.Other")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_quotient_and_domain_review_is_scoped_to_the_role(self):
+        for module, role, prompt, hint, text in (
+                ("JInduction.JRightQuotLiftRight", "proof",
+                 "cell_quotient_ambient cellRightQuotient",
+                 "quotient_parameters", "source carrier Z"),
+                ("JInduction.JRightQuotProjection", "proof", "mkQ",
+                 "quotient_map", "toLinearMap"),
+                ("JInduction.JRightQuotLift", "proof", "Nat.card G",
+                 "quotient_map", "Nat.cast_ne_zero.mpr"),
+                ("Unitary.UFOutputFamily", "proof", "Tendsto Complex.I • x",
+                 "domain_limit", "simp only"),
+                ("Unitary.UFOutputImaginary", "statement",
+                 "(W : Type) [NormedAddCommGroup W] [InnerProductSpace ℂ W]",
+                 "domain_binders", "Repeat each binder")):
+            req = request(module="CombUnipotent." + module, role=role, prompt=prompt)
+            got = guided(req, self.filter)
+            self.assertIn(hint, got["guidance"])
+            self.assertIn(text, got["prompt"])
+            for key in ("goal", "previous_attempt", "kimi_attempt", "role"):
+                self.assertEqual(got[key], req[key])
+            other = "statement" if role == "proof" else "proof"
+            for patch in (dict(module="CombUnipotent.Other"), dict(role=other),
+                          dict(prompt="Tendsto atTop cellRightQuotient")):
+                self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_coordinates_carriers_and_translates(self):
         for module, prompt, hint, text in (
                 ("LeviExtension.InducedShearAbsolute",

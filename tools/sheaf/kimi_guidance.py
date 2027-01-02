@@ -277,6 +277,32 @@ COLUMN_ZERO = (
      "space and use Module.finrank_eq_zero_of_subsingleton ℂ _. "
      "Module.finrank_pos_iff requires a finite module."),
 )
+QUOTIENT_PARAMETERS = (
+    ("quotient_parameters", "For cell_quotient_ambient bind the integral group G, "
+     "the ambient carrier X and the source carrier Z explicitly. Fix A, V and "
+     "N by named arguments before giving the intertwiner. The quotient is "
+     "definitionally N.quotient after unfolding cellRightQuotient and "
+     "cellRightFactor. Use exact on the fully specified application. "
+     "Keep the source representation and the ambient representation distinct."),
+)
+QUOTIENT_MAP = (
+    ("quotient_map", "For a quotient intertwiner, give the structure a type "
+     "in a separate let binding and align toLinearMap and isIntertwining' "
+     "vertically. For a finite group in characteristic zero use Nat.card_pos, "
+     "then Nat.cast_ne_zero.mpr on the resulting nonzero cardinal. "
+     "An imported namespace may be needed for a specialized cardinal lemma."),
+)
+DOMAIN_LIMIT = (
+    ("domain_limit", "To replace a scalar action inside the lambda of a Tendsto "
+     "statement, use simp only with the pointwise identity in the chosen "
+     "direction or apply a pointwise congruence. A top-level rw may miss "
+     "the occurrence under the binder."),
+)
+DOMAIN_BINDERS = (
+    ("domain_binders", "Repeat each binder specified by the requested "
+     "interface, including (W : Type) and its two instances when present, "
+     "even if section variables with those names are already in scope."),
+)
 FRAME_COORDINATE = (
     ("frame_coordinate", "Use Module.Basis.coord_apply or b.coord_apply, "
      "not the unqualified Basis.coord_apply. Comparing the two real trace "
@@ -463,6 +489,10 @@ def guided(request, sensitive):
             and module.startswith("CombUnipotent.CountingProof.HOne")
             and "[Fintype " in text):
         rules = _finite_rules(text) + rules
+    if (request["role"] == "statement"
+            and module.startswith("CombUnipotent.Unitary.UF")
+            and "(W : Type) [NormedAddCommGroup W] [InnerProductSpace ℂ W]" in text):
+        rules = DOMAIN_BINDERS + rules
     if request["role"] == "proof":
         if (module.startswith("CombUnipotent.LeviExtension.Induced") and
                 any(k in text for k in ("MeasurableMul₂", "OrbitModel", "orbit_slice_decomposition",
@@ -615,6 +645,14 @@ def guided(request, sensitive):
                 rules = CANCELLATION + rules
             if "Function.Involutive" in text and "Set.image_image" in text:
                 rules = IMAGE_INVOLUTION + rules
+        if module.startswith("CombUnipotent.JInduction.JRightQuot"):
+            if "cell_quotient_ambient" in text and "cellRightQuotient" in text:
+                rules = QUOTIENT_PARAMETERS + rules
+            if "mkQ" in text or "Nat.card G" in text:
+                rules = QUOTIENT_MAP + rules
+        if (module.startswith("CombUnipotent.Unitary.UF")
+                and "Tendsto" in text and "Complex.I •" in text):
+            rules = DOMAIN_LIMIT + rules
     if (module.startswith("CombUnipotent.CountingProof.HOneF") and
             "Resolution " in text and "S.action" in text):
         rules = RIGHT_TYPES + rules
