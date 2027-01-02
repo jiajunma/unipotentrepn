@@ -252,8 +252,9 @@ induction. The [pair argument I83–87](lifts/doubled-pairs.md)
 uses this equality as follows.
 
 1. Pair each preceding space with its conjugate as in
-   [I154–159](lifts/same-integral.md). Use (PI7)–(PI9) to prove
-   positivity for the first pairing. Its [radical quotient](../../../sheaf/dag/nodes/UnitaryPositiveIteration.json)
+   [I154–159](lifts/same-integral.md). [Regular columns](../../../sheaf/dag/nodes/UnitaryRegularColumns.json) give [PI7](../../../sheaf/dag/nodes/WeakRegularPower.json) at the endpoint.
+   [PI8](../../../sheaf/dag/nodes/UnitaryCutIntegral.json) bounds the error for each finite cutoff.
+   Use the splittings of (PI9) for positivity of the first pairing. Its [radical quotient](../../../sheaf/dag/nodes/UnitaryPositiveIteration.json)
    may still be zero. Use this very pairing at order $n-\nu$
    for the [second integral](../../../sheaf/dag/nodes/UnitaryAuxiliaryPairing.json).
    Its ordinary convergence and the absolute double integral

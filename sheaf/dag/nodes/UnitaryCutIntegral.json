@@ -8,13 +8,14 @@
     "WeakRegularMatrix"
   ],
   "proof_deps": [
-    "WeakRegularPower",
-    "ClassicalSphericalProduct",
+    "UnitarySphericalTail",
+    "UnitaryGroupHaar",
     "ClassicalPolarIntegration",
     "UnitaryProductIntegral",
-    "UnitaryGroupHaar",
+    "UnitaryConvolutionAction",
     "UnitaryVectorIntegrals",
-    "UnitaryDensityLp"
+    "UnitaryDensityLp",
+    "WeakRegularPower"
   ],
   "bmsz": {
     "issue": 2,
@@ -28,7 +29,11 @@
       "lean/blueprint/papers/jams21-calls.tsv",
       "lean/blueprint/src/chapters/written_spherical.tex",
       "lean/CombUnipotent/Analysis/NativeOscillator.lean",
-      "lean/CombUnipotent/Analysis/NativePositive.lean"
+      "lean/CombUnipotent/Analysis/NativePositive.lean",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/WeakRegular.lean",
+      "lean/CombUnipotent/Analysis/RegularGram.lean"
     ],
     "hypotheses": [],
     "corrections": [
@@ -37,27 +42,42 @@
       "papers/BMSZ_JEMS_correction.tex"
     ]
   },
-  "proof_origin": "The matrix cutoff and the six splittings from the positive painted integral in chapter 31 (PI8).",
+  "proof_origin": "PI8 for the painted integral. Direct transfer of a two-sided estimate for each finite cutoff. The Gram orientation matches Analysis/RegularGram.lean.",
   "proof": [
     {
-      "text": "Let $\\sigma$ be another unitary action and\n$B_{ij}(g)=(\\sigma(g)u_j,u_i)$. Suppose all these\nentries are dominated in absolute value by a common\nnonnegative bi-compact function $F$ with\n$\\int F\\Xi_{s'}<\\infty$. We can make $F$ invariant\nunder inversion by adding its inverse translate\n$F(g^{-1})$. Convolution on $L^2(H)$ by any kernel\nbounded by $F$ has norm at most $\\int F\\Xi_{s'}$.\nIndeed for $w(x)=\\Xi_{s'}(x)>0$,\n$$\n \\int F(xy^{-1}) w(y)\\,dy\n       =w(x)\\int F(g)w(g)\\,dg .\n$$\nPut $g=xy^{-1}$, so $y=g^{-1}x$. This preserves\nHaar measure by the argument after (XI4).\nReplace $g$ by $kg$ using the left compact\ninvariance of $F$. Average $w(g^{-1}k^{-1}x)$\nin $k$ by (XI4) on the\nactual cover.\nThe result is $w(g)w(x)$ by inversion symmetry.\nThese changes hold first for nonnegative integrals,\nand the hypothesis makes the result finite.\nSymmetry of the kernel gives the identity with\n$x,y$ interchanged.\nCauchy--Schwarz in $y$ with factors $\\sqrt{w(y)}$\nand its reciprocal, followed by the two identities,\ngives the norm bound.",
+      "text": "Let $B_{ij}(g)=(\\sigma(g)u_j,u_i)$ with $r$ entries per row and let the common bi-compact bound be $F$. Replace $F$ by $F(g)+F(g^{-1})$ to make it symmetric. Its integral against $w=\\Xi_{s'}$ remains finite by inversion. Choose real symmetric bi-compact cutoffs $0\\le\\chi_j\\le1$ tending to one with compact support, for example one up to matrix height $j$ and linear to zero at $2j$ for the maximum of one and the two operator norms of the defining matrix and its inverse. The groups are closed in the space of matrix and inverse pairs and their covers are finite. This height uses the compact invariant Euclidean norm. Put\n$$\n h_j=\\chi_j B,\\qquad C=r\\int Fw,\\qquad\n \\eta_j=r\\int (1-\\chi_j)Fw .\n$$\nThen $h_j=h_j^*$ and $\\eta_j\\to0$ by dominated convergence.",
       "uses": [
-        "WeakRegularPower",
-        "ClassicalSphericalProduct",
+        "UnitarySphericalTail",
+        "UnitaryGroupHaar",
         "ClassicalPolarIntegration",
-        "UnitaryProductIntegral",
-        "UnitaryGroupHaar"
+        "UnitaryProductIntegral"
       ],
       "elementary": false
     },
     {
-      "text": "Take compactly supported continuous bi-compact cutoffs\nbetween zero and one, symmetric and increasing to one,\nfor example from the matrix height in chapter 30.\nThe cutoffs times $B$ define self-adjoint matrices\n$h_j$ whose regular operators converge in norm to\na bounded positive operator $A$. Norm convergence\nfollows from the same bound applied to tails and\na finite sum of entries. Positivity follows by\ntesting on compactly supported vectors $\\phi_i$.\nThe limiting form is\n$$\n        \\left\\|\\sum_i\\int \\phi_i(x)\\,\n                       \\sigma(x^{-1})u_i\\,dx\\right\\|^2,\n$$\nby the kernel $B_{ij}(xy^{-1})$. Put $z=\\|A\\|$.\nApplying (PI7) to $-h_j$ gives\n$\\limsup\\|zI-\\tau(h_j)\\|\\le z$, since\n$0\\le A\\le zI$. Consequently\n$$\n            \\int_H\\sum_{i,j}\n                B_{ij}(g)(\\tau(g)v_j,v_i)\\,dg\\ge0           \\tag{PI8}\n$$\nwhenever the entries of this last integral are absolutely\nintegrable. Indeed take the limit of the quadratic\nforms for $\\tau(h_j)$ on the tuple of $v_i$.\nThis proves the matrix assertion directly and does\nnot infer positivity from pointwise bounds alone.",
+      "text": "For a continuous compact test column $a$, the quadratic form of $\\lambda(h_j)$ has kernel $h_{j,il}(xy^{-1})$ between $a_l(y)$ and $\\overline{a_i(x)}$. Replacing $h_j$ by $B$ gives exactly\n$$\n \\left\\|\\sum_l\\int a_l(y)\\sigma(y^{-1})u_l\\,dy\\right\\|^2 .\n$$\nIndeed $(\\sigma(y^{-1})u_l,\\sigma(x^{-1})u_i)=B_{il}(xy^{-1})$ by unitarity. All these double integrals on the test supports are absolutely convergent. With the inner product linear in the second argument as in regular_identity, interchange the two slots in this calculation. The scalar integrand is unchanged.",
       "uses": [
-        "WeakRegularPower",
-        "ClassicalSphericalProduct",
-        "ClassicalPolarIntegration",
+        "UnitaryConvolutionAction",
         "UnitaryVectorIntegrals",
-        "UnitaryDensityLp"
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "UnitarySphericalTail bounds the absolute value of this square by $C\\|a\\|^2$ and the change on inserting the cutoff by $\\eta_j\\|a\\|^2$. Hence\n$$\n -\\eta_j\\|a\\|^2\\le(\\lambda(h_j)a,a)\\le(C+\\eta_j)\\|a\\|^2 .\n$$\nBy density the inequalities hold on all regular columns. Apply the Hermitian norm bound to $CI-\\lambda(h_j)$ and use (PI7) at $z=C$ with $-h_j$. Thus\n$$\n \\|CI-\\tau(h_j)\\|\\le C+\\eta_j,\\qquad\n (\\tau(h_j)v,v)\\ge-\\eta_j\\|v\\|^2 .\n$$\nThe argument also holds when $C=0$. In particular no positive type property of the finite cutoff is assumed.",
+      "uses": [
+        "UnitarySphericalTail",
+        "UnitaryDensityLp",
+        "UnitaryConvolutionAction",
+        "WeakRegularPower"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the specified tuple $v$ take the limit by absolute integrability of the paired entries, with a finite sum. This proves\n$$\n \\int\\sum_{i,l}B_{il}(g)(\\tau(g)v_l,v_i)\\,dg\\ge0. \\tag{PI8}\n$$\nThe left side before taking the limit has the same entries multiplied by $\\chi_j$ with the original Haar normalization.",
+      "uses": [
+        "UnitaryProductIntegral"
       ],
       "elementary": false
     }

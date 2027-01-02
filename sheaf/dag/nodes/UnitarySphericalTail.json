@@ -1,0 +1,67 @@
+{
+  "id": "UnitarySphericalTail",
+  "kind": "statement",
+  "source": "A-2.1, the PI7–8 tests for the painted integral",
+  "statement": "Let w be the positive inversion-symmetric spherical function with its normalized compact product identity. If a measurable matrix kernel on the source is bounded entrywise by F(xy⁻¹), with F nonnegative, bi-compact invariant and symmetric, its form on compact test columns is bounded by r ∫ Fw times the product of their L² norms, where r is the number of entries per row.",
+  "stmt_deps": [
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "ClassicalSphericalProduct",
+    "UnitaryGroupHaar",
+    "UnitaryProductIntegral"
+  ],
+  "bmsz": {
+    "issue": 2,
+    "scope": "The actual painted source groups, with their compact probability measures, prescribed sheets and fixed unimodular measures.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/CombUnipotent/Analysis/WeakRegular.lean",
+      "lean/CombUnipotent/Analysis/RegularGram.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the PI7–8 tests for the painted integral.",
+  "proof": [
+    {
+      "text": "Take $w=\\Xi_{s'}$ and assume $c=\\int F(g)w(g)\\,dg<\\infty$. For the prescribed Haar measure and the compact probability measure the identity is\n$$\n \\int F(xy^{-1})w(y)\\,dy\n =\\int F(g)w(g^{-1}x)\\,dg\n =\\int F(g)\\int_K w(g^{-1}k^{-1}x)\\,dk\\,dg\n =c\\,w(x).\n$$\nUse $g=xy^{-1}$ and then $g\\mapsto kg$ with $F$ left compact invariant. The product identity and inversion symmetry give the last equality. All operations hold for nonnegative integrals and the last expression is finite. Interchanging $x,y$ uses symmetry of $F$, giving the other identity. The same proof works on the preimage, where the compact measure still has mass one.",
+      "uses": [
+        "ClassicalSphericalProduct",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a single entry bound the absolute double integral against $a(y)\\overline{b(x)}$ by Cauchy–Schwarz with measure $F(xy^{-1})\\,dx\\,dy$ applied to\n$$\n |a(y)|\\sqrt{w(x)/w(y)},\\qquad |b(x)|\\sqrt{w(y)/w(x)}.\n$$\nTheir squared norms are $c\\|a\\|_2^2$ and $c\\|b\\|_2^2$ by the two identities. Sum over $i,j$ and use $\\sum_j\\|a_j\\|_2\\le\\sqrt r\\|a\\|_2$ on each list. The identical estimate with $F$ replaced by a bi-compact symmetric nonnegative tail holds even when that tail has no compact support.",
+      "uses": [
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "SchwartzMap.*fourier|analytic.*exp.*matrix|analytic.*matrix.*exp|schwartzmap.*integral|norm_of_strong.*integral|differentiable.*vector.*representation|convolution.*integrable|integral.*convolution|weakly.*contained|weak.containment|translate.*L[pP]|casimir.*central",
+        "result": "74 hits in the measure and analysis libraries. We give the group comparison explicitly."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}
