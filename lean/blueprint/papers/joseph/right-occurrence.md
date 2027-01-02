@@ -93,3 +93,5 @@ early isomorphism class, including $d=0$. Multiplicity one here
 refers to the symmetric power. No count of copies in the quotient
 has been used. The geometric comparison, the proper subgroup case,
 specialness and the whole bimodule decomposition are still needed.
+
+[Translation at one label](integral-first.md) gives the first column and its generated space for the actual integral subgroup.

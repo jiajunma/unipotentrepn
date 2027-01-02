@@ -1,0 +1,62 @@
+\chapter{The common integral column on a double cell}
+\label{chap:j_integral_cell}
+
+For Counting v4 Proposition 3.22(a), issue \#891, let $H=W(\Lambda)$, write $\iota$
+for its inclusion and assume the direct and inverse coefficient hypotheses. Use the
+Verma basis $b_x$ and simple basis $s_j$ of the coherent families.
+
+\begin{lemma}[The coset of a right edge]
+  \label{thm:jacross_coset}
+  \lean{BMSZ.Counting.JInduction.integral_label_chain, BMSZ.Counting.Continuation.AV.Standards.verma_integral_direct_label, BMSZ.Counting.Continuation.AV.Standards.verma_integral_coordinate_product}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_integral_right_coordinates, BMSZ.Counting.Continuation.AV.Standards.verma_integral_right_edge}
+  \leanok
+  If the $s_k$ coordinate of $R(h)s_j$ is nonzero for some $h\in H$, then
+  $j^{-1}k\in H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The direct formula, linkage and transfer put $y^{-1}k$ in $H$ for any nonzero
+  $s_k$ coordinate of $b_y$. Expand $s_j$ in the Verma basis and apply the right
+  action. Some summand at $x$ is nonzero, so $j^{-1}x\in H$ by the inverse formula
+  and $(x\iota(h)^{-1})^{-1}k\in H$ by the direct one. Multiply the two elements
+  with $\iota(h)^{-1}$ between them.
+\end{proof}
+
+\begin{lemma}[The two kinds of internal edge]
+  \label{thm:jacross_edge}
+  \lean{BMSZ.Counting.JInduction.integral_label_twist, BMSZ.Counting.JInduction.integral_orbit_column, BMSZ.Counting.Continuation.AV.Standards.verma_integral_rank_label}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_integral_cell_step}
+  \leanok
+  \uses{thm:jacross_coset}
+  In a common degree let $P(c_j)x=f_j(x)v_j$ be nonzero rank one on the cell. In
+  $P|_H$ put $w_j=P(j^{-1})v_j$ and $S_j=\mathbf C H w_j$. Assume equal row lines
+  along left edges and equal column lines along right edges. Each internal edge
+  gives $S_j=S_k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The translated operator in the subgroup algebra has the same row and column vector
+  $w_j$. On a left edge apply the equal row criterion to the translated operators.
+  On a right edge take $\iota(h)=k^{-1}j$ and write $v_k=t v_j$. Then $w_k=t
+  P(\iota(h))w_j$ is a nonzero vector in $S_j$. Simplicity identifies its generated
+  column with $S_j$.
+\end{proof}
+
+\begin{lemma}[The common first copy]
+  \label{thm:jacross_first}
+  \lean{BMSZ.Counting.JInduction.integral_path_equal, BMSZ.Counting.Continuation.AV.Standards.verma_integral_cell_equal, BMSZ.Counting.Continuation.AV.Standards.verma_integral_cell_first}
+  \leanok
+  \uses{thm:jacross_edge}
+  Under these rank and line hypotheses at $d=m_{\Lambda,u}$, the restricted and
+  ambient columns are each constant as subspaces across the cell. Each is simple and
+  occurs first with multiplicity one at $d$. The inclusion of the restricted column
+  generates the ambient column.
+\end{lemma}
+\begin{proof}
+  \leanok
+  All intermediate labels along a path from $u$ to a cell member stay in the cell by
+  using the return path. Compose edge equalities, starting with reflexivity. Use the
+  ambient column comparison for the full group. Apply the single-label first
+  occurrence and generation theorem at $u$, also when $d=0$. The proper subgroup
+  quotient and specialness require further arguments.
+\end{proof}

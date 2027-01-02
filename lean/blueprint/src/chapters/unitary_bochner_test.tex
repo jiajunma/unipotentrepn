@@ -1,0 +1,71 @@
+\chapter{Compact tests of Bochner averages}
+\label{chap:unitary_bochner_test}
+
+For issue \#809 let $J$ embed the given invariant domain isometrically into the
+Hilbert space of the unitary action $U$. Use the height $H\ge1$, exponent
+$\alpha\ge0$, contraction $P$ and $p(v)=\sup_g H(g)^{-\alpha}\|P U(g)v\|$.
+
+\begin{lemma}[An integral majorant]
+  \label{thm:ubt_major}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_bochner_major, BMSZ.Theory.Paper.JAMS.frequency_bochner_norm}
+  \leanok
+  Assume $Jy=\int f(t)U(b(t))Jx\,d\mu(t)$ with the stated integrability conditions
+  and $\int |f|\le M$. Then $\|y\|\le M\|x\|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A vector integral whose integrand is bounded by $|f|D$ for $D\ge0$ has norm at
+  most $(\int |f|)D$. Take $D=\|Jx\|$ using the unitary action, and use the
+  isometry.
+\end{proof}
+
+\begin{lemma}[The weighted test after integration]
+  \label{thm:ubt_control}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_bochner_test, BMSZ.Theory.Paper.JAMS.frequency_bochner_point, BMSZ.Theory.Paper.JAMS.frequency_bochner_control}
+  \leanok
+  \uses{thm:ubt_major}
+  For submultiplicative $H$ suppose $H(b(t))^\alpha\le C$ wherever $f(t)\ne0$, with
+  $C\ge0$. Then $p(Jy)\le MCp(Jx)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For fixed $g$ move the continuous linear operator $H(g)^{-\alpha} P U(g)$ under
+  the integral. The translated test bound majorizes the new integrand in norm by
+  $|f(t)| C p(Jx)$. At a zero of $f$ the integrand is zero. Integrate and take the
+  supremum over $g$.
+\end{proof}
+
+\begin{lemma}[Displacement of the first average]
+  \label{thm:ubt_quarter}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_bochner_difference, BMSZ.Theory.Paper.JAMS.frequency_bochner_quarter, BMSZ.Theory.Paper.JAMS.frequency_bochner_step}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_bochner_domain}
+  \leanok
+  \uses{thm:ubt_major}
+  For $\int f=1$ and $\int |f|\le1$ a quarter displacement on the support implies
+  $\|y-x\|\le1/4$. The given paths from the identity with total absolute velocity at
+  most $h/8$ suffice when $h\|(D_i x)_i\|\le2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the displacement by subtracting $f(t)Jx$ before integration. The norm
+  bound gives the first claim. For each path the bound on the derivative gives
+  displacement at most $(h/8)\|(D_i x)_i\|$, including an empty index set.
+\end{proof}
+
+\begin{lemma}[The polynomial test from actual averages]
+  \label{thm:ubt_polynomial}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_bochner_bound}
+  \leanok
+  \uses{thm:ubt_control,thm:ubt_quarter}
+  On a common dyadic tail assume the given integral formulas, uniform support and
+  mass bounds, first test paths and the remaining hypotheses of the commutator and
+  projection criteria. Then $x\mapsto p(Jx)$ satisfies the polynomial test against
+  the derivative norm.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the uniform bounds $M$ and $MC$ and the quarter estimate at every required
+  scale. Substitute them into the commutator criterion with the same differentiated
+  estimates and symmetry. Retain the nonzero projection, action, domain, scalar
+  identities and compact path hypotheses. Integrated positivity is a separate input.
+\end{proof}

@@ -1,0 +1,69 @@
+\chapter{Evaluating the compact velocity in the section space}
+\label{chap:induced_lifted_velocity}
+
+For JAMS Proposition 9.5, issue \#689, use the normalized sections $f_y$, evaluation
+$E$ at the identity and normalized operators $N$. Let $G$ be locally compact
+Hausdorff. Work through nonzero real parameters tending to zero.
+
+\begin{lemma}[Joint evaluation of a lifted vector]
+  \label{thm:ilv_eval}
+  \lean{BMSZ.Theory.LeviExtension.levi_velocity_value, BMSZ.Theory.LeviExtension.levi_velocity_joint}
+  \leanok
+  The value $N(q)E(y)$ is $f_y(q)$ and depends continuously on $(q,y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Apply covariance at the identity. The section realization is continuous into the
+  compact-open space. Compose it and the subgroup inclusion with joint evaluation.
+\end{proof}
+
+\begin{lemma}[The moving compact vector]
+  \label{thm:ilv_product}
+  \lean{BMSZ.Theory.LeviExtension.levi_velocity_slope, BMSZ.Theory.LeviExtension.levi_velocity_product}
+  \leanok
+  \uses{thm:ilv_eval}
+  Let $r(t)$ be the lifted compact orbit with base $r_0$, $v=E(r_0)$ and $p(t)\to1$.
+  If its jet in the section space is $d$ and the jet of $N(p(t))v$ at $v$ is $b$,
+  then the jet of $N(p(t))E(r(t))$ at $v$ is $E(d)+b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Subtract and add the fixed-vector term. By linearity the moving part of the
+  difference quotient is the section with parameter $(r(t)-r_0)/t$ evaluated at
+  $p(t)$. Joint evaluation gives its limit and the fixed-vector hypothesis supplies
+  the other limit.
+\end{proof}
+
+\begin{lemma}[Reading the jet at a compact point]
+  \label{thm:ilv_read}
+  \lean{BMSZ.Theory.LeviExtension.levi_velocity_read, BMSZ.Theory.LeviExtension.levi_velocity_formula}
+  \leanok
+  \uses{thm:ilv_product}
+  For the local factorization $k^{-1}g(t)=p(t)c(t)k^{-1}$ take $r(t)=Y(c(t)k^{-1})y$
+  and $r_0=Y(k^{-1})y$. If the $g$-orbit of $y$ has jet $z$, then
+  $f_z(k^{-1})=E(d)+b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Right translation and covariance identify the moving values on the punctured
+  filter. Evaluation at $k^{-1}$ is continuous linear and hence reads off the jet.
+  Apply uniqueness of limits.
+\end{proof}
+
+\begin{lemma}[The half trace from a lifted velocity]
+  \label{thm:ilv_trace}
+  \lean{BMSZ.Theory.LeviExtension.levi_velocity_half, BMSZ.Theory.LeviExtension.levi_velocity_section}
+  \leanok
+  \uses{thm:ilv_read}
+  Under the given grading, cover, chart and determinant hypotheses, the forward
+  matrix derivatives and the indicated jets, put $A=(\rho\circ g)^\prime(0)$ and let
+  $D_N$ be the radical trace matrix. For fixed Levi jet $w$, the value is
+  $E(d)+w+\frac12\operatorname{Re}\operatorname{tr}(A\rho(k)D_N\rho(k)^{-1})v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The compact skew identity replaces the parabolic derivative in the modulus trace
+  by the conjugate of $A$. Move the conjugation to $D_N$ by cyclicity. The square
+  root at one multiplies the modulus jet by one half. Insert the resulting fixed
+  jet. This uses the lifted compact jet in the given realization.
+\end{proof}

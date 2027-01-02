@@ -1,0 +1,53 @@
+\chapter{The image of the subgroup algebra}
+\label{chap:j_integral_range}
+
+For Counting v4 Proposition 3.22(a), issue \#890, let $K$ be any subgroup of a group
+$G$ and $\iota$ the inclusion. Write $z_y$ for the coefficient at $y$ of
+$z\in\mathbf C G$.
+
+\begin{lemma}[Image and injectivity]
+  \label{thm:jrange_image}
+  \lean{BMSZ.Counting.JInduction.integral_range_coeff, BMSZ.Counting.JInduction.integral_range_injective, BMSZ.Counting.JInduction.integral_range_support}
+  \leanok
+  The homomorphism $\iota_*$ is injective. Its image consists precisely of the
+  elements with zero coefficients outside $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Pushing a coefficient function forward along $\iota$ gives the coefficient at $h$
+  over $\iota(h)$ and zero off the image. Conversely restrict a function supported
+  in $K$ to the subgroup. The restriction has finite support by injectivity, and its
+  pushforward agrees at every element of $G$.
+\end{proof}
+
+\begin{lemma}[The inverse translate]
+  \label{thm:jrange_unique}
+  \lean{BMSZ.Counting.JInduction.integral_range_move, BMSZ.Counting.JInduction.integral_range_unique, BMSZ.Counting.JInduction.integral_range_formula}
+  \leanok
+  \uses{thm:jrange_image}
+  There is a unique $a\in\mathbf C K$ with $[u^{-1}]z=\iota_*a$ if and only if
+  $z_x=0$ for $u^{-1}x\notin K$. In that case $a_h=z_{u\iota(h)}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Convolution with the singleton $[u^{-1}]$ gives the coefficient $z_{uy}$ at $y$.
+  Use the image criterion with $y=u^{-1}x$ and its converse with $x=uy$. Evaluate at
+  $\iota(h)$ to read the unique coefficient.
+\end{proof}
+
+\begin{lemma}[Application to the Verma element]
+  \label{thm:jrange_verma}
+  \lean{BMSZ.Counting.JInduction.integral_range_finite, BMSZ.Counting.Continuation.AV.Standards.verma_range_coefficient, BMSZ.Counting.Continuation.AV.Standards.verma_range_unique}
+  \leanok
+  \uses{thm:jrange_unique}
+  For the finite Weyl group and the stated change of basis hypotheses, $[u^{-1}]c_u$
+  has a unique preimage in the integral subgroup algebra. Its coefficient at $h$ is
+  $a(u,u\iota(h))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the finite expansion of $c_u$ only the singleton at $y$ contributes to its
+  coefficient there, giving $a(u,y)$. Apply the inverse coefficient vanishing of
+  Lemma 3.5 and the translate criterion. The same element works independently of the
+  choice of symmetric degree.
+\end{proof}

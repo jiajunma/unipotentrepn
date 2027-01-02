@@ -1,0 +1,37 @@
+\chapter{Continuity along the parabolic factor}
+\label{chap:induced_evaluation_path}
+
+For JAMS Proposition 9.5, issue \#689, use the normalized sections, $E(y)=f_y(1)$
+and $N(q)$ on $X$. Suppose $G$ is locally compact Hausdorff, $Q$ locally compact and
+$E$ a quotient map.
+
+\begin{lemma}[Continuity at a moving argument]
+  \label{thm:iep_path}
+  \lean{BMSZ.Theory.LeviExtension.levi_evaluation_path}
+  \leanok
+  If $p$ is continuous at zero then $(t,x)\mapsto N(p(t))x$ is continuous at $(0,u)$
+  for every $u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both coordinates of $(t,x)\mapsto(p(t),x)$ are continuous at this point. Compose
+  with the joint action obtained by descent along quotient evaluation.
+\end{proof}
+
+\begin{lemma}[Evaluating the normalized jet]
+  \label{thm:iep_section}
+  \lean{BMSZ.Theory.LeviExtension.levi_evaluation_section}
+  \leanok
+  \uses{thm:iep_path}
+  Keep the compact orbit formula with its frame, determinant identity, local
+  factorization, section jets and forward matrix derivatives. Quotient evaluation
+  and continuity of $p$ at zero suffice for the joint continuity step in that
+  formula.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The normalized action satisfies the required law by section covariance and
+  surjectivity. Apply the preceding continuity at the compact velocity. The compact
+  orbit formula gives the sum of this velocity, the fixed Levi jet and the value
+  times one half the real trace against the conjugate trace matrix.
+\end{proof}

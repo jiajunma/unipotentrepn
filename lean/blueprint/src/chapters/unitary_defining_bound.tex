@@ -1,0 +1,60 @@
+\chapter{The original matrix height in the projection estimate}
+\label{chap:unitary_defining_bound}
+
+For issue \#809 use the given unitary action $U$, contraction $P$, isometry $J$ and
+exponent $\alpha\ge0$. Put $p_H(v)=\sup_g H(g)^{-\alpha}\|P U(g)v\|$. Keep the full
+compact homomorphism $i$, including its kernel.
+
+\begin{lemma}[Changing the height on the compact image]
+  \label{thm:udef_normalize}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_defining_image, BMSZ.Theory.Paper.JAMS.frequency_defining_one, BMSZ.Theory.Paper.JAMS.frequency_defining_power}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_defining_transport}
+  \leanok
+  Let $H\ge1$ be right invariant under $i(K)$. Put $H_0=1$ on $i(K)$ and $H_0=H$
+  elsewhere. A polynomial test for $p_{H_0}(Jx)$ transfers to $p_H(Jx)$ with the
+  same exponent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a preimage in $K$ to get right invariance at every point of the image. Then
+  $H_0\le H\le H(1)H_0$. The first inequality gives the support bound after taking
+  powers. The second gives $p_{H_0}\le H(1)^\alpha p_H$. Absorb the positive factor
+  into the constant, retaining the derivative bound and radius.
+\end{proof}
+
+\begin{lemma}[A uniform compact endpoint bound]
+  \label{thm:udef_endpoints}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_defining_compact, BMSZ.Theory.Paper.JAMS.frequency_defining_matrix, BMSZ.Theory.Paper.JAMS.frequency_defining_endpoints}
+  \leanok
+  Let $M$ be a continuous matrix representation with $M(i(k))M(i(k))^*=1$. For
+  $H(g)=1+\|M(g)\|_{\rm HS}^2+\|M(g^{-1})\|_{\rm HS}^2$, all test endpoints in one
+  compact set at nonzero coefficients have a common nonnegative upper bound for
+  $H^\alpha$. This height is right invariant under the compact image.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use unitary invariance of the Hilbert--Schmidt norm and the matrix height
+  formulas. Continuity and $H\ge1$ make $H^\alpha$ continuous. Its compact image has
+  an upper bound. Increase it to at least zero, allowing the empty set and the zero
+  dimensional frame.
+\end{proof}
+
+\begin{lemma}[Bochner tests with the defining height]
+  \label{thm:udef_original}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_defining_original, BMSZ.Theory.Paper.JAMS.frequency_defining_bound}
+  \leanok
+  \uses{thm:udef_normalize,thm:udef_endpoints}
+  For the given Bochner criterion with uniform test bounds, a symmetric
+  submultiplicative height as above gives the original polynomial estimate. For the
+  defining height a single compact set containing the relevant endpoints suffices
+  for the height bound.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The normalized height is submultiplicative and equals one on the compact image.
+  Transfer the support estimate, apply the Bochner criterion and transfer its
+  conclusion back. Apply the compact endpoint result in the matrix case. No
+  continuity of the normalized height is used. The action, common domain, test
+  formulas, differential and path hypotheses, nonvanishing and integrated positivity
+  remain separate inputs.
+\end{proof}

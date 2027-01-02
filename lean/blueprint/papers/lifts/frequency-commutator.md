@@ -71,3 +71,5 @@ This proves the implication from the two differentiated averages
 and the mixed formula. It still requires their realization on the
 domain and the quarter bound, and does not establish the integrated
 positivity needed for the final application.
+
+[The Bochner formulas](frequency-integrals.md) give the norm, compact test and quarter estimates under the indicated mass, support and path hypotheses.

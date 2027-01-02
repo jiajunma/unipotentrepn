@@ -1,0 +1,76 @@
+\chapter{The first column for the integral subgroup}
+\label{chap:j_integral_first}
+
+In Counting v4 Proposition 3.22(a), issue \#890, let $\iota:H\to W$ be the integral
+subgroup inclusion. Write $P_e$ for the symmetric action on the full Cartan at
+degree $e$, $c_u$ for the Verma element of the simple family at $u$, and $d$ for its
+order.
+
+\begin{lemma}[The action after translation]
+  \label{thm:jif_transport}
+  \lean{BMSZ.Counting.JInduction.integral_push_action, BMSZ.Counting.JInduction.integral_translate_action, BMSZ.Counting.JInduction.integral_translate_zero}
+  \lean{BMSZ.Counting.JInduction.integral_translate_rank}
+  \leanok
+  The restricted algebra action of $b$ equals the ambient action of $\iota_*b$. If
+  $\iota_*b=[u^{-1}]c_u$, it acts by $P_e(u^{-1})P_e(c_u)$. Vanishing is preserved
+  and a rank one operator $x\mapsto f(x)v$ becomes $x\mapsto f(x)w$ with
+  $w=P_d(u^{-1})v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both actions are linear and agree on every singleton by restriction. Apply
+  multiplicativity to the translated element. A linear operator preserves zero and
+  scalar multiples. The inverse action is invertible, so a nonzero generator remains
+  nonzero.
+\end{proof}
+
+\begin{lemma}[The restricted column and its generated space]
+  \label{thm:jif_generate}
+  \lean{BMSZ.Counting.JInduction.integral_rank_lower, BMSZ.Counting.JInduction.integral_column_inside, BMSZ.Counting.JInduction.integral_column_generated}
+  \lean{BMSZ.Counting.JInduction.integral_column_inclusion}
+  \leanok
+  \uses{thm:jif_transport}
+  If $b$ acts by the given nonzero rank one formula at $d$ and vanishes below, the
+  column $S=\mathbf C H w$ has no lower occurrence. Its inclusion into $P_d|_H$
+  generates $\mathbf C W v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Project a preimage of $w$ under $b$ equivariantly onto $S$. This gives a preimage
+  in $S$, so a map to a lower degree kills $w$ and hence $S$. The ambient column
+  contains $w$ and is stable under the restricted algebra action. Conversely the
+  generated space contains $w$ and therefore $P_d(u)w=v$.
+\end{proof}
+
+\begin{lemma}[One group algebra element for every degree]
+  \label{thm:jif_source}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_integral_expansion, BMSZ.Counting.Continuation.AV.Standards.verma_integral_source, BMSZ.Counting.Continuation.AV.Standards.verma_integral_vanish}
+  \leanok
+  \uses{thm:jif_transport}
+  Under the inverse coefficient hypotheses there is $b\in\mathbf C H$ with $\iota_*
+  b=[u^{-1}]c_u$. Its action vanishes below $d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand in the Verma basis. The coefficient at $x$ vanishes unless $u^{-1}x\in H$.
+  Use the range criterion for the translated element to get the unique preimage $b$.
+  Apply the lower vanishing theorem and the translation formula.
+\end{proof}
+
+\begin{lemma}[First occurrence in the subgroup and in the ambient group]
+  \label{thm:jif_compare}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_integral_restricted, BMSZ.Counting.Continuation.AV.Standards.verma_integral_generated, BMSZ.Counting.Continuation.AV.Standards.verma_integral_comparison}
+  \leanok
+  \uses{thm:jif_generate,thm:jif_source}
+  For the given families and nonzero rank one formula, both columns are simple and
+  occur first with multiplicity one in degree $d$. The actual inclusion of the
+  restricted column is nonzero and generates the ambient column.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the preceding element in the rank one simplicity and multiplicity criterion
+  and the lower occurrence test. Use the ambient criterion for $v$. The generated
+  space calculation identifies the two constructions, also for $d=0$ and the trivial
+  subgroup. The rank one hypothesis remains. Comparison across labels requires the
+  compatibility of the lines along edges.
+\end{proof}

@@ -62,3 +62,5 @@ choice of a component or lift of the compact group and requires no
 nonempty radical frame. Constructing the sections with quotient
 evaluation in the paper's model, their local factorization and jets,
 and the weak cycle comparison with multiplicities remain open.
+
+[A compact jet in the section space](radical-lifted-velocity.md) also suffices for the same half trace formula.
