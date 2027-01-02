@@ -19,16 +19,45 @@ and [M0–8](lifts/trace-finiteness.md). Use the coefficient test
 [I25–26](lifts/paired-tests.md) on all assignments in I143.
 I27–29 also treat the alternative through special orthogonal groups. For the current proof of the
 projection bound follow [S1–8](lifts/one-frequency.md) and
-[I30–32](lifts/frequency-application.md). For the last step use
+[I30–32](lifts/frequency-application.md). [F7–8, F14–16 and I168–171](lifts/common-observation.md)
+check [finite types](../../../sheaf/dag/nodes/UnitaryRankFinite.json)
+on the completion, [the compact estimate](../../../sheaf/dag/nodes/UnitaryCommonAlternative.json)
+and [one family before selection](../../../sheaf/dag/nodes/UnitaryCommonSample.json).
+[The path argument](../../../sheaf/dag/nodes/UnitaryCompactPathBound.json)
+uses height one on the compact subgroup and transfers back by F7.
+For the last step use
 [I146–152](lifts/one-coordinate.md) on the given space, with
 [the first output](../../../sheaf/dag/nodes/UnitaryOutputExclude.json)
 and [one resolvent scale](../../../sheaf/dag/nodes/UnitaryResolventScale.json).
 [L8–9](lifts/compact-sum.md) give an alternative by summation.
 
 Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
+[I180–181](lifts/center-values.md) separate the [fixed
+central values](../../../sheaf/dag/nodes/UnitaryCentralValues.json).
+[I182–185](lifts/confluent-trace.md) give [the fixed line](../../../sheaf/dag/nodes/UnitaryListMoment.json),
+[the signed confluence](../../../sheaf/dag/nodes/UnitarySignedConfluence.json)
+and the [single coefficient](../../../sheaf/dag/nodes/UnitaryPoleMonomial.json)
+that supplies a [finite translation grid](../../../sheaf/dag/nodes/UnitaryPoleGrid.json)
+for the half-neutral bound.
+Use [I186–190](lifts/inserted-trace.md) to obtain
+[one Laurent field](../../../sheaf/dag/nodes/UnitaryShiftField.json),
+[the word recursion](../../../sheaf/dag/nodes/UnitaryInsertedTrace.json)
+and [a functional on symbols](../../../sheaf/dag/nodes/UnitarySymbolTrace.json).
+[The Weyl action](../../../sheaf/dag/nodes/UnitaryWeylVector.json)
+gives [the ideal estimate](../../../sheaf/dag/nodes/UnitaryIdealDimension.json)
+via U4 on one vector.
+[I178–179](lifts/finite-projection.md) give the [growth
+bound](../../../sheaf/dag/nodes/UnitarySymbolEstimate.json)
+on arbitrary finite symbols directly from linear coordinates.
 [The power argument](../../../sheaf/dag/nodes/UnitaryIdealPower.json)
 handles a nonstable annihilator and the [rank test](../../../sheaf/dag/nodes/UnitaryRankLength.json)
 proves length once the symbol bound and central scalar hold.
+[I172–177](ac/coordinate-derivations.md) apply the same
+[injectivity argument](../../../sheaf/dag/nodes/ACCoordinateInjective.json)
+to the [reduced orbit equations](../../../sheaf/dag/nodes/ACOrbitEquations.json)
+and the [first symbol relations](../../../sheaf/dag/nodes/GoodMomentRelations.json).
+Only [the second assertion](../../../sheaf/dag/nodes/GoodJointReduced.json)
+of the deletion needs the smaller ideal reduced on its top.
 
 For the linear rows the [positive cyclic spans](lifts/linear-columns.md)
 give the lower bounds by word growth and marked moments.

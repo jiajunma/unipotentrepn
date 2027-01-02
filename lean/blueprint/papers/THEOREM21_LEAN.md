@@ -92,6 +92,52 @@ products and type A too. The orbit identity for the greatest
 ideal and the upper estimate on the constructed symbol have
 separate proofs. Neither follows from this ring calculation.
 
+In [I178–179](lifts/finite-projection.md) use
+[DualSpace.Dense](../../CombUnipotent/Annihilator/ProjectionDimension.lean)
+on the actual symbol support. The polynomial subring
+acts faithfully on the entire finite graded module.
+This gives the same exponent as [growth_iff_dimension](../../CombUnipotent/Theory/MixedBoundNormalGrowth.lean)
+for two-sided quotients. On a cyclic vector use
+[cyclic_growth](../../CombUnipotent/Annihilator/CyclicGrowth.lean).
+For a native cover [hilbert](../../CombUnipotent/AC/HilbertGrowth.lean)
+supplies the layer bound. In I46 the first two
+normalizing variables lie in the boundary ideal.
+Their relative primality in the polynomial subring
+is the input to [extend_value](../../CombUnipotent/AC/CoordinateExtension.lean).
+None of these uses requires the Koszul assertion of D3.
+
+Use [I180–181](lifts/center-values.md) to check the
+fixed central test. The invariant of degree $2k$ in
+the ordinary skew trace coordinates needs multiplier
+$2^{2k-1}$, whereas in half-trace coordinates it needs
+$1/2$. The separate alternant calculation at (NR8t)
+enters the lower bound, after identifying this character.
+
+### The two local calculations in the PBW bound
+
+Use [I172–177](ac/coordinate-derivations.md) at
+[U2](ac/euler.md) and [SR2, SR5](ac/single-reduction.md).
+With the determinant inverted take
+[dual_apply](../../CombUnipotent/AC/JacobianLift.lean) on the
+local ring as both algebras. In characteristic zero a
+Noetherian module with a Leibniz operator for $\partial t=1$
+has no $t$-torsion. The remaining operators descend one
+coordinate at a time. This proves both the intersection
+with a stable ideal used in U2 and the pair relations of SR2.
+
+For the actual source differential use
+[SourceMoment.line](../../CombUnipotent/AC/SmallExcess.lean)
+and [SourceMoment.lift](../../CombUnipotent/AC/DifferentialImage.lean)
+with the two kernels computed in I176. Take the derivative of
+$z-ff^*/2$ in $f$ only and reuse
+[AC38](VERIFICATION.md) on the filtered cokernel after
+checking the maps, action, degrees and filtration of SR2.
+For SR5 impose the smaller orbit equations after substitution
+and use I174 on the independent differentials. This leaves
+the local ring arguments and their actual instantiations to
+formalize in [#384](https://github.com/jiajunma/unipotentrepn/issues/384)
+and [#534](https://github.com/jiajunma/unipotentrepn/issues/534).
+
 ### A smaller target at (UT12)
 
 The [symbol estimate](../../../sheaf/dag/nodes/UnitaryLeadingRank.json)
@@ -423,15 +469,40 @@ and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
 
 In [I146](lifts/one-coordinate.md) keep the operator
 $P w=(w,u)u$ on the complete Hilbert space. It is
-nonzero and contractive. In [compactTestNorm_dyadic](../../CombUnipotent/Unitary/UFAppliedAlternative.lean)
-use the real-linear inclusion of the smooth vectors with
-inherited norm. I147 gives [the required finite-dimensional
-images](../../CombUnipotent/Unitary/UFFixedModel.lean) for
-all radii. The maximum of the norms of the real basis
+nonzero and contractive. Apply [column_common_test_alternative](../../CombUnipotent/Unitary/UFCommonAlternative.lean)
+with [F14–16 and I168–169](lifts/common-observation.md).
+[FiniteTypes](../../CombUnipotent/Analysis/ThetaCompactTypes.lean)
+quantifies over abstract tests on the completed space.
+Quotient the test by the common kernel and take finite
+compact spans on the dense pair as in F14. Use the
+faithful compact matrix, the uniform displacement by
+one quarter and the real-linear inclusion of the smooth
+vectors with inherited norm. These supply the
+[common image](../src/chapters/uf_common_image.tex) needed in
+[compactTestNorm_dyadic](../../CombUnipotent/Unitary/UFAppliedAlternative.lean). The maximum of the norms of the real basis
 derivatives is nonnegative and positively homogeneous.
 The Hilbert action is irreducible by I5.
 
-For the native rows apply [frequency_output_exclude](../../CombUnipotent/Unitary/UFOutputExclude.lean)
+For the native rows use [frequency_path_bound](../../CombUnipotent/Unitary/UFCompactPathBound.lean)
+directly by [I171](lifts/common-observation.md). Use the
+squared operator norm height of F8 since the compact value of
+$H$ in I146 can exceed one. Use $F(z,t)=\exp(t\sum z_iY_i)$
+on the actual group, with the two-sided derivative also at
+the endpoints. Supply the family at **all** scales $2^{-n}$
+and the expectation on **all** eligible units. The factor
+$(1+2n_0)^\alpha$ for frame size $n_0$ converts the resulting
+estimate to the height of I146. With I169 one can also use
+[frequency_polynomial_bound](../../CombUnipotent/Unitary/UFPolynomialBound.lean)
+at the original height.
+
+Inside this implication use [frequency_sample_exclude](../../CombUnipotent/Unitary/UFSampleExclude.lean)
+with [I170](lifts/common-observation.md). The seminorm estimate
+uses $H(gh)\le H(g)H(h)$ so that the negative power of $H(g)$
+has the required upper bound. The operator at the extra
+index is the even bump. Each remaining one is $\mathrm i$
+times a first partial test. Use the constants before
+selection, with one starting index for every word. This
+reduces the application to [frequency_output_exclude](../../CombUnipotent/Unitary/UFOutputExclude.lean)
 as in [I148](lifts/one-coordinate.md). Use the same inclusion
 over the complex numbers. Match $x_n=A v_n$ and $z_{jn}=B_jv_n$
 **before** normalizing the first output. The entire domain
@@ -459,7 +530,7 @@ its data on the specified action.
 
 | Written argument | Existing implication | Data at the call |
 |---|---|---|
-| [F5–6](lifts/fixed-operator.md), [P2a](lifts/projection.md) | [Fixed radii](../../CombUnipotent/Unitary/UFFixedRadii.lean), [dyadic alternative](../../CombUnipotent/Unitary/UFDyadicAlternative.lean) | Work on the smooth subspace with the inherited norm. Use a nonzero compact type projection for the test. |
+| [F5–6](lifts/fixed-operator.md), [P2a](lifts/projection.md) | [Fixed radii](../../CombUnipotent/Unitary/UFFixedRadii.lean), [dyadic alternative](../../CombUnipotent/Unitary/UFDyadicAlternative.lean) | Work on the smooth subspace with the inherited norm. Use the projection on one line of one compact type as in I146. |
 | [S1–5](lifts/one-frequency.md), I30 | [Selection](../../CombUnipotent/Unitary/UFIndexSequence.lean), [normalization](lifts/frequency-sequence.md) | Use the real inner product and the single test with its imaginary first derivatives. Preserve the first expectation and smooth the selected vectors once. |
 | [S6](lifts/one-frequency.md), I31 | [Ordered words](../../CombUnipotent/Unitary/UFWordLimit.lean), [trace through the matrix size](../../CombUnipotent/Unitary/UFTraceThrough.lean) | Use the complex smooth space, the real trace-dual matrix basis and the unscaled derived operators. Control scaled words of length strictly less than the matrix size. |
 | [S7](lifts/one-frequency.md), I32 | [One lower bound for every conjugation](lifts/frequency-conjugates.md), [exclusion](../../CombUnipotent/Unitary/UFConjugateExclude.lean) | Include the vector values in the completed Hilbert space. Use the derivative of the translated smooth vectors and one conjugation from the real orbit in P5. |
@@ -471,9 +542,9 @@ same matrix trace list. [The shrinking step](lifts/frequency-contraction.md)
 uses one element of the specified cover. The actual witnesses
 and central equations still require their own proofs in Lean.
 
-[L8–9](lifts/compact-sum.md) use the conclusion with the original
-seminorm and height. This supplies the mathematical application
-of the estimates. No end-to-end Lean verification is claimed.
+[I149–152](lifts/one-coordinate.md) apply the result to the
+original seminorm and height. [L8–9](lifts/compact-sum.md)
+give an alternative. No end-to-end Lean verification is claimed.
 
 ## Which proofs can be selected safely?
 
@@ -494,6 +565,37 @@ Use one row of [the declaration table](jams21-calls.tsv) per written chapter and
 ### An internally supplied basis at (NR8t)
 
 In [chapter 41](../src/chapters/written_rankclosure.tex) first form the stable core. The two [list theorems](../../CombUnipotent/Howe/WeylListTrace.lean#L66-L74) require the length, the relevant size condition in skew type and `Family.Over` on this core. They give vanishing there and the coefficient of the numerator on the same line through the singular weight. No division by the vanishing product at that weight is required. See [#382](https://github.com/jiajunma/unipotentrepn/issues/382) and batches THBU, THBV and TWC in the [ledger](VERIFICATION.md).
+
+Continue with [I182–185](lifts/confluent-trace.md). Divide each
+identity in `listFormula` by the factorial of the moment degree.
+Use [the coefficient of the line moment](../../CombUnipotent/Howe/WeylContinuation.lean)
+at [the wall order](../../CombUnipotent/Howe/WeylResidue.lean).
+Keep the original direction through signed reordering. The product
+of the slope determinants cancels against the residual product
+at zero. This gives the exact constants even at opposite entries
+with the same absolute value. For [#385](https://github.com/jiajunma/unipotentrepn/issues/385)
+the next targets are one specified dilation monomial and separate
+degree bounds for each translation. Use the first nonzero
+coefficient at or below the exhibited degree. The list theorem
+alone does not extract this coefficient.
+
+For [#383](https://github.com/jiajunma/unipotentrepn/issues/383)
+use [I186–190](lifts/inserted-trace.md) and (NR8w). Start with
+`normalized` and [`cyclic`](../../CombUnipotent/Howe/CentralFunctional.lean),
+together with vanishing on the **same** ideal from
+`listFormula`. The next identity on words follows by commuting
+one root letter through each power of the diagonal element.
+The coefficient proof first takes place over the rational
+function field in independent Cartan variables. It uses only
+one series variable. The symbol map kills the lower filtration
+and maps every multiple of an initial equation to zero.
+On the dual space implement (6) by precomposition and scalar
+multiplication. Check the Weyl relations before specializing
+(7) to the identity and adjoint endomorphisms. This supplies
+the hypotheses of [U4](ac/euler.md) with the given trace
+normalization. [Q1–4](ac/shift.md) give the older route via
+a regular chart. Their field and chart comparison is optional
+for this application. These are written reductions.
 
 The name `BMSZ.Counting.Continuation.AV.OrdinaryBasis` occurs inside the proof of [the diagonal formula](../../CombUnipotent/Howe/WeylAlternant.lean#L52-L65). Its [only field](../../CombUnipotent/Annihilator/VermaWords.lean#L64-L65) is `R.VermaPBW`. In [`numerator_support`](../../CombUnipotent/Howe/WeylSupport.lean#L19-L39) the constructor takes [`R.verma_pbw`](../../CombUnipotent/Annihilator/VermaMonomials.lean#L83-L88). This theorem proves the basis for a cyclic generator with exactly the Verma relations. The three uses in [the eigenbasis](../../CombUnipotent/Annihilator/VermaEigen.lean#L33-L36) and [the two profile lemmas](../../CombUnipotent/Annihilator/ClassProfile.lean#L36-L49) therefore require no assumption from the caller. For a proof term avoiding the record, pass the same word basis to `of_words`, [`profile_of_words` and `delta_of_words`](../../CombUnipotent/Annihilator/VermaProfile.lean#L37-L54) as explained in (NR8t).
 

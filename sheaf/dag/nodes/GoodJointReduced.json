@@ -1,0 +1,84 @@
+{
+  "id": "GoodJointReduced",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/coordinate-derivations.md §I177",
+  "statement": "Assuming the smaller PBW ideal is the orbit ideal at the smaller top, the classical joint quotient is reduced above the outside top. Its localized invariant algebra gives the same outside equations under the strict quotients and support equality.",
+  "stmt_deps": [
+    "GoodReductionDatum"
+  ],
+  "proof_deps": [
+    "ACCoordinateReduced",
+    "ACOrbitEquations",
+    "GoodMomentRelations",
+    "ACSR1",
+    "ACSR3",
+    "ACSR4",
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 534,
+    "scope": "Local commutative algebra for the central support lower bound and one good deletion in the proof of JAMS 2.1. All full classical rows, products and zero ranks.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/strictness.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/reduction.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/SmallExcess.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local actions of coordinate derivations for the last orbit layer and the actual source moment equations in lean/blueprint/papers/ac/coordinate-derivations.md §I177.",
+  "proof": [
+    {
+      "text": "Assume now the smaller PBW ideal equals the orbit closure\nideal locally at every smaller top point, the second\ninductive assertion in SR5.\nAt a joint point of I176, $z$ belongs to that top by\nSR1. The local ring of $C$ is obtained from the local\npolynomial ring of $E$ at $f$ by imposing the smaller\nequations evaluated at $y/2$. Indeed first eliminate\nthe variables $z$ by $z=y/2$. Every denominator which\nis a unit at the smaller point remains a unit here.\nThe induction hypothesis therefore permits equality\nof **ideals** after substitution, even though the map\nneed not preserve arbitrary injections.\n\nBy I175 these local equations may be taken to be a\nlist of functions with independent differentials at\n$z$. The pullbacks have independent differentials at\n$f$ by surjectivity in I176. Apply I174, obtaining\nreducedness of the actual joint ring at this point.\nThis also treats the empty list. No reducedness\nproperty away from the two tops has been used.\n\nAt $e$ on the outside top, take one nonvanishing\nmaximal minor for each positive required power rank\nof $e$ and multiply them into $q$, with empty product\none. In $C$ use $q(x/2)$. By SR1 every point on this\nprincipal open has the exact outside ranks since\nthe upper bounds already hold. The preceding proof\napplies at every such closed point, including when\nthe full orbit has two connected components. A nonzero\nnilpotent of $C[1/q]$ would survive at a maximal ideal\ncontaining its annihilator, hence at a complex point\nby FA3. Thus $C[1/q]$ is reduced.\nThe kernel of the symbol comparison also vanishes there\nby I176 and the same maximal ideal argument.",
+      "uses": [
+        "ACCoordinateReduced",
+        "ACOrbitEquations",
+        "GoodMomentRelations",
+        "ACSR1",
+        "ACSR3",
+        "ACSR4",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that all polynomials vanishing on the\noutside orbit closure die in $C[1/q]$ by the radical\ntest. This conclusion applies to the invariant\nsubalgebra localized at $q$ since it injects there by\nexact localization. To conclude equality in the actual\noutside PBW quotient one still needs generation,\nthe strict quotients and the **support** equality\nin SR3–4. These give the reverse\ninclusion as in SR5. In particular this argument does\nnot deduce equality of ideals from equality of sets\nalone.",
+      "uses": [
+        "ACCoordinateReduced",
+        "ACOrbitEquations",
+        "GoodMomentRelations",
+        "ACSR1",
+        "ACSR3",
+        "ACSR4",
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

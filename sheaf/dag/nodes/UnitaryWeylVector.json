@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryWeylVector",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/inserted-trace.md §I189",
+  "statement": "On the linear dual with rational Cartan values, letter multiplication and contraction give a Weyl module. The symbol trace is nonzero, infinitesimally invariant, has Euler eigenvalue −d and is killed by all constant coefficient operators from the initial ideal.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "UnitarySymbolTrace",
+    "ACZ2"
+  ],
+  "bmsz": {
+    "issue": 383,
+    "scope": "Diagonal trace equations for the nilpotent support estimate in A-2.1, for matrix Lie algebras and products over the given half-integral character",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/inserted-trace.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/lifts/confluent-trace.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/CombUnipotent/Howe/CentralFunctional.lean",
+      "lean/CombUnipotent/Howe/CentralVerma.lean",
+      "lean/CombUnipotent/Howe/WeylListTrace.lean",
+      "lean/CombUnipotent/Howe/WeylResidue.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Cyclic word recursion and an explicit Weyl action on the dual of the symbol algebra in lean/blueprint/papers/lifts/inserted-trace.md §I189.",
+  "proof": [
+    {
+      "text": "Put $B=\\operatorname{Sym}\\mathfrak g$ and\n$M=\\operatorname{Hom}_{\\mathbf C}(B,K)$. For a letter\n$Y\\in\\mathfrak g$ and a covector $\\ell\\in\\mathfrak g^*$ let\n$\\delta_\\ell$ be the derivation of $B$ given by\n$\\delta_\\ell(Y)=\\ell(Y)$. Regard the generic Cartan element\n$u$ as an element of $K\\otimes\\mathfrak g$. Define operators\non $M$ by\n$$\n (D_Y v)(P)=v(YP),\\qquad\n (Z_\\ell v)(P)=\\ell(u)v(P)+v(\\delta_\\ell P).                   \\tag{6}\n$$\nThe $D$ commute by commutativity of $B$. The $Z$ commute\nsince the contractions commute on generators, hence on $B$,\nand the scalar terms commute with precomposition. Moreover\n$$\n ([D_Y,Z_\\ell]v)(P)\n       =v(\\delta_\\ell(YP))-v(Y\\delta_\\ell P)=\\ell(Y)v(P).\n$$\nThese are the Weyl relations with $Z_\\ell$ the coordinate\nmultiplications. In particular no derivative of the field\n$K$ is used to define (6).",
+      "uses": [
+        "UnitarySymbolTrace",
+        "ACZ2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Let $Y_i$ be a basis of Cartan and root letters, $\\ell_i$\nthe dual basis. Take the vector $L$ of I188. For any linear\nendomorphism $A$ of $\\mathfrak g$ let $A_B$ be the derivation\nextending $Y\\mapsto AY$. Direct substitution gives\n$$\n \\left(\\sum_i Z_{\\ell_i} D_{A Y_i}L\\right)(P)\n    = L((Au)P)+L(A_B P).                                     \\tag{7}\n$$\nHere and only for evaluation with scalar coefficients, extend\n$L$ by $K$-linearity to $K\\otimes B$. The identity uses\n$\\sum_i (AY_i)\\delta_{\\ell_i}=A_B$ on letters. For $A=1$\nand $P$ homogeneous of degree $j$ the first term is\n$\\sum u_i\\partial_{u_i}L(P)$ by (4), with only Cartan\nentries in this sum. The second is $jL(P)$. Their sum is\n$-d L(P)$. For $A=\\operatorname{ad}(H)$ both terms vanish.\nFor $A=\\operatorname{ad}(X)$ the first term is\n$-\\alpha(u)L(XP)$, cancelling the second by (4).\nThis gives zero for every infinitesimal conjugation by\nlinearity. Finally $(Q(D)L)(P)=L(QP)=0$ for every\n$Q\\in\\operatorname{gr}J$ by (5). This is a single nonzero\nvector for all the constant coefficient equations, including\nmixed equations on a product.",
+      "uses": [
+        "UnitarySymbolTrace",
+        "ACZ2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

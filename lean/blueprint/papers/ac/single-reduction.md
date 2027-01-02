@@ -51,7 +51,20 @@ $$
 $$
 The composite is zero by $[j(Y),j(Z)]=j([Y,Z])$. The bracket term is two steps lower, so the symbol complex has the Koszul differentials for $z-y/2$. This is the ordinary three-term complex for the entire $\mathfrak g'$. It uses no compact quotient.
 
-Fix any joint closed point above the target top. The derivative of $f\mapsto y/2$ is onto. Indeed by [K1](strictness.md#k1-why-excess-one-is-allowed) the only missing block would be a skew endomorphism of the orthogonal complement of the image, and a symmetric line has none. Choose linear coordinates in $E$ completing the differentials of the entries of $y/2$ to a basis, and center them at the point, writing $w$ for these extra coordinates. Write $T$ for the completed local ring of $\operatorname{gr}B'$ at $z$. The completion of $R$ and that of $C$ at this point are
+Fix a joint point above the outside top and use
+[I176](coordinate-derivations.md). By K1 the derivative
+in $f$ of $b=z-y/2$ is onto, including at excess one.
+Choose a square invertible minor at this point. In the
+localized symbol ring invert that minor to dualize
+the chosen partial derivatives on $f$, killing the
+second tensor factor. The resulting derivations take
+$b_i$ to the unit coordinate columns. By I172–173
+multiplication by each $b_i$ is injective modulo earlier
+entries and every first symbol relation is a sum of pair
+relations. This is valid for arbitrary nilpotents in
+the smaller ring.
+
+**Alternative via (SR2).** Fix any joint closed point above the target top. The derivative of $f\mapsto y/2$ is onto. Indeed by [K1](strictness.md#k1-why-excess-one-is-allowed) the only missing block would be a skew endomorphism of the orthogonal complement of the image, and a symmetric line has none. Choose linear coordinates in $E$ completing the differentials of the entries of $y/2$ to a basis, and center them at the point, writing $w$ for these extra coordinates. Write $T$ for the completed local ring of $\operatorname{gr}B'$ at $z$. The completion of $R$ and that of $C$ at this point are
 $$
  \widehat R=T[[b,w]],\qquad b=z-y/2,\qquad
  \widehat C=T[[w]] .
@@ -106,11 +119,23 @@ Every polynomial vanishing on $\overline{\mathcal O}$ maps to a nilpotent in $C$
 
 ## SR5. Recovering the local ideal
 
-We now use the **second** line of (SR) for $B'$. At every joint closed point over the top, $T$ in (SR2) is the completion of the reduced orbit ring of $\mathcal O'$ at $z$. This is a power series ring. Here are details to avoid a general theorem about completions of reduced rings.
+Use the **second** line of (SR) for $B'$.
+By SR1, over every outside top point the smaller
+matrix is on its top. By [I175–177](coordinate-derivations.md)
+the reduced smaller orbit ideal in its local ring has
+generators with independent differentials. The smaller
+PBW ideal agrees there by induction. Eliminate $z$
+by substituting $y/2$ for $z$. The generators still
+have independent differentials at the joint point by
+K1. I174 proves the resulting local quotient reduced
+by killing one complementary coordinate at a time and
+using injectivity and Nakayama backwards.
+
+**Alternative via the orbit chart.** At every joint closed point over the top, $T$ in (SR2) is the completion of the reduced orbit ring of $\mathcal O'$ at $z$. This is a power series ring. Here are details to avoid a general theorem about completions of reduced rings.
 
 Choose a linear complement of the infinitesimal centralizer in $\mathfrak g'$ and conjugate $z$ by Cayley matrices of parameters in this complement. The derivative on the complement is injective. Project the result onto the same number of ambient coordinates with invertible derivative. Inverting their series shows that these parameters are in the image of the completed orbit ring. Conversely a deformation of $z$ over a finite local algebra satisfying the orbit equations has exactly the split ranks of $z$. The determining minors stay units and larger ones vanish. The ungraded chain argument of [Y2](minors.md#y2-why-exact-ranks-over-the-ring-suffice) gives a conjugating isometry. Here each square root of a unit exists already over the finite local algebra, by the finite binomial expansion from a square root of its residue. The residue isometry centralizes $z$, so compose on the right with its constant inverse to reduce the transporter to the identity. In Cayley coordinates factor this isometry as a complementary Cayley factor times a centralizing one. The product in those coordinates has linear part addition on the two complementary spaces, so it has a unique inverse by successive degrees. The orbit deformation is therefore in our chart. Apply this to the universal point in each finite truncation of the completed orbit ring. The chart map is injective on functions by separatedness, proving the assertion.
 
-Fix $e\in\mathcal O$. Multiply one nonvanishing maximal minor of each positive-rank power of $e$, viewed as a polynomial $q$ of the outside matrix. Use $1$ if no power is required. In $C$ evaluate $q$ at $x/2$. At every closed point with $q\ne0$ all power ranks are exact, so (SR2) is a power series ring also for $\widehat C$. Its local ring embeds in the completion by [G5](eigenflags.md#g5-elementary-local-algebra-for-the-projection). Hence $C[1/q]$ is reduced. Indeed a nonzero nilpotent would remain nonzero at a maximal ideal containing its annihilator. Moreover (SR3) is an isomorphism everywhere on this open since its kernel is finite and vanishes at every such maximal ideal.
+**For either proof.** Fix $e\in\mathcal O$. Multiply one nonvanishing maximal minor of each positive-rank power of $e$, viewed as a polynomial $q$ of the outside matrix. Use $1$ if no power is required. In $C$ evaluate $q$ at $x/2$. At every closed point with $q\ne0$ all power ranks are exact, so the joint local ring is reduced by the preceding calculation. Hence $C[1/q]$ is reduced. Indeed a nonzero nilpotent would remain nonzero at a maximal ideal containing its annihilator. Moreover (SR3) is an isomorphism everywhere on this open since its kernel is finite and vanishes at every such maximal ideal.
 
 The image in $C[1/q]$ of every polynomial vanishing on $\overline{\mathcal O}$ is now zero. Since $C^{G'}[1/q]$ embeds there by exact localization, the polynomial dies in both graded quotients of (SR5) after inverting $q$. In the reverse direction the first line of (SR) puts $\operatorname{gr}I_\lambda$ inside $I(\overline{\mathcal O})$. Together with generation by the outside variables this even gives
 $$

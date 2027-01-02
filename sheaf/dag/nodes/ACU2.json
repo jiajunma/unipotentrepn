@@ -8,7 +8,8 @@
   ],
   "proof_deps": [
     "ACG1",
-    "ACG5a",
+    "ACOrbitEquations",
+    "ACCoordinateCut",
     "ACFA2",
     "JosephDimension",
     "ACU1"
@@ -18,7 +19,8 @@
     "issue": 384,
     "mode": "split",
     "sources": [
-      "lean/blueprint/papers/ac/euler.md"
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md"
     ],
     "corrections": [],
     "hypotheses": []
@@ -29,7 +31,8 @@
       "text": "Choose a Jordan basis as in G1 with $x=T_{\\rm chain}$. On degree $j$ of a length $l$ chain set\n$$\n Z=j-(l-1)/2.\n$$\nHere $Z$ denotes the diagonal endomorphism with these eigenvalues. The opposite degrees pair in G1, so $Z\\in\\mathfrak g$ and $[Z,x]=x$. Equivalently conjugation by the integral weights $2Z$ scales $x$ by the square of the parameter. Set $D=E-L_Z$. Its coefficient vector is $A(y)=y-[Z,y]$, a linear map vanishing at $x$. On the cotangent space at $x$ it acts by the transpose of $A$, with the convention $Df=df(Ay)$.\n\nTwo weights will be needed.",
       "uses": [
         "ACG1",
-        "ACG5a",
+        "ACOrbitEquations",
+        "ACCoordinateCut",
         "ACFA2",
         "JosephDimension",
         "ACU1"
@@ -40,7 +43,8 @@
       "text": "* The induced action of $D$ on $J/\\mathfrak mJ$ has strictly positive weights. Indeed this space is the conormal space, which identifies by the trace with $\\mathfrak g_x=\\ker(\\operatorname{ad}x)$. On it the transpose of $A$ is $1+\\operatorname{ad}Z$. An intertwiner from a length $l$ chain to a length $b$ chain begins in degrees $i\\ge\\max(b-l,0)$. Each term has weight $i+(l-b)/2\\ge0$ under $\\operatorname{ad}Z$. Restrict to the skew intertwiners in the cases with a form. Thus the conormal weights are at least one.\n* The trace of $A$ on the normal space $V/[\\mathfrak g,x]$ is $m-\\dim\\mathcal O/2$. Indeed $A$ has trace $m$ by skew adjointness of $\\operatorname{ad}Z$ for the trace form. The form\n  $$\n   \\omega([B,x],[C,x])=\\operatorname{tr}(x[B,C])\n  $$\n  on the orbit tangent space is nondegenerate alternating by trace duality. There $A[B,x]= -[[Z,B],x]$. Jacobi and $[Z,x]=x$ give\n  $\\omega(Au,w)+\\omega(u,Aw)=\\omega(u,w)$.\n  Taking traces in the corresponding adjoint identity gives the tangent trace $\\dim\\mathcal O/2$.",
       "uses": [
         "ACG1",
-        "ACG5a",
+        "ACOrbitEquations",
+        "ACCoordinateCut",
         "ACFA2",
         "JosephDimension",
         "ACU1"
@@ -48,10 +52,11 @@
       "elementary": false
     },
     {
-      "text": "Here is a local verification of the conormal identification in the first point. The power rank equations near $x$ have enough differentials to cut out exactly the orbit tangent. Work over the dual numbers with parameter $e$. For each power of a lift $\\widetilde x=x+e v$, invert a minor of its rank at $x$. The larger minors set the Schur complement to zero, so the kernel is a summand and every kernel vector lifts. At length $l$ lift each chain generator to $\\ker\\widetilde x^l$ and apply successive powers of $\\widetilde x$. These columns give an invertible intertwiner $F=1+eH$ from $x$ to $\\widetilde x$. In the presence of a form both operators are skew. Hence $F^*F=1+e(H+H^*)$ commutes with $x$, and multiplying $F$ on the right by $1-e(H+H^*)/2$ gives an isometric intertwiner. Without a form just keep $F$. Its linear term $B$ lies in $\\mathfrak g$, and $v=[B,x]$. Conversely $1+eB$ preserves all power rank equations by conjugation. This gives the tangent space also for a zero chain operator. Choose $c=m-\\dim\\mathcal O$ vanishing minors $f_1,\\ldots,f_c$ with independent differentials. Complete them to coordinates by tangent projection. The linear part is invertible, hence these are formal coordinates by G5. On their common zero set the tangent coordinates are also attained by formal group conjugation, since its tangent map from a complement of $\\mathfrak g_x$ is an isomorphism. Every equation of the orbit therefore belongs to $(f_1,\\ldots,f_c)$ in the completion. Exactness of completion on the finite quotient $J/(f_1,\\ldots,f_c)$ and Nakayama give the same conclusion locally. Their independent differentials identify $J/\\mathfrak mJ$ with the conormal space.",
+      "text": "For the local assertion use I172–175.\nDecompose $V=[\\mathfrak g,x]\\oplus Q$ with $Q$ invariant by $A$.\nLet $t$ be the centered coordinates of the first summand.\nDualizing tangent fields preserving $J$ and cutting one\n$t_i$ at a time gives $J\\cap(t)=(t)J$ by I173.\nThe normal coefficients of $D$ in the frame of tangent\nfields and constant $Q$-vectors belong to $J$. On $t=0$\nthey are exactly the invertible linear map $A|_Q$ on the\nnormal coordinates. They generate $J$ by Nakayama and\ntheir differentials are a basis of the annihilator of\n$[\\mathfrak g,x]$. This supplies the identification used\nin the first point without a smoothness assumption on\nthe support. The argument applies to the reduced orbit\ninside the possibly nonreduced support of U1.",
       "uses": [
         "ACG1",
-        "ACG5a",
+        "ACOrbitEquations",
+        "ACCoordinateCut",
         "ACFA2",
         "JosephDimension",
         "ACU1"

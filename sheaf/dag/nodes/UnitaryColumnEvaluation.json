@@ -1,0 +1,60 @@
+{
+  "id": "UnitaryColumnEvaluation",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §F16",
+  "statement": "The real fixed projections are complex linear and give bounded evaluations (FC4). The two unprojected evaluations use the same coefficient with translate h⁻¹k and no extra conjugation.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryColumnAction"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §F16.",
+  "proof": [
+    {
+      "text": "Let $\\Pi_E$ be orthogonal projection in the real\nHilbert space underlying $X_E$ to the fixed vectors\nof (FC1). This is a closed subspace by intersection\nof kernels of continuous differences. The projection\nis complex linear. In fact multiplication by the\nimaginary unit and its inverse preserve the fixed\nspace and its real orthogonal complement, so commute\nwith the projection. This suffices together with real\nlinearity. Also $\\Pi_E\\rho_E(k)=\\Pi_E$ by orthogonality\nagainst every fixed vector.\n\nFix $a,v\\in\\mathbf C^I$, where $a$ is read as a row\nwith **linear** evaluation, and write\n$$\n \\begin{split}\n        x(w)_i &= a_i w,&\n        t(k)&=a T(k^{-1})v,\\\\\n        c_{\\mathbf C}&=A_{\\Pi_{\\mathbf C}a}v,&\n        L w&= A_{\\Pi_V x(w)}v .                              \\tag{FC4}\n \\end{split}\n$$\nIn the first scalar column $a$ denotes the array\n$(a_i)$. The map $w\\mapsto x(w)$ has norm bounded\nby $\\|a\\|_2$ since the squared norms factor, so $L$\nis complex linear and bounded by $\\|v\\|_2\\|a\\|_2$.\nThe choices $a,v$ are independent of $w$. By F15\nthe map $A_{\\Pi_V x(w)}$ intertwines $\\tau,r$ for\nevery $w$. For all $k,h$ the evaluations of the\nunprojected orbit are\n$$\n \\begin{split}\n  A_{\\rho_{\\mathbf C}(k)a}(\\tau(h)v)&=t(h^{-1}k),\\\\\n  A_{\\rho_V(k)x(w)}v&=t(k)\\,r(k)w .                           \\tag{FC5}\n \\end{split}\n$$\nIndeed $k^{-1}h=(h^{-1}k)^{-1}$ and\n$A_{x(w)}u=(\\sum_i a_i u_i)w$ in (FC2). The projected\nscalar column takes the constant value $c_{\\mathbf C}$\non every $\\tau(h)v$, by the fixed-space criterion.\nThe empty index set gives zero for every evaluation.\nIn particular it cannot represent a peak of value one.",
+      "uses": [
+        "UnitaryColumnAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

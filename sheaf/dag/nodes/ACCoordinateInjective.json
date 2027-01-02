@@ -1,0 +1,50 @@
+{
+  "id": "ACCoordinateInjective",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/coordinate-derivations.md §I172",
+  "statement": "For a Noetherian module with a Leibniz operator above a derivation taking t to one, multiplication by t is injective in characteristic zero. A unit Jacobian minor supplies the required operators after localization.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 384,
+    "scope": "Local commutative algebra for the central support lower bound and one good deletion in the proof of JAMS 2.1. All full classical rows, products and zero ranks.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/strictness.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/reduction.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/SmallExcess.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local actions of coordinate derivations for the last orbit layer and the actual source moment equations in lean/blueprint/papers/ac/coordinate-derivations.md §I172.",
+  "proof": [
+    {
+      "text": "Let $R$ be a commutative algebra over a field of characteristic\nzero, $M$ a Noetherian $R$-module, $t\\in R$ and\n$\\partial$ a derivation of $R$ with $\\partial t=1$.\nSuppose an additive map $\\nabla$ on $M$ satisfies\n$\\nabla(au)=(\\partial a)u+a\\nabla u$.\nThen multiplication by $t$ on $M$ is injective.\n\nTake the least $s\\ge0$ for which\n$\\ker(t^s)=\\ker(t^{s+1})$. It exists by the ascending\nchain condition. If $s>0$ take $u$ killed by $t^s$\nwith $t^{s-1}u\\ne0$. Differentiating $t^su=0$ gives\n$$\n          s t^{s-1}u+t^s\\nabla u=0 .\n$$\nMultiplication by $t$ places $\\nabla u$ in $\\ker(t^{s+1})$,\nhence in $\\ker(t^s)$. Thus $s t^{s-1}u=0$, impossible\nsince $s$ is a unit. Consequently $s=0$, as required.\nFor a ring acting on itself use $\\nabla=\\partial$.\nThere is no finite-dimensionality over the field\nassumption.\n\nFor use with a list $t_i$ choose derivations $D_j$ and\nform $A_{ij}=D_j(t_i)$. If $\\det A$ is a unit put\n$$\n            \\partial_i=\\sum_j (A^{-1})_{ji}D_j .\n$$\nThen $\\partial_i t_k=\\delta_{ki}$. This is precisely\ndual_apply,\nwith both algebras there taken equal to the local ring.\nWe may first invert the determinant, extending derivations\nby the quotient rule. If a family of derivations preserves\nan ideal then so does each such combination. The same\nformula applied to their module operators gives the\nrequired product rule on $M$.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

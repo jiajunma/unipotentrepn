@@ -1,0 +1,88 @@
+{
+  "id": "UnitaryObservationFrame",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §I168",
+  "statement": "For each of the ten rows the Lie matrix model is adjoint stable and gives the real trace-dual tests. A possibly larger faithful compact model supplies the finite columns even at size zero. The height downstairs is submultiplicative and right compact invariant.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "ACC1",
+    "ACC8m",
+    "UnitaryProjectionScalar",
+    "UnitaryPolarSimple"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §I168.",
+  "proof": [
+    {
+      "text": "Here is a direct check for the rows of\nJAMS.by_family.\nStart with a simple admissible pair $S$ and a\nstrongly continuous unitary action with compact-finite\npart $S$ dense and smooth and differentiated action\nthe one on $S$. Assume the unitary action irreducible.\nThese are the outputs of I5 for a positive\nsimple pair. The same matrix check applies to a summand\nof I153.\n\n* On $\\mathrm{GL}_n(\\mathbf R)$ real matrices are\n  closed under Hermitian adjoint. For the quaternionic\n  linear group in M6, matrices\n  commute with the antiunitary\n  $(x,y)\\mapsto(-\\bar y,\\bar x)$. Conjugation by an\n  antiunitary preserves the adjoint, so this commutant\n  is also adjoint-stable on the full complex frame\n  of size $2n$. In each case the real Lie algebra\n  is the entire real matrix algebra in question.\n* For $\\mathrm U(p,q)$ write $I$ for the signed\n  diagonal matrix. The defining relation gives\n  $g^\\dagger=I g^{-1}I$ and $X^\\dagger=-IXI$.\n  This preserves the group and its Lie algebra,\n  since $I$ itself preserves the form. On the\n  determinant cover the underlying relations are\n  identical and the matrix projection is locally\n  an isomorphism.\n* For the odd and even orthogonal, real symplectic,\n  metaplectic, quaternionic orthogonal and quaternionic\n  symplectic rows use the data $(B,J,L)$ of\n  C1. The positive frame comes\n  from $B(Lu,Jv)$, here linear in $u$. The other\n  convention gives the same adjoint. For any real\n  group matrix $g$, both $L$ and $g$ preserve $B$\n  and commute with $J$. Hence\n  $$\n    B(Lgu,Jv)=B(Lu,(LgL^{-1})^{-1}Jv)\n             =B(Lu,J Lg^{-1}L^{-1}v).\n  $$\n  Thus $g^\\dagger=Lg^{-1}L^{-1}$ and\n  $X^\\dagger=-LXL^{-1}$. This uses $L^{-1}$ also\n  when $L^2=-1$. The same formulas apply on the\n  matrix projection of the metaplectic group by\n  the local covering property. There is no restriction\n  to the identity component of an orthogonal group.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "UnitaryProjectionScalar",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In all cases the compact subgroup is exactly the\npreimage of the unitary matrices. Its Lie algebra is\nthe skew-adjoint part, by differentiation and the\nexponentials of skew-adjoint matrices. The Hermitian\npart is the other summand, obtained by taking the\nhalf sum with the adjoint. The real trace form pairs\nthem to zero and is respectively minus and plus the\nreal Hilbert–Schmidt product on them. It is invariant\nunder **all** components by cyclicity. P4a therefore\nconstructs all the required scalar words from simplicity\nand admissibility of $S$. In particular, a central\ndirection in type A has not been deleted. At matrix\nsize zero there are no words to test and the real Lie\nalgebra is zero.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "UnitaryProjectionScalar",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the compact approximation the linear rows can use the matrix inclusion\nof the compact subgroup, adding a trivial line if\nneeded. In the determinant cover adjoin the unit\nscalar whose square is the product of the two compact\ndeterminants. In the metaplectic case adjoin the\nunit scalar whose square is the determinant on the\npositive grading space as in M7.\nIn either case the scalar is multiplicative by the\ncompact cover law and separates the two lifts, even\nover the trivial matrix group. Thus these give the\nfaithful compact matrix models used in F2. The\ncolumns are continuous in the lifted compact topology.\nFor the test use the original matrix height of I146, unchanged by\nthe lift. Submultiplicativity follows by the two\nHilbert–Schmidt product inequalities and the positive\nconstant term one. For right compact invariance use the\nunitary action on the right of $g$ and on the left\nof $g^{-1}$. No nonzero Lie letter comes from the\nextra line. Even if a trivial line was needed for\na nonempty compact basis, the number of trace\nidentities is the size of the original frame.",
+      "uses": [
+        "ACC1",
+        "ACC8m",
+        "UnitaryProjectionScalar",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

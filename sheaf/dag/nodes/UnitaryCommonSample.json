@@ -1,0 +1,100 @@
+{
+  "id": "UnitaryCommonSample",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §I170",
+  "statement": "In the dyadic alternative in positive dimension the compact test, derivative and trace data on one smooth space admit the entire finite symmetric family with common tail, positive first expectation, vanishing commutators and uniform word bounds before selection.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryObservationFrame",
+    "UnitaryCommonAlternative",
+    "UnitaryFrequencyDirections",
+    "UnitaryFrequencyChart",
+    "UnitaryFrequencyFamily",
+    "UnitaryFrequencySelect",
+    "UnitaryProjectionScalar"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §I170.",
+  "proof": [
+    {
+      "text": "Take the bad alternative of I169 in positive dimension.\nFor its dyadic indices $n_l$ and least exponents $c_n$\nput $h_l=2^{-n_l}$ and $C_l=2^{c_{n_l}}$. The units\n$w_l\\in W$ satisfy $h_lL(w_l)\\le2$ and $C_lp(jw_l)\\to0$.\nFor every $l$ and **every** $y\\in W$,\n$$\n                 \\|y\\|\\le C_l p(jy)+h_l L(y).\n$$\nFrom here use the complex isometric inclusion $J$ with\nthe same values as $j$. The norm on the finite tuple of\nderivatives in this inequality is the maximum norm.\nThe smooth space is invariant by translation and by all\nletters. Give it the action $U(g)|_W$. Differentiating\nthe translation identity gives the transport of $D_i$\nby $\\operatorname{Ad}(g^{-1})Y_i$ and skewness follows by\ndifferentiating the inner product.\n\nFor frequency_sample_exclude\nin the six native rows use the Lie basis above and any\ncomplex basis of the original defining space. Use\nthe chart of S3 for the even bump\n$\\kappa$ of S4 and choose $N$ once so that the scaled\nsupport is in the chart for $l\\ge N$. Define a family\nof complex linear endomorphisms of $W$ indexed by\nthe Lie letters and one extra index $\\ast$ by\n$$\n A_{\\ast,l}=A_{h_l}(\\kappa),\\qquad\n A_{i,l}=\\mathrm i A_{h_l}(\\partial_i\\kappa)\n                  \\quad(l\\ge N).\n$$\nSet all of them to zero for $l<N$. Use the following\nbounds, uniform in the vector and the tail index.",
+      "uses": [
+        "UnitaryObservationFrame",
+        "UnitaryCommonAlternative",
+        "UnitaryFrequencyDirections",
+        "UnitaryFrequencyChart",
+        "UnitaryFrequencyFamily",
+        "UnitaryFrequencySelect",
+        "UnitaryProjectionScalar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* Take $M$ to be the maximum of one and the $L^1$ norms\n  of the bump and its first partials. The operator norm\n  on $W$ is at most $M$. Take $K_1=M\\max H^\\alpha$\n  on the compact chart image used in S3. Translation\n  bounds $p(U(g)v)\\le H(g)^\\alpha p(v)$ follow by\n  $H(xg)\\le H(x)H(g)$, hence\n  $H(x)^{-\\alpha}\\le H(g)^\\alpha H(xg)^{-\\alpha}$. Thus\n  $C_lp(JA_{i,l}y)\\le K_1 C_lp(Jy)$, including at $\\ast$.\n* The adjoint formula of S3 gives symmetry. By (S6)\n  choose constants $B_0,B_1\\ge0$ bounding all commutators\n  by $\\delta_l=B_0h_l$ in operator norm and all differences\n  $h_lD_i A_{\\ast,l}-\\mathrm i A_{i,l}$ by $r_l=B_1h_l$.\n  These are maxima over finite lists. Both tend to zero.\n  The sign follows from\n  $\\mathrm i^2 A_{h_l}(\\partial_i\\kappa)=-A_{h_l}(\\partial_i\\kappa)$.\n  By (S7) the first real expectation on $w_l$ is at least\n  $3/4$ on that same tail.\n* For **each** word shorter than the matrix size use its\n  own constant in (S5) for the scaled word on $A_{\\ast,l}y$.\n  The bound is that constant times $\\|y\\|$, including\n  for the empty word. This follows by (S4) on the fixed\n  compact support with the original $N$ at every order.\n  For the unscaled trace equations on every $y$ use\n  I31 and P4a.\n  The coefficient uses the trace-dual matrices of I168\n  in the tuple order. Only the **operator letters** are\n  permuted, averaging over all labelled permutations.",
+      "uses": [
+        "UnitaryObservationFrame",
+        "UnitaryCommonAlternative",
+        "UnitaryFrequencyDirections",
+        "UnitaryFrequencyChart",
+        "UnitaryFrequencyFamily",
+        "UnitaryFrequencySelect",
+        "UnitaryProjectionScalar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This supplies the common family before choosing a\nsingle vector of the subsequence. In particular the\ninput to I148 follows by S1–2\non the underlying real space with seminorms $C_l pJ$.\nChoose the index on each selection at least $N$.\nThe simultaneous limits give real scalars with the\nfirst at least $3/4$. Evaluate the derivative bounds\nand the word bounds on those same smooth units.\nThe displayed all-vector inequality remains valid\non the selected indices. No bound for the derivatives\nof the selected units is needed. The same construction\nof the family applies to the four type A rows, with\nthe direct matrix argument of I148 for the contradiction.",
+      "uses": [
+        "UnitaryObservationFrame",
+        "UnitaryCommonAlternative",
+        "UnitaryFrequencyDirections",
+        "UnitaryFrequencyChart",
+        "UnitaryFrequencyFamily",
+        "UnitaryFrequencySelect",
+        "UnitaryProjectionScalar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

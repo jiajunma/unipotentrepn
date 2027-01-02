@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryListMoment",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/confluent-trace.md §I182",
+  "statement": "The diagonal trace identity is equivalent degree by degree to the divided line moments on η+xρ, retaining the same ideal vanishing, the list coordinates and every singular value.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "ACZ3",
+    "ACZ2",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 382,
+    "scope": "Half-neutral characters of the matrix algebras in A-2.1, including nonsorted doubled lists, both even orthogonal signs and the metaplectic convention",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/confluent-trace.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/shift.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/CombUnipotent/Howe/WeylListTrace.lean",
+      "lean/CombUnipotent/Howe/WeylResidue.lean",
+      "lean/CombUnipotent/Howe/WeylContinuation.lean",
+      "lean/CombUnipotent/Howe/WeylDet.lean",
+      "lean/CombUnipotent/Howe/WeylDimension.lean",
+      "lean/CombUnipotent/Theory/JAMSNeutralFunctional.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Extraction along the original rho line followed by a single translated monomial in lean/blueprint/papers/lifts/confluent-trace.md §I182.",
+  "proof": [
+    {
+      "text": "Write $r$ for the Cartan dimension, $H$ for a diagonal element with\nindependent entries $h_j$, and $\\eta$ for the shifted parameter. In\nthe list formula\ntake **all** $n$ entries of the doubled list divided by two in type A.\nIn the skew functional\ntake the first $r=\\lfloor n/2\\rfloor$ coordinates with the same division.\nThe negative mirror entries do not enter again. Assume the indicated\nlist lengths, the skew size condition where applicable and a proper\nstable ideal over this character. Here $\\eta-\\rho$ is the highest\nweight used in evaluating the center. Keep $\\eta$ in the alternant.\n\nSet $C(y)=\\prod_{\\alpha>0}y(\\alpha^\\vee)$ and\n$A_y(H)=\\sum_w\\det(w)\\exp((wy)(H))$. The determinant is on the\nwhole weight space. Set $m=\\#\\{\\alpha>0:\\eta(\\alpha^\\vee)=0\\}$.\nThe root table of Z2 gives $\\rho(\\alpha^\\vee)\\ne0$ at every root.\nHence\n$$\n C(\\eta+x\\rho)=x^m R(x),\\qquad\n R(0)=\\prod_{\\eta(\\alpha^\\vee)=0}\\rho(\\alpha^\\vee)\n      \\prod_{\\eta(\\alpha^\\vee)\\ne0}\\eta(\\alpha^\\vee)\\ne0,\n$$\nboth products over positive roots. This is exactly the\nresidual product.\nLet $P_d(x)=\\sum_w\\det(w)((w\\eta)(H)+x(w\\rho)(H))^d$, the\nline moment.\nThen\n$$\n A_\\rho(H)\\sum_{k\\ge0}\\tau_\\eta(H^k)/k!\n   =\\frac{C(\\rho)}{R(0)}[x^m]A_{\\eta+x\\rho}(H).                 \\tag{1}\n$$\nIndeed Z3 divides each homogeneous polynomial coefficient by\nthe root product. Replacing it by the coroot product multiplies\nthe two products by the same nonzero scalar. On the line a\ndivisible polynomial $P_d=x^m R\\,Q_d$ has zero coefficients below\n$m$ and $[x^m]P_d=R(0)Q_d(0)$. Conversely the list identity in\ndegree $d$, divided by $d!$, is (1) in that degree. Its binomial\nconvolution is the product on the left since\n$\\binom dk/d!=1/(k!(d-k)!)$. Equality at all diagonal elements\ngives polynomial equality in $H$ by interpolation. This also\nexplains how to use the existing theorem one degree at a time.\nWe allow $[x^m]P_d=0$. In particular $m$ counts vanishing\ndenominator factors and places no nonvanishing requirement on\nany individual moment.",
+      "uses": [
+        "ACZ3",
+        "ACZ2",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

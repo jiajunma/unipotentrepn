@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryRankFinite",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §F14",
+  "statement": "Finite multiplicities imply FiniteTypes even for abstract tests. FiniteTypes and local compact finiteness on a dense invariant subspace transfer the same common image bounds to the completion and identify its finite vectors.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §F14.",
+  "proof": [
+    {
+      "text": "The formal input\nFiniteTypes\nquantifies over **all** finite-dimensional abstract tests.\nTwo elementary facts supply it.\n\nFirst let $K$ act unitarily on a Hilbert space $V$, with\nall finite-dimensional simple subrepresentations having\nfinite multiplicity. If only continuous types are specified,\nassume the action strongly continuous. For any abstract\nfinite-dimensional test module $Z$ there are finitely\nmany maps $A_i:Z\\to V$ intertwining the actions whose\ncommon kernel equals the intersection $N$ of the kernels\nof all such maps. Start with the whole space. When the\ncurrent intersection strictly contains $N$, choose a\nvector in the difference and a map not killing it.\nThe dimension drops. The quotient $Z/N$ embeds by\nthe selected maps in a finite orthogonal sum of copies\nof $V$. Thus it has an invariant positive form and,\nwhen relevant, a continuous action in that norm.\nIt is a finite sum of simple unitary modules by\northogonal complements. Each has a finite-dimensional\nspace of maps into $V$. Indeed any nonzero map from a\nsimple module has simple image, and its values lie in\nthe finite multiplicity space tensored with that\nsimple module, equivalently in the sum of all its\ncopies. One may see this last assertion by successively\ntaking mutually orthogonal copies and projecting to\ntheir orthogonal complement, which stops at the\nmultiplicity bound. Every map from $Z$ factors through\nthis same quotient. The images of a finite basis of\nmaps span the required common finite subspace. If\n$N=Z$ take the zero subspace.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The argument of the first paragraph applies verbatim\nwith target a locally finite pre-Hilbert subspace\nof smooth compact vectors and continuous finite spans.\nIndeed the test embeds after quotienting into a\nfinite-dimensional sum of the finitely many images\nof the chosen maps. All subsequent decompositions\ntake place on the quotient, and the Hom spaces are\nfinite by admissibility of the target.\n\nSecond, suppose a dense invariant complex subspace\n$S\\subset V$ is locally finite under $K$ and satisfies\nFiniteTypes. Fix any abstract test $Z$ and a finite\nsubspace $S_Z\\subset S$ containing all images into\n$S$. For each finite invariant $E\\subset S$ orthogonal\nprojection $P_E$ commutes with $K$, since each unitary\noperator preserves $E$ and its perpendicular. If\n$A:Z\\to V$ intertwines, $P_E A$ therefore has image\nin $S_Z$. Given $u\\in Z$ and $\\varepsilon>0$, choose\n$w\\in S$ within $\\varepsilon$ of $Au$ and take\n$E=\\operatorname{span}K w$. Then\n$\\|P_E Au-Au\\|\\le\\|w-Au\\|<\\varepsilon$. The subspace\n$S_Z$ is closed in $V$ by finite dimension, so $Au$\nbelongs to it. This proves FiniteTypes on the completion\nwith exactly the same finite subspaces. Taking $Z$ equal\nto any finite invariant subspace of $V$ and $A$ its\ninclusion also proves $V_{K\\text{-finite}}=S$. The\nargument needs no compact integral and no orbit topology\non the abstract test.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -331,8 +331,15 @@ $D_0$ in a finite free $A^m$ by a fraction-field basis
 and clearing denominators of finitely many generators.
 For $v\in D_i$ find $b$ with $p^bv,q^bv\in D_0$. Divide
 their respective coordinate lists by $p^b,q^b$ in the
-fraction field. Cross multiplication gives equality,
-and coprimality puts each entry in $A$. Common powers
+fraction field. Cross multiplication gives equality.
+Indeed if $q^b a=p^b c$ in the polynomial ring, expand in
+the independent variables $p,q$ over the remaining variables.
+Every term on the right has $p$-exponent at least $b$.
+Multiplication by $q^b$ preserves each $p$-exponent and
+is injective on its coefficient ring, so $p^b$ divides
+$a$. This puts every entry in $A$, including when $b=0$.
+Here $d\ge2$ for nonempty boundary of the stated codimension.
+Common powers
 give independence of $b$, additivity and $A$-linearity.
 Injectivity follows by cancellation of $p^b$. Thus
 $\bigcup_i D_i$ embeds in this same $A^m$, and Noetherianity

@@ -1,0 +1,75 @@
+{
+  "id": "UnitarySignedConfluence",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/confluent-trace.md §I183",
+  "statement": "For real shifted parameter, extraction of the wall coefficient on this fixed line gives the block determinants with the stated nonzero multiplier and relative sign, including ties with opposite entries and zero slopes.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "UnitaryListMoment",
+    "ACZ2"
+  ],
+  "bmsz": {
+    "issue": 382,
+    "scope": "Half-neutral characters of the matrix algebras in A-2.1, including nonsorted doubled lists, both even orthogonal signs and the metaplectic convention",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/confluent-trace.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/shift.md",
+      "lean/blueprint/papers/ac/order.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/CombUnipotent/Howe/WeylListTrace.lean",
+      "lean/CombUnipotent/Howe/WeylResidue.lean",
+      "lean/CombUnipotent/Howe/WeylContinuation.lean",
+      "lean/CombUnipotent/Howe/WeylDet.lean",
+      "lean/CombUnipotent/Howe/WeylDimension.lean",
+      "lean/CombUnipotent/Theory/JAMSNeutralFunctional.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Extraction along the original rho line followed by a single translated monomial in lean/blueprint/papers/lifts/confluent-trace.md §I183.",
+  "proof": [
+    {
+      "text": "Here $\\eta$ is real. For $r=0$ take the numerator and both products\nin (1) equal to one. Otherwise permute the rows and, outside A,\nmake sign changes so that equal values in A, or equal absolute\nvalues elsewhere, form consecutive blocks. Write\n$$\n b_i=\\delta_i\\eta_{\\pi(i)},\\qquad v_i=\\delta_i\\rho_{\\pi(i)},\n \\qquad \\epsilon=\\prod_i\\delta_i .\n$$\nIn A all $\\delta_i=1$. Elsewhere take $b_i\\ge0$ and choose either\nsign at a zero. Both entries of each affine row have undergone\nthe same change. Put $y=b+xv$. The coroot product on $y$ is\n$$\n \\begin{array}{c|c}\n A & \\prod_{i<j}(y_i-y_j)\\\\\n B,C,D & \\prod_{i<j}(y_i^2-y_j^2)\\,L(y)\n \\end{array}\n \\qquad\n L_B=2^r\\prod_i y_i,\\quad L_C=\\prod_i y_i,\\quad L_D=1 .\n$$\nThese are the paired and individual coroots in Z2. The factor\nrelating the original product to this product is\n$\\operatorname{sgn}(\\pi)$ in A and D, and\n$\\operatorname{sgn}(\\pi)\\epsilon$ in B and C.\n\nPut $E(y)_{ij}=e^{y_i h_j}$ and similarly use $S$ for sinh and $T$\nfor cosh. After removing the **same** factor from the original\nalternant we obtain respectively\n$$\n \\det E(y),\\qquad 2^r\\det S(y),\\qquad\n 2^{r-1}\\big(\\det T(y)+\\epsilon\\det S(y)\\big)\n$$\nfor A, B or C, and D. Indeed expand the permutations by rows.\nSumming over independent signs with their product gives twice\nsinh per row. In D use half the sum of the unrestricted sign sum\nand the sum weighted by the product of signs. Each reversed row\nin the latter determinant negates it. This includes $D_1$, where\nthe Weyl group is trivial.\n\nFor a block of size $s$ and value $b$ the following table gives\nthe required row orders $k$ and the slope factor $V_b$. Use\n$V(w)=\\prod_{i<j}(w_j-w_i)$ within that block.",
+      "uses": [
+        "UnitaryListMoment",
+        "ACZ2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "| Block | Orders | $V_b$ |\n|---|---|---|\n| A at any value, or a positive skew value | $0,1,\\ldots,s-1$ | $V(v)$ |\n| B or C at zero | $1,3,\\ldots,2s-1$ | $(\\prod_i v_i)V(v^2)$ |\n| D at zero, cosh | $0,2,\\ldots,2s-2$ | $V(v^2)$ |\n\nIn the first line the slopes are distinct, since equality would\nmake $\\rho$ vanish on a coroot of difference or sum type. At skew\nzero the squares are pairwise distinct for the same reason. Only\nB and C require nonzero individual slopes, and their individual\ncoroots give this. In particular a zero slope in D is harmless.\n\nTo verify the table expand each row $g((b+xv_i)h_j)$ at $b$.\nA choice of order $k$ gives the scalar $v_i^k$ times the row\n$$\n     h_j^k g^{(k)}(b h_j)/k!.                                    \\tag{2}\n$$\nEqual orders within the block give equal rows after scaling.\nFor the smallest possible total order the distinct permitted\norders must therefore be exactly those in the table. Summing\ntheir assignments to the rows gives $\\det(v_i^{k})$ with columns\nin increasing order. This is $V_b$ by extracting $v_i$ in the\nodd case and using the Vandermonde determinant. The latter is\ndivisible by every $w_j-w_i$, has the degree of their product\nand has coefficient one at $\\prod_j w_j^{j-1}$. For $z>0$ zeros\nin D the sinh determinant needs total order at least $z^2$\nin that block, strictly more than $z(z-1)$. Its contribution\nto (1) vanishes even when one affine row is identically zero.",
+      "uses": [
+        "UnitaryListMoment",
+        "ACZ2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The sum of the selected orders is $m$. In A sum $\\binom{s}{2}$\nover all blocks. Outside A sum it over positive blocks and add\n$z^2$ in B or C and $z(z-1)$ in D. Indeed each positive tie\nkills one paired factor per pair, each zero tie kills two and\nonly B and C have individual factors. This count works for\nboth signs of the original tied entries.\n\nFor the exact scalar put $e=\\sum_b\\binom{s_b}{2}$ over **all**\nblocks. Let $R_*$ be the product over pairs in different blocks\nof $b_i-b_j$ in A or $b_i^2-b_j^2$ outside A, in the chosen order\n$i<j$. Outside A also multiply by\n$\\prod_{b>0}(2b)^{\\binom{s_b}{2}}$ and, in B or C, by\n$\\prod_{i:b_i>0} b_i$. Include $2^r$ once more in B. The leading\ncoefficient of the reordered coroot product is\n$(-1)^e R_*\\prod_b V_b$. This follows by taking the linear\ndifference in each tied pair, its sum $2b$ at a positive tie,\nand the difference of squares at zero. Thus in (1) replace\nthe alternant divided by $R(0)$ by the displayed determinant\nexpression with rows (2) in block order, multiplied by\n$(-1)^e/R_*$. Keep the factors $2^r$ or $2^{r-1}$ in that\nexpression. All cancelled factors are nonzero. At a zero in D\nonly $T$ survives, so the arbitrary sign there does not matter.\nWithout zeros a single reversal changes the relative sign and\ndoes not rescale the two terms independently.",
+      "uses": [
+        "UnitaryListMoment",
+        "ACZ2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

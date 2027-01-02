@@ -22,7 +22,19 @@ the precise objects shared between the three family arguments.
    The trace equations on one cyclic subpair precede admissibility.
    M4 shows that the pair itself is simple. The stable ideal and
    sector act on it by the original operators.
-2. Use [I38–41](lifts/packet-growth.md) to pass from the ideal
+2. Use [I38](lifts/packet-growth.md) and [I180–181](lifts/center-values.md)
+   to check central values by the highest line, including the last
+   orthogonal sign. In the half-neutral dimension bound use
+   [I182–185](lifts/confluent-trace.md) with the actual list moments,
+   [L2–4](ac/order.md) to identify the degree, and
+   [I186–190](lifts/inserted-trace.md) to read the shifted
+   coefficient on every symbol space. At (NR8w) in
+   [chapter 41](../src/chapters/written_rankclosure.tex),
+   cycling the last root letter gives the commutator recursion.
+   Apply [U4](ac/euler.md) on the linear dual. The direct proof
+   needs no regular conjugation chart.
+   Use the finite projection of [I178–179](lifts/finite-projection.md)
+   on the symbol itself. Apply I39–41 to pass from the ideal
    to the symbol bound for competitors and back to annihilation
    for constructed simple pairs. At [J2](counting/linear.md)
    the actual source action, central scalar and symbol suffice.
@@ -40,7 +52,11 @@ the precise objects shared between the three family arguments.
    Fix **one** unit vector of one compact isotype. Use
    [L1–5](lifts/local-casimir.md) to compare its coefficient and
    [I146–148](lifts/one-coordinate.md) for the polynomial estimate.
-   The fixed-radius input comes from [F1–6](lifts/fixed-operator.md).
+   [F14–16 and I168–171](lifts/common-observation.md) apply
+   [F1–6](lifts/fixed-operator.md) on the completion even for an
+   abstract compact test. Keep the auxiliary faithful compact
+   matrix separate from the defining matrix in the trace words.
+   For the path estimate normalize the height by F7–8 there.
    Combine [P2a, P4a and P5](lifts/projection.md) with the
    [single covector](lifts/one-frequency.md) and
    [the trace-dual coordinates](lifts/frequency-application.md).
@@ -59,6 +75,17 @@ give the separate last step by summation on compact types.
 Read [the statement, parameter and proof by families](../src/chapters/written_unitarity.tex) through the conclusion on (2.2). The separate application at the end can be skipped. Section 8.2 constructs the strings of the given neutral element and checks the shift by the half-sum of positive roots. The ideal is defined using the full matrix group. Averaging on finite word spaces shows that the sum of the proper stable ideals over the character is proper. This argument also works when the orthogonal group permutes central characters. The dual complex groups supply parameters only.
 
 [Chapter 41](../src/chapters/written_rankclosure.tex) proves the bridge between (2.2) and the rank tests on the symbols. [NC1–NC3](ac/rank-closure.md) construct the five skew specializations from an arbitrary rank inequality and prove strict dimension drop. Use (NR7) before inserting any bad pair. The lower bound in (NR8) uses the half-neutral list to control the pole. In (NR8t) apply the [two list formulas](../../CombUnipotent/Howe/WeylListTrace.lean) to the stable core. At a singular parameter extract precisely the order of the vanishing positive coroots before dividing. The [shift of the equations](ac/shift.md), [order calculation](ac/order.md) and [Euler estimate](ac/euler.md) are further steps. The opposite bound comes from the actual ideals. In (NR8a), apply [the prime growth drop](../../CombUnipotent/Theory/MixedBoundGrowthDrop.lean) to ordinary primes above the annihilator. A product of representatives over the finitely many conjugates proves that the sum with the specified stable ideal is proper. This allows [the power conclusion](../../CombUnipotent/Theory/MixedBoundPower.lean) even when the annihilator itself has several components. Thus (NR9) applies to every competitor in the packet. In the reverse direction it proves ideal annihilation for each constructed simple from the scalar action and the symbol bound. The two implications cover both orientations in a very even shape.
+
+For the local steps in the two bounds use
+[I172–177](ac/coordinate-derivations.md). In [U2](ac/euler.md)
+the normal coefficients of the adjusted Euler field generate
+the reduced orbit ideal. Its action on the last nonzero layer
+of the cyclic module still detects nilpotent thickness.
+In [SR2](ac/single-reduction.md) differentiate only in the
+matrix variables. First relations hold over the whole smaller
+symbol ring at the joint points. [SR5](ac/single-reduction.md)
+uses the second induction assertion only after proving the
+support equality, as in [GQ4](parabolic/reduction.md).
 
 The finite argument for **unitarity** is [I133](lifts/mixed-plane.md). Suppose the classes of positive, finite-length pair modules span the simple classes in the packet. In a linear combination giving one simple class, its coordinate is one. It occurs in some column. In each compact type orthogonal complements split submodules, and the skew adjointness of every real Lie letter preserves the perpendicular. The class therefore has a positive representative. This argument only needs spanning. In particular the proof can stop before the assertion in Theorem 2.3 that individual mixed columns are simple.
 

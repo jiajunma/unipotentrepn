@@ -75,8 +75,12 @@ finite seminorm with $|p(w)-p(w')|\le\|w-w'\|$.
 Its kernel is the intersection of the kernels of
 $\ell U(g)$, hence a proper closed invariant subspace.
 It is zero by irreducibility. Substitution $g\mapsto gh$
-gives $p(U(h)w)\le H(h)^a p(w)$ using the bound for
-$ghh^{-1}$. For $h\in K$ right invariance gives equality
+gives $p(U(h)w)\le H(h)^a p(w)$ since $H(gh)\le H(g)H(h)$ gives
+$$
+ H(g)^{-a}\|P U(gh)w\|
+   \le H(h)^a H(gh)^{-a}\|P U(gh)w\|.
+$$
+For $h\in K$ right invariance gives equality
 with $p(w)$ directly, even though $H(h)$ can exceed one.
 
 ## I147. Polynomial observation for an arbitrary nonzero contraction
@@ -94,7 +98,7 @@ set $p(w)=\sup_g H(g)^{-a}\|P U(g)w\|$ for any
 fixed $a\ge0$ with the height of F5. We have
 $p(w)\le\|w\|$, $p(U(k)w)=p(w)$ and
 $p(U(h)w)\le H(h)^a p(w)$ by right compact
-invariance and $H(g)\le H(gh)H(h)$. The kernel is
+invariance and $H(gh)\le H(g)H(h)$ as in I146. The kernel is
 the common kernel of $P U(g)$, hence closed,
 proper and invariant, so zero. Choose the basis $Y_j$
 of [L1](local-casimir.md). Write $W$ for the smooth vectors
@@ -122,6 +126,9 @@ for every radius, with $j:W\to\mathcal H$ the real-linear
 isometric inclusion. In Lie dimension zero use the
 fixed-radius estimate at one.
 
+For the actual groups [F14–16 and I168–169](common-observation.md)
+give the finite image for abstract tests, the full compact
+frame and the hypotheses of the simultaneous column estimate.
 In positive dimension [P2a](projection.md) applies.
 In the bad alternative take $h_i,C_i,w_i$ there. Use
 the **same** test $C_i p$ on the inherited real space
@@ -137,6 +144,8 @@ operator needs to commute with $P$.
 
 ## I148. The first output, before normalization
 
+For the actual actions [I170](common-observation.md) gives
+the estimates on the whole finite family before selection.
 Here are the inputs to [frequency_output_exclude](../../../CombUnipotent/Unitary/UFOutputExclude.lean)
 in the bad alternative used in I147. This is also
 the last step of its proof. Restrict $h_i,C_i$ to
@@ -291,6 +300,9 @@ multiplicity occurs in this constant.
 ## I151. The one differential seminorm on the original space
 
 Use the data of I146 and the same compact basis in $D$.
+In the six native rows take the polynomial estimate for the
+original height from [I171](common-observation.md). In the
+four type A rows use I147–148 directly.
 On $S$ the scalar $c_Z$ of the real trace Casimir is
 real, since pairing its action with a nonzero vector
 is a difference of sums of squared norms. Moving the

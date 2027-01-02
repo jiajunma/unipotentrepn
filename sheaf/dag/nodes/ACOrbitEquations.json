@@ -1,0 +1,75 @@
+{
+  "id": "ACOrbitEquations",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/coordinate-derivations.md §I175",
+  "statement": "The normal coefficients of the adjusted Euler field generate the reduced orbit ideal at the given nilpotent element. Their differentials identify the ideal fibre with the linear conormal, carrying the dual weights of 1−ad Z.",
+  "stmt_deps": [
+    "AffineEulerData"
+  ],
+  "proof_deps": [
+    "ACCoordinateInjective",
+    "ACCoordinateCut",
+    "ACG1",
+    "ACFA2",
+    "JosephDimension"
+  ],
+  "bmsz": {
+    "issue": 384,
+    "scope": "Local commutative algebra for the central support lower bound and one good deletion in the proof of JAMS 2.1. All full classical rows, products and zero ranks.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/strictness.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/reduction.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/SmallExcess.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local actions of coordinate derivations for the last orbit layer and the actual source moment equations in lean/blueprint/papers/ac/coordinate-derivations.md §I175.",
+  "proof": [
+    {
+      "text": "At a nilpotent $x$ in the complex matrix Lie algebra\n$V$ write $P=[\\mathfrak g,x]$. Use the trace and the\nchain grading $Z$ with eigenvalue $j-(l-1)/2$ at\nposition $j$ of a chain of length $l$, starting at zero\nas in G1. The pairing of opposite\npositions gives skewness of $Z$ in the cases with a form. Thus\n$[Z,x]=x$ and $A=1-\\operatorname{ad}Z$ is semisimple,\nannihilates $x$ and preserves $P$. It acts invertibly\non $V/P$. Indeed the dual is $\\mathfrak g_x$ under trace,\nwith operator $1+\\operatorname{ad}Z$. On the maps\nintertwining chains of lengths $l,b$, a term sending\ndegree zero to degree $i$ has\n$i\\ge\\max(0,b-l)$ and weight $i+(l-b)/2\\ge0$ for\n$\\operatorname{ad}Z$. The restriction to skew maps\npreserves the bound. In particular the eigenvalues on\n$V/P$ are at least one. This computation only uses\nthe linear tangent space.\n\nChoose an $A$-invariant complement $Q$ of $P$ by\nsplitting each eigenspace. Write $y=x+p+q$ and let\n$t_i$ be the coordinates of $p\\in P$. Denote the\nlocal polynomial ring by $R$ and the reduced orbit\nideal by $J$. Choose $B_i$ with $[B_i,x]$ the basis\nof $P$ dual to the $t_i$. The fields\n$L_i(y)=[B_i,y]$ preserve $J$. Indeed on the open\norbit they differentiate functions vanishing there\nalong conjugation curves. This is a local assertion,\nso shrinking to avoid the denominators and the orbit\nboundary is permitted. The matrix $(L_j t_i)$ at\n$x$ is the identity. Thus I172–173 applied to\nthe dualized fields give\n$$\n                 J\\cap(t)R=(t)J .\n$$",
+      "uses": [
+        "ACCoordinateInjective",
+        "ACCoordinateCut",
+        "ACG1",
+        "ACFA2",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take constant fields $N_j$ given by a basis of $Q$.\nThe combined frame $(L_i,N_j)$ is invertible over $R$.\nWrite the Euler field corrected by conjugation as\n$$\n       D(y)=Ay=\\sum_i a_i(y)L_i(y)+\\sum_j b_j(y)N_j .\n$$\nAll coefficients vanish at $x$. Each $b_j$ belongs\nto $J$. In fact $D$ is tangent on the orbit, since\neach conjugate of $x$ has a conjugate of $Z$ with the\nsame bracket property. The $L_i$ remain a tangent\nbasis wherever this frame is invertible on the orbit.\nOn the affine plane $t=0$, $Ay=Aq\\in Q$. Uniqueness\nin the frame gives **exactly** $a=0$ and $b=A|_Q q$\nthere, in the basis of $Q$.\nThe restrictions of the $b_j$ therefore generate the\nmaximal ideal of $R/(t)$. Every member of $J$ belongs\nto that ideal after restriction. Lifting coefficients\nand using the displayed intersection gives\n$$\n             J=(b)+(t)J,\\qquad J=(b)\n$$\nby Nakayama. The differentials $db_j(x)$ are independent\nalready on $Q$ and vanish on $P$. They give a basis\nof the conormal space. Thus\n$J/\\mathfrak m_x J\\to P^\\perp\\subset V^*$ by differentiation\nis an isomorphism, where $P^\\perp$ denotes the annihilator.\nAs $D(x)=0$, the map carries the action of $D$ to\nprecomposition by $A$. This proves the conormal\nidentification and the weight bound for U2.\n\nThe proof is componentwise on any open support orbit\nin U1, including either orientation, and\nworks for products by taking direct sums. At $x=0$\nthe tangent list is empty and $A=1$ for the grading of\nthe length-one chains. We have proved a statement about\nthe **reduced orbit ideal**. The cyclic module on which its\npowers act in U1 may have arbitrary nilpotent layers.",
+      "uses": [
+        "ACCoordinateInjective",
+        "ACCoordinateCut",
+        "ACG1",
+        "ACFA2",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

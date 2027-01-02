@@ -1,0 +1,76 @@
+{
+  "id": "UnitaryCentralValues",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/center-values.md §I181",
+  "statement": "The symmetrized power traces with the indicated scaling generate the full fixed center. Its shifted evaluation separates precisely the unordered entries or squares, including the half-trace and the orthogonal middle interchange.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "UnitaryCartanRestriction",
+    "UnitaryHighestLine",
+    "ACZ2",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 382,
+    "scope": "Full invariant center and evaluation at the parameter used by A-2.1 over the complex matrix groups, including very even signs",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/center-values.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Restriction by the lowest nonzero degree in a Cayley chart, and the two trace normalizations in lean/blueprint/papers/lifts/center-values.md §I181.",
+  "proof": [
+    {
+      "text": "Use the ordinary defining trace to identify the dual\nof each matrix Lie algebra here. A diagonal covector\nwith coordinates $u_i$ corresponds to entries $u_i$\nin the linear case and opposite pairs $\\pm u_i/2$\nin the skew cases, with the middle zero when present.\nFor $k\\ge1$ symmetrize the polynomials\n$$\n        \\operatorname{tr}(X^k)\\quad\\text{or}\\quad\n        2^{2k-1}\\operatorname{tr}(X^{2k})\n$$\nrespectively. Thus $X$ here represents the covector.\nThe resulting words are fixed under the full group by\ninvariance of the polynomials and equivariance of the\naverage of all orders. They are central by differentiation.\nBy I180 their evaluation polynomials have highest terms\n$\\sum_i u_i^k$ or $\\sum_i (u_i^2)^k$, respectively.\nFor the half-trace identification in type $M$ the pairs\nare instead $\\pm u_i$ and the multiplier in front of\nthe even trace is $1/2$. Thus the same leading power\nsums apply with the actual Cartan parameter. Take\n$1\\le k\\le r$, where $r$ is the number of coordinates.",
+      "uses": [
+        "UnitaryCartanRestriction",
+        "UnitaryHighestLine",
+        "ACZ2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply I38 to the evaluation.\nThe singular vector for each simple reflection and\npolynomial interpolation prove Weyl invariance for\nevery parameter. The middle interchange preserving the\npositive roots supplies the last sign on full fixed\nwords. Thus an evaluation on the fixed center is symmetric\nin the $u_i$ in the linear case or in $u_i^2$ otherwise.\nIndeed changing each sign separately eliminates all\nodd exponents. For either list of variables $x_i$ put\n$e_j$ equal to the elementary symmetric polynomials\nand $p_j=\\sum_i x_i^j$. The coefficient of $t^{j-1}$\nin the derivative of $\\prod_i(1+x_i t)$ gives\n$$\n             j e_j=\\sum_{l=1}^j (-1)^{l-1} e_{j-l}p_l,\n             \\qquad e_0=1 ,\n$$\nby multiplying that product by the sum of\n$x_i/(1+x_i t)$ and using just the first $j$ terms.\nA symmetric homogeneous polynomial has decreasing\nexponent tuple $\\nu$ on its lexicographically largest\nmonomial. The product $\\prod_j e_j^{\\nu_j-\\nu_{j+1}}$\nwith $\\nu_{r+1}=0$ has the same leading monomial with\ncoefficient one. Subtract its required multiple and\nrepeat through the finite list in that degree. This\nexpresses the polynomial in the first $r$ power sums\nwith the prescribed homogeneous weights.",
+      "uses": [
+        "UnitaryCartanRestriction",
+        "UnitaryHighestLine",
+        "ACZ2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Evaluation on the highest line is multiplicative.\nSubstitute the actual central words in this expression\nfor the top degree, subtract and descend in degree.\nLower terms are invariant by I38, so the process\ncontinues to constants. This proves surjectivity\nonto the stated polynomial ring and, by I180, generation\nof the fixed center by those words. The empty list gives\njust the scalars. The character on the fixed center\ndetermines and is determined by the unordered $x_i$,\nsince the elementary functions give the coefficients\nof $\\prod_i(T-x_i)$ with all multiplicities. The\ntwo possible exact signs in type $D$ with no zero\ncoordinate are identified here only on that center.\nA zero coordinate allows a spare sign reversal inside\nthe even signed permutations. For products perform\nthe same reductions in each list of variables.\nThis is the part of Z4 needed for\ntesting central values. The Laurent order calculation\nstill needs the separate trace identity of Z3.",
+      "uses": [
+        "UnitaryCartanRestriction",
+        "UnitaryHighestLine",
+        "ACZ2",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

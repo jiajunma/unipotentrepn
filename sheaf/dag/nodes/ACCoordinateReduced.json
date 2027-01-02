@@ -1,0 +1,56 @@
+{
+  "id": "ACCoordinateReduced",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/coordinate-derivations.md §I174",
+  "statement": "A quotient of the local polynomial ring at a complex point by functions with independent differentials there is reduced.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "ACCoordinateInjective",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 534,
+    "scope": "Local commutative algebra for the central support lower bound and one good deletion in the proof of JAMS 2.1. All full classical rows, products and zero ranks.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/strictness.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/reduction.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/SmallExcess.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local actions of coordinate derivations for the last orbit layer and the actual source moment equations in lean/blueprint/papers/ac/coordinate-derivations.md §I174.",
+  "proof": [
+    {
+      "text": "Let $R$ be the local polynomial ring of a finite-dimensional\naffine space over $\\mathbf C$ at a complex point $x$.\nLet $b_1,\\ldots,b_c\\in\\mathfrak m_x$ have independent\ndifferentials at $x$. Then $R/(b)$ is reduced.\n\nComplete the list by centered linear forms $w_1,\\ldots,w_r$\nso that the full differential is invertible at $x$.\nTheir classes together span $\\mathfrak m_x/\\mathfrak m_x^2$,\nsince this space has the basis of the centered coordinate\nfunctions by the linear term formula. Thus $(b,w)=\\mathfrak m_x$\nby the finite module determinant argument of\nFA2. Apply I172 to the full list\nand the ordinary partial derivatives. The dual operators\nfor the $w_i$ descend to $R/(b)$ and, for each unused\n$w_i$, through any previously imposed $w$'s.\n\nAt the end the quotient is $\\mathbf C$. Go backwards\none variable $w$ at a time. In the current local ring\n$A$ suppose $A/(w)$ reduced. Its kernel $(w)$ contains\nthe nilradical $L$ of $A$. Write any $u\\in L$ as $w v$.\nIf $u^a=0$, then $w^a v^a=0$, so $v^a=0$ by I172.\nThus $L=wL$. The ring is Noetherian and $w$ is in the\nmaximal ideal, so $L=0$ by Nakayama. This proves the\nassertion including an empty list or a zero-dimensional\nquotient. The same proof works in a principal open\ncontaining $x$.",
+      "uses": [
+        "ACCoordinateInjective",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

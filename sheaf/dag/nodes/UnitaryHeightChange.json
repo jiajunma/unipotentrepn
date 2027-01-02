@@ -1,0 +1,58 @@
+{
+  "id": "UnitaryHeightChange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/common-observation.md §F7",
+  "statement": "Replacing H by one on the compact subgroup preserves submultiplicativity under the given invariance. The two weighted tests differ by at most H(1)^a and both tests are compact invariant.",
+  "stmt_deps": [],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 809,
+    "scope": "The observation estimate on the actual positive completions in A-2.1, including both covered compact subgroups and all components",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/common-observation.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/CombUnipotent/Analysis/ThetaCompactTypes.lean",
+      "lean/CombUnipotent/Unitary/UFCommonAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFCommonSpace.lean",
+      "lean/CombUnipotent/Unitary/UFJointTogether.lean",
+      "lean/CombUnipotent/Unitary/UFMassResult.lean",
+      "lean/CombUnipotent/Unitary/UFSampleExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFCompactPathBound.lean",
+      "lean/CombUnipotent/Unitary/UFPolynomialBound.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Compact type and projected column arguments F14–16, the adjoint calculation of H31 and the two simultaneous applications in lean/blueprint/papers/lifts/common-observation.md §F7.",
+  "proof": [
+    {
+      "text": "Let $G$ be a group, $C$ a subgroup, and $H:G\\to[1,\\infty)$\nsymmetric under inversion, submultiplicative and invariant\nunder right multiplication by $C$. By inversion it is\nleft invariant under $C$ as well. Put $b=H(1)$, and\n$$\n          H_0(g)=\n          \\begin{cases}1&g\\in C,\\\\ H(g)&g\\notin C.\\end{cases}\n$$\nThen $H_0$ is symmetric and submultiplicative, is one on\n$C$ and satisfies $H_0\\le H\\le b H_0$. Indeed a product\nin $C$ has new height one. If a product is outside $C$\nand one factor is inside, use invariance for that factor.\nOtherwise use submultiplicativity of $H$. This construction\nis for estimates needing only local upper bounds. No\ncontinuity of $H_0$ at $C$ is claimed.\n\nFor a unitary action $U$, a contraction $P$ and $a\\ge0$\nuse the actual test\n$p_H(w)=\\sup_g H(g)^{-a}\\|PU(g)w\\|$. One has\n$$\n           p_H(w)\\le p_{H_0}(w)\\le b^a p_H(w),\\qquad\n                 p_H(U(k)w)=p_H(w)\\quad(k\\in C).              \\tag{F8}\n$$\nAll terms in a supremum are between zero and $\\|w\\|$.\nCompare each pair of terms using monotonicity of the\nnonnegative power and take suprema. For invariance use\nthe bijection $g\\mapsto gk$ and the original right\ninvariance. Both tests are continuous since each is\nsubadditive by the triangle inequality before taking\nsuprema, even and bounded by the norm. Consequently\na polynomial estimate with $p_{H_0}$ transfers to the\noriginal test by multiplying the **constant** by $b^a$,\nkeeping the exponent in the radius unchanged. Right invariance\nof $H_0$ holds on each right coset, so its test is compact\ninvariant as well. The comparison of the tests works with\nany normalized height satisfying the two inequalities.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

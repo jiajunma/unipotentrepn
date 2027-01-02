@@ -170,9 +170,10 @@ Use the algebra and left ideal SR1, with the source action
 $j(Y)=\mu'(Y)\otimes1+1\otimes Y$ and degrees one in Weyl
 letters and two in PBW letters. Thus its symbol equations
 are $z-ff^*/2$. At any joint point over a target top the
-derivative of $ff^*/2$ is onto by K1. SR2 proves local
-exactness of the first symbol relations over the completed
-smaller ring, even if that ring has nilpotents. K3 only
+derivative of $ff^*/2$ is onto by K1. SR2 and [I176](../ac/coordinate-derivations.md)
+give local exactness of the first symbol relations
+directly over the smaller symbol ring, even if that
+ring has nilpotents. K3 only
 localizes the **commutative** module of symbols. This
 proves that the unit survives in the actual left quotient.
 Taking full invariants, GQ2 gives precisely the generators
@@ -190,12 +191,11 @@ PBW equations are reduced at every smaller top. Localize
 over the nonzero product of the power-rank minors of a
 specified outside top. At every point there the smaller
 matrix lies on the open orbit by the first paragraph.
-The completed local ring of that orbit is a power series
-ring by the conormal coordinate calculation U2. Hence
-the classical joint quotient has a power series completion
-by (SR2). Exactness of completion gives reducedness there,
-and testing at all maximal ideals gives reducedness on this
-principal open. Every equation of the outside reduced
+[I175](../ac/coordinate-derivations.md) gives local
+generators of that orbit ideal with independent differentials.
+They remain independent after substituting $ff^*/2$ by
+K1. Thus I174 and I177 give reducedness on this principal
+open by testing the local rings at all closed points. Every equation of the outside reduced
 closure therefore dies after this localization in the
 joint algebra. Its image dies in the invariant subalgebra
 and in the two symbol quotients as in SR5. The reverse
