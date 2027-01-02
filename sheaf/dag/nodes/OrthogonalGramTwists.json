@@ -1,0 +1,79 @@
+{
+  "id": "OrthogonalGramTwists",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/witt-frames.md §GW3",
+  "statement": "One character of the full row group occurs on the dense rank chart. With a zero bit when pᵢ−2m+sᵢ*=0, removing these two bits makes the simple a pullback from a simple R_g over the entire Gram base open.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalGramChart",
+    "OrdinaryCoupledSimple",
+    "ArrowPositionSupport",
+    "ArrowNormalKernel"
+  ],
+  "bmsz": {
+    "issue": 472,
+    "scope": "In a nonempty ordinary orthogonal good step of I94–95 fix an arbitrary member and a contributing signed top. Use the ordered Lagrangians and rank notation in I103. Keep the full row group through every restriction. On a frame chart a differential module includes the commuting smaller quotient B′.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Descent on a full Gram frame open and the finite symplectic family in lean/blueprint/papers/ac/witt-frames.md §GW3.",
+  "proof": [
+    {
+      "text": "Let $s_i^*$ be the largest ranks on the **coordinate support** of $N|_\\Omega$. These can a priori exceed $s_i$. There is a simultaneous dense rank chart. Indeed $K$ permutes transitively the ordinary isotypic summands by OQ2 and connectedness of $G'$. Their supports in positions are irreducible by DL1. The opens and rank functions are invariant under $K$, so each support meets $\\Omega$ and has the same individual maxima there. Nonempty invariant maximal rank tests meet on each such support. Choose a product $b$ of corresponding Gram minors simultaneously nonzero at some point, using symmetric restrictions to fixed subspaces of dimensions $s_i^*$. The open $b\\ne0$ is invariant under all of $K$, so again meets each ordinary component. The larger ranks vanish on the supports, and the support on this open lies in the fixed ranks $s_i^*$.\n\nThe two determinant splittings of GW2 are splittings by differential submodules. In frame coordinates the corresponding constant reflection projectors commute with base derivatives by the lift calculation, and DL2 restores the normal derivatives. Equivariant simplicity thus selects **one** character\n$$\n                   \\chi=\\det_p^{e_1}\\det_q^{e_2}.\n \\tag{GW2}\n$$\nSet $e_i=0$ if $p_i-2m+s_i^*=0$ and use the selected bit otherwise. Replace the action of $K$ by its twist by $\\chi^{-1}$ and call the result $N^\\circ$. Nothing changes in the Weyl, $B'$ or $G'$ actions. On $\\Omega_b$ we have proved\n$$\n                    N^\\circ|_{\\Omega_b}=\\pi^* R_{gb}\n$$\nfor a simple module $R_{gb}$ over $D(S_1,S_2)_{gb}\\otimes B'$. A nonzero proper differential submodule below would pull back to one above, by flatness and the local sections.",
+      "uses": [
+        "OrthogonalGramChart",
+        "OrdinaryCoupledSimple",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Regard $R_{gb}$ as a module on $g\\ne0$ by allowing the denominator $b$ in the module. The pullback on $\\Omega$ then has just the localizations of the preceding pullback in $b$. Restricting $N^\\circ|_\\Omega$ into this module is injective. The kernel is an equivariant submodule vanishing on the nonempty invariant open. Now use the **second** assertion of GW2, on submodules of a pullback. It gives\n$$\n                N^\\circ|_\\Omega=\\pi^* R_g\n \\tag{GW3}\n$$\nwith $R_g\\subset R_{gb}$ a simple module for $D(S_1,S_2)_g\\otimes B'$. As before, simplicity follows since pullback is faithful and exact. This proves the statement across any drop from $s_i^*$ to $s_i$. A choice based on the stabilizers of the single symbol point would need a separate argument when $w_i=0$.",
+      "uses": [
+        "OrthogonalGramChart",
+        "OrdinaryCoupledSimple",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

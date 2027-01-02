@@ -1,0 +1,104 @@
+{
+  "id": "OrthogonalIsotropicVectors",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/witt-frames.md §GW4",
+  "statement": "Fixing the projections onto isotropic blocks gives a symplectic-stable space L₀ of invariant vectors. Its restriction to (GW5) is nonzero and the denominator c can be inverted injectively on the indicated position module.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalGramTwists",
+    "OrthogonalGramChart",
+    "OrdinaryCoupledSimple",
+    "OrdinaryDegreeChanges",
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 472,
+    "scope": "In a nonempty ordinary orthogonal good step of I94–95 fix an arbitrary member and a contributing signed top. Use the ordered Lagrangians and rank notation in I103. Keep the full row group through every restriction. On a frame chart a differential module includes the commuting smaller quotient B′.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Descent on a full Gram frame open and the finite symplectic family in lean/blueprint/papers/ac/witt-frames.md §GW4.",
+  "proof": [
+    {
+      "text": "Continue to write one block at a time, using $h=m-s$ from (GW1), irrespective of the dense rank. Fix the Witt coordinates of GW2 and write $A,Z,D$ for the three row blocks of $X$. Take for $P$ the subgroup of row isometries preserving the projection onto $A$ pointwise. In particular it contains the residual $\\mathrm O_{p-2h}$ on $Z$ and the substitutions\n$$\n   A\\mapsto A,\\qquad Z\\mapsto Z+LA,\\qquad\n   D\\mapsto D-L^t Z+(C-\\tfrac12L^t L)A,\n                           \\qquad C^t=-C .\n \\tag{GW4}\n$$\nThese generate the subgroup. Indeed the first and last rows of the block pairing and preservation of the projection force the matrix to be lower triangular with outer diagonal identities and orthogonal middle diagonal. Removing that diagonal leaves precisely (GW4) by the off-diagonal equations. Write $P_1,P_2$ for the two groups and put\n$$\n                        L_0=(N^\\circ)^{P_1\\times P_2}.\n$$\nThe diagonal symplectic group preserves $L_0$ and acts locally algebraically on it, since it commutes with both row groups before and after the twist.",
+      "uses": [
+        "OrthogonalGramTwists",
+        "OrthogonalGramChart",
+        "OrdinaryCoupledSimple",
+        "OrdinaryDegreeChanges",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To use (GW4) fix in each block an invertible $h$-minor of $A$ and write $a$ for their product. Change columns by the corresponding matrix so that $A=(1_h,0)$ as in (DL7). Impose\n$$\n      c\\ne0,\\qquad\n      c=\\prod_i\\det(S_i|_{\\ker A_i})\n$$\nusing the kernel bases from these pivots, so $c$ has only powers of $a$ as denominators. The determinant is taken on the $s_i$-dimensional kernel. On this open (DL7) proves injectivity of the columns. For fixed $A_i,S_i$ the groups $P_i$ are transitive. Use (GW4) to set $Z_1=0$ and the skew part of $D_1$ to zero in the block notation of (DL7). Then only the orthonormal frame choice of $Z_2$ for the nonsingular $S_{22}$ remains, with transitive residual group. In particular, by (GW3) the invariant sections on the chart $agc\\ne0$ are just\n$$\n            \\big(\\mathbf C[A_1,A_2]_{a}\\otimes R_g\\big)_c .\n \\tag{GW5}\n$$\nThis is an assertion about position modules. Invariance gives constant sections in the frame variables by the displayed normalizations and the square-root frame descent. No derivative in $S$ has yet been used to extend them through $c=0$.",
+      "uses": [
+        "OrthogonalGramTwists",
+        "OrthogonalGramChart",
+        "OrdinaryCoupledSimple",
+        "OrdinaryDegreeChanges",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The localization from the module before subscript $c$ in (GW5) is injective, including for a nonreduced $R_g$. To check it, use the numerator of $c$ written with the alternating list of maximal minors of each $A_i$ as the coordinates of the exterior product of a kernel basis. Explicitly, in an ordered basis for $m$ columns take\n$$\n   u(A)=\\sum_{|I|=h}\\operatorname{sgn}(I,I^c)\n                         \\det(A_I)e_{I^c}.\n$$\nIt is killed by contraction with each row of $A$ by expansion with a repeated row. In the pivot chart it is the exterior product of the kernel basis times the signed pivot. Pairing it with itself by the determinant form of $S$ gives the numerator with denominator the pivot squared. At a constant frame $A^0$ with kernel $E$ this polynomial is a nonzero constant times the corresponding factor of $g$. The product is thus a unit at $A^0$ over the base ring with $g$ inverted. Multiplication by it on polynomials with coefficients in $R_g$ is injective by expanding at $A^0$ and comparing lowest degrees. The same holds after any localization in the $A$ variables.",
+      "uses": [
+        "OrthogonalGramTwists",
+        "OrthogonalGramChart",
+        "OrdinaryCoupledSimple",
+        "OrdinaryDegreeChanges",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Moreover $L_0$ has a nonzero image in (GW5). The section given by any $0\\ne r\\in R_g$ pulls back to a nonzero invariant section on this chart by the preceding injection. It is a principal open in all positions after denominators are cleared. Multiplication by a sufficiently large power of the invariant product of the pivots, $g$ and the two numerators just described lifts this section to a global vector in $N^\\circ$. To make the lift **invariant**, use the ordinary semisimplicity in OQ2. The kernel of restriction to this principal open is the sum of precisely the isotypic parts on which the localization vanishes, by DL1. The other isotypic parts form a canonical complement preserved by $P_1\\times P_2$, since the open is invariant under this group. Take the lift in that complement. Its translates agree after restriction and hence already agree there. This proves nonvanishing without exactness of taking unipotent invariants.",
+      "uses": [
+        "OrthogonalGramTwists",
+        "OrthogonalGramChart",
+        "OrdinaryCoupledSimple",
+        "OrdinaryDegreeChanges",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

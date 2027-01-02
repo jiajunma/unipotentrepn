@@ -175,8 +175,23 @@ When the two maxima are complementary the opposite chart
 gives the same smaller pair and [the formal rotation](ac/rotation.md)
 excludes two different determinant exponents. Thus
 [the alternating step](../../../sheaf/dag/nodes/UnitaryAlternatingStep.json)
-needs just shorter orthogonal exhaustion. At this point
-I29 uses A-3.6 for that orthogonal upper bound.
+needs just shorter orthogonal exhaustion.
+
+For the [orthogonal step](lifts/orthogonal-return.md)
+recover a single smaller simple and two determinant bits
+across the frame opens. The symbol rank at a contributing
+point can be lower than the largest coordinate rank.
+Apply the [axis test](../../../sheaf/dag/nodes/OrthogonalAxisRank.json)
+only when the whole smaller symbol satisfies the required
+one-block bound. I105 gives this at equality even when
+the smaller list starts with a tie. The [bit assignment](../../../sheaf/dag/nodes/UnitaryOrthogonalStep.json)
+then injects a separated list into the records.
+
+[I109](../../../sheaf/dag/nodes/UnitaryOrdinaryCoverage.json)
+proves both directions by induction on positive rows,
+retaining the two position bounds on returning to the
+orthogonal type. No packet-size formula from Counting
+or A-3.6 enters this good-parity proof.
 
 For $C^*,D^*$ in good parity there is
 [a direct proof of coverage](../../../sheaf/dag/nodes/UnitaryStarredCoverage.json).

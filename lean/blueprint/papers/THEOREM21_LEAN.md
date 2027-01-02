@@ -194,6 +194,31 @@ recursion must also output the upper estimates in I102
 for the counting injection. An existence theorem for a
 label of each simple would discard these data.
 
+### Orthogonal step in the existing packet library
+
+Use [I103–109](lifts/orthogonal-return.md) with the actual
+arguments of [orthogonal_packet_inequality](../../CombUnipotent/AC/PacketListBound.lean).
+Here the type $T$ of the Lean theorem can be the finite set of
+shorter **counting records**, including their ordered signatures.
+The symbol $T$ in the proof of I104 denotes the actual smaller
+pair. First assign its counting record by I102.
+
+| Arguments | Required values and proofs |
+|---|---|
+| $p,q,m,j,r,u,v$ | Use the ordered signature, half the smaller size, $j=(x-y)/2$, the Boolean for $\beta$ and the two precursor counts of I108. Use [column_total_weight](../../CombUnipotent/AC/PacketColumnTotal.lean) with $x,y$ the leading dual rows. |
+| $f,x,y$ | Take the counting record of the smaller pair and the two bits of GW3. Equal records recover isomorphic smaller pairs by I102. Apply GD1 for the same two bits, as in [index_separation_of_gd](../../CombUnipotent/AC/PacketFromGD.lean). |
+| $s_1,s_2,d_1,d_2$ | Take the two values at the chosen joint point and the two maxima $s_i^*$ on the coordinate support. Keep these pairs distinct through I106. |
+| $h_x,h_y$ | Use GW1, I104–105, I106 at equality, and the zero bit in GW3 in that order. Use [determinant_bit_bound](../../CombUnipotent/AC/PacketBitValue.lean) and [balanced_axis_bit](../../CombUnipotent/AC/PacketBalancedOne.lean) with the corrected second-axis bound $u-\beta$. |
+| $g,h_c$ | In the painting version forget the outer choice via (PT1)–(PT2). The fibre of complete records over the shorter one has size $\mathrm{choices}(a)\mathrm{choices}(b-\beta)$ by I88. For $a,b\ge0$ this is exactly the number of tails with a bit by [orthogonal_tail_capacity](../../CombUnipotent/AC/PacketCapacity.lean). A finite bijection into this fibre suffices, also when $b<\beta$. |
+
+For [orthogonal_packet_exhaustion](../../CombUnipotent/AC/PacketOrthogonalExhaustion.lean)
+supply the constructed family and membership and separation
+as above. Alternatively use the table in I108 directly with
+the finite-list argument. Only the translation to the existing
+painting index needs the record-to-label equivalence.
+The packet inequalities in Lean still take the geometric
+descent and the rank controls as hypotheses.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

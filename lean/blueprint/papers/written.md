@@ -56,6 +56,15 @@ before applying [the polynomial rank exclusion](ac/rotation.md).
 The shorter orthogonal exhaustion in I102 is a premise of
 the step. Keep the rank data for the return to that type.
 
+[The return I103–109](lifts/orthogonal-return.md) supplies
+that shorter result by simultaneous induction. First
+compare the simple radial extensions across the Gram
+opens. Use the two actual ranks of the smaller pair to
+bound the moment blocks on its whole support. Only on
+a saturated axis apply the [formal Gram calculation](ac/gram-heat.md).
+Then the bit table I108 needs a single record per member.
+This completes the direct upper bound at good parity.
+
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).
 Use [the Schur calculation](ac/symmetric-derivative.md)

@@ -1,0 +1,109 @@
+{
+  "id": "OrthogonalGramChart",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/witt-frames.md §GW2",
+  "statement": "The frame projection is flat with local sections and orthogonal transporters across changes of Gram rank. On a constant rank stratum the only stabilizer choices are determinant characters with the zero-dimensional exception. Equivariant differential submodules of the pullback descend over the whole frame open.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalFrameOpen",
+    "OrdinaryDegreeChanges",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowOrbitChart",
+    "ACM1"
+  ],
+  "bmsz": {
+    "issue": 472,
+    "scope": "In a nonempty ordinary orthogonal good step of I94–95 fix an arbitrary member and a contributing signed top. Use the ordered Lagrangians and rank notation in I103. Keep the full row group through every restriction. On a frame chart a differential module includes the commuting smaller quotient B′.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Descent on a full Gram frame open and the finite symplectic family in lean/blueprint/papers/ac/witt-frames.md §GW2.",
+  "proof": [
+    {
+      "text": "Here are explicit descent details for the map $\\pi:(X_i)\\mapsto (S_i)$ on $\\Omega$, first for one block with the subscript omitted. Work over the base where $S$ is nondegenerate on $E$. Write the columns in sizes $h,s$ and the rows in Witt order $h,p-2h,h$. The Gram form pairs the outer summands by the identity and is the identity on the middle. There is a local section after square roots of units. In the coordinates (DL7) set $A=(1_h,0)$, $Z_1=0$, $D_1=S_{11}/2$, $D_2=S_{12}$ and take $Z_2$ in a fixed $s$-plane with $Z_2^t Z_2=S_{22}$. This includes every $S$ in the base. Any two frames with the same Gram matrix are related by $\\mathrm O_p$. Split off the nondegenerate part, choose duals to the radical basis and subtract half of their matrix of pairings along the radical to make those duals mutually isotropic. Match the hyperbolic pairs, then the remaining nondegenerate complements. The derivative onto each fibre tangent space was verified in DL5.",
+      "uses": [
+        "OrthogonalFrameOpen",
+        "OrdinaryDegreeChanges",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "ACM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Local transporters from a given section work also **across** changes in Gram rank. For two frames $X_0,X$ with equal Gram, first apply a constant isometry to $X_0$ making them equal at the chosen point. Set $U=(X+X_0)/2$, $D=(X-X_0)/2$. Then $U^t D+D^t U=0$. Extend $U\\mapsto D$ to a skew operator $L$ by the column completion in DL5, choosing the remaining skew block zero. This uses a unit minor of $U$ and gives $L=0$ at the point. The Cayley operator $(1-L)^{-1}(1+L)$ sends $X_0$ to $X$. These charts are regular after inverting a determinant. The frame projection is flat by the charts of DL5 and their orthogonal translates. For each frame in $\\Omega$ such a chart can be centered at it by first matching the section just constructed. The section after faithful base change also detects nonzero base modules.\n\nWe will use two consequences for modules.",
+      "uses": [
+        "OrthogonalFrameOpen",
+        "OrdinaryDegreeChanges",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "ACM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* On a **constant Gram rank** stratum a strongly equivariant module on the frames descends after a choice of determinant character on the row group, provided the stabilizer has a single character on it. To see the stabilizer, split the nondegenerate Gram part and take the radical as the first isotropic summand of its perpendicular. The stabilizer fixes this summand pointwise. On the remaining nondegenerate quotient it induces $\\mathrm O_{p-2m+\\operatorname{rank}S}$. The kernel is unipotent. In a basis adapted to the isotropic summand and its dual it is triangular with identity diagonal. Its binomial powers and the proof of M1 give trivial action when the differential is zero. The determinant of the row group restricts to the determinant of the quotient. Normal coordinates for the rank stratum are pulled back from the Gram space, so the normal trace is zero for the row group. The stabilizer differential is zero by DL2 and strong equivariance. On constant rank charts both eigenspaces of the determinant component are well defined over the base. Complete the frames and the radical by elimination as above to make the stabilizer constant, using square roots of units. The two projectors are those of any one reflection. The elementary curves in M1 show that their values are independent of that reflection and of all completions. With zero remaining dimension there is only the trivial piece. After removing its chosen character, each piece is the pullback of a base module by the relative argument of DL3.\n* On the **whole** frame open every equivariant differential submodule of a pullback, with ordinary action on the frame factor, is a pullback of a differential submodule. To see the underlying submodule assertion restrict along the section, taking the image in the restriction of the ambient pullback. Over a chart with transporter, that image extended by the frame variables equals the given submodule. Indeed one can apply the identity of equivariant submodules under the group action on the group times the frame space, and then take images after substituting the section and transporter. Pullback preserves this equality of images, since tensor product is right exact. The two sides now give exactly the claimed extended image and the given submodule. The argument avoids a flatness assumption on restriction to the section. Changing section gives the same base submodule by the same transporter calculation, so it descends by the free square-root argument of DL3. For differential stability, lift any base derivative locally by solving $X^t\\dot X+\\dot X^t X=\\dot S$ with a row minor. On a pulled-back base section the lift acts by the base derivative. Vertical differences have zero action there. Restriction shows closure of the base submodule under all derivatives, also with the commuting $B'$ present.",
+      "uses": [
+        "OrthogonalFrameOpen",
+        "OrdinaryDegreeChanges",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "ACM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the differential structure in the first assertion can be constructed with the same lifts. On a rank chart the Gram coordinates are the pivot and the free block entries, with the lower Schur complement as normal variables. Around a rank-$b$ point split off the nondegenerate $b$ columns in place of $E$ in (DL7) and take $h=m-b$. Thus the ambient Schur variables are literal free coordinates in the matrix $D_1+D_1^t$ after subtracting the other terms. The normal kernel is as in DL2. A tangent derivative on the rank base can be lifted on the full frame space keeping the Schur variables fixed. On the normal kernel different lifts differ by vertical fields, which kill transported constant sections, since their coefficients are combinations of compact fields with the coefficients on the left. Conjugating a lift by a row isometry gives another lift, so its action on invariant sections is invariant. Commutators of lifts of commuting base derivatives are vertical. These observations give a differential module on the base. Restore the normal derivatives by (DL1), using lifts that differentiate the Schur variables. In local frames the resulting pullback has the usual chain rule on both the normal kernel and its derivative basis. This proves the first assertion for modules supported on a rank stratum even with normal derivatives of arbitrarily large order. Both arguments apply to the product of the two blocks.",
+      "uses": [
+        "OrthogonalFrameOpen",
+        "OrdinaryDegreeChanges",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart",
+        "ACM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

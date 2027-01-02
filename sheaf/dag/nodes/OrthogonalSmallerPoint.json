@@ -1,0 +1,101 @@
+{
+  "id": "OrthogonalSmallerPoint",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/orthogonal-return.md §I104",
+  "statement": "For the smaller pair T, the coefficient symbol contains ff*/2 with upper right and lower left ranks s₁,s₂ respectively. These have positive and negative domains in that order.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrdinaryJointPresence",
+    "OrthogonalFrameOpen",
+    "OrthogonalGramTwists",
+    "OrthogonalGramExtension",
+    "OrthogonalTransversePoint",
+    "OrthogonalTransverseRecovery",
+    "OrdinaryDegreeChanges",
+    "OrdinarySymbolChange"
+  ],
+  "bmsz": {
+    "issue": 463,
+    "scope": "Full ordinary good packets. Use an arbitrary simple with a contributing signed top at an orthogonal step, with the adjacent compact signs fixed by the domains of the two moment blocks. In I106 require the displayed whole-symbol bound only on the indicated axis. I108 is a step from the shorter alternating count with its two bounds. I109 proves both assertions by strict induction.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/blueprint/papers/ac/missing-sign.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketListBound.lean",
+      "lean/CombUnipotent/AC/PacketOrthogonalExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketCapacity.lean",
+      "lean/CombUnipotent/AC/PacketColumnTotal.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two Gram ranks, saturated axes and the simultaneous good packet induction in lean/blueprint/papers/lifts/orthogonal-return.md §I104.",
+  "proof": [
+    {
+      "text": "For the coupled simple $N$, GW1–6\ngive the two bits and a simple differential module\non the Gram matrices. Use GC1–4\non this module to obtain the smaller simple pair\n$T$ with its full compact group. We need that\n$z=ff^*/2$ occurs on the symbol of $T$, including\nthe **order** of its two blocks.\n\nHere is the part of (GC12) needed for the count.\nThe original Bernstein symbol is present at $f$\nby I95. In GW1 the complementary derivative\ncomponents vanish there. The two Gram maps have\nsurjective derivative on the frame opens, so the\nsymmetric derivative symbols vanish there by the\nweighted pullback of DL5. After (GC2) this gives\nthe point (GC5) on the order symbol at $U=V=0$.\nThe coefficient symbol is still $z$ since the\nexchanges act only on the Weyl variables.\n\nIn the actual localization (GC9) use the levels\n$\\mathbf C[U,V,d^{-1}]\\otimes T_j$ for a good\ncompact filtration of $T$. They are good for\norder. Conjugation by the symplectic transporter\n$r$ of (GC7) and its inverse preserve the PBW\nlevels with coefficients in this ring. Thus any\nfinite generating span of the graded coefficient\nmodule generates here after extending scalars.\nThe connection (GC11) has order at most one\nand its scalar term has order zero. Consequently\nthe symbol in this frame has the derivative\ncoordinates given by the graph of evaluation\non $r^{-1}\\partial r$ and coefficient coordinates\nconjugated by $r$. The comparison of supports in\nOQ4 is valid on this position open. At zero,\n$r=1$, so (GC5) implies the asserted presence\nof $z$ in $\\operatorname{Supp}\\operatorname{gr}T$.",
+      "uses": [
+        "OrdinaryJointPresence",
+        "OrthogonalFrameOpen",
+        "OrthogonalGramTwists",
+        "OrthogonalGramExtension",
+        "OrthogonalTransversePoint",
+        "OrthogonalTransverseRecovery",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write the two off-diagonal blocks of $z$ as\n$\\xi_1:R^*\\to R$ and $\\xi_2:R\\to R^*$. Their\npairing Lie letters are respectively the lower\nand upper symmetric blocks by trace duality.\nAt $f$ the two values are $S_1(f)/2,-S_2(f)/2$\nby GW1. Hence their ranks are $s_1,s_2$. The\nupper right block has **positive domain**, the\nlower left negative. This fixes the order of the\ntwo rank inequalities used below. At $m=0$ the\nchart is a point with two zero ranks.",
+      "uses": [
+        "OrdinaryJointPresence",
+        "OrthogonalFrameOpen",
+        "OrthogonalGramTwists",
+        "OrthogonalGramExtension",
+        "OrthogonalTransversePoint",
+        "OrthogonalTransverseRecovery",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

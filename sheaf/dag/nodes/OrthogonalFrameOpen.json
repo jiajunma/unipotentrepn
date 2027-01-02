@@ -1,0 +1,101 @@
+{
+  "id": "OrthogonalFrameOpen",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/witt-frames.md §GW1",
+  "statement": "At the prescribed joint point the two opposite positions give injective frames with wᵢ=pᵢ−2m+sᵢ≥0. The frame open meets the coordinate support and carries a simple with full row equivariance. Its global algebra and row isomorphisms retain the connected symplectic action.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrdinaryJointPresence",
+    "OrdinaryCoupledSimple",
+    "OrdinaryCoupledFibre",
+    "ACH2",
+    "ACO1",
+    "ArrowPositionSupport",
+    "ACD1"
+  ],
+  "bmsz": {
+    "issue": 472,
+    "scope": "In a nonempty ordinary orthogonal good step of I94–95 fix an arbitrary member and a contributing signed top. Use the ordered Lagrangians and rank notation in I103. Keep the full row group through every restriction. On a frame chart a differential module includes the commuting smaller quotient B′.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Descent on a full Gram frame open and the finite symplectic family in lean/blueprint/papers/ac/witt-frames.md §GW1.",
+  "proof": [
+    {
+      "text": "Assume the target is $B$ or $D$ of signature $(p,q)$ with a nonempty good parameter, and use $N$ from OQ2 for an arbitrary simple $M$. The smaller space $V$ is symplectic of dimension $2m$ and $G'=\\mathrm{Sp}(V)$ acts algebraically, with differential $j$. At a contributing orbit $F$ choose a joint point $f$ of OQ3. Here $d=0$ by H2. Thus $f$ is surjective. Both $f(W_+)$ and $f(W_-)$ are isotropic by vanishing of the compact moment. They must be complementary Lagrangians. In particular $p,q\\ge m$. Choose their ordered bases so that\n$$\n  V=R\\oplus R^*,\\quad\n  B_V((r,\\lambda),(r',\\lambda'))=\\lambda'(r)-\\lambda(r'),\n  \\quad f(W_+)=R,\\quad f(W_-)=R^* .\n$$\nGive $R$ sign $-$ and $R^*$ sign $+$ as in T1. We use opposite Weyl positions on the two blocks. They are the transposes $X_1,X_2$ of the projections of the first block into $R$ and of the second into $R^*$ respectively, with orthogonal forms used on the row spaces. The complementary components are the derivative positions up to sign. Both derivative components vanish at the chosen $f$. The full compact complexification $K=\\mathrm O_p\\times\\mathrm O_q$ acts by left multiplication on the two positions. Its normalized moments are the pullback vector fields, since their traces are zero. In particular these are strongly equivariant actions with no coefficient term.",
+      "uses": [
+        "OrdinaryJointPresence",
+        "OrdinaryCoupledSimple",
+        "OrdinaryCoupledFibre",
+        "ACH2",
+        "ACO1",
+        "ArrowPositionSupport",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $p_1=p,p_2=q$ and $S_i=X_i^tX_i$, using the row form in the transpose. Fix the following data from $f$.\n$$\n  s_i=\\operatorname{rank}S_i(f),\\qquad\n  h_i=m-s_i,\\qquad\n  w_i=p_i-2m+s_i .\n \\tag{GW1}\n$$\nAt this point $X_i$ is an isometric frame for a possibly degenerate Gram form, meaning an injection giving that pullback form. Its radical has dimension $h_i$. Splitting off the nondegenerate part, then completing the radical to a hyperbolic space, shows that $w_i\\ge0$. It also identifies $w_i$ with the dimension of the nondegenerate quotient of $\\ker f|_{W_{\\pm}}$. Indeed this kernel is the perpendicular of the column space in the corresponding block. Since $\\ker f=\\ker x$ and the radical of the form on $\\ker x$ is $\\ker x\\cap\\operatorname{im}x$, the numbers $w_1,w_2$ count the length-one chains with signs $+,-$ respectively. In particular $s_i$ is determined by $F$. The off-diagonal blocks of $y=ff^*$ are, in the indicated bases, $S_1$ and $-S_2$ by the adjoint formula.\n\nFix column complements $E_i$ to the radicals at $f$, of dimensions $s_i$, and let $g$ be the product of the two determinants of the Gram forms on $E_i$. Let $\\Omega$ be the open in position space with both frames injective and $g\\ne0$. Its coordinate module is nonzero. Indeed a product of homogeneous witnessing minors is nonzero at the Bernstein symbol point by OQ3. If the corresponding position localization were zero, powers of that polynomial would kill each of a finite generating span, so its symbol would vanish on the support. This argument does not assume that the diagonal symplectic group preserves the polarization.",
+      "uses": [
+        "OrdinaryJointPresence",
+        "OrdinaryCoupledSimple",
+        "OrdinaryCoupledFibre",
+        "ACH2",
+        "ACO1",
+        "ArrowPositionSupport",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The module $N$ is simple for the algebra $D(X_1,X_2)\\otimes B'$ with the action of $K$ alone imposed on submodules. Every such submodule is stable under $j$ and hence under the connected $G'$ by the argument of OQ2. Also every isomorphism for the algebra and $K$ automatically respects $G'$. In particular $N|_\\Omega$ is equivariantly simple by DL1.",
+      "uses": [
+        "OrdinaryJointPresence",
+        "OrdinaryCoupledSimple",
+        "OrdinaryCoupledFibre",
+        "ACH2",
+        "ACO1",
+        "ArrowPositionSupport",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

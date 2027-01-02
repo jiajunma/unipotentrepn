@@ -1,0 +1,80 @@
+{
+  "id": "OrthogonalGramTransport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/gram-heat.md §GH4",
+  "statement": "For any w∈F and polynomial P, a large enough b independent of w and P makes P d^(b−s/2) exp(tr(ξJ))w annihilated by 𝓘^(1+deg_U P+mb). Nilpotent thickenings and s=m are allowed.",
+  "stmt_deps": [
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalGramHeat",
+    "OrthogonalLocalJets",
+    "ACFA1",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 473,
+    "scope": "Use formal series in the entries of the symmetric U of I103 with coefficients polynomial in V. For GH2 and GH4 let 0≤s≤m, and let F be a finite module over the polynomial algebra of the symmetric matrix ξ with support in rank ≤s. Write 𝓘 for the ideal of (s+1)-minors of the trace-paired derivative D. The determinant d has constant term one. GH3 holds for every finite module over a commutative Noetherian ring.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/missing-sign.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Formal heat and finite local detection for one missing determinant in lean/blueprint/papers/ac/gram-heat.md §GH4.",
+  "proof": [
+    {
+      "text": "Apply GH3 to the ring and module of GH1. In each local Artin ring $C$ in (GH3) the residue of $\\xi$ has rank at most $s$. Indeed its minors vanish on the support and hence belong to the prime by the radical test. Over the residue field diagonalize the symmetric matrix and adjoin square roots of the finitely many nonzero diagonal entries to obtain a Gram factorization with $s$ rows. This requires only a finite extension of the residue field. Lift each successive quadratic field extension to a free extension of $C$ by a monic quadratic with the given reduction. Omit roots already in the field. The resulting ring is still local with nilpotent ideal of exponent at most $e$, since modulo that ideal it is a field and lifting inverses requires only a finite geometric sum. The extension is faithful on all the modules because it is free and contains $1$ as part of a basis. Lift the entries of the Gram factor arbitrarily. Then in this ring\n$$\n                         \\xi=Z^tZ+\\eta\n$$\nwith every entry of $\\eta$ in the nilpotent ideal. Thus\n$$\n    d^b\\exp(\\operatorname{tr}(\\eta J))\n      =\\sum_{j=0}^{e-1}\\frac{d^{b-j}}{j!}\n         \\big(\\operatorname{tr}(\\eta U\\operatorname{adj}(1-VU))\\big)^j .\n$$\nFor $b\\ge e-1$ this is polynomial of $U$-degree at most $mb$ for positive $m$. The remaining factor in (GH) is exactly the one in (GH2). GH2 therefore gives the bound $L=1+\\deg_U P+mb$ over every lifted ring. Faithfulness, followed coefficient by coefficient by (GH3), proves the assertion over $F$. If $F=0$ there is nothing to check. For $s=m$ the minor ideal is zero, including for $m=0$.",
+      "uses": [
+        "OrthogonalGramHeat",
+        "OrthogonalLocalJets",
+        "ACFA1",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This proof uses no Fourier inversion theorem or estimate of convergence. The calculation is triangular in degree in $U$, and the only needed rank equations are polynomial minors. For #473 use `BMSZ.AC.DualDescent.finite_jet_detection`, `formal_gram_heat` and `rank_differential_nilpotence`. In #474 a further fixed determinant power may be required by the finite matrix factors of a change of frame. After this fixed power, (GH) still permits any larger exponent.",
+      "uses": [
+        "OrthogonalGramHeat",
+        "OrthogonalLocalJets",
+        "ACFA1",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

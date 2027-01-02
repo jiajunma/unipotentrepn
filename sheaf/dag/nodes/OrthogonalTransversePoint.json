@@ -1,0 +1,75 @@
+{
+  "id": "OrthogonalTransversePoint",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/transverse.md §GC2",
+  "statement": "The order symbol of the transformed simple contains the point (GC5) over U=V=0. Hence restriction to the transverse open is injective and recovers the simple.",
+  "stmt_deps": [
+    "OrdinaryDeletionData",
+    "OrthogonalFrameData"
+  ],
+  "proof_deps": [
+    "OrthogonalOppositeExchange",
+    "OrthogonalGramTwists",
+    "OrthogonalGramExtension",
+    "OrdinaryDegreeChanges",
+    "OrdinarySymbolChange",
+    "OrdinaryCoupledFibre",
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 462,
+    "scope": "For the smaller symplectic space at I103 use the fixed opposite positions, frame action and simple radial module of GW1–6. The two Gram matrices are exchanged with the symmetric derivatives specified there. On the transverse position chart use the connected diagonal stabilizer before applying the determinant root on the indicated cover.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two exchanges and the actual smaller pair on the transverse chart in lean/blueprint/papers/ac/transverse.md §GC2.",
+  "proof": [
+    {
+      "text": "Use the localized Bernstein comparison in DL5 at the full frames of $f$ and the fixed minors $g$ of GW1. By (GW3) and (GW8), there the symbol before Fourier exchange is the smooth pullback of the symbol with $S_i$ of degree two, $D^{S_i}$ of degree zero and the coefficient letters of degree two. At $f$ both matrix derivative symbols vanish. Since both frames are injective the symmetric derivative symbols are zero as well, by the transpose Gram differential. Thus after (GC2) the order symbol of $\\mathcal F$ contains the point\n$$\n \\left(U=V=0,\\quad\n    \\xi_U=S_1(f)/2,\\quad \\xi_V=-S_2(f)/2,\\quad\n    z=ff^*/2\\right).\n \\tag{GC5}\n$$\nIn particular $\\mathcal F_d\\ne0$ by position localization for order. This is an ordinary simple module by DL1, and it determines $\\mathcal F$. A nonzero coefficient of $\\mathcal L$ survives the localization, since restriction is injective.\n\nThe product order comparison is important here. The chosen point is a symbol point, which need not decide the maximal rank on the original coordinate support. In (GC5) the equation $U=V=0$ concerns **positions of the transformed module**.",
+      "uses": [
+        "OrthogonalOppositeExchange",
+        "OrthogonalGramTwists",
+        "OrthogonalGramExtension",
+        "OrdinaryDegreeChanges",
+        "OrdinarySymbolChange",
+        "OrdinaryCoupledFibre",
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

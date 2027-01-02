@@ -1,0 +1,77 @@
+{
+  "id": "UnitaryOrthogonalStep",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/orthogonal-return.md §I108",
+  "statement": "Suppose the shorter alternating list has the I102 counting injection with its two rank bounds. At a positive ambient orthogonal top with at least two rows the explicit bit assignment injects every finite separated list into the complete I88 records.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSFullPacket"
+  ],
+  "proof_deps": [
+    "OrthogonalBitRecovery",
+    "UnitaryRecordDescent",
+    "UnitaryAlternatingStep"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "Full ordinary good packets. Use an arbitrary simple with a contributing signed top at an orthogonal step, with the adjacent compact signs fixed by the domains of the two moment blocks. In I106 require the displayed whole-symbol bound only on the indicated axis. I108 is a step from the shorter alternating count with its two bounds. I109 proves both assertions by strict induction.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/lifts/ordinary-descent.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/witt-frames.md",
+      "lean/blueprint/papers/ac/transverse.md",
+      "lean/blueprint/papers/ac/uniform.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/gram-heat.md",
+      "lean/blueprint/papers/ac/missing-sign.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/CombUnipotent/AC/FilteredOperators.lean",
+      "lean/CombUnipotent/AC/PacketObjects.lean",
+      "lean/CombUnipotent/AC/PacketFromGD.lean",
+      "lean/CombUnipotent/AC/PacketBitValue.lean",
+      "lean/CombUnipotent/AC/PacketBalancedOne.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/PacketExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketListBound.lean",
+      "lean/CombUnipotent/AC/PacketOrthogonalExhaustion.lean",
+      "lean/CombUnipotent/AC/PacketCapacity.lean",
+      "lean/CombUnipotent/AC/PacketColumnTotal.lean",
+      "lean/blueprint/src/chapters/written_goodcount.tex",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two Gram ranks, saturated axes and the simultaneous good packet induction in lean/blueprint/papers/lifts/orthogonal-return.md §I108.",
+  "proof": [
+    {
+      "text": "Suppose $B,D$ have positive ambient top and at\nleast two dual rows, say $(x,y,z,\\ldots)$ with\n$z=0$ if absent. For the shorter alternating list\nassume the conclusion of I102, **including its\ncounting injection and the rank estimates**.\nThe same assertion for the zero middle space\nuses its single empty precursor. Consider any\nfinite separated list of competitors at this\nordered orthogonal signature.\n\nObtain $T$ and its two bits by I107 for each\nmember. On the distinct shorter isomorphism\nclasses take the counting records of I102 and\nuse one choice per class. Write $\\rho$ for the\northogonal precursor of a counting record at\n$(u,v)$. Use\n$$\n \\beta=[\\,y=z>0\\text{ and }t_-(\\rho)=0\\,],\n \\quad u_+=v,\\quad u_-=u-\\beta\n$$\nin I107. These bounds are nonnegative by I102.\nWith the notation of I88,\n$$\n       A=a,\\qquad B=b-\\beta,\\qquad\n       A+B=x-y+2-\\beta\\ge1 .\n$$\nThe sum identity uses $2m-u-v=y-1$, also\nwhen $z=0$. Thus $a\\ge0,b\\ge\\beta$ and\nthe two axes cannot meet. Assign to the\ncurrent member the shorter counting record\nand the following two bits in I88.\n\n| Case | Post-twist $\\epsilon$ | Final determinant $e$ |\n|---|---:|---:|\n| $A=0$ | $1$ | $e_2$ |\n| $B=0$ | $1$ | $e_1$ |\n| $A,B>0$ | $e_2$ | $e_1$ |\n\nEach row is allowed by (PT2). The shorter\nrecord fixes the row. In the first two rows\nI107 makes the omitted bit zero. Thus equality\nof records recovers both bits as well as the\nisomorphism class of $T$. I107 now recovers\nthe original class. This is the required\ninjection. It uses no identification of the\nbit assigned for counting with a particular\ntwist of the original representation.",
+      "uses": [
+        "OrthogonalBitRecovery",
+        "UnitaryRecordDescent",
+        "UnitaryAlternatingStep"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
