@@ -1,0 +1,102 @@
+{
+  "id": "UnitaryGraphDensity",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_rallisbound.tex (RB6–RB7)",
+  "statement": "The open graph planes are conull on all components. In graph coordinates the large half modulus and character give the small covariance, with diagonal character trivial. The reciprocal compact pairing is the stated fibre Haar integral up to a common positive constant.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSScalarSeries",
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "UnitaryDoubleGeometry",
+    "ACC1",
+    "ACC8m",
+    "JAMSSectionPhaseLevi",
+    "ClassicalSphericalProduct"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The painted sizes of (DC2) with N≥2 on the actual blocks and matching sectors of I83. For the integrals use the preceding positive test space of I84, its admissible compact-finite pair X and conjugate, and the seminorm estimate there with D at least δ. For the cokernel apply the statement with the intermediate and doubled shapes of I83. Only the compact-finite module maps and the top ranks are at issue.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Theory/GoodIntegralActualFlag.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ]
+  },
+  "proof_origin": "The two orders of integration on the specified block system of JAMS Section 7, on compact-finite modules as in chapter 39 (RB6–RB7).",
+  "proof": [
+    {
+      "text": "Fix one $\\chi=\\chi_j$. In the left action model\nuse $F(gp)=\\Delta_R(p)^{-1/2}\\chi(p)^{-1}F(g)$\nfor $p$ stabilizing $L_0$. Use $H$ for a section\nof the reciprocal series. Its pairing with $F$\nis the integral of the product in compact frames.\nThis is an invariant bilinear pairing since\nthe product transforms by the inverse modulus,\nthe tangent determinant on the flag. Denote\nthe small parabolic in $U$ by $P$, stabilizing\na $\\kappa$-plane $E\\subset V_U$. Identify\n$E^\\perp/E$ with $V_A$ and take\n$$\n       L_0=\\{(w,w+e):w\\in V_A,\\ e\\in E\\}.\n$$\nThe second occurrence of $w$ uses an isometric\nmiddle summand.\n\nOn the open set of maximal planes projecting\nonto $V_A^-$, the intersection with $V_U$ is\na $\\kappa$-plane $E'$ and the plane gives the\ngraph of an isometry $V_A\\to(E')^\\perp/E'$.\nIndeed the intersection is the kernel of that\nprojection, orthogonality forces the second\ncoordinates into its perpendicular, and the\npairing on the graph gives the isometry equation.\nDimensions give surjectivity on the middle.\nConversely take the inverse image of the graph.\nThese are smooth coordinates by solving on\npivot minors. The possible $E'$ form $U/P$,\nand the fibre is the matrix group of $A$.\nIn a compact frame $k\\in K_U$ the fibre\ncoordinate $h$ gives the plane $(h,k)L_0$.\nOn the cover we use both lifts with normalized\nkernel mass. In this chapter $K_A,K_U,K_R$\nin integrals refer to the real compact groups.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "ACC1",
+        "ACC8m",
+        "JAMSSectionPhaseLevi",
+        "ClassicalSphericalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The open set is conull. The failure of the\nprojection is given by simultaneous vanishing\nof minors, real analytic in compact frames.\nOn each connected component of the compact\ngroup some frame attains full rank. This is\nimmediate from $L_0$ on the identity component.\nIn the full split orthogonal model the components\nof its compact group are reached by independent\nreflections in the positive and negative spaces\nof $V_U$, both present since $\\kappa>0$.\nThese transformations preserve full rank.\nUnitary and compact quaternionic isometry\ngroups are connected by successively moving\nunit vectors on their spheres and transporting\ntheir perpendicular bases along the path,\nusing local orthonormal sections. On a cover\nuse the preimage of the null set downstairs.\nFor the measure assertion one can use translated\nCayley boxes. The minors are rational there and\ncannot vanish on a whole box of a component\nwhere the rank is attained, by continuation\nthrough overlapping boxes. The zero set of\na nonzero polynomial is null by induction on\nthe variables and one-variable root counting.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "ACC1",
+        "ACC8m",
+        "JAMSSectionPhaseLevi",
+        "ClassicalSphericalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $f_k(h)=F((h,k))$. For $p\\in P$ write $b$\nfor its middle element in $A$ and $a_0$ for\nits linear component, taking lifts in the\nproduct. Then $(b,p)$ fixes $L_0$, with diagonal\nblocks $b,a_0$ there, and\n$$\n       f_{kp}(h)=\n       \\Delta_P(p)^{-1/2}\\chi_0(a_0)^{-1}\n                                    f_k(hb^{-1}).            \\tag{RB6}\n$$\nHere $\\chi_0$ is the restriction of $\\chi$ to\nthe linear component. The diagonal $b$ contributes\none. For $B,D$ its matrix is symplectic and in\nthe covered case the two compact roots on the\ndiagonal multiply to one, also for the two deck\nelements. For $C,M$ use $\\chi=1$. In the starred\nrows the matrix preservation equation gives\ndeterminant of modulus one, positive by commutation\nwith the quaternionic structure, hence one.\nThe positive square roots are the characters of\n(RB3). The radicals act trivially. The large\nmodulus is $|\\det_{\\mathbf C}a|^{l-\\epsilon}$\non a matrix $a$ acting on $L_0$, since the\nradical consists of the exterior or symmetric\nsquare. Its restriction agrees with the small\none since the middle contributes $n$ and the\ncorner $\\kappa-\\epsilon$ by (MF4). This proves\n(RB6) by factoring $(h,kp)=(hb^{-1},k)(b,p)$.\nThe two deck choices give the same product\nin (RB6) by the genuine sign.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "ACC1",
+        "ACC8m",
+        "JAMSSectionPhaseLevi",
+        "ClassicalSphericalProduct"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Scale the scalar pairing by a fixed positive\nconstant so its integral over the open is\n$$\n             \\int_{K_U}\\int_A f_k(h)H((h,k))\\,dh\\,dk .\n                                                               \\tag{RB7}\n$$\nIndeed in orbit frames the density transforms\nby the base tangent determinant and the fibre\nHaar density is invariant under the changes of\nframe, by unimodularity. Thus this formula gives\nthe same invariant pairing density up to constant\non a transitive open set. More explicitly the\nratio of the two positive densities in any\ntrivializing frames is a smooth scalar invariant\nunder $A\\times U$, hence constant. This argument\nuses the product of reciprocal sections, also\nwhen neither series is unitary.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "ACC1",
+        "ACC8m",
+        "JAMSSectionPhaseLevi",
+        "ClassicalSphericalProduct"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -126,7 +126,7 @@ by [I76](lifts/unitary-upper.md) directly on the pairs.
    bits. This replaces the use of C-2.15 at I37.
    It also avoids C-2.16 and A-12.5.
 
-### The lower bound for an occurring lift
+### The lower bound before occurrence is known
 
 For the ordinary and starred good cases keep the lower bound
 in [(DC3)](../src/chapters/written_paintedcycle.tex) and the upper bound from (DC1) and (DC5)
@@ -135,9 +135,29 @@ separate until the comparison on each signed orbit. The new
 uses the actual scalar extensions and (9.38) with correction A06.
 The local computation (DC3a)–(DC3h) and the two reductions (DC3i)–(DC3j)
 give the same signed coefficient, counted once per normalized
-induction. The upper bound and the geometric double count still
-enter [D6](lifts/doubling.md). Nonvanishing requires the final
-detection step on the first orbit.
+induction. The [pair argument I83–87](lifts/doubled-pairs.md)
+uses this equality as follows.
+
+1. Supply the order on the preceding test space. The first
+   quotient is positive, possibly zero. Use that integral pair
+   as the source of the second quotient. The two applications
+   of (W4) bound the actual symbols.
+2. Start from the scalar image on the given split space in
+   [chapter 42](../src/chapters/written_scalarimage.tex).
+   Use the two onto fibre maps (RB11), reciprocal test (RB12)
+   and [factorization through both radicals](../../../sheaf/dag/nodes/UnitarySecondPairMap.json).
+   [The smaller term](../../../sheaf/dag/nodes/UnitarySmallerTerm.json)
+   has zero top rank even when the intermediate size is two.
+   This gives the required inequality of [chapter 39](../src/chapters/written_rallisbound.tex).
+3. Compare the two sums at each signed orbit. Use A-10.4 to
+   detect the first defect, and then the finite survival test
+   of A-4.10. Apply the polynomial graph theorem **after**
+   nonvanishing. On the original polynomial quotient use its
+   central scalar and I40–41 to kill the projection kernel.
+   Retain the positive radical quotient for the next step.
+
+This constructs the labelled pairs. The upper bound on the
+number of classes at a fixed signature is a separate input.
 
 ## The given representation and the pair
 

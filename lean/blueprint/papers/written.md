@@ -33,6 +33,13 @@ proved for homogeneous lines and boundary of codimension
 at least two. In the determinant cover keep the sheet
 through [the parity calculation](lifts/signature-obstruction.md).
 
+At the good painted steps of A-2.1 use [I83–87](lifts/doubled-pairs.md).
+The [two maps and the reciprocal pairing](../src/chapters/written_rallisbound.tex)
+give a map from the actual second quotients whose cokernel
+has zero top rank. Keep the smaller polynomial quotient of
+(RB16) separate from this positivity argument. Detect the
+first class before invoking the graph theorem.
+
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).
 Use [the Schur calculation](ac/symmetric-derivative.md)

@@ -1,0 +1,80 @@
+{
+  "id": "UnitaryBlockWaves",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_rallisbound.tex (RB13)",
+  "statement": "On the reversed first and original second block the ambient polynomial waves are the indicated tensor product with the actual compact actions, vacuum factors and kernels. The same identity holds on the smaller signatures.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSScalarSeries",
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "UnitaryDoubleGeometry",
+    "ACV3",
+    "ACV4",
+    "JAMSOscillator",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The painted sizes of (DC2) with N≥2 on the actual blocks and matching sectors of I83. For the integrals use the preceding positive test space of I84, its admissible compact-finite pair X and conjugate, and the seminorm estimate there with D at least δ. For the cokernel apply the statement with the intermediate and doubled shapes of I83. Only the compact-finite module maps and the top ranks are at issue.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Theory/GoodIntegralActualFlag.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ]
+  },
+  "proof_origin": "The two orders of integration on the specified block system of JAMS Section 7, on compact-finite modules as in chapter 39 (RB13).",
+  "proof": [
+    {
+      "text": "For each intermediate signature use the\nSchwartz oscillator of V3 and its polynomial\nGaussian subspace $P_{S,A}$ or $P_{U,S}$.\nWe record the compatibility with (RB4).\nOn the two Hom spaces take the adjoint of the\nfirst map, regarding the resulting source as\n$V_A^-$, and retain the second map. This\nidentifies their sum with the maps from\n$V_A^-\\oplus V_U$ to $V_S$. On the first\nsummand the adjoint is bilinear. The old\ndouble adjoint is negative, since the two\nsymmetries are opposite. With the sign change\non $V_A^-$ the adjoint of the new map is\nthe old map itself. In the trace convention\n$\\eta_W\\operatorname{tr}(f^*g)$ of V3\none has $\\operatorname{tr}(fg^*)=\n-\\operatorname{tr}(f^*g)$ and\n$\\eta_{A^-}=-\\eta_S$, giving the same alternating\nform. The adjoint commutes with the real\nstructures by the defining equation for $B$.\nIn the polarization equation of T1 the\nadjoint preserves the normalized sign of a\nmap that reversed it. Reversing $L_A$ makes\nit reversing on the new block. Thus the\npositive polarizations agree, also on the\nconjugate halves.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use product orthonormal symplectic coordinates\nunder this identification. The Heisenberg\noperators and vacuum are products. Acting by\nall creation operators now identifies precisely\n$$\n     P_{R,S}=P_{S,A}\\otimes P_{U,S} .                        \\tag{RB13}\n$$\nPure product waves are Schwartz dense by V3.\nThe group actions on the product agree with\nthe normalized ambient action on the blocks.\nFor the infinitesimal action this follows from\nthe sum of the two symmetrized quadratics of\nV4. For the group check first the vacuum\ncharacters on the compact factors. On $S$\nthe two powers add, with the $A$ grading\nreversed in $R$. On $A$ the determinant on\nthe positive grading changes to its reciprocal\nfor a symplectic block and the power changes\nsign as well. On a metaplectic $A$ this uses\nthe inverse root, including the prescribed\ndeck value. Orthogonal factors have trivial\nvacuum action on every component. The $U$\nfactor is unchanged. Thus the vacuum equations\nthemselves agree. For another way to extend\nthe check, the quotient of the two implementers\ncommutes with Heisenberg translations and\nmodulations. It is scalar by the rank-one\nkernel argument after (PI9). Its derivative\nis zero by the quadratic formula, and the\ncompact check and polar paths give scalar one.\nThis also identifies the unitary oscillator\npairings up to the positive vacuum normalization.\nThe same calculation applies to the smaller\nsignatures in (RB4). In the $M$ case the\ntwo $S$ deck signs cancel. Haar pushforward\nto the matrix group only changes a positive\nconstant.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "ACV3",
+        "ACV4",
+        "JAMSOscillator",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

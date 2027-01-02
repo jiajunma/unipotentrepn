@@ -1,0 +1,77 @@
+{
+  "id": "UnitaryFibreOnto",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_rallisbound.tex (RB11, surjectivity)",
+  "statement": "Both graph integrals are onto the compact-finite normalized sections at the prescribed character and its reciprocal.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSScalarSeries",
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "UnitaryFibreIntegral",
+    "UnitaryGraphDensity",
+    "ACC3",
+    "ACV1"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The painted sizes of (DC2) with N≥2 on the actual blocks and matching sectors of I83. For the integrals use the preceding positive test space of I84, its admissible compact-finite pair X and conjugate, and the seminorm estimate there with D at least δ. For the cokernel apply the statement with the intermediate and doubled shapes of I83. Only the compact-finite module maps and the top ranks are at issue.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Theory/GoodIntegralActualFlag.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ]
+  },
+  "proof_origin": "The two orders of integration on the specified block system of JAMS Section 7, on compact-finite modules as in chapter 39 (RB11, surjectivity).",
+  "proof": [
+    {
+      "text": "To prove (RB11) onto, suppose an isotype is\nmissed in part. Each compact multiplicity is\nfinite by the compact evaluation formula of\nC3. The bilinear compact pairing of $Y_j$\nwith its reciprocal space is perfect on dual\nisotypes. In fact on the compact Levi the\nscalar has modulus one. The positive form on\n$X$ therefore identifies the reciprocal compact\nspace with the conjugate one, and the compact\nintegral of the squared norm is strictly positive\non a nonzero section. There is consequently\na nonzero reciprocal compact-finite section $Z$\nannihilating the image. In using this argument\nproject to the missed isotype by compact\naveraging, which preserves the image because\neach vector is compact finite.",
+      "uses": [
+        "UnitaryFibreIntegral",
+        "UnitaryGraphDensity",
+        "ACC3",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For fixed $x$ the test\n$$\n         \\int_{K_U,A} f_k(h)(\\pi(h^{-1})x,Z(k))\\,dk\\,dh\n$$\nis continuous for the compact supremum norm on\nthe scalar sections by (RB9)--(RB10), since\n$Z(k)$ ranges in a bounded subset of a finite\nspace. Thus it vanishes on all continuous scalar\nsections, by the uniform compact kernels of V1.\nIn a small base chart choose a scalar test of\ncompact support on the open graph orbit. In the\ncorresponding local frame its fibre values are\narbitrary continuous functions of compact support.\nIn a double cover first choose a sheet over a\nsmall group chart and extend with the required\nparity. The two integrals over the sheets add.\nChanging the base frame on the compact overlap\nleaves the test density unchanged by (RB6).\nThe vanishing for every bump now forces\n$(\\pi(h^{-1})x,Z(k))=0$ pointwise in those\ncoordinates, by continuity and testing after\na constant change of phase. At the identity\nof the fibre this says $(x,Z(k))=0$ for all\n$x\\in X$, a contradiction. This proves\nsurjectivity. Interchanging the two spaces\nproves it also for $\\mathcal T^\\vee$.",
+      "uses": [
+        "UnitaryFibreIntegral",
+        "UnitaryGraphDensity",
+        "ACC3",
+        "ACV1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

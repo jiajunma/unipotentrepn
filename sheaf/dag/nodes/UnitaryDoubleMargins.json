@@ -1,0 +1,111 @@
+{
+  "id": "UnitaryDoubleMargins",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubled-pairs.md §I84",
+  "statement": "At the stated positive deletion with D≥δ the first quotient is positive with order n−ν. At N≥2 one has μ>−κ−1, the second integral converges and the unrearranged absolute estimate for (RB15) holds.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSPairedBound",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "UnitaryDoubleGeometry",
+    "JAMSOrderTest",
+    "JAMSRadialEstimates",
+    "JAMSLemma68",
+    "JAMSProposition612",
+    "JAMSTheorem615",
+    "ClassicalPolarIntegration",
+    "ACV3",
+    "ACV4"
+  ],
+  "bmsz": {
+    "issue": 695,
+    "scope": "Good painted descents in the six isometry rows of A-2.1. I83 is the geometric block identification for any good descent of size N≥2. Use the positive spaces, estimates and actual sectors in I84. I85 is a symbol estimate for regular descent, independently of nonvanishing. I86 uses the preceding annihilator bound. I87 applies these assertions to every prescribed prefix including the finite endpoint.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the signed comparison (DC1)–(DC5), the scalar lower bound on pairs and the polynomial Howe graph at the given quotient in lean/blueprint/papers/lifts/doubled-pairs.md §I84.",
+  "proof": [
+    {
+      "text": "Take a painted deletion, so for the removed positive\nrow $x$ and source type $s'$ the difference $N-n$\nis $x+\\lambda_s-\\lambda_{s'}$ with the size shifts\nof I87. In this paragraph use the concrete preceding test\nspace on $A$ and its conjugate. Require an admissible\nfinite-length compact-finite pair $X$, an invariant\npositive definite continuous form and the seminorm\nestimate (PI3) of order $\\mu$ on that space, with\n$$\n D=\\mu+N-\\nu'\\ge\\delta,\\qquad\n \\delta=2\\text{ in ordinary type},\\quad\n \\delta=4\\text{ in starred type}.\n$$\nHere $\\nu'=\\nu_A(n)$, $\\nu=\\nu_S(N)$ use (PI1),\nnamely the size less $2,0,1,3$ in $B,D$, $C,M$,\n$C^*$, $D^*$ respectively. Include the specified\ninput character, which has absolute value one.\nIt acts trivially on the positive metric. The test\nspaces are the scalar seed, or the Hausdorff quotient\nby the radical at the preceding step. At a finite\nseed choose the order as large as needed.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "JAMSLemma68",
+        "JAMSProposition612",
+        "JAMSTheorem615",
+        "ClassicalPolarIntegration",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The first integral of A-6.12\nconverges and its paired order is $n-\\nu$, since\n$L(D)=\\max(\\delta-D,0)=0$. For noncompact $A$\nthe sizes of the summands used in the positivity\nargument (PI9) are $n,n,n-2,n-1,n,n-2$ in\n$B,D,C,M,D^*,C^*$ in that order. In each case this\nsize is at most $N$ for the painted step, has the\nrequired real or quaternionic parity and exceeds\n$\\nu'$ by zero or one. Thus the strict margin in\nA-6.15 holds. In the split plane $O(1,1)$ one may\nuse the interval averages following (PI9).\nFor a compact source use the orthogonal projection\nonto its fixed vectors, including all components.\nHence the first form is positive semidefinite.\nThe null space is exactly its radical by the\ntwo-vector inequality. On the completed tensor\nthe reversed values are complex conjugates by\ninversion on pure products and continuity. Conjugation\ntherefore identifies the right quotient with the\nconjugate of the left one. This is the same positive\npairing used at the next step, even if it vanishes.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "JAMSLemma68",
+        "JAMSProposition612",
+        "JAMSTheorem615",
+        "ClassicalPolarIntegration",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $N\\ge2$ substitution from I83 gives\n$$\n \\mu+\\kappa+1 =\n  \\begin{cases}D-2&s=C^*,\\\\D&\\text{otherwise},\\end{cases}\n \\qquad\n n+m-2\\nu=\n  \\begin{cases}6&s=D^*,\\\\2&\\text{otherwise}.\\end{cases}\n$$\nIn particular both signs of the scalar exponent\nin (RB9) leave a strict margin in (RB10).\nThe second pairing satisfies the ordinary convergence\ntest $n+m-2\\nu>L(D)$. This also justifies the order\nof integration in (RB15) **before** either integral\nis performed. In the estimate of (PI6) retain the\nabsolute value in the first variable. The one-sided\noscillator estimate on the last wave supplies\n$-a_*mT$ in the exponent, and the second Haar\ndensity adds at most $2a_*\\nu T-2b_* I(t)$.\nTogether with $-a_*(n-L(D))T+b_*I(t)$ this leaves\nstrict exponential decay up to a polynomial.\nHere $a_*,b_*$ and the radial sums are those of\n(PI2). For the second quotient we only use the\npairing and its radicals. No positivity assumption\non that quotient is needed.\n\nAll these assertions use the seminorm estimates\non the given test spaces. In particular a varying\ncompact-finite test transported by a short noncompact\npath in (RB11) need no longer be compact finite.\nIt and its derivative have bounded seminorms on the\npath by continuity of the given actions and their\nderivatives, so the same absolute bounds still apply.",
+      "uses": [
+        "UnitaryDoubleGeometry",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "JAMSLemma68",
+        "JAMSProposition612",
+        "JAMSTheorem615",
+        "ClassicalPolarIntegration",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

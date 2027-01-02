@@ -1,0 +1,127 @@
+{
+  "id": "UnitaryPaintedPairs",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubled-pairs.md §I87",
+  "statement": "At every corrected good label the actual positive integral pair of each prefix is nonzero and simple, identified by the projection with its polynomial lift, in the stated packet with the predicted class and the order for the next pairing. The final determinant has the indicated action.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "JAMSAlgebraicLift",
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "UnitaryDoubleMargins",
+    "UnitaryTwoSymbolBounds",
+    "UnitaryFirstEquality",
+    "JAMSTowerTwists",
+    "JAMSPaintedRecords",
+    "JAMSLemma1010",
+    "JAMSProposition410",
+    "JAMSLemma46",
+    "ACO6a",
+    "UnitaryOrbitTest",
+    "UnitaryRankLength",
+    "HoweSimpleHead",
+    "ACB6"
+  ],
+  "bmsz": {
+    "issue": 695,
+    "scope": "Good painted descents in the six isometry rows of A-2.1. I83 is the geometric block identification for any good descent of size N≥2. Use the positive spaces, estimates and actual sectors in I84. I85 is a symbol estimate for regular descent, independently of nonvanishing. I86 uses the preceding annihilator bound. I87 applies these assertions to every prescribed prefix including the finite endpoint.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the signed comparison (DC1)–(DC5), the scalar lower bound on pairs and the polynomial Howe graph at the given quotient in lean/blueprint/papers/lifts/doubled-pairs.md §I87.",
+  "proof": [
+    {
+      "text": "Fix a corrected painted parameter at good parity.\nInduct on the number of positive dual rows. At\neach prefix we obtain the prescribed simple pair,\na polynomial presentation of it, its positive\ntest space and pairing, and its predicted class.\nThe proof uses no count of competitors.\n\nStart with the scalar lines of the seed. Use the\ntrivial line at $(1,0)$ and the determinant at\n$(0,1)$ in $B$ before the final bit, the genuine\nline at the kernel in $M$, and the trivial line\nat the empty $D,D^*$ spaces. There is no extra lift\nat a formal empty successor. The Lie algebras\nthere vanish. A constant filtration gives precisely\nthat line at zero.\n\nUse the prescribed pre-twist on the previous\nspace. For two or more rows let $x,y$ be the first\ntwo, $R_0$ their sum with the remaining rows and\n$t_0$ the size after two deletions. Set $\\lambda_B=1$,\n$\\lambda_C=\\lambda_{C^*}=-1$ and zero otherwise.\nWith source type $s'$ the sizes are\n$$\n  N=R_0+\\lambda_s,\\quad n=R_0-x+\\lambda_{s'},\n  \\qquad t_0=R_0-x-y+\\lambda_s .\n$$\nWhen the preceding step is a lift it gives the\nincoming order $\\mu=t_0-\\nu'$. Thus\n$D=t_0+N-2\\nu'=x-y+\\delta\\ge\\delta$\nby (PI1), also at a tie. At a finite seed take\nan order with this inequality directly. In\nparticular (PI9) has nonnegative slack $x$ for\n$M$ and $x+1$ in the other rows. This verifies\nthe inputs to I84, so the prescribed integral\nquotient carries a positive form and the next\norder $n-\\nu$. Up to this point zero is allowed.",
+      "uses": [
+        "UnitaryDoubleMargins",
+        "UnitaryTwoSymbolBounds",
+        "UnitaryFirstEquality",
+        "JAMSTowerTwists",
+        "JAMSPaintedRecords",
+        "JAMSLemma1010",
+        "JAMSProposition410",
+        "JAMSLemma46",
+        "ACO6a",
+        "UnitaryOrbitTest",
+        "UnitaryRankLength",
+        "HoweSimpleHead",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The preceding pair has the required ideal and\ntherefore the preceding annihilator bound by\nA-4.6. Deleting the first row gives the good\ndescent of A-10.10 with the smaller orbit,\nincluding a possible excess one. In the two\n$C,M$ tests also use the input determinant twist.\nThe sector and absolute estimates are unchanged.\nApply I85–86 and then restore the prescribed\noutput twist. The first class is the geometric\none of the painted step. By the finite survival\ncalculation A-4.10 at least one term survives\nat its prescribed signature. This is where\nnonvanishing enters.\n\nThe source is simple. By the polynomial Howe\nargument\nthe nonzero positive integral pair is its simple\nhead. Explicitly it is a quotient of the polynomial\nlift by I85. Split a composition series of the\npositive image by the orthogonal complements on\nits finite compact isotypes. The real Lie letters\npreserve these complements by skew invariance.\nTwo nonzero simple summands would give two\ndifferent maximal kernels of the polynomial lift,\ncontrary to the graph result. This invocation\nrequires the nonzero image just proved.",
+      "uses": [
+        "UnitaryDoubleMargins",
+        "UnitaryTwoSymbolBounds",
+        "UnitaryFirstEquality",
+        "JAMSTowerTwists",
+        "JAMSPaintedRecords",
+        "JAMSLemma1010",
+        "JAMSProposition410",
+        "JAMSLemma46",
+        "ACO6a",
+        "UnitaryOrbitTest",
+        "UnitaryRankLength",
+        "HoweSimpleHead",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the **entire** polynomial lift the invariant\ncentral scalar is the larger half-neutral one\nby O6a, since the preceding scalar is prescribed.\nIt is unchanged by the allowed determinant twists.\nThe polynomial symbol is bounded by I85. Apply\nI40–41 with the greatest\nstable ideal and its orbit of A-4.6. Every nonzero\nsubquotient meets the top. Thus equality of first\nclasses in I86 kills the kernel of the polynomial\nprojection onto the integral pair. The simple\npair is killed by the prescribed ideal and its\nannihilator has the required bound. This proves\nthe polynomial presentation for the next step.\n\nKeep the actual radical quotient as the next\ntest space. Its form and estimates were proved\nthere in I84. No identification of topologies\nvia the polynomial presentation is used. All\nallowed post-twists, including a last determinant,\npreserve positivity and transport the class by\nthe indicated compact character. The result\nconstructs the positive pairs one by one. Which\npairs exhaust a fixed signature is a separate\nquestion.",
+      "uses": [
+        "UnitaryDoubleMargins",
+        "UnitaryTwoSymbolBounds",
+        "UnitaryFirstEquality",
+        "JAMSTowerTwists",
+        "JAMSPaintedRecords",
+        "JAMSLemma1010",
+        "JAMSProposition410",
+        "JAMSLemma46",
+        "ACO6a",
+        "UnitaryOrbitTest",
+        "UnitaryRankLength",
+        "HoweSimpleHead",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

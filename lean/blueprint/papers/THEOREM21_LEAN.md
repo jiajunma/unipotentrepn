@@ -122,6 +122,31 @@ The first and second tests are both equalities there.
 This avoids the full annihilator comparison at the uses
 in I34 and I36.
 
+### A rank inequality sufficient for the lower bound
+
+For [I83–87](lifts/doubled-pairs.md) use the actual
+row problem in [RallisRange.decomposition](../../CombUnipotent/Analysis/NativeRallisComplete.lean)
+with the prescribed lifts as in the last section of
+[chapter 42](../src/chapters/written_scalarimage.tex).
+The existential choice of rows in the accompanying
+`lemma_7_9_all` does not by itself identify this problem.
+For (RB12) use the two-sided radial estimate before taking
+the compact-type limits. For (RB15) apply the continuous
+scalar test on the translated Schwartz wave. The pairing
+identity first on compact types alone would leave that
+application open.
+
+At (RB16) prove the surjection onto the algebraic cokernel
+and use the last moment minors on its symbol. In particular
+the hypotheses on closed subspaces and the separate family
+bounds in [Rallis.of_howe](../../CombUnipotent/Analysis/IntegralCycleFamilyLowerRallis.lean)
+and [Rallis.of_diagrams](../../CombUnipotent/Analysis/IntegralCycleFamilyWeakRallis.lean)
+belong to their stronger interfaces. The weak rank comparison
+here needs neither an embedding on completed spaces nor
+a bound on the lower orbit beyond the indicated minors.
+For the projection itself the whole source must have the
+central scalar before applying the rank test.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use
