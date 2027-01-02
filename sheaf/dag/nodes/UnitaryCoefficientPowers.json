@@ -1,0 +1,61 @@
+{
+  "id": "UnitaryCoefficientPowers",
+  "kind": "statement",
+  "source": "A-2.1, (UT5) and AP4 in the unitary step",
+  "statement": "With the graph projections of UnitaryCoefficientGraph put W=2A−1. Its powers tend strongly to zero both on the original span and in the graph norm of the coefficient domain. For Jₙ=2BWⁿ the finite sum of Jₙ*Jₙ from n=0 to N−1 is 1−W²ᴺ.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryCoefficientGraph",
+    "UnitaryHilbertAdjoint"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Hilbert coefficient matrices in AP4 on the unimodular Lie groups of (UT5), with inner products linear in the first variable. No condition on the representation outside the closed spans of the given translates.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT5) and AP4 in the unitary step.",
+  "proof": [
+    {
+      "text": "The self-adjoint $W$ commutes with $\\rho$ and $1-W^2=4B^*B$. Thus $W$ is a contraction and the identity for $J_n^*J_n=W^{2n}-W^{2n+2}$ follows without interchanging $B$ and $W$. For each $v$, telescoping bounds $\\sum_{n<N}\\|2BW^n v\\|^2$ by $\\|v\\|^2$. In particular $BW^n v$ tends to zero. Then $W^n(1-W^2)v=4B^*B W^n v$ tends to zero.",
+      "uses": [
+        "UnitaryCoefficientGraph"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The range of $1-W^2$ is dense by self-adjointness and injectivity of $B$. Approximation and contraction give strong convergence on $\\mathcal H$. On the graph take $\\widetilde W=2U^*U-1$. This is a contraction as $1-\\widetilde W^2=4U^*(1-UU^*)U$ is positive. We have $U\\widetilde W=WU$ and $\\widetilde W U^*=U^* W$. Consequently $\\widetilde W^n$ tends to zero on the dense range of $U^*$ and then on the whole graph. Under the identification by $U$ this proves graph convergence. In particular $\\|T W^n x_i\\|$ tends to zero for each original vector.",
+      "uses": [
+        "UnitaryHilbertAdjoint",
+        "UnitaryCoefficientGraph"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

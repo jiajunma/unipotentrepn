@@ -1,0 +1,68 @@
+{
+  "id": "UnitaryRegularSquare",
+  "kind": "statement",
+  "source": "A-2.1, (UT5) and AP4 in the unitary step",
+  "statement": "For a list xᵢ in a unitary action π with bounded analysis and a list yᵢ in one left regular copy also with bounded analysis, the integral of the entrywise product of their coefficient matrices summed over both indices is the squared norm of the indicated bounded synthesis operator on y. Finite sums of regular copies give sums of such squares.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryHilbertAdjoint",
+    "UnitaryVectorIntegrals",
+    "UnitaryGroupHaar",
+    "UnitaryProductIntegral",
+    "UnitaryDensityLp"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Hilbert coefficient matrices in AP4 on the unimodular Lie groups of (UT5), with inner products linear in the first variable. No condition on the representation outside the closed spans of the given translates.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT5) and AP4 in the unitary step.",
+  "proof": [
+    {
+      "text": "Use a unimodular group with one fixed Haar measure. Bounded analysis for the $x_i$ means that $v\\mapsto ((v,\\pi(h)x_i))_i$ is bounded from the Hilbert space to the finite sum of $L^2$ spaces. Compose its adjoint with inversion on each scalar function. The result $S$ is bounded, and on compactly supported continuous lists it is\n$$\n                 Sy=\\sum_i\\int y_i(s)\\pi(s^{-1})x_i\\,ds .\n$$\nTest this formula against any vector, using linearity in the first slot and invariance under inversion. With two such lists $y,z$, expand $\\lambda(h)y_i(t)=y_i(h^{-1}t)$, put $s=h^{-1}t$ and use $\\pi(t s^{-1})$. All variables range over compact sets on the support. This gives\n$$\n \\int_H\\sum_{i,j}(\\pi(h)x_i,x_j)(\\lambda(h)y_i,z_j)\\,dh\n                   =(Sy,Sz).\n$$",
+      "uses": [
+        "UnitaryHilbertAdjoint",
+        "UnitaryVectorIntegrals",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "First fix compactly supported continuous $z$. For arbitrary $y_i\\in L^2$ the coefficient has $L^2$ norm at most $\\|y_i\\|_2\\|z_j\\|_1$. Indeed square its defining integral by Cauchy–Schwarz with weight $|z_j(t)|$, then integrate using $\\int|y_i(h^{-1}t)|^2dh=\\|y_i\\|_2^2$. Thus the formula passes to $y$ by $L^2$ density, since the coefficients of $\\pi$ on the list are in $L^2$. Next keep the actual $y$ fixed. By bounded analysis for the $y_i$ the same coefficient is now continuous as a map from $z_j\\in L^2$ to $L^2(H)$, by complex conjugation. Approximate $z$ and then put $z=y$. This order of extension does not assume the invalid bound of a convolution in $L^2$ by two $L^2$ norms. Add the identities componentwise in a finite direct sum.",
+      "uses": [
+        "UnitaryDensityLp",
+        "UnitaryProductIntegral",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

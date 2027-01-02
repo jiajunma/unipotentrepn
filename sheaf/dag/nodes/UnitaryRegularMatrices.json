@@ -1,0 +1,62 @@
+{
+  "id": "UnitaryRegularMatrices",
+  "kind": "statement",
+  "source": "A-2.1, (UT5) and AP4 in the unitary step",
+  "statement": "The given finite coefficient matrix is an entrywise L² limit of matrices from finite direct sums of the left regular representation on lists with bounded coefficient analysis maps. The same boundedness holds for each regular component.",
+  "stmt_deps": [],
+  "proof_deps": [
+    "UnitaryCoefficientGraph",
+    "UnitaryCoefficientPowers"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Hilbert coefficient matrices in AP4 on the unimodular Lie groups of (UT5), with inner products linear in the first variable. No condition on the representation outside the closed spans of the given translates.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT5) and AP4 in the unitary step.",
+  "proof": [
+    {
+      "text": "Use $J_n=2BW^n$, an intertwiner into $\\mathcal K$. For each $N$ take $z_i^{(N)}=(J_n x_i)_{0\\le n<N}$ in $N$ copies of $\\mathcal K$. Write $\\Lambda$ for their direct sum action. Then\n$$\n (\\Lambda(h)z_i^{(N)},z_j^{(N)})\n          =(\\rho(h)x_i,(1-W^{2N})x_j).\n$$\nThe difference from the original entry, up to sign and complex conjugation, is component $i$ of $T W^{2N} x_j$. Its $L^2$ norm tends to zero by graph convergence. This proves simultaneous convergence without a limiting integral over infinitely many copies.",
+      "uses": [
+        "UnitaryCoefficientGraph",
+        "UnitaryCoefficientPowers"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $f\\in\\mathcal K$ the coefficient with second vector $J_n x_i$ is\n$$\n (f,\\lambda(h)J_n x_i)=(J_n^*f,\\rho(h)x_i).\n$$\nHere $J_n^*=2W^n B^*=2U\\widetilde W^n V^*$. It takes values in the domain with graph norm at most $2\\|f\\|$. Thus the sum of squared $L^2$ norms over $i$ is at most $4\\|f\\|^2$. For a finite direct sum use the triangle inequality over $n$, and for a single regular component insert $f$ in that component and zero elsewhere. The resulting bounds need not be uniform as $N$ increases.",
+      "uses": [
+        "UnitaryCoefficientPowers",
+        "UnitaryCoefficientGraph"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "openMapping|closedGraph|banachSteinhaus|exists_extension_norm_eq|linearIsometry.*closed|toDual_apply|norm_le_of_inner_le|dense.*span.*inner|orthogonal.*projection.*exists|exists_dual_vector|exists_hasDeriv|hasStrictFDerivAt.*localInverse",
+        "result": "106 matching lines on functional analysis and differentiability."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

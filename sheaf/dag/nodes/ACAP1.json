@@ -8,6 +8,8 @@
   ],
   "proof_deps": [
     "UnitaryOscillator",
+    "UnitaryMatrixPolar",
+    "ACFA1",
     "ACCFM1",
     "UnitaryDensityChange",
     "UnitaryGroupHaar"
@@ -31,9 +33,11 @@
   "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
   "proof": [
     {
-      "text": "Write $G_W,G_V$ for the groups with their stated\nbits and $u_i,v_j$ for their decreasing nonnegative\nCartan parameters. Their lengths are the smaller\nsignature entries. Set an empty maximum to zero.\nUse positive Haar measures. On $G_W$ the radial\nupper measure for bounds uniform in compact factors\nis a constant times\n$$\n                    e^{2\\sum_i(n-2i+1)u_i}\\,du .\n$$\nIndeed polar decomposition and singular value\ndecomposition of the off-diagonal logarithm give\nsingular logarithms $\\pm u_i$ and zeros. The positive\ndifferences are $u_i\\pm u_l$ for $i<l$ twice,\n$2u_i$ once, and $u_i$ twice per zero slot.\nModulo the compact centralizer the differential of\nthe two compact factors gives a factor $\\sinh\\alpha$\nfor each positive difference $\\alpha$, by projection\nof $\\operatorname{Ad}(e^{-u})(X+\\theta X)$ to the\nnoncompact directions. Bound each by $e^\\alpha$.\nThe walls have null image in the equal-dimensional\ncharts and counting regular preimages gives the upper\nbound (AP1). The group is unimodular since conjugation\non the full complex matrix algebra has determinant one.",
+      "text": "Write $G_W,G_V$ for the groups with their stated\nbits and $u_i,v_j$ for their decreasing nonnegative\nCartan parameters. Their lengths are the smaller\nsignature entries. Set an empty maximum to zero.\nUse positive Haar measures. On $G_W$ the radial\nupper measure for bounds uniform in compact factors\nis a constant times\n$$\n                    e^{2\\sum_i(n-2i+1)u_i}\\,du .\n$$\nUse UnitaryMatrixPolar. For the self-adjoint logarithm with off-diagonal blocks $C,C^*$, choose an orthonormal eigenbasis of $C^*C$. The nonzero images under $C$ divided by their lengths are orthonormal, and complete to a basis of the other space. In these bases diagonalizing each paired block gives\nsingular logarithms $\\pm u_i$ and zeros. The positive\ndifferences are $u_i\\pm u_l$ for $i<l$ twice,\n$2u_i$ once, and $u_i$ twice per zero slot.\nModulo the compact centralizer the differential of\nthe two compact factors gives a factor $\\sinh\\alpha$\nfor each positive difference $\\alpha$, by projection\nof $\\operatorname{Ad}(e^{-u})(X+\\theta X)$ to the\nnoncompact directions. Bound each by $e^\\alpha$.\nThe walls have null image in the equal-dimensional\ncharts and counting regular preimages gives the upper\nbound (AP1). The group is unimodular since conjugation\non the full complex matrix algebra has determinant one.",
       "uses": [
         "UnitaryOscillator",
+        "UnitaryMatrixPolar",
+        "ACFA1",
         "ACCFM1",
         "UnitaryDensityChange",
         "UnitaryGroupHaar"
@@ -44,6 +48,8 @@
       "text": "Let $\\sigma$ be the preceding unitary representation\nwith its dense invariant test space $T$ and continuous\ninclusion. We use iterated algebraic tensors of\nSchwartz spaces and take the quotient by each\nintegral radical. A test vector at any level is\nrepresented by a finite sum of tensors. One may\nuse the corresponding projective seminorms, taking\ninfima on each quotient. Orbit derivatives exist\nthere by differentiating the outer Schwartz factor.\nThis follows inductively since that factor alone\ncarries the new group, the quotient is invariant,\nand the estimates below give continuity. We give the\ncompact projections directly on these tensors.\n\nUse (UT4)–(UT7) with $k=N-n$ at least the preceding\nwidth, adding $k$ hyperbolic planes to $W$ for the final\nspace $Z$. The two-step estimate uses only the absolute\nbound on representatives. At each stage take finite sums of\nSchwartz tensors with the preceding test vectors, modulo\nthe kernel of the positive semidefinite form. The estimates\nbound the norm by the corresponding projective seminorms,\nso the test inclusion is continuous and differentiation\non the outer factor passes to the Hilbert completion.\nCompact averaging on a test tensor acts on just this\none factor. Thus every projection used to compare\ntwo quotients can be performed before completing the\ntest space.",
       "uses": [
         "UnitaryOscillator",
+        "UnitaryMatrixPolar",
+        "ACFA1",
         "ACCFM1"
       ],
       "elementary": false

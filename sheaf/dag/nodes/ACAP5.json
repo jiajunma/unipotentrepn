@@ -11,8 +11,11 @@
     "ACAP2",
     "ACAP3",
     "ACAP4",
+    "UnitarySplitFactors",
     "UnitaryOscillator",
-    "GaussianPolynomials"
+    "GaussianPolynomials",
+    "UnitaryGroupHaar",
+    "UnitaryProductIntegral"
   ],
   "bmsz": {
     "scope": "JAMS §§2 and 12.2, A08. Hermitian spaces, the Hom polarization and the indicated genuine sectors. Use actual unitary actions of the matrix groups and their given covers with compact-finite pairs, including zero-dimensional groups.",
@@ -30,17 +33,50 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/counting/positive.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Application of the regular coefficient matrices to (UT5) with explicit source actions on both summands, including the short second rectangle.",
   "proof": [
     {
-      "text": "Split $V$ orthogonally into nondegenerate spaces\nof dimensions $n,k$. Over the common determinant\ncover of $W$ the oscillator restricts to a product\nby the direct sums of the Heisenberg operators,\nthe symmetrized derivatives and the vacuum formula.\nInflate ordinary factors and normalize measures by\npushforward. The signs multiply to the required\none. Pair the first oscillator against the product\nof the second with $\\sigma$. On finite lists of\nsplit tensors both coefficient matrices belong\nentrywise to $L^2(G_W)$. Indeed the two margins\nafter squaring and including Haar are\n$2(2i-1)$ and $2(k-k'+1)$ in each $u_i$, by (UT4)\nand the oscillator bound. Both are strictly positive.\n\nThis proves $B_1\\ge0$ on split\ntensors and hence everywhere by Gaussian polynomial\ndensity and (UT6), as in AP5.\n\nCall the resulting positive test quotient $T_V$,\nand write $H_V$ for its Hilbert completion. This is\na strongly continuous unitary action by density.",
+      "text": "At the step of (UT4) take $N=n+k$ and $0\\le k'\\le k$. Use UnitarySplitFactors on the compact preimage of the full source and on the source group itself. It gives the product of the two oscillators with target sizes $n,k$ on a common determinant cover, with the correct action even if $k<n$. The sector of the preceding representation is $N\\bmod 2$, so the three kernel actions multiply to one. For a linear source use the Haar measure on the cover pushing forward to the fixed one on the source. If the original source is the cover, retain its given measure.",
       "uses": [
         "ACAP1",
         "ACAP2",
         "ACAP3",
         "ACAP4",
+        "UnitarySplitFactors",
         "UnitaryOscillator",
-        "GaussianPolynomials"
+        "GaussianPolynomials",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an arbitrary finite list of product tensors take the first oscillator as $\\pi$ and the tensor product of the second with the preceding unitary representation as $\\tau$. Both are strongly continuous. On simple Hilbert tensors this follows by changing one factor at a time, then by isometry and density. The group is unimodular by AP1. In the $u_i$ variable the squared first coefficient times the Haar upper density has exponent\n$$\n  -2n+2(n-2i+1)=-2(2i-1).\n$$\nFor the other list (UT4) gives at most a fixed polynomial times the exponent\n$$\n  -2k-2(n-2i+2-k')+2(n-2i+1)=-2(k-k'+1).\n$$\nBoth margins are strict even at $k=k'$. Integrate over the larger positive orthant, where every fixed polynomial times the decaying product is integrable by repeated one-variable integration by parts. If the radial list is empty the source is compact and the continuous coefficients are bounded. Thus every off-diagonal entry as well as every diagonal one is in $L^2$.",
+      "uses": [
+        "ACAP1",
+        "ACAP2",
+        "ACAP3",
+        "ACAP4",
+        "UnitarySplitFactors",
+        "UnitaryOscillator",
+        "GaussianPolynomials",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "AP4 now gives nonnegativity for the sum of the list because the expanded square in (UT5) is exactly its integrated matrix sum. Product polynomial Gaussians are dense in the Schwartz space by GaussianPolynomials using adapted real coordinates. The absolute estimate of AP3 passes this inequality to every finite sum with the preceding test vectors. For a nonnegative Hermitian form a zero-norm vector pairs to zero with every vector by testing scalar linear combinations. Hence division by its radical gives a positive definite form, allowing the zero quotient. AP3 gives invariance and continuity of the orbit vectors on the test space by the projective seminorm bounds. The isometries and their inverses extend to the completion and are strongly continuous by density. Nonvanishing and any rank assertion require the separate comparison at the top.",
+      "uses": [
+        "ACAP1",
+        "ACAP2",
+        "ACAP3",
+        "ACAP4",
+        "UnitarySplitFactors",
+        "UnitaryOscillator",
+        "GaussianPolynomials",
+        "UnitaryGroupHaar",
+        "UnitaryProductIntegral"
       ],
       "elementary": false
     }

@@ -1,0 +1,80 @@
+{
+  "id": "UnitarySplitFactors",
+  "kind": "statement",
+  "source": "A-2.1, (UT5) and AP4 in the unitary step",
+  "statement": "For the unitary jump N=n+k, each factor of the orthogonal split with dimensions n and k has a source oscillator on the same determinant cover of U(W). Their tensor is the original source oscillator there, also for k<n and k=0. On finite Schwartz lists the factor of dimension a has decay exp(−a∑uᵢ).",
+  "stmt_deps": [
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryRectangleAction",
+    "SchwartzSymplecticPaths",
+    "UnitaryOscillator",
+    "UnitaryMatrixPolar",
+    "GaussianPolynomials",
+    "UnitaryGroupHaar",
+    "ACAP2"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "Restriction to the actual common source of the A08 oscillator in the unitary induction. Both factors are allowed to be empty and the second factor need not be as large as the source.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/src/chapters/written_paintednorm.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (UT5) and AP4 in the unitary step.",
+  "proof": [
+    {
+      "text": "Choose any $n$ signed orthonormal coordinate lines of $V$ and put all remaining lines in the second summand. For a summand of dimension $a$ and signs $(p_a,q_a)$, take the real space $\\operatorname{Hom}_{\\mathbf C}(W,V_a)$ with $h$ acting by $T\\mapsto Th^{-1}$. Keep the group $(h,z)$ with $z^2=\\det h$, even if the factor descends. The source operators on the polynomial variables are\n$$\n R_{bc}=-\\sum_{i=1}^{a} z_{ic} d_{ib}-(a/2)\\delta_{bc}.\n$$\nThe brackets of $z_u d_v$ are $\\delta_{vw}z_u d_x-\\delta_{xu}z_w d_v$ against $z_w d_x$. Summing gives the source bracket in every size. At an opposite-sign position $zd=-A\\partial_A-1$, and at an equal-sign position it kills the vacuum. Hence a positive column has vacuum weight $q_a-a/2$, a negative column its opposite. Compact root operators kill the vacuum. Thus the required compact line is $(z/\\det h_+)^{p_a-q_a}$ with $h_+$ the positive block. Its value at the deck involution is $(-1)^a$. This calculation involves no rank, chain or nonvanishing test on the rectangle and works for a short second summand.",
+      "uses": [
+        "UnitaryRectangleAction",
+        "SchwartzSymplecticPaths"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the real Heisenberg model the two sets of letters commute across summands and the symmetrized source quadratic is the sum of the two quadratics. Use the local unitary path construction on each set of letters. Its compact derivative is the preceding normal ordering, and the compact action is the specified line times the substitutions on creators. The matrix polar retraction reduces every loop to a compact loop, on which this actual action has trivial return. Extend over compact components by those same substitutions and the stated character, using covariance on the letters. Thus the action is well defined on this cover even for $a<n$. The two compact exponents add to $p-q$ and the product of the two local paths has the required derivative. Equality follows on each exponential by differentiating the product with the inverse on the invariant Schwartz space, and then on every group element by polar decomposition. Product Gaussian polynomials are dense. At $a=0$ the source character is one. At $n=0$ retain both points over the identity and the stated signs. Inflate the preceding action of sector $N\\bmod 2$ to this common cover. Its sign cancels that of the product, so the full integrand descends whenever the prescribed source is the linear group. Use pushforward normalization.",
+      "uses": [
+        "UnitaryOscillator",
+        "UnitaryMatrixPolar",
+        "SchwartzSymplecticPaths",
+        "GaussianPolynomials",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the source alone each positive singular logarithm $u_i$ of $h$ occurs $a$ times on complex Hom, with a negative partner, and realification doubles the count. Thus the sum of expanding real logarithms is $2a\\sum_i u_i$. Pair the expanding-position squeeze with the $L^1$ norm of the other wave as in AP2. The compact factors are bounded on the needed Schwartz seminorms by continuity and compactness. This gives $C\\exp(-a\\sum_i u_i)$, uniformly on each fixed finite list. The squeeze argument only uses the positive logarithm count. In particular it applies on a zero Hom space.",
+      "uses": [
+        "ACAP2",
+        "SchwartzSymplecticPaths"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      },
+      {
+        "query": "Harish.?Chandra|Bernstein inequality|Casselman|associated cycles?|nilpotent orbits?|Fischer decomposition|Brauer algebra|symplectic invariant|Howe duality|orthogonal invariant|oscillator representation|coherent continuation|parabolic induction|Plancherel density",
+        "result": "Zero matching lines for this query in the pinned tree. No general real group theorem is invoked."
+      }
+    ]
+  }
+}

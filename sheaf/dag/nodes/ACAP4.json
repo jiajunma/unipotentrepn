@@ -6,7 +6,12 @@
   "stmt_deps": [
     "SchwartzOscillator"
   ],
-  "proof_deps": [],
+  "proof_deps": [
+    "UnitaryRegularMatrices",
+    "UnitaryRegularSquare",
+    "UnitaryProductIntegral",
+    "UnitaryGroupHaar"
+  ],
   "bmsz": {
     "scope": "A unimodular second countable Lie group, with Haar measure and complex Hilbert forms linear in the first argument.",
     "issue": 409,
@@ -21,17 +26,37 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_unitarylift.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Finite regular sums and graph contractions for AP4 inside the A-2.1 DAG. The graph resolvent proof in the historical source is another route.",
   "proof": [
     {
-      "text": "For clarity the positivity argument of AP4 uses\nthe following Hilbert calculation. Given such a\nlist $x_i$ for $\\pi$, work in the closed span of\nits translates and put $Tv(h)_i=(v,\\pi(h)x_i)$\nwith its natural $L^2$ domain. This domain contains\nthe translate span. The map is closed by pointwise\ncoefficient convergence and the almost everywhere\nsubsequence test, injective by continuity, and\nintertwines left translation. Solve\n$$\n (A_\\epsilon v,w)+\\epsilon(TA_\\epsilon v,Tw)=(v,w)\n$$\nin the complete graph norm, by orthogonal projection\nor Hilbert representation of the functional.\nTesting on solutions gives injective self-adjoint\ncontractions commuting with the action and\n$\\|TA_\\epsilon\\|\\le\\epsilon^{-1/2}$. Minimization\nof $\\|u-v\\|^2+\\epsilon\\|Tu\\|^2$ gives contraction in\nthe graph norm as well. The range of $A_1$ is graph\ndense since graph orthogonality to it implies ordinary\northogonality to every $v$. On $u=A_1v$ one has\n$u-A_\\epsilon u=\\epsilon A_\\epsilon(v-u)$, proving\ngraph convergence there and then on the domain.\nReplacing every $x_i$ by $A_\\epsilon x_i$ therefore\ngives $L^2$ convergence of the coefficients by\nmoving the two operators to one side. The new analysis\nmap is bounded, so its adjoint integrates translates\nagainst $L^2$ lists. Do this on both sides. The\nintegrals of products converge by Cauchy--Schwarz.",
-      "uses": [],
-      "elementary": true
+      "text": "Take inner products linear in the first slot throughout. Each integrand is a finite sum of products of $L^2$ functions and hence integrable. Work on the closed span of the translates of each given list. For a Lie group without a countable basis the same calculation reduces to an open subgroup with a countable basis. Indeed the nonzero sets of the continuous $L^2$ coefficients are contained in countably many compact sets up to null sets, by regularity on the finite-measure sets $|c|\\ge1/j$. Adjoin a relatively compact identity neighbourhood and generate a subgroup with these compact sets. It is open and a countable union of compact sets, hence second countable by finite chart covers of the compact pieces. Its complement is open and every coefficient vanishes there by continuity. It inherits unimodularity by restricting the given Haar measure. Take the closed spans under this subgroup in this case.",
+      "uses": [
+        "UnitaryRegularMatrices",
+        "UnitaryRegularSquare",
+        "UnitaryProductIntegral",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
     },
     {
-      "text": "Each cyclic space embeds isometrically into finitely\nmany regular representations. Indeed $B=TA_1$\nis bounded and injective. Extend the isometry\n$(B^*B)^{1/2}v\\mapsto Bv$ from its dense domain.\nThe square root commutes with the group by the\nabsolutely convergent binomial series in $1-B^*B$.\nPut the second regularized list $y_i$ in this\nregular model. For compactly supported functions\nin one component, substitution $s=h^{-1}t$ gives\n$$\n \\int\\sum_{i,j}(\\pi(h)x_i,x_j)(\\lambda(h)y_i,y_j)\\,dh\n   =\\left\\|\\sum_i\\int y_i(s)\\pi(s^{-1})x_i\\,ds\\right\\|^2 .\n$$\nSum over components. To pass to the actual lists,\npolarize with $z_j$ in place of the second $y_j$.\nFirst approximate the first list in $L^2$ with $z_j$\ncompactly supported, using the bound\n$\\|y_i\\|_2\\|z_j\\|_1$ for the coefficient $L^2$ norm\nin a single component. Then approximate $z_j$ with\nthe actual first list fixed, using its bounded\nanalysis map on the full coefficient. The right\nside is continuous by the bounded integration map\nfor $x_i$. Take $z=y$ and then remove the\nregularizations.",
-      "uses": [],
-      "elementary": true
+      "text": "For each of the two actions apply UnitaryRegularMatrices. This gives finite regular lists at index $N$ whose complete coefficient matrices converge entrywise in $L^2$ to the two given matrices. Each finite list has bounded analysis, including every individual regular component. Use UnitaryRegularSquare with the first finite list as the $\\pi$-list and the second in the regular copies. The sum over all indices is a sum of squared norms and is nonnegative, including for an empty list.",
+      "uses": [
+        "UnitaryRegularMatrices",
+        "UnitaryRegularSquare",
+        "UnitaryProductIntegral",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For two corresponding entries $p_N,q_N$ with limits $p,q$ the integrated error is at most $\\|p_N-p\\|_2\\|q_N\\|_2+\\|p\\|_2\\|q_N-q\\|_2$. The first factor sequence $\\|q_N\\|_2$ is bounded and both errors tend to zero. Sum over the fixed finite matrix size. This proves the actual diagonal pairing is real and nonnegative. No assertion of square integrability for all vectors of either representation was used.",
+      "uses": [
+        "UnitaryRegularMatrices",
+        "UnitaryRegularSquare",
+        "UnitaryProductIntegral",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
     }
   ],
   "mathlib_searches": {

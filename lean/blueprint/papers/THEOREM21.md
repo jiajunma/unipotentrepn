@@ -81,7 +81,12 @@ For the absolute integrals, use the DAG proofs of
 and [Haar normalization](../../../sheaf/dag/nodes/UnitaryGroupHaar.json).
 The [norm limits](../../../sheaf/dag/nodes/UnitaryDensityLp.json)
 and [vector integrals](../../../sheaf/dag/nodes/UnitaryVectorIntegrals.json)
-apply before the positive quotient.
+apply before the positive quotient. For the unitary group
+use [finite regular matrices](../../../sheaf/dag/nodes/UnitaryRegularMatrices.json)
+and [the two norm limits](../../../sheaf/dag/nodes/UnitaryRegularSquare.json)
+at [AP4](../../../sheaf/dag/nodes/ACAP4.json). The
+[short second summand](../../../sheaf/dag/nodes/UnitarySplitFactors.json)
+has its own source action even below the rectangle range.
 
 ## Start at chapter 8
 
