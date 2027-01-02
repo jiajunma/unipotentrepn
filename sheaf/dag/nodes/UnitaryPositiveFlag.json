@@ -1,0 +1,98 @@
+{
+  "id": "UnitaryPositiveFlag",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-columns.md §I36",
+  "statement": "Use a trivial complex linear character at each paired bad height and the preceding positive residual model. The resulting nonzero positive columns are in the required bound with the exact character. Every constituent belongs to the packet, and different starting diagrams give disjoint top support.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "UnitaryRectangle",
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryPositiveHistory",
+    "PositiveParabolicInduction",
+    "CompactSectionStages",
+    "CountingNormalizedCenter",
+    "ACAI2",
+    "ACAI5",
+    "TypeACharacterInduction",
+    "ACPB3",
+    "CountingTopSimplicity",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "issue": 321,
+    "scope": "The two unitary rows of JAMS Theorem 2.1, with the A08 Hom convention and actual determinant kernels. Use compact-finite pairs of the specified positive models. I33 allows any quotient of the balanced polynomial pair. I34 uses a single top of rank one on an input satisfying (UT4).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/blueprint/papers/ac/type-induction.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/src/chapters/written_unitarycount.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the symbol inequality and the two positive integral comparisons in lean/blueprint/papers/lifts/unitary-columns.md §I36.",
+  "proof": [
+    {
+      "text": "Write $c_g$ for the good sublist. Assume the bad list consists\nof pairs of identical heights $(b_j,b_j)$, $b_j>0$, and put\n$m=\\sum_j b_j$. Suppose $p,q\\ge m$. Start with the positive\nmodel of I35 for a signed diagram $E$ of columns $c_g$ at\nsignature $(p-m,q-m)$. The bit stays fixed since the discarded\nsize is $2m$. At each height $a=b_j$ add $a$ hyperbolic\nplanes and use normalized induction from the previous\nmodel and the trivial character of the corresponding\n$\\mathrm{GL}_a(\\mathbf C)$ factor. Equivalently use the\nrefined flag by induction in stages. On the determinant\ncover the Levi coordinates are\n$$\n (h,g_0,z_0)\\longmapsto\n \\big(\\operatorname{diag}(h,g_0,h^{-\\dagger}),\n                       z_0\\det h/|\\det h|\\big),\n \\qquad z_0^2=\\det g_0 .\n$$\nThis follows by squaring. The phase is multiplicative and\ndividing by it gives the inverse lift. Hence the only deck\naction is the residual one even at residual size zero.\nIn particular the linear character in these coordinates\nis still trivial. Without the cover omit the last coordinate.\n\nD3 gives the positive norm on\nthe specified compact model and identifies its compact-finite\npair. Smoothness on each finite type and admissibility allow\nanother induction. By J1 the scalar\nparameter acquires two copies of $\\rho_a$, since the two\ncomplexified linear factors have the trivial infinitesimal\ncharacter and negating and reversing the string preserves it.\nThis is the desired parameter even at a singular weight.",
+      "uses": [
+        "UnitaryPositiveHistory",
+        "PositiveParabolicInduction",
+        "CompactSectionStages",
+        "CountingNormalizedCenter",
+        "ACAI2",
+        "ACAI5",
+        "TypeACharacterInduction",
+        "ACPB3",
+        "CountingTopSimplicity",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At each insertion apply AI2–5\nand L4. The bound has an additional\ntwo columns of height $a$ sorted into the list. On top\ndiagrams lengthen the $a$ longest rows by two, padding with\nzero rows if necessary, retaining the generator signs.\nAll choices among ties and of either generator on a new\neven row occur. In particular there is at least one choice.\nIn reverse, each of the extended rows is strictly longer than\nevery unchanged row because it was at least as long before\nthe insertion. Thus the first $a$ rows are intrinsic in\nthe result and deleting their last two letters recovers\nthe preceding signed diagram. This proof of uniqueness\nalso applies at each intervening bound, so no two starting\ndiagrams share an output. Equivalently the final lengths\nare $d_i=a_i+2\\#\\{j:b_j\\ge i\\}$ for the padded starting\nlengths $a_i$. A tie in $d_i$ forces ties in both summands.\nThe two added letters have opposite signs in every row.\nThe operation therefore gives exactly the required signature.\nThe empty flag is the identity.\n\nThe resulting column is a nonzero positive finite-length\npair bounded by the transpose shape for the final character.\nJ2 applies to this parameter and bound. In particular every\nsimple constituent is in the required packet and has a\nnonzero top coefficient. The proof has used only scalar\ncharacters on individual linear blocks.",
+      "uses": [
+        "UnitaryPositiveHistory",
+        "PositiveParabolicInduction",
+        "CompactSectionStages",
+        "CountingNormalizedCenter",
+        "ACAI2",
+        "ACAI5",
+        "TypeACharacterInduction",
+        "ACPB3",
+        "CountingTopSimplicity",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

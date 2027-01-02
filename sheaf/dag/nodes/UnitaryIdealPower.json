@@ -1,0 +1,98 @@
+{
+  "id": "UnitaryIdealPower",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/packet-growth.md §I39",
+  "statement": "Suppose the greatest stable quotient over the chosen central kernel has PBW dimension at least b. Every proper ideal J over that kernel with word growth O((j+1)^b) contains a positive power of the greatest ideal. J need not be stable.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "StableCentralCore",
+    "ACZ1",
+    "ACN3",
+    "JosephDimension",
+    "ACFA2",
+    "PBWFilteredBasis",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "issue": 386,
+    "scope": "The classical complex matrix Lie algebras and products and their Table 2.1 pairs, including the actual covers. Use the greatest ideal at a fixed central character for connected conjugation, or the greatest full matrix stable ideal over its invariant restriction. For pair detection assume the specified orbit closure for that ideal, with the full compact action preserving it.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/mixed-pbw.md",
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/AC/LinearDetection.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthDrop.lean",
+      "lean/CombUnipotent/Theory/MixedBoundPower.lean",
+      "lean/blueprint/src/chapters/written_rankclosure.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The ordered basis and direct growth argument of chapter 41, adapted to both central kernels in lean/blueprint/papers/lifts/packet-growth.md §I39.",
+  "proof": [
+    {
+      "text": "Let $U$ be the enveloping algebra of the complex matrix\nLie algebra or product. Write $B=\\mathbf C1+\\mathfrak g$,\n$B^0=\\mathbf C1$ and $H_A(j)=\\dim (B^j+A)/A$.\nUse either the connected complex inner action with the\nexact central kernel, or the full matrix action with the\nkernel on the invariant center. Call the chosen group $D$\nand write $C$ for the kernel. Let $I$ be the greatest\nproper $D$-stable ideal over $C$. Its existence follows from\nZ1 and E1.\nFix an integer $b\\ge0$ with $\\dim V(\\operatorname{gr}I)\\ge b$.\nFor **any** proper two-sided $J\\supseteq C$ we claim\n$$\n H_J(j)=O((j+1)^b)\\quad\\Longrightarrow\\quad\n              I^m\\subseteq J\\quad\\text{for some }m\\ge1.\n$$\n\nFirst take any proper two-sided $A\\supseteq C$.\nIts connected translates equal $A$ since on each word\nspace the intersection is invariant under all adjoint\nletters and therefore under their exponentials.\nThere are $t<\\infty$ distinct translates $A_i$ by $D$.\nTheir intersection is stable, proper and over $C$.\nIt lies in $I$. Its quotient embeds by the diagonal map\nin the sum of the $U/A_i$, and conjugation preserves $B$.\nConsequently\n$$\n \\binom{j+b}{b}\\le H_I(j)\\le H_{\\cap A_i}(j)\\le t H_A(j).\n$$\nFor the first inequality choose $b$ algebraically independent\ncoordinates on a component of dimension at least $b$, by a\nmaximal independent sublist of the coordinate generators.\nTheir monomials through degree $j$ remain independent on\nlifting to $U/I$, by taking the highest degree in any\nrelation. For $b=0$ use the unit. This argument also handles\nproducts with several independent component groups.",
+      "uses": [
+        "StableCentralCore",
+        "ACZ1",
+        "ACN3",
+        "JosephDimension",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now let $P\\supseteq J$ be an ordinary prime two-sided ideal.\nThe sum $P+I$ is proper. Otherwise each translate $P_i$\ncontains a $p_i$ congruent to one modulo $I$. Their ordered\nproduct is congruent to one and belongs to $\\bigcap P_i$\nby two-sidedness, contradicting $\\bigcap P_i\\subseteq I$.\nIf $P+I$ strictly contains $P$, the growth degree drops.\nHere is the proof in the required ring. PBW and polynomial\nNoetherianity give both ascending chain conditions on $U$\nby taking leading ideals and reducing the order of each\nelement. In the prime ring $U/P$, N3\nwith the trivial group gives an element of $(P+I)/P$ with\ninjective left multiplication. Choose $s\\ge1$ bounding its\nword order. Multiplication embeds the order-$j$ space for\n$P$ in the kernel of the projection in order $j+s$, so\n$$\n H_{P+I}(j+s)\\le H_P(j+s)-H_P(j).\n$$\nApply this at $j,j+s,\\ldots,j+js$. By monotonicity and\ntelescoping,\n$$\n (j+1)H_{P+I}(j)\\le H_P(j+(j+1)s)\n                  \\le H_J(j+(j+1)s)=O((j+1)^b).\n$$\nThis contradicts the lower bound at $A=P+I$, also when\n$b=0$. Thus $I\\subseteq P$ for every such prime.\n\nIf some ideal above $J$ contains no power of $I$, take\na maximal such ideal. It is proper and cannot be prime,\nso there are two strictly larger ideals whose product\nit contains. Each contains a power and their product\ncontains the power with the sum of the exponents. This\ncontradiction proves the claim.",
+      "uses": [
+        "StableCentralCore",
+        "ACZ1",
+        "ACN3",
+        "JosephDimension",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In drop\nthe growth condition quantifies over every finite-dimensional\ntest space containing one. Any such space lies in $B^k$ for\na fixed $k$ by choosing a basis. Replace $j$ by $kj$ and\nincrease the constant to a natural number. The prime\ncondition above is exactly the product test in\npower_of_primes.\nIts conclusion on ordered lists extends by linearity\nto the entire ideal power. This is the argument of\nchapter 41, (NR8a)\nfor both center conventions.",
+      "uses": [
+        "StableCentralCore",
+        "ACZ1",
+        "ACN3",
+        "JosephDimension",
+        "ACFA2",
+        "PBWFilteredBasis",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

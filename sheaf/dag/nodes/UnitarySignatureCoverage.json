@@ -1,0 +1,87 @@
+{
+  "id": "UnitarySignatureCoverage",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-columns.md §I37",
+  "statement": "Every simple pair on either unitary row of A-2.1 has a positive invariant form. This uses only the empty cases and a cardinal upper bound, without a simplicity test on the mixed columns.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "UnitaryRectangle",
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryPositiveHistory",
+    "UnitaryPositiveFlag",
+    "UnitaryBadHeights",
+    "CountingTheorem215",
+    "ACB6",
+    "UnitaryPolarSimple"
+  ],
+  "bmsz": {
+    "issue": 321,
+    "scope": "The two unitary rows of JAMS Theorem 2.1, with the A08 Hom convention and actual determinant kernels. Use compact-finite pairs of the specified positive models. I33 allows any quotient of the balanced polynomial pair. I34 uses a single top of rank one on an input satisfying (UT4).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/blueprint/papers/ac/type-induction.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/src/chapters/written_unitarycount.tex",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/papers/lifts/signature-obstruction.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the symbol inequality and the two positive integral comparisons in lean/blueprint/papers/lifts/unitary-columns.md §I37.",
+  "proof": [
+    {
+      "text": "Here is the interface with the upper bound. For an input\nof size $p+q$ and bit $\\delta$, take the bad heights to be\nthose not congruent to $p+q+\\delta$ modulo two. We need\njust the following conclusions.\n\n* There are no competing simples if some bad height has\n  odd multiplicity or if the paired list fails $p,q\\ge m$.\n* Otherwise the number of competing simple **pairs** is\n  at most the number of signed good diagrams at\n  $(p-m,q-m)$.\n\nThe first follows from I52–53 on\none nonzero top. For the second use A4\nand the following identification of its painting count. These\nare the conclusions needed at (UC10).\nIn a row of odd length, after the even dotted prefix there\nis one $s$ for a minus generator or $r$ for a plus generator.\nIn an even row use all dots for minus or terminal $sr$ for\nplus. These are forced by the two unrepeated terminal\nletters and even dot rule. In ties put minus first, as\nforced by the prefix shapes. Between unequal sizes the\ndot prefix of a longer row has at least the shorter dot\nlength, and the prefix including $s$ has at least the\nshorter such length. This follows since each length drops\nby at most two for dots and by at most one upon omitting\n$r$, with the dot lengths even. Thus all and only the\nallowed paintings result. A row contributes equally to\nthe two indices except for the extra generator sign in\nodd length. This also treats the empty painting and\nthe zero-dimensional covered sector. At odd total size\non the cover all good heights are even, so the bad total\nwould be odd and pairing is impossible.",
+      "uses": [
+        "UnitaryPositiveHistory",
+        "UnitaryPositiveFlag",
+        "UnitaryBadHeights",
+        "CountingTheorem215",
+        "ACB6",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Select one constituent per column in I36. This needs no\nchoice for an empty list of columns. If two selections\nwere isomorphic their common nonzero top coefficient\nwould occur in both columns by additivity, contrary to\nI36. The injection from the diagram set into the packet\nand the reverse cardinal bound imply exhaustion. A\nconstituent inherits positivity directly. In each finite\ncompact isotype of the model the orthogonal complement\nof a submodule splits it, and the algebraic direct sum of\nthese complements is stable under each real Lie letter\nby skew symmetry. Thus the chosen subquotient is isometric\nto a subpair with its restricted positive form. Integrate\nby I5 if a separate irreducible Hilbert model\nis wanted. This proves positivity for both unitary rows\nwithout using the mixed induction bijection or the full\ncomparison of histories in A-12.5.",
+      "uses": [
+        "UnitaryPositiveHistory",
+        "UnitaryPositiveFlag",
+        "UnitaryBadHeights",
+        "CountingTheorem215",
+        "ACB6",
+        "UnitaryPolarSimple"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

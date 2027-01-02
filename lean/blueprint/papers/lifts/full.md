@@ -122,12 +122,13 @@ preserves the real Lie algebra. Therefore this is a positive
 pair form without choosing either extension sign. At zero
 dimension take the scalar form.
 
-For the four remaining rows use the positive linear and
-unitary constructions in [D5](../counting/positive.md)
-with [H8](../counting/unitary.md). In the quaternionic
-linear row a forbidden odd length has empty packet. In
-the unitary rows the signature and pairing tests in A4
-are necessary. All nonempty cases keep the given ordinary
+Use [I49–51](linear-columns.md) on the two general linear
+rows. In the quaternionic case [I42–48](open-fibre.md)
+give the upper bound and exclude an odd dual row. In
+the real case use (32) of C-7.4 for the upper bound.
+For the unitary group and its determinant cover use
+[I33–37](unitary-columns.md) with the necessary signature
+and pairing tests of [I52–53](signature-obstruction.md). All nonempty cases keep the given ordinary
 or genuine action, even on a zero space. The form on
 each classified representative transfers to the specified
 pair by its pair isomorphism.

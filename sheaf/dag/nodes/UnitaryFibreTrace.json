@@ -1,0 +1,63 @@
+{
+  "id": "UnitaryFibreTrace",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open-fibre.md §I43",
+  "statement": "If the reversing operation X ↦ −θX preserves the ideal, twice this scalar is the adjoint trace on the stabilizer Lie algebra.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "UnitaryFibreScalar",
+    "PBWFilteredBasis"
+  ],
+  "bmsz": {
+    "issue": 445,
+    "scope": "Filtered matrix pairs at a smooth top where gr(U/I) has exactly the ambient reduced equations. For the lifting argument assume homogeneous equivariant line splittings for each successive filtration and the stated codimension bound in the compact slice. Apply these tests on the actual quaternionic linear group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/half-trace.md",
+      "lean/blueprint/papers/ac/open-parameters.md",
+      "lean/blueprint/papers/ac/rigidity.md",
+      "lean/blueprint/papers/ac/annihilator.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/ac/linear-rigidity.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/AC/NoetherianFibre.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Scalar action by the lowered word and the two-denominator argument from OF, RT and OR in lean/blueprint/papers/lifts/open-fibre.md §I43.",
+  "proof": [
+    {
+      "text": "Retain I42. In the rows needing the value assume that\nword reversal with $X\\mapsto-\\theta X$ preserves $I$,\nwhere $\\theta$ is the Cartan involution. The symbol\noperation fixes $\\mathfrak p$ pointwise and negates\ncompact letters. Average the coefficients of the\nrelation in I42 with their transforms. Since the\nlinear functions in that relation are all odd, the\nrelation persists and the coefficient values at $e$\nare unchanged. Take invariant lifts by the same\naveraging. Replace $W$ by the expression using the\nmean of the two orders in each product. Its order\nis still at most $l$. Now $W$ is odd, so its order-$l$\nsymbol vanishes at $e$. Moving each compact letter to\nthe right introduces half its commutator. Write $D_Z$\nfor the infinitesimal action on functions in the symbol\nring, with tangent vector $-[Z,x]$ at $x$. We obtain\n$$\n  2h(e)d_{P(e)}(Y)=\n   \\left(\\sum_i (D_{Y_i}a_i)(e)-(D_Yh)(e)\\right)1 .\n$$\nThe last derivative is zero. Differentiate the symbol\nrelation at each $x\\in F$ in directions $[X,x]$ of\n$\\mathcal O$. Since the linear functions vanish on $F$,\ntrace nondegeneracy gives the equality of vector fields\n$hD_Y=\\sum_i a_i D_{Y_i}$ there. At $e$ the first\nvector field vanishes. Its derivative on $T_e F$ is\n$-h(e)\\operatorname{ad}Y$. The derivative on the right\nis the sum of maps $u\\mapsto da_i(u)D_{Y_i}(e)$.\nTaking traces and using\n$T_eF\\simeq\\mathfrak k/\\mathfrak k_e$ gives\n$$\n     2d_{P(e)}(Y)=\\operatorname{tr}\n                   (\\operatorname{ad}Y\\mid\\mathfrak k_e)\\,1 .\n$$\nIndeed the trace on $\\mathfrak k$ is zero by the invariant\nnondegenerate pairing there. This calculation explains\nthe sign in OF3. It is needed only\nwhen the value is used.",
+      "uses": [
+        "UnitaryFibreScalar",
+        "PBWFilteredBasis"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

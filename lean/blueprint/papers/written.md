@@ -20,6 +20,25 @@ projection bound follow [S1–8](lifts/one-frequency.md) and
 [I30–32](lifts/frequency-application.md). The last step is
 [L8–9](lifts/compact-sum.md) on the given space.
 
+Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
+[The power argument](../../../sheaf/dag/nodes/UnitaryIdealPower.json)
+handles a nonstable annihilator and the [rank test](../../../sheaf/dag/nodes/UnitaryRankLength.json)
+proves length once the symbol bound and central scalar hold.
+
+For the linear rows the [positive cyclic spans](lifts/linear-columns.md)
+give the lower bounds by word growth and marked moments.
+[Open orbit fibres](lifts/open-fibre.md) give quaternionic
+uniqueness, with the [diagonal comparison](../../../sheaf/dag/nodes/UnitaryLiftFibreKernel.json)
+proved for homogeneous lines and boundary of codimension
+at least two. In the determinant cover keep the sheet
+through [the parity calculation](lifts/signature-obstruction.md).
+
+For the two unitary rows use [I33–37](lifts/unitary-columns.md)
+at [the type A application](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json).
+Only the leading symbol inequality and the double integral are
+needed for the good columns. Scalar flag insertions give positive
+columns for the paired bad heights.
+
 For the weak lower bound see [chapter 32, (DC3a)–(DC3j)](../src/chapters/written_paintedcycle.tex).
 [The ten claims](../../../sheaf/dag/nodes/DoubledRankInduction.json)
 feed the [two sums](../../../sheaf/dag/nodes/ACE5.json).

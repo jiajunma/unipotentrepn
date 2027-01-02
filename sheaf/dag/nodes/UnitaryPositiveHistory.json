@@ -1,0 +1,89 @@
+{
+  "id": "UnitaryPositiveHistory",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-columns.md §I35",
+  "statement": "Every signed good diagram gives a positive simple pair in the prescribed sector at its actual signature. Its integral test space meets the next bound and it has just that signed top of rank one.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "UnitaryRectangle",
+    "UnitaryTestQuotient"
+  ],
+  "proof_deps": [
+    "UnitaryPositiveRank",
+    "UnitaryRectangleAction",
+    "UnitaryRectangleCenter",
+    "CountingTopSimplicity",
+    "ACPB3",
+    "ACB6",
+    "HalfNeutralStrings"
+  ],
+  "bmsz": {
+    "issue": 321,
+    "scope": "The two unitary rows of JAMS Theorem 2.1, with the A08 Hom convention and actual determinant kernels. Use compact-finite pairs of the specified positive models. I33 allows any quotient of the balanced polynomial pair. I34 uses a single top of rank one on an input satisfying (UT4).",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/blueprint/papers/counting/unitary.md",
+      "lean/blueprint/papers/counting/linear.md",
+      "lean/blueprint/papers/counting/type-a.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/blueprint/papers/ac/type-induction.md",
+      "lean/blueprint/papers/ac/unitary-integral.md",
+      "lean/blueprint/papers/parabolic/linear.md",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/TypeAPacketDeck.lean",
+      "lean/blueprint/src/chapters/written_unitarylift.tex",
+      "lean/blueprint/src/chapters/written_unitarycount.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the symbol inequality and the two positive integral comparisons in lean/blueprint/papers/lifts/unitary-columns.md §I35.",
+  "proof": [
+    {
+      "text": "Fix the central character given by the multiset of strings\n$\\rho_h=((h+1)/2-j)_{1\\le j\\le h}$ over column heights $h$.\nFor a good list $c$, all its positive heights satisfy\n$h\\equiv \\sum c_i+\\delta\\bmod 2$ where $\\delta$ is the\ngiven bit. Take **any** alternating signed diagram $F$\nwith these columns and the required signature. Delete the\nkernel end of every nonempty chain until none remain.\nAt each deletion $k=c_1$, $n=N-k$, so the bit of the large\ngroup is $n\\bmod2$ and the smaller bit is $N\\bmod2$\nbecause the common height parity is unchanged. This last\nrule specifies the character even for an empty tail.\nFor an initially empty problem take the bit of the\nproblem itself.\n\nRebuild in reverse. The seed is the indicated one-dimensional\ncharacter of the trivial group or of the two-point kernel\nat zero, with width zero and rank one at the empty diagram.\nAt each stage the preceding width is the first tail column\nor zero, at most the new width. Use I34 for the signed\nextension that was just removed. It propagates the test\nspace and the coefficient estimate and gives a positive\npair of finite length with that one top of rank one.\nThe shifted scalar character is obtained by adjoining\n$\\rho_k$ by H2. In particular the\nantipode from moving the small letters cancels the negation\nin the polynomial transfer. The lower endpoint retains its\nkernel sign by the vacuum rule in H1. Even when $W=0$, the\noscillator sign on the small kernel at odd $N$ cancels\nthe genuine seed, so the average over that kernel is nonzero.",
+      "uses": [
+        "UnitaryPositiveRank",
+        "UnitaryRectangleAction",
+        "UnitaryRectangleCenter",
+        "CountingTopSimplicity",
+        "ACPB3",
+        "ACB6",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "By the top test J2 and the transpose\nbound for this exact parameter, every simple factor contributes\na positive top rank and belongs to the packet. Total rank\none therefore gives simplicity of this positive pair.\nThe completion is irreducible by projecting closed invariant\nsubspaces onto the compact types. Distinct diagrams give\ndifferent pairs because their unique nonzero top coefficients\nare different. This induction constructs one positive pair per\ndiagram. It has used neither an exhaustion theorem at a smaller\nsignature nor a comparison of completed Schwartz coinvariants.",
+      "uses": [
+        "UnitaryPositiveRank",
+        "UnitaryRectangleAction",
+        "UnitaryRectangleCenter",
+        "CountingTopSimplicity",
+        "ACPB3",
+        "ACB6",
+        "HalfNeutralStrings"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -26,6 +26,51 @@ The small and compact cases eliminated by these equivalences remain part of the 
 3. **For the good-parity lift** [the polynomial Howe theorem](../../CombUnipotent/Howe/AlgebraicHowe.lean) gives uniqueness and recovery in case of occurrence. It allows the zero lift. The lower bound on the top cycle in (DC1)–(DC5) needs the actual two maps, the common projection and the upper bound on its kernel. See [#3](https://github.com/jiajunma/unipotentrepn/issues/3). The [positive form calculation](../../CombUnipotent/Analysis/NativePositive.lean) uses the specified integral, its normalization, the dense antilinear comparison and the two inequalities. Identify its radical quotient with the nonzero simple just obtained.
 4. **Back on the original space** integrate the positive pair for the specified group by [28 through (UH4)](../src/chapters/written_hilbert.tex) and [#808](https://github.com/jiajunma/unipotentrepn/issues/808). Prove the bound for a single compact projection in [#809](https://github.com/jiajunma/unipotentrepn/issues/809). Use it in [30, (UF1)–(UF9)](../src/chapters/written_givenform.tex) to extend the map, check the group law on the dense subspace and remove the kernel by irreducibility of the original action. This is [#810](https://github.com/jiajunma/unipotentrepn/issues/810). No equivalence of representation categories enters this route.
 
+### Comparing the quaternionic and unitary fibres
+
+[I42–48](lifts/open-fibre.md) separate scalar differential from
+the numerical half trace. For quaternionic uniqueness the first
+suffices. In I46 match the two denominator powers with
+[CoordinateExtension](../../CombUnipotent/AC/CoordinateExtension.lean)
+and use [injective_extension](../../CombUnipotent/AC/CoordinateInjective.lean)
+on the union of section images. The specific inputs are a
+single finite free embedding of the first image and cancellation
+by each nonzero polynomial on every component. For the unitary
+cover compute the half trace with the actual sheet. The tests
+in [I52–53](lifts/signature-obstruction.md) lead to
+[Paired and split_iff](../../CombUnipotent/CountingProof/AParity.lean)
+only after the stabilizer and jump calculation.
+The [linear flag spans](lifts/linear-columns.md) use the
+following ring argument directly on their chart operators.
+
+### The ring lemmas in the packet test
+
+Use [I38–41](lifts/packet-growth.md) for [J2](counting/linear.md).
+The new input for [drop](../../CombUnipotent/Theory/MixedBoundGrowthDrop.lean)
+is properness of the sum with an **ordinary prime** over the
+annihilator. The finite intersection of its conjugates proves it.
+Then apply [power_of_primes](../../CombUnipotent/Theory/MixedBoundPower.lean).
+The exponent estimate uses [symbol_growth](../../CombUnipotent/AC/LinearDetection.lean)
+in its matrix-cover domain. I40 gives the commutator proof for
+products and type A too. The orbit identity for the greatest
+ideal and the upper estimate on the constructed symbol have
+separate proofs. Neither follows from this ring calculation.
+
+### A smaller target at (UT12)
+
+The [symbol estimate](../../../sheaf/dag/nodes/UnitaryLeadingRank.json)
+needs the Hom operators and leading relations of (UT1)–(UT3).
+Keep the surjection in H3. On the invertible minor, (I34)
+makes the map to the smaller matrix a projection in independent
+variables and computes all its reduced layers. This suffices
+for both inequalities in [I34](lifts/unitary-columns.md)
+after (UT7). Use the polynomial image on compact types and
+the group sum over **all** signatures before extracting one.
+The exact graded isomorphism on the open set can be proved
+separately. It need not obstruct the positivity proof.
+See [#321](https://github.com/jiajunma/unipotentrepn/issues/321)
+and [#410](https://github.com/jiajunma/unipotentrepn/issues/410).
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

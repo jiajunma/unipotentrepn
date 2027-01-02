@@ -1,0 +1,99 @@
+{
+  "id": "UnitaryQuaternionFibre",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open-fibre.md §I44",
+  "statement": "The quaternionic transpose top is empty unless all columns are even. Otherwise it is one orbit, on which every fibre of a good symbol for a pair killed by the packet ideal has trivial stabilizer action. The graded lines split and differ only by grading shifts.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "UnitaryFibreScalar",
+    "ACPB3",
+    "ACA1",
+    "ACA2",
+    "ACB3",
+    "ACG5a",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "issue": 551,
+    "scope": "Filtered matrix pairs at a smooth top where gr(U/I) has exactly the ambient reduced equations. For the lifting argument assume homogeneous equivariant line splittings for each successive filtration and the stated codimension bound in the compact slice. Apply these tests on the actual quaternionic linear group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/half-trace.md",
+      "lean/blueprint/papers/ac/open-parameters.md",
+      "lean/blueprint/papers/ac/rigidity.md",
+      "lean/blueprint/papers/ac/annihilator.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/ac/linear-rigidity.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/AC/NoetherianFibre.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Scalar action by the lowered word and the two-denominator argument from OF, RT and OR in lean/blueprint/papers/lifts/open-fibre.md §I44.",
+  "proof": [
+    {
+      "text": "For $\\mathrm{GL}_d(\\mathbf H)$ take the complex size $n=2d$\nand columns $c_j$ equal to the rows of the dual diagram.\nP10 gives the transpose closure\nfor the greatest ideal and the ambient reduced ideal on\nits top. The compact complexification is the symplectic\ngroup, with noncompact space the self-adjoint matrices\nfor its alternating form. By A2 the\nintersection with the top is empty unless all $c_j$\nare even. Otherwise it is one orbit $F$. Indeed the\nprimitive forms on length-$j$ generators have dimension\n$c_j-c_{j+1}$ and are alternating. Even differences are\nequivalent to even columns since the last entry is\nfollowed by zero. Each chain basis has pairings\n$$\n (T^i u,T^k v)=[i+k=j-1]\\,\\beta_j(u,v)\n$$\ninside that length and zero between different lengths.\nHere $T=e$ advances one step. The orbit charts are\nsmooth. For the ambient orbit one can use the section\nby chains on constant-rank minors, then factor the\nconjugator near the identity into one plus a direction\ncomplementary to the centralizer followed by one plus\na commuting direction. The derivative of this product\nis the direct-sum isomorphism. Equivalently solve the\nfactorization degree by degree in the maximal ideal.\nFor $F$ the self-adjoint chain frames of A2 give the\nsame construction in the symplectic group, using the\nCayley chart on its skew-adjoint algebra. To see that\nthe parameter counts give the completed orbit rings,\nnormalize the sections to be identity at $e$. They\ngive the inverse parameters after projecting out the\ncommuting factor. Two conjugators giving the same\nmatrix differ on the right by a centralizer element,\nso the parameters are inverse in both orders. This\nchecks the local hypothesis of I42.",
+      "uses": [
+        "UnitaryFibreScalar",
+        "ACPB3",
+        "ACA1",
+        "ACA2",
+        "ACB3",
+        "ACG5a",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The stabilizer on primitive spaces has quotient\n$\\prod_j\\mathrm{Sp}(M_j,\\beta_j)$, where $M_j$ denotes\nthe generators of length $j$. Use the intrinsic bottom\nquotients\n$(\\ker T\\cap T^{j-1}V)/(\\ker T\\cap T^jV)$ for the action.\nTheir primitive pairing is recovered by lifting the\nfirst entry through $T^{j-1}$ and pairing with the second.\nChanging a lift adds a vector perpendicular to\n$\\operatorname{im}T^{j-1}$. Higher bottom lengths pair\nto zero by the chain formula. Applying the same isometry\nall along each chain splits the projection.\n\nGive $T^iM_j$ weight $2i-j+1$. A commuting map into\na chain of length $k$ sends a generator into the sum of\n$T^l M_k$ for $l\\ge\\max(k-j,0)$. The weight change\n$2l+j-k$ is positive except at $j=k,l=0$.\nThus every kernel element is the identity plus a\nstrictly weight-increasing operator. Its logarithm is\na finite polynomial and its exponential with arbitrary\nscalar argument remains in the kernel. The required\nidentities are polynomial and hold for every nonnegative\ninteger power. The primitive factors are generated by\nsymplectic transvections $x\\mapsto x+a(x,v)v$.\nIndeed a transvection in the direction of the difference\nmoves any nonzero vector to another with nonzero mutual\npairing. Use an intermediate vector avoiding the two\nannihilator hyperplanes otherwise. After fixing the\nfirst basis vector, do the same in the affine hyperplane\nof possible partners, with difference directions\nperpendicular to the first vector. The two forbidden\npairings are still avoidable, by shifting along the\nfirst vector. Induct on the common perpendicular of\nthe resulting pair.",
+      "uses": [
+        "UnitaryFibreScalar",
+        "ACPB3",
+        "ACA1",
+        "ACA2",
+        "ACB3",
+        "ACG5a",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "All these additive one-parameter groups act polynomially\non the algebraic fibre. By I42 the derivative at zero\nis scalar. The group law gives $A'(t)=A(t)A'(0)$, so\npolynomial degree forces that scalar to vanish. Hence\nthe entire stabilizer acts trivially. This argument\nneeds no evaluation of the half-trace.\n\nLet grading scalars $s$ act on degree $j$ by $s^j$,\nso on points by $s^{-1}$. The weights above give\n$b(t)\\in K$ with $b(t)e b(t)^{-1}=t^2 e$. The extended\nstabilizer at $e$ is generated by $K_e$ and $(b(t),t^2)$.\nIts representation splits into integer torus weights\nby Laurent coefficients. Since $(-1)^2=1$ and $K_e$\nacts trivially, all weights are even. Each extended\nline therefore has the character $s^r$ for some integer\n$r$. By transport along the orbit the bundle splits\ninto homogeneous equivariant lines, every homogeneous\ninclusion splits, and any two lines agree up to an\nintegral shift of grading. At $e=0$ the same proof\nuses the grading action alone.",
+      "uses": [
+        "UnitaryFibreScalar",
+        "ACPB3",
+        "ACA1",
+        "ACA2",
+        "ACB3",
+        "ACG5a",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

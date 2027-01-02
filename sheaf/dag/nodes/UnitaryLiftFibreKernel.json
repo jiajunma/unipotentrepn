@@ -1,0 +1,74 @@
+{
+  "id": "UnitaryLiftFibreKernel",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/open-fibre.md §I47",
+  "statement": "The induced filtration on a subpair realizes the prescribed symbol kernel under I45–46. A simple meeting this orbit has one line there and no other top. Two simples sharing this line up to shift are isomorphic.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "UnitaryFibreLattices",
+    "UnitaryFibreDenominators",
+    "ACB6"
+  ],
+  "bmsz": {
+    "issue": 446,
+    "scope": "Filtered matrix pairs at a smooth top where gr(U/I) has exactly the ambient reduced equations. For the lifting argument assume homogeneous equivariant line splittings for each successive filtration and the stated codimension bound in the compact slice. Apply these tests on the actual quaternionic linear group.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/half-trace.md",
+      "lean/blueprint/papers/ac/open-parameters.md",
+      "lean/blueprint/papers/ac/rigidity.md",
+      "lean/blueprint/papers/ac/annihilator.md",
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/ac/linear-rigidity.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/AC/NoetherianFibre.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Scalar action by the lowered word and the two-denominator argument from OF, RT and OR in lean/blueprint/papers/lifts/open-fibre.md §I47.",
+  "proof": [
+    {
+      "text": "Let $L_\\infty=\\bigcap_i L_i$. For $v\\in L_0$ with\n$tv\\in L_\\infty$, use the injections $D_i[1]\\to D_{i+1}$\nof I45 successively. If $v\\in L_i$ its class maps to\nzero, so $v\\in L_{i+1}$. This proves cancellation in\n$L_0$ relative to $L_\\infty$. I46 gives\n$L_{r+1}=tL_r+L_j$ for every $j\\ge r+2$ by substitution.\nIn each fixed degree the decreasing spaces of $L_j$\nstabilize inside the finite-dimensional step of $L_0$,\nso $L_{r+1}=tL_r+L_\\infty$. Thus $L_\\infty$ and $L_{r+1}$\nhave the same image in $P_0$.\n\nForm the subpair $N$ of vectors $v\\in M$ with $t^av$\nin $L_\\infty$ for some integer $a$. Nesting shows this\nis a vector space, and $K$ and all $tX$ act on the\nintersection. For $v\\in N\\cap F_j M$ some nonnegative\npower of $t$ puts $t^jv$ in the intersection. Cancellation\ngives $t^jv\\in L_\\infty$. Hence it is exactly the Rees\nmodule of the **induced** filtration of $N$, with image\nin $P_0$ as calculated in I45.",
+      "uses": [
+        "UnitaryFibreLattices",
+        "UnitaryFibreDenominators",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a simple with nonzero fibre, a quotient onto a\nhomogeneous line makes $N$ proper, so $N=0$. The symbol\nis exactly that line at $F$ and zero at every other top.\nIf two simples share an equivariant line, suppose their\nhomogeneous versions agree up to a grading shift. Shift\none filtration and apply the argument on the direct sum\nto the difference map onto the common line. The resulting\nsubpair has induced symbol equal to the diagonal on $F$.\nEach projection is nonzero there, hence nonzero on the\npair and surjective by simplicity. A kernel would be\na nonzero subpair of the opposite summand, thus that\nwhole summand, which together with surjectivity would\nmake the subpair the whole direct sum. This contradicts\nthe proper induced symbol. Both projections are therefore\nisomorphisms. No passage from a generic map of symbols\nto an unproved filtered intertwiner is needed.",
+      "uses": [
+        "UnitaryFibreLattices",
+        "UnitaryFibreDenominators",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
