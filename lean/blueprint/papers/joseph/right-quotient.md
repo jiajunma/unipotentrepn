@@ -63,3 +63,5 @@ degree zero assertion when $d=0$. Comparing the degree of $U$
 with that of its dual, the proper subgroup case of the support
 statement, the geometric comparisons, specialness and the full
 two-sided decomposition still require further arguments.
+
+[The pure power transform](symmetric-dual.md) transfers the exclusion back to the original right type.

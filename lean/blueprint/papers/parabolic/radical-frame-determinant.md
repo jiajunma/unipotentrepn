@@ -122,3 +122,5 @@ The same $D$ works for every such section. This step supplies the
 modulus identity within the derivative. The stated jet, continuity
 and factorization hypotheses still need verification for the
 intended concrete sections.
+
+[The two grades](radical-orthonormal.md) give one orthonormal frame for all section jets.

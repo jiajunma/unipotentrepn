@@ -1,0 +1,65 @@
+\chapter{Common selection for the finite test operators}
+\label{chap:uf_sampling}
+
+For JAMS A-2.1 and issue \#809 use the complex invariant domain $W$, its isometric
+inclusion $J$, the given compact projection test $p$ and $b_n(v)=C_n p(Jv)$ with
+$C_n\geq0$. Let $T_{j,n}$ be complex linear on $W$, indexed by a distinguished $*$
+and by the real Lie basis. Set $A_n=T_{*,n}$.
+
+\begin{lemma}[Simultaneous approximation on the required tail]
+  \label{thm:ufs_select}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_sample_triangle, BMSZ.Theory.Paper.JAMS.frequency_sample_select, BMSZ.Theory.Paper.JAMS.frequency_sample_units}
+  \leanok
+  The tests $b_n$ are subadditive. On a common tail assume symmetry of the
+  operators, a uniform norm bound, $b_n(T_{j,n}v)\le Kb_n(v)$ and commutator bounds
+  $\epsilon_n\|v\|$ with $\epsilon_n\to0$. Given unit inputs $w_n$ with
+  $b_n(w_n)\to0$ and eventually $\operatorname{Re}\langle A_n w_n,w_n\rangle\ge
+  c>0$, obtain increasing indices $k(m)$ in that tail, units $v_m$ and real
+  $\lambda_j$ with $\lambda_*\ge c$, $b_{k(m)}(v_m)\to0$ and
+  $T_{j,k(m)}v_m-\lambda_j v_m\to0$ for all $j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use linearity of $J$, the triangle inequality for $p$ and nonnegativity of $C_n$.
+  Restrict scalars to the reals, taking real parts of the inner products. The norm,
+  symmetry and bounds give the finite sequence selection hypotheses. Include $*$
+  even when the basis is empty. Shift the selected sequence by the starting index of
+  the tail. A strictly increasing map on natural numbers dominates the identity, so
+  the same shift works for all limits.
+\end{proof}
+
+\begin{lemma}[Derivative residuals and shorter words]
+  \label{thm:ufs_estimates}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_sample_residual, BMSZ.Theory.Paper.JAMS.frequency_sample_words}
+  \leanok
+  \uses{thm:ufs_select}
+  On the same tail suppose $\|(h_nD_i A_n-\mathrm i T_{i,n})y\|\le r_n\|y\|$ with
+  $r_n\to0$. Bound each ordered word in $h_nD_i$ of length below the defining size
+  on $A_ny$ by $B_w\|y\|$. The derivative errors on the selected units tend to zero
+  and each word remains bounded there.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Substitute the selected units. The derivative norm is squeezed between zero and
+  $r_{k(m)}$. For a given word use its original constant, including the empty word
+  when it is in the range.
+\end{proof}
+
+\begin{lemma}[Apply the first output test on a single subsequence]
+  \label{thm:ufs_exclude}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_sample_exclude}
+  \leanok
+  \uses{thm:ufs_select,thm:ufs_estimates}
+  Under the height, projection, transport, skew symmetry, scalar equations,
+  $h_n\ge0$ tending to zero and all-vector test hypotheses of the invariant domain
+  contradiction, the preceding simultaneous data are impossible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take $x_m=A_{k(m)}v_m$, $z_{im}=T_{i,k(m)}v_m$, $s=\lambda_*>0$ and
+  $t_i=\lambda_i$. The operator estimate gives the test comparison with $K
+  b_{k(m)}(v_m)$. Precompose the scales and all-vector estimate by $k$. The
+  preceding limits and word bounds now give the first output contradiction without
+  changing any of the fixed domain data. The operators and their estimates, and
+  integrated positivity, remain separate inputs.
+\end{proof}

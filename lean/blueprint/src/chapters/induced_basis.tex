@@ -1,0 +1,82 @@
+\chapter{A simultaneous orthonormal frame from the two grades}
+\label{chap:induced_basis}
+
+For JAMS A-9.5 and issue \#689 let $X,Z$ be real subspaces of complex defining
+matrices supported in degrees one and two of the given level function. Put
+$E(x,z)=x+z$.
+
+\begin{definition}[Matrix entries in Euclidean space]
+  \label{def:iba_entries}
+  \lean{BMSZ.Theory.LeviExtension.radicalEuclidean}
+  \leanok
+  Use the real linear map $F$ taking $A$ to the Euclidean tuple with coordinate
+  $A_{ji}$ at $(i,j)$.
+\end{definition}
+
+\begin{lemma}[Separation of the two grades]
+  \label{thm:iba_inj}
+  \lean{BMSZ.Theory.LeviExtension.levi_basis_tangent, BMSZ.Theory.LeviExtension.levi_basis_entries}
+  \leanok
+  \uses{def:iba_entries}
+  Both $E$ and $F$ are injective.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Equality of the two sums gives equality of the first summands at each degree one
+  entry. Elsewhere both first summands vanish. Cancel them to obtain equality of the
+  second summands. Evaluation at $(j,i)$ recovers each entry of a matrix from its
+  tuple.
+\end{proof}
+
+\begin{lemma}[The real trace pairing]
+  \label{thm:iba_pair}
+  \lean{BMSZ.Theory.LeviExtension.levi_basis_scalar, BMSZ.Theory.LeviExtension.levi_basis_trace}
+  \leanok
+  \uses{def:iba_entries}
+  The real inner product of $F(A)$ and $F(B)$ equals
+  $\operatorname{Re}\operatorname{tr}(A^*B)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  On one complex coordinate the real inner product is $\operatorname{Re}(\bar a b)$.
+  Sum over the product index set and commute the real part with both sums. The
+  transposition in $F$ gives the diagonal expansion of the trace.
+\end{proof}
+
+\begin{lemma}[Pulling back the range basis]
+  \label{thm:iba_pull}
+  \lean{BMSZ.Theory.LeviExtension.levi_basis_pull, BMSZ.Theory.LeviExtension.levi_basis_choose}
+  \leanok
+  \uses{thm:iba_inj,thm:iba_pair}
+  An injective real linear map to a finite dimensional real inner product space
+  admits a basis of the source whose images are orthonormal. Thus there is a real
+  basis $b_i$ of $X\times Z$ for which $N_i=E(b_i)$ satisfy
+  $\operatorname{Re}\operatorname{tr}(N_i^*N_j)=\delta_{ij}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Identify the source with the range by injectivity. Pull an orthonormal basis of
+  the range back along this equivalence. Its inner product is the restriction of the
+  ambient one. Apply this to $FE$ and use the trace pairing, with the empty basis
+  for zero range.
+\end{proof}
+
+\begin{lemma}[One decomposition for all the section jets]
+  \label{thm:iba_section}
+  \lean{BMSZ.Theory.LeviExtension.levi_basis_inverted}
+  \leanok
+  \uses{thm:iba_pull}
+  Under the product, covering, Haar, continuity and grading assumptions of the frame
+  determinant theorem, there is one such frame and one decomposition giving the
+  absolute real adjoint determinant for every parabolic element. For every factored
+  section satisfying its jet, Levi law, continuity and skew correction hypotheses,
+  the normalized derivative has compact and inducing terms and the half trace term
+  $\tfrac12\operatorname{Re}\operatorname{tr}(BD_N)$ times the initial value.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take the support clauses of the grade descriptions and construct the basis once.
+  Apply the frame determinant theorem to these matrices with their just proved
+  orthonormality. Neither the basis nor the decomposition depends on the later
+  actions or jets. The empty frame has determinant one and trace correction zero.
+\end{proof}

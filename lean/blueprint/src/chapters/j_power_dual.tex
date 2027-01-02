@@ -1,0 +1,104 @@
+\chapter{Dual multiplicities on the actual polynomial representation}
+\label{chap:j_power_dual}
+
+For Counting v4 Proposition 3.22(a) and issue \#887 take the full complex Cartan $E$
+of the reductive flag, its Weyl group $G$, and a symmetric nondegenerate invariant
+form $K$. Let $D$ be the dual Cartan map and $V$ the span of all powers $\mu^d$ in
+functions on $E$, for any $d\geq0$. Write $A$ for the Weyl action on $V$.
+
+\begin{definition}[The pure power transform]
+  \label{def:jpd_map}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetricCovector, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetricKernel, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetricEvaluation}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetricFunctional}
+  \leanok
+  Let $\nu_x(y)=K(x,y)$, $p_x=\nu_x^d$, and $e_x$ be evaluation on $V$. For $f\in
+  V^*$ put $Jf(x)=f(p_x)$, initially as a function on $E$.
+\end{definition}
+
+\begin{lemma}[Covectors and the transpose action]
+  \label{thm:jpd_cartan}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_recover, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_point, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_transpose}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_weight, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_translate}
+  \leanok
+  \uses{def:jpd_map}
+  The covector map and $D$ are inverse. For the transpose $T_g$ used in the
+  polynomial action, $T_g D\mu=D(g^{-1}\mu)$ and $A(g^{-1})p_x=p_{T_gx}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Restriction gives $\nu_{D\mu}=\mu$. Symmetry gives
+  $\mu(D\nu_x)=\nu_x(D\mu)=\mu(x)$ for every weight, so separation recovers $x$.
+  Invariance of the weight pairing gives the formula for $T_g$ by testing against
+  every weight. Apply it to $\nu_x$ and take the pure power. This includes the
+  central directions.
+\end{proof}
+
+\begin{lemma}[The image is the homogeneous space]
+  \label{thm:jpd_range}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_evaluation, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_annihilator, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_range}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_image, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_onto}
+  \leanok
+  \uses{thm:jpd_cartan}
+  We have $Je_y=p_y$ and $J$ takes values in $V$ and maps onto $V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Symmetry gives $p_x(y)=p_y(x)$. The inverse image of $V$ under $J$ therefore
+  contains the evaluations. Their common annihilator consists of functions vanishing
+  at every point. The double annihilator in finite dimension gives the whole dual as
+  inverse image. The image in functions contains $p_{D\mu}=\mu^d$ for each $\mu$,
+  hence the span. Inclusion into functions is injective.
+\end{proof}
+
+\begin{lemma}[An explicit equivariant equivalence for each form]
+  \label{thm:jpd_iso}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_equivariant, BMSZ.Counting.JInduction.symmetric_dual_upgrade, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_realization}
+  \lean{BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_trace}
+  \leanok
+  \uses{thm:jpd_range}
+  Any equivariant surjection from the dual of a finite dimensional complex
+  representation to that representation gives an equivalence with the specified
+  values. In particular $J$ realizes $A^*\simeq A$ and
+  $\operatorname{tr}A(g^{-1})=\operatorname{tr}A(g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For $J$, evaluating the dual action at $p_x$ gives $f(A(g^{-1})p_x)=f(p_{T_gx})$.
+  This is the polynomial action on $Jf$. Equal dimensions give injectivity of the
+  surjection, and the resulting equivalence preserves its values. Choose an
+  invariant form and use the character of the dual. This covers the constant powers
+  in degree zero and the zero span when $E=0$ and $d>0$.
+\end{proof}
+
+\begin{lemma}[Equality for the two source types]
+  \label{thm:jpd_count}
+  \lean{BMSZ.Counting.JInduction.symmetric_dual_count, BMSZ.Counting.Continuation.AV.Flag.Roots.symmetric_dual_multiplicity}
+  \leanok
+  \uses{thm:jpd_iso}
+  For any finite dimensional complex representation $U$ of $G$, the multiplicities
+  of $U^*$ and $U$ in $A$ agree, measured by dimensions of intertwiner spaces.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In the finite group trace formula for $U^*$ use
+  $\operatorname{tr}U^*(g^{-1})=\operatorname{tr}U(g)$. Invert the summation
+  variable and use inversion symmetry of the target trace. The order of $G$ is
+  nonzero over $\mathbb C$.
+\end{proof}
+
+\begin{lemma}[Original right type through the first degree]
+  \label{thm:jpd_exclude}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_original_exclude}
+  \leanok
+  \uses{thm:jpd_count}
+  At full integral subgroup assume the rank, order and line hypotheses for the Verma
+  images. Let the simple $U$ map nontrivially into the actual right quotient. If
+  $U^*$ is inequivalent to the first column, $U$ has multiplicity zero through the
+  given order.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The right quotient exclusion gives zero multiplicity there for $U^*$. Use the
+  equality degree by degree including both endpoints. The identification of the
+  first column with its dual is a separate step.
+\end{proof}

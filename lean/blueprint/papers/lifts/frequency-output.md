@@ -70,3 +70,5 @@ equations on it are still needed. This implication keeps the
 specified compact projection and action. Integration and
 positivity in [#808](https://github.com/jiajunma/unipotentrepn/issues/808)
 remain separate.
+
+[Common selection](frequency-sampling.md) supplies the first output estimates from a finite family of test operators.
