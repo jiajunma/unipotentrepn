@@ -9,7 +9,7 @@
   ],
   "proof_deps": [
     "UnitaryJointRanks",
-    "ACG1",
+    "UnitaryPowerDirections",
     "UnitaryJointFactor",
     "UnitaryIsometryChart",
     "JAMSLemma43"
@@ -35,10 +35,10 @@
   "proof_origin": "Direct written proof in this node for A-2.1, joint top equations in (J5) and (OQ4).",
   "proof": [
     {
-      "text": "Over $D=\\mathbf C[\\varepsilon]/(\\varepsilon^2)$ write $f=f_0+\\varepsilon b$, $x=f^*f=x_0+\\varepsilon c$ and $y=ff^*$. For moving $x$, take a graded chain basis for $x_0$. Lift the generator of each length-$j$ chain into $\\ker x^j$ with its prescribed sign, using UnitaryJointRanks. Its images under $1,x,\\ldots,x^{j-1}$ still form a basis together with the other lifted chains since their determinant is a unit modulo $\\varepsilon$. The resulting grading-preserving basis change $1+\\varepsilon A$ intertwines $x_0$ with $x$. Thus $[A,x_0]=c$. As $x_0$ and $c$ are skew for the original bilinear form, taking adjoints gives $[A^\\sharp,x_0]=-c$. The adjoint preserves the grading centralizer. Put $a=(A-A^\\sharp)/2$ and $k=1+\\varepsilon a$. This is a graded isometry and $x=k x_0 k^{-1}$. When $x$ is fixed take $a=0$.",
+      "text": "Over $D=\\mathbf C[\\varepsilon]/(\\varepsilon^2)$ write $f=f_0+\\varepsilon b$, $x=f^*f=x_0+\\varepsilon c$ and $y=ff^*$. For moving $x$, UnitaryJointRanks gives the power minors of $x$ at their actual ranks. It is skew and odd by the imposed slice conditions. Apply UnitaryPowerDirections to obtain a graded skew $a$ with $c=[a,x_0]$. Thus $k=1+\\varepsilon a$ is an isometry with $x=k x_0 k^{-1}$. When $x$ is fixed take $a=0$.",
       "uses": [
         "UnitaryJointRanks",
-        "ACG1"
+        "UnitaryPowerDirections"
       ],
       "elementary": false
     },

@@ -119,6 +119,7 @@ and [evaluation on both sheets](../../../sheaf/dag/nodes/UnitaryJointEvaluation.
 uses [split ranks](../../../sheaf/dag/nodes/UnitaryJointRanks.json) and
 [the tangent calculation](../../../sheaf/dag/nodes/UnitaryTangentEquations.json).
 For (OQ5) use [the ungraded source fibre](../../../sheaf/dag/nodes/OrdinaryFixedEvaluation.json).
+[Infinitesimal conjugation](../../../sheaf/dag/nodes/UnitaryPowerDirections.json) and the same coordinate intersection argument prove [Y2](../../../sheaf/dag/nodes/ACY2.json) for the actual power ideals, including nonreduced test rings.
 
 ## Start at chapter 8
 

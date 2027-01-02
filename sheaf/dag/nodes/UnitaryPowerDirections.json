@@ -1,0 +1,72 @@
+{
+  "id": "UnitaryPowerDirections",
+  "kind": "statement",
+  "source": "A-2.1, power minors at the signed top in Y2 and the doubled axes",
+  "statement": "For a nilpotent matrix x in any of the indicated classical slices, an infinitesimal variation satisfying the linear slice conditions and the upper power minors is [A,x] for a compact-complex infinitesimal matrix A. Conversely every such bracket is a variation. The infinitesimal transporter can be taken to reduce to one.",
+  "stmt_deps": [
+    "ClassicalCompactData",
+    "TypeAMatrixPair"
+  ],
+  "proof_deps": [
+    "ACA1",
+    "ACC1",
+    "ACG1",
+    "ACD1",
+    "ACA2"
+  ],
+  "bmsz": {
+    "issue": 415,
+    "scope": "Classical compact-complex slices for the six isometry types and the four type A rows, including the complex linear Levi row. Use full orthogonal groups and all specified covering preimages.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, power minors at the signed top in Y2 and the doubled axes.",
+  "proof": [
+    {
+      "text": "Use a complex matrix space, choosing one matrix in the diagonal linear case $(x,-x)$. The slice conditions in the table require the relevant ones of $Sx=-xS$ and $x^\\sharp=\\epsilon x$, with $\\epsilon=-1$ on the skew slice and $+1$ on the self-adjoint slices. Here $\\sharp$ denotes bilinear adjoint, and the form may be symmetric or alternating. The compact-complex matrix group preserves the specified grading and form whenever present. It is diagonal in the two-matrix linear case. Use a Jordan basis for $x$, homogeneous if graded.",
+      "uses": [
+        "ACA1",
+        "ACC1",
+        "ACG1",
+        "ACD1",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $X=x+\\varepsilon b$ with $\\varepsilon^2=0$. For $r_j=\\operatorname{rank}x^j$ assume the $(r_j+1)$-minors of $X^j$ vanish through the first zero rank. A nonzero $r_j$-minor at $x$ is a unit upstairs. Row and column elimination about this pivot leaves the complementary block zero, because its entries times the pivot determinant are the enlarged minors. At rank zero the equations say $X^j=0$. Thus the kernel of each power reduces onto that of $x^j$. Lift each generator of length $j$ into that kernel and project to its original sign if necessary. This projection preserves the kernel since the power is homogeneous. The chains of these lifts give a basis by their determinant modulo $\\varepsilon$. The basis change $1+\\varepsilon C$ intertwines $x$ with $X$ and preserves any grading. Consequently $b=[C,x]$.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "If no form is imposed take $A=C$. Otherwise $b^\\sharp=\\epsilon b$ as well, so\n$$\n \\epsilon b=[C,x]^\\sharp=-\\epsilon[C^\\sharp,x],\n \\qquad A=(C-C^\\sharp)/2,\\qquad [A,x]=b.\n$$\nThe adjoint of a grade-preserving map still preserves the grading because the grading involution scales the form by one scalar. Thus $1+\\varepsilon A$ belongs to the stated matrix group over the dual numbers. Conversely conjugation by this infinitesimal isometry or linear change preserves all upper minors by expanding minors of products. In the two-matrix slice take the same change for both entries. For the determinant cover lift a determinant $1+\\varepsilon d$ by $1+\\varepsilon d/2$. All matrix assertions are unchanged by central kernels. At $x=0$ the first equations give $b=0$ directly.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      },
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      }
+    ]
+  }
+}
