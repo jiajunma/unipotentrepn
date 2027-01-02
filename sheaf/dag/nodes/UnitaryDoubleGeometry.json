@@ -1,0 +1,94 @@
+{
+  "id": "UnitaryDoubleGeometry",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubled-pairs.md §I83",
+  "statement": "For every good descent of size N≥2 the scalar extensions, middle form, covering characters and numbers of tests in (DC2)–(DC3) and (RB3) agree on the given block system.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSScalarSeries"
+  ],
+  "proof_deps": [
+    "JAMSLemma103",
+    "ACD1",
+    "ACC1",
+    "ACC8m",
+    "JAMSSectionPhaseLevi"
+  ],
+  "bmsz": {
+    "issue": 356,
+    "scope": "Good painted descents in the six isometry rows of A-2.1. I83 is the geometric block identification for any good descent of size N≥2. Use the positive spaces, estimates and actual sectors in I84. I85 is a symbol estimate for regular descent, independently of nonvanishing. I86 uses the preceding annihilator bound. I87 applies these assertions to every prescribed prefix including the finite endpoint.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the signed comparison (DC1)–(DC5), the scalar lower bound on pairs and the polynomial Howe graph at the given quotient in lean/blueprint/papers/lifts/doubled-pairs.md §I83.",
+  "proof": [
+    {
+      "text": "Let $s$ be the intermediate type of a good descent.\nUse $A,S,U$ respectively for the source, intermediate\nand doubled target groups of sizes $n,N,m$. Here\n$\\dim$ is complex dimension on the specified defining\nspaces, also in starred type. For $N\\ge2$ let $p,q$\nbe the first two columns of the intermediate orbit,\nwith zero padding, and put $d=n-(N-p)$. By the\ncolumn calculation of A-10.3,\n$d=0$ except possibly at a tie $p=q$ in $C,M$,\nwhere $d=1$ is allowed. Put\n$$\n \\ell=n+\\kappa,\\quad m=n+2\\kappa,\\qquad\n \\ell=N-1,\\ N+1,\\ N\n$$\nin $B,D$, $C,M$, and the two starred types respectively.\nThen $\\kappa=p-1,p+1,p,p$ in the four rows of (DC2)\nin their order. In particular $\\kappa>0$, since $p>q$\nin the first row and $p=1$ there would imply $N=1$.\nThe doubled orbit has initial columns\n$(p-1,p-1,q),(p+2,p,q),(p+1,p,p),(p,p,q)$,\nfollowed by the old columns from the third onwards.\nIt descends regularly to the intermediate orbit,\nwith excess one in the first row and zero otherwise.\nThe plane size is at least the second source column\nand is even in starred type.",
+      "uses": [
+        "JAMSLemma103",
+        "ACD1",
+        "ACC1",
+        "ACC8m",
+        "JAMSSectionPhaseLevi"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Add $\\kappa$ hyperbolic planes to the given source\nand use $E$ for one null half. In the block sum of\nthe reversed source and this doubled target the graph\nof the middle plus $E$ is maximal isotropic. Indeed\nthe two old forms cancel and its dimension is $\\ell$.\nThis gives the same middle form, after undoing the\nreversal, as in (DC3a). The signature of the doubled\ntarget adds $(\\kappa,\\kappa)$. On the first block\nof the ambient cover take the **inverse** compact\nroot since its grading is reversed. On the diagonal\nthese two lifts cancel. On a real linear plane in\nthe metaplectic Levi use the genuine root with the\nmultiplication of I28. On the\nmiddle use the original action. The two central signs\non the kernel of this product agree, so their product\non it is trivial. In $M$ the two genuine intermediate\nactions multiply to an ordinary action. For a compact\nHaar measure use probability, and on a covering\nkernel take total mass one. Pushing to the matrix\ngroup then uses exactly its Haar integral. Changing\neither Haar normalization multiplies the corresponding\npairing by a positive constant.",
+      "uses": [
+        "JAMSLemma103",
+        "ACD1",
+        "ACC1",
+        "ACC8m",
+        "JAMSSectionPhaseLevi"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus the normalized inductions $Y_j$ at this middle\nare exactly the following list. For $B,D$ use both\nscalar lines differing by the linear determinant\nsign, genuine for $B$ and ordinary for $D$. For\n$C,M$ use a single trivial linear line. The two\ntests are on the **lift** side, one ordinary and\none with $\\det_A$ on the input and $\\det_U$ on the\noutput since $\\det_R=\\det_A\\det_U$ on the block\nsum. For $D^*,C^*$ the single line has exponent\n$-1/2,+1/2$ respectively on the positive complex\ndeterminant. These are the restrictions of (RB3)\nto $E$, by the diagonal computation of (RB6).\nThe $B,D,C^*$ lift sums range over all indicated\nsignatures, even in both indices for $C^*$. The\nintermediate signature is balanced for $C,M,D^*$.\nTwisting the smaller pair first by a common character\nmeans using that same twist in the middle of every\n$Y_j$. This identifies the block data independently\nof nonvanishing or of an assertion about images on\ncompleted spaces.",
+      "uses": [
+        "JAMSLemma103",
+        "ACD1",
+        "ACC1",
+        "ACC8m",
+        "JAMSSectionPhaseLevi"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

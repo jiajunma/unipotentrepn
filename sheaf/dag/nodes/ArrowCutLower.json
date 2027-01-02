@@ -1,0 +1,87 @@
+{
+  "id": "ArrowCutLower",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/derivative-columns.md §RC2",
+  "statement": "For a cut after P with final blocks F, position rank a on F and opposite rank d on P, one has dim R−d+a ≤ dim F.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowFlagOrbit",
+    "ArrowComponentRanks",
+    "ArrowFibreRankTests",
+    "UnitaryChainBits",
+    "ArrowRectangularRanks"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "On maps R to an ordered target with full upper shears and at most one orthogonal block, use an equivariantly simple strong differential module with both full rank tests. The two maxima are taken separately.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/derivative-columns.md §RC2.",
+  "proof": [
+    {
+      "text": "For a cut write $T=P\\oplus F$, with $P$ the initial segment. Put $A=\\operatorname{pr}_F X$ and $D=Y|_P$. Denote their maximum ranks by $a,d$. We claim\n$$\n                          r-d+a\\le\\dim F .\n \\tag{RC}\n$$\nThe number $a$ is the sum of the position counts in $F$. Here is why the other term can be tested in the same smaller module.\n\nExchange only the $P$-rows, using positions $(D,A)$. On block diagonal groups subtract the determinant character of the exchanged space as in X7. This gives ordinary strong actions and changes no ranks. The shear with block $F\\to P$ has vector field linear in $A$ times derivatives in the $P$-rows. It acts locally nilpotently by its algebraic additive group action. In the mixed positions these fields are exactly the linear combinations of entries of $AD$ up to sign. Thus $AD=0$ on the mixed support. Both rank tests persist because they concern unchanged commuting operators. On an ordinary simple summand the mixed support is irreducible and the two tests are attained together.",
+      "uses": [
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowFibreRankTests",
+        "UnitaryChainBits",
+        "ArrowRectangularRanks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Freeze $D$ at its dense orbit under the block group on $P$ and the group on $R$. This is the dual version of RC1. We can work with the partial exchange of an equivariant summand for the block diagonal groups. The connected components already acting on the original ordinary simple still act after the exchange on these blocks, and their finitely many translates yield the same three rank maxima for $D,A,Y$. The normal-kernel fibre with coefficients in the Weyl algebra of $A$ retains the position test on $A$ and the test\n$$\n              \\operatorname{rank}\\big(Y|_F\\bmod\\operatorname{im}D\\big)\n                              = r-d .\n$$\nFor precision, the latter is the full rank of the block matrix $(D,Y|_F)$ in commuting variables. Keep $D$ and exchange all $A$ variables, or use the second rule in UD1 on the fibre. In a frame for $D$ the tests are ranks of the transported coefficient matrices. The normal kernel before and after exchange is the same vector space, since its defining coordinates are in $D$ alone. This proves preservation of both tests separately. The same reasoning retains $AD=0$ on the positions.",
+      "uses": [
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowFibreRankTests",
+        "UnitaryChainBits",
+        "ArrowRectangularRanks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $R=R_D\\oplus R_0$, $R_D=\\operatorname{im}D$. The entries of $A|_{R_D}$ act locally nilpotently, so remove these variables by DL2, keeping their normal kernel. The remaining arrow is $A_0:R_0\\to F$ of maximum rank $a$ and its dual has maximum rank $r-d$. Indeed the latter dual uses exactly the projection in the preceding display. Its entries commute with all the removed variables and derivatives. The subgroup $\\mathrm{GL}(R_0)$ fixing $R_D$ acts ordinarily and strongly after division by the two normal determinants. Those are genuine matrix characters of the stabilizers. Take an ordinary simple summand, using the fibre simplicity of DL3 and the finite component argument of RC1, or the connected stabilizer on the original connected orbit. The two ranks are invariant under all the stabilizer changes on the quotient. Apply MR1–MR4 to $A_0$ with that general linear action. This proves (RC), allowing $R_0=0$.",
+      "uses": [
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowFibreRankTests",
+        "UnitaryChainBits",
+        "ArrowRectangularRanks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "UnitaryScalarSigns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/scalar-ranks.md §I82",
+  "statement": "Over each residual signed top the possible outputs are nonempty and disjoint from those over other inputs. They are the merged shapes satisfying the one-block signed bounds. Each output has the old weak rank, also at the width of the doubled test and at ties.",
+  "stmt_deps": [
+    "TypeAFlag",
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "UnitaryScalarRanks",
+    "ACA2"
+  ],
+  "bmsz": {
+    "issue": 406,
+    "scope": "Either unitary row. Use the entire normalized pair with one scalar complex linear block, actual compact action and prescribed cover. On M assume finite length, admissibility and the stated symbol bound. No annihilator bound is required.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/scalar-ranks.md",
+      "lean/blueprint/papers/ac/type-induction.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/CombUnipotent/Unitary/Profile.lean",
+      "lean/CombUnipotent/Unitary/Inequalities.lean",
+      "lean/CombUnipotent/Unitary/Saturation.lean",
+      "lean/CombUnipotent/Orbit/LeviMerge.lean",
+      "lean/CombUnipotent/Orbit/Signed.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Specialization on a single primary path in AI2–4 with the unsigned equalities at the two cuts in the signed profile of AI5 in lean/blueprint/papers/lifts/scalar-ranks.md §I82.",
+  "proof": [
+    {
+      "text": "Keep I81. Given a signed residual diagram $E$, lengthen\nthe first $a$ rows by two, choosing their order at\nties and the sign of each new length-two generator.\nThere is always a choice. Each lengthened row is now\nstrictly longer than every unchanged row. Thus the\nchoice can be read back as a signed diagram by deleting\ntwo kernel letters in each of the first $a$ rows,\nomitting rows which disappear. Within a final tie all\noriginal lengths are equal and either all or none were\nlengthened. This proves that the outputs over $E$ are\nprecisely the diagrams with $E(F)=E$. Each adds\n$(a,a)$ to the signature. By I81 all occur with the\nold rank for a nonzero coefficient, and no output\nover a missing coefficient occurs.\n\nHere is a check against the actual interface of\nthe signed support theorem.\nFor a generator of sign $\\epsilon$ and length $d$,\n$x^j$ on the two domain signs counts the first\n$(d-j)_+$ letters beginning at $\\epsilon$. Sum these\npairs to get $P_j$, exactly\npowers\non the list of generator counts indexed by length\nminus one. Use the full unsigned column list to fix\nits length, with no trailing zero columns.\nFor the singleton block list $[a]$ the bounds are\n$$\n  P_j(F)\\le P_j(E)+(a,a),\\qquad\n  P_{j+2}(F)\\le P_j(E).\n$$\nThey follow by deleting a terminal segment of at most\ntwo alternating letters on each lengthened row in\nthe first test, and by dropping the additional two\nletters before comparing in the second. Later bounds\nfollow from the second one by monotonicity.",
+      "uses": [
+        "UnitaryScalarRanks",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Suppose only the merged shape and these inequalities\nare given. Put $q=e_{a+1}$, the number of residual\ncolumns strictly higher than $a$. For $j\\le q$ the\nunsigned totals in the first test are equal. Indeed\nall $a$ selected rows have old length at least $j$.\nFor $j\\ge q$ the totals in the second test are equal,\nsince every unselected old length is at most $j$.\nBoth coordinates in each such test are therefore\nequal, including the two tests at $q$. This recovers\nevery $P_j(E)$ from $F$. The difference\n$P_j-P_{j+1}$ counts the letters at distance $j$\nfrom the kernel end on rows longer than $j$. Subtract\nthe next difference with signs interchanged to get\nthe generator counts in length $j+1$. Thus $E=E(F)$.\nThis is the one-block specialization of the two\ninequalities and the pivot equalities, including a\npair inserted before ties. It also applies at $q=0$.\n\nFor the application in I34 take $a=k$ at least the residual\nfirst column height. The target $D_F$ specified there\nhas exactly this form. Hence its coefficient in the\ninduction in (UT7) is the old rank one. For I36 repeat\nthe rule on the **successive** symbols. Each step has\na nonempty output over each previous nonzero diagram\nand distinct inputs have disjoint outputs. The deck\naction is unchanged by the phase splitting of (8).\nAfter the central character is computed there, the\nsymbol bound is exactly the one required in\nI40–41. No annihilator saturation\nformula for a general simple pair is needed at either\nuse.",
+      "uses": [
+        "UnitaryScalarRanks",
+        "ACA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

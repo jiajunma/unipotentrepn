@@ -1,0 +1,52 @@
+{
+  "id": "RealWalkIntervals",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marked-walks.md §RW1",
+  "statement": "The skew difference of double suffix sums of an admissible table defines nested interval endpoints, hence a nonnegative walk. The centre defects correspond exactly to positive even-time heights.",
+  "stmt_deps": [
+    "RealFlagTable"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 614,
+    "scope": "A finite decreasing list of positive sizes, including the empty list, with a symmetric nonnegative table and diagonal bits as in I79a. Only the inequality and equality implications are assumed.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marked-walks.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/CombUnipotent/CountingProof/AGeneralLinear.lean",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/marked-walks.md §RW1.",
+  "proof": [
+    {
+      "text": "Fix $c_1\\ge\\cdots\\ge c_s>0$. Take a symmetric matrix $a$ of nonnegative integers with row sums $c_i$, padded by zero for all positive indices outside the list. Write $t_i=a_{ii}$. There is one bit $\\sigma_i$ exactly when $t_i>0$. Put\n$$\n \\begin{aligned}\n P_{ij}&=\\sum_{v\\ge j}a_{iv},&\n T_{ij}&=\\sum_{u\\ge i}P_{uj},\\\\\n L_{ij}&=P_{i,j+1}-P_{i+1,j},&\n D_{ij}&=T_{i,j+1}-T_{i+1,j}.\n \\end{aligned}\n$$\nAssume $L_{ij}\\ge0$ for $j<i$ or $j>i+1$, and\n$$\n        L_{ii}=L_{i,i+1}\\ge-1 .\n$$\nEquality to $-1$ requires $t_i,t_{i+1}>0$ and prescribes the sum modulo two of their two bits as a function of $a$. These are precisely the conditions needed from (RO6), with prescribed value $1+a_{i,i+1}$ modulo two in that application. Padding satisfies the inequalities for the extra indices.\n\nThe array $D$ is skew and $L_{ij}=D_{ij}-D_{i+1,j}$. In particular if $i>j$ then\n$$\n       0\\le D_{ij}=\\sum_{k\\ge i}L_{kj}\n        \\le D_{j+1,j}=-L_{jj}\\le1 .\n$$\nThroughout this lower triangle the values decrease weakly with $i$ and increase weakly with $j$ up to $j=i-1$. Indeed for $j+1<i$ the latter difference is $L_{j,i}\\ge0$ by skewness. Thus if $D_{ij}=1$ all nonsingleton subintervals of $[j,i]$ also have value one. Define\n$$\n       l_j=\\max\\big(\\{j\\}\\cup\\{i>j:D_{ij}=1\\}\\big),\\qquad\n       \\tau_j=j+l_j .\n$$\nThe endpoints $l_j$ are weakly increasing. If $l_j\\ge j+2$ use the shorter interval beginning at $j+1$, and otherwise use $l_{j+1}\\ge j+1$. Also $l_j\\le s$ for $j\\le s$ and $l_j=j$ for $j>s$. The integers $\\tau_j$ are strictly increasing, at least $2j$, and equal $2j$ eventually.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Starting at zero, take one step for each positive integer $v$, down at the times $\\tau_j$ and up otherwise. The height\n$$\n                     H_v=v-2\\#\\{j:\\tau_j\\le v\\}\n$$\nis nonnegative, vanishes at $2s$, and alternates between one and zero thereafter. The walk determines $D$. Moreover\n$$\n              H_{2i}>0\n             \\quad\\Longleftrightarrow\\quad l_i>i\n             \\quad\\Longleftrightarrow\\quad L_{ii}=-1 .\n \\tag{RW1}\n$$\nIndeed all down times from index $i+1$ onward exceed $2i$, so the first $i$ down steps have all occurred by $2i$ exactly when $\\tau_i=2i$.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

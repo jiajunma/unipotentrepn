@@ -122,12 +122,14 @@ Moving a word of $R$ to the input introduces the antipode,
 since one letter moves with a minus and successive
 moves reverse the order. On a central polynomial the
 antipode acts by negating the shifted variables. Indeed
-on finite highest weight representations the dual has
-opposite reversed highest weight, as seen by taking a
-lowest weight line in the dual calculation. This gives
-the polynomial identity on a dense set of shifted
-dominant integral weights by the independent gaps
-and common central translate. Thus at input parameter
+conjugate the reversed and negated ordered words by
+the permutation reversing all coordinates. The groups
+of negative, diagonal and positive letters return
+to their original order. On diagonal letters this
+is negative reversal, which fixes $\rho$. Central
+evaluation by I38 gives the assertion at every
+parameter, since permutations fix the evaluation.
+Thus at input parameter
 $\mu$ the exact output parameter is $(\mu,\rho_k)$.
 This calculation also holds if the quotient is zero.
 

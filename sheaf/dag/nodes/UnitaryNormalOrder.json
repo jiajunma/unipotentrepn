@@ -1,0 +1,87 @@
+{
+  "id": "UnitaryNormalOrder",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-opens.md §I64",
+  "statement": "A nonzero ordinary Lie summand injects into one normal layer along the unsplit orbit. The point-dependent stabilizer operation with coefficients on the left is its normal symmetric-power matrix plus the normal trace and half shift.",
+  "stmt_deps": [
+    "UnitaryChainData"
+  ],
+  "proof_deps": [
+    "UnitaryUnusedInterval",
+    "UnitaryChainRecovery",
+    "ArrowPositionSupport",
+    "ArrowNormalKernel",
+    "ArrowOrbitChart",
+    "ArrowFlagCharts"
+  ],
+  "bmsz": {
+    "issue": 564,
+    "scope": "The two ordered type A lifts of I54–57. Tests are on the position support in the indicated polarization, using the full compact group, a simple Lie summand for growth and the unrestricted outside group only to choose a chart.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/ac/ordered-chain.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/parabolic/ideals.md",
+      "lean/blueprint/papers/lifts/packet-growth.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "An ordinary summand in a normal layer as in UR3–6 and RO2 in lean/blueprint/papers/lifts/arrow-opens.md §I64.",
+  "proof": [
+    {
+      "text": "Let $S=(G_0\\times L)x$ for the unrestricted outside\ngroup. It remembers the unsplit flag and intervals.\nBy I63 the entire position support lies in $\\overline S$.\nChoose a simple Lie summand $M_0$ of $M$ embedded in\nan ordinary simple Weyl summand $W_0$ as in I56.\nIts supporting orbit for the original outside compact\naction can split on passing to the identity component.\nNevertheless $W_0$ meets $S$. Indeed all ordinary\nsummands have supports conjugate under the original\ngroup, and their union contains the dense orbit through\n$x$. Each support therefore meets this orbit.\nTake $x$ in the chosen support, changing it by a\ngroup element if necessary. The drop and interval\nlists do not change.",
+      "uses": [
+        "UnitaryUnusedInterval",
+        "UnitaryChainRecovery",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowOrbitChart",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On a principal chart through $x$ the orbit $S$ is\nclosed and smooth, with local coordinates $(u,t)$\nas in I61–62, vanishing equations $t=0$ and a\ntransporter given by regular matrices. We can shrink\nat $x$ to any flag chart needed below. The localized\nsupport lies in $S$. The ordinary simple $W_0$ injects\nthere by I58. Denote by $J$ the normal kernel of I59\nand by $\\mathcal N$ the normal bundle to $S$. The\nvectors of normal order at most $m$ are those killed\nby the $(m+1)$-st power of the ideal $(t)$. Every\nvector has finite normal order. The filtration is\nstable under $\\mu(\\mathfrak{gl}(V_0)\\oplus\\mathfrak l)$,\nsince the fields preserve the ideal. At the least $m$\nwhere this filtration meets $M_0$ nontrivially, all\nof $M_0$ therefore injects into the layer\n$$\n                        \\operatorname{Sym}^m\\mathcal N\\otimes J .\n$$\nThis expression over functions on the chart follows\nfrom I59. Changing a normal frame acts on the highest\nnormal derivatives by its symmetric power, since\ntangential derivatives and derivatives of coefficients\ncontribute only lower normal orders. The module $J$\nmay be supported on a proper subvariety. We have\nused no evaluation of $M_0$ at $x$ and no action\nof $G_0$ on $W_0$.",
+      "uses": [
+        "UnitaryUnusedInterval",
+        "UnitaryChainRecovery",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowOrbitChart",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a point-dependent linear combination of Lie\nletters $A(y)$ stabilizing $y$ on this chart put all\ncoefficients **to the left** of the fixed $\\mu$ operators.\nOn the layer its action is the matrix\n$$\n d\\operatorname{Sym}^m(A(y)|_{\\mathcal N_y})\n +\\left(\\operatorname{tr}_{\\mathcal N_y}A(y)\n                   -\\tfrac12\\operatorname{tr}_E A(y)\\right)1\n$$\non the first factor tensored with identity on $J$.\nIndeed on the normal kernel the tangential fields in\nthe combination cancel identically on the chart.\nThe scalar is given by I59 and the half shift. For\neach normal derivative, commuting a field with it\ndifferentiates the field coefficients with a minus\nsign. The normal linearization of the pullback field\nfor the **fixed** letter $A(y)$ at $y$ is $-A(y)$ on\nthe normal space. Summing these operations over the\n$m$ slots gives the displayed action. Further\ncommutators hitting coefficients lower normal order.\nNo derivatives fall on the varying coefficients\nplaced on the left. The calculation is an identity\nof chart operators and holds with torsion in $J$.",
+      "uses": [
+        "UnitaryUnusedInterval",
+        "UnitaryChainRecovery",
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "ArrowOrbitChart",
+        "ArrowFlagCharts"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

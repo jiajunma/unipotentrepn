@@ -1,0 +1,89 @@
+{
+  "id": "ArrowGramRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/symmetric-derivative.md §RG4",
+  "statement": "On an injection into an orthogonal block the same forbidden minors of the rectangular derivative kill a local vector, with bit the sum of the two endpoint bits and the smaller bound allowed if there is no residual factor. In the general linear case one can take bound zero.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowSymmetricRanks",
+    "ArrowSymmetricVector",
+    "ArrowOrbitChart",
+    "ArrowStabilizerFibre",
+    "ArrowFlagCharts",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "issue": 611,
+    "scope": "Ordinary pullback differentials, off-diagonal half derivatives and a simple strong module on the given rank stratum, or its local section on an injection as specified. Rank means local nilpotence of the forbidden minors.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/symmetric-derivative.md §RG4.",
+  "proof": [
+    {
+      "text": "Use a symmetric space $M$ of dimension $p$ with form the identity in the chosen basis. On injections $U:\\mathbf C^b\\to M$ consider a stratum with Gram rank $t$, so $k=b-t$ and $p\\ge 2b-t$. Positions are acted on by $\\mathrm O(M)\\times\\mathrm{GL}_b$ through $U\\mapsto gUh^{-1}$. For the normal-kernel fibre divided by the normal determinant, write $\\alpha,\\beta$ for the determinant bits on\n$$\n                      \\mathrm O_t,\\qquad \\mathrm O_{p-2b+t}.\n$$\nThe first factor acts on the nondegenerate part of the image with the matching basis change on the domain. The second acts on the remaining orthogonal space after completing the $k$ radical vectors to hyperbolic pairs. The other factors of the stabilizer are general linear on those radical vectors and unipotent. Indeed act first on the radical and its dual, then on the perpendicular quotient with the given two blocks. The kernel acts by unitriangular matrices, and its exponential and logarithm on nilpotent matrices are finite. The corresponding characters are therefore trivial after normal division. This also gives a single orbit, using the elementary isometric frames of DL5.\n\nWhen $t>0$ the derivative matrix $\\partial_U$ has the bound (RG) with\n$$\n                           \\eta=\\alpha+\\beta\\pmod2 .\n$$\nIf the second orthogonal group has dimension zero, either value of $\\beta$ is available and one may always use the smaller bound. For $t=0$ the rank bound $b$ suffices. This calculation concerns a simple extension or a local vector as in RG2, with extra independent coefficient factors allowed.",
+      "uses": [
+        "ArrowSymmetricRanks",
+        "ArrowSymmetricVector",
+        "ArrowOrbitChart",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "To prove the formula twist by $\\det_M^\\beta$ to remove the second character. This changes no differential operators. The Gram map $S=U^tU$ is smooth on injections in the following explicit sense. Its differential $Z\\mapsto U^t Z+Z^tU$ is onto by a right inverse of $U^t$. Use the frame coordinates (DL7) of DL5, with the $k$ radical positions first there, to obtain product coordinates over the symmetric base after adjoining square roots of units. In particular the normal variables $T$ of RG2 pull back to normal variables, with identical normal determinant. The factorization of the stabilizer and (DL5) identify the twisted line with the pullback of the sign $\\eta$ on symmetric matrices. One may perform this locally at a pivot by using exactly the section of RG2 evaluated on the Gram matrix. Infinitesimal and fibre actions agree, which determines the tangential operators by (DL2)–(DL5).",
+      "uses": [
+        "ArrowSymmetricRanks",
+        "ArrowSymmetricVector",
+        "ArrowOrbitChart",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the pulled-back vector, derivatives in any chosen **distinct rows** of $U$ obey the ordinary chain rule\n$$\n          \\partial_{U_{ia}}=2\\sum_j U_{ij}(D_S)_{ja}\n$$\non pulled-back sections. This follows by differentiating the Gram entries. For a normal derivative the same rule follows by the product law in independent coordinates $T$, so it holds on all iterated derivatives of the symmetric section. In a minor each row occurs just once. Thus no derivative hits any earlier coefficient $U_{ij}$ in the product. Expansion of the minor gives precisely the sum over subsets of columns of the corresponding minors of $U$ times the pulled-back minors of $D_S$, with the overall power of two. Hence the same forbidden minors kill the chosen local vector. Position denominators can again be cleared at the cost of a finite power of the minor ideal.\n\nFor the ordinary general linear group on $M$ instead of $\\mathrm O(M)$ the whole injection locus is transitive with connected stabilizer. The constant vector on injections has derivative rank zero. Both versions will be used with further variables in #613. For #611 take `BMSZ.AC.RealLinear.symmetric_derivative_rank` and `gram_rank_bit`. The argument uses no choice of irreducible extension for which a full Fourier correspondence would have to be known.",
+      "uses": [
+        "ArrowSymmetricRanks",
+        "ArrowSymmetricVector",
+        "ArrowOrbitChart",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

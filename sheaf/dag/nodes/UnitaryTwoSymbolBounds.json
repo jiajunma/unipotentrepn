@@ -1,0 +1,117 @@
+{
+  "id": "UnitaryTwoSymbolBounds",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubled-pairs.md §I85",
+  "statement": "Under the regular descent and source symbol hypotheses the actual integral pair is a quotient of the polynomial lift with both symbols bounded by the target shape and both classes below geometric transfer in the effective order. The iteration uses the first integral pair.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSAlgebraicLift",
+    "JAMSCommutativeLift",
+    "JAMSGeometricLift",
+    "JAMSSmoothLifts"
+  ],
+  "proof_deps": [
+    "JAMSLemma84",
+    "ACV1",
+    "ACV3",
+    "ACV5",
+    "ACV6",
+    "ACJ1",
+    "ACJ5",
+    "GeometricLiftOnFibres",
+    "ACB4",
+    "ACB6"
+  ],
+  "bmsz": {
+    "issue": 693,
+    "scope": "Good painted descents in the six isometry rows of A-2.1. I83 is the geometric block identification for any good descent of size N≥2. Use the positive spaces, estimates and actual sectors in I84. I85 is a symbol estimate for regular descent, independently of nonvanishing. I86 uses the preceding annihilator bound. I87 applies these assertions to every prescribed prefix including the finite endpoint.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/paired-tests.md",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Use the signed comparison (DC1)–(DC5), the scalar lower bound on pairs and the polynomial Howe graph at the given quotient in lean/blueprint/papers/lifts/doubled-pairs.md §I85.",
+  "proof": [
+    {
+      "text": "For a regular descent take a finite-length source\npair whose **symbol** lies in the source bound.\nOn the actual polynomial Gaussian module tensored\nwith this pair divide by diagonal compact differences\nand Lie images. Write $Q$ for the resulting polynomial\nquotient and $I$ for the compact-finite part of the\nleft radical quotient whenever the integral converges\non the given test spaces. Let $P$ denote the geometric\ntransfer of the source class, including the vacuum.\nBoth symbols are bounded by the target shape and\n$$\n     0\\preceq\\operatorname{AC}(I)\n     \\preceq\\operatorname{AC}(Q)\\preceq P .\n$$\nEach difference is a class of actual stabilizer\nrepresentations at every signed top.\n\nUse J1 and J5 as follows.\nGive a homogeneous polynomial tensor of degree $j$\nand source filtration level $h$ the weight\n$\\lfloor j/2\\rfloor+h$. The leading term of a\nsource oscillator letter is minus the source moment.\nBalance it with the source Lie letter in the\ndiagonal relation. The target leading term is its\nmoment. This proves the surjection (W4) from the\ncommutative lift to the symbol of $Q$, with the\nsame equation in both parities. A-8.4 gives a\ngood filtration, finite multiplicities and finite\nlength of $Q$.",
+      "uses": [
+        "JAMSLemma84",
+        "ACV1",
+        "ACV3",
+        "ACV5",
+        "ACV6",
+        "ACJ1",
+        "ACJ5",
+        "GeometricLiftOnFibres",
+        "ACB4",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Filter the source symbol by powers of the ideal\nof the reduced bound, terminating by finite\ngeneration. Filter the commutative lift by images.\nEach successive quotient is a quotient of the\ncommutative lift of the corresponding reduced\nlayer, since tensoring is right exact and compact\naveraging is exact. Each such lift is bounded on\nsymbols by J1. Indeed for $x=f^*f,y=ff^*$ use\n$x^{j+1}=f^*y^jf$, and for the first power use\nthe source dimension at zero excess or\n$2\\operatorname{rank}f\\le N+\\operatorname{rank}y$\nat a tie. The equations on points give support\ncontainment by taking radicals. On the reduced\nlayer J5 identifies the **class** on each target\ntop with its geometric transfer, using the local\nring of the joint orbit. This stronger calculation\ncontrols length. Geometric transfer is additive\non the fibre classes since the remaining coinvariants\nare for the complementary compact-complex group\nand a possible finite kernel. Average over the\ncompact form and kernel. Summing gives $P$.\nPassing to image layers and then through (W4)\nsubtracts effective classes by B6.\n\nPolynomial waves and compact-finite source vectors\ngive dense products in the given tensor test space\nby compact approximation and Gaussian density.\nThe projection kills the diagonal relations by\ninvariance and differentiation. Each target compact\nprojection preserves the polynomial image since\nthe tensors are compact finite there. Its projected\nimage is still dense in the corresponding type\nand is finite dimensional by A-8.4, hence closed\nin the Hausdorff quotient. This gives $Q\\to I$\nonto, also at zero, as in the integral part of V6.\nUse the quotient filtration and B6 once more.",
+      "uses": [
+        "JAMSLemma84",
+        "ACV1",
+        "ACV3",
+        "ACV5",
+        "ACV6",
+        "ACJ1",
+        "ACJ5",
+        "GeometricLiftOnFibres",
+        "ACB4",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the second use take **the first integral pair**\nas input. It has finite length and the required\nsymbol bound by the first use. Write $P_i$ for\nthe first predictions in I83, $C_i$ for the first\nintegral classes and $L_i$ for the second geometric\ntransfer. On the doubled top, before an outer twist,\n$$\n 0\\preceq\\operatorname{AC}(I_i^{(2)})\n \\preceq\\operatorname{AC}(Q_i^{(2)})\n \\preceq L_iC_i\\preceq L_iP_i .\n$$\nHere $Q_i^{(2)}$ is the second polynomial quotient,\ndistinct from the scalar image $Q_i$ in (RB3).\nThe last inequality uses exactness on the\ncomplementary group again. An outer determinant\ntwists the entire chain and preserves all ranks.",
+      "uses": [
+        "JAMSLemma84",
+        "ACV1",
+        "ACV3",
+        "ACV5",
+        "ACV6",
+        "ACJ1",
+        "ACJ5",
+        "GeometricLiftOnFibres",
+        "ACB4",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

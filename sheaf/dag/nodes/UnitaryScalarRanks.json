@@ -1,0 +1,126 @@
+{
+  "id": "UnitaryScalarRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/scalar-ranks.md §I81",
+  "statement": "For normalized induction from a trivial complex linear block of size a and the given residual pair the symbol is bounded by the shape obtained by inserting two columns of height a. At each signed top its weak coefficient is the coefficient at the unique shortened diagram.",
+  "stmt_deps": [
+    "TypeAFlag",
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "ACAI2",
+    "ACAI3",
+    "TypeAPrimaryPath",
+    "ACS1",
+    "ACS2",
+    "ACY2",
+    "ACB4",
+    "ACA2"
+  ],
+  "bmsz": {
+    "issue": 406,
+    "scope": "Either unitary row. Use the entire normalized pair with one scalar complex linear block, actual compact action and prescribed cover. On M assume finite length, admissibility and the stated symbol bound. No annihilator bound is required.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/scalar-ranks.md",
+      "lean/blueprint/papers/ac/type-induction.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/CombUnipotent/Unitary/Profile.lean",
+      "lean/CombUnipotent/Unitary/Inequalities.lean",
+      "lean/CombUnipotent/Unitary/Saturation.lean",
+      "lean/CombUnipotent/Orbit/LeviMerge.lean",
+      "lean/CombUnipotent/Orbit/Signed.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Specialization on a single primary path in AI2–4 with the unsigned equalities at the two cuts in the signed profile of AI5 in lean/blueprint/papers/lifts/scalar-ranks.md §I81.",
+  "proof": [
+    {
+      "text": "Use either unitary row. Let $M$ be a finite-length\nadmissible pair at the smaller signature, with its actual\nsector. Suppose its good symbol is bounded by a partition\nwith rows $e_1\\ge e_2\\ge\\cdots$, padded by zeros. Use\nnormalized induction with the **trivial** character of\none complex linear block of size $a>0$. The compact\nmodel is that of (8) in AI2,\nincluding the phase on the cover. Write $I$ for the induced pair.\n\nThe symbol of $I$ is bounded by the rows\n$d_i=e_i+2[i\\le a]$. For every signed top $F$ of this\nshape let $E(F)$ keep the generator of each row shortened\nback to $e_i$ and omit zero lengths. Then the weak ranks\nsatisfy\n$$\n                          m_F(I)=m_{E(F)}(M).\n$$\nHere rank is generic length or equivalently the sum of\nthe ranks of the reduced layers of the symbol on that\norbit. Missing coefficients have rank zero.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "TypeAPrimaryPath",
+        "ACS1",
+        "ACS2",
+        "ACY2",
+        "ACB4",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use AI2–3 with the scalar\nline in degree zero. The true compact-finite pair has\nfinite length. Its symbol class is the specialization\nof the primary family (9). In this case the primaries\nare $0,s,-s$ after rescaling the parameter, with sizes\nthe residual size and $a,a$. The two nonzero primaries\nhave zero nilpotent endomorphism. For each power $j$\nchoose $j$ greatest columns of the union of the residual\ncolumns and $a,a$. In each primary count the number\nchosen, with the columns selected in order, extending\nby zero if necessary. The product of the corresponding\npowers of $X,X-s,X+s$ has rank bounded by the sum\nof all unchosen heights by restriction to the three\nprimaries. Thus the upper minors hold on the reduced\nclosure over the entire Levi bound and at $s=0$ give\nthe required equations on $X^j$. In particular the\nspecial fibre is bounded by $d$.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "TypeAPrimaryPath",
+        "ACS1",
+        "ACS2",
+        "ACY2",
+        "ACB4",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We detail the rank specialization, including the case\nof an input with several layers. Filter the input by\npowers of the ideal of the reduced bound. The filtration\nis finite, homogeneous and equivariant. For each quotient\nuse S2 on the punctured\nfamily of the layer. The module there is killed by\nthe ideal of that family, by the primary frame description\nof AI2, and so is any finite equivariant lattice inside\nit. Multiplication by $s$ is injective on the lattice.\nThe equality of classes in (L2) is first on the whole\nnilpotent cone. By S1 it descends to the common support\nbound and gives equality of open orbit classes there.\nIn detail the sum of the special modules is an actual\nmodule. The equality of actual classes gives equality\nof supports by deleting successively the open orbits\noutside one support, using the length test and the\nclosed inclusion lemma of S1. Hence the bound applies\nto the actual symbol as well.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "TypeAPrimaryPath",
+        "ACS1",
+        "ACS2",
+        "ACY2",
+        "ACB4",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix a point $x$ of $F$. The family contains the path\non each generator of the corresponding sign given by\nmultiplication by $T$ on\n$$\n       \\mathbf C[s,T]/\\big(T^{e_i}(T^2-s^2)^{[i\\le a]}\\big)\n                   \\qquad(d_i>0).\n$$\nGive the powers alternating signs. Multiplication is\nodd, including at $s=0$. At $s\\ne0$ the zero-primary\nprojector is even, and the two other primaries are\ninterchanged by the grading. Hence the old generators\nretain their signs and the graded dimensions of the\nresidual space are the required ones. This is the\nunitary path of AI4. All points of that signed orbit\noccur since the family is invariant. Near $x$ invert\na maximal nonzero minor of each power, taking size\nzero to give the unit. The upper minors above and\nY2 give the reduced orbit equations\nin the special ring. Conversely a function zero in\nthat ring vanishes at all nearby orbit points by the\npaths. The two local ideals agree.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "TypeAPrimaryPath",
+        "ACS1",
+        "ACS2",
+        "ACY2",
+        "ACB4",
+        "ACA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The lattice modulo $s$ is therefore killed by the\nreduced orbit equations locally. On the orbit it is\nlocally free, since a basis at one generic point extends\non a nonempty open after clearing denominators and\nthen translates to every point. Over the local ring\nof the family lift a basis. It generates by Nakayama.\nFor a relation every coefficient must be divisible\nby $s$. Division gives another relation by injectivity\non the lattice. The relation module is finite and\nequal to its multiple by $s$, hence is zero. Thus\nthe lattice itself is free there. Restrict this free\nmodule to the path over $\\mathbf C[s]_{(s)}$. Its\ngeneric rank is the rank of the residual layer at\n$E(F)$ by the primary evaluation of AI2, since the\ncompact linear line has rank one. One can choose\nthe primary frames after a field extension and a\nfurther square root for the cover. The ranks over\na field do not change under extension. There is\nonly one evaluated fibre, even when the new heights\nequal old ones. This proves the displayed equality\nby summing the layers. At zero residual dimension the\nresidual fibre is the whole symbol of the given sector\non that space. A block of size zero, when used as\nthe empty flag, gives identity induction.",
+      "uses": [
+        "ACAI2",
+        "ACAI3",
+        "TypeAPrimaryPath",
+        "ACS1",
+        "ACS2",
+        "ACY2",
+        "ACB4",
+        "ACA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

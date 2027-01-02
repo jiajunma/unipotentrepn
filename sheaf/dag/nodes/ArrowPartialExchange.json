@@ -1,0 +1,69 @@
+{
+  "id": "ArrowPartialExchange",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-rank.md §I68",
+  "statement": "If k≥a and l≥b for complementary target dimensions a+b=n, partial exchange supplies one joint open with an onto map A and an injective map D. The vertical actions over the rank chart of AD have connected stabilizers and regular transporters.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowPositionSupport",
+    "ArrowNormalKernel",
+    "UnitaryChainBits",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 459,
+    "scope": "Simple algebraic differential modules in characteristic zero, with arbitrary commuting coefficient algebra. Apply a separate strong general linear action at the specified rectangular endpoint, with trivial action on the other variables. The group extension uses an open orbit and a connected small stabilizer.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Relative transport in MR2–4 and UD1, followed by the induced normal determinant relations of X5 on the given simple in lean/blueprint/papers/lifts/arrow-rank.md §I68.",
+  "proof": [
+    {
+      "text": "Let $R,V$ have dimensions $r,n$. Suppose an ordinary\nsimple module for the Weyl algebra of\n$\\operatorname{Hom}(R,V)$ with a commuting coefficient\nalgebra $B$ is strongly equivariant under\n$\\mathrm{GL}(R)$ acting by inverse on the right and\ntrivially on $B$. Let $k,l$ be the maximal ranks on\nthe position support of $X:R\\to V$ and on the exchanged\nsupport of $Y:V\\to R$, respectively. We shall prove\n$k+l\\le n$. It suffices to show $k\\le a$ whenever\n$a+b=n$, $k\\ge a$ and $l\\ge b$. Indeed if $k+l>n$\ntake $b=l$.\n\nChoose $V=P\\oplus Q$ of dimensions $a,b$ so that at\none position point $A=\\operatorname{pr}_P X$ is onto\nand at one exchanged point $D=Y|_Q$ is injective.\nThe conditions on a basis of $V$ are nonempty open\nminor conditions since $Q$ must supplement the first\nimage and avoid the second kernel. They hold together\nby nonvanishing of the product of their polynomials.\nExchange just the $Q$ rows by I57.\nThe mixed positions are now\n$$\n                     Q\\xrightarrow{D}R\\xrightarrow{A}P ,\n$$\nup to a fixed sign of $D$. Correct the strong action\nby the specified inverse determinant. The chosen minors\nstill fail local nilpotence on the same vector space.\nThey commute in this polarization, so their nonvanishing\nopens meet on the mixed support by I58. On this joint\nopen let $c$ be the maximal rank of $C=AD$, and invert\na corresponding $c$-minor meeting the support.",
+      "uses": [
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "UnitaryChainBits",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On an onto chart choose $g(A)$ with\n$Ag(A)=(1,0)$ by completing a right inverse with a\nkernel frame. Write\n$$\n                   D=g(A)\\binom C Z,\\qquad Z:Q\\to R_0 ,\n                   \\quad\\dim R_0=r-a .\n$$\nThe entries of $Z$ are unrestricted before imposing\ninjectivity, which is equivalent to injectivity on\n$\\ker C$. The rank-$c$ equations at the chosen minor\nare exactly the vanishing of the complementary Schur\nblock $t$ after subtracting the product through the\ninverse pivot. Denote the other coordinates of $C$\nby $u$. The support in the joint chart lies on $t=0$.\nThe group fixes all of $C$, including $t$, so I59\ngives zero normal correction on the normal kernel.\n\nOver this rank chart the open of onto $A$ and injective\n$D$ is transitive at fixed $C$. With $A=(1,0)$ the\nremaining action on $Z$ is $Z\\mapsto H C+K Z$ for\narbitrary $H:P\\to R_0$ and invertible $K$ on $R_0$.\nFirst use $K$ to match the frames on $\\ker C$ and\nthen use $H$ for the difference factoring through $C$.\nThe needed inequality $b-c\\le r-a$ follows from the\npoint on the joint open. Fixed pivots split the kernel\nand image of $C$ with regular bases. Use a section\n$Z_0$ equal to a fixed coordinate injection on that\nkernel and zero on its complement. Completing frames\nat nonzero minors gives regular transporters with\nsurjective vertical derivatives. The stabilizer has\n$K$ fixing the kernel frame pointwise, and $H$ zero\non the image of $C$. Thus it is connected and has\nproduct coordinates of affine spaces and a general\nlinear group over the $u$ chart.",
+      "uses": [
+        "ArrowPositionSupport",
+        "ArrowNormalKernel",
+        "UnitaryChainBits",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

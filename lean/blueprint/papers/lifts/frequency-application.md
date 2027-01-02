@@ -125,3 +125,26 @@ the lower bound. This last argument does not identify a
 complex orbit with a real one or assume a uniform height
 over the group. It excludes the second alternative of P2a
 on the smooth space and hence proves (UF3) there.
+
+For a [native cover](frequency-contraction.md) in the
+domain of the two contraction lemmas, take the very
+same real basis $a=(Y_j)$ and any complex basis of the
+defining space. The matrices of the trace-dual axes are
+the $B_i$ of I31 in that basis. Apply
+[frequency_contract_words](../../../CombUnipotent/Unitary/UFContractWords.lean)
+on complex $V$ with its inherited norm. Its scalar premise
+uses unscaled words, and its shorter-word bounds use
+$h_nD(n,j)$. I30–31 give both and the common frequency.
+Its conclusion is exactly the finite trace hypothesis in
+[frequency_contract_exclude](../../../CombUnipotent/Unitary/UFContractExclude.lean).
+Use the latter on $\mathcal H$, taking the translated
+derivative values displayed above. The compact projection
+is contractive, the height is at least one and
+submultiplicative, and $C_n$ and the exponent are
+nonnegative. Restriction of the norm to $V$ preserves the
+smallness and unit-vector assertions under inclusion.
+The inverse adjoint in the transport premise is exactly
+the coefficient $b(g,j,i)$ here. Thus the two statements
+compose without extending the unbounded operators to
+$\mathcal H$. For the general matrix calculation the
+preceding real minimum argument still applies directly.

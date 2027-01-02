@@ -1,0 +1,82 @@
+{
+  "id": "ArrowFlagCharts",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-charts.md §I62",
+  "statement": "The inward chains for an unsplit, split or orthogonal endpoint have finitely many position orbits. The flag and unused intervals specify them. They have the required local transporters and normal coordinates, also on reversal.",
+  "stmt_deps": [
+    "UnitaryChainData"
+  ],
+  "proof_deps": [
+    "ArrowOrbitChart",
+    "ACG5a",
+    "ACA1",
+    "ACFA1",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 612,
+    "scope": "Algebraic equivariance of Weyl modules with a commuting coefficient algebra on finite-dimensional matrix spaces. Use pullback on functions. At a dense orbit assume the displayed differential, local transporters and smooth equations, and check them in the indicated flag applications.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local module and stabilizer proof adapted from DL1–3, X1–2 and RO1 in lean/blueprint/papers/lifts/arrow-charts.md §I62.",
+  "proof": [
+    {
+      "text": "For the inward chain of I54 an arrow\ntuple $x$ determines a descending flag\n$F_i=\\operatorname{im}(x_1\\cdots x_i)$, with $F_0=V_0$\nand $F_s=0$. Choose any adapted basis at zero. Lift each\nbasis vector from its last depth along that product.\nUse the successive images in all earlier positions.\nAt depth $i$ they span a space identified with $F_i$\nand complementary to the kernel of the product. The\nkernels themselves form a subchain. Repeat on that chain\nfrom its first vertex to get one-dimensional intervals\n$[i,j]$ supported on consecutive internal vertices, with\nidentity arrows between them and zero elsewhere. These\nintervals are called unused. Their multiplicities are\ndetermined by all composite ranks. Indeed the rank from\ndepth $l$ to depth $k\\le l$ counts intervals containing\n$[k,l]$, counting also chains starting at zero. Two\nsuccessive differences recover the exact endpoints.\nThe outside flag and these multiplicities determine the\nchain up to internal basis change. A prescribed transport\nof flags extends to a transport of the chains.\n\nHere are the outside orbits and transporters.",
+      "uses": [
+        "ArrowOrbitChart",
+        "ACG5a",
+        "ACA1",
+        "ACFA1",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* With $G_0$ unrestricted there is one orbit per flag\n  dimension list. For the two-block unitary row let $S$\n  be the sign involution and take $F,SF$. In\n  $F_{i-1}\\cap S F_{j-1}$ choose complements $V_{ij}$\n  to the sum of the two intersections with either\n  index advanced. The dimensions telescope to $N$\n  by inclusion-exclusion and descending induction gives\n  spanning, so they split both flags. Take\n  $V_{ji}=SV_{ij}$ off the diagonal. At the diagonal\n  use the two sign projectors to choose complements.\n  The dimensions off the diagonal and the diagonal\n  signed dimensions determine the orbit. The same\n  splitting without an involution works for any two\n  flags under a common general linear group.\n* For the orthogonal action put the symmetric Gram\n  matrix in a basis adapted to $F$. At the last\n  nonempty block split off a nonsingular part by a\n  maximal symmetric pivot and orthogonally subtract\n  it from the other blocks. The radical of that last\n  block pairs onto its full dual from earlier blocks.\n  Starting at the latest of them choose columns adding\n  bases for the successive images. Within a block use\n  basis changes, and subtract later columns from earlier\n  ones. The chosen columns pair with the radical by the\n  identity after a dual basis change. Kill their mutual\n  Gram matrix by adding minus half of it in the radical\n  directions. Make all remaining vectors perpendicular\n  to the chosen ones by additions in the same directions.\n  Remove these hyperbolic pairs and repeat on the\n  nonsingular remainder. This produces\n  $F_a=\\bigoplus_{i>a,j} V_{ij}$ with perfect pairings\n  of $V_{ij}$ with $V_{ji}$ and no others.\n  The symmetric table $a_{ij}=\\dim V_{ij}$ is determined\n  by double differences of the ranks of the restricted\n  pairings. It determines the full orthogonal orbit.",
+      "uses": [
+        "ArrowOrbitChart",
+        "ACG5a",
+        "ACA1",
+        "ACFA1",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In each case there are finitely many possibilities.\nComposite ranks and the additional intersection, sign\nor pairing ranks are locally closed conditions. Use\nfixed nonzero pivots to compute images and kernels,\nto lift and complete bases, and to split sums of\nsubspaces in the displayed construction. All operations\nare rational on these charts except diagonal rescaling\nof nonsingular symmetric pivots, using square roots\nof units. At a given point a constant preliminary basis\nchange permits the required pivots. Matching the\nresulting frames gives the transporters of I61, with\nany supplementary determinant roots adjoined in the\nsame way. The calculation includes repeated flag spaces.\nFor reversed chains dualize the vector spaces.\nAll these assertions concern positions, without a\nfiltration on the module.",
+      "uses": [
+        "ArrowOrbitChart",
+        "ACG5a",
+        "ACA1",
+        "ACFA1",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

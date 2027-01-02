@@ -125,10 +125,14 @@ dimension take the scalar form.
 Use [I49–51](linear-columns.md) on the two general linear
 rows. In the quaternionic case [I42–48](open-fibre.md)
 give the upper bound and exclude an odd dual row. In
-the real case use (32) of C-7.4 for the upper bound.
+the real case [I77–80](real-cut.md) give the matching
+upper bound on the same pairs by the two open tests,
+the adjacent inequalities and the finite walk code.
 For the unitary group and its determinant cover use
 [I33–37](unitary-columns.md) with the necessary signature
-and pairing tests of [I52–53](signature-obstruction.md). All nonempty cases keep the given ordinary
+and pairing tests of [I52–53](signature-obstruction.md).
+The [upper bound I76](unitary-upper.md) is an injection
+from actual simple pairs. All nonempty cases keep the given ordinary
 or genuine action, even on a zero space. The form on
 each classified representative transfers to the specified
 pair by its pair isomorphism.

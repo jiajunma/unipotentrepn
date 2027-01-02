@@ -1,0 +1,99 @@
+{
+  "id": "UnitaryFibreIntegral",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_rallisbound.tex (RB8–RB11)",
+  "statement": "The graph integral F,x ↦ ∫ fₖ(h)π(h⁻¹)x dh converges by radial truncation on a fixed finite sum of isotypes. It induces the stated map from algebraic diagonal coinvariants to the actual normalized sections. The reciprocal map exists on the same terms.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSScalarSeries",
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "UnitaryGraphDensity",
+    "UnitaryDoubleMargins",
+    "JAMSOrderTest",
+    "JAMSRadialEstimates",
+    "ACC1",
+    "ACC3",
+    "CompactSectionAction"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The painted sizes of (DC2) with N≥2 on the actual blocks and matching sectors of I83. For the integrals use the preceding positive test space of I84, its admissible compact-finite pair X and conjugate, and the seminorm estimate there with D at least δ. For the cokernel apply the statement with the intermediate and doubled shapes of I83. Only the compact-finite module maps and the top ranks are at issue.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Theory/GoodIntegralActualFlag.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ]
+  },
+  "proof_origin": "The two orders of integration on the specified block system of JAMS Section 7, on compact-finite modules as in chapter 39 (RB8–RB11).",
+  "proof": [
+    {
+      "text": "For $F\\in D_j$, $x\\in X$ consider in compact frames\n$$\n  \\mathcal T(F,x)(k)\n       =\\int_A f_k(h)\\,\\pi(h^{-1})x\\,dh .                    \\tag{RB8}\n$$\nWe construct it by radial truncation on finite\ntypes. On the cover the two signs cancel. Let\n$R_h$ be the sum of the nonnegative polar\ncoordinates $r_i$ of $h$, and $a_*=1/2$ or $1$\naccording as the row is ordinary or starred.\nThe determinant in a compact factorization of\n$(h,k)$ on the reference plane has absolute\nvalue\n$$\n     \\det\\nolimits_{\\mathbf C}((1+h^\\dagger h)/2)^{1/2}\n                         =\\prod_i(\\cosh r_i)^{2a_*}.\n$$\nIndeed the graph part has metric twice its middle\nmetric and its image has metric $1+h^\\dagger h$.\nThe extra plane $E$ is unchanged in norm and\northogonal to it in the compact metric. Reciprocal\nsingular values give $\\cosh r_i$ for each pair,\ntwice in the quaternionic case. Therefore\n$$\n |f_k(h)|\\le C\\|F\\|_\\infty\n         \\exp(-a_*(l-\\epsilon+2\\beta)R_h).                  \\tag{RB9}\n$$\nUse $-\\beta$ for $H$. The norms are compact\nsupremum norms. The exact margins are\n$$\n \\min_\\pm(l-\\epsilon\\pm2\\beta)-\\nu'=\\kappa+1,\\qquad\n                \\kappa+1+\\min(\\mu,0)>0 .                    \\tag{RB10}\n$$\nFor example in $C^*$ the smaller power is $l-2$\nand $\\nu'=n-3$, and in $D^*$ the smaller one is\n$l$ and $\\nu'=n-1$. In the ordinary rows subtract\n$n$ from $l+1$ or $n-2$ from $l-1$. Thus (PI2),\n(PI3) and (RB9) give absolute integrability\nagainst every compact-finite dual test in\n(RB8), uniformly in $k$. The exponent after\ninserting Haar is at most\n$-a_*(\\kappa+1+\\mu)R_h-b_* I(r)$, with\n$b_*=4a_*^2$ and $I$ as in (PI2), up to a\npolynomial. At rank zero this is compact integration.",
+      "uses": [
+        "UnitaryGraphDensity",
+        "UnitaryDoubleMargins",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "ACC1",
+        "ACC3",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For each radial cutoff $R_h\\le T$, right\ntranslation of $f_k$ by $K_A$ lies in a fixed\nfinite sum of types independently of $k,T$.\nThis follows from (RB6) with $p$ in the compact\nmiddle and from the left $K_U$-type bound on $F$:\nas functions of $k$ these sections are matrix\ncoefficients from those finitely many types.\nConsequently the truncated integrals lie in the\ncorresponding finite sum of compact isotypes\nof $X$, taking duals of types if necessary.\nIndeed translate the output by a compact\nelement and change the variable on the right.\nThis remains true with all $k$ and all cutoffs\nsince the types of right translates of a compact\nmatrix coefficient lie in the dual list of the\nleft translates. The source is admissible. Pairing\nwith a basis of its finite dual and using the\nabsolute bound gives convergence in this finite\nspace. It also gives a compact-finite function\nof $k$ with the same left type bound. The\nconjugate construction for $H,\\bar y$ gives\n$\\mathcal T^\\vee$ with reciprocal character\nand the action on $\\bar X$.",
+      "uses": [
+        "UnitaryGraphDensity",
+        "UnitaryDoubleMargins",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "ACC1",
+        "ACC3",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For compact $p$ equation (RB6) proves the\nrequired covariance. We spell out infinitesimal\nequivariance since the integrals on the full\nHilbert space need not converge in norm without\ncutoffs. For $\\pi$ and its conjugate on the\ntest spaces all compact-finite vectors are\nsmooth and tested by (PI3). For a short smooth\npath $u(t)$ in $U$ factor\n$u(t)^{-1}k=k(t)p(t)$ in smooth local frames\nwith $k(0)=k$, $p(0)=1$. Such paths exist by\nC1. Evaluating the translated section on\n$(h,k)$ gives the left side of (RB6) for this\nfactorization. Change $h$ to $h b(t)$ on the\nright. When paired with $\\bar y$, the result\nis the integral for $k(t)$ with test\n$\\bar\\pi(b(t))\\bar y$ times the scalar in (RB6).\nAll these scalar integrals, including their\nfirst derivatives, converge locally uniformly:\nuse (RB9) on compact translates and their\nderivatives and (PI3) on the transported test\nand its derivative, bounded in the test\nseminorms on the path. For the translated\nsection on the original left side apply (RB9)\nto its derivative section on the compact base.\nThis proves by differentiation at zero the\nnormalized infinitesimal formula of C4 on\n$\\mathcal T(F,x)$. It includes the derivative\nof the small scalar character, possibly nonzero\nin the starred cases. Changing $h$ on the left\nand differentiating in the same way gives zero\non the diagonal Lie relations for $A$. Compact\nrelations follow by translation. We have proved\na pair map on the algebraic quotient\n$$\n  (D_j\\otimes X)_{(\\mathfrak a,K_A)}\n                      \\longrightarrow Y_j ,                 \\tag{RB11}\n$$\nwhere the subscript means divide by Lie images\nand compact differences. The same proof gives\nthe dual map.",
+      "uses": [
+        "UnitaryGraphDensity",
+        "UnitaryDoubleMargins",
+        "JAMSOrderTest",
+        "JAMSRadialEstimates",
+        "ACC1",
+        "ACC3",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

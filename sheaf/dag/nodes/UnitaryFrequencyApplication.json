@@ -32,7 +32,10 @@
       "lean/CombUnipotent/Unitary/UFTraceThrough.lean",
       "lean/CombUnipotent/Unitary/UFConjugateExclude.lean",
       "lean/CombUnipotent/Unitary/UFWordLimit.lean",
-      "lean/CombUnipotent/Unitary/UFTestTranslate.lean"
+      "lean/CombUnipotent/Unitary/UFTestTranslate.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/blueprint/papers/lifts/frequency-contraction.md"
     ],
     "corrections": [
       "papers/BMSZ_JAMS_correction.tex",
@@ -45,6 +48,16 @@
   "proof": [
     {
       "text": "For the exclusion implication\nuse the **complete** space $\\mathcal H$. Retain $u_n$ under\ninclusion, take $P=e$ and put\n$$\n \\operatorname{Ad}(g^{-1})Y_j=\\sum_i b(g,j,i)Y_i,\\qquad\n y(n,g,j)=h_n\\,dU(Y_j)U(g)u_n .\n$$\nThe norm $p$ on $V$ was the restriction of this very Hilbert\ntest. Only the displayed values of the derivatives are required\nin $\\mathcal H$. Smoothness is preserved by translation. Moving\n$g$ to the left of $\\exp(tY_j)$ gives\n$y(n,g,j)=U(g)\\sum_i b(g,j,i)y(n,1,i)$, and I30 gives the\nerror at $1$. When $\\|y(n,g,j)\\|\\le r$ for all $j$, (P) on\n$U(g)u_n$ gives $1\\le C_n p(U(g)u_n)+r$. Thus the\ntranslated lower bound holds for\nevery fixed $g$ and this same list $\\xi$.\n\nBy I31 and P5 the real adjoint orbit of $A_\\xi$ has zero in\nits closure. To apply that minimum argument in these frames,\nthe adjoint of a real Lie matrix is again in the algebra\nby the compact Cartan involution. The direction\n$[A,A^\\dagger]$ at the minimizing matrix therefore has its\nreal exponential in the specified group, using its lifted\none-parameter subgroup in either cover. Now the finite\nintersection of $|B(X,Y_j)|<1/2$ is open and contains zero.\nChoose **one** $g$ with $\\operatorname{Ad}(g)A_\\xi$ in it.\nInvariance gives, for all $j$,\n$$\n \\left|\\sum_i b(g,j,i)\\xi_i\\right|\n     =|B(\\operatorname{Ad}(g)A_\\xi,Y_j)|<1/2 .\n$$\nThis is the required shrinking conjugation. It contradicts\nthe lower bound. This last argument does not identify a\ncomplex orbit with a real one or assume a uniform height\nover the group. It excludes the second alternative of P2a\non the smooth space and hence proves (UF3) there.",
+      "uses": [
+        "UnitaryFrequencySpaces",
+        "UnitaryFrequencyDirections",
+        "UnitaryProjectionOrbit",
+        "UnitaryFrequencyContradiction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a native cover in the\ndomain of the two contraction lemmas, take the very\nsame real basis $a=(Y_j)$ and any complex basis of the\ndefining space. The matrices of the trace-dual axes are\nthe $B_i$ of I31 in that basis. Apply\nfrequency_contract_words\non complex $V$ with its inherited norm. Its scalar premise\nuses unscaled words, and its shorter-word bounds use\n$h_nD(n,j)$. I30–31 give both and the common frequency.\nIts conclusion is exactly the finite trace hypothesis in\nfrequency_contract_exclude.\nUse the latter on $\\mathcal H$, taking the translated\nderivative values displayed above. The compact projection\nis contractive, the height is at least one and\nsubmultiplicative, and $C_n$ and the exponent are\nnonnegative. Restriction of the norm to $V$ preserves the\nsmallness and unit-vector assertions under inclusion.\nThe inverse adjoint in the transport premise is exactly\nthe coefficient $b(g,j,i)$ here. Thus the two statements\ncompose without extending the unbounded operators to\n$\\mathcal H$. For the general matrix calculation the\npreceding real minimum argument still applies directly.",
       "uses": [
         "UnitaryFrequencySpaces",
         "UnitaryFrequencyDirections",

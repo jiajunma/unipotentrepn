@@ -1,0 +1,65 @@
+{
+  "id": "ArrowSymmetricRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/symmetric-derivative.md §RG3",
+  "statement": "For symmetric b by b positions of rank t>0 and k=b−t the exchanged rank is at most k when the bit agrees with k modulo two, and at most k+1 otherwise. At t=0 the bound is b.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowSymmetricVector",
+    "ArrowMinorPower"
+  ],
+  "bmsz": {
+    "issue": 611,
+    "scope": "Ordinary pullback differentials, off-diagonal half derivatives and a simple strong module on the given rank stratum, or its local section on an injection as specified. Rank means local nilpotence of the forbidden minors.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/symmetric-derivative.md §RG3.",
+  "proof": [
+    {
+      "text": "On this chart take $\\xi=D_T$ as commuting polynomial variables on the free normal derivatives. This is just a rescaling by $1/2$ on the off-diagonal letters. Invert $\\det\\xi$, which gives an injection by freeness, and use the empty-block convention at $k=0$. In the new coordinates write\n$$\n                D_S=\\begin{pmatrix}P&Q\\\\ Q^t&\\xi\\end{pmatrix}.\n$$\nThe chain rule at **fixed $C$** gives\n$$\n        P=D_A+A^{-1}B\\xi B^tA^{-1},\\qquad\n        Q=\\tfrac12\\partial_B-A^{-1}B\\xi.\n$$\nOn the right, the derivatives keep $T$ fixed. For example $dT=-dB^t A^{-1}B-B^t A^{-1}dB$ for a $B$ variation at fixed $A,C$. Pairing with $\\xi$ gives the second formula.\n\nAll entries of $P,Q,\\xi$ commute with one another, including after inversion of $\\det\\xi$. Apply the Schur matrix $P-Q\\xi^{-1}Q^t$ to functions of $A$ times $\\delta(T)$, allowing the powers of RG2. This subspace is preserved, and the answer there is\n$$\n                  D_A+\\tfrac{k}{2}A^{-1}.\n \\tag{RG3}\n$$\nIndeed the product of the two multiplication terms in $Q\\xi^{-1}Q^t$ cancels the added multiplication in $P$. A rightmost $B$ derivative gives zero. The remaining term of $Q\\xi^{-1}Q^t$ in position $i,j$ is\n$$\n   -\\tfrac12\\sum_{\\alpha,\\beta}(\\xi^{-1})_{\\alpha\\beta}\n                           (A^{-1})_{ji}\\xi_{\\alpha\\beta}\n                  =-\\tfrac k2(A^{-1})_{ji}.\n$$\nThis is the source of the half-integer shift.",
+      "uses": [
+        "ArrowSymmetricVector",
+        "ArrowMinorPower"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Conjugate (RG3) by the determinant power, equivalently apply a polynomial in its entries to $u_z$ by first applying the same polynomial in $D_A$ to $(\\det A)^{z+k/2}$ and multiplying the answer by $(\\det A)^{-k/2}$. For the first case of (RG) choose $z=-k/2$. Then the whole Schur matrix kills $u_z$. For the second choose $z=-(k+1)/2$. Every two-rowed minor of $D_A$ kills $(\\det A)^{-1/2}$. In fact with $G=A^{-1}$ one has\n$$\n (D_A)_{ij}(D_A)_{lm}(\\det A)^{-1/2}\n  = \\tfrac14(G_{ij}G_{lm}+G_{il}G_{jm}+G_{im}G_{jl})(\\det A)^{-1/2}.\n$$\nDifferentiate the inverse by $dG=-G(dA)G$ and use the half off the diagonal. The right side is symmetric in all four indices.\n\nOrdinary block elimination over the commuting operator ring now proves that all minors of $D_S$ of size $k+1$ or $k+2$, respectively, kill $u_z$. Indeed the left and right unitriangular changes give a block diagonal matrix with blocks (RG3) and $\\xi$, where (RG3) denotes the Schur operator on the indicated subspace. Apply elimination with the full Schur operator first, then use its action on $u_z$. The minors expand into multiples of the indicated Schur minors by the exterior-power multiplication rule. The injection into the localized normal-polynomial module gives the conclusion before inversion of $\\det\\xi$. A power of the **position** pivot brings the nonzero local vector into the original module. By RG1 the possibly higher nilpotence bound on this global vector suffices for (RG). This proves the estimate also at $k=0$. For example on the nonsingular stratum the untwisted line allows only derivative rank zero and the sign allows rank at most one.",
+      "uses": [
+        "ArrowSymmetricVector",
+        "ArrowMinorPower"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "ArrowCutBounds",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/derivative-columns.md §RC5",
+  "statement": "For image count b in the tested block and a′=dim F−a, one has a+b ≤ a′ at a general linear block and a+t ≤ a′+1 at an orthogonal block of Gram rank t. The excess requires two positive orthogonal factors and the stated unequal parity.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowCutLower",
+    "ArrowColumnReduction",
+    "ArrowDependentColumns",
+    "ArrowColumnSection",
+    "ArrowGramRanks",
+    "ArrowMinorPower"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "On maps R to an ordered target with full upper shears and at most one orthogonal block, use an equivariantly simple strong differential module with both full rank tests. The two maxima are taken separately.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/derivative-columns.md §RC5.",
+  "proof": [
+    {
+      "text": "Write $D_1,D_2$ for the two derivative matrices in the original variables $X_1,X_2$, using the same array shapes as those positions. Before the derivative quotient in RC4 they are\n$$\n              D_2=\\partial_{(W,N)},\\qquad\n              D_1=\\partial_{(V,U)}-D_2 Z^t .\n$$\nThese entries and the coefficients $Z$ commute. Take the product vector of RC4, constant in $V,Z$ with a nonzero section on $W$ and the indicated vector on $U$. On it the matrix $\\partial_{(V,U)}$ has derivative rank bound $l=0$ in the general linear case. In the orthogonal case take $l=b-t$ or $b-t+1$ from RG4, using $b$ if $t=0$. Thus each minor of $(D_1,D_2)$ of size $c+l+1$ kills this vector. In the expansion after the column shear, at most $c$ columns can come from $D_2$, and the remaining minor of $\\partial_{(V,U)}$ kills the vector. This computation takes place **before** the quotient, so multiplication by $Z$ on that quotient is unnecessary. It gives the same annihilation of the nonzero class by the original derivative minors.",
+      "uses": [
+        "ArrowCutLower",
+        "ArrowColumnReduction",
+        "ArrowDependentColumns",
+        "ArrowColumnSection",
+        "ArrowGramRanks",
+        "ArrowMinorPower"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Clear the original chart denominators on one vector, as in RG1. More explicitly take a principal open through an orbit point supporting this normal-kernel line, using the frame and Gram pivots and a chart on $W_0$. On restricting a simple equivariant module, select an ordinary simple summand on which the vector has nonzero projection. Localization on that summand is injective. A power of the common denominator gives a global vector there and RG1 gives the rank bound. All ordinary summands in the original equivariant calculation have the same rank maxima by the group translations, which preserve the ranks. Equivalently one can apply the same argument on each surviving chart of the transitive fibre. This proves\n$$\n d\\le\n \\begin{cases}\n         h-b                    & M\\text{ general linear},\\\\\n         h-t+1                  & M\\text{ orthogonal},\\\\\n         h-t                    & M\\text{ orthogonal with }t=0\n          \\text{ or }\\alpha+\\beta\\equiv b-t\\pmod2 .\n \\end{cases}\n$$\nThe last improvement applies also when $t>0$ and the residual orthogonal factor is absent by the choice in RG4.",
+      "uses": [
+        "ArrowCutLower",
+        "ArrowColumnReduction",
+        "ArrowDependentColumns",
+        "ArrowColumnSection",
+        "ArrowGramRanks",
+        "ArrowMinorPower"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Put $a'=\\dim F-a$. Compare with $r-d\\le a'$ from (RC), recalling $h=r-a$. We have proved\n$$\n \\begin{array}{ll}\n    a+b\\le a' & \\text{at a general linear block},\\\\\n    a+t\\le a'+1 & \\text{at an orthogonal block}.\n \\end{array}\n \\tag{RC5}\n$$\nIn the second line, equality requires both orthogonal factors to have positive dimension and\n$$\n                    \\alpha+\\beta\\not\\equiv b-t\\pmod2 .\n$$\nThese are estimates on the dense position counts **given** the open reverse rank test. They require no identification of the dense orbit under Fourier transform. If $b=0$ the column change uses no pivot and the first estimate becomes $a\\le a'$. If $c=0$ the derivative quotient is the identity. In particular the symmetric test with no extra columns applies to a single Grassmannian of middle subspaces.\n\nFor #613 take `BMSZ.AC.RealLinear.cut_rank` and `derivative_columns` for these steps. The application to a chain also needs the action of the actual coarser flag stabilizer and the transfer of its two determinant bits.",
+      "uses": [
+        "ArrowCutLower",
+        "ArrowColumnReduction",
+        "ArrowDependentColumns",
+        "ArrowColumnSection",
+        "ArrowGramRanks",
+        "ArrowMinorPower"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

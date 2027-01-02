@@ -1,0 +1,59 @@
+{
+  "id": "ArrowNormalKernel",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-charts.md §I59",
+  "statement": "In adapted coordinates every module supported on the smooth locus is the direct sum of free normal derivatives of its normal kernel. On the kernel the stabilizer field contributes the positive normal trace.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowPositionSupport"
+  ],
+  "bmsz": {
+    "issue": 458,
+    "scope": "Algebraic equivariance of Weyl modules with a commuting coefficient algebra on finite-dimensional matrix spaces. Use pullback on functions. At a dense orbit assume the displayed differential, local transporters and smooth equations, and check them in the indicated flag applications.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local module and stabilizer proof adapted from DL1–3, X1–2 and RO1 in lean/blueprint/papers/lifts/arrow-charts.md §I59.",
+  "proof": [
+    {
+      "text": "On a principal chart let a smooth locus be cut out by\n$t_1=\\cdots=t_e=0$ with additional coordinates $u$.\nWe allow a coordinate system whose differentials are a\nbasis after inverting a Jacobian minor. Its dual vector\nfields commute because their brackets kill every\ncoordinate and those differentials span. Let the module\n$V$ be supported on this locus there. Write\n$J=\\bigcap_i\\ker t_i$ in $V$. Then\n$$\n                 V=\\bigoplus_\\alpha\\partial_t^\\alpha J .\n$$\nIndeed for $v$ killed by all monomials in the $t_i$ of\ndegree $m+1$, the coefficients at $|\\alpha|=m$ must be\n$(-1)^m t^\\alpha v/\\alpha!$ by the commutators. These\nlie in $J$. Subtracting the corresponding terms leaves\nlower order. Induct using I58. This proves existence\nand uniqueness and the same calculation works over\nthe coefficient algebra. In particular submodules are\ndetermined by their intersections with $J$. Conversely\na submodule in $J$ for the functions on the locus,\ntangential derivatives and $B$ gives a submodule by\ntaking all its normal derivatives. To verify stability\nunder any regular coefficient, commute it through\nthese derivatives and restrict the resulting derivatives\nof the coefficient to $t=0$.",
+      "uses": [
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a field $\\sum a_i\\partial_{u_i}+\\sum b_j\\partial_{t_j}$\npreserving the ideal, its action on $J$ is\n$$\n       \\sum a_i(u,0)\\partial_{u_i}\n                    -\\sum_j(\\partial_{t_j}b_j)(u,0).\n$$\nThe normal coefficients vanish along the locus and\nthe scalar comes from their commutators. A pullback\nfield for $Y$ vanishing at $x$ therefore contributes\n**positive** trace of $Y$ on the normal space there,\nsince the field linearizes to $-Y$. The normal kernel\nuses the entire ideal and is independent of coordinates.\nTwo lifts of a tangent field act there by operators\ndiffering by a scalar function, with the displayed\ndifference of normal traces. This identifies the\nintrinsic correction as the normal determinant and\nsuffices for gluing submodules and maps.",
+      "uses": [
+        "ArrowPositionSupport"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -181,7 +181,7 @@ The resulting $D_F$ has generator counts $(0,F_1,F_2,\ldots)$
 and columns $(k,k,c')$. Its signature is that of $W$ plus
 $(k,k)$, since it adds two letters to each of $k$ rows
 of $E$ padded with zeros. On the induced side use
-[AI5](../ac/type-induction.md) at width $k\ge c'_1$.
+[I81–82](scalar-ranks.md) at width $k\ge c'_1$.
 Each extended row of $E$ keeps its generator, and the
 new length-two rows have the signs $F_1$. This gives
 coefficient one at $D_F$. On the other side of (UT7),
@@ -279,8 +279,8 @@ complexified linear factors have the trivial infinitesimal
 character and negating and reversing the string preserves it.
 This is the desired parameter even at a singular weight.
 
-At each insertion apply [AI2–5](../ac/type-induction.md)
-and [L4](../parabolic/linear.md). The bound has an additional
+At each insertion apply [I81–82](scalar-ranks.md) to the
+actual symbol. The bound has an additional
 two columns of height $a$ sorted into the list. On top
 diagrams lengthen the $a$ longest rows by two, padding with
 zero rows if necessary, retaining the generator signs.
@@ -319,10 +319,17 @@ just the following conclusions.
   at most the number of signed good diagrams at
   $(p-m,q-m)$.
 
-The first follows from [I52–53](signature-obstruction.md) on
-one nonzero top. For the second use [A4](../counting/type-a.md)
-and the following identification of its painting count. These
-are the conclusions needed at [(UC10)](../../src/chapters/written_unitarycount.tex).
+The first follows from [I52–53](signature-obstruction.md)
+on one nonzero top. [I54–66](arrow-opens.md) supply two
+separate open tests. [I67–70](arrow-rank.md) give the
+rectangular rank test and the two domain actions.
+By [I71–76](unitary-upper.md) these yield the second
+conclusion by injecting the competing classes into the
+same signed set. This is the bound of
+[(UC10)](../../src/chapters/written_unitarycount.tex).
+
+For comparison with the finite painting count, use
+the following identification.
 In a row of odd length, after the even dotted prefix there
 is one $s$ for a minus generator or $r$ for a plus generator.
 In an even row use all dots for minus or terminal $sr$ for

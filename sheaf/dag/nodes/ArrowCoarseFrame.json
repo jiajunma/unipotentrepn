@@ -1,0 +1,88 @@
+{
+  "id": "ArrowCoarseFrame",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/real-flags.md §RO4",
+  "statement": "Deleting the specified cut leaves an arrow to the merged slot with the position injection and the full opposite rank, after removing the translated columns.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "UnitaryRealTable",
+    "ArrowFlagCharts",
+    "ArrowComponentRanks",
+    "ArrowColumnReduction",
+    "ArrowStabilizerFibre"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "Delete a cut between successive heights of the same parity for a real simple lifted by I54–66 with the two open tests. The remaining flag is orthogonal, with any determinant root kept until its restriction to the stabilizer.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/real-flags.md §RO4.",
+  "proof": [
+    {
+      "text": "Fix $i$ with $c_i,c_{i+1}$ of the same parity. The internal group on $V_i$ is ordinary in the strong convention. Set\n$$\n               R=\\mathbf C^{c_{i+1}},\\qquad T=F_{i-1}/F_{i+1}.\n$$\nThe coarser flag forgets $F_i$. We produce an arrow from $R$ to $T$ with both tests of RC1.\n\nFirst keep $X_{i+1}$ as position and fix its injection at the standard inclusion $V_{i+1}\\to V_i=V_{i+1}\\oplus R$. At the terminal zero space this is vacuous. This change uses the transitive frame of $\\mathrm{GL}(V_i)$ with a pivot completion and has zero normal space. The other group actions on the coefficients are the original changes of basis. By DL3 the fibre is simple for its coefficient algebra and stabilizer. Write\n$$\n                X_i=(J,C):V_{i+1}\\oplus R\\longrightarrow V_{i-1}.\n$$\nThe stabilizer on $V_i$ uses block matrices $\\left(\\begin{smallmatrix}h&H\\\\0&k\\end{smallmatrix}\\right)$, where $h$ is also the action on $V_{i+1}$. Its first block $J$ now forms the skipping arrow in the chain. The rank test for $Y_i$ survives on the fibre by UD1, since its entries commute with the frame positions. In particular the derivative matrix opposite $C$, its projection to $R$, attains rank $c_{i+1}$.",
+      "uses": [
+        "UnitaryRealTable",
+        "ArrowFlagCharts",
+        "ArrowComponentRanks",
+        "ArrowColumnReduction",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Next take as positions the coarser chain with $J$ and all other surviving arrows except $C$. Its dense orbit is the coarser flag of the original dense orbit, with both adjacent slots merged. Indeed these commuting position projections have support the closure of the image of the original support. A polynomial vanishes on the projected support precisely when locally nilpotent, by DL1, and transport in the first frame gives the same tests by UD1. The projection is equivariant, so the image of the dense orbit is dense. Apply RO1 and DL3 again, with coefficients in the Weyl algebra of $C$. Use $H=0$ in the transporting subgroup. The omitted connected shears preserve any ordinary submodule because their infinitesimal operators are Weyl words. The $C$ derivative test still holds. On the position side the columns of $C$ modulo $\\operatorname{im}J$ are independent, with their image in $T$ the position of $F_i/F_{i+1}$ within the coarser flag. These tests are understood on the corresponding dense orbits.",
+      "uses": [
+        "UnitaryRealTable",
+        "ArrowFlagCharts",
+        "ArrowComponentRanks",
+        "ArrowColumnReduction",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The missing block $H$ acts at this base by translations $C\\mapsto C-JH$ and fills all entries in $\\operatorname{im}J$. Its differential is just this translation field, with zero normal contribution because it fixes the coarser positions. The common derivative kernel removes these polynomial variables as in RC3. The quotient positions are $X:R\\to T$ after identifying $V_{i-1}$ with $F_{i-1}$. Their opposite derivatives still attain rank $c_{i+1}$ since any derivative minor involving a removed column lowers the polynomial degree. Thus the two tests hold. This argument explains why the adjacent blocks were taken in this order. The full reverse test was first projected to rows commuting with $J$.",
+      "uses": [
+        "UnitaryRealTable",
+        "ArrowFlagCharts",
+        "ArrowComponentRanks",
+        "ArrowColumnReduction",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

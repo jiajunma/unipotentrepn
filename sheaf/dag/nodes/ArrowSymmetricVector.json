@@ -1,0 +1,61 @@
+{
+  "id": "ArrowSymmetricVector",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/symmetric-derivative.md §RG2",
+  "statement": "For Gram rank t>0 a pivot chart carries the section (det A)^z δ(T) for twice z integral of parity equal to the divided bit, with the stated tangent and normal derivative actions.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowMinorPower",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowOrbitChart"
+  ],
+  "bmsz": {
+    "issue": 611,
+    "scope": "Ordinary pullback differentials, off-diagonal half derivatives and a simple strong module on the given rank stratum, or its local section on an injection as specified. Rank means local nilpotence of the forbidden minors.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/symmetric-derivative.md §RG2.",
+  "proof": [
+    {
+      "text": "Partition the matrix at $t$ and invert a pivot after a constant change of basis,\n$$\n             S=\\begin{pmatrix}A&B\\\\ B^t&C\\end{pmatrix},\n       \\qquad T=C-B^tA^{-1}B,\\qquad \\det A\\ne0 .\n$$\nThe rank-$t$ locus here is $T=0$. There is a nonzero local vector written\n$$\n                         u_z=(\\det A)^z\\delta(T),\n           \\qquad 2z\\in\\mathbf Z,\\quad 2z\\equiv\\eta\\pmod2 .\n$$\nThe notation means that the entries of $T$ kill it, the $B$ derivatives at fixed $A,T$ kill it, and $D_A$ at fixed $B,T$ acts on it by $z A^{-1}$. Ordered derivatives in $T$ act freely. We justify this particular choice of vector.\n\nIn the coordinates $(A,B,T)$ take the basis of the top exterior power of the normal space dual to the entries $T$, and the local system from the two choices of $\\sqrt{\\det A}$ to power $2z$. The latter is the stated determinant character. For a factorization $A=g g^t$, the first $t$ columns of a transporting matrix can be taken as the stack of $g$ above $B^t g^{-t}$. Its top determinant changes by $\\det h$ for $h\\in\\mathrm O_t$. The remaining columns can be the last $k$ coordinate vectors. These frames exist over adjoining square roots of unit pivots by symmetric elimination. The normal determinant has exactly the trace term of (DL2). In the chosen coordinates its basis is the generator $\\delta(T)$ with ordinary tangent derivatives killing it. In detail, a pullback field with normal part $b_i\\partial_{T_i}$ contributes $-\\sum\\partial_{T_i} b_i$ to this generator, which is the derivative of normal transport. The sign system is constant on the choice of square root and its displayed section differentiates by the ordinary determinant formula. This gives the prescribed action and fibre on the orbit. By (DL5) the transported normal kernel is that of our module. The derivatives are determined by this action, since congruence fields span the rank-stratum tangents by the displayed frames. Formula (DL1) restores the entire local module. Therefore $u_z$ is available over the pivot chart, also for negative $z$. Equivalently construct it on the square-root charts and descend by the two choices. Pulling back congruence by $h\\mapsto h^{-t}$ gives the same calculation.",
+      "uses": [
+        "ArrowMinorPower",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowOrbitChart"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

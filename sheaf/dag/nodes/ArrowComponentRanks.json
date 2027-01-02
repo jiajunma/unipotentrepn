@@ -1,0 +1,101 @@
+{
+  "id": "ArrowComponentRanks",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/real-cut.md §I77",
+  "statement": "For an equivariantly simple Weyl module with the stated finite-component actions and orbit charts, invariant coefficient ranks and the two joint position tests survive restriction to the full orbit fibre and the specified shear removals.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "UnitaryChainRecovery",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowPositionSupport",
+    "ArrowFibreRankTests",
+    "ArrowRectangularRanks",
+    "ArrowFlagOrbit",
+    "UnitaryRealTable"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "Real general linear row of A-2.1 with the full compact action. I77–78 are local tests for the indicated equivariant Weyl modules. I79 and I80 apply to every simple at the given greatest ideal, including disconnected orbits and the zero space.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/marked-walks.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/linear-columns.md",
+      "lean/CombUnipotent/CountingProof/AGeneralLinear.lean",
+      "lean/CombUnipotent/CountingProof/AReal.lean",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/lifts/real-cut.md §I77.",
+  "proof": [
+    {
+      "text": "Use I57a–60 with a further matrix of\nWeyl generators among the coefficients. Take an equivariantly\nsimple module, locally algebraic under the group, with the\nLie operators in the acting algebra. Use the matrix groups\nof RC1 or the flag and frame\ngroups of I62, including determinant\ncovers and their stabilizers. Restrict the base positions\nto a dense orbit. Assume the group preserves the polarization\nof the coefficient matrices being tested, with linear changes\npreserving the list of rank conditions. We can transport the\nmaximal ranks as in I67, using the **whole**\nstabilizer. The same applies to conditions in the joint\npositions after a separate exchange of the coefficient\nvariables, whenever the group still acts by changes of basis.\n\nHere are the details. A nonzero vector has finite group\nspan generating the module over the acting algebra.\nThe maximal submodule and translates argument of\nI56 applies. There are finitely many\ncomponents. For the stabilizers, use the triangular\nsplittings into general linear, orthogonal and unitriangular\nfactors in I79 and RC1, or the corresponding subgroups\npreserving a subspace. A finite determinant cover has its\nidentity group mapping onto the identity group below by\nthe derivative test. Thus the ordinary simple summands\nfall into one orbit of isomorphism classes. Each invariant\nrank maximum equals that on **every** summand. For a\nfinite-orbit projection each ordinary support has a dense\norbit for the identity group by irreducibility and the\nfinite partition into locally closed orbits. These orbits\nare conjugate.",
+      "uses": [
+        "UnitaryChainRecovery",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowFibreRankTests",
+        "ArrowRectangularRanks",
+        "ArrowFlagOrbit",
+        "UnitaryRealTable"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Restriction to the full dense orbit detects any nonzero\nordinary summand. On an individual principal chart ignore\nthe summands with empty restriction. For a commuting\ncoefficient test, localize each surviving summand, which\ninjects there. Use the free normal derivatives, then\nthe transport isomorphism on the whole normal kernel.\nIt identifies the tests with those on the fibre by the\ninvertible changes in I67. Conversely, if a list operates\nlocally nilpotently on that fibre it does so on the chart,\nhence on a surviving summand, and by conjugacy everywhere.\nIn using the other direction, localizing in the base\npreserves local nilpotence because the coefficient letters\ncommute with all base denominators.\n\nFor a joint position test the product assertion of I67\nholds on every chart of the full orbit, by its kernel\nargument. The restriction is dense on every ordinary\ncomponent that it meets. Indeed the projection of an\nordinary position support has closure the corresponding\nbase support, by applying the local nilpotence test of\nI58 to base polynomials. Thus a nonempty invariant open\nrank condition on one ordinary component still meets\nthe inverse image of the dense base orbit. For instance,\non the mixed chart with base $D$ in RC2 the two separate\ntests are on $(D,A)$ and $(D,Y|_F)$. The normal kernel\nfor $D$ is unchanged by exchanging $A$ alone. With\n$R_D=\\operatorname{im}D$, one reads the second rank\nby subtracting $\\dim R_D$ and projecting $Y|_F$ to\n$R/R_D$. The first rank uses $A$ vanishing on $R_D$\non the support. The two readings need no common point\nfor $A$ and $Y|_F$.",
+      "uses": [
+        "UnitaryChainRecovery",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowFibreRankTests",
+        "ArrowRectangularRanks",
+        "ArrowFlagOrbit",
+        "UnitaryRealTable"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally, omitting an additive shear when restricting to\na block group does not destroy equivariant simplicity\nif its Lie operator is in the acting algebra. Every\nordinary submodule is already stable under its exponential\non each finite group span. This holds after a partial\nexchange too, using that same operator in the changed\ngenerators. For a shear filling translations on the\nfibre use the derivative kernel. The polynomial factor\nis free by the successive coefficient extraction of I59\nwith position and derivative interchanged. A minor using\none of the removed derivatives lowers that polynomial\ndegree in each term. A change of splitting adds surviving\npositions to the polynomial variables, so the polynomial\nspan of an invariant subspace on the derivative kernel\nis invariant. Dually, if certain position columns vanish\non the support, use their position kernel with free\nnormal derivatives. The two remaining rank tests in RC2\ncommute with these removed Weyl pairs. After division\nby the normal determinants, the genuine matrix group\non $R/R_D$ acting through a fixed complement has the\nordinary strong differential. One may now use an ordinary\nsimple summand in I68–69, since this\ngeneral linear group is connected and both remaining\nranks are invariant under the full stabilizer.",
+      "uses": [
+        "UnitaryChainRecovery",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowFibreRankTests",
+        "ArrowRectangularRanks",
+        "ArrowFlagOrbit",
+        "UnitaryRealTable"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

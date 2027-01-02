@@ -215,7 +215,18 @@ induction of D3 in inverse coordinates.
 
 ## D5. All the pairs of the four rows
 
-For A-2.1 alone use [the direct construction I33–37](../lifts/unitary-columns.md)
+For A-2.1 the two linear rows use the actual cyclic
+[positive flag spans I49–51](../lifts/linear-columns.md).
+The [open fibre argument I42–48](../lifts/open-fibre.md)
+gives uniqueness and the odd-height exclusion in the
+quaternionic row. For the real row the
+[bound I77–80](../lifts/real-cut.md) applies to any finite
+list of competitors and agrees with the number of
+distinct positive spans. Thus passing to a larger list
+is impossible. Integrate by [I5](../lifts/polar.md)
+on the specified group in every case.
+
+Use [the direct construction I33–37](../lifts/unitary-columns.md)
 on the two unitary rows. The argument uses the quotient
 in (33) only in the direction of the upper bound. The double
 then proves the required lower bound for the integral

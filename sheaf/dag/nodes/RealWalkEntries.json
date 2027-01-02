@@ -1,0 +1,51 @@
+{
+  "id": "RealWalkEntries",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marked-walks.md §RW2",
+  "statement": "The row sums and walk recover every entry and each peak of height at least two requires a strict drop in the row sizes.",
+  "stmt_deps": [
+    "RealFlagTable"
+  ],
+  "proof_deps": [
+    "RealWalkIntervals"
+  ],
+  "bmsz": {
+    "issue": 614,
+    "scope": "A finite decreasing list of positive sizes, including the empty list, with a symmetric nonnegative table and diagonal bits as in I79a. Only the inequality and equality implications are assumed.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marked-walks.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/CombUnipotent/CountingProof/AGeneralLinear.lean",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/marked-walks.md §RW2.",
+  "proof": [
+    {
+      "text": "Set $c_v=0$ for $v>s$, $d_v=c_v-c_{v+1}$ and mark the times $v$ at which $d_v>0$. Let $q_v$ be the number of down times strictly before $v$. For $i\\ge j$, $v=i+j-1$, moving to the first column along the antidiagonal gives\n$$\n    T_{ij}=T_{v,1}+\\sum_{b=1}^{j-1}D_{v-b,b}\n          =\\sum_{h\\ge v}c_h+\\max(0,j-1-q_v).\n \\tag{RW2}\n$$\nIn fact $v-b>b$ in this range and the summand is one exactly when $\\tau_b\\ge v$. Thus $T$, and hence $a$ by taking differences, is recovered from $c$ and the walk.\n\nFor $i>j$ the four differences give\n$$\n a_{ij}=d_v+\n   [\\exists k<j:\\tau_k=v]-\n   [\\exists h\\le j:\\tau_h=v+1].\n \\tag{RW3}\n$$\nHere brackets take values zero and one. The first correction is the drop of $\\max(0,j-1-q_v)$ on changing $v$ to $v+1$. The second subtracts the drop of $\\max(0,j-q_{v+1})$ on changing $v+1$ to $v+2$. On the diagonal $v=2i-1$ one has instead\n$$\n         t_i=d_v+1+\n          [\\exists k:\\tau_k=v]-[\\exists k:\\tau_k=v+1].\n \\tag{RW4}\n$$\nIndeed $T_{ii}-2T_{i+1,i}+T_{i+1,i+1}$ has corrections with arguments $i-1-q_v,i-1-q_{v+1},i-q_{v+2}$, all nonnegative since $\\tau_h\\ge2h$.\n\nA peak at time $v$ is an up step followed by a down step. If $v+1=\\tau_j$ then its height is $l_j-j+1$. When this is at least two, take $i=l_j>j$ in (RW3). The first correction is zero and the second is one. Hence $d_v\\ge1$ by nonnegativity of $a_{ij}$. **Every peak of height at least two is marked.**",
+      "uses": [
+        "RealWalkIntervals"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

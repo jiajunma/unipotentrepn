@@ -1,0 +1,60 @@
+{
+  "id": "ArrowAdjacentReal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/real-flags.md §RO6",
+  "statement": "The table in each parity obeys the two adjacent suffix inequalities and the relation on the two bits in every excess-one case of I79a.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "RealFlagTable"
+  ],
+  "proof_deps": [
+    "ArrowCoarseGroup",
+    "ArrowCutBounds"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "Delete a cut between successive heights of the same parity for a real simple lifted by I54–66 with the two open tests. The remaining flag is orthogonal, with any determinant root kept until its restriction to the stabilizer.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/real-flags.md §RO6.",
+  "proof": [
+    {
+      "text": "Put $t_i=a_{ii}$, $u=a_{i,i+1}$ and\n$$\n          P_{ij}=\\sum_{l\\ge j}a_{il}.\n$$\nThe split image in $T$ of $F_i/F_{i+1}$ has counts $b_j=a_{i+1,j}$ on the outside blocks, of total sizes $a_{ij}+a_{i+1,j}$. Its count in $M_*$ is $b=t_{i+1}+u$. The latter block has dimension $t_i+t_{i+1}+2u$. Its image has radical the $u$ paired directions $V_{i+1,i}$, Gram rank $t=t_{i+1}$, and residual nondegenerate space of dimension $t_i$. These are the dense orbit data in RO4 by the projection and transporter construction there.\n\nFor an outside block $j$ the last-block counts $a,a'$ of RC5 are $P_{i+1,j+1},P_{i,j+1}$ respectively. For the central block they are $P_{i+1,i+2},P_{i,i+2}$. Substitution proves\n$$\n\\begin{aligned}\n          P_{i+1,j} &\\le P_{i,j+1} &&(j<i\\text{ or }j>i+1),\\\\\n P_{i+1,i}-P_{i,i+1}\n      &=P_{i+1,i+1}-P_{i,i+2}\\ \\le 1 .\n\\end{aligned}\n \\tag{RO6}\n$$\nThe equality of differences uses symmetry at $u$. A difference of $1$ requires $t_i t_{i+1}>0$ and\n$$\n                   \\sigma_i+\\sigma_{i+1}\\not\\equiv u\\pmod2.\n$$\nAll these assertions apply to a single parity table after discarding the other indices by RO3. For a last cut the zero terminal arrow makes no change to RO4. Zero target blocks can be retained in RC5, or one can merge the corresponding identical suffix sums.\n\nFor #612 take `BMSZ.AC.RealLinear.ordered_open`, `relative_table` and `fibre_recovery`. For #613 take `remove_cut`, `transport_bits` and `adjacent_bounds` in the same namespace. Only the necessary inequalities are used. The finite walk count needs no converse orbit construction.",
+      "uses": [
+        "ArrowCoarseGroup",
+        "ArrowCutBounds"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

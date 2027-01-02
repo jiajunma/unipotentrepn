@@ -1,0 +1,71 @@
+{
+  "id": "UnitaryFibrePairing",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_rallisbound.tex (RB12)",
+  "statement": "Pairing the two graph integrals equals the integral of the two coefficients in (RB12). All fibre integrations used for this identity are absolutely convergent.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSScalarSeries",
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "UnitaryFibreIntegral",
+    "UnitaryGraphDensity",
+    "UnitaryDoubleMargins",
+    "ClassicalSphericalProduct",
+    "ClassicalSphericalBound",
+    "JAMSRadialEstimates"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The painted sizes of (DC2) with N≥2 on the actual blocks and matching sectors of I83. For the integrals use the preceding positive test space of I84, its admissible compact-finite pair X and conjugate, and the seminorm estimate there with D at least δ. For the cokernel apply the statement with the intermediate and doubled shapes of I83. Only the compact-finite module maps and the top ranks are at issue.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Theory/GoodIntegralActualFlag.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ]
+  },
+  "proof_origin": "The two orders of integration on the specified block system of JAMS Section 7, on compact-finite modules as in chapter 39 (RB12).",
+  "proof": [
+    {
+      "text": "Use the scalar series action $\\Pi_j$ and the\npairings in (RB7) and on the small compact\nflag. We claim\n$$\n\\begin{split}\n  (\\mathcal T(F,x),\\mathcal T^\\vee(H,\\bar y))\n    = \\int_A (\\Pi_j(t)F,H)\\,(\\pi(t)x,\\bar y)\\,dt .\n\\end{split}                                                   \\tag{RB12}\n$$\nIn $\\Pi_j(t)$ we mean the negative block of $R$.\nAfter inserting (RB7) set $s=t^{-1}h$. The\nintegrand in variables $k,h,s$ becomes\n$$\n             f_k(s)H((h,k))\\,(\\pi(hs^{-1})x,\\bar y).\n$$\nHere is a bound for its absolute integral. Put\n$\\mu_-=\\min(0,\\mu)$. By (PI2)--(PI3) the last\nfactor is bounded by\n$$\n C(1+R_h)^d(1+R_s)^d\n        e^{-a_*\\mu_-(R_h+R_s)}\\Xi_A(hs^{-1})\n$$\nfor some integer $d$. Indeed $R_{hs^{-1}}\\le\nR_h+R_s$: $2a_* R_g$ is the logarithm of\nthe maximum operator norm of the exterior\npowers of the defining matrix, including degree\nzero. This follows by taking all singular values\nlarger than one and implies the inequality by\nmultiplication. The other majorants (RB9) are\nradial. Average over the middle compact group\nby replacing $h$ by $hk_0$. For the nonnegative\nmajorant use Tonelli and right invariance\nof Haar measure. Formula (XI4) on the\nsource cover gives\n$$\n     \\int_{K_A}\\Xi_A(hk_0s^{-1})\\,dk_0\n         =\\Xi_A(h)\\Xi_A(s^{-1}),\n$$\nwith compact probability measure. Inversion\npreserves the radial coordinates. Thus (PI2)\nleaves two separate integrable bounds by\n(RB10) with $\\mu_-$ in place of $\\mu$.\nThis is an absolute estimate including the\ntwo fibre integrations. Truncate them separately.\nInvariance of the source pairing gives\n$$\n  (\\pi(hs^{-1})x,\\bar y)=\n       (\\pi(s^{-1})x,\\bar\\pi(h^{-1})\\bar y).\n$$\nThe truncated compact pairing has exactly\nthis value inside the integrals. Pass to the\nlimit by the absolute estimate and the finite\nisotype convergence proved for (RB8). This\nproves (RB12), without treating a nonunitary\nSiegel character as unitary.",
+      "uses": [
+        "UnitaryFibreIntegral",
+        "UnitaryGraphDensity",
+        "UnitaryDoubleMargins",
+        "ClassicalSphericalProduct",
+        "ClassicalSphericalBound",
+        "JAMSRadialEstimates"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

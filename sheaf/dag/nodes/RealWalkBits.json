@@ -1,0 +1,53 @@
+{
+  "id": "RealWalkBits",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/marked-walks.md §RW3",
+  "statement": "All bits are recovered by recording one per excursion with a marked peak. An isolated vertex has a bit exactly at a strict drop.",
+  "stmt_deps": [
+    "RealFlagTable"
+  ],
+  "proof_deps": [
+    "RealWalkIntervals",
+    "RealWalkEntries"
+  ],
+  "bmsz": {
+    "issue": 614,
+    "scope": "A finite decreasing list of positive sizes, including the empty list, with a symmetric nonnegative table and diagonal bits as in I79a. Only the inequality and equality implications are assumed.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/marked-walks.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/CombUnipotent/CountingProof/AGeneralLinear.lean",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/marked-walks.md §RW3.",
+  "proof": [
+    {
+      "text": "Split the first $2s$ steps into excursions between consecutive zeros. Both ends of each excursion are even. Regard vertex $i$ as the pair of steps $2i-1,2i$, and join $i$ to $i+1$ when $H_{2i}>0$. Each component is an excursion by (RW1).\n\nIn a component with at least two vertices every vertex has a bit. Each edge prescribes the sum of its bits. The first bit therefore determines all the others by moving along the component. Its excursion has height at least two somewhere and hence contains a marked peak by RW2. For an isolated vertex $i$ the down step is at $2i$ and there is no down step at $2i-1$. Formula (RW4) now gives $t_i=d_{2i-1}$. There is a bit exactly when its height-one peak is marked.\n\nIt follows that we have an injection into walks as above with **one** freely recorded bit per excursion containing a marked peak. On a longer excursion use the first bit, and on an isolated marked peak use its own bit. To recover, first read the entire walk to obtain $a$ by RW2, then use the prescribed sums along the edges. A height-one peak always forms an entire excursion, since the step before its top starts at zero.",
+      "uses": [
+        "RealWalkIntervals",
+        "RealWalkEntries"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

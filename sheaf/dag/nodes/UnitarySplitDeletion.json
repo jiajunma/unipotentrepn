@@ -1,0 +1,82 @@
+{
+  "id": "UnitarySplitDeletion",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/unitary-upper.md §I71",
+  "statement": "With outside bits zero the first ranks determine a split injection, and the fibre yields an ordinary simple on the shorter chain retaining both tests. The first two ranks and this shorter module determine the starting class.",
+  "stmt_deps": [
+    "UnitaryChainData",
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowRectangularRanks",
+    "ArrowFibreRankTests",
+    "ArrowStabilizerFibre",
+    "ArrowPositionSupport",
+    "ArrowOrbitChart",
+    "UnitaryChainBits"
+  ],
+  "bmsz": {
+    "issue": 565,
+    "scope": "Split chains with positions and exchanged open tests, strong action, determinant bits at the specified vertices and ordinary simplicity. At I76 start with any simple pair at the prescribed greatest ideal on either unitary row of Table 2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/unitary-upper.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/ac/bad-unitary.md",
+      "lean/blueprint/papers/ac/unitary-pairs.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/signature-obstruction.md",
+      "lean/blueprint/papers/lifts/unitary-columns.md",
+      "lean/CombUnipotent/CountingProof/AParity.lean",
+      "lean/CombUnipotent/CountingProof/ACount.lean",
+      "lean/blueprint/src/chapters/written_unitarycount.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Ordered elimination in UD1–4 and UE1–4 using the group enlargement on the given module in place of separate extensions for each rectangular rank in lean/blueprint/papers/lifts/unitary-upper.md §I71.",
+  "proof": [
+    {
+      "text": "Consider an ordinary simple Weyl module on a split\nchain as in I54, in the strong\nconvention of I57. Keep the two full-rank tests of\nI66 and arbitrary prescribed internal\nbits. Assume the current outside bits are zero.\nWrite $X_1=(A_+,A_-)^t$ in blocks from $V=V_1$\nto $P_+\\oplus P_-$ and $Y_1=(B_+,B_-)$ in the reverse\ndirection. Put $n_1=\\dim V$, $p_\\epsilon=\\dim P_\\epsilon$.\nLet $a_\\epsilon,l_\\epsilon$ be the maximal ranks of\n$A_\\epsilon,B_\\epsilon$ on their respective supports.\nThey can be tested separately by local nilpotence of\nminors. Apply I68–69 to $A_\\epsilon^t$\nwith domain $P_\\epsilon^*$ and all other Weyl variables\nas coefficients. The strong group on $P_\\epsilon$\nis ordinary and acts trivially on those coefficients.\nThus\n$$\n          a_\\epsilon+l_\\epsilon\\le n_1 .\n$$\nBoth full-rank tests require the respective sums to\nbe at least $n_1$. It follows that\n$a_++a_-=n_1$ and $l_\\epsilon=a_{-\\epsilon}$.\nConsequently on the dense injection open the image\nis a direct sum $U_+\\oplus U_-$ of dimensions $a_\\pm$.\nThis is a single orbit of the three matrix groups.\nThe individual rank equations and injectivity give\na locally closed locus with transporters by completing\nimage frames and matching the domain. The orbit is\nopen in the product of the two specified rank strata.",
+      "uses": [
+        "ArrowRectangularRanks",
+        "ArrowFibreRankTests",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowOrbitChart",
+        "UnitaryChainBits"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Identify $V$ with the image. Split\n$P_\\epsilon=U_\\epsilon\\oplus C_\\epsilon$.\nThe stabilizer is given by upper triangular blocks\nwith diagonal $h_\\epsilon,k_\\epsilon$ there, and\n$h_+\\oplus h_-$ on $V$, with the prescribed root\nif present. The normal space is\n$\\bigoplus_\\epsilon\\operatorname{Hom}(U_{-\\epsilon},C_\\epsilon)$\nby the differential of each rank condition from kernel\nto cokernel. In I60 take the remaining\nWeyl algebra as $B$. Divide the fibre action by the\nordinary normal determinant. Its differential is then\nthe strong action on the remaining arrows. The additive\nblocks and the $k_\\epsilon$ act trivially by zero\ndifferential and connectedness. At $V$ pull the\ndeterminant root back by multiplying the two roots\nat $U_\\pm$. The old bit at $V$ is now the bit on\n**both** outside blocks. The kernel of this multiplication\nacts trivially. For a missing block use the single\nremaining root and keep any scalar sector separately.\n\nThe new fibre is an ordinary simple on the shorter\nchain by I60 and I67. The two full\ntests for the remaining arrows survive separately by\nI67. The two ranks and the equivariant isomorphism\nclass of this shorter module determine the starting\none. Indeed restore the specified determinant and\nroot actions on the stabilizer and apply I60 and I58.\nIf $n_1=0$ this reads the single final column, with\nthe sole scalar simple on the empty chain.",
+      "uses": [
+        "ArrowRectangularRanks",
+        "ArrowFibreRankTests",
+        "ArrowStabilizerFibre",
+        "ArrowPositionSupport",
+        "ArrowOrbitChart",
+        "UnitaryChainBits"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

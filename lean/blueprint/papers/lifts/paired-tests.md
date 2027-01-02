@@ -447,9 +447,9 @@ specified component, and positive normalized
 induction of the scalar lines. Use I27 to give
 independence there. This proves the required
 positivity on all four split-axis families with
-$m>0$. With $m=0$ use the good pairs of A-2.4
-and their restrictions of A-5.2, using the single
-prescribed line at an empty space. In $C^*,D^*$
+$m>0$. With $m=0$ take the positive pairs of [I87](doubled-pairs.md).
+Use A-5.2 for coverage and the restriction step,
+taking the prescribed line at an empty space. In $C^*,D^*$
 use [S4](../counting/mixed.md) for $m>0$. There
 the nonempty disjoint sets of simple factors and
 the same count already imply the coverage, so

@@ -1,0 +1,101 @@
+{
+  "id": "UnitaryRealTable",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/real-cut.md §I79",
+  "statement": "The full real simple is recovered from two parity tables and one determinant bit per nonzero diagonal slot. Removing a cut within one parity uses the same sheet and multiplies the two normal determinants.",
+  "stmt_deps": [
+    "UnitaryChainData"
+  ],
+  "proof_deps": [
+    "UnitaryChainReduction",
+    "UnitaryChainRecovery",
+    "UnitaryChainBits",
+    "UnitaryTwoOpenTests",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "ArrowFlagCharts",
+    "ClassicalIdentityGroup"
+  ],
+  "bmsz": {
+    "issue": 612,
+    "scope": "Real general linear row of A-2.1 with the full compact action. I77–78 are local tests for the indicated equivariant Weyl modules. I79 and I80 apply to every simple at the given greatest ideal, including disconnected orbits and the zero space.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/marked-walks.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/papers/lifts/linear-columns.md",
+      "lean/CombUnipotent/CountingProof/AGeneralLinear.lean",
+      "lean/CombUnipotent/CountingProof/AReal.lean",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/lifts/real-cut.md §I79.",
+  "proof": [
+    {
+      "text": "Take the real row of I54. Use I55–57\nfor the lift of **any** simple at the prescribed ideal,\nI58–62 for its orbit fibre, and I63–66\nfor the two open tests. These supply the hypotheses of\nRO1–3. In particular, both orders\nof the two parity blocks are allowed. At the position\nopen identify $V_j$ with $F_j$ by the composite\ninjection. The internal stabilizer matrices are then\nforced. Use the splitting $V_{jk}$ of I62.\n\nPreserving the flag and its perpendicular forces the\nentry $(j,k)\\to(j',k')$ to have $j'\\ge j$, $k'\\le k$.\nThe diagonal actions give exactly\n$$\n       \\prod_j\\mathrm O(V_{jj})\\ \\times\\\n       \\prod_{j<k}\\mathrm{GL}(V_{jk})\n$$\nwith the inverse transpose on the partner. The splitting\nrealizes these actions. The kernel is unitriangular in\nthe order by $j-k$, and its logarithm is skew by the\nadjoint-inverse identity. Its exponential path preserves\nthe two filtrations. The kernel therefore has no action\non a fibre with zero differential. This calculation\nworks unchanged for a coarser flag.",
+      "uses": [
+        "UnitaryChainReduction",
+        "UnitaryChainRecovery",
+        "UnitaryChainBits",
+        "UnitaryTwoOpenTests",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If there are two parity blocks, let $m$ be the last\nindex of the first one. By I57 there is just one\nnontrivial internal bit, on $V_m$. A pair crossing\nthat cut would give the stabilizing torus scaling one\npaired basis vector and inversely scaling its partner.\nExactly one of these vectors belongs to $F_m$. Thus\nthe determinant weight there is odd, contrary to\nthe torus test of I60. So the two parity tables have\nno common entry and $F_m$ is nondegenerate. The extra\nroot on the stabilizer is the character\n$z^2=\\det(g|_{F_m})$ with values of $z$ among the fourth\nroots of unity. Dividing by $z$ kills the sheet with\nzero Lie correction. No such division is made with\none parity. After normal division only determinant\nbits on positive diagonal slots survive. They act by\na line since they commute and the fibre is simple.\nThese are exactly the data (RO3). They determine the\noriginal equivariant module by I60, then the pair by\nuntwisting and I56. No choice of an ordinary summand\nis part of the invariant.",
+      "uses": [
+        "UnitaryChainReduction",
+        "UnitaryChainRecovery",
+        "UnitaryChainBits",
+        "UnitaryTwoOpenTests",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Deleting a cut inside one parity retains $F_m$ whenever\nit is needed. On the coarser stabilizer the same $z$\ncan thus be removed once. If the merged slot contains\na summand of $F_m$, the character on that summand need\nnot be trivial. Compare both fibres **after** this\ndivision. The identification of the remaining signs\nuses\n$$\n 0\\longrightarrow \\mathcal N_{\\rm vertical}\n  \\longrightarrow \\mathcal N_{\\rm total}\n  \\longrightarrow \\mathcal N_{\\rm base}\\longrightarrow 0 .\n$$\nIndeed the position projection with variable $C$ in\nRO4 is locally a product. On the orbit its derivative\nsurjects to the base orbit tangent by the coarser\ntransporter, and its kernel is the vertical orbit\ntangent by the same local product. Taking quotients\ngives the sequence equivariantly for the refined\nstabilizer. The injection frame and the free translation\ncoordinates contribute zero normal spaces. This proves\nthat the determinant divisions multiply to precisely\nthe original one, including on both components.",
+      "uses": [
+        "UnitaryChainReduction",
+        "UnitaryChainRecovery",
+        "UnitaryChainBits",
+        "UnitaryTwoOpenTests",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "ArrowFlagCharts",
+        "ClassicalIdentityGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

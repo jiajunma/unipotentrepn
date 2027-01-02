@@ -1,0 +1,70 @@
+{
+  "id": "ArrowPositionSupport",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/arrow-charts.md §I58",
+  "statement": "For finite differential modules the base support is closed and detected by local nilpotence. Ordinary simples have irreducible support, equivariant simples have a dense orbit when there are finitely many orbits, and restriction to a surviving invariant open determines a simple extension.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ACFA2",
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 458,
+    "scope": "Algebraic equivariance of Weyl modules with a commuting coefficient algebra on finite-dimensional matrix spaces. Use pullback on functions. At a dense orbit assume the displayed differential, local transporters and smooth equations, and check them in the indicated flag applications.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/weyl-orbits.md",
+      "lean/blueprint/papers/ac/real-flags.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local module and stabilizer proof adapted from DL1–3, X1–2 and RO1 in lean/blueprint/papers/lifts/arrow-charts.md §I58.",
+  "proof": [
+    {
+      "text": "Take a polynomial ring $R$ in position coordinates, allowing\na finite list of inverted functions. Let $D(R)$ be generated\nby it and the commuting coordinate derivatives with the\nproduct rule, and let $B$ be a commuting coefficient algebra.\nFor a finitely generated $D(R)\\otimes B$-module $V$ the\nposition support is the locus of nonzero $R$-localizations.\nAll such localizations carry the extended action by the\nquotient rule. Differentiating a cleared relation and\nclearing again verifies this even in the presence of\ntorsion. The support is the union of the zero loci of the\n$R$-annihilators of a finite generating list, since every\nderivative of a vector zero in a localization is zero\nthere as well. Thus it is closed. A function vanishes\nthere exactly when it acts locally nilpotently, by the\nradical test on each cyclic $R$-module. For a finite\nideal list its common vanishing means that some power\nof the ideal kills each vector, with exponent allowed\nto depend on the vector.\n\nFor an ordinary simple this support is irreducible.\nFor any $f$ the vectors killed by some power of $f$\nform a submodule, by the product rule. If $fg$ acts\nlocally nilpotently and $f$ does not, this submodule\nfor $f$ is zero, so $g$ acts locally nilpotently.\nThis proves primality of the vanishing ideal. Thus\nrestriction to a nonempty principal open of the support\nis injective and remains simple, by clearing denominators\nin any nonzero localized submodule.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an equivariant module take a group acting algebraically\non the module and on the algebras compatibly, preserving\nthe position algebra. Equivariant simplicity excludes\na union of two proper invariant closed subsets in the\nsupport. Indeed vectors killed by powers of the first\nideal form a stable submodule. If it is zero and a power\nof the product kills a vector, the corresponding power\nof the second ideal kills it. The same conclusion holds\nif the underlying module is defined using algebraic\nactions on finite spans, as in I56.\nWith finitely many locally closed position orbits the\nsupport is therefore the closure of one orbit open in\nthat closure. Two such dense orbits would coincide,\nsince a dense set meets every nonempty relatively open\nset. This conclusion retains the full group even if\nthe orbit has several irreducible components.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On an invariant open meeting the support, compatible\nsubmodules on a finite principal cover contract by taking\nthe simultaneous inverse image in $V$. This contraction\nrestricts back to the given submodule on every piece.\nTo prove it clear the denominator of a section on one\npiece $f\\ne0$. On each other piece membership holds after\ninverting $f$, so another power of $f$ gives membership\non that piece. Take one power working on all pieces.\nThe contraction of an equivariant family is equivariant\nby definition. Hence an equivariant simple remains\nequivariantly simple there. An equivariant isomorphism\non the open determines one globally. Apply contraction\nto its graph in the direct sum. Both projections are\nonto by simplicity and both kernels vanish by simplicity\nof the other summand and nonzero restriction. This\nalso works for ordinary simplicity with trivial group.",
+      "uses": [
+        "ACFA2",
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

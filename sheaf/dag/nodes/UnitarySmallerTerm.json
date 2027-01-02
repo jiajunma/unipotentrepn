@@ -1,0 +1,89 @@
+{
+  "id": "UnitarySmallerTerm",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_rallisbound.tex (RB16)",
+  "statement": "The cokernel on the actual pairs is zero outside C*. In C* it is covered by the smaller iterated polynomial lifts and has zero rank at every signed doubled top, including N=2.",
+  "stmt_deps": [
+    "JAMSDoubledMembers",
+    "JAMSScalarSeries",
+    "JAMSPairedBound"
+  ],
+  "proof_deps": [
+    "UnitarySecondPairMap",
+    "UnitaryFibreOnto",
+    "UnitaryScalarCokernel",
+    "UnitaryBlockWaves",
+    "ACV5",
+    "JAMSLemma84",
+    "JAMSLemma103",
+    "ACB6"
+  ],
+  "bmsz": {
+    "issue": 3,
+    "scope": "The painted sizes of (DC2) with N≥2 on the actual blocks and matching sectors of I83. For the integrals use the preceding positive test space of I84, its admissible compact-finite pair X and conjugate, and the seminorm estimate there with D at least δ. For the cokernel apply the statement with the intermediate and doubled shapes of I83. Only the compact-finite module maps and the top ranks are at issue.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/rallis-pairs.md",
+      "lean/blueprint/papers/ac/scalar-image.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_scalarimage.tex",
+      "lean/CombUnipotent/Analysis/NativeRallisComplete.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Theory/GoodIntegralActualFlag.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_estimates.tex",
+      "papers/BMSZ_estimate_proofs.tex",
+      "papers/BMSZ_integral_correction.tex"
+    ]
+  },
+  "proof_origin": "The two orders of integration on the specified block system of JAMS Section 7, on compact-finite modules as in chapter 39 (RB16).",
+  "proof": [
+    {
+      "text": "Take $J_0$ to be the cokernel on pairs in\n(RB1). Formula (RB14) shows that the image\nfrom the iterated quotients equals the image\nof the upper scalar terms tensored with $X$\nunder (RB11). Surjectivity in (RB11) and the\nquotient in (RB4) therefore give a surjection\n$$\n            (D_-\\otimes X)_{(\\mathfrak a,K_A)}\n                             \\longrightarrow J_0.            \\tag{RB16}\n$$\nTo check this directly lift an element of $D_-$\nto $D$, apply (RB8) and read the result modulo\n(RB14). Two lifts differ by an upper element,\nand the Lie and compact relations vanish there.\nThis is right exactness of algebraic quotients,\nwith no completion. In particular $J_0=0$\nin the first three rows of (RB3).\n\nFor $C^*$ use the surjection onto $D_-$ of\n(RI2), constructed in (RI11) by transposing\nthe lower evaluation maps, or given by the\ninverse of the induced lower isomorphism in\nthe last section of chapter 42 when using the\njoint map there. For each smaller\n$S_-$ of even signature and size $N-2$, its\nsource in (RI2) is the scalar coinvariant of\nthe polynomial tensor in (RB13).\nThe $A$ relations on the first\npolynomial factor with $X$ commute with the\n$S_-$ relations on both polynomial factors,\nby the actual block actions. Their simultaneous\nquotient is the quotient by the sum of the\ntwo relation spaces. Taking first the $A$\nrelations, then the $S_-$ relations, gives\nexactly the two successive algebraic lifts\nof V5. By (RB16) their sum over the smaller\nsignatures maps onto $J_0$.",
+      "uses": [
+        "UnitarySecondPairMap",
+        "UnitaryFibreOnto",
+        "UnitaryScalarCokernel",
+        "UnitaryBlockWaves",
+        "ACV5",
+        "JAMSLemma84",
+        "JAMSLemma103",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Filter the last polynomial lift as in V7a.\nIts graded space is a quotient of the balanced\nsymbol module with last moment $z^*z$ through\na space of dimension $N-2$. Every $(N-1)$-minor\npulls back to the zero polynomial by expansion\nof a product minor. It annihilates this graded\nmodule even in the presence of nilpotents.\nThe filtration is good by the invariant generators\nof V5l, also at $N-2=0$. Use the direct sum\nand its image on $J_0$. In the last row of\n(DC2) the first column of the final shape is\n$p$ and $m=N+p$, so every doubled top point\nhas rank $N$. At least one $(N-1)$-minor is\ninvertible locally there. At $N=2$ these minors\nare the entries. This proves the top vanishing\nin (RB1) without assertions about the orbits\nor regularity of a smaller descent.",
+      "uses": [
+        "UnitarySecondPairMap",
+        "UnitaryFibreOnto",
+        "UnitaryScalarCokernel",
+        "UnitaryBlockWaves",
+        "ACV5",
+        "JAMSLemma84",
+        "JAMSLemma103",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

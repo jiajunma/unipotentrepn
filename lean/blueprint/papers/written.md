@@ -33,11 +33,34 @@ proved for homogeneous lines and boundary of codimension
 at least two. In the determinant cover keep the sheet
 through [the parity calculation](lifts/signature-obstruction.md).
 
+At the good painted steps of A-2.1 use [I83–87](lifts/doubled-pairs.md).
+The [two maps and the reciprocal pairing](../src/chapters/written_rallisbound.tex)
+give a map from the actual second quotients whose cokernel
+has zero top rank. Keep the smaller polynomial quotient of
+(RB16) separate from this positivity argument. Detect the
+first class before invoking the graph theorem.
+
+For the real upper bound [I77–80](lifts/real-cut.md)
+connect the ordered lift to [RO4–6](ac/real-flags.md).
+Use [the Schur calculation](ac/symmetric-derivative.md)
+and [the derivative quotient](ac/derivative-columns.md)
+on the same section. [The walk](ac/marked-walks.md)
+then gives one integer per distinct height and hence
+the same size bound as the marked cyclic construction.
+
+For both unitary rows start the upper bound at
+[the ordered lift](lifts/arrow-lift.md). The [orbit charts](lifts/arrow-charts.md)
+give the [two full-rank tests](lifts/arrow-opens.md) by a word
+estimate. At (UC8) use [I70](lifts/arrow-rank.md) to supply
+two independent actions on the existing simple. The
+[diagram injection](lifts/unitary-upper.md) proves (UC10).
+
 For the two unitary rows use [I33–37](lifts/unitary-columns.md)
 at [the type A application](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json).
-Only the leading symbol inequality and the double integral are
-needed for the good columns. Scalar flag insertions give positive
-columns for the paired bad heights.
+Use the leading symbol inequality and the double integral
+at the good columns. The [same scalar rank formula](lifts/scalar-ranks.md)
+gives the coefficient on the induced side of (UT7) and
+separates the flag insertions at paired bad heights.
 
 For the weak lower bound see [chapter 32, (DC3a)–(DC3j)](../src/chapters/written_paintedcycle.tex).
 [The ten claims](../../../sheaf/dag/nodes/DoubledRankInduction.json)

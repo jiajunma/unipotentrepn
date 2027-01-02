@@ -72,9 +72,27 @@ It is already trivial by the additive one-parameter groups of
 I44. The comparison I45–48 then gives uniqueness. This argument
 does not use the real flag count. For real matrices the same
 cyclic construction and the marked even moments give the
-lower bound. The current [type A node](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json)
-uses C-7.4 for the matching upper bound. The separate direct
-argument is [RO1–6](ac/real-flags.md) and [RW1–4](ac/marked-walks.md).
+lower bound. For the upper bound in the
+[type A node](../../../sheaf/dag/nodes/JAMSTypeAUnitarity.json)
+take **any** finite list of distinct pairs and apply
+[I54–66](lifts/arrow-opens.md) in the real row.
+[I77–80](lifts/real-cut.md) give the following comparison.
+
+1. The full orthogonal orbit and the divided line recover the
+   pair. The two parity lists decouple at the sheet test.
+   Keep both endpoint signs when deleting a cut by
+   [RO4–5](ac/real-flags.md).
+2. The [rectangular exchange](lifts/arrow-rank.md) gives one
+   bound at each cut. For the other use
+   [RG1–4](ac/symmetric-derivative.md) with
+   [RC3–5](ac/derivative-columns.md). Take the minors before
+   eliminating the extra variables. The excess one fixes
+   the sum of the two bits.
+3. [RW1–4](ac/marked-walks.md) and I80 inject the list into
+   the box of choices for the lower bound. Appending one
+   more class would contradict this bound on finite lists.
+   No cell decomposition or general packet count enters
+   this comparison.
 
 ### The two unitary rows
 
@@ -87,13 +105,28 @@ from the single doubled diagram in (UT12), with all intermediate
 signatures included in (UT7). Thus the positive test quotient
 itself has rank one, even at repeated widths. Insert the paired
 bad heights by trivial scalar characters on the individual
-complex linear blocks. The only numerical input about arbitrary
-competitors is the upper bound in I37. It is supplied there by
-the written C-2.15 argument. This does not require either
-the mixed bijection of C-2.16 or the identification of completed
-coinvariants in A-12.5.
+complex linear blocks. [I81–82](lifts/scalar-ranks.md) give the
+rank in (UT7) and the disjoint supports at each insertion by
+one specialization calculation on the actual symbol. The
+ideal test then uses I40. The only numerical input about arbitrary
+competitors is the upper bound in I37. It is now supplied
+by [I76](lifts/unitary-upper.md) directly on the pairs.
 
-### The lower bound for an occurring lift
+1. [I54–57](lifts/arrow-lift.md) form the internal reduction
+   by a **left** ideal and recover the original simple by
+   untwisted invariants.
+2. [I57a–62](lifts/arrow-charts.md) give the orbit fibre
+   and normal derivative rules. [I63–66](lifts/arrow-opens.md)
+   bound the word image on one normal layer. Test injections
+   and reverse surjections in their own polarizations.
+3. [I67–70](lifts/arrow-rank.md) give the rectangular
+   rank inequality and enlarge the acting group on the
+   existing simple. [I71–76](lifts/unitary-upper.md) read
+   adjacent drops and handle the terminal pair of odd
+   bits. This replaces the use of C-2.15 at I37.
+   It also avoids C-2.16 and A-12.5.
+
+### The lower bound before occurrence is known
 
 For the ordinary and starred good cases keep the lower bound
 in [(DC3)](../src/chapters/written_paintedcycle.tex) and the upper bound from (DC1) and (DC5)
@@ -102,9 +135,29 @@ separate until the comparison on each signed orbit. The new
 uses the actual scalar extensions and (9.38) with correction A06.
 The local computation (DC3a)–(DC3h) and the two reductions (DC3i)–(DC3j)
 give the same signed coefficient, counted once per normalized
-induction. The upper bound and the geometric double count still
-enter [D6](lifts/doubling.md). Nonvanishing requires the final
-detection step on the first orbit.
+induction. The [pair argument I83–87](lifts/doubled-pairs.md)
+uses this equality as follows.
+
+1. Supply the order on the preceding test space. The first
+   quotient is positive, possibly zero. Use that integral pair
+   as the source of the second quotient. The two applications
+   of (W4) bound the actual symbols.
+2. Start from the scalar image on the given split space in
+   [chapter 42](../src/chapters/written_scalarimage.tex).
+   Use the two onto fibre maps (RB11), reciprocal test (RB12)
+   and [factorization through both radicals](../../../sheaf/dag/nodes/UnitarySecondPairMap.json).
+   [The smaller term](../../../sheaf/dag/nodes/UnitarySmallerTerm.json)
+   has zero top rank even when the intermediate size is two.
+   This gives the required inequality of [chapter 39](../src/chapters/written_rallisbound.tex).
+3. Compare the two sums at each signed orbit. Use A-10.4 to
+   detect the first defect, and then the finite survival test
+   of A-4.10. Apply the polynomial graph theorem **after**
+   nonvanishing. On the original polynomial quotient use its
+   central scalar and I40–41 to kill the projection kernel.
+   Retain the positive radical quotient for the next step.
+
+This constructs the labelled pairs. The upper bound on the
+number of classes at a fixed signature is a separate input.
 
 ## The given representation and the pair
 

@@ -1,0 +1,93 @@
+{
+  "id": "ArrowColumnReduction",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/derivative-columns.md §RC3",
+  "statement": "After freezing the F rows, removal of the translated columns preserves the initial derivative rank d, the two orthogonal bits and equivariant simplicity on the remaining domain of dimension h=dim R−a.",
+  "stmt_deps": [
+    "ArrowDifferentialData"
+  ],
+  "proof_deps": [
+    "ArrowFlagOrbit",
+    "ArrowComponentRanks",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre"
+  ],
+  "bmsz": {
+    "issue": 613,
+    "scope": "On maps R to an ordered target with full upper shears and at most one orthogonal block, use an equivariantly simple strong differential module with both full rank tests. The two maxima are taken separately.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/mixed-rank.md",
+      "lean/blueprint/papers/ac/adjacent-unitary.md",
+      "lean/blueprint/papers/lifts/arrow-lift.md",
+      "lean/blueprint/papers/lifts/arrow-opens.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/blueprint/papers/lifts/arrow-rank.md",
+      "lean/blueprint/src/chapters/written_linearform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The derivative, flag and walk arguments in chapter 34 at (LF4)–(LF5), specialized to the given simple in lean/blueprint/papers/ac/derivative-columns.md §RC3.",
+  "proof": [
+    {
+      "text": "Now specify a single block $M$ and write $T=E\\oplus M\\oplus F$ in order. Let $a,d$ be as in RC2 with $P=E\\oplus M$. On fixing the position $A$ instead of $D$ we will bound $d$ from above. Put $h=r-a$ and let $b$ be the image count of the $M$ block. If this block is orthogonal, write $t$ for the Gram rank there, $\\alpha,\\beta$ for the two bits on the nondegenerate image and its residual orthogonal complement as in RG4.\n\nApply DL3 to the orbit of the map $A:R\\to F$, retaining all earlier variables as coefficients. Choose a complement to $\\ker A$ in $R$. Changes by a shear from $F$ to $P$ act by translations of the $P$-rows on this complement and fill those entries. Their differentials are locally nilpotent and have zero normal correction since the $A$ positions are fixed. Thus on the fibre they give the polynomial module in the translated entries tensored with their joint derivative kernel, by coefficient extraction as in UD4. The remaining positions are\n$$\n             (V_*,U_*):\\mathbf C^h\\longrightarrow E\\oplus M .\n$$\nThey attain the ranks prescribed by the original split image. Their derivative rank is $d$. Indeed the initial segment derivative test persists by UD1 because its entries commute with the $A$ positions and the orbit change preserves the tested rank. A minor meeting a removed column has a derivative of the polynomial factor in every term. Such minors act locally nilpotently and do not increase the maximum rank. Here and below a derivative matrix is sometimes transposed to use the same row and column labels as the positions.",
+      "uses": [
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On this remaining module the group on $E$, the diagonal group on $M$, the shears $M\\to E$ and $\\mathrm{GL}_h$ act with the ordinary pullback differentials. Use the normal determinant division in DL3. On the polynomial translation factor the diagonal changes act by vector fields, zero on its constants. The removed characters produce no freedom of choice. In particular the two bits in the orthogonal case can be read in the original orbit as follows. Split the image using a basis at the original point. The group on the nondegenerate part of the $M$ image acts there with the matching domain action and fixes the $F$ rows and their lifting columns. The other orthogonal group acts on the unused complement. These are the very same stabilizer elements on the remaining orbit. In successive normal kernels the determinants multiply, by the exact sequence of normal spaces of the base and the fibre on a transporter chart. The free translation directions add no normal space. Thus the bits after division agree.",
+      "uses": [
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Here is the simplicity check for this removal. The base action needed for DL3 uses only the diagonal groups at the cut, $Q_P\\times Q_F\\times\\mathrm{GL}(R)$. Omitting the shears from $F$ to $P$ preserves equivariant simplicity because all ordinary submodules are stable under these connected groups by their Lie operators. The stabilizer at $A$ acts on the polynomial factor and the remaining derivative kernel. Its copy of $\\mathrm{GL}(\\ker A)$ and $Q_P$ acts on the kernel as claimed. A column shear from the chosen complement into $\\ker A$ has field differentiating only the removed columns, hence acts trivially on the kernel after normal division. The remaining block action on the complement, paired with $Q_F$ preserving $\\operatorname{im} A$, commutes with the indicated action on the kernel. Its infinitesimal action on the kernel is zero, since it changes only the removed columns. By the stabilizer calculation in RC1 it acts there through commuting signs. Only one simultaneous sign can occur, since each eigenspace tensored with the polynomial factor is stable under the stabilizer and the coefficient algebra. DL3 now gives equivariant simplicity of the remaining module. If $A$ has rank zero, take the whole domain as its kernel.",
+      "uses": [
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The same reasoning applies in RC2 with the dual order and opposite side of the cut, using the free normal derivatives of the zero columns instead of a polynomial factor. In that case a shear changing a lift from the quotient by $R_D$ differentiates the surviving columns with coefficients in the zero columns, hence vanishes on the normal kernel. Partial exchange does not disturb stability of submodules under omitted shears. Their actions on the vector space still integrate the transported Weyl operators. In using DL3 with a coefficient Weyl algebra one can take its level $j$ to be Bernstein degree at most $2j$, so the action quadratics have level one, commutators lower level, and its graded ring is generated by the first level. The normal-kernel proof itself needs only the operator formulas.",
+      "uses": [
+        "ArrowFlagOrbit",
+        "ArrowComponentRanks",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
