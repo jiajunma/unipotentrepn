@@ -1,0 +1,72 @@
+{
+  "id": "UnitaryPrimeIncrement",
+  "kind": "statement",
+  "source": "A-2.1, (I39)–(I41), right multiplication and strict drop",
+  "statement": "For ordinary two-sided ideals $P\\subsetneq A\\subsetneq U$ with $P$ prime, a Growth bound of degree $d$ for $U/P$ implies $d>0$ and a Growth bound of degree $d-1$ for $U/A$. The multiplier in the one-step estimate acts on the right.",
+  "stmt_deps": [
+    "ClassicalCentralData"
+  ],
+  "proof_deps": [
+    "UnitaryGrowthConvention",
+    "ACN3"
+  ],
+  "bmsz": {
+    "issue": 386,
+    "scope": "Complex matrix Lie algebras of Table 2.1 and their products, at one exact central character or the corresponding matrix-invariant restriction. Keep the full group when it acts on the central data and use the connected group at an exact extension.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/finite-projection.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/CombUnipotent/AC/LinearDetection.lean",
+      "lean/CombUnipotent/Theory/MixedBoundPower.lean",
+      "lean/CombUnipotent/Theory/MixedBoundRegular.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthSteps.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthRecursion.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthTelescope.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthDrop.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryRanks.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryEstimates.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I39)–(I41), right multiplication and strict drop.",
+  "proof": [
+    {
+      "text": "The prime condition means that any two strictly larger two-sided ideals contain elements whose product lies outside $P$. Hence the quotient $R=U/P$ and its opposite are prime rings. The ring $R^{\\mathrm{op}}$ is right Noetherian by the left ascending chain condition on $U$. Apply ACN3 there with the trivial group and the nonzero ideal $A/P$. Injectivity of left multiplication there gives an $x\\in A$ such that\n$$\n   r x\\in P\\quad\\Longrightarrow\\quad r\\in P.\n$$\nThis is the right multiplier of Prime.regular in the original order. Nothing requires the image of $x$ to be invertible.",
+      "uses": [
+        "UnitaryGrowthConvention",
+        "ACN3"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Fix a finite test $V\\ni1$ and set $W=V+\\mathbf Cx$. Right multiplication by $x$ takes the image of $W^r$ in $U/P$ injectively into the image of $W^{r+1}$ there. Its image maps to zero in $U/A$ because $x\\in A$. The projection of the latter filtered piece in $U/P$ onto the corresponding piece of $U/A$ is surjective. Thus\n$$\n h_P(W,r)+h_A(W,r+1)\\le h_P(W,r+1).\n$$\nSum over $r=n,\\ldots,2n$. The powers increase since $1\\in W$. The bound with the single test $W$ now gives\n$$\n (n+1)h_A(V,n)\\le h_P(W,2n+1)\\le C_W 2^d(n+1)^d .\n$$\nFor $d=0$ this is impossible since the image of $1$ in $U/A$ is nonzero for every $n$. Otherwise divide by $n+1$. This gives the required integer constant for each $V$, as in increment, interval and drop.",
+      "uses": [
+        "UnitaryGrowthConvention"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Gelfand.?Kirillov|Goldie.?rank|primitive.?ideal|orbit.?method|group.?character.*distribution|nilpotent.*orbit|Kirillov.*orbit|Springer.?correspondence|highest.?weight.?module|Verma.?module|universal.?enveloping.?algebra.*basis|Poincar[eé].?Birkhoff",
+        "result": "Three hits, two comments on PBW and one comment on the term primitive ideal. No orbit dimension theorem from this query."
+      },
+      {
+        "query": "regular.?sequence|artin.?rees|associated.graded|Rees.?algebra|generic.?free|faithfully.?flat|Nakayama|Cohen.?Macaulay|formal.?completion",
+        "result": "457 hits on ideals, finite modules, flatness and graded constructions."
+      }
+    ]
+  }
+}

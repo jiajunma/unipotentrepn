@@ -12,10 +12,10 @@
     "MixedOperatorTop",
     "ACPB2",
     "ACPB3",
-    "UnitaryIdealPower",
-    "ACPairGrowth",
+    "UnitaryWordDetection",
     "UnitarySymbolEstimate",
-    "PBWFilteredBasis"
+    "UnitaryGrowthConvention",
+    "UnitaryCoreBound"
   ],
   "bmsz": {
     "issue": 649,
@@ -56,33 +56,25 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "The two relative projections and actual rank tests for A-2.1 in lean/blueprint/papers/lifts/mixed-cuts.md §I120.",
+  "proof_origin": "The relative lower bound in I120 by detection on a finite generating space without any compact action, with the full stable core retained.",
   "proof": [
     {
-      "text": "Let $D$ be any of the residual or linear image\nalgebras just obtained, $d'$ the dimension of\nits symbol top and $Z$ any nonzero finitely\ngenerated left module over it. Then\n$$\n                      2\\dim S(Z)\\ge d'\n$$\nfor its good symbol support $S(Z)$. In particular\nthe argument does not require an admissible compact\naction. To make this explicit take a finite\ngenerating space and its word filtration $Z_j$.\nChoose finitely many spanning Lie letters with\nnilpotent adjoint, allowing central letters.\nUse the root letters and the conjugates of the\nnegative simple root letters as in\nI40, so the coroot directions\nare spanned as well. On words of length at most\n$j$ each of these adjoints has power $qj+1$ zero\nfor one fixed $q$ by Leibniz. Put $c$ equal to\n$q$ times the number of letters. Ordered products\nof their adjoints through length $cj$ span all\nproducts on this word space, by sorting with\nshorter bracket terms. A word combination of\norder at most $j$ killing $Z_{cj}$ therefore has\nall iterated commutators killing $Z_0$. Moving\nit past any word proves it kills $Z$. Hence\nthe word image on $Z$ through level $j$ embeds\nin $\\operatorname{Hom}(Z_{cj},Z_{(c+1)j})$.",
+      "text": "Let $D$ be the residual or linear image algebra in the given relative flag calculation, $d'$ the ambient dimension of its prescribed top, and $Z$ a nonzero finite module in the sense of finite generation over $D$. The word map $U\\to D$ is onto this image with kernel the greatest stable ideal $I$ in the applicable convention. The PBW dimension of $U/I$ is $d'$. Thus $J=\\operatorname{Ann}_U Z$ is proper and contains $I$. No compact action on $Z$ is assumed.",
       "uses": [
         "MixedWordImage",
         "MixedOperatorTop",
         "ACPB2",
-        "ACPB3",
-        "UnitaryIdealPower",
-        "ACPairGrowth",
-        "UnitarySymbolEstimate",
-        "PBWFilteredBasis"
+        "ACPB3"
       ],
       "elementary": false
     },
     {
-      "text": "For $a=\\dim S(Z)$ this space has dimension\n$O((j+1)^{2a})$ by polynomial module growth.\nThe lower bound on the image is $c'(j+1)^{d'}$\nwith $c'>0$. Indeed its kernel upstairs is a\nproper two-sided ideal over the central evaluation.\nIntersect the finite list of full-group translates,\nwhich is finite by infinitesimal adjoint stability\non each word space. The intersection is in the\ngreatest stable ideal. Compare the diagonal map\nand lift independent symbol coordinates as in I39.\nThis proves the estimate, including $d'=0$.\nEquivalently here the intersection is already\nthe prescribed ideal, since each annihilator\ncontains that ideal. The same proof works for\nany nonzero subquotient by filtered Noetherianity.",
+      "text": "Take the word filtration on a finite generating space of $Z$, and write $a$ for the support dimension of its symbol. UnitaryWordDetection bounds the image of order $j$ in $U/J$ by the space of maps between the pieces at $4rj$ and $(4r+1)j$. The symbol estimate gives $O((j+1)^{2a})$ for its dimension. By UnitaryCoreBound the dimensions of the word pieces of $U/I$ are bounded by a fixed multiple of these dimensions. Indeed the intersection of all translates of $J$ is $I$, since $I$ is stable and contained in $J$ and the intersection is a proper stable ideal over the same central kernel. Hence $d'\\le2a$, also for $d'=0$. Filtered Noetherianity gives finite generation of submodules, so the same conclusion holds on every nonzero subquotient.",
       "uses": [
-        "MixedWordImage",
-        "MixedOperatorTop",
-        "ACPB2",
-        "ACPB3",
-        "UnitaryIdealPower",
-        "ACPairGrowth",
+        "UnitaryWordDetection",
         "UnitarySymbolEstimate",
-        "PBWFilteredBasis"
+        "UnitaryGrowthConvention",
+        "UnitaryCoreBound"
       ],
       "elementary": false
     }

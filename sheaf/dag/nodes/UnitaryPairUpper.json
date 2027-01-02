@@ -1,0 +1,87 @@
+{
+  "id": "UnitaryPairUpper",
+  "kind": "statement",
+  "source": "A-2.1, (I39)–(I41), a point witnessing the upper estimate",
+  "statement": "For a nonzero finitely generated pair with good symbol of nilpotent support $S(M)$, take $a=\\dim S(M)$. There is a point $x\\in S(M)$ with ambient connected orbit dimension $2a$. The quotient by the pair annihilator has a Growth bound of degree $2a$. In a skew row this witnesses the upper estimate with the doubled dimension convention of MixedBound.dimension.",
+  "stmt_deps": [
+    "ClassicalCentralData",
+    "ACSymbol"
+  ],
+  "proof_deps": [
+    "ACB2",
+    "ACOrbitHalves",
+    "JosephDimension",
+    "ACPairGrowth",
+    "UnitaryGrowthConvention",
+    "ACL2"
+  ],
+  "bmsz": {
+    "issue": 386,
+    "scope": "Complex matrix Lie algebras of Table 2.1 and their products, at one exact central character or the corresponding matrix-invariant restriction. Keep the full group when it acts on the central data and use the connected group at an exact extension.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/finite-projection.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/ac/detection.md",
+      "lean/CombUnipotent/AC/LinearDetection.lean",
+      "lean/CombUnipotent/Theory/MixedBoundPower.lean",
+      "lean/CombUnipotent/Theory/MixedBoundRegular.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthSteps.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthRecursion.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthTelescope.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGrowthDrop.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryRanks.lean",
+      "lean/CombUnipotent/Theory/MixedBoundGeometryEstimates.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, (I39)–(I41), a point witnessing the upper estimate.",
+  "proof": [
+    {
+      "text": "The symbol support is a closed invariant finite union of compact-complex nilpotent orbits. Its maximal dimension $a$ is attained on one orbit, since the dimension of a finite union is the maximum. The full compact action can split the orbits for an identity subgroup into finite families of the same dimension. At a point $x$ on an orbit of dimension $a$, the two off-diagonal blocks of $\\operatorname{ad}x$ have equal rank in the compact and complementary directions by the trace pairing. Thus the ambient orbit dimension is $2a$, also for the zero orbit and for products.",
+      "uses": [
+        "ACB2",
+        "ACOrbitHalves",
+        "JosephDimension"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Set $J=\\operatorname{Ann}_U M$. This is proper, and the finite-word detection argument of ACPairGrowth gives $\\dim V(\\operatorname{gr}J)\\le2a$. By UnitaryGrowthConvention the exponent $n=2a$ works for every finite-dimensional test subspace containing one. This uses the symbol of the pair, and requires no equality between the annihilator variety and its saturation at this point.",
+      "uses": [
+        "ACPairGrowth",
+        "UnitaryGrowthConvention"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For columns $c_j$ of the skew matrix $x$, the alternating sum $c_1-c_2+\\cdots$ counts one per odd chain and zero per even chain. Hence the alternating correction in MixedBound.cost gives $\\sum c_j^2-\\epsilon\\sum_j(-1)^{j+1}c_j=2\\dim\\mathfrak g_x$ with $\\epsilon=1,-1$ in orthogonal and symplectic type respectively. Therefore MixedBound.dimension on these columns is $2\\dim\\mathfrak g-2\\dim\\mathfrak g_x=4a=2n$. Terminal zero columns change nothing. This proves the numerical comparison for the compact-finite pair. For a linear orbit the analogous actual dimension uses $\\dim\\mathfrak{gl}_x=\\sum c_j^2$ and one adds dimensions over all factors.",
+      "uses": [
+        "ACL2",
+        "JosephDimension"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Gelfand.?Kirillov|Goldie.?rank|primitive.?ideal|orbit.?method|group.?character.*distribution|nilpotent.*orbit|Kirillov.*orbit|Springer.?correspondence|highest.?weight.?module|Verma.?module|universal.?enveloping.?algebra.*basis|Poincar[eé].?Birkhoff",
+        "result": "Three hits, two comments on PBW and one comment on the term primitive ideal. No orbit dimension theorem from this query."
+      },
+      {
+        "query": "regular.?sequence|artin.?rees|associated.graded|Rees.?algebra|generic.?free|faithfully.?flat|Nakayama|Cohen.?Macaulay|formal.?completion",
+        "result": "457 hits on ideals, finite modules, flatness and graded constructions."
+      }
+    ]
+  }
+}

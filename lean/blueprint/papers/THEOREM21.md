@@ -35,7 +35,7 @@ the precise objects shared between the three family arguments.
    [I191–194](lifts/rank-euler.md) at maximum bracket rank. The direct proof
    needs no regular conjugation chart.
    Use the finite projection of [I178–179](lifts/finite-projection.md)
-   on the symbol itself. Apply I39–41 to pass from the ideal
+   on the symbol itself. Match [the growth convention](../../../sheaf/dag/nodes/UnitaryGrowthConvention.json) and [the finite core bound](../../../sheaf/dag/nodes/UnitaryCoreBound.json). For ordinary primes use [right multiplication](../../../sheaf/dag/nodes/UnitaryPrimeIncrement.json) and [ordered products](../../../sheaf/dag/nodes/UnitaryProductPower.json). For pairs use [detection on a single layer](../../../sheaf/dag/nodes/UnitaryWordDetection.json) and [the maximal orbit dimension](../../../sheaf/dag/nodes/UnitaryPairUpper.json). Apply I39–41 to pass from the ideal
    to the symbol bound for competitors and back to annihilation
    for constructed simple pairs. In I35–36 apply these steps directly
    with [the transpose identity](../../../sheaf/dag/nodes/ACPB3.json).
