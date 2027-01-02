@@ -150,6 +150,24 @@ central scalar before applying the rank test.
 For [I88–90](lifts/good-records.md) and (PT3)–(PT5)
 first implement the cuts at a **fixed** ordered signature.
 Keep both tests as existentials on a set of terms.
+For [I164–167](lifts/record-lines.md) take the actual preceding
+symbol or its zeroth layer at a surviving signed orbit. Form
+[Line](../../CombUnipotent/Analysis/IntegralMarkLine.lean)
+using the ordinary fibre and the scalar on its stabilizer.
+Use [Survives](../../CombUnipotent/Analysis/IntegralMarkSurvival.lean)
+on the full preimage of the complementary group. At excess one
+evaluate its generator after the input twist. The vacuum in
+this test is on the source. Then use Line.survives_iff and
+[Line.action](../../CombUnipotent/Analysis/IntegralMarkOutput.lean)
+on the partner extending by the identity. In $M$ divide by the
+target root in [the vacuum formula](../../CombUnipotent/Analysis/IntegralMarkVacuum.lean)
+before testing the sign. The first two lengths suffice for
+I167. This route requires neither the whole integral power
+array of [Reading](../../CombUnipotent/Analysis/IntegralMarkReading.lean)
+nor the half-trace comparison on arbitrary lines. The longer
+route remains available in [M1–M5](ac/marks.md). The use on
+the actual recursive symbols remains to be formalized.
+
 When starting from a painting, use the
 [alternating inverse](../../CombUnipotent/MYD/CMDescentTotal.lean),
 [selection on descent](../../CombUnipotent/MYD/Primitive.lean)

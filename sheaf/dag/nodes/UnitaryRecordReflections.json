@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryRecordReflections",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/record-lines.md §I166",
+  "statement": "The actual line action gives the two length-one tests, the transport of shorter reflections to length two, and the total phase of PT4, using one root in the metaplectic pair.",
+  "stmt_deps": [
+    "JAMSMarkedData",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "UnitaryRecordKernel",
+    "ACV4",
+    "ACD1"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "The A-2.1 good records of I88 with all compact components, the prescribed genuine sector and signs. I164 assumes a single line class at a given signed representative. I165–166 use T1 at excess zero or at excess one with a one-dimensional ordinary orthogonal complement. I167 uses the predictions on the actual I87 constructions with PT3, before reverse polynomial uniqueness.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/CombUnipotent/Analysis/IntegralMarkLine.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkOutput.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkSurvival.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkVacuum.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkReflect.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct use of the line quotient and its reflection traces for the actual records in lean/blueprint/papers/lifts/record-lines.md §I166.",
+  "proof": [
+    {
+      "text": "At an ordinary orthogonal target, a reflection on a primitive\nlength-one line fixes the entire quotient by $\\ker x$. In\n(I165) take $i=1$. The target vacuum is trivial. Thus the\nnew length-one pair is unmarked before the outer characters.\nA post-twist by the negative determinant reverses just the\nsecond scalar. A final total determinant reverses both.\nFor a missing factor record zero, with no scalar test.\nFor a present factor record its multiplicity times the scalar.\nThis also gives the rules at a definite group. The two seed\nlines of $B$ give $(1,0)$ and $(0,-1)$ before a final twist.\nOn empty $D$ there is no choice of determinant.\n\nAt an alternating target take a reflection acting throughout\na primitive length-two chain. Its partner acts on the\ncorresponding surviving length-one factor of the source.\nThe reflection has determinant $-1$ on the positive grading\nof the target, since such a chain has exactly one positive\nbox. Divide the output by $\\rho$, the chosen positive-grade\ndeterminant root in $M$ and one in $C$. If $(u,v)$ is the\n**original** source signature then V4 gives the value\n$$\n           (-1)^{(u-v+\\eta)/2}\\chi(i),\\qquad\n           \\eta=0\\text{ in }C,\\quad \\eta=1\\text{ in }M.\n                                                               \\tag{I166}\n$$\nIndeed in $M$ the vacuum divided by the normalization is\n$\\rho^{-(u-v)-1}$. The exponent is even, so both lifts give\nthe same answer. In $C$ it is the integer determinant power\n$-(u-v)/2$. In either case a negative exponent gives the same\nparity. The partner is the identity on any unused line.\nThe input twist has already been included in $\\chi$. Thus in\na strict step *each* present length-one reflection of the input\ncan be tested on the output.",
+      "uses": [
+        "UnitaryRecordKernel",
+        "ACV4",
+        "ACD1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the full phase in (PT4), a reflection on an alternating\nprimitive factor of length $2h$ has determinant $(-1)^h$\non the positive grade. In the move to an orthogonal target\nof signature $(P,Q)$ use (I165) on its partner in length\n$2h+1$. Restoring the source normalization and multiplying\nby its vacuum gives the power $(P-Q+\\eta)/2$ on the alternating\nprimitive determinant with the additional factor $h$ in the\nexponent, where $\\eta=1$ for $B$ and zero for $D$.\nThe normalization and the vacuum use the same root. Thus\nthe two steps act on the intermediate marks by $T$ to power\n$$\n \\frac{u-v+\\eta}{2}+\\frac{P-Q+\\eta}{2}\n          \\equiv \\frac{a-b}{2}\\pmod 2 ,\n \\qquad a=P-2m+v,\\quad b=Q-2m+u .\n$$\nHere $T$ reverses the marks in lengths $2\\bmod 4$. The\ndifference is $u-v+\\eta$, even also at a tie. At odd length\n$2h+1$ the two orthogonal block determinants on a chain\nof positive bottom sign give exponents $h+1,h$, interchanged\nfor negative bottom. This accounts for the further outer\ntwists. None of these tests requires a choice of marks on\nzero factors.",
+      "uses": [
+        "UnitaryRecordKernel",
+        "ACV4",
+        "ACD1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

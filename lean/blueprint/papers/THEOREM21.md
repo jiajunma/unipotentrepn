@@ -174,7 +174,11 @@ uses this equality as follows.
    Retain the positive radical quotient for the next step.
 
 Use [the records](lifts/good-records.md) to separate construction
-and exhaustion. For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
+and exhaustion. For the [single-line test](lifts/record-lines.md)
+read the stabilizer action on each occurring term by trace.
+At excess zero the [length-two reflection](../../../sheaf/dag/nodes/UnitaryRecordReflections.json)
+gives the shorter length-one reflection including the input twist.
+For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
 the positive first cut at a tie recovers the two ordered
 signature coordinates in (PT5). The two positive tests
 need not hold on a common term. Cancel the twists before

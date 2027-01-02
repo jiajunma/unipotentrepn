@@ -55,6 +55,10 @@ on the whole normalized pair. The number of roots per layer and
 the number of scalar extensions are independent factors.
 
 Use [I88–92](lifts/good-records.md) for the parameters.
+[I164–167](lifts/record-lines.md) read the ordered group and the
+twists directly on the [actual lines](../../../sheaf/dag/nodes/UnitaryRecordLine.json).
+At a tie one unused reflection decides survival. At excess
+zero length two gives the shorter length-one signs.
 In ordinary type the two [positive cuts and recovery](../src/chapters/written_tailtests.tex)
 give distinct simple pairs by the reverse correspondence.
 In starred type every competitor meets a signed top and

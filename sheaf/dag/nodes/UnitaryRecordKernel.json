@@ -1,0 +1,87 @@
+{
+  "id": "UnitaryRecordKernel",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/record-lines.md §I165",
+  "statement": "At the prescribed excess and sector one source line contributes one line with action (I165) exactly for no complement or for positive reflection on the unused orthogonal line. A signed target determines its source and cut at the fixed signatures, preserving multiplicity at most one.",
+  "stmt_deps": [
+    "JAMSMarkedData",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "UnitaryRecordLine",
+    "JAMSLemma43",
+    "GeometricLiftOnFibres",
+    "GeometricLiftKernels",
+    "ACD1",
+    "ACM3",
+    "ACV4"
+  ],
+  "bmsz": {
+    "issue": 368,
+    "scope": "The A-2.1 good records of I88 with all compact components, the prescribed genuine sector and signs. I164 assumes a single line class at a given signed representative. I165–166 use T1 at excess zero or at excess one with a one-dimensional ordinary orthogonal complement. I167 uses the predictions on the actual I87 constructions with PT3, before reverse polynomial uniqueness.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/CombUnipotent/Analysis/IntegralMarkLine.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkOutput.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkSurvival.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkVacuum.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkReflect.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct use of the line quotient and its reflection traces for the actual records in lean/blueprint/papers/lifts/record-lines.md §I165.",
+  "proof": [
+    {
+      "text": "Let $x=f^*f$ be the proposed target and $y=ff^*$ the source,\nwith $f$ in the corrected polarization and with nondegenerate\nimage. Keep the two covers and use the compact vacuum characters\n$\\zeta_t,\\zeta_s$ of V4. For a line at $y$\nwith character $\\chi$ use any prescribed input twist in $\\chi$.\nAssume the source sector matches the vacuum. In the notation of\nT1, the relations on the line for the\nsource kernel are\n$$\n               (\\zeta_s(h)\\chi(h)-1)v,\\qquad h f=f .\n$$\nOne nonzero scalar kills the whole quotient. If every scalar\nis zero the original line maps isomorphically onto the quotient.\nOn that line the target element $k$ has action\n$$\n             \\zeta_t(k)\\zeta_s(i)\\chi(i),\\qquad i f=f k .\n                                                               \\tag{I165}\n$$\nHere $k$ stabilizes $x$. The map it induces on the quotient by\n$\\ker x$ extends by the identity on $D=(\\operatorname{im} f)^\\perp$,\nso such an $i$ exists by the exact sequence of A-4.3. Different\nchoices differ by the source kernel. This proves independence,\nincluding the two choices of sheet. These are the line quotient\nand the action of the partner.\n\nUse the signed descent of M3. Shortening each\ntarget chain keeps its bottom sign because the bottom vector\ndies in the quotient and the next sign is reversed by $f$.\nAdd the signs on $D$ in source length one. Conversely such\na match gives an embedding of the quotient with its form and\nhence the joint point by A-4.3. At fixed ordered signatures\nthe difference of the source signature and that of the shortened\ntarget is exactly the pair of counts on $D$.",
+      "uses": [
+        "UnitaryRecordLine",
+        "JAMSLemma43",
+        "GeometricLiftOnFibres",
+        "GeometricLiftKernels",
+        "ACD1",
+        "ACM3",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* With no complement, the source kernel is just the deck kernel.\n  The matching condition gives one copy. This applies also on\n  the zero space with a genuine character.\n* With excess one in the records the source is ordinary orthogonal.\n  There is one unused nonisotropic line of one sign in length\n  one. Its reflection generates the entire kernel and the\n  source vacuum is trivial. A reflection in any such line gives\n  the same scalar, since the primitive orthogonal group acts\n  transitively on nonisotropic lines of that sign by orthogonal\n  completion. There is one copy exactly for scalar $+1$. An\n  input total determinant reverses this test.\n\nThere are no other multiplicities at this step. The fixed target\nrecovers the shortened signed diagram and the complement counts,\nand hence a unique source signed diagram. A source line and\na fixed allowed cut determine a unique output, by extending\nthe surviving chains and filling the length-one counts at the\nrequired signature. If two cuts are possible they give different\ncounts in length two. This proves the multiplicity assertion\ninductively from the one-line seeds, allowing an empty prediction.\nExistence of at least one term still uses the range tests (PT3)\nor the prescribed starred tail in I90.",
+      "uses": [
+        "UnitaryRecordLine",
+        "JAMSLemma43",
+        "GeometricLiftOnFibres",
+        "GeometricLiftKernels",
+        "ACD1",
+        "ACM3",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
