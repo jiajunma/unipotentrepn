@@ -1,0 +1,70 @@
+{
+  "id": "UnitaryJointFactor",
+  "kind": "statement",
+  "source": "A-2.1, the fixed joint fibre in JAMS 8.12 and (J5)",
+  "statement": "Fix a target top x₀ and impose f*f=x₀ and the source bound on y=ff*. Over every commutative complex algebra the tautological f kills ker x₀, even for positive excess. It factors uniquely through a graded isometric embedding of U=W/ker x₀ with the twisted grading and form of 4.3.",
+  "stmt_deps": [
+    "JAMSGoodDescent",
+    "JAMSCommutativeLift"
+  ],
+  "proof_deps": [
+    "ACJ1",
+    "JAMSLemma43"
+  ],
+  "bmsz": {
+    "issue": 53,
+    "scope": "All regular isometry descents of J1 in the six isometry types, including d=0, equal first columns with positive excess, empty target fibre, and full compact preimages. The affine fibre is taken over the original source orbit bound.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/CombUnipotent/AC/Geometry.lean",
+      "lean/CombUnipotent/AC/FibreMove.lean",
+      "lean/CombUnipotent/AC/FibrePartner.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the fixed joint fibre in JAMS 8.12 and (J5).",
+  "proof": [
+    {
+      "text": "Write $q:W\\to U$, $L=\\ker x_0$, $r=\\operatorname{rank}x_0$, $r_2=\\operatorname{rank}x_0^2$. Give $U$ the reversed quotient grading and $B_U(q a,q b)=B_W(a,x_0b)$. The form is nondegenerate with the symmetry and grading multiplier of $V$. Work over any commutative complex algebra by extending all constant matrices. Choose a fixed homogeneous lifting $s:U\\to W$ of $q$ (reversing the new grading). Set $j=fs$. From $f^* f=x_0$ we have $B_V(fa,fb)=B_U(qa,qb)$. Thus $j$ is an isometry onto a split summand. Let $\\pi=j^\\sharp$ be its ordinary bilinear adjoint between spaces of the same symmetry. Then $\\pi j=1$, $\\pi f=q$. In particular $fL$ lies in $\\ker\\pi$. For zero excess $j$ is square with a left inverse, hence invertible by determinants. This settles that case.",
+      "uses": [
+        "ACJ1",
+        "JAMSLemma43"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For positive excess the equality of the first two columns means there are no rows of length one. Hence $L\\subseteq\\operatorname{im}x_0$, by reading the last vector of each chain. We have $\\pi y f=q x_0$, a constant map of rank $r_2$ because the kernel of $q$ on $\\operatorname{im}x_0$ is $L$. Choose $a_1,\\ldots,a_{r_2}\\in W$ and forms $\\ell_i$ on $U$ dual on the independent vectors $q x_0 a_j$. If $\\pi y w=0$, apply the rows $\\ell_i\\pi$ and one further arbitrary row $c$ on $V$ to the columns\n$$\n y f a_1,\\ldots,y f a_{r_2},\\,y w .\n$$\nThe determinant is $c(yw)$ by the identity block and zero last column above it. It vanishes by expansion in the $(r_2+1)$-minors of $y$, which belong to the reduced source bound ideal by J1. This uses the equations in the coefficient ring. It works also with an empty identity block. Thus $\\operatorname{im}y\\cap\\ker\\pi=0$. But $fL\\subseteq f x_0 W=y f W$, so $fL=0$.",
+      "uses": [
+        "ACJ1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now $a-s q a\\in L$ gives $f=j q$. Uniqueness follows from surjectivity of $q$. Every step is a matrix identity on the given algebra, so the factorization applies to the universal point of the scheme without reducing its coordinate ring first.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      },
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      }
+    ]
+  }
+}

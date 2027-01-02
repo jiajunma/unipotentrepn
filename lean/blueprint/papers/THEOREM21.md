@@ -111,6 +111,10 @@ for [uniqueness](../../../sheaf/dag/nodes/HoweCorrespondence.json),
 for [the actual quotient maps](../../../sheaf/dag/nodes/ACV6.json),
 and [the signed classes](../../../sheaf/dag/nodes/UnitaryRecordPairs.json)
 for occurrence and injectivity of the polynomial projection.
+In [J5](../../../sheaf/dag/nodes/ACJ5.json) use
+[the fixed fibre](../../../sheaf/dag/nodes/UnitaryJointScheme.json),
+[its Cayley transporter](../../../sheaf/dag/nodes/UnitaryIsometryChart.json)
+and [evaluation on both sheets](../../../sheaf/dag/nodes/UnitaryJointEvaluation.json).
 
 ## Start at chapter 8
 

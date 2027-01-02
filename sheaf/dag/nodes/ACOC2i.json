@@ -7,9 +7,9 @@
     "ClassicalCompactData"
   ],
   "proof_deps": [
-    "FiniteWickMoment",
-    "ACFA1",
-    "ACC1"
+    "UnitarySlotPairings",
+    "ACC1",
+    "UnitarySlotVanishing"
   ],
   "bmsz": {
     "scope": "One complex orthogonal and one complex symplectic space, both orders, full groups and invariant centers, trace moment pairing, Weyl relations [u,v]=ω(u,v).",
@@ -22,32 +22,22 @@
     "corrections": [],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/parabolic/reduction.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Direct full-group application of the compact slot proof. The ungraded matrix group here is larger than the grade centralizer of the real pair.",
   "proof": [
     {
-      "text": "Take the full orthogonal or symplectic group of $V$ in unitary\ncoordinates, with the compatible antiunitary $J$ of square\n$1$ or $-1$. For the orthogonal case take a matrix $T$ of\nindependent real coordinate variables. For the symplectic\ncase take a matrix in paired bases of blocks\n$$\n              \\begin{pmatrix}a&b\\\\-\\bar b&\\bar a\\end{pmatrix}\n$$\nwith separate real coordinate variables for the real and\nimaginary parts of each $a,b$. At real values $T$ commutes\nwith $J$. Write $T=UP$ with $P$ the positive semidefinite\nsquare root of $T^\\dagger T$. This root commutes with $J$\nby the real polynomial on its finite spectrum. The isometry\n$Pv\\mapsto Tv$ commutes with $J$ and extends to a unitary\ncommuting with $J$ by matching real or quaternionic bases\non the complements. Thus $U$ lies in the compact form.",
+      "text": "Choose a complex basis in which $B_V$ is the identity form or the standard alternating matrix. In these coordinates the full complex isometry group contains the **full** real orthogonal group or the compact symplectic group, respectively. Apply UnitarySlotPairings in this one block. Its complete pair tensors, with all dual slots converted by the form, are made from the matrix of the form and its inverse up to sign. Each is already invariant for the full complex group by the isometry equation. Thus restriction gives exactly the same invariant subspaces as the complex group. For a nonempty list in a zero space the tensor space is zero, and in degree zero it is the scalar line.",
       "uses": [
-        "FiniteWickMoment",
-        "ACFA1",
+        "UnitarySlotPairings",
         "ACC1"
       ],
       "elementary": false
     },
     {
-      "text": "If $v\\in V^{\\otimes m}$ is fixed by that compact form, then\n$$\n \\langle v,T^{\\otimes m}v\\rangle\n       =\\langle v,P^{\\otimes m}v\\rangle\\ge0 .\n$$\nFor $v\\ne0$ there is strict positivity at $T=1$. By GQ1\nthe matrix $L(T^{\\otimes m})$ is injective on the invariant\nsubspace. On the other hand its range lies in the span of\nthe pair tensors. With real entries the covariance without\nconjugation is\n$L(T_{ij}T_{kl})=\\delta_{ik}\\delta_{jl}$. In paired\ncoordinates write $J_0$ for the block diagonal matrix with\nblock $\\left(\\begin{smallmatrix}0&1\\\\-1&0\\end{smallmatrix}\\right)$.\nThen this covariance is $2(J_0)_{ik}(J_0)_{jl}$. Indeed\nonly a variable and its conjugate within one block pair\nnontrivially, giving $2$ for $a,\\bar a$ and $-2$ for\n$b,-\\bar b$. Every term of GQ1 thus separates into a\nproduct of pair tensors on the output indices and a scalar\ndepending on the input indices. Each output tensor is\ninvariant under the full complex group, as it is a product\nof inverse forms up to scalars. Comparing dimensions now\nshows that the compact and complex fixed spaces are both\nthis span. The empty tensor gives the unit. For $V=0$\nall positive powers vanish.",
+      "text": "In the polynomial algebra on the full space $\\operatorname{Hom}(W,V)$ use the basis of $W$ as passive indices. Symmetrize the coefficient tensors and evaluate. Every contraction is $B_V(fu,fv)=B_W(u,f^*fv)$ and every pairing becomes a product of them. Since $B_W$ is invertible, the quadratic span is exactly the span of the entries of $f^*f$. Odd degrees give zero. This uses no orientation generator or restriction on the rank of $f$. The full orthogonal sign changes used in UnitarySlotVanishing belong to the group at this step.",
       "uses": [
-        "FiniteWickMoment",
-        "ACFA1",
-        "ACC1"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "For the polynomial algebra on $\\operatorname{Hom}(W,V)$\ntake symmetric tensors by averaging permutations. Contraction\nof two $V$ indices gives a matrix entry of the pullback\nform on $W$, equivalently an entry of $x=f^*f$ when a\nnondegenerate form identifies $W$ and its dual. Hence these\nentries generate the invariant algebra in degree two,\nand every odd invariant is zero. This proof includes\northogonal reflections. It uses only moments of polynomials\non finite-dimensional vector spaces.",
-      "uses": [
-        "FiniteWickMoment",
-        "ACFA1",
-        "ACC1"
+        "UnitarySlotPairings",
+        "ACC1",
+        "UnitarySlotVanishing"
       ],
       "elementary": false
     }

@@ -1,0 +1,65 @@
+{
+  "id": "UnitaryIsometryChart",
+  "kind": "statement",
+  "source": "A-2.1, the fixed joint fibre in JAMS 8.12 and (J5)",
+  "statement": "For complex spaces U,V with perfect bilinear forms of the same symmetry, the scheme of isometries from U into V admits a rational choice of transporter from each given embedding to nearby embeddings. The scheme is reduced. This holds also for grading-preserving embeddings when the grading multipliers agree.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [
+    "ACFA3"
+  ],
+  "bmsz": {
+    "issue": 54,
+    "scope": "Finite complex bilinear spaces with the same symmetry and, in the graded case, the same multiplier. This applies to the source V and the reversed quotient U of 4.3.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/regular.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/CombUnipotent/AC/Geometry.lean",
+      "lean/CombUnipotent/AC/FibreMove.lean",
+      "lean/CombUnipotent/AC/FibrePartner.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, the fixed joint fibre in JAMS 8.12 and (J5).",
+  "proof": [
+    {
+      "text": "Write $\\sharp$ for the bilinear adjoints, so $\\sharp$ reverses products and is involutive on these spaces. Let $i:U\\to V$ be a complex point with $i^\\sharp i=1$. For the variable $j$ with $j^\\sharp j=1$ set\n$$\n M=(j+i)/2,\\quad L=(j-i)/2,\\quad\n C=M^\\sharp M,\\quad P=M C^{-1}M^\\sharp,\\quad A=L C^{-1}M^\\sharp.\n$$\nInvert $\\det C$, which is one at $j=i$. Then $P$ is the self-adjoint projection onto the image of $M$, and $AM=L$. Expanding the two isometry identities gives $M^\\sharp L+L^\\sharp M=0$, whence $PA+A^\\sharp P=0$. Therefore\n$$\n X=A-A^\\sharp(1-P),\\qquad X^\\sharp=-X,\\qquad XM=L .\n$$\nAll these identities hold in the indicated localization. When the maps respect gradings, so do their adjoints since the two multipliers agree.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Invert also $\\det(1-X)$, again one at the base point. Now $(1-X)j=(1+X)i$, and\n$$\n g(j)=(1-X)^{-1}(1+X),\\qquad g(j)i=j,\\qquad g(j)^\\sharp g(j)=1.\n$$\nIndeed $1+X$ is the adjoint of $1-X$, and the two commute. This gives an explicit regular transporter on a principal neighborhood including the case $U=0$. Its value at $i$ is the identity. No completion of an orthogonal basis varying with $j$ is needed.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "If a polynomial on the embedding scheme vanishes at all complex points, substitute $(1-Y)^{-1}(1+Y)i$ for a variable skew endomorphism $Y$ of $V$, preserving the grading when required. This is a rational function of independent linear coordinates. After denominators are cleared the polynomial is zero identically, since it vanishes wherever $\\det(1-Y)\\ne0$ and the determinant is one at zero. This follows also by multiplying by that determinant and using the univariate identity in each coordinate. Substitute the actual $X$ in the localized ring just constructed. The polynomial therefore vanishes on this neighborhood as a ring element. Such neighborhoods cover all closed points and a finite subcover suffices by the affine ideal criterion. Hence the polynomial is zero in the original ring. This proves reducedness. An embedding scheme with no complex point has zero coordinate ring by the same criterion.",
+      "uses": [
+        "ACFA3"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      },
+      {
+        "query": "nilradical.*deriv|nilpotent.*deriv|jacobian.*smooth|dimension.*finite.*extension|exists.*noetherNormalization|Nullstellensatz|ideal.*minimal.prime|integralClosure.*finite|integralClosure.*module|isDedekindDomain.*localization|symbolicPower|krull.*principal|jacobi.*identity|exists_isTracking",
+        "result": "99 matching lines on local algebra and polynomial identities."
+      }
+    ]
+  }
+}
