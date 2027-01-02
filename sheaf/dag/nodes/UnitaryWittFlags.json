@@ -1,0 +1,73 @@
+{
+  "id": "UnitaryWittFlags",
+  "kind": "statement",
+  "source": "A-2.1, compact flags and integration in XI4–7",
+  "statement": "For the full isotropic flag and the XI1 Witt frame, its stabilizer is P=M₀AN. Multiplication K×A×N → G is a smooth bijection with smooth inverse, and the diagonal parameters are the logarithms of the successive leading column lengths. Projection to the matrix group suffices for all heights on a cover.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "ClassicalRadialWords",
+    "ACC1",
+    "ACFA5"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "The six ordinary and starred isometry types in XI1, with the full matrix compact group and all prescribed preimages. Isotropic flags have every dimension through the Witt index over the indicated real division algebra.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaQuotient.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactCayleyBasic.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact flags and integration in XI4–7.",
+  "proof": [
+    {
+      "text": "Use the positive metric of XI1 and write the form as $v^*Bw$ with $B^*=\\sigma B$ and $B^*B=1$. For an isotropic flag choose a positive orthonormal list $u_i$ adapted to it by successive subtraction of the predecessors on the right. The list $B^*u_i$ is orthonormal, orthogonal to the first, and $u_i^*B(B^*u_j)=\\delta_{ij}$. The mates are mutually isotropic since $B^2=\\sigma$. Their joint perpendicular with the first list is $B$-stable. Its form has exactly the middle type of XI1 by subtracting the hyperbolic planes. Match that perpendicular by the definite or single skew quaternionic frame there. This gives an element of the full compact group matching the standard Witt frame with the chosen one, including both families of maximal planes in equal positive real signature.",
+      "uses": [
+        "ClassicalRadialWords",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Preserving the flag implies preserving its orthogonal flag for the form. These nested spaces give precisely the upper block triangular condition in the order of XI1. The diagonal blocks of such an isometry pair the leading nonzero scalars with their inverse adjoints on the mates. The middle diagonal block preserves the anisotropic form and is compact, including the skew quaternionic line where $|\\bar z\\mathbf i z|=|z|^2$. Separate each positive scalar length and its unit factor. The resulting block diagonal belongs to $M_0 A$, and after division on the left the remaining upper block unitriangular matrix lies in $N$. Conversely all such products preserve the flag. Hence $G=KP=KAN$. A unitary upper block triangular matrix preserves also the metric perpendicular flag, so is block diagonal. The intersection $K\\cap AN$ is trivial and $A\\cap N=1$. This proves uniqueness and $K\\cap P=M_0$. For a product $k a(t)n$ the first columns in order have successive orthogonal lengths $e^{t_i}$ because $n$ adds only earlier columns.",
+      "uses": [
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For smoothness use the weight decomposition. A positive weight vector $Y$ has compact mate $Y+\\theta Y$, with $\\theta$ the negative metric adjoint. Projection of these mates to the negative spaces is bijective. The zero weight is the direct sum of $\\operatorname{Lie}M_0$ and $\\mathfrak a$. Thus $\\mathfrak g=\\mathfrak k\\oplus\\mathfrak a\\oplus\\mathfrak n$. At $k a n$ translate tangent vectors on the left by $k^{-1}$ and on the right by $(a n)^{-1}$. The compact part gives $\\mathfrak k$, and the other two factors give $\\mathfrak a$ and $\\operatorname{Ad}(a)\\mathfrak n=\\mathfrak n$. Inverse charts follow by FA5. In a central finite cover lift $A,N$ by the sections through one. Explicitly the paths $a(st)$ and $\\exp(s\\log n)$ lift by subdivision in covering charts. Local lifts vary continuously, by the same finite subdivisions near fixed parameters. The defects of multiplication and normalization are continuous kernel elements on connected parameter spaces, hence one. The triangular logarithm and exponential are inverse finite series respecting the form involution. All sheets are absorbed in the compact preimage. For the empty flag $G=K$.",
+      "uses": [
+        "ClassicalRadialWords",
+        "ACFA5",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}

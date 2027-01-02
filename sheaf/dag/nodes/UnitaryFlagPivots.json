@@ -1,0 +1,93 @@
+{
+  "id": "UnitaryFlagPivots",
+  "kind": "statement",
+  "source": "A-2.1, compact flags and integration in XI4–7",
+  "statement": "The flags of the opposite unipotent form an open set of full measure on the orbit of the compact identity component. Every component of the full matrix compact has a representative preserving the positive root spaces as a set, hence preserving the top exterior line. These assertions are enough for the absolute exterior coefficient on the full cover.",
+  "stmt_deps": [
+    "JAMSRadialParameters"
+  ],
+  "proof_deps": [
+    "UnitaryWittFlags",
+    "ClassicalRadialWords",
+    "ACC1",
+    "UnitaryProductIntegral",
+    "UnitaryDensityChange",
+    "UnitaryGroupHaar"
+  ],
+  "bmsz": {
+    "issue": 409,
+    "scope": "The six ordinary and starred isometry types in XI1, with the full matrix compact group and all prescribed preimages. Isotropic flags have every dimension through the Witt index over the indicated real division algebra.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaFlag.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactIwasawaQuotient.lean",
+      "lean/CombUnipotent/Analysis/OpenCellCompactCayleyBasic.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact flags and integration in XI4–7.",
+  "proof": [
+    {
+      "text": "Work first downstairs. Use the block order of XI1, omitting an empty middle block. Invertibility of all successive leading principal blocks is equivalent to unique lower unitriangular, invertible block diagonal and upper unitriangular factorization. To see it, pivot on the first diagonal block $D$ and subtract the first column times $D^{-1}$ times the first row on the remaining block. Each leading block is invertible exactly when the corresponding block in this complement is invertible, by the two triangular operations. Iterate. This is valid over $\\mathbf H$ with the indicated order of multiplication. Invertibility and rationality of the inverse can also be read on the underlying real matrix. The real inverse commutes with right scalars by uniqueness.",
+      "uses": [
+        "UnitaryWittFlags",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The group involution $g\\mapsto B^{-1}(g^*)^{-1}B$ preserves each of these three factor classes, since $B$ reverses the outer blocks. By uniqueness all factors of a fixed point are fixed. The diagonal factor is in $M_0 A$. Thus the pivot conditions on an isometry say precisely that its flag lies in the image of $\\bar N$ on $G/P$. The converse follows by multiplying $\\bar n$ by an upper block triangular $p$ with invertible diagonal. Its leading blocks are the products of those of the two factors. Elimination gives a smooth inverse independent of this right choice. The cell lies on the $K^\\circ$ orbit since $\\bar N$ is connected by triangular logarithms and the compact factor is continuous.",
+      "uses": [
+        "UnitaryWittFlags"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the compact matrix group take the product of the real determinants of all those leading blocks. The product equals one at the identity. In every translated small Cayley box it is rational with denominator nowhere zero, since adjoint equations cut out the compact Lie algebra linearly and the chart and its inverse are matrix fractions. A nonzero real polynomial on a box has null zero set. Outside the null set where all coefficients in the last variable vanish it has finitely many roots on each line, so this follows by induction and product integration. In particular vanishing on an open subset forces a zero numerator throughout the box. The union of boxes in $K^\\circ$ of identical vanishing is open and also closed there, since a box about a point of the closure meets it in an open set. Connectedness and the identity value exclude it. A countable box cover and the smooth Haar densities therefore give full measure of the pivot locus in $K^\\circ$. Its complement on the flag orbit is null for the pushforward measure.",
+      "uses": [
+        "ACC1",
+        "UnitaryProductIntegral",
+        "UnitaryDensityChange",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In a unitary or compact quaternionic unitary factor, multiply first-column entries on the left by phases to make them nonnegative reals, then eliminate using real two-coordinate rotations. Each phase has a path from one, by normalizing the straight segment and passing through an intermediate unit if the endpoints are opposite. Repeat in the perpendicular block. This proves connectedness. For a real orthogonal factor rotations alone reduce a unit column to the first coordinate in dimension at least two, leaving only the final determinant sign. These arguments also cover the compact centralizer of the skew quaternionic complex structure, whose entries in the $\\mathbf i$ frame commute with $\\mathbf i$. It is a complex unitary group.",
+      "uses": [
+        "ACC1",
+        "ClassicalRadialWords"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For real signature $(p,q)$ and positive Witt index, simultaneous negation of the two vectors of one hyperbolic pair reverses both definite orientations. In unequal signature also reflect a definite middle vector. These changes centralize $A$. In equal signature instead interchange the last line and its mate. In their sum and difference basis this reverses just one definite direction. The last sign change permutes the positive weights because neither a single nor a double last root occurs. These representatives generate all determinant choices, and all normalize $\\mathfrak n$. When there are no roots its exterior line is trivial. Thus if $v$ is a unit vector on that real line in $\\bigwedge^{\\dim\\mathfrak n}\\mathfrak g$, every chosen representative acts by $\\pm1$ on $v$. Right translation by the representatives preserves $|\\langle D(k)v,v\\rangle|$ for the exterior action $D$. Compact probability averaging of any nonnegative function of this absolute coefficient equals averaging on $K^\\circ$ alone. This includes the two maximal-plane components in the split row. Upstairs the same averages hold by pushforward to the matrix compact.",
+      "uses": [
+        "ClassicalRadialWords",
+        "UnitaryGroupHaar"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      },
+      {
+        "query": "unimodular.*lie|haar.*nonempty|haar.*compact|norm_integral_le|integral_comp.*mul|integral_comp.*smul|hasHaar|exists_contDiff.*support|exist.*locallyfinite.*partition|exists_smooth.*partition|stronglyMeasurable.*continuous|fourierIntegral.*norm|integral_fourierIntegral|fourierInv_fourier_eq|exists.*schwartz.*integral",
+        "result": "474 matching lines on measure, integration and Fourier analysis."
+      }
+    ]
+  }
+}
