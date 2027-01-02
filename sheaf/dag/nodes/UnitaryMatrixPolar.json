@@ -1,0 +1,60 @@
+{
+  "id": "UnitaryMatrixPolar",
+  "kind": "statement",
+  "source": "JAMS Table 2.1, A1, C1 and the polar step of (UH1)",
+  "statement": "For the Table 2.1 matrix groups and their compact preimages the map (k,X) ↦ k exp X is a real analytic diffeomorphism from the full unitary compact part times the self-adjoint real Lie letters. This includes the indicated finite covers, determinant-one restrictions, positive-frame models on zero spaces, and the auxiliary complex linear group viewed as real. It contracts the group to its full compact subgroup.",
+  "stmt_deps": [
+    "ComplexLieModule"
+  ],
+  "proof_deps": [
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 808,
+    "scope": "Actual general linear, unitary and bilinear isometry groups in the positive frames of A1 and C1 and their specified Lie group covers. The determinant-one and component restrictions have the same Lie logarithm in the indicated subspace.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/linear.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/src/chapters/written_hilbert.tex",
+      "lean/blueprint/papers/lifts/polar.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for JAMS Table 2.1, A1, C1 and the polar step of (UH1).",
+  "proof": [
+    {
+      "text": "Take the positive adjoint *. A real or quaternionic structure is antiunitary in this frame, so commuting with it is preserved by *. A remaining form condition reads g* S g=S with S unitary and S² scalar. For the unitary row S is the signature involution. In the skew rows the frame is h(v,w)=B(Lv,Jw), so preserving B and commuting with J amounts to preserving h(L⁻¹v,w). The isometry L commutes with J and preserves h. Hence one can use the form operator L⁻¹, up to taking its adjoint according to the slot convention. Such a condition is preserved by *, since g*=Sg⁻¹S⁻¹ and conjugation by S preserves the group. In a linear row with no form simply drop this condition.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "The positive self-adjoint A=g*g can be diagonalized in an orthonormal basis by taking one eigenvector and repeating on its invariant orthogonal complement. Its eigenvalues are positive. Any imposed antiunitary structure preserves each eigenspace. Where a form is present one has S⁻¹AS=A⁻¹, so S takes the λ-space to the λ⁻¹-space. Hence every A^t for real t belongs to the group. If det g=1, the product of the eigenvalues of A is one, hence det(A^t)=1. These powers form a path from the identity. Put X=(log A)/2. Differentiating this path gives the required self-adjoint Lie letter. Then k=g exp(−X) is unitary. If g=k' exp X' with X' self-adjoint, exp(2X')=A forces X'=X by the real scalar logarithm on each eigenspace, and k'=k. Intersections with unions of components keep this decomposition.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The inverse is analytic. Near each positive A choose c>0 with ‖1−A/c‖<1. The series log A=(log c)1−∑_{j≥1}(1−A/c)^j/j agrees with the diagonal formula and gives a local power series, since expansion after a perturbation H converges absolutely for ‖1−A/c‖+‖H/c‖<1. The exponential has the same property by the factorial bound. This proves the inverse formulas on the whole matrix group. On a finite Lie cover compute X downstairs, exponentiate in the given covering group and put k=g exp(−X) upstairs. Projection and uniqueness give the inverse even for disconnected covers. Analyticity follows in local inverse charts of the covering. The compact part is compact as a closed subgroup of a unitary matrix group or a finite cover of it, using finitely many evenly covered sets with compact closures inside such sets. Replacing X by (1−s)X for 0≤s≤1 fixes that compact subgroup and retracts every component onto its compact part. All points in the covering kernel are retained. For an empty defining space X=0.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "matrix.*polar.decomp|polar.decomp.*matrix|polar.decomp.*isometry|isometry.*polar.decomp|matrix.*log.*hermitian|hermitian.*matrix.*log|Cartan.decomp|Metaplectic",
+        "result": "No matching line for these terms in the pinned tree. The direct proof handles the original form and the full compact preimages."
+      }
+    ]
+  }
+}

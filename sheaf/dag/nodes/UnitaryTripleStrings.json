@@ -1,0 +1,58 @@
+{
+  "id": "UnitaryTripleStrings",
+  "kind": "statement",
+  "source": "JAMS (2.1), E2 of the half-neutral calculation",
+  "statement": "On any finite-dimensional complex space with endomorphisms E,F,H satisfying [H,E]=2E, [H,F]=−2F and [E,F]=H, there is a basis of strings v,Fv,…,Fⁿv with Ev=0 and Hv=nv. Thus a Jordan block of E of length n+1 contributes n,n−2,…,−n to H, with no semisimplicity hypothesis.",
+  "stmt_deps": [
+    "ComplexLieModule"
+  ],
+  "proof_deps": [
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 385,
+    "scope": "Finite-dimensional triple on the actual dual defining module in Table 2.1, including the zero triple and empty space.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/trace.md",
+      "lean/blueprint/papers/ac/order.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for JAMS (2.1), E2 of the half-neutral calculation.",
+  "proof": [
+    {
+      "text": "In a nonzero simple factor choose an eigenvector v of H of eigenvalue a with a+2 absent. This is possible by finiteness of the spectrum. Then Ev=0 and H F^j v=(a−2j)F^j v. The nonzero terms end at some n. Induction from the brackets gives E F^j v=j(a−j+1)F^{j−1}v. Applying this at n+1 gives a=n. The string is independent by the distinct weights and spans by simplicity. Every finite module has a composition series by induction on dimension.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use C=H²+2H+4FE. Commuting E through H²+2H gives −2(EH+HE)−4E=−4HE, cancelled by [E,4FE]. For F it gives 2(FH+HF)+4F=4FH, cancelled by [F,4FE]. Also [H,C]=0. On a simple string C acts by n(n+2) on its generator and hence everywhere. Decompose the entire space into primary spaces for C. Factor its characteristic polynomial and use the polynomial Bézout identity on the coprime powers, together with Cayley–Hamilton from the adjugate identity. Each primary space is invariant. All its simple factors have the same n since the numbers n(n+2) are distinct for n≥0.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "If a primary space has s such factors, H has generalized eigenspaces of dimension s at n,n−2,…,−n, by multiplying the characteristic polynomials along the filtration and using the same primary decomposition. Write W for the top generalized eigenspace. The bracket identities shift generalized eigenspaces by ±2, so EW=0 and F^{n+1}W=0. On W one has E F^j=j F^{j−1}(H−j+1). Thus EⁿFⁿ=n!∏_{i=0}^{n−1}(H−i) is invertible on W, since every factor has nonzero scalar part and nilpotent remainder. Taking j=n+1 gives Fⁿ(H−n)W=0, hence H=n on W. In particular F^j sends any basis of W to an independent list for 0≤j≤n. These lists have total size (n+1)s and give the required basis. Every raising coefficient for 1≤j≤n is nonzero, so one string gives exactly one block. The empty module needs no strings.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "sl2triple|sl₂.triple|sl2module|sl₂.module|sl₂.string|highest.weight.vector|generalizedWeight.*[Ss][Ll]2",
+        "result": "47 matching lines. Mathlib/Algebra/Lie/Sl2.lean provides IsSl2Triple and the primitive-vector integrality lemma. The string basis for the whole module, including nondiagonal input, requires the argument here."
+      }
+    ]
+  }
+}
