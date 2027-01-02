@@ -7,7 +7,9 @@
     "HowePolynomialActions"
   ],
   "proof_deps": [
-    "HoweCreationBlocks"
+    "HoweCreationBlocks",
+    "UnitarySlotPairings",
+    "UnitaryQuadraticPowers"
   ],
   "bmsz": {
     "scope": "JAMS §§3,5,10, all six isometry types in Table 2.1 with full orthogonal groups and all prescribed sheets. Use (JH3) with the indicated dualities and the same polynomial model for both tests. Zero summands and a zero joint space are allowed.",
@@ -22,19 +24,23 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/src/chapters/written_polyhowe.tex, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Direct matrix-unit proof in UnitarySlotSquares, UnitarySlotDifferential, UnitarySlotVanishing and UnitarySlotPairings for the blocks of (JH3).",
   "proof": [
     {
-      "text": "We give a proof of the invariant tensor rule needed\non any number of copies, with no dimension restriction.\nFor a real orthogonal block, a complex unitary block,\nor a quaternionic unitary block take a square random\nmatrix $A$ over the corresponding division algebra\nwith independent centred real Gaussian coordinates\nof common positive variance. Its law is preserved by\nleft multiplication by the compact group, by the\nEuclidean norm of the matrix. Use its complex matrix\non the defining representation, and in complex unitary\nduals use the conjugate matrix via the fixed Hermitian\nmetric. On orthogonal and compact symplectic duals\nfirst identify with the defining space by the bilinear\nform. Write $T(A)$ for any tensor product of the\nresulting matrices. This is multiplicative, including\nfor nonunitary $A$. The expectation $B=\\mathbf E T(A)$\nhas image in the invariants. It has image equal to them.\nIndeed let $e$ be the compact average and write\n$A=uP_0$, $P_0=(A^\\dagger A)^{1/2}$. Singular matrices\nhave measure zero since the absolute square of the\ncomplex determinant is a nonzero real polynomial\n(use one-variable slicing and induction). The positive\nsquare root commutes with the real or quaternionic\nstructure by its eigenspaces. Hence $u$ belongs to the\nspecified compact group and\n$$\n              B=eB=e\\,\\mathbf E T(P_0).\n$$\nThe last expectation is strictly positive definite by\ntesting any nonzero vector. All entries are integrable\nby the polynomial moment bounds of the Gaussian and\n$\\|P_0\\|=\\|A\\|$.",
+      "text": "Use (JH3) with the vacuum cancelled between the input and output grades. On choosing one of the two compact groups, the other indices are passive. The orthogonal blocks are full and independent, a quaternionic compact block of quaternionic size $b$ is unitary on $\\mathbf C^{2b}$ preserving the standard alternating matrix, and the unitary block acts on the defining slots and their duals. Apply UnitarySlotPairings in those bases and then symmetrize the input and output separately. The normalized insertions are the inverse symmetric or alternating tensor up to a fixed sign, or the evaluation tensor in opposite slots. Thus all maps are sums of the indicated contractions. The rule for a product is obtained by assigning each slot to its active block. A zero block contributes only on the empty list.",
       "uses": [
-        "HoweCreationBlocks"
+        "HoweCreationBlocks",
+        "UnitarySlotPairings",
+        "UnitaryQuadraticPowers"
       ],
       "elementary": false
     },
     {
-      "text": "Each column of $B$ is a sum over complete pairings\nof the row slots. Integrating the first real Gaussian\ncoordinate times a polynomial by parts pairs it with\neach factor of the product, multiplying by the covariance\nand leaving the other factors. Linear expansion and\ninduction give the assertion and zero for odd length.\nFor two fixed columns the covariance tensor in the row\nindices is invariant. On an orthogonal block it is a\nmultiple of the inverse symmetric form, on a quaternionic\nblock a multiple of the inverse alternating form, and\non a unitary block only a defining and a conjugate slot\ncan be paired, by scalar rotations. Indeed the defining\ncomplex actions are irreducible, by coordinate sign\nchanges and permutations for the full orthogonal group,\nand by transitivity on unit vectors for the other two\ngroups (complete to orthonormal bases over the division\nalgebra). Scalar endomorphisms and the displayed\nidentifications give the stated lists. A zero space\nhas no positive tensor powers to test. For products\naverage each block separately. This proves the tensor\nrule. Symmetrizing input and output separately proves\nit for maps between homogeneous polynomials, since\nthe two symmetrizations split in characteristic zero.",
+      "text": "Equivalently use UnitaryQuadraticPowers on the direct sum of the two sets of variables for tests on two grades. Taking just the bidegree in question separates the input and output. This gives the full homogeneous invariant identities used before the two triangular comparisons, with the same compact actions and no assumption on a stable range.",
       "uses": [
-        "HoweCreationBlocks"
+        "HoweCreationBlocks",
+        "UnitarySlotPairings",
+        "UnitaryQuadraticPowers"
       ],
       "elementary": false
     }

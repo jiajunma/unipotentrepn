@@ -1,0 +1,50 @@
+{
+  "id": "UnitarySlotSquares",
+  "kind": "statement",
+  "source": "A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle",
+  "statement": "For a list of r defining slots the sum over i,j of the squared norms of d(Eⱼᵢ)t is at least r‖t‖², including any passive indices. For a tensor fixed by all independent coordinate sign changes in these slots this lower bound is 2r‖t‖².",
+  "stmt_deps": [
+    "UnitaryCompactSlots"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 316,
+    "scope": "Finite tensor products of defining complex compact representations and their duals, allowing zero dimensions. Orthogonal blocks use the full group. The applications cancel the common vacuum or keep a finite auxiliary factor.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/CombUnipotent/Howe/AlgebraicComparison.lean",
+      "lean/CombUnipotent/Howe/AlgebraicHarmonics.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle.",
+  "proof": [
+    {
+      "text": "Use the orthonormal word basis in the indicated slots and any orthonormal bases in the others. On a word $a$ the diagonal sum $d(E_{ii})$ acts by the nonnegative integer $n_i(a)$ counting occurrences of the letter $i$ in the $r$ active positions. Therefore\n$$\n \\sum_{i,j}\\|d(E_{ji})t\\|^2\n \\ \\ge\\ \\sum_i\\|d(E_{ii})t\\|^2\n \\ =\\ \\sum_a |t_a|^2\\sum_i n_i(a)^2 .\n$$\nSince $\\sum_i n_i(a)=r$ this is at least $r\\|t\\|^2$. Changing the sign of coordinate $i$ multiplies that word by $(-1)^{n_i(a)}$. Under the extra symmetry every contributing count is even, so $n_i(a)^2\\ge2n_i(a)$ for each of them. This proves the stronger inequality with the same basis. The zero space with $r>0$ has only the zero tensor.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "invariant.?tensor|tensor.?invariant|harmonic.?tensor|trace.?free.?tensor|Wick.?formula|Brauer.?algebra|orthogonal.?invariant|unitary.?invariant|symplectic.?invariant|Schur.?Weyl|First.?Fundamental.?Theorem.*Invariant|compact.?symplectic|Weyl.?contraction",
+        "result": "89 lines, all in RepresentationTheory/Coinvariants.lean, Induced.lean and three GroupHomology files. They concern coinvariants and induced modules. The compact tensor spanning assertion is proved here."
+      },
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      }
+    ]
+  }
+}

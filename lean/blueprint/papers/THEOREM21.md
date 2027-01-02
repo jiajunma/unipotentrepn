@@ -99,6 +99,13 @@ then isolates one signature. For (UT7) the [absolute overlap](../../../sheaf/dag
 controls [truncation](../../../sheaf/dag/nodes/ACAD6.json) of the
 [open pairing](../../../sheaf/dag/nodes/UnitaryOpenPairing.json).
 
+[Matrix units](../../../sheaf/dag/nodes/UnitarySlotVanishing.json) and
+[complete pairings](../../../sheaf/dag/nodes/UnitarySlotPairings.json)
+give the two [homogeneous invariant identities](../../../sheaf/dag/nodes/UnitaryQuadraticPowers.json).
+They apply in [the Howe argument](../../../sheaf/dag/nodes/HoweTensorContractions.json),
+[the unitary rectangle](../../../sheaf/dag/nodes/ACAH2i.json)
+and [the commutative lift](../../../sheaf/dag/nodes/JAMSLemma83.json).
+
 ## Start at chapter 8
 
 Read [the statement, parameter and proof by families](../src/chapters/written_unitarity.tex) through the conclusion on (2.2). The separate application at the end can be skipped. Section 8.2 constructs the strings of the given neutral element and checks the shift by the half-sum of positive roots. The ideal is defined using the full matrix group. Averaging on finite word spaces shows that the sum of the proper stable ideals over the character is proper. This argument also works when the orthogonal group permutes central characters. The dual complex groups supply parameters only.

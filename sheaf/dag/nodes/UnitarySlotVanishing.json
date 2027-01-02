@@ -1,0 +1,70 @@
+{
+  "id": "UnitarySlotVanishing",
+  "kind": "statement",
+  "source": "A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle",
+  "statement": "In a nonempty tensor product of one of the three kinds of slots an invariant tensor killed by all allowed pair contractions is zero. The assertion includes passive tensor coefficients.",
+  "stmt_deps": [
+    "UnitaryCompactSlots"
+  ],
+  "proof_deps": [
+    "UnitarySlotDifferential",
+    "UnitarySlotSquares"
+  ],
+  "bmsz": {
+    "issue": 316,
+    "scope": "Finite tensor products of defining complex compact representations and their duals, allowing zero dimensions. Orthogonal blocks use the full group. The applications cancel the common vacuum or keep a finite auxiliary factor.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/CombUnipotent/Howe/AlgebraicComparison.lean",
+      "lean/CombUnipotent/Howe/AlgebraicHarmonics.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle.",
+  "proof": [
+    {
+      "text": "For $\\mathrm U(m)$ let $r$ and $s$ count defining and dual slots. Scalar rotations give zero unless $r=s$, since they act by the scalar of weight $r-s$. In the remaining case $r=s>0$ apply $A_{ij}$ to $A_{ji}t=B_{ij}t$ and sum. Each term in $\\sum_{ij} A_{ij}B_{ij}$ with a fixed pair of active slots sends $v\\otimes\\lambda$ to $\\lambda(v)\\sum_i e_i\\otimes e_i^*$ by the basis formula. Thus the right side vanishes. Since $A_{ij}=A_{ji}^\\dagger$, pairing with $t$ gives $\\sum_{ij}\\|A_{ji}t\\|^2=0$. The first bound of UnitarySlotSquares gives $t=0$.",
+      "uses": [
+        "UnitarySlotDifferential",
+        "UnitarySlotSquares"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a bilinear block identify all $r>0$ slots with defining slots. The same operation gives\n$$\n \\sum_{i,j} d(E_{ij})d(E_{ji})t\n =\\sum_{i,j}d(E_{ij})d(J^{-1}E_{ij}J)t .\n$$\nFor two distinct active positions the operator summed on the right acts on the ordered pair by\n$$\n \\sum_{i,j} E_{ij}v\\otimes J^{-1}E_{ij}Jw\n  =(v^tJw)\\sum_i e_i\\otimes J^{-1}e_i.\n$$\nThis term kills $t$. On one and the same position the sum is $(J^{-1})^tJ=\\epsilon I$ since $E_{ij}CE_{ij}=C_{ji}E_{ij}$. Summing over the $r$ possible common positions and pairing with $t$ proves\n$$\n \\sum_{i,j}\\|d(E_{ji})t\\|^2=\\epsilon r\\|t\\|^2 .\n$$",
+      "uses": [
+        "UnitarySlotDifferential"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an alternating form the right side is negative unless $t=0$. For $J=I$ each coordinate sign change lies in the full orthogonal group. Thus the left side is at least $2r\\|t\\|^2$ while the right side is $r\\|t\\|^2$. This again forces $t=0$. This last implication uses the full group essentially. A determinant-one restriction does not supply these sign changes.",
+      "uses": [
+        "UnitarySlotSquares"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "invariant.?tensor|tensor.?invariant|harmonic.?tensor|trace.?free.?tensor|Wick.?formula|Brauer.?algebra|orthogonal.?invariant|unitary.?invariant|symplectic.?invariant|Schur.?Weyl|First.?Fundamental.?Theorem.*Invariant|compact.?symplectic|Weyl.?contraction",
+        "result": "89 lines, all in RepresentationTheory/Coinvariants.lean, Induced.lean and three GroupHomology files. They concern coinvariants and induced modules. The compact tensor spanning assertion is proved here."
+      },
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      }
+    ]
+  }
+}

@@ -7,10 +7,12 @@
     "JAMSCommutativeLift"
   ],
   "proof_deps": [
-    "ACV1",
+    "UnitarySlotPairings",
+    "UnitaryQuadraticPowers",
+    "UnitaryInvariantGenerators",
     "JAMSLemma43",
-    "ACFA2",
-    "ACFA3"
+    "ACC1",
+    "ACV1"
   ],
   "bmsz": {
     "scope": "JAMS §§6 and 8 on the six isometry pairs of C1, with all compact components, including the two sheets in M even in dimension zero. Use A02. Retain both central parts until the action calls for a prescribed character.",
@@ -26,25 +28,41 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/lifts/quotients.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Compute scalar invariants by polarized pairings, then use finite generation of the span of fixed vectors. This works on the original equivariant module before any reduction of its support.",
   "proof": [
     {
-      "text": "Let $R,R'$ be the two coordinate rings of the noncompact slices\nof $W,V$ and $A=\\mathbf C[X]$. The substitutions are $f^*f$\nand $ff^*$. For a finite equivariant $R'$-module $N$ put\n$$\n C(N)=(A\\otimes_{R'}N\\otimes\\zeta)_{K_V}.\n$$\nThis notation takes simultaneous differences. It agrees with\ninvariants by compact averaging on finite spans. A nonmatching\ndeck action gives zero and the matching twisted action descends.\nFiniteness of $C(N)$ over $R$ follows as in\nAC04.\nFor the contraction used there, if $f^* f=0$ the graded image\nis totally isotropic. Choose a homogeneous basis of it, lift\nthe dual basis with the required reciprocal gradings and\nsubtract half the mutual Gram matrix using the original basis.\nThis gives a graded hyperbolic summand. The map scaling the\nimage by $t$, the dual space by $t^{-1}$ and the perpendicular\nby one is in the graded isometry group. Either lift gives the\nsame action on polynomials.",
+      "text": "Let $R,R'$ be the coordinate rings of the noncompact slices on the target $W$ and source $V$, $A=\\mathbf C[X]$ with $f:W\\to V$ reversing the signs as in Lemma 4.3. The substitutions are $x=f^*f$ and $y=ff^*$. We first show $A^{K_V}$ is the image of $R$. On the compact block preserving each nondegenerate grading summand of $V$, the two factors are independent full orthogonal or compact symplectic groups. Their allowed quadratic contractions are $B_V(fu,fv)$ for homogeneous $u,v$ with images in the same summand. When the grading summands of $V$ are paired null spaces the compact is unitary, and only opposite summands can contract, again by $B_V(fu,fv)$ up to a sign. These are all contractions by the compact table and UnitarySlotPairings. The same conclusion holds on the full preimage since it acts through the matrix group on $A$. All fixed polynomials are products and linear combinations of these quadratics and constants by UnitaryQuadraticPowers.",
       "uses": [
-        "ACV1",
+        "UnitarySlotPairings",
+        "UnitaryQuadraticPowers",
+        "UnitaryInvariantGenerators",
         "JAMSLemma43",
-        "ACFA2",
-        "ACFA3"
+        "ACC1",
+        "ACV1"
       ],
       "elementary": false
     },
     {
-      "text": "To spell out the finite generation, choose homogeneous positive\ninvariants generating the ideal of all such invariants in $A$.\nAveraging each expression for a homogeneous invariant and\ninducting on degree gives generation of the invariant algebra.\nAll positive homogeneous invariants vanish on $f^* f=0$ by\nthe contraction. A power of each generator belongs to the ideal\nof the pulled back target coordinates, by the Nullstellensatz.\nAveraging their coefficients puts those powers in the same\nideal in the invariant algebra. Its quotient there is finite\ndimensional by the bounded monomials. Lifting a homogeneous basis\nand inducting on degree proves module finiteness over $R$.\nFinally the $A$-span of the invariant vectors upstairs is a\nsubmodule of a finite $A$-module. Choose finitely many of those\nvectors generating that span. For an invariant vector average\nthe coefficients to obtain generation over the invariant\nalgebra. This proof allows arbitrary nilpotent layers in $N$.\n\nAll the maps respect the remaining action by covariance of the moments. Right exactness follows by tensoring a presentation and taking differences, both cokernel constructions.",
+      "text": "For all the allowed pairs,\n$$\n B_V(fu,fv)=B_W(u,f^*fv).\n$$\nThe right side is the pullback of a linear function on the target slice. Conversely $f^*f$ is unchanged by the source isometry. Thus we have equality of rings also for the complexified compact group. No injectivity of $R\\to A$ is needed.",
       "uses": [
-        "ACV1",
+        "UnitarySlotPairings",
+        "UnitaryQuadraticPowers",
+        "UnitaryInvariantGenerators",
         "JAMSLemma43",
-        "ACFA2",
-        "ACFA3"
+        "ACC1",
+        "ACV1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a finite equivariant $R'$-module $N$, the module $A\\otimes_{R'}N\\otimes\\zeta$ is finite over $A$ by lifting any generating list and a basis of the vacuum line. Its compact actions are locally finite since each representative uses finitely many polynomials and coefficient vectors. By UnitaryInvariantGenerators its source coinvariants, equivalently invariants, are finite over $A^{K_V}$ and therefore over $R$. A mismatched sheet gives zero. The argument includes both sectors and arbitrary nilpotent thickness in $N$. Tensoring and then taking differences preserve cokernels, giving right exactness. The remaining target action respects the construction by covariance of the two products.",
+      "uses": [
+        "UnitarySlotPairings",
+        "UnitaryQuadraticPowers",
+        "UnitaryInvariantGenerators",
+        "JAMSLemma43",
+        "ACC1",
+        "ACV1"
       ],
       "elementary": false
     }

@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryQuadraticPowers",
+  "kind": "statement",
+  "source": "A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle",
+  "statement": "On a direct sum of copies of defining blocks and their duals, with each copy acted on, write I_d for the fixed functions in the span of dth powers of linear forms. Then I₂ₙ=(I₂)ⁿ as a subspace product and I_d=0 for odd d. This gives both preHowe_invariants and postHowe_invariants on the full complexified Hom space for the six isometry types, as well as the rule for either compact on the graded coordinate space.",
+  "stmt_deps": [
+    "ClassicalCompactData"
+  ],
+  "proof_deps": [
+    "UnitarySlotPairings",
+    "ACC1",
+    "JAMSLemma43"
+  ],
+  "bmsz": {
+    "issue": 316,
+    "scope": "Finite tensor products of defining complex compact representations and their duals, allowing zero dimensions. Orthogonal blocks use the full group. The applications cancel the common vacuum or keep a finite auxiliary factor.",
+    "mode": "split",
+    "sources": [
+      "lean/CombUnipotent/Howe/Homogeneous.lean",
+      "lean/CombUnipotent/Howe/HomAction.lean",
+      "lean/CombUnipotent/Howe/AlgebraicHarmonics.lean",
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle.",
+  "proof": [
+    {
+      "text": "Here the zeroth power of a subspace of functions is the line of constants. For $d>0$ the span in question is the whole space of degree $d$ homogeneous polynomials. Indeed for $d$ forms $\\ell_j$ the alternating subset sum\n$$\n \\sum_{S\\subseteq\\{1,\\ldots,d\\}}(-1)^{d-|S|}\n                 \\left(\\sum_{j\\in S}\\ell_j\\right)^d\n     =d!\\prod_j\\ell_j\n$$\nfollows by cancellation of every word missing a letter. Products of basis coordinates span. Equality of polynomial functions over $\\mathbf C$ is equality of coefficients by successive one-variable division. Thus the operation of taking a product of subspaces agrees with the span of ordinary products of the corresponding polynomial functions.",
+      "uses": [],
+      "elementary": true
+    },
+    {
+      "text": "Lift a homogeneous polynomial to its symmetric coefficient tensor in the dual slots. This inverse to multiplication on symmetric tensors is equivariant, including on the dual of any defining block. By UnitarySlotPairings a fixed tensor is a sum of complete pairings. Each such pairing becomes a product of fixed quadratics upon evaluation at equal variables. There is no pairing in odd degree. Conversely the product of any $n$ fixed quadratics is fixed in degree $2n$. This proves the two assertions, with no claim of freeness of the algebra, also for the zero vector space.",
+      "uses": [
+        "UnitarySlotPairings"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the application, freeze a basis on the inactive side of the full space $\\operatorname{Hom}_{\\mathbf C}(W,V)$. Postcomposition on the left gives copies of the defining representation of $V$. Precomposition by the inverse on the right gives copies of the dual of $W$. The inverse is the adjoint on the compact group. By the compact block table the defining space restricts to the two independent orthogonal or compact symplectic blocks, or to the unitary block and its dual. On the polarized space $fS_W=-S_V f$ use homogeneous bases on the inactive side and keep just the required sign on the active side. All surviving copies are still of the stated kinds. The same calculation applies to the dual grading and after repeating slots for two homogeneous pieces. In the notation of the formal interfaces this proves the two clauses of QuadraticInvariants for the sets of pre- and postcomposition operators. The graded spaces of polynomial waves have a common vacuum twist. It cancels for maps between the spaces but is kept in the separate module calculation.",
+      "uses": [
+        "ACC1",
+        "JAMSLemma43"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "invariant.?tensor|tensor.?invariant|harmonic.?tensor|trace.?free.?tensor|Wick.?formula|Brauer.?algebra|orthogonal.?invariant|unitary.?invariant|symplectic.?invariant|Schur.?Weyl|First.?Fundamental.?Theorem.*Invariant|compact.?symplectic|Weyl.?contraction",
+        "result": "89 lines, all in RepresentationTheory/Coinvariants.lean, Induced.lean and three GroupHomology files. They concern coinvariants and induced modules. The compact tensor spanning assertion is proved here."
+      },
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      }
+    ]
+  }
+}

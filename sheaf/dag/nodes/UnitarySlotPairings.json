@@ -1,0 +1,59 @@
+{
+  "id": "UnitarySlotPairings",
+  "kind": "statement",
+  "source": "A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle",
+  "statement": "For a product of independent unitary, full orthogonal and compact symplectic blocks, invariants in defining and dual slots are spanned by complete allowed pairings. The same spanning rule holds after polarization and separate symmetrization. No inequality between the number of slots and the dimension is required.",
+  "stmt_deps": [
+    "UnitaryCompactSlots"
+  ],
+  "proof_deps": [
+    "UnitarySlotVanishing"
+  ],
+  "bmsz": {
+    "issue": 316,
+    "scope": "Finite tensor products of defining complex compact representations and their duals, allowing zero dimensions. Orthogonal blocks use the full group. The applications cancel the common vacuum or keep a finite auxiliary factor.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_polyhowe.tex",
+      "lean/blueprint/papers/ac/hom.md",
+      "lean/CombUnipotent/Howe/AlgebraicComparison.lean",
+      "lean/CombUnipotent/Howe/AlgebraicHarmonics.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct written proof in this node for A-2.1, compact invariants for (JH3), (JH4), (W4) and the unitary Hom rectangle.",
+  "proof": [
+    {
+      "text": "The maps identifying bilinear duals preserve the standard Hermitian norms. Each contraction intertwines the compact actions by definition, hence so does its adjoint because the actions are unitary. Therefore every pairing tensor is fixed. The empty tensor product is the scalar line. For a positive number of slots take a fixed tensor and subtract its orthogonal projection onto the finite span of complete pairings. This can be done by discarding dependent vectors and solving the positive definite Gram system. The remainder is fixed. After any allowed contraction its image is fixed and is orthogonal to every remaining pairing, since adjoint insertion extends a pairing. By induction on the number of slots the image is zero. Choose a block with an active slot and apply UnitarySlotVanishing to that block, treating all other positions as passive. The remainder is zero, proving the claim, also when no complete pairing exists.",
+      "uses": [
+        "UnitarySlotVanishing"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a direct sum distribute the slots into ordered block choices by the equivariant projections. Resolve each trivial multiplicity space on an ordinary basis. For a homogeneous polynomial or map between homogeneous powers, lift each symmetric group of slots by the average of all permutations, divided by the factorial if using the unnormalized sum. In characteristic zero this gives an equivariant section of the multiplication to the symmetric power. For maps use the dual of the input symmetric power and the output symmetric power. Apply the tensor assertion and then the two symmetrizations. Some pairings may vanish or coincide. Only spanning has been used. A finite cover acting through the indicated groups imposes exactly the same invariants by surjectivity.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -iEn on the pinned Mathlib tree",
+    "date": "2027-01-02",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "invariant.?tensor|tensor.?invariant|harmonic.?tensor|trace.?free.?tensor|Wick.?formula|Brauer.?algebra|orthogonal.?invariant|unitary.?invariant|symplectic.?invariant|Schur.?Weyl|First.?Fundamental.?Theorem.*Invariant|compact.?symplectic|Weyl.?contraction",
+        "result": "89 lines, all in RepresentationTheory/Coinvariants.lean, Induced.lean and three GroupHomology files. They concern coinvariants and induced modules. The compact tensor spanning assertion is proved here."
+      },
+      {
+        "query": "matrix\\.single_mul|single_mul_single|kronecker.*single|mul_single_apply|sum_mul_single|stdBasisMatrix.*mul|matrix.*conjTranspose_single|transpose_single|cayley.transform|conjtranspose_mul_self|matrix.trace_.*mul",
+        "result": "124 matching lines. Mathlib/Data/Matrix/Basis.lean includes single_mul_single_same and single_mul_single_of_ne for the matrix unit calculation."
+      }
+    ]
+  }
+}
