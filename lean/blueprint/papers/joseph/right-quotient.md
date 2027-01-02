@@ -65,3 +65,5 @@ statement, the geometric comparisons, specialness and the full
 two-sided decomposition still require further arguments.
 
 [The pure power transform](symmetric-dual.md) transfers the exclusion back to the original right type.
+
+[Real coefficients](column-duality.md) transfer nonvanishing to the dual. [A detected self-dual type](right-occurrence.md) embeds in the right quotient under the stated hypotheses.

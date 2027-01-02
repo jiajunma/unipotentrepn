@@ -1,0 +1,38 @@
+\chapter{Descending continuity through section evaluation}
+\label{chap:induced_evaluation_joint}
+
+For JAMS Proposition 9.5, issue \#689, keep the given normalized section model of
+the full parabolic $Q$ in $G$. Write $E(y)=f_y(1)$ and $N(q)$ for the normalized
+action on the inducing space $X$.
+
+\begin{lemma}[Evaluation and a sufficient condition for descent]
+  \label{thm:iej_eval}
+  \lean{BMSZ.Theory.LeviExtension.levi_evaluation_continuous, BMSZ.Theory.LeviExtension.levi_evaluation_split}
+  \leanok
+  Evaluation $E:Y\to X$ is continuous. A continuous right inverse makes it a
+  quotient map.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose the continuous realization with evaluation at the identity. A right
+  inverse gives surjectivity. Pulling the inverse image of a subset back under the
+  continuous right inverse recovers that subset, which proves the quotient topology.
+\end{proof}
+
+\begin{lemma}[Joint continuity on all inducing vectors]
+  \label{thm:iej_joint}
+  \lean{BMSZ.Theory.LeviExtension.levi_evaluation_lift, BMSZ.Theory.LeviExtension.levi_evaluation_joint}
+  \leanok
+  \uses{thm:iej_eval}
+  For $G$ locally compact Hausdorff, $(q,y)\mapsto N(q)E(y)$ is continuous. If $Q$
+  is locally compact and $E$ is a quotient map, then $(q,x)\mapsto N(q)x$ is
+  continuous on $Q\times X$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By covariance the lifted value is $f_y(q)$. Joint evaluation is continuous for the
+  compact-open topology since $G$ is locally compact Hausdorff. By local compactness
+  of $Q$, the product of its identity with the quotient map $E$ is a quotient map.
+  Descend the lifted function along it. The concrete quotient hypothesis remains to
+  be supplied.
+\end{proof}

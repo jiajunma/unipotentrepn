@@ -54,3 +54,5 @@ one polynomial estimate for all radii, under the other stated
 domain, scalar and operator assumptions. This deduction does not
 construct the averaging operators, establish nonvanishing of the
 projection or integrate the positive pair.
+
+[The differentiated averages](frequency-commutator.md) give the commutator and first expectation estimates on the same tail.

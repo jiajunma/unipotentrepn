@@ -54,3 +54,5 @@ factorization, the two original forward derivatives, the three
 section jets, the Levi law and continuity of the normalized operator
 at the compact velocity. The weak associated cycle comparison is
 separate.
+
+[Quotient evaluation](radical-evaluation.md) gives continuity on the full inducing space.

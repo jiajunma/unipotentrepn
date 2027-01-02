@@ -1,0 +1,87 @@
+\chapter{Real coefficients and contragredient support}
+\label{chap:j_column_duality}
+
+For Counting v4 Proposition 3.22(a) and issue \#888 let $b$ and $s$ be the Verma and
+simple bases of the same space of coherent families. Let $S$ be the column in the
+first nonzero degree $d$ at the given label.
+
+\begin{lemma}[Reality of the inverse change of basis]
+  \label{thm:jcd_change}
+  \lean{BMSZ.Counting.JInduction.column_conjugate_sum, BMSZ.Counting.JInduction.column_real_coefficients, BMSZ.Counting.Continuation.AV.Standards.verma_simple_real}
+  \leanok
+  For two finite complex bases, if each coefficient of $b_i$ in $s$ is fixed by
+  conjugation, the same holds for every coefficient of $s_u$ in $b$. This applies at
+  the actual Verma and simple bases.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Write $s_u=\sum_i a_i b_i$. The $s_j$ coordinate of the sum with coefficients
+  $\bar a_i$ is the conjugate of $\delta_{uj}$, hence unchanged. Coordinates
+  determine the vector. Apply the $b_i$ coordinate to deduce $\bar a_i=a_i$. At the
+  given parameter the direct matrix entries are natural multiplicities at the
+  regular shift.
+\end{proof}
+
+\begin{lemma}[Finite sums with real coefficients]
+  \label{thm:jcd_adjoint}
+  \lean{BMSZ.Counting.JInduction.column_sum_shift, BMSZ.Counting.JInduction.column_sum_pairing, BMSZ.Counting.JInduction.column_zero_pairing}
+  \lean{BMSZ.Counting.JInduction.column_adjoint_at_one}
+  \leanok
+  On the finite Weyl group with real coefficients $a_g$, the adjoint to
+  $F(h)\mapsto\sum_g a_g F(hg)$ for the counting pairing sends $B$ to $\sum_g a_g
+  B(hg^{-1})$. If $B$ is the first sum and the latter sum vanishes, $B(1)=0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Change variables by right multiplication in each summand and use $\bar a_g=a_g$.
+  Pair the first sum against $B$. The real part is a sum of nonnegative squared
+  norms equal to zero, so its term at the identity vanishes.
+\end{proof}
+
+\begin{lemma}[Nonvanishing on the contragredient]
+  \label{thm:jcd_reflect}
+  \lean{BMSZ.Counting.JInduction.column_action_expansion, BMSZ.Counting.JInduction.column_forward_sum, BMSZ.Counting.JInduction.column_inverse_sum}
+  \lean{BMSZ.Counting.JInduction.column_dual_support, BMSZ.Counting.Continuation.AV.Standards.verma_simple_dual_support}
+  \leanok
+  \uses{thm:jcd_change,thm:jcd_adjoint}
+  Nonzero action of an element of the complex group algebra with real coefficients
+  on a representation $P$ implies nonzero action on the dual. This applies to the
+  Verma element of $s_u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $M=\sum_g a_g P(g)$. Take $F(h)=f(P(h)x)$ and $B(h)=f(P(h)Mx)$ for arbitrary
+  $f,x$. Expansion on singletons identifies $B$ with the forward sum. Vanishing of
+  the dual action evaluated on $f\circ P(h)$ at $Mx$ kills the reverse sum. Hence
+  $f(Mx)=0$ for every $f,x$. Separation gives $M=0$. Apply the coefficient result to
+  the Verma expansion.
+\end{proof}
+
+\begin{lemma}[Action on the column]
+  \label{thm:jcd_active}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_simple_column_active}
+  \leanok
+  If the Verma element for $s_u$ acts on a symmetric power as $v\otimes f$ with
+  $v,f\ne0$, its action on the cyclic column of $v$ is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Choose a vector sent to $v$ by the rank-one operator and project it equivariantly
+  onto the column by averaging. The projection fixes $v$, so this gives a preimage
+  of $v$ in the column.
+\end{proof}
+
+\begin{lemma}[Recovering a finite-dimensional representation]
+  \label{thm:jcd_bidual}
+  \lean{BMSZ.Counting.JInduction.column_right_bidual}
+  \leanok
+  For finite-dimensional $U$ an equivalence $p:U^\vee\to S$ gives an equivalence
+  $U\to S^\vee$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Compose double dual evaluation with transposition of $p^{-1}$. The result sends
+  $x$ to $y\mapsto p^{-1}(y)(x)$. Intertwining follows by moving the inverse action
+  through $p^{-1}$. Self-duality of the particular leading column requires a further
+  argument.
+\end{proof}

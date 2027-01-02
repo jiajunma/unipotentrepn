@@ -1,0 +1,58 @@
+\chapter{Commutators of the differentiated averages}
+\label{chap:uf_average_commutators}
+
+In the argument for JAMS Theorem 2.1, issue \#809, work on the invariant inner
+product domain in the given unitary space. Put $A=T_*$ and $B_j=T_j$. Assume that
+$\|T_i x\|\le M\|x\|$, with $M,r\ge0$. An error below has norm at most $r\|x\|$ on
+input $x$.
+
+\begin{lemma}[Composing the errors]
+  \label{thm:uac_step}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_average_norm, BMSZ.Theory.Paper.JAMS.frequency_average_step}
+  \leanok
+  If $ALx=\mathrm i Bx$ and $LTx=Q(x)$ up to the stated errors, then $\|\mathrm i
+  BTx-AQ(x)\|\le 2Mr\|x\|$. A common factor $\mathrm i$ preserves the norm of a
+  difference.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Insert $ALTx$. The first error is at most $r\|Tx\|$ and the second at most
+  $M\|LTx-Q(x)\|$. Apply the bounds and the triangle inequality. The scalar has norm
+  one.
+\end{proof}
+
+\begin{lemma}[All pairs of operators]
+  \label{thm:uac_pairs}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_average_first, BMSZ.Theory.Paper.JAMS.frequency_average_two, BMSZ.Theory.Paper.JAMS.frequency_average_comm}
+  \leanok
+  \uses{thm:uac_step}
+  Assume $L_j A=\mathrm i B_j$, $A L_j=\mathrm i B_j$ and $L_j B_k=Q_{jk}$ up to the
+  stated errors, where $Q_{jk}(x)=Q_{kj}(x)$. Then $\|T_iT_k x-T_kT_i
+  x\|\le4Mr\|x\|$ for every pair.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For a pair with $A$, apply the preceding comparison with $T=A$ and $Q(x)=\mathrm i
+  B_jx$. Use linearity of $A$ and the nonnegativity of the bound to enlarge it. For
+  two companions compare both orders with $A Q_{jk}(x)$ after multiplying each by
+  $\mathrm i$. Apply the triangle inequality. The pair $A,A$ has zero difference.
+\end{proof}
+
+\begin{lemma}[A sufficient family of average estimates]
+  \label{thm:uac_bound}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_average_expectation, BMSZ.Theory.Paper.JAMS.frequency_average_decay, BMSZ.Theory.Paper.JAMS.frequency_average_bound}
+  \leanok
+  \uses{thm:uac_pairs}
+  On a common dyadic tail let $L_j=2^{-n}D_j$ and $r_n\to0$. Suppose the preceding
+  estimates hold uniformly and $\|A x-x\|\le1/4$ for unit $x$ with
+  $2^{-n}\|(D_jx)_j\|\le2$. Under the stated representation, compact test, domain,
+  transport, scalar, symmetry, shorter word, multiplicity and compact path
+  hypotheses, the compact test has the polynomial estimate.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Cauchy--Schwarz the real part of $\langle Ax,x\rangle$ is at least $3/4$ on
+  these vectors. Use the preceding commutator estimate with $4Mr_n\to0$ on the
+  original tail and apply the compact path criterion. Construction of the operators
+  and the positive integrated pair are separate steps.
+\end{proof}

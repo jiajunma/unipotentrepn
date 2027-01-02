@@ -1,0 +1,79 @@
+\chapter{Detecting a summand of the right quotient}
+\label{chap:j_right_detected}
+
+For Counting v4 Proposition 3.22(a), issue \#889, write $H\le G$ for the integral
+subgroup of the finite Weyl group. All vector spaces in this chapter are complex.
+
+\begin{lemma}[A nonzero row on a quotient]
+  \label{thm:jrd_descend}
+  \lean{BMSZ.Counting.JInduction.right_row_descend, BMSZ.Counting.JInduction.right_row_witness, BMSZ.Counting.JInduction.right_row_map}
+  \lean{BMSZ.Counting.JInduction.right_row_nonzero, BMSZ.Counting.JInduction.right_row_ambient}
+  \leanok
+  Let $A$ be an $H$-module and $N\subset A$ an invariant subspace. An equivariant
+  map killing $N$ descends to the quotient with its original values on
+  representatives. Let $S$ be a $G$-module on $X$. Suppose the linear operator
+  family $M$ on $A$ satisfies $M(hz)x=M(z)S(h^{-1})x$, vanishes on $N$ and is
+  nonzero somewhere. Then $A/N$ has a nonzero map to $S^\vee|_H$. The same
+  conclusion holds when $M$ is restricted from an ambient space.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Take $z_0,x_0$ with $M(z_0)x_0\ne0$ and a linear functional $b$ detecting that
+  vector. The row $z\mapsto(x\mapsto b(M(z)x))$ is equivariant by the displayed
+  identity and kills $N$. Factor through the quotient by the kernel inclusion.
+  Evaluate on the class of $z_0$ and on $x_0$ to see the resulting map is nonzero.
+  For an ambient family restrict before taking the row.
+\end{proof}
+
+\begin{lemma}[A section at the full group]
+  \label{thm:jrd_split}
+  \lean{BMSZ.Counting.JInduction.right_row_range, BMSZ.Counting.JInduction.right_row_onto, BMSZ.Counting.JInduction.right_row_section}
+  \lean{BMSZ.Counting.JInduction.right_row_original, BMSZ.Counting.JInduction.right_row_embedding}
+  \leanok
+  \uses{thm:jrd_descend}
+  When $H=G$, every nonzero map to the restriction of a simple type is onto and has
+  a nonzero equivariant section. For a finite-dimensional simple self-dual $S$, a
+  nonzero row to $S^\vee|_H$ therefore gives an embedding of $S|_H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The range is stable under every group element because every element belongs to
+  $H$. Simplicity makes the range the whole target. Average a linear section over
+  the finite subgroup to obtain an equivariant section. Apply this to the dual
+  simple type and precompose by an isomorphism from $S$ to its dual. The section has
+  a left inverse.
+\end{proof}
+
+\begin{lemma}[A detected self-dual type in the principal quotient]
+  \label{thm:jrd_actual}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_row_product, BMSZ.Counting.Continuation.AV.Standards.verma_right_detected_embedding}
+  \leanok
+  \uses{thm:jrd_descend,thm:jrd_split}
+  Use the given coherent families and their Verma map $\Phi$. Assume $H=G$. A
+  finite-dimensional simple self-dual type killed by the strict image and detected
+  by the principal image embeds in the actual right quotient.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Right translation by $h$ on the principal span becomes right multiplication by
+  $h^{-1}$ under $\Phi$. Apply the group algebra action on the type. The strict
+  image hypothesis kills the strict subrepresentation and a preimage of a detecting
+  element gives a nonzero operator. Apply the row construction and splitting.
+\end{proof}
+
+\begin{lemma}[Two tests on the leading column]
+  \label{thm:jrd_support}
+  \lean{BMSZ.Counting.Continuation.AV.Standards.verma_right_first_strict, BMSZ.Counting.Continuation.AV.Standards.verma_right_first_active}
+  \leanok
+  The rank-one formula with nonzero factors gives detection by the principal image.
+  At the full subgroup, with the cell order and line hypotheses, the strict image
+  acts by zero. Applying the preceding embedding criterion to this column still
+  requires its self-duality.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The simple family at the label lies in the principal span. Its operator hits the
+  column generator on the column itself. For the strict image, the line conditions
+  and strict increase of the order give vanishing at the leading degree on every
+  strict generator. Extend linearly and restrict to the column.
+\end{proof}
