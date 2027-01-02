@@ -19,8 +19,11 @@ and [M0–8](lifts/trace-finiteness.md). Use the coefficient test
 [I25–26](lifts/paired-tests.md) on all assignments in I143.
 I27–29 also treat the alternative through special orthogonal groups. For the current proof of the
 projection bound follow [S1–8](lifts/one-frequency.md) and
-[I30–32](lifts/frequency-application.md). The last step is
-[L8–9](lifts/compact-sum.md) on the given space.
+[I30–32](lifts/frequency-application.md). For the last step use
+[I146–152](lifts/one-coordinate.md) on the given space, with
+[the first output](../../../sheaf/dag/nodes/UnitaryOutputExclude.json)
+and [one resolvent scale](../../../sheaf/dag/nodes/UnitaryResolventScale.json).
+[L8–9](lifts/compact-sum.md) give an alternative by summation.
 
 Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
 [The power argument](../../../sheaf/dag/nodes/UnitaryIdealPower.json)
@@ -36,13 +39,30 @@ at least two. In the determinant cover keep the sheet
 through [the parity calculation](lifts/signature-obstruction.md).
 
 At the good painted steps of A-2.1 use [I83–87](lifts/doubled-pairs.md).
+[I154–159](lifts/same-integral.md) pair the positive inputs
+with their conjugates. [The matrix cutoff](../../../sheaf/dag/nodes/UnitaryCutIntegral.json)
+and [the six splittings](../../../sheaf/dag/nodes/UnitarySplitOscillators.json)
+prove positivity for the actual integral at the endpoint.
+The auxiliary quotient needs only the second convergence test.
 The [two maps and the reciprocal pairing](../src/chapters/written_rallisbound.tex)
 give a map from the actual second quotients whose cokernel
 has zero top rank. Keep the smaller polynomial quotient of
 (RB16) separate from this positivity argument. Detect the
 first class before invoking the graph theorem.
+For actual normalized sections use [the full compact Jacobian
+and J52–57](parabolic/compact-factors.md) with the [lifted
+projection J145–147 and J27](parabolic/mp-projection.md).
+The trace in the derivative is the real radical trace.
+For the induced side of (DC3), [I160–163](lifts/doubled-ranks.md)
+compute [one length per signed orbit](../../../sheaf/dag/nodes/DoubledWeakAxes.json)
+on the whole normalized pair. The number of roots per layer and
+the number of scalar extensions are independent factors.
 
 Use [I88–92](lifts/good-records.md) for the parameters.
+[I164–167](lifts/record-lines.md) read the ordered group and the
+twists directly on the [actual lines](../../../sheaf/dag/nodes/UnitaryRecordLine.json).
+At a tie one unused reflection decides survival. At excess
+zero length two gives the shorter length-one signs.
 In ordinary type the two [positive cuts and recovery](../src/chapters/written_tailtests.tex)
 give distinct simple pairs by the reverse correspondence.
 In starred type every competitor meets a signed top and
@@ -116,14 +136,16 @@ The two inductions in $B,D$ and the two lift tests in $C,M$ have distinct roles.
 The separate reader starts at chapter 8, keeps the original chapter numbers and ends with the form on the given action in chapter 30. The [open verification task](https://github.com/jiajunma/unipotentrepn/issues/707) concerns the formal proof.
 
 [Integrating a positive pair](../../../sheaf/dag/nodes/IntegratePositivePair.json)
-uses the common exponential radius on the specified group. For an
-original action in (2.2), [F1](lifts/forms.md) selects one simple
+uses the common exponential radius on the specified group. In the
+alternative via summation for an original action in (2.2), [F1](lifts/forms.md) selects one simple
 quotient. The [polynomial estimate](../../../sheaf/dag/nodes/PositiveFrequencyBound.json)
 and [compact summation](../../../sheaf/dag/nodes/JAMSGivenPositive.json)
 then pull its form back to that action. [F2–F3](lifts/forms.md)
 use the same estimate on each simple unitary summand to compare the
 left radicals for a separately prescribed pairing in 6.15. The latter
 argument needs positivity on finite tensors, proved separately.
+A-2.1 uses the conjugate from the outset by I154, so F2–F3
+are unnecessary there.
 
 ## New written arguments
 
@@ -212,7 +234,7 @@ argument needs positivity on finite tensors, proved separately.
 
 **Theorem 2.1, the two Howe implications.** [Chapter 29](../src/chapters/written_polyhowe.tex) proves both on the polynomial oscillator. For 10.9 first use the integral comparison and the signed history to obtain a nonzero quotient. The overconvergence test gives a positive form. Orthogonal splitting and (JH1) now prove simplicity. For 5.2 use the other projection after the marked cycle recovers the signature and twists. These implications require neither an equivalence of categories nor the classification of all possible theta lifts.
 
-**Theorem 2.1 on the original space.** In [chapter 30](../src/chapters/written_givenform.tex) start with a single simple quotient of the compact-finite module. Compare the actual matrix coefficients using (UF2). The fixed projection estimate (UF3) and the compact summation (UF8) extend the map to the Hilbert completion. Irreducibility eliminates its kernel. This proves the final implication for the action that occurs in (2.2).
+**Alternative by summation on the original space.** In [chapter 30](../src/chapters/written_givenform.tex) start with a single simple quotient of the compact-finite module. Compare the actual matrix coefficients using (UF2). The fixed projection estimate (UF3) and the compact summation (UF8) extend the map to the Hilbert completion. Irreducibility eliminates its kernel. This proves the final implication for the action that occurs in (2.2).
 
 **Theorem 2.1, the positivity step.** [Chapter 31](../src/chapters/written_paintednorm.tex) proves positivity on the actual integral quotient, with a matrix convolution proof at the square-integrability boundary. The estimate propagates because the margin in (PI10) is at least two in ordinary type and four in starred type. Neither a positive semidefinite integral nor its propagated estimate suffices for nonvanishing.
 

@@ -48,3 +48,6 @@ with the signed cycle coefficients remain separate tasks.
 
 For a supplied derivative of the modulus the [product calculation](half-modulus.md)
 identifies the sign and the factor of one half in the normalized action.
+For the flags of A-2.1, [J54–57](compact-factors.md) exhibit the
+actual tangents and derivatives in the compact section model.
+For the doubled weak ranks use [I160–163](../lifts/doubled-ranks.md).

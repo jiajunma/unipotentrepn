@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryCompactResolvent",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-coordinate.md §I149",
+  "statement": "For D=1−∑dU(Kᵢ)² on any finite compact invariant subspace, every compact invariant seminorm contracts under D⁻¹ and contracts by at most 1/(1+t) under (1+tD)⁻¹ for t≥0.",
+  "stmt_deps": [
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 810,
+    "scope": "I146 and I151–152 concern the original action in (2.2) and one positive simple pair isomorphic to its compact-finite space. I147–148 and I153 use a supplied irreducible unitary action on the matrix groups of F5, including the stated determinant-one variants, with finite compact multiplicities and dense smooth compact-finite pair. I147–148 assume the scalar trace equations. I149–150 are finite-dimensional estimates for the specified seminorm and operator.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean",
+      "lean/CombUnipotent/Unitary/UFAppliedAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputFamily.lean",
+      "lean/CombUnipotent/Unitary/UFDomainExclude.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/uf_output.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I149.",
+  "proof": [
+    {
+      "text": "In a finite compact invariant subspace of $S$ take\n$D=1-\\sum_i dU(K_i)^2$ for the orthonormal compact\nletters of L1. Compact derivatives preserve this\nsubspace since finite-dimensional subspaces are closed.\nBy skewness $D$ is Hermitian with $D\\ge1$. For every\nfinite compact invariant seminorm $p$ on it,\n$$\n p((1+tD)^{-1}y)\\le (1+t)^{-1}p(y),\\qquad\n                         p(D^{-1}y)\\le p(y)\\quad(t\\ge0).\n                                                               \\tag{I149}\n$$\nAll inverses for an input agree in larger finite\ncompact subspaces by uniqueness of solution.\n\nIndeed for $l>0$ compact letters let $B_s$ be the\naverage of the $2l$ unitary matrices at $\\exp(\\pm sK_i)$.\nThen $p(B_s y)\\le p(y)$. For $a,t\\ge0$ and $s\\ne0$ put\n$z=2lt/s^2$. The triangle inequality gives\n$$\n p((a+t+z)y-zB_s y)\\ge (a+t)p(y).\n$$\nTwice differentiating in each of these finite spaces,\nor taking the second symmetric differences, gives\n$z(1-B_s)y\\to t(D-1)y$ as $s\\to0$. A finite seminorm\nis continuous on the finite space by expansion in a\nbasis. Hence $p((a+tD)y)\\ge(a+t)p(y)$. Take $a=1$,\nthen $a=0,t=1$, and replace $y$ by the respective\ninverse images. For $l=0$ both estimates follow\ndirectly from $D=1$.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

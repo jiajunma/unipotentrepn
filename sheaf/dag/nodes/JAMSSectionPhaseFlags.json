@@ -1,0 +1,75 @@
+{
+  "id": "JAMSSectionPhaseFlags",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-projection.md §J146",
+  "statement": "The lifted Levi projection for a flag agrees with successive projections down the flag. The radical has zero projected derivative and the linear sheet adds no infinitesimal character.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "JAMSSectionPhaseProjection",
+    "JAMSSectionPhaseLevi",
+    "JAMSSectionPhaseCorner",
+    "JAMSSectionTraceMatrix"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "The real metaplectic row in the compact determinant convention of J140–144, on the entire preimage of each isotropic flag. Zero-dimensional residual and linear blocks retain their kernel. For J27 take a given continuous coefficient action factoring through the product kernel. Use the genuine sector for the indicated applications in A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/CombUnipotent/AC/ReesPartsTheorem.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryLevi.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The lifted Levi projection, the selected upper factors and their central actions in lean/blueprint/papers/parabolic/mp-projection.md §J146.",
+  "proof": [
+    {
+      "text": "For a flag first use the whole isotropic space as in\nJ143, then take the successive diagonal blocks $a_j$\nof the upper linear matrix $a$ preserving this flag.\nIn the output of $\\Pi$ keep $g$ and the single sheet\nunchanged. This is again a homomorphism by (J179),\nsince $\\det a=\\prod_j\\det a_j$. On the refined matrix\nradical it singles out exactly one lift per matrix.\nThe binomial power argument of J145 applies to every\nstrictly upper block list. Applying the projections\none plane at a time gives the same result. Indeed\nboth maps fix the refined Levi pointwise and project\nto the same diagonal matrix. On the full radical both\nkill the prescribed squares, as the image of any lift\nof the root lies over the identity there. These two\nsubgroups generate the refined parabolic by diagonal\nextraction. Thus normalization in stages introduces\nno new deck factor.",
+      "uses": [
+        "JAMSSectionPhaseProjection",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseCorner",
+        "JAMSSectionTraceMatrix"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a path through one put dots on its matrix\nderivatives. The unprojected sheet has logarithmic\nderivative $\\mathrm i\\,\\operatorname{Im}\\operatorname{tr}\n(\\dot C_p)/2$, by expanding the determinant at one\nand dividing by its absolute value. The correction\nin (J180) adds\n$\\mathrm i\\,\\operatorname{Im}\\operatorname{tr}\n(E^\\dagger\\dot B_p E)/2$ since $B_1=0$. Their sum is\n$$\n          \\frac{\\mathrm i}{2}\\operatorname{Im}\n                         \\operatorname{tr}(\\dot C_g).\n$$\nIndeed differentiate (J178), using that $\\dot a$\nis real. Equivalently differentiate (J179) near\nthe identity. In particular the radical gives zero,\nand the linear sheet alone gives zero on the linear\nLie algebra. The **representation** of that linear\ngroup can still have a nonzero differential. The\nreal modulus remains the separate positive scalar\nof J55–56.\n\nAn action of the diagonal preimage extends trivially\nacross the lifted radical by composition with $\\Pi$,\nand every action killing this radical factors back\nin this way by (J181). In particular\nevery negative linear determinant is retained with a root\nsquaring to $-1$ as in (J179). The deck sign is evaluated\non the actual sections in J27 below.",
+      "uses": [
+        "JAMSSectionPhaseProjection",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseCorner",
+        "JAMSSectionTraceMatrix"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

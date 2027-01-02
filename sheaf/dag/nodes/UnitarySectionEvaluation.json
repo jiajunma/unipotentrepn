@@ -1,0 +1,87 @@
+{
+  "id": "UnitarySectionEvaluation",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/doubled-ranks.md §I160",
+  "statement": "The actual compact-finite section space, its reciprocal tests and its differentiated action on the indicated smooth model use the regular sections and N1, including the full scalar differential. On a pair the same space and action are defined directly.",
+  "stmt_deps": [
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "CompactSectionAction",
+    "JAMSSectionTraceJet",
+    "ACV1",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "issue": 335,
+    "scope": "The fixed normalized sections in (RB8)–(RB11) and (DC3), keeping the full compact group, given scalar and matched kernel. For I160 assume the decompositions of N1 and a given smooth action only in the comparison with sections of that action. For I161–163 use the prescribed good doubled insertion with intermediate size at least two and the bounded middle symbol of (DC3b). There is no hypothesis of irreducibility of a normalized induction.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/minors.md",
+      "lean/blueprint/papers/ac/insertion.md",
+      "lean/blueprint/papers/ac/specialization.md",
+      "lean/CombUnipotent/AC/ReesFirstLattice.lean",
+      "lean/CombUnipotent/AC/ReesFibreClass.lean",
+      "lean/CombUnipotent/AC/ReesWeakAffine.lean",
+      "lean/CombUnipotent/AC/ReesWeakAxes.lean",
+      "lean/CombUnipotent/AC/ReesWeakComparison.lean",
+      "lean/CombUnipotent/AC/ReesWeakSpecialization.lean",
+      "lean/CombUnipotent/AC/OrbitGenericLength.lean",
+      "lean/CombUnipotent/AC/OrbitLengthReading.lean",
+      "lean/CombUnipotent/AC/LayerReading.lean",
+      "lean/CombUnipotent/LeviExtension/PuncturedFibreRank.lean",
+      "lean/CombUnipotent/LeviExtension/CycleOfAffineFamily.lean",
+      "lean/CombUnipotent/LeviExtension/PencilRankFormula.lean",
+      "lean/CombUnipotent/LeviExtension/PencilSpecialRank.lean",
+      "lean/blueprint/src/chapters/written_paintedcycle.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/papers/parabolic/compact-factors.md"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The actual normalized sections and the two orderings of reduction for the doubled lower bound of Theorem 2.1 in lean/blueprint/papers/lifts/doubled-ranks.md §I160.",
+  "proof": [
+    {
+      "text": "Take the full compact $K_0$, the compact Levi $H_0$, their\ncomplexifications $K,H$ and the splitting of N1.\nUse the given admissible Levi pair $X$ including its character.\nWrite $D_P$ for the positive square root of the real determinant\nin absolute value on the radical. On a product cover require the\ntwo actions to agree on the common deck element, so their product\nis one on the diagonal kernel. Then the normalized compact sections\nof the pair are\n$$\n  \\mathcal I(X)=(\\mathbf C[K]\\otimes X)^H,\\qquad\n  F(kh)=h^{-1}F(k).\n$$\nIndeed evaluation at one on each finite compact type $V$ has\ninverse $a\\mapsto(v\\mapsto(k\\mapsto a(k^{-1}v)))$ for\n$a\\in\\operatorname{Hom}_H(V,X)$. The right side has finite\ndimension by restriction to the finitely many types of $V|_H$.\nThis works for every component and the specified kernel action.\nOne can impose the central sector before the evaluation.\n\nFor any smooth action already given on the inducing space with\nthis compact-finite pair, use $F(gp)=D_P(p)^{-1}\\sigma(p)^{-1}F(g)$.\nA compact-finite section restricts to the indicated matrix\ncoefficients by the evaluation formula. Its values at one on a\ncompact span are $H_0$-finite by covariance. They are vectors of\nthe given $X$. Conversely extend the finite sum by this rule.\nThe ambiguity in $k p$ lies in $H_0$, where $D_P=1$.\nLocal product charts prove smoothness because the finitely many\ncoefficient vectors have smooth orbits. This uses no construction\nof a smooth representation of an abstract pair.",
+      "uses": [
+        "CompactSectionAction",
+        "JAMSSectionTraceJet",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $\\operatorname{Ad}(k^{-1})Y=Z+U$ in the compact and\nparabolic algebras. Use J57 in the indicated section topology.\nDifferentiating at zero the factorization\nof $\\exp(-uY)k$ gives\n$$\n      -dF_k(kZ)+(d\\sigma(U)+d\\log D_P(U))F(k).\n$$\nOnly this formula and compact covariance are required to land in\nthe pair. In particular a weak integral with the finite type bound\nof (RB8), taking values after truncation and passage to the limit\nin a fixed finite sum of types, is tested by its scalar pairings\nthere. When the changed integrals differentiate against the transported\ndual vector, the derivative of $\\sigma^\\vee(\\exp(-uU))\\ell$\nis $-d\\sigma^\\vee(U)\\ell=\\ell\\circ d\\sigma(U)$. This is exactly\nthe $d\\sigma(U)$ term above.\nThe normalized character must be differentiated too. The compact\npairing with the reciprocal sections is the integral of the fibre\npairing. It is nondegenerate on dual types when the fibre is paired\nwith its conjugate by a positive form and the scalar on $H_0$ has\nmodulus one. For a nonzero compact section its conjugate gives\npositive squared norm on an open set. This proves the required\ntest also for a nonunitary twist trivial in absolute value on\n$H_0$. In the affine family the extra logarithmic derivative is\n$z\\operatorname{tr}(AU)$ as in (DC3d). The section space stays fixed.",
+      "uses": [
+        "CompactSectionAction",
+        "JAMSSectionTraceJet",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

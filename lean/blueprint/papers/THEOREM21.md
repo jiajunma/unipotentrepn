@@ -20,7 +20,8 @@ the precise objects shared between the three family arguments.
 1. [I21–23](lifts/theorem21-input.md) and [M0–8](lifts/trace-finiteness.md)
    give the admissible pair on the original compact-finite space.
    The trace equations on one cyclic subpair precede admissibility.
-   The stable ideal and the sector descend to every simple quotient.
+   M4 shows that the pair itself is simple. The stable ideal and
+   sector act on it by the original operators.
 2. Use [I38–41](lifts/packet-growth.md) to pass from the ideal
    to the symbol bound for competitors and back to annihilation
    for constructed simple pairs. At [J2](counting/linear.md)
@@ -35,22 +36,23 @@ the precise objects shared between the three family arguments.
    and [J143–144](parabolic/mp-levi.md) for the common lift.
    In $C^*,D^*$ separate whole quaternionic lines. Apply I133
    to get every simple from at least one column.
-3. Integrate the positive pair by [I0–5](lifts/polar.md). Apply
-   [L1–5](lifts/local-casimir.md) separately to each compact projection,
-   then fix **one** nonzero projection for the growth seminorm.
-   Obtain the fixed-radius bound by [F1–6](lifts/fixed-operator.md),
-   apply [P2a, P4a and P5](lifts/projection.md) with the
-   [single covector](lifts/one-frequency.md) and use
-   [I30–32](lifts/frequency-application.md) for the precise
-   application of the frequency lemmas. P6–7 give a separate proof.
-4. [L6–9](lifts/compact-sum.md) sum the bounds for all output types
-   using that fixed seminorm. [I24](lifts/theorem21-input.md)
-   gives the form with the convention of the target. The extension
-   and its injectivity concern the very action we started with.
+3. Integrate the positive pair by [I0–5](lifts/polar.md).
+   Fix **one** unit vector of one compact isotype. Use
+   [L1–5](lifts/local-casimir.md) to compare its coefficient and
+   [I146–148](lifts/one-coordinate.md) for the polynomial estimate.
+   The fixed-radius input comes from [F1–6](lifts/fixed-operator.md).
+   Combine [P2a, P4a and P5](lifts/projection.md) with the
+   [single covector](lifts/one-frequency.md) and
+   [the trace-dual coordinates](lifts/frequency-application.md).
+4. [I149–152](lifts/one-coordinate.md) use the compact resolvent
+   on each finite span at one scale to get continuity of the map
+   into the completion. Detect equivariance by the translates of
+   that one coefficient. Pull back the form as in
+   [I24](lifts/theorem21-input.md).
 
-Keep the two uses of the local Casimir comparison in order.
-M4 uses L4 before a positive form is available. L5 uses the resulting finite multiplicities **after**
-integrating a positive quotient.
+M4 uses local Casimir uniqueness before positivity. I146 uses
+it again after integrating the positive pair. [L6–9](lifts/compact-sum.md)
+give the separate last step by summation on compact types.
 
 ## Start at chapter 8
 
@@ -66,6 +68,29 @@ The finite argument for **unitarity** is [I133](lifts/mixed-plane.md). Suppose t
 | Unitary group and determinant cover | [35](../src/chapters/written_unitarylift.tex) lifts the indicated signed tail, with the two sheet characters and the open Gram integral. [AH3](ac/hom.md#ah3-the-two-local-computations-on-symbols) checks the actual graded quotient on a maximal minor. | [36](../src/chapters/written_unitarycount.tex) bounds arbitrary pairs by signed tails. At (UC10) the count in [ACount.lean](../../CombUnipotent/CountingProof/ACount.lean) evaluates the set of indices. Insert the equal bad heights by single trivial linear blocks. Each output has a unique shortened tail and every allowed tail occurs. See [UG1–UG4](ac/unitary-pairs.md). |
 | Full orthogonal, symplectic, metaplectic and both starred groups at good parity | [40](../src/chapters/written_tailtests.tex) gives the finite labels and two sign tests. [31](../src/chapters/written_paintednorm.tex), [42](../src/chapters/written_scalarimage.tex), [39](../src/chapters/written_rallisbound.tex) and [32](../src/chapters/written_paintedcycle.tex) give the positive, nonzero quotient with its prescribed class. [29](../src/chapters/written_polyhowe.tex) proves simplicity and recovers the input. | [33](../src/chapters/written_goodcount.tex) bounds any finite list of distinct simple pairs. The zero orbit, forbidden starred tie, last determinant choice and repeated positive tie are included. See [PG1–PG3](ac/good-pairs.md) and [PT1–PT6](ac/tail-tests.md). |
 | The same six groups after adding the paired bad rows | [38](../src/chapters/written_mixedspan.tex) constructs positive normalized inductions. Check (MS2) on continuous sections. Use [I135–144](lifts/full-axes.md) to separate them by their traces in all six rows. | [37](../src/chapters/written_mixedbound.tex) uses [3 through (P6)](../src/chapters/written_planes.tex) on the relative flags. The number of independent columns equals the upper bound even when the residual group is empty or a line. See [MB1–MB4](ac/mixed-bound.md) and [MS1–MS4](ac/mixed-pairs.md). |
+
+### Which compact section model is used
+
+For every scalar flag and every flag over a smaller unitary
+action, use [J52–57 and J5](parabolic/compact-factors.md).
+The right-translation model uses $P K$. Invert its argument
+to obtain the left-translation model of N1. The [whole compact
+Jacobian](../../../sheaf/dag/nodes/JAMSSectionJacobian.json)
+yields the positive Hilbert norm after normalization. On smooth
+coefficient vectors [J57](../../../sheaf/dag/nodes/JAMSSectionTraceJet.json)
+identifies the Lie action including the positive half trace.
+This includes the comparison at a nonunitary parameter in
+(RB11), where we only use the section action.
+
+In $M$ first identify the compact cover by C8m. Then
+[J140–142](parabolic/mp-phase.md), [J143–144](parabolic/mp-levi.md)
+and [J145–147](parabolic/mp-projection.md)
+give the actual projection and its compatibility with induction
+in stages. Use [J27](../../../sheaf/dag/nodes/JAMSSectionDeck.json)
+before taking the genuine part. On the negative determinant
+component a real linear factor has sheet $\pm\mathrm i$.
+The residual compact root over the zero space still takes
+both values.
 
 ### The linear flags
 
@@ -136,16 +161,26 @@ For the ordinary and starred good cases keep the lower bound
 in [(DC3)](../src/chapters/written_paintedcycle.tex) and the upper bound from (DC1) and (DC5)
 separate until the comparison on each signed orbit. The new
 [application at DC3](../../../sheaf/dag/nodes/DoubledRankInduction.json)
-uses the actual scalar extensions and (9.38) with correction A06.
+uses just the fixed extensions in (RB11). The calculation of
+(9.38) for them is [I160–163](lifts/doubled-ranks.md) with
+correction A06. First descend the class equality to the
+containing shape. At one minimal prime through each representative
+read the length by [all ideal layers](../../../sheaf/dag/nodes/DoubledOpenLength.json).
+In the quadratic case [each lifted path](../../../sheaf/dag/nodes/DoubledPuncturedLength.json)
+reads its own summand before adding the answers.
 The local computation (DC3a)–(DC3h) and the two reductions (DC3i)–(DC3j)
 give the same signed coefficient, counted once per normalized
 induction. The [pair argument I83–87](lifts/doubled-pairs.md)
 uses this equality as follows.
 
-1. Supply the order on the preceding test space. The first
-   quotient is positive, possibly zero. Use that integral pair
-   as the source of the second quotient. The two applications
-   of (W4) bound the actual symbols.
+1. Pair each preceding space with its conjugate as in
+   [I154–159](lifts/same-integral.md). Use (PI7)–(PI9) to prove
+   positivity for the first pairing. Its [radical quotient](../../../sheaf/dag/nodes/UnitaryPositiveIteration.json)
+   may still be zero. Use this very pairing at order $n-\nu$
+   for the [second integral](../../../sheaf/dag/nodes/UnitaryAuxiliaryPairing.json).
+   Its ordinary convergence and the absolute double integral
+   follow from $n+m-2\nu>0$ and $D\ge\delta$ in I84.
+   The two applications of (W4) bound the actual symbols.
 2. Start from the scalar image on the given split space in
    [chapter 42](../src/chapters/written_scalarimage.tex).
    Use the two onto fibre maps (RB11), reciprocal test (RB12)
@@ -162,7 +197,11 @@ uses this equality as follows.
    Retain the positive radical quotient for the next step.
 
 Use [the records](lifts/good-records.md) to separate construction
-and exhaustion. For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
+and exhaustion. For the [single-line test](lifts/record-lines.md)
+read the stabilizer action on each occurring term by trace.
+At excess zero the [length-two reflection](../../../sheaf/dag/nodes/UnitaryRecordReflections.json)
+gives the shorter length-one reflection including the input twist.
+For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
 the positive first cut at a tie recovers the two ordered
 signature coordinates in (PT5). The two positive tests
 need not hold on a common term. Cancel the twists before
@@ -282,11 +321,11 @@ and separates the classes by the actual pair algebra.
 
 For an arbitrary action on one of the six classical groups (JP4) identifies the two auxiliary vacua on the full compact cover. Thus [the fixed cover](../../CombUnipotent/Homogeneous/DataCover.lean) and [the real compact map](../../CombUnipotent/Analysis/IntegralCycleFamilyRecognition.lean) give the hypotheses of [finite_coordinates](../../CombUnipotent/Howe/FiniteUnique.lean) without a choice of dual partner. Formula (JP5) compares every generator with the differential used by (2.2). Use [finiteTypes_of_length](../../CombUnipotent/Howe/RestrictedBidual.lean) and [real_finiteTypes](../../CombUnipotent/Howe/SheetTests.lean) to get finite compact multiplicities. On the four type A rows (JP6) proves the same assertion by restricting traces of matrix powers to the real Cartan summand and averaging polynomial coefficients. This precedes all occurrence and orbit tests.
 
-The simple quotient in (JP7) supplies the input for the four lines of the construction above. Its projection need only be algebraic. Only the composite with a single compact projector has to be continuous at the start of (UF2).
+For the direct argument take the identity quotient in (JP7) by [M4](lifts/trace-finiteness.md). Its projection need only be algebraic. Only the composite with a single compact projector has to be continuous at the start of (UF2).
 
 In every row the count and the test for equality are on admissible $(\mathfrak g,K)$-modules. The compact group is the full one. [Chapter 28 through (UH4)](../src/chapters/written_hilbert.tex) integrates the positive action using analytic vectors and descent along the compact deformation. Start with the [isometries on the completion](../../CombUnipotent/Analysis/PositiveBridge.lean) for the compact group alone. The derivative of the exponential on the common ball gives (UH3) by the same finite commutator identity on the pair and on matrices. This gives the specified group and the specified compact-finite space.
 
-[Chapter 30](../src/chapters/written_givenform.tex) returns to the action in the published definition of $\operatorname{Irr}(G)$ on p. 5. Let $F$ be that space. Its compact-finite module has finite length by hypothesis. Choose a simple quotient with the inherited ideal and sector. Use (UF2) on its compact projections, then (UF3)–(UF8) to sum these maps continuously into its unitary completion. The intertwiner is nonzero and its closed kernel is invariant, hence zero by irreducibility of $F$. The image contains the dense simple module. Pulling back the inner product gives (UF9). The last Lean step can use [series_unitary_simple](../../CombUnipotent/Theory/JAMSSeriesIsometry.lean) for an arbitrary group. It reverses the slots of the Hilbert form to make the first one linear. This uses neither an equivalence of categories nor a uniqueness theorem for smooth realizations.
+As an alternative to [I146–152](lifts/one-coordinate.md), [chapter 30](../src/chapters/written_givenform.tex) returns to the action in the published definition of $\operatorname{Irr}(G)$ on p. 5. Let $F$ be that space. Its compact-finite module has finite length by hypothesis. Choose a simple quotient with the inherited ideal and sector. Use (UF2) on its compact projections, then (UF3)–(UF8) to sum these maps continuously into its unitary completion. The intertwiner is nonzero and its closed kernel is invariant, hence zero by irreducibility of $F$. The image contains the dense simple module. Pulling back the inner product gives (UF9). The last Lean step can use [series_unitary_simple](../../CombUnipotent/Theory/JAMSSeriesIsometry.lean) for an arbitrary group. It reverses the slots of the Hilbert form to make the first one linear. This uses neither an equivalence of categories nor a uniqueness theorem for smooth realizations.
 
 ## Where the paper needs care
 

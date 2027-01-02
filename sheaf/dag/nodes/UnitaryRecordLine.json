@@ -1,0 +1,75 @@
+{
+  "id": "UnitaryRecordLine",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/record-lines.md §I164",
+  "statement": "At an open signed orbit where the symbol has coefficient the class of one line, its ordinary fibre realizes the line and the ideal of the bound kills the symbol locally. Its character is read by trace in any good filtration.",
+  "stmt_deps": [
+    "ACSymbol",
+    "ACSignedDiagrams"
+  ],
+  "proof_deps": [
+    "ACB4",
+    "ACB6",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 368,
+    "scope": "The A-2.1 good records of I88 with all compact components, the prescribed genuine sector and signs. I164 assumes a single line class at a given signed representative. I165–166 use T1 at excess zero or at excess one with a one-dimensional ordinary orthogonal complement. I167 uses the predictions on the actual I87 constructions with PT3, before reverse polynomial uniqueness.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/CombUnipotent/Analysis/IntegralMarkLine.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkOutput.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkSurvival.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkVacuum.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkReflect.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct use of the line quotient and its reflection traces for the actual records in lean/blueprint/papers/lifts/record-lines.md §I164.",
+  "proof": [
+    {
+      "text": "Fix a symbol $P$ of a compact-finite pair at a good filtration.\nLet $Z$ be a containing power-rank bound with reduced ideal $J$,\nand $y$ a representative of an open signed orbit there. Suppose\nthe coefficient at $y$ is the class of a single line $L$ of the\nfull compact-complex stabilizer. Then\n$$\n                 P/\\mathfrak m_yP\\simeq L,\\qquad (JP)_y=0 .\n$$\nIndeed by B4 the dimensions at $y$ of the\nlayers $J^iP/J^{i+1}P$ add to one. The first fibre is exactly\n$P/\\mathfrak m_yP$ since $J\\subset\\mathfrak m_y$. If zero,\nNakayama gives $P_y=0$, a contradiction. Thus every later\nfibre vanishes. Nakayama on the finite layers and the power\nbound give $(JP)_y=0$. For each element of the stabilizer the\ntrace on a fibre class is additive by block triangularity.\nOn a line this is the scalar itself. Equality of the classes\ntherefore identifies the entire action, including the kernel.\nA zero coefficient gives zero localization by the same proof.\nB6 makes these assertions independent of\nthe filtration, including after transport by a pair isomorphism.",
+      "uses": [
+        "ACB4",
+        "ACB6",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "This gives the data of Line\ndirectly on the relevant symbol. Take a nonzero vector for the\ntrivialization and let $\\chi$ be the action scalar on the stabilizer,\nextended by any value outside it. All uses of $\\chi$ are at\nelements stabilizing $y$. The condition imposed with the inverse\nelement is equivalent to that with the element itself. If the fibre\nis taken on the zeroth layer, the natural map from the original\nfibre is equivariant and bijective. For a formal prediction by\nlines the same calculations can be made on those lines first.\nThe application to a preceding actual pair uses its **already\nproved** coefficient equality at that shorter list.",
+      "uses": [
+        "ACB4",
+        "ACB6",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

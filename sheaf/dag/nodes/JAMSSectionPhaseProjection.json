@@ -1,0 +1,78 @@
+{
+  "id": "JAMSSectionPhaseProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-projection.md §J145",
+  "statement": "Compression in the largest plane gives a smooth retraction of the parabolic preimage onto the actual metaplectic Levi. Its kernel lifts the matrix radical uniquely by (J180), also over the negative component of a linear factor.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "JAMSSectionPhaseCorner",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseLevi",
+    "JAMSSectionPhaseRoot",
+    "ACC8m"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "The real metaplectic row in the compact determinant convention of J140–144, on the entire preimage of each isotropic flag. Zero-dimensional residual and linear blocks retain their kernel. For J27 take a given continuous coefficient action factoring through the product kernel. Use the genuine sector for the indicated applications in A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/CombUnipotent/AC/ReesPartsTheorem.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryLevi.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The lifted Levi projection, the selected upper factors and their central actions in lean/blueprint/papers/parabolic/mp-projection.md §J145.",
+  "proof": [
+    {
+      "text": "The lifted projection and its kernel are explicitly\n$$\n \\begin{split}\n         \\Pi(p,\\zeta)&=(a,g,\\zeta\\,r(D_p)),\\\\\n            s(n)&=(n,r(D_n)^{-1})\\qquad\n                         (n\\text{ in the matrix radical}).   \\tag{J180}\n \\end{split}\n$$\nBy (J178) the first formula lands in (J179). It fixes\nthe entire diagonal preimage by J144. For two inputs\nboth $\\Pi$ of the product and the product in (J179)\nlie over exactly the same diagonal blocks by triangular\nmultiplication. Their sheet coordinates differ by a\ncontinuous sign. To check this sign, for $t>0$ conjugate\neach **matrix** by $\\ell(t\\,1,1)$. This multiplies\nthe two first off-diagonal blocks by $t$ and the last\ncorner by $t^2$. Keep the diagonal blocks fixed at\n$t=0$. These are paths through upper symplectic matrices\nto the diagonal ones. Along each path $p_t$ use the\nsheet\n$$\n                  \\zeta_t=\\zeta\\,r(D_p)/r(D_{p_t}) .\n$$\nIt has the required square by (J178) and is continuous\nthrough $t=0$. There the sign in the product comparison\nis one since $\\Pi$ fixes the Levi. This proves the\nhomomorphism property. It uses only continuous paths\nof the displayed matrices, even on the determinant\nminus component.",
+      "uses": [
+        "JAMSSectionPhaseCorner",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseRoot",
+        "ACC8m"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Now $\\ker\\Pi$ maps bijectively to the matrix radical by\nthe second formula in (J180). The inverse of that\nbijection is smooth and multiplicative. On the matrix\nradical the strictly upper part is nilpotent. The\nbinomial powers are polynomials in the exponent and\nsatisfy the group equations for every nonnegative\ninteger exponent, hence for all exponents. They obey\nthe addition law by the same two-variable polynomial\ntest. This supplies a square root in that radical.\nThe square of any\nlift of this root equals the square of the lift in\n$\\ker\\Pi$. Conjugation by any Levi element upstairs\ncommutes with this lifting by normality and uniqueness.\nThus Levi times lifted radical has inverse\n$$\n        (p,\\zeta)\\longmapsto\n            \\big(\\Pi(p,\\zeta),\\\n                       s(\\ell(a,g)^{-1}p)\\big),\n                                                               \\tag{J181}\n$$\nwhere the second entry is in the lifted radical.\nThe product of the factors projects to $p$ and has\nthe prescribed Levi projection. Two such lifts differ\nby a deck element in $\\ker\\Pi$, necessarily the identity.",
+      "uses": [
+        "JAMSSectionPhaseCorner",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseRoot",
+        "ACC8m"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

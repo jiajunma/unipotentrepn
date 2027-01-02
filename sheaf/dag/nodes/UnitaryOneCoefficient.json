@@ -1,0 +1,93 @@
+{
+  "id": "UnitaryOneCoefficient",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-coordinate.md §I146",
+  "statement": "A pair isomorphism from the given compact-finite pair to a positive simple pair admits a single continuous compact coefficient T with the translated comparison (I146). The line test on the completion satisfies (I147) and the norm and translation assertions.",
+  "stmt_deps": [
+    "JAMSGivenAction",
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryPacketOnGiven",
+    "UnitaryGivenPair",
+    "UnitaryPolarSimple",
+    "UnitaryLocalComparison",
+    "UnitaryLocalUnique"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "I146 and I151–152 concern the original action in (2.2) and one positive simple pair isomorphic to its compact-finite space. I147–148 and I153 use a supplied irreducible unitary action on the matrix groups of F5, including the stated determinant-one variants, with finite compact multiplicities and dense smooth compact-finite pair. I147–148 assume the scalar trace equations. I149–150 are finite-dimensional estimates for the specified seminorm and operator.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean",
+      "lean/CombUnipotent/Unitary/UFAppliedAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputFamily.lean",
+      "lean/CombUnipotent/Unitary/UFDomainExclude.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/uf_output.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I146.",
+  "proof": [
+    {
+      "text": "Let $\\pi$ on $F$ be the given input. By M0–8\nand I21–23, $M=F_K$ is dense,\nsimple and admissible as a pair and has the required\nstable annihilation and sector. In the argument here\nallow a pair isomorphism $r:M\\to S$ onto a simple pair\nwith a positive invariant form. In the application we\ncan use $S=M$ after transport of the form along the\nfamily isomorphism. Let $U$ on $\\mathcal H$ be the\nspecified irreducible unitary completion of I5.\nThe inclusion of $S$ identifies it with the full smooth\ncompact-finite part of $\\mathcal H$.\n\nChoose a unit $u\\in S$ belonging to one compact isotype\n$\\tau$. Such a choice exists by splitting any nonzero\nfinite compact span. Define\n$$\n \\ell(w)=(w,u),\\qquad Pw=\\ell(w)u,\\qquad\n T(x)=\\ell(r(e_\\tau^F x)).\n$$\nHere $e_\\tau^F$ is the compact projector on the given\nspace. Its image is finite dimensional by M0 and M4\nand its map into that image is continuous. Hence $T$\nis a continuous linear functional on $F$. The operator\n$P$ on the Hilbert space is a nonzero contraction.\nThere is no condition on the compact multiplicity of\n$\\tau$ other than finiteness. In particular the line of\n$u$ need not be compact invariant.\n\nOn $M$ we have $T=\\ell r$ by compact orthogonality\nand $K$-equivariance. For every $g\\in G$ and $v\\in M$,\n$$\n                       T(\\pi(g)v)=\\ell(U(g)r(v)).             \\tag{I146}\n$$\nIndeed the difference is smooth on the group, linear in\n$v$, vanishes on $K$ and has right derivative at $X$\nthe difference for $d\\pi(X)v$. On this pair the real\ntrace Casimir is scalar by M5. Apply L4,\nor take this coordinate in L5. These identities only\napply $r$ to vectors in its algebraic domain.",
+      "uses": [
+        "UnitaryPacketOnGiven",
+        "UnitaryGivenPair",
+        "UnitaryPolarSimple",
+        "UnitaryLocalComparison",
+        "UnitaryLocalUnique"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In the positive defining frame put\n$H(g)=1+\\|g\\|_{\\rm HS}^2+\\|g^{-1}\\|_{\\rm HS}^2$,\nusing matrices downstairs in a cover. It is symmetric,\ncontinuous and bi-invariant under $K$. Submultiplicativity\nfollows by Cauchy–Schwarz on the matrix products for\n$gh$ and $h^{-1}g^{-1}$. For size zero it is one.\nUse (UF1) of M8 just for $|T|$ to get $a\\ge0$ and\na continuous seminorm $q$ on $F$ such that\n$|T(\\pi(g)x)|\\le H(g)^a q(x)$ for all $g,x$. Thus\n$$\n p(w)=\\sup_g H(g)^{-a}\\|P U(g)w\\|,\\qquad p(r(v))\\le q(v).\n                                                               \\tag{I147}\n$$\nThe bound on each term by $\\|w\\|$ shows this is a\nfinite seminorm with $|p(w)-p(w')|\\le\\|w-w'\\|$.\nIts kernel is the intersection of the kernels of\n$\\ell U(g)$, hence a proper closed invariant subspace.\nIt is zero by irreducibility. Substitution $g\\mapsto gh$\ngives $p(U(h)w)\\le H(h)^a p(w)$ using the bound for\n$ghh^{-1}$. For $h\\in K$ right invariance gives equality\nwith $p(w)$ directly, even though $H(h)$ can exceed one.",
+      "uses": [
+        "UnitaryPacketOnGiven",
+        "UnitaryGivenPair",
+        "UnitaryPolarSimple",
+        "UnitaryLocalComparison",
+        "UnitaryLocalUnique"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

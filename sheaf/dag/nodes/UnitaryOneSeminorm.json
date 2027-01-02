@@ -1,0 +1,86 @@
+{
+  "id": "UnitaryOneSeminorm",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-coordinate.md §I151",
+  "statement": "One fixed continuous seminorm q and one compact word Dᵐ give the global bound ‖r(v)‖≤C′q(dπ(Dᵐ)v) on the original compact-finite space, uniformly over all its finite compact subspaces.",
+  "stmt_deps": [
+    "JAMSGivenAction",
+    "PositiveMatrixPair"
+  ],
+  "proof_deps": [
+    "UnitaryOneCoefficient",
+    "UnitaryObservationChoice",
+    "UnitaryOutputExclude",
+    "UnitaryCompactResolvent",
+    "UnitaryResolventScale",
+    "ACV2",
+    "UnitaryGivenPair"
+  ],
+  "bmsz": {
+    "issue": 810,
+    "scope": "I146 and I151–152 concern the original action in (2.2) and one positive simple pair isomorphic to its compact-finite space. I147–148 and I153 use a supplied irreducible unitary action on the matrix groups of F5, including the stated determinant-one variants, with finite compact multiplicities and dense smooth compact-finite pair. I147–148 assume the scalar trace equations. I149–150 are finite-dimensional estimates for the specified seminorm and operator.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean",
+      "lean/CombUnipotent/Unitary/UFAppliedAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputFamily.lean",
+      "lean/CombUnipotent/Unitary/UFDomainExclude.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/uf_output.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I151.",
+  "proof": [
+    {
+      "text": "Use the data of I146 and the same compact basis in $D$.\nOn $S$ the scalar $c_Z$ of the real trace Casimir is\nreal, since pairing its action with a nonzero vector\nis a difference of sums of squared norms. Moving the\nskew letters across the inner product gives\n$$\n \\sum_j\\|dU(Y_j)y\\|^2\n       =2((D-1)y,y)-c_Z\\|y\\|^2\n       \\le (2+|c_Z|)(Dy,y).\n$$\nThe compact basis can be empty. The sum concerns\nall real basis letters, so $L$ of I147 satisfies\nthe energy hypothesis of I150 with\n$C_0=(2+|c_Z|)^{1/2}$. For $v\\in M$ take the\nfinite compact span of $r(v)$. Its vectors are\nsmooth. Though noncompact derivatives can leave\nthe span, their norms in $\\mathcal H$ give a function\non that span with precisely this bound. Apply\nI149–150 there with the radius estimate of I148.\nChoose $m$ once with $2m>b$, using the exponent in\n(I148) for this particular $p$.\nFor all $v\\in M$ this gives\n$$\n \\|r(v)\\|\\le C' p(D^m r(v))\n       = C' p(r(d\\pi(D^m)v))\n       \\le C' q(d\\pi(D^m)v).                                 \\tag{I151}\n$$\nHere $D$ in $d\\pi$ denotes the same compact word.\nIt is applied on $F$ by continuous operators by\nV2. This proves continuity\ninto the Hilbert norm using one continuous seminorm\non $F$. There is no need to sum over compact types\nor choose exponents for other coordinates.",
+      "uses": [
+        "UnitaryOneCoefficient",
+        "UnitaryObservationChoice",
+        "UnitaryOutputExclude",
+        "UnitaryCompactResolvent",
+        "UnitaryResolventScale",
+        "ACV2",
+        "UnitaryGivenPair"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

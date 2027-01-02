@@ -1,0 +1,79 @@
+{
+  "id": "UnitaryConjugateTensors",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/same-integral.md §I154",
+  "statement": "On the given positive test space and the normalized Schwartz oscillator, taking both conjugates yields the stated continuous bilinear pairing on the input and mutually inverse antilinear homeomorphisms on completed tensors, with the prescribed twists.",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "JAMSGeometricLift"
+  ],
+  "proof_deps": [
+    "JAMSOscillator",
+    "ACV3",
+    "ACV4"
+  ],
+  "bmsz": {
+    "issue": 76,
+    "scope": "The six good painted descents used for A-2.1. Use the positive pairing and its conjugate, the two normalized oscillators as applicable, any fixed positive Haar normalization and the given compact and kernel actions. The incoming smooth test space is the actual seed or preceding Hausdorff quotient. I155 uses D>0 and I156–157 assume D≥δ and the sizes of a painted deletion. For the second pairing require E_*>0. These are analytic implications, allowing a zero output.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/same-integral.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/integrals.md",
+      "lean/CombUnipotent/Analysis/IntegralCycleFamilyBar.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenPositive.lean",
+      "lean/CombUnipotent/Analysis/NativeConjugate.lean",
+      "lean/CombUnipotent/Analysis/NativeFirst.lean",
+      "lean/CombUnipotent/Analysis/NativeLift.lean",
+      "lean/CombUnipotent/Analysis/NativeOscillator.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean",
+      "lean/CombUnipotent/Analysis/PositiveReal.lean",
+      "lean/CombUnipotent/Analysis/PositiveRealTensor.lean",
+      "lean/CombUnipotent/Analysis/NativeRadial.lean",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/src/chapters/written_rallisbound.tex",
+      "lean/blueprint/src/chapters/written_spherical.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct restriction of the painted integral calculation to the test spaces chosen for A-2.1 in lean/blueprint/papers/lifts/same-integral.md §I154.",
+  "proof": [
+    {
+      "text": "Let $A$ be the source, $S$ the target, of complex\ndefining dimensions $n,N$ respectively, in one of the\nsix rows of (PI9). Take the normalized action $\\omega$\non their joint Schwartz space $\\mathcal S$ with the\ncompact vacuum and Lie action of V3–4.\nInclude the input twist at the outset. On the given\nsmooth Fréchet test space $E$ of $A$ let $\\pi$ preserve\na continuous positive definite form $(x,y)_E$, linear\nin the first variable. The map into the Hilbert\ncompletion is continuous. The group acts there by\nisometries, surjective by using inverses. Every orbit\nis continuous by uniform approximation of the vector\nby vectors of $E$ and isometry for all group elements.\nThe zero space is permitted.\n\nTake the conjugate space $\\bar E$ with its conjugate\naction, $f(x)=\\bar x$ and\n$$\n              J(y,f(x))=(y,x)_E .\n$$\nThus $J$ is jointly continuous, bilinear, invariant\nand nondegenerate. In the convention of\nrealize_apply\nits realization at $x,y$ is $J(y,f(x))$. With an\ninput twist by a unitary character $\\gamma$, act\non $\\bar E$ by the conjugate twist. The two factors\ncancel in the invariance identity and the coefficient\nagainst a fixed second vector acquires precisely\n$\\gamma(g)$. The same rule applies on all sheets.\nFor the wave factor $L\\phi=\\bar\\phi$ is the map to\nthe conjugate oscillator, represented in the right\nSchwartz model by pointwise conjugation. Use the\nconjugate action there, so $L$ intertwines by\ndefinition.",
+      "uses": [
+        "JAMSOscillator",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the completed projective tensors put\n$$\n  V=E\\widehat\\otimes\\mathcal S,\\qquad\n  V'=\\bar E\\widehat\\otimes\\overline{\\mathcal S},\\qquad\n  C(y\\otimes\\phi)=f(y)\\otimes L\\phi .\n$$\nThe two conjugate-linear maps respect balancing,\nsince moving a scalar across a tensor sign results\nin the same conjugate scalar. This defines a continuous\nconjugate-linear map on the projective tensors, by\ntransporting both seminorms in each finite decomposition\nand taking the infimum. The inverse is obtained in\nthe same way with $f^{-1}$ and $L^{-1}$. Extension\nto the completions and density give mutually inverse\nmaps, intertwining both groups. This verifies the\nchoice of $C$ in conjMap_pure.\nIt does not identify the conjugate with a separately\nprescribed dual.",
+      "uses": [
+        "JAMSOscillator",
+        "ACV3",
+        "ACV4"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

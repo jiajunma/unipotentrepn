@@ -1,0 +1,117 @@
+{
+  "id": "UnitarySplitOscillators",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_paintednorm.tex (PI9)",
+  "statement": "At every positive painted jump with D≥δ the first integral (PI5) is nonnegative on finite sums with product Schwartz waves. This covers a compact source and the zero-size split at O(1,1).",
+  "stmt_deps": [
+    "JAMSPairedBound",
+    "WeakRegularMatrix"
+  ],
+  "proof_deps": [
+    "UnitaryCutIntegral",
+    "WeakRegularPower",
+    "JAMSOscillator",
+    "ACV3",
+    "ACV4",
+    "GaussianPolynomials",
+    "SchwartzFourier",
+    "JAMSLemma68",
+    "JAMSIntegralMargin",
+    "ClassicalSphericalBound",
+    "ClassicalSphericalProduct",
+    "ClassicalPolarIntegration",
+    "JAMSOrderTest"
+  ],
+  "bmsz": {
+    "issue": 76,
+    "scope": "The positive painted steps in A-2.1. Use PI1–4 for the two actual matrix groups with any fixed positive Haar normalizations and the prescribed sheets. In PI8 take a unimodular group with the spherical product formula of XI4, a proper bi-compact symmetric height and τ satisfying PI7. In PI9–10 the fixed smooth source is paired with its conjugate using its continuous positive invariant form, including the prescribed twist. Its order μ satisfies D=μ+N−ν′≥δ.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_paintednorm.tex",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/lifts/quotients.md",
+      "lean/blueprint/papers/jams21-calls.tsv",
+      "lean/blueprint/src/chapters/written_spherical.tex",
+      "lean/CombUnipotent/Analysis/NativeOscillator.lean",
+      "lean/CombUnipotent/Analysis/NativePositive.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The matrix cutoff and the six splittings from the positive painted integral in chapter 31 (PI9).",
+  "proof": [
+    {
+      "text": "At the step being constructed $H$ carries the preceding\npositive representation, with the input twist included.\nUse its unitary completion, which exists already by\ncontinuity of the previous inner product and invariance.\nThe rank zero case of $H$ gives (PI5) by averaging\nonto fixed vectors in the unitary tensor product and\nmultiplying by positive Haar mass.\n\nFor noncompact $H$ choose a nondegenerate summand of\nthe target of size $d$ from the following table. The\nsymbol $x$ denotes the first dual row. The last two\ncolumns show the slack in size and the excess above the decay threshold.\n$$\n\\begin{array}{cc|c|c|c|c}\n s &s' &\\nu'& d & N-d& d-\\nu'\\\\ \\hline\n B&M& n& n& x+1&0\\\\\n D&C& n& n& x+1&0\\\\\n C&D& n-2& n-2& x+1&0\\\\\n M&B& n-2& n-1& x&1\\\\\n D^*&C^*& n-1& n& x+1&1\\\\\n C^*&D^*& n-3& n-2& x+1&1\n\\end{array}                                                  \\tag{PI9}\n$$\nUse an orthonormal selection in the symmetric or\nquaternionic Hermitian case, paired symplectic\ncoordinates in the alternating case and quaternionic\northogonal coordinates in the skew Hermitian case.\nThe allowed sizes follow since $n$ is even in $D$\nand in the starred groups, and odd in $B$. For\n$C,M$ the chosen $d$ is even. The noncompact cases\nhave $n\\ge2$ when two is subtracted. In the first\ntwo rows $d=n$ is even, so that the split-off action\non the symplectic source factors through the linear\ngroup. The other summand retains exactly the prescribed\nsheet. At zero size its action is the scalar action\nrequired by this product rule.",
+      "uses": [
+        "UnitaryCutIntegral",
+        "WeakRegularPower",
+        "JAMSOscillator",
+        "ACV3",
+        "ACV4",
+        "GaussianPolynomials",
+        "SchwartzFourier",
+        "JAMSLemma68",
+        "JAMSIntegralMargin",
+        "ClassicalSphericalBound",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "More explicitly, choose Schrödinger coordinates\nrespecting the orthogonal sum. Lebesgue measure and\nthe Heisenberg translations and modulations factor.\nOn restriction to $H$ the oscillator is the tensor\nof the two oscillators, up to a unitary character\nwhich can be put on either factor. Indeed the two\noperators for each $g$ implement the same Heisenberg\naction. Their ratio commutes with translations and\nmodulations, hence is scalar. For one direct check,\nintegrate these translations and modulations against\nSchwartz functions of the two parameters. Fourier\ninversion in the modulation parameter gives every\nrank-one kernel $f(x)\\overline{h(y)}$ for Schwartz\n$f,h$, by taking the translation parameter to be\n$x-y$. Commuting with those kernels forces a common\nscalar on a dense space. The group law makes this\nscalar a character. The compact vacuum rule in V4\nfixes the product sign. Products of Schwartz waves\nspan a dense subspace of the waves in the joint\nSchwartz topology by the polynomial Gaussian density\nin V3, taking a product Gaussian.",
+      "uses": [
+        "UnitaryCutIntegral",
+        "WeakRegularPower",
+        "JAMSOscillator",
+        "ACV3",
+        "ACV4",
+        "GaussianPolynomials",
+        "SchwartzFourier",
+        "JAMSLemma68",
+        "JAMSIntegralMargin",
+        "ClassicalSphericalBound",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use as $\\tau$ in (PI7) the size $d$ oscillator on\n$H$. Its Schwartz coefficients are bounded by a\nconstant times $\\exp(-adR)$ by the one-sided (PI4).\nFor $\\nu'>0$ and $d\\ge\\nu'$ this gives the required\n$L^{2+\\epsilon}$ bounds for every $\\epsilon>0$ by\n(PI2). Use as $\\sigma$ the tensor of the source and\nthe size $N-d$ oscillator. On any finite list of\nproducts (PI3)--(PI4) give the common majorant\n$$\n              C(1+R)^l\n                    e^{-a(\\nu'+\\mu+N-d)R+bI(r)} .\n$$\nMultiplication by $\\Xi_{s'}$ and the radial density\nleaves polynomial growth times\n$\\exp(-a(\\mu+N-d)R)$. The exponent is strictly\nnegative in each direction because\n$\\mu+N-d=D-(d-\\nu')>0$ as verified below.\nThe individual products for (PI8) are absolutely\nintegrable by $D>0$. Thus (PI8) proves (PI5)\nnonnegative on all finite sums.\n\nFor noncompact $H$ the only exception to $\\nu'>0$\nis $O(1,1)$ with $d=0$. In the two isotropic\ncoordinates this group consists of $\\operatorname{diag}\n(u,u^{-1})$ and its products with the swap, where\n$u\\in\\mathbf R^\\times$. Haar measure is a constant\nmultiple of the sum of Lebesgue measures in $\\log|u|$\non the four pieces. The sets $F_T$ given by\n$|\\log|u||\\le T$ on all pieces satisfy\n$|F_T\\cap F_T g|/|F_T|\\to1$ for fixed $g$, by\ntranslation and reflection of the interval. For any\nintegrable diagonal coefficient of a unitary action\n$W$ on this group its integral is\n$$\n           \\lim_{T\\to\\infty}|F_T|^{-1}\n                  \\left\\|\\int_{F_T}W(h)v\\,dh\\right\\|^2\n               \\ \\ge\\ 0\n$$\nby expanding the square and dominated convergence.\nApply this to the entire tensor in (PI5). This\ncovers the endpoint without a decay assertion for\nthe zero-size oscillator.",
+      "uses": [
+        "UnitaryCutIntegral",
+        "WeakRegularPower",
+        "JAMSOscillator",
+        "ACV3",
+        "ACV4",
+        "GaussianPolynomials",
+        "SchwartzFourier",
+        "JAMSLemma68",
+        "JAMSIntegralMargin",
+        "ClassicalSphericalBound",
+        "ClassicalSphericalProduct",
+        "ClassicalPolarIntegration",
+        "JAMSOrderTest"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

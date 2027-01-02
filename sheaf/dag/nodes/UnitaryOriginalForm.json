@@ -11,10 +11,10 @@
     "UnitaryPacketOnGiven",
     "JAMSPacketPositive",
     "UnitaryPolarSimple",
-    "UnitaryLocalComparison",
-    "UnitaryFrequencyBound",
-    "UnitaryLocalPullback",
-    "UnitaryFrequencyApplication"
+    "UnitaryOneCoefficient",
+    "UnitaryOutputExclude",
+    "UnitaryOneSeminorm",
+    "UnitaryCoordinateExtension"
   ],
   "bmsz": {
     "issue": 810,
@@ -48,7 +48,8 @@
       "lean/blueprint/papers/lifts/local-casimir.md",
       "lean/blueprint/papers/lifts/compact-sum.md",
       "lean/blueprint/papers/lifts/one-frequency.md",
-      "lean/blueprint/papers/lifts/frequency-application.md"
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/one-coordinate.md"
     ],
     "corrections": [
       "papers/BMSZ_JAMS_correction.tex",
@@ -57,44 +58,31 @@
     ],
     "hypotheses": []
   },
-  "proof_origin": "Comparison of the two list conventions, the invariant kernel and the given-action formula in lean/blueprint/papers/lifts/theorem21-input.md §I24.",
+  "proof_origin": "I24 on the original action, using I146–152 to select one scale in each finite compact span.",
   "proof": [
     {
-      "text": "Use U3 on $M_F$, or on a chosen simple\nquotient $r:M_F\\to S$ as in I23. In the first case\nwrite $S=M_F$ and $r=1$. There is an important\ndistinction between an invariant form on one of the\nconstructed models and continuity for the given\ntopology. Here is the complete transfer at this\napplication.\n\nChoose a **pair** isomorphism from $S$ to the\nrepresentative in the positive construction.\nTransport the form by that map. It is positive\ndefinite, skew for every real infinitesimal letter\nand invariant for the whole compact group since\nthe isomorphism respects precisely these actions.\nApply I0–I5, using the compact completion and word radius,\nto this form. It gives an irreducible unitary\ncompletion $U$ on $\\mathcal H$ with compact-finite\nspace $S$, on the specified group with the prescribed\nkernel. In particular a type occurring in $S$\nhas a nonzero compact projection $e$ on $\\mathcal H$.\nFix just one such type. This does not assert that\nthe trivial type occurs.",
+      "text": "By I23 take $S=M_F$ and $r=1$ after transporting the\npositive form from U3 along the pair isomorphism. It\nis invariant under the full compact group and every\nreal letter acts by a skew operator. By I5 the unitary\ncompletion has exactly this compact-finite pair. In\nparticular the choice of a unit in one compact isotype\nin I146 is possible even when the trivial type is absent.",
       "uses": [
         "UnitaryPacketOnGiven",
         "JAMSPacketPositive",
         "UnitaryPolarSimple",
-        "UnitaryLocalComparison",
-        "UnitaryFrequencyBound",
-        "UnitaryLocalPullback",
-        "UnitaryFrequencyApplication"
+        "UnitaryOneCoefficient",
+        "UnitaryOutputExclude",
+        "UnitaryOneSeminorm",
+        "UnitaryCoordinateExtension"
       ],
       "elementary": false
     },
     {
-      "text": "For each compact type $E$, the map $T_E=r e_E^F$\nis continuous on $F$ with finite-dimensional image,\nby I23 and M0. Apply the coefficient identity (UF2) in L5\non $M_F$.\nIts hypotheses hold for this $U$ and $r$ because\nthe real trace Casimir is fixed under the full\nadjoint action and hence has the same scalar on\n$F$ and on $S$ by (I21). It follows for the one\nchosen type, with exponent $a\\ge0$ and continuous\nseminorm $q$ from (UF1) applied to that $T_E$, that\n$$\n p(r v)=\\sup_g H(g)^{-a}\\|eU(g)r v\\|\\le q(v)\n                              \\qquad(v\\in M_F).                 \\tag{I22}\n$$\nThe compact finite multiplicities, real trace\nequations and original frame give exactly the\nhypotheses of (UF3) in S8. Use I30–32\nfor the smooth domain, trace coefficients and the single real\nconjugation in that argument. The calculation\nin L6–L9, with the conventions of\n(UF8)–(UF9), yields a\ncontinuous linear extension $J:F\\to\\mathcal H$ of\n$r$ intertwining these actions. In particular the\nnonzero projection used in (I22) stays fixed as\nthe summation type in (UF8) varies. A choice of\nmoderate growth exponents separately for infinitely\nmany types would not give this conclusion.",
+      "text": "Use I146–148 with this choice, with the same scalar\nequations as in I30–32. Apply I149–151 on the finite\ncompact span of each input vector. The exponent and\nthe constant are independent of this span. Thus I152\ngives the desired extension and the form on the\noriginal space, continuous on the product, linear\nin the first variable, positive with sign $1$ and\ninvariant under every group element. This applies\nto each of the four constructors of Special and\ngives exactly the conclusion in form_iff.",
       "uses": [
         "UnitaryPacketOnGiven",
         "JAMSPacketPositive",
         "UnitaryPolarSimple",
-        "UnitaryLocalComparison",
-        "UnitaryFrequencyBound",
-        "UnitaryLocalPullback",
-        "UnitaryFrequencyApplication"
-      ],
-      "elementary": false
-    },
-    {
-      "text": "The kernel of $J$ is closed invariant and proper\nsince the image contains $S$. Thus\nthe original simplicity condition\ngives $\\ker J=0$. Use the inner product linear\nin its first variable and set\n$$\n                         Q(v,w)=(Jv,Jw) .\n$$\nThis is a Hermitian form\nwith continuous joint evaluation by composition.\nOn every nonzero $v\\in F$ its real diagonal value\nis $\\|Jv\\|^2>0$, giving Definite with sign $1$ on\nthe whole space. For every $g$, unitarity of $U(g)$\ngives equality of the two values of $Q$ in\nform_iff.\nThis includes all component and kernel elements.\nSince the image contains the dense space $S$, the\ncompletion for $Q$ is the same irreducible unitary\nrepresentation. If no such pair exists, I23 excludes\nan input $X$ for those data. This proves the\nconclusion for each constructor of Special with no\nextra model parameter.",
-      "uses": [
-        "UnitaryPacketOnGiven",
-        "JAMSPacketPositive",
-        "UnitaryPolarSimple",
-        "UnitaryLocalComparison",
-        "UnitaryFrequencyBound",
-        "UnitaryLocalPullback",
-        "UnitaryFrequencyApplication"
+        "UnitaryOneCoefficient",
+        "UnitaryOutputExclude",
+        "UnitaryOneSeminorm",
+        "UnitaryCoordinateExtension"
       ],
       "elementary": false
     }

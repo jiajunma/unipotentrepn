@@ -1,0 +1,84 @@
+{
+  "id": "UnitaryRecordBits",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/record-lines.md §I167",
+  "statement": "For two isomorphic ordinary constructions at a fixed list and signature, (PT3) and the reflections on the single lines recover the ordered input groups and bits needed before applying reverse polynomial uniqueness.",
+  "stmt_deps": [
+    "UnitaryRecordData",
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [
+    "UnitaryRecordLine",
+    "UnitaryRecordKernel",
+    "UnitaryRecordReflections",
+    "UnitaryRecordSurvival",
+    "UnitaryRecordPairs",
+    "ACB6"
+  ],
+  "bmsz": {
+    "issue": 498,
+    "scope": "The A-2.1 good records of I88 with all compact components, the prescribed genuine sector and signs. I164 assumes a single line class at a given signed representative. I165–166 use T1 at excess zero or at excess one with a one-dimensional ordinary orthogonal complement. I167 uses the predictions on the actual I87 constructions with PT3, before reverse polynomial uniqueness.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/record-lines.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/blueprint/papers/ac/doubling.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/CombUnipotent/Analysis/IntegralMarkLine.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkOutput.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkSurvival.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkVacuum.lean",
+      "lean/CombUnipotent/Analysis/IntegralMarkReflect.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/src/chapters/written_polyhowe.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "A direct use of the line quotient and its reflection traces for the actual records in lean/blueprint/papers/lifts/record-lines.md §I167.",
+  "proof": [
+    {
+      "text": "Take two isomorphic ordinary constructions for the same good\nlist and group. Assume their first classes equal their predictions,\nwith (PT3) and distinct underlying terms as just proved. Their\nsets of signed tops are equal, and at each such top I164 gives\nequal reflection scalars. No injectivity assertion about all\nmarked cycle classes enters this comparison.\n\nFor $B$ or nonempty $D$ read the final determinant bit $e$\nfirst. If some first multiplicity in length one is positive,\nits scalar is $(-1)^e$ by I166. Otherwise $t_+=0$ by (PT3).\nThen $t_-=0$ since the inner ranges of I88 have\n$t_-\\le t_+$. Every second multiplicity is positive since\n$c_1>c_2$. Every second scalar before the final determinant\nis negative, so its observed value is $-(-1)^e$. After undoing\nthis bit, some second scalar is positive exactly for\n$\\epsilon=0$, including the one-row and empty $B$ conventions.\nThus both outer bits are known. Empty $D$ is fixed.",
+      "uses": [
+        "UnitaryRecordLine",
+        "UnitaryRecordKernel",
+        "UnitaryRecordReflections",
+        "UnitaryRecordSurvival",
+        "UnitaryRecordPairs",
+        "ACB6"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $C,M$ delete the first pair in each term and shorten the\nrest. Read the ordered signatures of these lists. At excess\nzero they give the preceding signature directly. At a tie\nwe know that $(u-1,v)$ occurs and the only other possibility\nis $(u,v-1)$. Thus one plus the **minimum first coordinate**\nrecovers $u$, and the second coordinate at that minimum gives\n$v$. The tie already fixes the input bit. At excess zero use\n(I166) on length two to read the orthogonal length-one scalars\nincluding the input determinant. No term of the shorter\nprediction is lost at this step. The preceding orthogonal\ntest recovers $\\delta$ as its total determinant bit. This\nalso works when the shorter prediction has no term with\npositive first multiplicity. On empty $D$ use $\\delta=0$.\n\nNow both inputs have the same ordered group, outer characters\nand the same kernel sector. This is precisely the comparison\nneeded to apply the reverse direction of (JH1) to the occurrences\nfrom I87. It does not infer that equal geometric cycles imply\nequal pairs. In the upper bound at a tie one also needs just\nthe length-one test. For a constructed smaller pair a nonzero\nfixed vector for the unused reflection on its fibre forces the\nscalar to be positive by I164, even on a different good filtration.",
+      "uses": [
+        "UnitaryRecordLine",
+        "UnitaryRecordKernel",
+        "UnitaryRecordReflections",
+        "UnitaryRecordSurvival",
+        "UnitaryRecordPairs",
+        "ACB6"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

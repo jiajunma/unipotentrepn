@@ -150,6 +150,24 @@ central scalar before applying the rank test.
 For [I88–90](lifts/good-records.md) and (PT3)–(PT5)
 first implement the cuts at a **fixed** ordered signature.
 Keep both tests as existentials on a set of terms.
+For [I164–167](lifts/record-lines.md) take the actual preceding
+symbol or its zeroth layer at a surviving signed orbit. Form
+[Line](../../CombUnipotent/Analysis/IntegralMarkLine.lean)
+using the ordinary fibre and the scalar on its stabilizer.
+Use [Survives](../../CombUnipotent/Analysis/IntegralMarkSurvival.lean)
+on the full preimage of the complementary group. At excess one
+evaluate its generator after the input twist. The vacuum in
+this test is on the source. Then use Line.survives_iff and
+[Line.action](../../CombUnipotent/Analysis/IntegralMarkOutput.lean)
+on the partner extending by the identity. In $M$ divide by the
+target root in [the vacuum formula](../../CombUnipotent/Analysis/IntegralMarkVacuum.lean)
+before testing the sign. The first two lengths suffice for
+I167. This route requires neither the whole integral power
+array of [Reading](../../CombUnipotent/Analysis/IntegralMarkReading.lean)
+nor the half-trace comparison on arbitrary lines. The longer
+route remains available in [M1–M5](ac/marks.md). The use on
+the actual recursive symbols remains to be formalized.
+
 When starting from a painting, use the
 [alternating inverse](../../CombUnipotent/MYD/CMDescentTotal.lean),
 [selection on descent](../../CombUnipotent/MYD/Primitive.lean)
@@ -303,13 +321,64 @@ associated cycles play no role. The full-group restriction,
 projected equations and separation on these models still need
 formal proofs.
 
+### The conjugate at each positive step
+
+For [I154–159](lifts/same-integral.md), the corresponding
+entries of [the declaration table](jams21-calls.tsv)
+are PI3, PI5, PI6 and PI10 of chapter 31. Use [Bar.toBar](../../CombUnipotent/Analysis/IntegralCycleFamilyBar.lean)
+and [conjugatePair](../../CombUnipotent/Analysis/NativeConjugate.lean)
+with the invariant form on the preceding **actual** test
+space. Supply this surjective antilinear map to
+[SchrödingerPair.positive](../../CombUnipotent/Analysis/NativePositive.lean).
+For the stored Haar measure the declaration
+[ClassicalGroup.theorem_6_15](../../CombUnipotent/Analysis/IntegralTenPositive.lean)
+provides the integral and the bound together. For an existing
+integral retain it in [prescribed_bound](../../CombUnipotent/Analysis/NativeLift.lean)
+with the incoming exponent from (PI10). Compare the
+conjugate homeomorphism with [conjMap_pure](../../CombUnipotent/Analysis/PositiveRealTensor.lean)
+on all pure tensors and extend both inverse identities by density.
+
+The next input needs this bound on the reduced pairing,
+its order after transporting the right factor, continuity
+of the descended action and the projection of the polynomial
+pair onto all the finite types. I157 checks these separately.
+The second pairing in (RB15) uses just
+[ordinary convergence](../../CombUnipotent/Analysis/NativeFirst.lean).
+The independent dual comparison in [#76](https://github.com/jiajunma/unipotentrepn/issues/76)
+is outside this route. The identifications on the actual
+recursive inputs remain to be formalized.
+
+### Actual compact factors and the section derivative
+
+In [Decomposition](../../CombUnipotent/Theory/InducedUnitaryParabolic.lean)
+take the functions $q,c$ of [J53](parabolic/compact-factors.md)
+on $P K$. The field jac tests an arbitrary continuous function
+on the entire compact group. J5 gives the differential on
+the fibre and on its quotient separately. Use the resulting
+section model on smooth coefficient vectors in J57. After
+inversion, supply the real matrices (J64), the three limits
+and joint continuity to [invertedValue_half_trace](../../CombUnipotent/LeviExtension/InducedTraceFormula.lean).
+Only the half trace of that real matrix enters the derivative
+in addition to the compact and coefficient terms.
+
+In type $M$ use (J180) for the projection and (J182) for
+the chosen factors. [J145–147 and J27](parabolic/mp-projection.md)
+give the operator identities of [LeviLaw](../../CombUnipotent/LeviExtension/CompactModelOverlap.lean)
+after the common central quotient. In [central_parts](../../CombUnipotent/AC/ReesPartsTheorem.lean)
+the false index descends and the true index is genuine.
+Equation (J31) identifies this involution on every section.
+This supplies the inputs in words. Their instantiation in
+the models of A-2.1 remains a Lean task.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use
 the added rows of the [declaration table](jams21-calls.tsv) in
 the following order.
 
-* For the [affine family](../../CombUnipotent/LeviExtension/CycleOfAffineFamily.lean)
+* Apply [I160](lifts/doubled-ranks.md) to identify the recipient of
+  (RB11) with the compact-finite pair at zero, including the scalar
+  derivative. For the [affine family](../../CombUnipotent/LeviExtension/CycleOfAffineFamily.lean)
   use **the entire symbol** at $(t,s)=(0,1)$.
   Extract the isotypic coordinates before evaluating the shifts.
   The other line $(1,z)$ uses ordinary coordinates over
@@ -326,9 +395,61 @@ the following order.
   only after the calculation at every fitted orbit. The
   [two reductions](../../CombUnipotent/AC/ReesCycleOperators.lean)
   in (DC3j) identify that sum with the weak coefficient of each
-  induced module. The applications to the actual sections remain
-  formalization tasks in [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
-  and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
+  induced module.
+
+The shortest connection in the current library is
+[weak_of_affine_family](../../CombUnipotent/AC/ReesWeakAffine.lean)
+with exactly the same hypotheses and lattice. Keep its two
+[parameter operators](../../CombUnipotent/AC/ReesFirstLattice.lean)
+in order. With $p=t$ and $q=s$ the first displayed
+[finalFibre](../../CombUnipotent/AC/ReesFibreClass.lean) is
+$Q_*/tQ_*$. The second is $P_*/sP_*$. In I163 first obtain
+the shape bound on the latter by the intersections. Transfer
+it by equality of symbol supports. The
+[weakAgreement](../../CombUnipotent/AC/ReesWeakAxes.lean)
+for that shape now supplies the equality on the same modules.
+For a direct proof with lengths, I161 gives the element $b$
+and the open test of [generic_length](../../CombUnipotent/AC/OrbitGenericLength.lean)
+for [same_length](../../CombUnipotent/AC/OrbitLengthReading.lean).
+In [punctured_fibre_rank](../../CombUnipotent/LeviExtension/PuncturedFibreRank.lean)
+use the path field enlarged in I162, the transporter for the
+full group, evaluation at one on the middle group and the
+constant representative for the nilpotent matrix.
+The applications to the actual sections remain
+formalization tasks in [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and [#793](https://github.com/jiajunma/unipotentrepn/issues/793).
+
+### The first output and the continuous form
+
+In [I146](lifts/one-coordinate.md) keep the operator
+$P w=(w,u)u$ on the complete Hilbert space. It is
+nonzero and contractive. In [compactTestNorm_dyadic](../../CombUnipotent/Unitary/UFAppliedAlternative.lean)
+use the real-linear inclusion of the smooth vectors with
+inherited norm. I147 gives [the required finite-dimensional
+images](../../CombUnipotent/Unitary/UFFixedModel.lean) for
+all radii. The maximum of the norms of the real basis
+derivatives is nonnegative and positively homogeneous.
+The Hilbert action is irreducible by I5.
+
+For the native rows apply [frequency_output_exclude](../../CombUnipotent/Unitary/UFOutputExclude.lean)
+as in [I148](lifts/one-coordinate.md). Use the same inclusion
+over the complex numbers. Match $x_n=A v_n$ and $z_{jn}=B_jv_n$
+**before** normalizing the first output. The entire domain
+test, the word bounds on $x_n$ and the unscaled scalar
+identities for every smooth input are distinct requirements.
+The [formal reduction](../src/chapters/uf_output.tex) uses a
+single common tail. Its hypotheses still need to be supplied
+on the actual actions. For the other matrix models the written
+proof gives the same contraction in their defining coordinates.
+
+For [I149–151](lifts/one-coordinate.md) work in each finite
+compact span. Use the rational functions of its Hermitian
+matrix $D$ and maximize $t^b\|(1+tD)^{-m}D^m v\|^2$ for
+$b>0$. The derivative from the left at one has the needed
+sign. This gives one constant for all spans. I152 then needs
+only density, the translated scalar identity, separation and
+the full group action. The sum over isotypes of chapter 30
+can be skipped.
 
 ### How the inputs of the frequency lemmas meet
 

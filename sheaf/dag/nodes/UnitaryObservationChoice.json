@@ -1,0 +1,95 @@
+{
+  "id": "UnitaryObservationChoice",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-coordinate.md §I147",
+  "statement": "For any nonzero linear contraction P and the weighted supremum norm p, the fixed-radius alternatives either give the polynomial estimate (I148) or a common sequence with the first expectation bound and all the approximate eigenvector estimates of S2 on the smooth domain.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [
+    "UnitaryFixedAtRadius",
+    "UnitaryFixedSmooth",
+    "UnitaryFixedImage",
+    "UnitaryProjectionAlternative",
+    "UnitaryFrequencySelect",
+    "UnitaryFrequencyFamily"
+  ],
+  "bmsz": {
+    "issue": 809,
+    "scope": "I146 and I151–152 concern the original action in (2.2) and one positive simple pair isomorphic to its compact-finite space. I147–148 and I153 use a supplied irreducible unitary action on the matrix groups of F5, including the stated determinant-one variants, with finite compact multiplicities and dense smooth compact-finite pair. I147–148 assume the scalar trace equations. I149–150 are finite-dimensional estimates for the specified seminorm and operator.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean",
+      "lean/CombUnipotent/Unitary/UFAppliedAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputFamily.lean",
+      "lean/CombUnipotent/Unitary/UFDomainExclude.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/uf_output.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I147.",
+  "proof": [
+    {
+      "text": "Use any strongly continuous irreducible unitary action\n$U$ on $\\mathcal H$ for the matrix groups of\nF5, including the determinant-one\nvariants with the same compact and Lie tests. Assume\nfinite multiplicities for the full compact group,\na dense compact-finite part of smooth vectors and the\nscalar trace words of P4a there.\nNo special packet is needed. For any nonzero bounded\ncomplex linear $P$ on $\\mathcal H$ of norm at most one\nset $p(w)=\\sup_g H(g)^{-a}\\|P U(g)w\\|$ for any\nfixed $a\\ge0$ with the height of F5. We have\n$p(w)\\le\\|w\\|$, $p(U(k)w)=p(w)$ and\n$p(U(h)w)\\le H(h)^a p(w)$ by right compact\ninvariance and $H(g)\\le H(gh)H(h)$. The kernel is\nthe common kernel of $P U(g)$, hence closed,\nproper and invariant, so zero. Choose the basis $Y_j$\nof L1. Write $W$ for the smooth vectors\nwith their inherited norm and $L(w)=\\max_j\\|dU(Y_j)w\\|$,\nzero for an empty list. Then for some $C>0$ and natural $b$\n$$\n  R\\ge1,\\quad L(w)\\le R\\|w\\|\\quad\\Longrightarrow\\quad\n                \\|w\\|\\le C R^b p(w)\\qquad(w\\in W).          \\tag{I148}\n$$",
+      "uses": [
+        "UnitaryFixedAtRadius",
+        "UnitaryFixedSmooth",
+        "UnitaryFixedImage",
+        "UnitaryProjectionAlternative",
+        "UnitaryFrequencySelect",
+        "UnitaryFrequencyFamily"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We check the change of test in F1–6\nand S1–8. In F1–4 compact averaging\nuses only the compact invariance, domination and separation\nof $p$. The finite-rank operator $B_R$ is built from an\nauxiliary compact matrix coefficient, independently of $P$.\nEvery compact translate of the input has the same $p$.\nHence the nonnegative weighted combinations and their\nnormalized limits satisfy $p(B_Rw)\\le p(w)$ by continuity.\nThe common finite-dimensional image and the half-norm error\non $L(w)\\le R\\|w\\|$ are unchanged. A real spanning list for\nthe image is a complex spanning list together with its\nmultiples by $\\mathrm i$. This proves\ncompactApproxAt\nfor every radius, with $j:W\\to\\mathcal H$ the real-linear\nisometric inclusion. In Lie dimension zero use the\nfixed-radius estimate at one.\n\nIn positive dimension P2a applies.\nIn the bad alternative take $h_i,C_i,w_i$ there. Use\nthe **same** test $C_i p$ on the inherited real space\nof $W$ for S1–2. In S3–4 every test operator has\n$p$-bound given by the integral of the absolute kernel\ntimes the maximum of $H^a$ on a fixed compact set,\nby the translation inequality and continuity above.\nThe commutator and first expectation estimates do not\nuse $P$. In particular we have all hypotheses of\nrayleigh_sequence_positive\nand obtain one subsequence as in I30. No averaging\noperator needs to commute with $P$.",
+      "uses": [
+        "UnitaryFixedAtRadius",
+        "UnitaryFixedSmooth",
+        "UnitaryFixedImage",
+        "UnitaryProjectionAlternative",
+        "UnitaryFrequencySelect",
+        "UnitaryFrequencyFamily"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

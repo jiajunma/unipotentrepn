@@ -1,0 +1,69 @@
+{
+  "id": "UnitaryResolventScale",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/one-coordinate.md §I150",
+  "statement": "On a finite Hilbert space with D Hermitian ≥1, the first contraction in (I149), the energy control by C₀ and (I148) imply ‖v‖≤C′p(Dᵐv) whenever m is a positive integer with 2m>b. The constant is independent of the dimension and spectrum.",
+  "stmt_deps": [
+    "PositiveCompactHeight"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 810,
+    "scope": "I146 and I151–152 concern the original action in (2.2) and one positive simple pair isomorphic to its compact-finite space. I147–148 and I153 use a supplied irreducible unitary action on the matrix groups of F5, including the stated determinant-one variants, with finite compact multiplicities and dense smooth compact-finite pair. I147–148 assume the scalar trace equations. I149–150 are finite-dimensional estimates for the specified seminorm and operator.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/one-coordinate.md",
+      "lean/blueprint/papers/lifts/theorem21-input.md",
+      "lean/blueprint/papers/lifts/trace-finiteness.md",
+      "lean/blueprint/papers/lifts/local-casimir.md",
+      "lean/blueprint/papers/lifts/polar.md",
+      "lean/blueprint/papers/lifts/forms.md",
+      "lean/blueprint/papers/lifts/fixed-operator.md",
+      "lean/blueprint/papers/lifts/projection.md",
+      "lean/blueprint/papers/lifts/one-frequency.md",
+      "lean/blueprint/papers/lifts/frequency-application.md",
+      "lean/blueprint/papers/lifts/compact-sum.md",
+      "lean/blueprint/papers/ac/passage.md",
+      "lean/CombUnipotent/Unitary/UFFixedModel.lean",
+      "lean/CombUnipotent/Unitary/UFFixedRadii.lean",
+      "lean/CombUnipotent/Unitary/UFAppliedAlternative.lean",
+      "lean/CombUnipotent/Unitary/UFTestModel.lean",
+      "lean/CombUnipotent/Unitary/UFIndexSequence.lean",
+      "lean/CombUnipotent/Unitary/UFOutputExclude.lean",
+      "lean/CombUnipotent/Unitary/UFOutputFamily.lean",
+      "lean/CombUnipotent/Unitary/UFDomainExclude.lean",
+      "lean/CombUnipotent/Unitary/UFContractWords.lean",
+      "lean/CombUnipotent/Unitary/UFContractExclude.lean",
+      "lean/CombUnipotent/Theory/JAMSUnitarity.lean",
+      "lean/CombUnipotent/Theory/JAMSSeriesIsometry.lean",
+      "lean/CombUnipotent/Orbit/Hermitian.lean",
+      "lean/blueprint/src/chapters/uf_output.tex",
+      "lean/blueprint/src/chapters/written_givenform.tex"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Direct application of the single output on the common smooth domain and a compact resolvent estimate for A-2.1 in lean/blueprint/papers/lifts/one-coordinate.md §I150.",
+  "proof": [
+    {
+      "text": "Suppose on a finite-dimensional Hilbert space $D$\nis Hermitian with $D\\ge1$, $p$ has the first contraction\nof (I149), and a function $L$ satisfies\n$L(y)\\le C_0(Dy,y)^{1/2}$ with $C_0\\ge0$. Suppose\nalso (I148) holds with constants $C,b$ for every\nvector of this finite space. Then for every\npositive integer $m$ with $2m>b$ we have\n$$\n                    \\|v\\|\\le C' p(D^m v),                    \\tag{I150}\n$$\nwith $C'$ depending only on $C,C_0,b,m$.\n\nHere is a one-variable proof. For $v\\ne0$ put\n$R_t=(1+tD)^{-1}$, $w_t=R_t^mD^m v$, and choose\n$t$ maximizing $f(t)=t^b\\|w_t\\|^2$ on $[0,1]$.\nFor $b=0$ one can apply (I148) directly with a\nsufficiently large $R$ for $v$, then use\n$p(v)\\le p(D^m v)$ by the second contraction.\nThat contraction follows from the first by taking\n$tR_t\\to D^{-1}$. So take $b>0$. We have $t>0$\nsince $f(1)>0$. The derivative at this $t$ is\nnonnegative, using the left derivative if $t=1$.\nSet $w=w_t$ and $u=R_t w$. In an orthonormal\neigenbasis each factor in $w_t$ is\n$(\\lambda/(1+t\\lambda))^m$. Differentiation gives\n$t w_t'=-m(w-u)$, so\n$$\n 0\\le t^{1-b}f'(t)=(b-2m)\\|w\\|^2+2m\\operatorname{Re}(u,w).\n$$\nIt follows that $\\|u\\|\\ge c\\|w\\|$,\n$c=1-b/(2m)>0$. Also\n$4t(Du,u)\\le\\|w\\|^2$ by $(1+x)^2\\ge4x$ at\n$x=t\\lambda$. Thus $L(u)\\le R\\|u\\|$ for\n$R=t^{-1/2}\\max(1,C_0/(2c))$. Apply (I148) only\nat this one radius. Since $\\lambda/(1+\\lambda)\\ge1/2$\nand $p(u)\\le p(D^m v)$ by $m+1$ contractions,\n$$\n\\begin{aligned}\n 2^{-m}\\|v\\|&\\le \\|w_1\\|\\le t^{b/2}\\|w\\|\\\\\n             &\\le c^{-1}t^{b/2}\\|u\\|\n              \\le c^{-1} C\\max(1,C_0/(2c))^b p(D^m v).\n\\end{aligned}\n$$\nThe zero vector satisfies the conclusion immediately.\nNeither the size of the spectral set nor any compact\nmultiplicity occurs in this constant.",
+      "uses": [],
+      "elementary": true
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
