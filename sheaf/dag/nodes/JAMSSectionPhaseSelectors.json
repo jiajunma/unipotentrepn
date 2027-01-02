@@ -1,0 +1,81 @@
+{
+  "id": "JAMSSectionPhaseSelectors",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-projection.md §J147",
+  "statement": "The two factors (J182) give the actual upper and compact lifts for a flag. They have the required compact Levi equivariance and compact sheet derivative (J183).",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "JAMSSectionPhaseProjection",
+    "JAMSSectionPhaseFlags",
+    "JAMSSectionPhaseCover",
+    "JAMSSectionPhaseFactors",
+    "JAMSSectionUpperReal",
+    "JAMSSectionUpperJet"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "The real metaplectic row in the compact determinant convention of J140–144, on the entire preimage of each isotropic flag. Zero-dimensional residual and linear blocks retain their kernel. For J27 take a given continuous coefficient action factoring through the product kernel. Use the genuine sector for the indicated applications in A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/CombUnipotent/AC/ReesPartsTheorem.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryLevi.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The lifted Levi projection, the selected upper factors and their central actions in lean/blueprint/papers/parabolic/mp-projection.md §J147.",
+  "proof": [
+    {
+      "text": "For an arbitrary input $(x,\\zeta)$ use the downstairs\nupper factorization $x=p k_0$ of J52–53\nwith positive diagonal blocks. For a one-plane flag\nthe **actual** selectors are\n$$\n                 (p,r(D_p)^{-1}),\\qquad\n                 (k_0,\\zeta\\,r(D_p)).                       \\tag{J182}\n$$\nThe same holds for a longer isotropic flag using the\nwhole isotropic space in $D_p$. Indeed the linear\ndiagonal blocks have positive determinant and the\nresidual block is symmetric positive, so its linear\npart is positive. The projected refined sheet has\nsquare one by (J179). Set this sheet to one to obtain\nthe first selector. It is the canonical lift of J53\nsince all matrices on (J61) have these diagonal\nconditions, and the projected sign starts at one.\nThe compact factor on the right introduces no correction\nin (J177) since $W_{k_0}=0$. This proves both (J182)\nand its compact square relation. The selectors are\nsmooth throughout each component. Any compact Levi\nconjugation preserves the first selector by uniqueness\nwith projected sheet one, using J145–146 and the\ncompact Levi action on the positive residual block.\nFor the latter, the two outer corrections are one\nbecause the conjugators are compact on the residual\nspace. Thus the equivariance is valid on both lifts.",
+      "uses": [
+        "JAMSSectionPhaseProjection",
+        "JAMSSectionPhaseFlags",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseFactors",
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For an input curve through one with derivative $X$\nwrite $U,Z$ for the two matrix derivatives of (J63),\nso $X=U+Z$. In compact coordinates $Z$ is skew\nHermitian and complex linear. The second sheet of\n(J182) has derivative\n$$\n \\tfrac{\\mathrm i}{2}\\operatorname{Im}\\operatorname{tr}\n                    (C_X+E^\\dagger B_U E)\n              =\\tfrac12\\operatorname{tr} C_Z .               \\tag{J183}\n$$\nHere the subscripts denote the same two real-linear\nreadings on arbitrary Lie matrices. Apply J146 to\nthe first factor. Its residual derivative is symmetric,\nso the imaginary part of its linear trace is zero.\nThis proves the equality, also by direct differentiation\nof the compact determinant square. Substitution with\n$X=\\operatorname{Ad}(k^{-1})A$ is precisely the compact\nderivative for J57. No derivative of a locally chosen\nsign contributes to (J183).",
+      "uses": [
+        "JAMSSectionPhaseProjection",
+        "JAMSSectionPhaseFlags",
+        "JAMSSectionPhaseCover",
+        "JAMSSectionPhaseFactors",
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

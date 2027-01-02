@@ -1,0 +1,67 @@
+{
+  "id": "JAMSSectionUpper",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/compact-factors.md §J52",
+  "statement": "Every invertible complex matrix in a finite orthogonal block decomposition factors uniquely as positive-diagonal block upper triangular times unitary. The factors are smooth, including with empty blocks.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "J52 applies to an arbitrary finite block list. For J53–57 and J5 use a real linear or isotropic flag for one of the ten groups in Table 2.1 and all compact components and sheets. Work in the convention G = P K with the modular determinant before the positive square root. For J57 the coefficient space is the given Fréchet or Hilbert model on its explicitly defined smooth vectors. The pure pair version uses N1 directly.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/full-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The upper factor, the full compact Jacobian and differentiation of the actual normalized section in lean/blueprint/papers/parabolic/compact-factors.md §J52.",
+  "proof": [
+    {
+      "text": "Fix an orthogonal ordered block decomposition of a finite\ncomplex inner product space. Use $\\dagger$ for the positive\nadjoint. Every invertible $x$ has a unique decomposition\n$$\n             x=p k,\\qquad k^\\dagger=k^{-1},                   \\tag{J59}\n$$\nwith $p$ block upper triangular and each diagonal block\npositive Hermitian. Both factors are smooth in $x$.\n\nIndeed solve $pp^\\dagger=H=xx^\\dagger$ by removing the\nlast nonempty block. With the remaining blocks kept together\nwrite\n$$\n p=\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix},\n \\quad d=H_{22}^{1/2},\\quad b=H_{12}d^{-1},\n \\quad aa^\\dagger=H_{11}-H_{12}H_{22}^{-1}H_{21}.\n$$\nThe last matrix is positive definite by evaluating the\nform $H$ on $(u,-H_{22}^{-1}H_{21}u)$ for $u\\ne0$.\nThe square root of a positive definite Hermitian matrix\nexists and is unique among positive Hermitian matrices\nby orthogonal diagonalization. For uniqueness a root\ncommutes with its square and preserves every eigenspace.\nInduction therefore gives $p$ uniquely, including the\nempty block list with the empty identity. Then $p^{-1}x$\ntimes its adjoint is one, hence it is unitary.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For smoothness at a positive matrix $D$, choose $\\lambda>0$\nso that $\\|1-D/\\lambda\\|_{\\rm op}<1$. This follows from\npositivity of its finitely many eigenvalues. On a smaller\nopen neighborhood use the series of\n$\\sqrt\\lambda\\,(1-z)^{1/2}$ at $z=1-D/\\lambda$.\nFor derivatives of fixed order $j$ in the entries, the\ndegree $l$ term is bounded on a smaller ball by a constant\ntimes $(1+l)^j r^{l-j}$ with $r<1$, by expanding each\nderivative inside the product. The scalar binomial\ncoefficients are bounded by their recursion. Thus\nall the differentiated series converge uniformly\nthere. Diagonalizing at each point identifies the\nseries with the positive root. Matrix inversion is\nsmooth on the invertible set by cofactors. This proves\nsmoothness through the recurrence.",
+      "uses": [
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

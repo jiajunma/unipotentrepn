@@ -1,0 +1,122 @@
+{
+  "id": "JAMSSectionTraceJet",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/compact-factors.md §J57",
+  "statement": "For the prescribed smooth coefficient model on the actual flag the normalized operators and the three required derivatives give (J67) with the positive half trace. On regular Hilbert sections with smooth coefficients the same derivatives give N1.",
+  "stmt_deps": [
+    "ClassicalParabolicData",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "JAMSSectionJacobian",
+    "JAMSSectionUpperReal",
+    "JAMSSectionUpperJet",
+    "JAMSSectionRealEntries",
+    "JAMSSectionTraceMatrix",
+    "JAMSSectionPhaseSelectors",
+    "CompactSectionAction",
+    "ACV1",
+    "ACV2"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "J52 applies to an arbitrary finite block list. For J53–57 and J5 use a real linear or isotropic flag for one of the ten groups in Table 2.1 and all compact components and sheets. Work in the convention G = P K with the modular determinant before the positive square root. For J57 the coefficient space is the given Fréchet or Hilbert model on its explicitly defined smooth vectors. The pure pair version uses N1 directly.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/full-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The upper factor, the full compact Jacobian and differentiation of the actual normalized section in lean/blueprint/papers/parabolic/compact-factors.md §J57.",
+  "proof": [
+    {
+      "text": "Use positive constants for the Haar measures and the factorization\nof J53 on the full group, including J145–147\nin type $M$. Use right translation on sections $\\varphi$ with\n$$\n       \\varphi(pa)=\\delta(p)^{1/2}\\sigma(\\Pi p)\\varphi(a).\n$$\nHere $\\Pi$ is the actual Levi projection with radical kernel\nand $\\sigma$ is the given inducing action. Extra differentiable\ncharacters are included in $\\sigma$. On a product cover the\noperators are independent of the representative since the\ncommon diagonal kernel acts trivially. This proves the two\noperator identities in LeviLaw.\nUse $F(k)=\\varphi(k^{-1})$ to compare with N1.\n\nWe specify the topology for this calculation. For a given\ncontinuous action on a Fréchet space $E$ use its smooth\nvectors in the topology of the orbit maps into $C^\\infty(L_0,E)$,\nwhere $L_0$ is the real Levi. This includes Hilbert coefficients.\nIt is a closed subspace. Convergence of orbit maps forces their\nlimit to be the orbit of its value at one by continuity of each\noperator. Right translation of orbit maps gives the action in\nthis topology. For clarity, seminorms use the suprema on compact\ncoordinate sets of each finite list of partial derivatives in\na continuous seminorm of $E$. Changes of variables on charts\nare continuous for these seminorms by the finite chain rule.\nTranslations near a fixed element use one larger compact set\nand bounded coefficients for each fixed order. The orbit of\neach function is smooth in this topology by applying the\nfundamental theorem of calculus to each differentiated function\non such compact sets. The remainders tend uniformly to zero in\neach seminorm by continuity on compact sets. This proves joint\ncontinuity and the required smoothness here. No topology of\na different representation of a pair is being inferred.",
+      "uses": [
+        "JAMSSectionJacobian",
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "JAMSSectionTraceMatrix",
+        "JAMSSectionPhaseSelectors",
+        "CompactSectionAction",
+        "ACV1",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Take the closed subspace of smooth functions on $K_0$ with\nvalues in those smooth coefficient vectors and with the compact\ncovariance. The formula\n$$\n \\varphi(a)=\\delta(q(a))^{1/2}\\sigma(\\Pi q(a))\\varphi(c(a))\n$$\nextends such functions precisely to the sections. Indeed any\ntwo factorizations differ on the overlap $H_0$, where $\\delta$\nis one and the two actions cancel. This extension is smooth\nand continuous into the space of smooth functions on $G_0$.\nIn orbit coordinates the coefficient operation is evaluation\nat $(c(a),l\\,\\Pi q(a))$ on the function of the compact and\nLevi variables, with $l$ the argument of the new orbit map.\nAll mixed derivatives exist and are continuous by the defining\nseminorms, and the preceding compact estimates apply. Restriction\nis continuous and inverse. Consequently the realization is\nfaithful and continuous also into continuous functions on the\nwhole group with the compact-open topology. Right translations\npreserve this subspace and give smooth orbits by the same\nargument. These are the section data\nin this model. In particular these derivatives give the\ncontinuous scalar tests of SectionJet\nalong the invariant curves.",
+      "uses": [
+        "JAMSSectionJacobian",
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "JAMSSectionTraceMatrix",
+        "JAMSSectionPhaseSelectors",
+        "CompactSectionAction",
+        "ACV1",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For $g(t)=\\exp(tX)$ and fixed $k$ factor\n$k^{-1}g(t)k=p(t)c(t)$ by J53. Both factors start at one.\nUse $B=\\operatorname{Ad}(k^{-1})X$ and $U,Z$ of (J63).\nIn the evaluation of the translated section at $k^{-1}$,\nthe argument for $F$ is $k c(t)^{-1}$. The derivative of\nthis compact term is $u=-dF_k(kZ)$. The derivative at the\nfixed value $F(k)$ of the Levi operator is\n$w=d\\sigma(d\\Pi(U))F(k)$. The derivatives exist as\nlimits of difference quotients\nby the topology just proved. So does the group derivative\non the whole section space. The normalized operators are\njointly continuous, in particular at $(0,u)$. For the\nremaining scalar, the determinant of the matrix in (J64)\nis $1+t\\operatorname{tr}A+o(|t|)$ by its alternating\nexpansion. It is positive near zero. Taking its positive\nsquare root gives derivative $\\operatorname{tr}A/2$.\nThus invertedValue_half_trace\ngives exactly\n$$\n    F_{d\\pi(X)\\varphi}(k)=u+w+\\tfrac12\\operatorname{tr} A\\,F(k).\n                                                               \\tag{J67}\n$$\nThe formula also follows by taking the difference quotient\nof the displayed covariance and using joint continuity on\nthe compact difference quotient. The last term is the\none in N1 by J56. In bilinear isometry type it is\n$\\tfrac14\\operatorname{Re}\\operatorname{tr}(B A_d)F(k)$.\nOnly this real tangent calculation is extended complex linearly.\nThe derivative of a nonunitary inducing character belongs to $w$.",
+      "uses": [
+        "JAMSSectionJacobian",
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "JAMSSectionTraceMatrix",
+        "JAMSSectionPhaseSelectors",
+        "CompactSectionAction",
+        "ACV1",
+        "ACV2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For the full Hilbert induction use this calculation on the\nregular compact sections with smooth coefficient vectors. The\ninclusion into $L^2$ is continuous by the compact supremum\nbound, so their derivatives here agree with their Hilbert\nderivatives. Evaluation at a point of a general $L^2$ class\nis never required. For a pair alone the bracket proof of\nN1 still defines the section action.",
+      "uses": [
+        "JAMSSectionJacobian",
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "JAMSSectionTraceMatrix",
+        "JAMSSectionPhaseSelectors",
+        "CompactSectionAction",
+        "ACV1",
+        "ACV2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -49,6 +49,10 @@ give a map from the actual second quotients whose cokernel
 has zero top rank. Keep the smaller polynomial quotient of
 (RB16) separate from this positivity argument. Detect the
 first class before invoking the graph theorem.
+For actual normalized sections use [the full compact Jacobian
+and J52–57](parabolic/compact-factors.md) with the [lifted
+projection J145–147 and J27](parabolic/mp-projection.md).
+The trace in the derivative is the real radical trace.
 For the induced side of (DC3), [I160–163](lifts/doubled-ranks.md)
 compute [one length per signed orbit](../../../sheaf/dag/nodes/DoubledWeakAxes.json)
 on the whole normalized pair. The number of roots per layer and

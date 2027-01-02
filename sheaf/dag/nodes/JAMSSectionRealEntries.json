@@ -1,0 +1,74 @@
+{
+  "id": "JAMSSectionRealEntries",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/compact-factors.md §J55",
+  "statement": "At an actual upper curve the real adjoint coordinates on the radical give the modulus and entry derivatives (J64). Their trace is the contraction with the commutator sum in (J65).",
+  "stmt_deps": [
+    "ClassicalParabolicData",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "JAMSSectionUpperReal",
+    "JAMSSectionJacobian",
+    "JAMSSectionUpperJet"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "J52 applies to an arbitrary finite block list. For J53–57 and J5 use a real linear or isotropic flag for one of the ten groups in Table 2.1 and all compact components and sheets. Work in the convention G = P K with the modular determinant before the positive square root. For J57 the coefficient space is the given Fréchet or Hilbert model on its explicitly defined smooth vectors. The pure pair version uses N1 directly.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/full-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The upper factor, the full compact Jacobian and differentiation of the actual normalized section in lean/blueprint/papers/parabolic/compact-factors.md §J55.",
+  "proof": [
+    {
+      "text": "Take the positive grade subalgebra $\\mathfrak n_0$ of\nthe actual real Lie algebra. Choose an orthonormal real\nbasis $N_i$ for\n$\\langle X,Y\\rangle_+=\\operatorname{Re}\\operatorname{tr}(X^\\dagger Y)$.\nThe index set may be empty. For $p(t)$ from J53–J54\ndefine real matrices\n$$\n \\begin{aligned}\n M_{ij}(t)&=\\langle N_i,p(t)N_j p(t)^{-1}\\rangle_+,\\\\\n A_{ij}&=\\langle N_i,U N_j-N_j U\\rangle_+ .\n \\end{aligned}                                                \\tag{J64}\n$$\nIn a cover use the projected matrices on the right.\nThe first formula is exactly the matrix of the real\nadjoint action on $\\mathfrak n_0$. Indeed the upper\nfactor normalizes the strictly upper algebra by block\nmultiplication and preserves its real and skew equations\nby conjugation. The inverse preserves it too. Coordinates\nin the chosen basis are the displayed real inner products.\nThus $M(0)=1$ and $|\\det M(t)|=\\delta(p(t))$ by the\ndefinition in J5, for every parameter. In particular\nthe two punctured functions agree. Substituting (J63)\nand $p^{-1}=1-tU+o(|t|)$ proves the stated derivative\nof **each real entry** with no complexification\nmultiplicity. For bilinear isometries the first formula may also\nuse $p^{-1}=F^{-1}p^{\\mathsf t}F$, so its entries are\nrestrictions of real quadratic polynomials in the\nentries of $p$.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "JAMSSectionJacobian",
+        "JAMSSectionUpperJet"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "There is a formula which extracts the trace directly\nfrom the original tangent $B$. Put\n$$\n        D_{\\mathfrak n}=\\sum_i [N_i,N_i^\\dagger].\n$$\nThis is basis independent by orthogonality of the\nreal change of basis. Cyclicity gives\n$$\n       \\operatorname{tr} A=\n        \\operatorname{Re}\\operatorname{tr}(U D_{\\mathfrak n})\n        =\\operatorname{Re}\\operatorname{tr}(B D_{\\mathfrak n}).\n                                                                  \\tag{J65}\n$$\nThe last equality follows since $D_{\\mathfrak n}$ is\nHermitian and $B-U$ is skew-Hermitian, whose product\nwith any Hermitian matrix has purely imaginary trace.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "JAMSSectionJacobian",
+        "JAMSSectionUpperJet"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

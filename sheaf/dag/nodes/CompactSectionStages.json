@@ -9,14 +9,18 @@
   "proof_deps": [
     "CompactSectionAction",
     "ACC1",
-    "ACC8m"
+    "ACC8m",
+    "JAMSSectionPhaseFlags",
+    "JAMSSectionTraceMatrix"
   ],
   "bmsz": {
     "scope": "Real isotropic flags for the JAMS isometry groups. Positive strictly decreasing split entries, complex block sizes, even on quaternionic spaces. Use the full compact preimages.",
     "issue": 511,
     "mode": "split",
     "sources": [
-      "lean/blueprint/papers/parabolic/sections.md"
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/parabolic/compact-factors.md"
     ],
     "corrections": [],
     "hypotheses": []
@@ -24,11 +28,13 @@
   "proof_origin": "Written argument in lean/blueprint/papers/parabolic/sections.md, split by assertion and adapted to the full pair action.",
   "proof": [
     {
-      "text": "Take a second real parabolic in the Levi with compact Levi $H_1$.\nUse its preimage in $P_0$ for the finer flag. A section with values in\nthe inner section space is carried to $F(k)(1)$, and the inverse sends\n$f$ to $F(k)(h)=f(kh)$ for $h\\in H$. These are regular finite sums,\nby the coproduct of matrix entries, and inverse by covariance. All\ngroups here are the actual inverse images on the cover. A pair of\nlifts acting through a common central kernel is divided out once.\n\nFor a Lie letter take $v=Z+U+N$ in the compact, outer Levi and\nradical spaces. Inside the Levi take $U=Z'+U'+N'$ in its compact,\nnew Levi and radical spaces. The inner compact derivative at one\nacts as $-d f_k(k Z')$. Together with the outer derivative it is\nthe term for $Z+Z'$. The remaining action is the given action at\n$U'$ plus both scalar normalizations. The outer trace is a\ncharacter, zero on the compact and on $N'$ (strict triangularity\non the outer radical by ordering the finer blocks). The finer\nradical has the original radical as an ideal and the inner radical\nas quotient. The trace on a preserved subspace plus the trace on\nthe quotient is the trace on the whole. This identifies both\nnormalizations. An inducing character can be included in $X$\nbefore this computation. We have proved the identity on the\nnormalized pairs at every parameter, irrespective of reducibility.",
+      "text": "Take a second real parabolic in the Levi with compact Levi $H_1$.\nUse its preimage in $P_0$ for the finer flag. A section with values in\nthe inner section space is carried to $F(k)(1)$, and the inverse sends\n$f$ to $F(k)(h)=f(kh)$ for $h\\in H$. These are regular finite sums,\nby the coproduct of matrix entries, and inverse by covariance. All\ngroups here are the actual inverse images on the cover. A pair of\nlifts acting through a common central kernel is divided out once.\nFor the metaplectic group J146 identifies the two projections\non the upper matrices, including all linear components.\n\nFor a Lie letter take $v=Z+U+N$ in the compact, outer Levi and\nradical spaces. Inside the Levi take $U=Z'+U'+N'$ in its compact,\nnew Levi and radical spaces. The inner compact derivative at one\nacts as $-d f_k(k Z')$. Together with the outer derivative it is\nthe term for $Z+Z'$. The remaining action is the given action at\n$U'$ plus both scalar normalizations. The outer trace is a\ncharacter, zero on the compact and on $N'$ (strict triangularity\non the outer radical by ordering the finer blocks). The finer\nradical has the original radical as an ideal and the inner radical\nas quotient. The trace on a preserved subspace plus the trace on\nthe quotient is the trace on the whole. This identifies both\nnormalizations. An inducing character can be included in $X$\nbefore this computation. We have proved the identity on the\nnormalized pairs at every parameter, irrespective of reducibility.",
       "uses": [
         "CompactSectionAction",
         "ACC1",
-        "ACC8m"
+        "ACC8m",
+        "JAMSSectionPhaseFlags",
+        "JAMSSectionTraceMatrix"
       ],
       "elementary": false
     }

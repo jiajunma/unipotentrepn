@@ -1,0 +1,94 @@
+{
+  "id": "JAMSSectionDeck",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/mp-projection.md §J27",
+  "statement": "The two central operators on the coefficient model coincide on normalized sections with the central action of the whole group. The projections commute with the compact and filtered operations, with just the prescribed negative part used in the genuine applications.",
+  "stmt_deps": [
+    "ClassicalParabolicData",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "JAMSSectionPhaseProjection",
+    "JAMSSectionPhaseFlags",
+    "JAMSSectionPhaseSelectors",
+    "JAMSSectionPhaseLevi",
+    "ACC8m",
+    "CompactSectionAction"
+  ],
+  "bmsz": {
+    "issue": 794,
+    "scope": "The real metaplectic row in the compact determinant convention of J140–144, on the entire preimage of each isotropic flag. Zero-dimensional residual and linear blocks retain their kernel. For J27 take a given continuous coefficient action factoring through the product kernel. Use the genuine sector for the indicated applications in A-2.1.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/parabolic/mp-phase.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/full-axes.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/CombUnipotent/AC/ReesPartsTheorem.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenGenuine.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryLevi.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The lifted Levi projection, the selected upper factors and their central actions in lean/blueprint/papers/parabolic/mp-projection.md §J27.",
+  "proof": [
+    {
+      "text": "In type $M$ write $z',z_0,z''$ for the deck elements\nof the smaller, extra linear and total groups.\nOn the compact Levi the determinant relation for\nthe square-root sheet of C8m gives the product map\n$$\n ((g,\\zeta),(a,\\lambda))\\longmapsto\n          (\\operatorname{diag}(g,a),\\zeta\\lambda)\n$$\nin the unitary compact coordinates, ordered according\nto the blocks. Here the orthogonal compact block of\nthe real linear factor has determinant $\\pm1$, and its\ntwo lifts have $\\lambda^2=\\det a$. Thus $(z',1)$ and\n$(1,z_0)$ both map to $z''$. The kernel consists of\nthe identity and $(z',z_0)$. This calculation concerns\nthe identity matrix on each block and is unchanged for\nthe full Levi preimage by J145–146. The two lifts over the\nzero dimensional smaller block must be retained.\nCommutation of the two product factors on the cover\nholds by the block product and the kernel description\nof J144. Hence on **any** extension through this Levi\nboth source deck operators are one central involution\n$Z$.",
+      "uses": [
+        "JAMSSectionPhaseProjection",
+        "JAMSSectionPhaseFlags",
+        "JAMSSectionPhaseSelectors",
+        "JAMSSectionPhaseLevi",
+        "ACC8m",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For a section $f$ in the uninverted convention,\n$$\n    (\\rho(z'') f)(g)=f(gz'')=f(z''g)=Z f(g).\n                                                               \\tag{J31}\n$$\nThe modulus on this element is one, and changing a Levi\nrepresentative by $(z',z_0)$ has trivial action. Inverting\nthe argument yields the same identity, since $Z=Z^{-1}$.\nPut $p_\\pm=(1\\pm Z)/2$. The images are closed because\nthey are kernels of the complementary projections,\nand addition has continuous inverse $(p_+,p_-)$. Acting\npointwise by these projections preserves compact smoothness\nand covariance by commutation. Thus the two summands\nof the induced section space are exactly the normalized\ninductions with values in the corresponding two summands\nof the source. Conversely their sum reconstructs every\nsection. The projections commute with both the constant\nand slope operators of (DC3d) and with evaluation and each\ncoordinate derivative. They preserve the source\nfiltration induced by a compact-stable generating span and every compact-stable filtration on\nthe smaller and target sides, because the deck element\nbelongs to the respective compact groups. They preserve\nthe intermediate lattices as well whenever stability\nunder the full compact is imposed.",
+      "uses": [
+        "JAMSSectionPhaseProjection",
+        "JAMSSectionPhaseFlags",
+        "JAMSSectionPhaseSelectors",
+        "JAMSSectionPhaseLevi",
+        "ACC8m",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The positive deck action descends uniquely along the matrix\nprojection, since the two possible lifts differ by an\nelement acting trivially. Local continuous sections of\nthe cover give continuity of the descended orbit maps.\nThe negative deck action is genuine, including when its\nspace is zero, by the definition in\nIntegralTenGenuine.\nThis identifies the abstract central_parts\non this induction with **the same** decomposition on\nthe inducing data. It requires no global section of\nthe cover and no choice between the two signs.\nOutside type $M$ no sign decomposition is needed.\n\nFor the prescribed genuine application in I116 and I132\ntake $\\lambda\\operatorname{sgn}(\\det a)^e$ on each linear\npreimage and a genuine residual representation. The kernel\nof the product map consists of tuples of deck signs with\nproduct one. Thus each such tuple acts trivially and each\nsingle deck element acts by $-1$. This holds also for the\nresidual two-point group. The coordinate choice in I143 is\npreserved under refinements by J146. At (RB6) use the\nprescribed matching scalar and the inverse root on the\nopposite block. The diagonal sign cancels there before\nimposing either covariance. It gives no additional\nmultiplicity in (DC3b) or (DC3j).",
+      "uses": [
+        "JAMSSectionPhaseProjection",
+        "JAMSSectionPhaseFlags",
+        "JAMSSectionPhaseSelectors",
+        "JAMSSectionPhaseLevi",
+        "ACC8m",
+        "CompactSectionAction"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

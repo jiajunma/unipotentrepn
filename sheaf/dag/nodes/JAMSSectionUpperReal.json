@@ -1,0 +1,87 @@
+{
+  "id": "JAMSSectionUpperReal",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/compact-factors.md §J53",
+  "statement": "The upper factors for the flags in the ten rows lie in the actual parabolic and compact group. On a cover the path (J61) gives the smooth lift of the upper factor and the entire compact preimage acts by the overlap formulas.",
+  "stmt_deps": [
+    "ClassicalParabolicData",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "JAMSSectionUpper",
+    "ACC1",
+    "ACC8m",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "J52 applies to an arbitrary finite block list. For J53–57 and J5 use a real linear or isotropic flag for one of the ten groups in Table 2.1 and all compact components and sheets. Work in the convention G = P K with the modular determinant before the positive square root. For J57 the coefficient space is the given Fréchet or Hilbert model on its explicitly defined smooth vectors. The pure pair version uses N1 directly.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/full-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The upper factor, the full compact Jacobian and differentiation of the actual normalized section in lean/blueprint/papers/parabolic/compact-factors.md §J53.",
+  "proof": [
+    {
+      "text": "Use C1 and the positive frame with\nHermitian form $B(Lu,Jv)$. Choose the eigenspaces of\nthe self-adjoint split grading as blocks in decreasing\norder, omitting zero spaces. For a flag take distinct\npositive entries on the first blocks, zero on the\nmiddle if present, and opposite entries in reverse\norder. The grading commutes with $J$. The defining\nbilinear form pairs opposite blocks perfectly and\nvanishes on all other pairs by skewness of the grading.\n\nIn this frame $J$ is antiunitary and $L$ is unitary.\nIndeed $B(LJu,J(Jv))=\\overline{B(Lu,Jv)}$ by reality\nof $B$ and commutation, and $B(L^2u,JLv)=B(Lu,Jv)$\nby invariance under $L$. Write $Jv=C\\bar v$ and\n$B(u,v)=u^{\\mathsf t}Fv$. Both $C$ and $F$ are\nunitary matrices, since $C$ is unitary and\n$L^{\\mathsf t} F C=1$. The real isometry matrices\nare fixed under both homomorphisms\n$$\n        x\\longmapsto C\\bar x C^{-1},\\qquad\n        x\\longmapsto F^{-1}(x^{-1})^{\\mathsf t}F.              \\tag{J60}\n$$\nBoth preserve the conditions on the two factors of\n(J59) separately. The first respects the ordered\nblocks. For the second, inverse transpose sends upper\nto lower and $F$ exchanges opposite blocks. On the\ndiagonal the inverse transpose of a positive Hermitian\nmatrix is again positive Hermitian. Unitary changes\nof basis preserve positivity and unitarity. Thus\nuniqueness forces $p,k$ to be fixed. The first lies\nin the specified parabolic and the second in the\nactual compact group. Indeed preserving $B,J$ and\nthe Hermitian form implies commutation with $L$ by\nnondegeneracy. In determinant-one orthogonal induction\n$\\det p$ is positive by the diagonal conditions and\nhas square one by isometry. Thus $p$ and $k$ both\nsatisfy the determinant constraint. The same proof\nfor a real or quaternionic linear group uses just\nthe first homomorphism, and the complex linear case\nalready follows from J52. In unitary type take an\northonormal adapted Witt frame, with the signature\nmatrix $S$ exchanging the opposite blocks and acting\nby the residual signature matrix in the middle. Such\na frame is obtained by extending the orthonormal\nflag basis by its $S$-image, orthogonal to it by\nisotropy, and using an eigenbasis on the perpendicular\nremainder. Use $x\\mapsto S(x^\\dagger)^{-1}S$ in place\nof the second map. The same triangular and positivity\nchecks apply. The positive diagonal of the upper\nfactor forces determinant one there by its unit\nabsolute value. On the determinant double cover\nthe lift of this factor starting at one therefore\nhas root one.",
+      "uses": [
+        "JAMSSectionUpper",
+        "ACC1",
+        "ACC8m",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $p=nd$ where $d$ is its block diagonal and $n$\nis strictly unipotent above the diagonal. Both are\nfixed under the required homomorphisms, since taking\nthe diagonal blocks commutes with these maps on upper\nmatrices. For a covering group give $p$ its canonical\nlift by the path\n$$\n                s\\longmapsto \\exp(s\\log n)\\, d^s,\n                      \\qquad 0\\le s\\le1 .                      \\tag{J61}\n$$\nThe unipotent powers are finite polynomials in $s$,\nfixed by the real and isometry equations since this\nholds at every nonnegative integer. The positive\npowers obey (J60) by diagonalization and inversion.\nTheir dependence on $p,s$ is smooth, for example\nby the logarithm series with the same rescaling as\nJ52. Lifting the path from one gives a smooth section.\nTo check this locally divide the compact path interval\ninto finitely many subintervals with images in evenly\ncovered sets. The same sets work near the given\nmatrix by continuity and compactness. Use the sheet\nat each preceding endpoint, starting with the identity.\nOn that sheet the inverse covering chart is smooth.\nThe compact factor upstairs is the inverse lifted\nupper factor times the original element. All deck\nchoices in the original element remain there.",
+      "uses": [
+        "JAMSSectionUpper",
+        "ACC1",
+        "ACC8m",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Left multiplication by $h$ in the compact Levi\nconjugates the upper factor by $h$ and multiplies\nthe compact factor by $h$, by uniqueness and the\nsame equivariance of (J61). In fact $H_0$ consists of\nthe full compact block diagonal preimage, since an\nupper unitary matrix preserves the orthogonal splitting\nof its flag. Write $q(x),c(x)$ for the factors, using\nthe specified lift for the first. Thus\n$\n x=q(x)c(x),\\quad q(hx)=h q(x)h^{-1},\\quad\n             c(hx)=h c(x) \\qquad(h\\in H_0).\n$\nFor right multiplication by $k\\in K_0$, $q(xk)=q(x)$\nand $c(xk)=c(x)k$. The deck elements act on the compact\nfactor in these identities.",
+      "uses": [
+        "JAMSSectionUpper",
+        "ACC1",
+        "ACC8m",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

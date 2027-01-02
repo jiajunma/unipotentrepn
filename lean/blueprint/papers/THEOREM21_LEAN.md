@@ -348,6 +348,28 @@ The independent dual comparison in [#76](https://github.com/jiajunma/unipotentre
 is outside this route. The identifications on the actual
 recursive inputs remain to be formalized.
 
+### Actual compact factors and the section derivative
+
+In [Decomposition](../../CombUnipotent/Theory/InducedUnitaryParabolic.lean)
+take the functions $q,c$ of [J53](parabolic/compact-factors.md)
+on $P K$. The field jac tests an arbitrary continuous function
+on the entire compact group. J5 gives the differential on
+the fibre and on its quotient separately. Use the resulting
+section model on smooth coefficient vectors in J57. After
+inversion, supply the real matrices (J64), the three limits
+and joint continuity to [invertedValue_half_trace](../../CombUnipotent/LeviExtension/InducedTraceFormula.lean).
+Only the half trace of that real matrix enters the derivative
+in addition to the compact and coefficient terms.
+
+In type $M$ use (J180) for the projection and (J182) for
+the chosen factors. [J145–147 and J27](parabolic/mp-projection.md)
+give the operator identities of [LeviLaw](../../CombUnipotent/LeviExtension/CompactModelOverlap.lean)
+after the common central quotient. In [central_parts](../../CombUnipotent/AC/ReesPartsTheorem.lean)
+the false index descends and the true index is genuine.
+Equation (J31) identifies this involution on every section.
+This supplies the inputs in words. Their instantiation in
+the models of A-2.1 remains a Lean task.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

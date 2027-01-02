@@ -1,0 +1,83 @@
+{
+  "id": "JAMSSectionJacobian",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/compact-factors.md §J5",
+  "statement": "For every g, the selected k to c(kg) is a diffeomorphism on the whole compact group with absolute Jacobian δ(q(kg)), giving the required identity on all continuous tests.",
+  "stmt_deps": [
+    "ClassicalParabolicData",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "JAMSSectionUpperReal",
+    "ACC1",
+    "ACFA1"
+  ],
+  "bmsz": {
+    "issue": 707,
+    "scope": "J52 applies to an arbitrary finite block list. For J53–57 and J5 use a real linear or isotropic flag for one of the ten groups in Table 2.1 and all compact components and sheets. Work in the convention G = P K with the modular determinant before the positive square root. For J57 the coefficient space is the given Fréchet or Hilbert model on its explicitly defined smooth vectors. The pure pair version uses N1 directly.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/full-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The upper factor, the full compact Jacobian and differentiation of the actual normalized section in lean/blueprint/papers/parabolic/compact-factors.md §J5.",
+  "proof": [
+    {
+      "text": "For $g\\in G_0$ define $T_g(k)=c(kg)$.\nWith\n$\\delta(p)=|\\det_{\\mathbf R}\n     (\\operatorname{Ad}(p)|_{\\mathfrak n_0})|$\nthe exact formula for compact Haar measure is\n$$\n       \\int_{K_0}\\delta(q(kg))\\, f(T_g(k))\\,dk\n                 =\\int_{K_0} f(k)\\,dk                          \\tag{J6}\n$$\nfor **every** continuous scalar $f$.\nThis is the Jacobian field of the\ndecomposition.\nTesting only left $H_0$-invariant functions\nwould give less than this field requires.\n\nFirst $T_g$ covers right multiplication\nby $g$ on $P_0\\backslash G_0=H_0\\backslash K_0$,\na bijection. By J53 it is equivariant\nfor left $H_0$. On a fibre it is therefore\na bijection between free transitive\n$H_0$-sets, so it is bijective on all of\n$K_0$. This proof does not identify its\ninverse with a particular selector for\n$g^{-1}$.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Use right translation to identify the\ntangents to $K_0$ with $\\mathfrak k_0$.\nOn $\\mathfrak h_0$ the derivative is identity,\nby J53. The fixed isomorphism\n$$\n        \\mathfrak k_0/\\mathfrak h_0\n                          \\simeq\\mathfrak g_0/\\mathfrak q_0\n$$\nis induced by inclusion. The kernel is the\nintersection. To see surjectivity differentiate the\nsmooth factorization of J53 at the identity. Write $kg=p l$\nas in J53. Differentiate\n$\\exp(tZ)kg=p(t)l(t)$ at zero for $Z\\in\\mathfrak k_0$.\nLeft multiplication by $p^{-1}$ and\nright multiplication by $l^{-1}$ give\n$$\n     \\operatorname{Ad}(p^{-1})Z=p^{-1}p'(0)+l'(0)l^{-1}.\n$$\nThe first term belongs to $\\mathfrak q_0$.\nThe derivative modulo $\\mathfrak h_0$\nis therefore $\\operatorname{Ad}(p^{-1})$\non the indicated quotient. By the\ninvariant real trace pairing, the dual of\n$\\mathfrak g_0/\\mathfrak q_0$ is $\\mathfrak n_0$.\nIndeed the grading pairs opposite spaces\nperfectly, vanishes on all nonopposite\npairs and $\\mathfrak q_0$ is its nonnegative\npart. Nondegeneracy follows by pairing a\nnonzero real matrix with its adjoint in\nthe positive frame. These statements use\nthe injective matrix differential even\non a cover. The transpose of the quotient\nmap just computed is $\\operatorname{Ad}(p)$\non $\\mathfrak n_0$ by invariance.\nTaking absolute determinants on the two\ndiagonal blocks of the tangent map gives\n$\\delta(p)$, strictly positive.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Thus $T_g$ is a bijective local diffeomorphism,\nhence a diffeomorphism. The right invariant\ndensity on $K_0$ is Haar, also on the\nother components by right translation.\nIts change of variables gives (J6),\nincluding a zero-dimensional group by\ncounting. This proves the whole field\nwithout assuming a product action law for\n$T_g$. Multiplicativity and positivity of\n$\\delta$ follow from the determinant, and\n$\\delta(H_0)=1$ since a compact subgroup\nof the positive reals is trivial. Thus\nJ53, (J6) and this $\\delta$ give all data\nof Decomposition and TrivialOverlap.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "ACC1",
+        "ACFA1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

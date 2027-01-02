@@ -69,6 +69,29 @@ The finite argument for **unitarity** is [I133](lifts/mixed-plane.md). Suppose t
 | Full orthogonal, symplectic, metaplectic and both starred groups at good parity | [40](../src/chapters/written_tailtests.tex) gives the finite labels and two sign tests. [31](../src/chapters/written_paintednorm.tex), [42](../src/chapters/written_scalarimage.tex), [39](../src/chapters/written_rallisbound.tex) and [32](../src/chapters/written_paintedcycle.tex) give the positive, nonzero quotient with its prescribed class. [29](../src/chapters/written_polyhowe.tex) proves simplicity and recovers the input. | [33](../src/chapters/written_goodcount.tex) bounds any finite list of distinct simple pairs. The zero orbit, forbidden starred tie, last determinant choice and repeated positive tie are included. See [PG1–PG3](ac/good-pairs.md) and [PT1–PT6](ac/tail-tests.md). |
 | The same six groups after adding the paired bad rows | [38](../src/chapters/written_mixedspan.tex) constructs positive normalized inductions. Check (MS2) on continuous sections. Use [I135–144](lifts/full-axes.md) to separate them by their traces in all six rows. | [37](../src/chapters/written_mixedbound.tex) uses [3 through (P6)](../src/chapters/written_planes.tex) on the relative flags. The number of independent columns equals the upper bound even when the residual group is empty or a line. See [MB1–MB4](ac/mixed-bound.md) and [MS1–MS4](ac/mixed-pairs.md). |
 
+### Which compact section model is used
+
+For every scalar flag and every flag over a smaller unitary
+action, use [J52–57 and J5](parabolic/compact-factors.md).
+The right-translation model uses $P K$. Invert its argument
+to obtain the left-translation model of N1. The [whole compact
+Jacobian](../../../sheaf/dag/nodes/JAMSSectionJacobian.json)
+yields the positive Hilbert norm after normalization. On smooth
+coefficient vectors [J57](../../../sheaf/dag/nodes/JAMSSectionTraceJet.json)
+identifies the Lie action including the positive half trace.
+This includes the comparison at a nonunitary parameter in
+(RB11), where we only use the section action.
+
+In $M$ first identify the compact cover by C8m. Then
+[J140–142](parabolic/mp-phase.md), [J143–144](parabolic/mp-levi.md)
+and [J145–147](parabolic/mp-projection.md)
+give the actual projection and its compatibility with induction
+in stages. Use [J27](../../../sheaf/dag/nodes/JAMSSectionDeck.json)
+before taking the genuine part. On the negative determinant
+component a real linear factor has sheet $\pm\mathrm i$.
+The residual compact root over the zero space still takes
+both values.
+
 ### The linear flags
 
 [I49–51](lifts/linear-columns.md) use just the cyclic span in

@@ -8,6 +8,8 @@
 We need the sign on the diagonal subgroup in [I28](../lifts/paired-tests.md).
 The compression works on upper matrices as well. On the Levi it matches
 the product and the negative component of the real linear group.
+[J145–147](mp-projection.md) continue the calculation on upper
+matrices, including the projection in stages and the compact factor.
 
 ## J143. The compression determines the determinant
 

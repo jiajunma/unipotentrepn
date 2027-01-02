@@ -1,0 +1,97 @@
+{
+  "id": "JAMSSectionTraceMatrix",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/compact-factors.md §J56",
+  "statement": "With the trace conventions of the ten rows the real radical trace has the stated flag coefficients and in bilinear isometry type satisfies (J66), including the quaternionic blocks.",
+  "stmt_deps": [
+    "ClassicalParabolicData",
+    "NormalizedCompactSections"
+  ],
+  "proof_deps": [
+    "JAMSSectionUpperReal",
+    "JAMSSectionUpperJet",
+    "JAMSSectionRealEntries",
+    "ACC1"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "J52 applies to an arbitrary finite block list. For J53–57 and J5 use a real linear or isotropic flag for one of the ten groups in Table 2.1 and all compact components and sheets. Work in the convention G = P K with the modular determinant before the positive square root. For J57 the coefficient space is the given Fréchet or Hilbert model on its explicitly defined smooth vectors. The pure pair version uses N1 directly.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/full-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The upper factor, the full compact Jacobian and differentiation of the actual normalized section in lean/blueprint/papers/parabolic/compact-factors.md §J56.",
+  "proof": [
+    {
+      "text": "Let the ordered positive blocks of a bilinear isometry group in C1\nhave complex dimensions $n_i$, the middle have\ndimension $m$ and put\n$$\n d_i=m+n_i-\\epsilon+2\\sum_{j>i}n_j,\\qquad\n A_d=\\operatorname{diag}(d_1,\\ldots,d_l,0,-d_l,\\ldots,-d_1)\n$$\nin scalar block notation. Then\n$$\n          D_{\\mathfrak n}=A_d/2,\\qquad\n            \\tfrac12\\operatorname{tr} A\n                 =\\tfrac14\\operatorname{Re}\\operatorname{tr}(B A_d).\n                                                                  \\tag{J66}\n$$\nIndeed the real Lie algebra is adjoint stable by the\ntwo equations (J60), so $D_{\\mathfrak n}$ belongs to it.\nThe grading spaces are mutually orthogonal for the\npositive inner product by their disjoint matrix supports.\nCompute the sum with a basis homogeneous in positive\ngrade. Then $[N_i,N_i^\\dagger]$ has grade zero.\nThus $D_{\\mathfrak n}$ belongs to the Levi algebra.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any real block diagonal Levi letter $Y$, the\ntrace on the real nilradical of $\\operatorname{ad}Y$\nis $\\sum_i d_i\\operatorname{Re}\\operatorname{tr}Y_{ii}$\non its positive blocks. Compute on the complexification. For each $i$\nthe blocks to and from the middle contribute $m$\ntimes the trace on that block since the middle letter\nhas trace zero. The skew relation leaves just one\nindependent map from the middle. The form block\ncontributes $n_i-\\epsilon$ by the exterior or symmetric\nsquare. Each diagonal coefficient of the acting\nletter occurs in $n_i-1$ unordered distinct pairs,\nwith two further occurrences on its diagonal square\nin the symmetric case. Off-diagonal units have trace\nzero on both squares in the product basis. For $i<j$ there are two independent\nspaces $\\operatorname{Hom}(W_j,W_i)$ and\n$W_i\\otimes W_j$. Their traces add to $2n_j$\ntimes the trace on $W_i$, since the two terms\n$\\mp n_i\\operatorname{tr}Y_{jj}$ cancel. These are\nall strictly positive blocks up to the skew relation.\nThe trace on the complexification of a real space\nequals the real trace in a real basis.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On opposite diagonal blocks the traces of $Y$ are\nnegatives. Thus this functional is\n$\\operatorname{Re}\\operatorname{tr}(Y A_d/2)$.\nBy the first equality of (J65) with $Y$ as the\nacting letter it is also\n$\\operatorname{Re}\\operatorname{tr}(Y D_{\\mathfrak n})$.\nBoth matrices being compared belong to the real\nLevi algebra, and the real trace pairing there is\nnondegenerate by testing a nonzero matrix against\nits positive adjoint. This proves (J66), including\nthe empty nilradical. For a single block it gives\n$(m+\\kappa-\\epsilon)\\operatorname{Re}\\operatorname{tr}B_{11}/2$\nfor the half trace, with the same quaternionic dimension\nconvention as in C1.\n\nFor a linear group let $n_i$ be the complex dimensions of\nthe defining blocks, using complexification in the real\ncase and twice quaternionic dimension in the quaternionic\ncase. Put $a_i=\\sum_{j>i}n_j-\\sum_{j<i}n_j$. For the trace\nof the real adjoint action of $U$ in J55 one obtains\n$$\n       \\operatorname{tr} A=\\sum_i a_i\\operatorname{Re}\n         \\operatorname{tr} U_{ii}\n$$\nin the real and quaternionic cases, and twice this expression\nfor the complex group as a real group. Indeed a strict upper\nletter raises grade and has trace zero. On a block $(i,j)$\nthe two operations are left multiplication by $U_{ii}$ and\nright multiplication by $-U_{jj}$. This gives coefficients\n$n_j,-n_i$. The real and quaternionic blocks complexify to a\nsingle full complex matrix block, by splitting into fixed\nand imaginary fixed parts for the defining conjugation.\nIn the complex group a complex-linear map has real trace twice\nthe real part of its trace.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "ACC1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "In unitary type the real algebra complexifies to all complex\nmatrices, by splitting under $X\\mapsto -S X^\\dagger S$.\nApply the linear block count once to the full symmetric\nblock list. The middle coefficient is zero. Opposite\ncoefficients negate one another and opposite block traces\nare negative conjugates. The result on the positive blocks is\n$$\n \\operatorname{tr} A=\n     2\\sum_i\\left(m+n_i+2\\sum_{j>i}n_j\\right)\n             \\operatorname{Re}\\operatorname{tr} U_{ii}.\n$$\nIn all cases the real diagonal traces of $U$ may be\nreplaced by those of the original tangent $B$, by (J63).\nThese trace formulas include the empty flag.",
+      "uses": [
+        "JAMSSectionUpperReal",
+        "JAMSSectionUpperJet",
+        "JAMSSectionRealEntries",
+        "ACC1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

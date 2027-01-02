@@ -1,0 +1,60 @@
+{
+  "id": "JAMSSectionUpperJet",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/parabolic/compact-factors.md §J54",
+  "statement": "The quadratic estimate (J62) and the upper and compact tangents (J63) hold at one for the factors of J52.",
+  "stmt_deps": [
+    "ClassicalParabolicData"
+  ],
+  "proof_deps": [
+    "JAMSSectionUpper"
+  ],
+  "bmsz": {
+    "issue": 689,
+    "scope": "J52 applies to an arbitrary finite block list. For J53–57 and J5 use a real linear or isotropic flag for one of the ten groups in Table 2.1 and all compact components and sheets. Work in the convention G = P K with the modular determinant before the positive square root. For J57 the coefficient space is the given Fréchet or Hilbert model on its explicitly defined smooth vectors. The pure pair version uses N1 directly.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/parabolic/compact-factors.md",
+      "lean/blueprint/papers/parabolic/full-factors.md",
+      "lean/blueprint/papers/parabolic/sections.md",
+      "lean/blueprint/papers/parabolic/modulus-trace.md",
+      "lean/blueprint/papers/parabolic/section-derivative.md",
+      "lean/blueprint/papers/parabolic/mp-projection.md",
+      "lean/blueprint/papers/ac/compact.md",
+      "lean/blueprint/papers/lifts/doubled-ranks.md",
+      "lean/CombUnipotent/Theory/InducedUnitaryParabolic.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/CombUnipotent/Theory/SectionJet.lean",
+      "lean/CombUnipotent/LeviExtension/CompactModelOverlap.lean",
+      "lean/CombUnipotent/LeviExtension/InducedTraceFormula.lean",
+      "lean/CombUnipotent/LeviExtension/InducedSectionJet.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The upper factor, the full compact Jacobian and differentiation of the actual normalized section in lean/blueprint/papers/parabolic/compact-factors.md §J54.",
+  "proof": [
+    {
+      "text": "For a Hermitian matrix $M$ let $P(M)$ have its strict\nupper blocks, one half its diagonal blocks and zeros\nbelow. Then $P(M)+P(M)^\\dagger=M$ and\n$\\|P(M)\\|_{\\rm HS}\\le\\|M\\|_{\\rm HS}$. Let\n$E=xx^\\dagger-1$ and $\\rho=\\|E\\|_{\\rm HS}\\le1/8$.\nThe upper factor of (J59) satisfies\n$$\n      \\|p-1\\|_{\\rm HS}\\le 2\\rho,\\qquad\n      \\|p-1-P(E)\\|_{\\rm HS}\\le 4\\rho^2.                       \\tag{J62}\n$$\nIndeed on the closed ball of radius $2\\rho$ in upper\nmatrices with Hermitian diagonal use\n$Z\\mapsto P(E-ZZ^\\dagger)$. Its norm is bounded by\n$\\rho+4\\rho^2\\le2\\rho$. Its Lipschitz constant is at\nmost $4\\rho\\le1/2$ by expanding the difference of\nthe two products. Iteration from zero converges\nsince successive differences decrease geometrically.\nAt the fixed point $(1+Z)(1+Z)^\\dagger=1+E$ and the\ndiagonal blocks of $1+Z$ are positive, since their\ndeviations have operator norm at most $1/4$. Thus\n$1+Z=p$ by J52. The fixed point equation gives the\nsecond bound. This includes $\\rho=0$.\n\nFor $x(t)=1+tB+o(|t|)$ put $p(t),c(t)$ equal to the\ntwo factors. We obtain\n$$\n     p(t)=1+tU+o(|t|),\\quad\n     c(t)=1+tZ+o(|t|),\\quad\n     U=P(B+B^\\dagger),\\quad Z=B-U .                            \\tag{J63}\n$$\nIndeed $E=t(B+B^\\dagger)+o(|t|)$ and (J62) gives\nthe first expansion. Use $p^{-1}-1=-p^{-1}(p-1)$\nand continuity at one for the second. This needs\nonly a first derivative of the input entries at\nzero, with no differentiability assumed away from\nthat point. The projections to compact and parabolic tangents\nare fixed by the Hermitian diagonal condition.",
+      "uses": [
+        "JAMSSectionUpper"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

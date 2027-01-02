@@ -44,6 +44,7 @@ the inverse of $T_g$.
 
 In particular, any lifted action with this equivariance moves each
 entire fibre bijectively. This is the algebraic input to the change
-of measure. It neither proves the Jacobian identity for every
-continuous test nor constructs the particular real flag and slice
-in the parabolic application.
+of measure. For the flags used by A-2.1 the [upper factor in J52–53
+and the tangent calculation of J5](compact-factors.md) supply the
+smooth slice and prove the Jacobian identity for every continuous
+test. Use [J147](mp-projection.md) for the metaplectic sheet.
