@@ -12,9 +12,10 @@
 
 Use the six isometry groups of **Counting** first. Take
 a simple admissible pair in the specified packet. In good
-parity use A-2.4. For positive orthogonal dimension A-5.2
-also realizes each special simple as the restriction of a
-full good pair, so it inherits the form. In the mixed case
+parity use [the records of I88](good-records.md). In
+positive orthogonal dimension each special simple occurs
+on restriction from a positive full good pair by the
+last argument of [I29](paired-tests.md). In the mixed case
 use [S1–S4](../counting/mixed.md). Existence of the pair
 forces relevance by S1. In the two starred rows S4 supplies
 an induction containing the pair. In positive entirely

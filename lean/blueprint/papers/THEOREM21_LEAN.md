@@ -147,6 +147,31 @@ a bound on the lower orbit beyond the indicated minors.
 For the projection itself the whole source must have the
 central scalar before applying the rank test.
 
+For [I88–90](lifts/good-records.md) and (PT3)–(PT5)
+first implement the cuts at a **fixed** ordered signature.
+Keep both tests as existentials on a set of terms.
+When starting from a painting, use the
+[alternating inverse](../../CombUnipotent/MYD/CMDescentTotal.lean),
+[selection on descent](../../CombUnipotent/MYD/Primitive.lean)
+and [two-step image](../../CombUnipotent/MYD/BDImage.lean)
+for (PT1)–(PT2). At the output
+[labelClass_recovery and labelClass_descended](../../CombUnipotent/Homogeneous/LabelRecovery.lean)
+operate on equality of the indicated geometric classes,
+with the realization, orbit input and branch conditions
+in their statements. They do not extract an isomorphism
+of the two preceding pairs. For that step specialize
+the reverse polynomial graph after the signature and
+characters have been identified.
+
+In starred type use the [I91–92](lifts/good-records.md)
+dimension loss with even power deficits. Apply
+[coordinate extension](../../CombUnipotent/AC/CoordinateExtension.lean)
+only after constructing the two independent denominators
+on this orbit. Require the scalar calculation on the
+direct sum for every new filtration. The pointwise
+identity of differential actions alone would leave both
+the grading and the diagonal lift open.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

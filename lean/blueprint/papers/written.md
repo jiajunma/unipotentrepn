@@ -40,6 +40,15 @@ has zero top rank. Keep the smaller polynomial quotient of
 (RB16) separate from this positivity argument. Detect the
 first class before invoking the graph theorem.
 
+Use [I88–92](lifts/good-records.md) for the parameters.
+In ordinary type the two [positive cuts and recovery](../src/chapters/written_tailtests.tex)
+give distinct simple pairs by the reverse correspondence.
+In starred type every competitor meets a signed top and
+the common scalar stabilizer action on the two fibres,
+with the boundary bound, gives an isomorphism there by
+lifting the diagonal. This proves starred good exhaustion
+without a count.
+
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).
 Use [the Schur calculation](ac/symmetric-derivative.md)

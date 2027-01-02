@@ -336,7 +336,9 @@ type $M$.
 
 ## I87. What the prescribed positive prefix supplies
 
-Fix a corrected painted parameter at good parity.
+Fix a record of I88 for a good list. Take the
+ordinary signatures and bits, or the starred
+signed diagram at the prescribed signature.
 Induct on the number of positive dual rows. At
 each prefix we obtain the prescribed simple pair,
 a polynomial presentation of it, its positive
@@ -375,16 +377,16 @@ order $n-\nu$. Up to this point zero is allowed.
 
 The preceding pair has the required ideal and
 therefore the preceding annihilator bound by
-A-4.6. Deleting the first row gives the good
-descent of A-10.10 with the smaller orbit,
+the stable PBW calculation (SR). By I89 deleting
+the first row gives the good descent,
 including a possible excess one. In the two
 $C,M$ tests also use the input determinant twist.
 The sector and absolute estimates are unchanged.
 Apply I85–86 and then restore the prescribed
 output twist. The first class is the geometric
-one of the painted step. By the finite survival
-calculation A-4.10 at least one term survives
-at its prescribed signature. This is where
+one for the record. At least one term survives
+at the prescribed signature by (PT3)–(PT4) in
+the ordinary cases and I90 in the starred cases. This is where
 nonvanishing enters.
 
 The source is simple. By the [polynomial Howe
@@ -406,7 +408,7 @@ by O6a, since the preceding scalar is prescribed.
 It is unchanged by the allowed determinant twists.
 The polynomial symbol is bounded by I85. Apply
 [I40–41](packet-growth.md) with the greatest
-stable ideal and its orbit of A-4.6. Every nonzero
+stable ideal and its orbit of (SR). Every nonzero
 subquotient meets the top. Thus equality of first
 classes in I86 kills the kernel of the polynomial
 projection onto the integral pair. The simple
@@ -424,3 +426,20 @@ the indicated compact character. The result
 constructs the positive pairs one by one. Which
 pairs exhaust a fixed signature is a separate
 question.
+
+### Application to the painting labels
+
+To apply this construction to a corrected good
+painting use the signature and bit correspondence
+(PT1)–(PT2) in the ordinary cases. It commutes
+with passage to the smaller label including the
+first selection bit in a strict alternating step.
+In the starred cases use A-11.18–22. The unique
+predicted signed term at the given signature has
+the preceding signed term on shortening by I90.
+These give the same sequence of groups. The
+characters of (3.16) are precisely the pre- and
+post-twists in the record, and the final bit acts
+after the last post-twist. Thus each integral and
+each polynomial pair is the one just constructed
+at that record, with its predicted class.

@@ -1,0 +1,51 @@
+{
+  "id": "UnitaryRecordData",
+  "kind": "definition",
+  "source": "lean/blueprint/papers/lifts/good-records.md",
+  "statement": "In a good list of B,M (even rows) or C,D,C*,D* (odd rows) delete the first positive row at each step and retain the ordered signatures of the required sizes. In C*,D* take a signed top and shorten every chain keeping the bottom sign. Ordinary seeds are empty M genuine and D trivial with D tests both zero, empty B trivial at (1,0) and determinant at (0,1). In B of depth zero or one allow ε=1, also ε=0 at depth one if P,Q>0. Then t₊=[P>0], t₋=[ε=0]. For C,M with first rows x,y (zero padded), use an inner orthogonal record with determinant input bit δ free at x>y except δ=0 over empty D. At x=y>0 require t₊=1 and δ=0. For B,D at depth ≥2 take the tail of size 2m with its inner orthogonal precursor ρ at (u,v). For third row z put a=P−2m+v, b=Q−2m+u, β=[y=z>0 and t₋(ρ)=0]. Require a≥0,b≥β. Allow ε=1 throughout and ε=0 if a>0,b>β. Then t₊=[a>0], t₋=[ε=0]. Use ε as exponent of the negative block determinant after each orthogonal lift. Add a total determinant bit for a complete orthogonal record except at empty D. It is zero on inner records. Unspecified twists are trivial.",
+  "stmt_deps": [
+    "JAMSFullPacket",
+    "JAMSMarkedData"
+  ],
+  "proof_deps": [],
+  "bmsz": {
+    "issue": 498,
+    "scope": "The six good isometry rows with the prescribed sectors of Table 2.1. Work on full pairs with ordered signature. At a starred top use the reduced ambient equations at the stable ideal for the full good list. The ordinary finite rules use the input and output signs before any final determinant.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/doubled-pairs.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/open-fibre.md",
+      "lean/blueprint/papers/ac/signed.md",
+      "lean/blueprint/papers/ac/histories.md",
+      "lean/blueprint/papers/ac/marks.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/cycles.md",
+      "lean/CombUnipotent/AC/CoordinateExtension.lean",
+      "lean/CombUnipotent/AC/CoordinateInjective.lean",
+      "lean/CombUnipotent/Orbit/BV.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenOrdinary.lean",
+      "lean/CombUnipotent/Analysis/IntegralTenStarProgram.lean",
+      "lean/blueprint/src/chapters/written_tailtests.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

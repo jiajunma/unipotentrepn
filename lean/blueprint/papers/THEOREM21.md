@@ -151,13 +151,30 @@ uses this equality as follows.
    This gives the required inequality of [chapter 39](../src/chapters/written_rallisbound.tex).
 3. Compare the two sums at each signed orbit. Use A-10.4 to
    detect the first defect, and then the finite survival test
-   of A-4.10. Apply the polynomial graph theorem **after**
+   of [I90](lifts/good-records.md) or (PT3)–(PT4).
+   Apply the polynomial graph theorem **after**
    nonvanishing. On the original polynomial quotient use its
    central scalar and I40–41 to kill the projection kernel.
    Retain the positive radical quotient for the next step.
 
-This constructs the labelled pairs. The upper bound on the
-number of classes at a fixed signature is a separate input.
+Use [the records](lifts/good-records.md) to separate construction
+and exhaustion. For [ordinary injection](../../../sheaf/dag/nodes/UnitaryRecordInjection.json)
+the positive first cut at a tie recovers the two ordered
+signature coordinates in (PT5). The two positive tests
+need not hold on a common term. Cancel the twists before
+applying the reverse polynomial correspondence. The
+ordinary upper bound in I29 still uses A-3.6.
+
+For $C^*,D^*$ in good parity there is
+[a direct proof of coverage](../../../sheaf/dag/nodes/UnitaryStarredCoverage.json).
+Use the doubled comparison on the prescribed diagram.
+A competitor over the same top has the same scalar
+differential on every filtration by I42. The stabilizer is
+connected, the possible gradings differ by an integer shift
+and I91 bounds the boundary in the compact slice. Thus
+I45–47 apply to the diagonal, including at the point orbit.
+The conclusion concerns the full pair. It does not
+require an upper bound by paintings.
 
 ## The given representation and the pair
 

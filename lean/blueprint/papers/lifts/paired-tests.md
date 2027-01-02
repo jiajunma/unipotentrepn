@@ -447,13 +447,31 @@ specified component, and positive normalized
 induction of the scalar lines. Use I27 to give
 independence there. This proves the required
 positivity on all four split-axis families with
-$m>0$. With $m=0$ take the positive pairs of [I87](doubled-pairs.md).
-Use A-5.2 for coverage and the restriction step,
-taking the prescribed line at an empty space. In $C^*,D^*$
-use [S4](../counting/mixed.md) for $m>0$. There
+$m>0$. In $C^*,D^*$ for $m>0$ use [S4](../counting/mixed.md). There
 the nonempty disjoint sets of simple factors and
 the same count already imply the coverage, so
 no axis test is used. This supplies the input of
 U3 in the Counting convention. In particular the two
 computations of I27 apply separately to the two exact
 restrictions needed there.
+
+For $m=0$ there is a direct construction at each
+record of [I88](good-records.md). In the two starred rows I92 proves
+coverage. In the four ordinary rows the complete
+records give positive pairs by [I87](doubled-pairs.md) and the injection
+of (PT5). For the upper bound here use A-3.6 and
+the identification of the complete record set with
+the full labels in (PT1)–(PT2). Thus each full
+packet member is among the constructed pairs.
+
+For the special orthogonal packet in this good
+case the stable ideal is unchanged. In odd
+dimension one can replace an odd matrix by its
+negative for conjugation. In nonzero even
+dimension at least two odd rows supply two zero
+weights, hence a zero neutral coordinate, so FC1
+gives a unique exact ideal. By [F1](classification.md) each special
+simple occurs in a full simple for that ideal
+and hence inherits the positive form. Empty $D$
+has just its stated scalar line. This argument
+requires only occurrence upon restriction.
