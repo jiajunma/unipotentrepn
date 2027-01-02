@@ -68,3 +68,5 @@ It does not construct the word operators or the sequence, prove
 the translated estimate, or supply nonvanishing of a compact
 projection. The integration and positivity needed in the
 application to the pair remain separate.
+
+[The common invariant domain](frequency-domain.md) gives a sufficient set of hypotheses for both the trace and transport tests.

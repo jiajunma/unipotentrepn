@@ -1,0 +1,112 @@
+\chapter{The real frame determinant in the radical}
+\label{chap:induced_shear}
+
+For JAMS Proposition 9.5 and issue \#689, take a finite defining matrix space and
+real subspaces $X,Z$ of grades one and two for levels in $\{-1,0,1\}$. Assume the
+half bracket of two elements of $X$ lies in $Z$. All determinants below are real.
+The chart, group, measure and jet hypotheses are kept at their respective uses.
+
+\begin{definition}[The central shear and the defining coordinates]
+  \label{def:ish_model}
+  \lean{BMSZ.Theory.LeviExtension.radicalReflection, BMSZ.Theory.LeviExtension.radicalShear, BMSZ.Theory.LeviExtension.radicalFullBracket}
+  \lean{BMSZ.Theory.LeviExtension.radicalTangent, BMSZ.Theory.LeviExtension.radicalCoordinate}
+  \leanok
+  For a real linear $T:X\to Z$ put $R_T(y,v)=(y,Ty-v)$ and $U_T=R_T R_0$. Let $T_x$
+  be twice the prescribed half bracket with $x$. Put $E(y,v)=y+v$ and
+  $c_N(Y)=\operatorname{Re}\operatorname{tr}(N^\dagger Y)$.
+\end{definition}
+
+\begin{lemma}[Absolute determinant of a central shear]
+  \label{thm:ish_shear}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_reflection, BMSZ.Theory.LeviExtension.levi_frame_abs, BMSZ.Theory.LeviExtension.levi_frame_shift}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_det}
+  \leanok
+  \uses{def:ish_model}
+  For arbitrary real vector spaces the map $R_T$ is an involution,
+  $U_T(y,v)=(y,v+Ty)$ and both absolute determinants are one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The two central coordinates after applying the reflections are $Ty-(Ty-v)=v$ and
+  $Ty-(-v)=v+Ty$, respectively. The square of the determinant of an involution is
+  one. Apply multiplicativity to the product. This also covers the zero spaces.
+\end{proof}
+
+\begin{lemma}[Conjugation by the radical]
+  \label{thm:ish_chart}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_bracket, BMSZ.Theory.LeviExtension.levi_frame_left, BMSZ.Theory.LeviExtension.levi_frame_right}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_chart}
+  \leanok
+  \uses{thm:ish_shear}
+  Write $n=1+x+u+\frac12x^2$ with $x\in X,u\in Z$. Then $n E(w)=E(U_{T_x}w)n$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Twice the half bracket gives $T_xy=xy-yx$. The corner $u+\frac12x^2$ has grade
+  two. Products with total grade greater than two vanish by the level bounds. For
+  $w=(y,v)$ the left side reduces to $y+v+xy$, while the right side reduces to
+  $y+v+(xy-yx)+yx$.
+\end{proof}
+
+\begin{lemma}[The frame matrix of the product]
+  \label{thm:ish_frame}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_levi, BMSZ.Theory.LeviExtension.levi_frame_action, BMSZ.Theory.LeviExtension.levi_frame_coordinate}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_absolute}
+  \leanok
+  \uses{thm:ish_chart}
+  Suppose $rd=1$ and a real equivalence $A$ on $X\times Z$ acts by $Y\mapsto dYr$ in
+  both coordinates. Put $F=dn$ and take $J$ with $FJ=1$. Let $b$ be a basis with
+  $N_i=E(b_i)$ satisfying $c_{N_i}(N_j)=\delta_{ij}$. The absolute determinant of
+  $(c_{N_i}(F N_j J))_{ij}$ equals $|\det A|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The diagonal action gives $E(Aw)d=dE(w)$. Conjugation by the radical gives $F
+  E(w)=E(AU_{T_x}w)F$. Multiply by $J$ on the right. The real linear functionals
+  $c_{N_i}E$ agree with the coordinate maps on each basis vector. Thus the matrix is
+  that of $AU_{T_x}$ in $b$. Use invariance of the determinant under a choice of
+  basis and the shear determinant.
+\end{proof}
+
+\begin{lemma}[One modulus identity on the parabolic]
+  \label{thm:ish_power}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_product, BMSZ.Theory.LeviExtension.levi_frame_modulus, BMSZ.Theory.LeviExtension.levi_frame_punctured}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_power}
+  \leanok
+  \uses{thm:ish_frame}
+  Under the lifted product, covering, chart and Haar assumptions of the power
+  decomposition, there is a decomposition $D$ with
+  $D.\delta(p)=|\det(c_{N_i}(\rho(p)N_j\rho(p^{-1})))_{ij}|$ for every $p$ in the
+  parabolic. In particular the identity holds along the punctured curves used for
+  the derivative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Use the forward modulus from the lifted product. Write $p$ in the chart. Its
+  projection is the diagonal factor times the radical matrix. The defining relations
+  of the diagonal subgroup give the left inverse and the two coordinate actions. The
+  represented group inverse is a right inverse. Apply the product formula at every
+  chart point and then restrict along the curve.
+\end{proof}
+
+\begin{lemma}[The normalized value for every section jet]
+  \label{thm:ish_inverted}
+  \lean{BMSZ.Theory.LeviExtension.levi_frame_section, BMSZ.Theory.LeviExtension.levi_frame_inverted}
+  \leanok
+  \uses{thm:ish_power}
+  For that same decomposition suppose $k^{-1}g(t)=p(t)c(t)k^{-1}$ off zero near $0$,
+  $p(0)=1$, and the ambient, compact and inducing terms have the indicated jets with
+  velocities $z,u,w$. Assume the two specified matrix derivatives $U,-U$, the skew
+  condition on $B-U$ and continuity of the normalized action at the stated point.
+  With $f=f_y$ in inverted coordinates the value is
+  $f_z(k)=u+(w+\frac12\operatorname{Re}\operatorname{tr}(B\sum_j(N_jN_j^\dagger-
+  N_j^\dagger N_j))f(k))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The pointwise determinant supplies the punctured modulus identity. The initial
+  matrix values are identities because $p(0)=1$. Apply the differentiated frame
+  formula with the given section data. The decomposition was chosen before the
+  inducing action and section, which gives the simultaneous assertion. The actual
+  jet hypotheses and the cycle comparison remain separate.
+\end{proof}

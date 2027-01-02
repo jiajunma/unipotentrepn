@@ -1,0 +1,58 @@
+\chapter{Scaled derivatives on an invariant domain}
+\label{chap:uf_domain}
+
+For JAMS A-2.1 and issue \#809 use the actual action $U$ on its Hilbert space $V$,
+the contractive compact projection and its weighted test $p$ for the specified
+height and exponent. Let $J:W\to V$ be a complex linear isometry intertwining the
+full native action $T$ on $W$ with $U$. The operators $D_i$ act on $W$ in the real
+basis directions.
+
+\begin{lemma}[The translated upper bound]
+  \label{thm:ufd_test}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_domain_scale, BMSZ.Theory.Paper.JAMS.frequency_domain_bound, BMSZ.Theory.Paper.JAMS.frequency_domain_test}
+  \leanok
+  Let $C_n,h_n\ge0$ and assume $\|x\|\le C_np(Jx)+h_n\|(D_i x)_i\|_\infty$ on $W$.
+  For units $u_n$ put $v_n=Ju_n$ and $y(n,g,j)=J(h_nD_j T(g)u_n)$. If $r\ge0$ bounds
+  all $\|y(n,g,j)\|$, then $1\le C_n p(U(g)v_n)+r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The supremum norm of the scaled derivative tuple is the scalar times the original
+  norm, including zero scale. Isometry gives the same coordinate bounds in $W$ and
+  the finite supremum bound, also for the empty family. Apply the given inequality
+  at $T(g)u_n$ and use the intertwining identity.
+\end{proof}
+
+\begin{lemma}[The same residuals in the Hilbert space]
+  \label{thm:ufd_transport}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_domain_translate, BMSZ.Theory.Paper.JAMS.frequency_domain_residual}
+  \leanok
+  Suppose $D_j T(g)x=T(g)\sum_i b(g,j,i)D_i x$ with the given coefficients of
+  inverse adjoint transport. Then $y(n,g,j)=U(g)\sum_i b(g,j,i)y(n,1,i)$. If $h_nD_i
+  u_n-\mathrm i\xi_i u_n\to0$, then $y(n,1,i)-\mathrm i\xi_i v_n\to0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Move the scalar through the action and the finite sum. Apply $J$ and use
+  intertwining, $T(1)=1$ and linearity. Applying the continuous isometry to the
+  given differences proves the limit.
+\end{proof}
+
+\begin{lemma}[Incompatibility of the domain witnesses]
+  \label{thm:ufd_exclude}
+  \lean{BMSZ.Theory.Paper.JAMS.frequency_domain_exclude}
+  \leanok
+  \uses{thm:ufd_test,thm:ufd_transport}
+  Keep those hypotheses with $h_n\to0$ and $C_n p(v_n)\to0$. Assume skew symmetry of
+  the derivatives, the shorter scaled word bounds and the stated symmetrized scalar
+  identities through the defining matrix size. With the actual dual axes and
+  submultiplicative height these simultaneous witnesses are impossible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The trace argument in $W$ gives the required finite list of vanishing traces for
+  the same covector. In $V$ the two preceding results and isometry give the
+  transport, norm and limit assumptions of the real contraction test. Applying that
+  test yields a contradiction. Constructing the witnesses and proving positivity of
+  the integrated pairing are separate steps.
+\end{proof}

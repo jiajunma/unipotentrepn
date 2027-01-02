@@ -59,3 +59,5 @@ closedness, compact factorization, structural matrix, lifting and Haar
 hypotheses. It does not construct the section space or its vector
 derivatives. Evaluation of the determinant on the individual frames and
 the associated-cycle identity remain separate.
+
+[The radical shear](radical-frame-determinant.md) identifies the determinant and gives its term in the differentiated section in a specified frame.
