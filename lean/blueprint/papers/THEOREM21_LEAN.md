@@ -92,6 +92,27 @@ products and type A too. The orbit identity for the greatest
 ideal and the upper estimate on the constructed symbol have
 separate proofs. Neither follows from this ring calculation.
 
+In [I178–179](lifts/finite-projection.md) use
+[DualSpace.Dense](../../CombUnipotent/Annihilator/ProjectionDimension.lean)
+on the actual symbol support. The polynomial subring
+acts faithfully on the entire finite graded module.
+This gives the same exponent as [growth_iff_dimension](../../CombUnipotent/Theory/MixedBoundNormalGrowth.lean)
+for two-sided quotients. On a cyclic vector use
+[cyclic_growth](../../CombUnipotent/Annihilator/CyclicGrowth.lean).
+For a native cover [hilbert](../../CombUnipotent/AC/HilbertGrowth.lean)
+supplies the layer bound. In I46 the first two
+normalizing variables lie in the boundary ideal.
+Their relative primality in the polynomial subring
+is the input to [extend_value](../../CombUnipotent/AC/CoordinateExtension.lean).
+None of these uses requires the Koszul assertion of D3.
+
+Use [I180–181](lifts/center-values.md) to check the
+fixed central test. The invariant of degree $2k$ in
+the ordinary skew trace coordinates needs multiplier
+$2^{2k-1}$, whereas in half-trace coordinates it needs
+$1/2$. The separate alternant calculation at (NR8t)
+enters the lower bound, after identifying this character.
+
 ### The two local calculations in the PBW bound
 
 Use [I172–177](ac/coordinate-derivations.md) at

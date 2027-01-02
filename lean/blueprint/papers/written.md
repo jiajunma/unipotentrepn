@@ -32,6 +32,11 @@ and [one resolvent scale](../../../sheaf/dag/nodes/UnitaryResolventScale.json).
 [L8–9](lifts/compact-sum.md) give an alternative by summation.
 
 Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
+[I180–181](lifts/center-values.md) separate the [fixed
+central values](../../../sheaf/dag/nodes/UnitaryCentralValues.json).
+[I178–179](lifts/finite-projection.md) give the [growth
+bound](../../../sheaf/dag/nodes/UnitarySymbolEstimate.json)
+on arbitrary finite symbols directly from linear coordinates.
 [The power argument](../../../sheaf/dag/nodes/UnitaryIdealPower.json)
 handles a nonstable annihilator and the [rank test](../../../sheaf/dag/nodes/UnitaryRankLength.json)
 proves length once the symbol bound and central scalar hold.

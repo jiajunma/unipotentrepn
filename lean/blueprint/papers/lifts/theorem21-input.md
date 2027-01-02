@@ -123,21 +123,15 @@ $$
 The group-fixed elements of $U$ are central by
 differentiation. Thus the additional central and fixed
 tests in Family.kernel select precisely the kernel on
-$Z_0=U^{G_{\mathbf C}}$. For completeness, the scalar
-on this algebra does not depend on ordering the list.
-For a simple reflection and a positive integral value
-$m=\lambda(h_\alpha)$ the vector $f_\alpha^m v$ is
-nonzero by the ordered basis. It is highest of weight
-$s_\alpha\lambda-\rho$ by the rank one commutator
-and commutation with the other simple raising letters.
-The two central values agree there. Each is polynomial
-in $\lambda$ by ordered projection, so equality on all
-these parallel hyperplanes implies equality everywhere.
-For the remaining orthogonal sign use the antidiagonal
-middle interchange preserving the diagonal and positive
-root system, with the full fixed test on $z$. In
-dimension two it reverses the sole diagonal coordinate
-and there are no roots.
+$Z_0=U^{G_{\mathbf C}}$. [I38](packet-growth.md) gives
+the simple reflection test on the whole parameter
+space, including the singular lists. [I180–181](center-values.md)
+give the exact separation statement on $Z_0$. Thus
+ordering the list has no effect, and for the skew
+families one uses the unordered squares on this
+center. In particular a change of the last sign in
+even orthogonal type preserves the kernel on $Z_0$
+even when it exchanges two full central characters.
 
 It follows that Family.Over is exactly the set of
 proper stable ideals containing this invariant kernel.

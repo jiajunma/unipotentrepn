@@ -22,7 +22,10 @@ the precise objects shared between the three family arguments.
    The trace equations on one cyclic subpair precede admissibility.
    M4 shows that the pair itself is simple. The stable ideal and
    sector act on it by the original operators.
-2. Use [I38–41](lifts/packet-growth.md) to pass from the ideal
+2. Use [I38](lifts/packet-growth.md) and [I180–181](lifts/center-values.md)
+   to check central values by the highest line, including the last
+   orthogonal sign. Use the finite projection of [I178–179](lifts/finite-projection.md)
+   on the symbol itself. Apply I39–41 to pass from the ideal
    to the symbol bound for competitors and back to annihilation
    for constructed simple pairs. At [J2](counting/linear.md)
    the actual source action, central scalar and symbol suffice.

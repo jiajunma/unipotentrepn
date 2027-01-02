@@ -38,9 +38,8 @@ Here is the image and fibre argument used below, over the complex
 numbers. For a dominant map of irreducible affine sets with rings
 $A\subset B$ pass first to the fraction field of $A$. There
 $B\otimes_A\operatorname{Frac} A$ is finite over a polynomial
-subring in $k=\dim B-\dim A$ variables. Use the monic elimination
-of D3, in the nonhomogeneous case choosing the last direction
-where the top homogeneous part of the relation is nonzero.
+subring in $k=\dim B-\dim A$ variables. Use [I178](../lifts/finite-projection.md) with its
+relative form over the fraction field.
 Clear finitely many denominators in the coordinates and monic
 equations. Over one nonempty principal open in the base the ring
 extension from $A[z_1,\ldots,z_k]$ is injective finite. Every
@@ -52,7 +51,7 @@ that open, and over the open the fibres are finite over, and cover,
 affine $k$-space, giving dimension $k$ by the finite-union argument.
 For a map on a locally closed set use finite affine covers over
 affine pieces and apply this to each component of each chart.
-Delete the proper closed images of the nondominant components
+Delete the proper closures of the images of the nondominant components
 over a dense open of an irreducible target. This proves the dimension
 sum for a surjection with all fibres of the same dimension, and
 the upper bound with the maximum fibre dimension. It also shows
@@ -439,8 +438,14 @@ the highest terms in the quotient. Iterate on the quotient by
 the cyclic submodule so obtained. The lifted chain terminates
 by Noetherianity. A common weight shift can be removed first.
 
+For the growth exponent alone use [I179](../lifts/finite-projection.md)
+on the entire module. The faithful action of its
+annihilator quotient on a finite list of generators
+supplies the matching lower bound, including nilpotent
+layers. Here is also the calculation using the filtration.
+
 For each such domain quotient choose $a$ linear coordinates
-over which it is finite by the homogeneous elimination of D3.
+over which it is finite by [I178](../lifts/finite-projection.md).
 They are independent and $a$ is the dimension by O1. Its cumulative
 growth is bounded below by the polynomial ring on them and
 above by a finite sum of shifted copies via homogeneous generators.

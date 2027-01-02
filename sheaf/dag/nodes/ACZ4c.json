@@ -7,46 +7,48 @@
     "ClassicalCentralData"
   ],
   "proof_deps": [
+    "UnitaryCartanRestriction",
+    "UnitaryCentralValues",
+    "UnitaryHighestLine",
     "ACZ1",
     "ACZ2",
-    "ACZ3",
-    "PBWFilteredBasis",
-    "ACG5a",
-    "ClassicalIdentityGroup"
+    "PBWFilteredBasis"
   ],
   "bmsz": {
     "scope": "Complex matrix Lie algebras gl, so and sp with trace coordinates, indicated covers acting through their matrices. Use χλ on the Verma highest line λ−ρ.",
     "issue": 382,
     "mode": "split",
     "sources": [
-      "lean/blueprint/papers/ac/trace.md"
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/blueprint/papers/lifts/center-values.md",
+      "lean/blueprint/papers/lifts/packet-growth.md"
     ],
     "corrections": [],
     "hypotheses": []
   },
-  "proof_origin": "Written argument in lean/blueprint/papers/ac/trace.md, split by assertion and adapted to the full pair action.",
+  "proof_origin": "Direct proof of Z4c by I38 and I180–181 in lean/blueprint/papers/lifts/packet-growth.md and center-values.md.",
   "proof": [
     {
-      "text": "For reference the central polynomial map used above is injective and its image on $U^G$ is the full ring of polynomials symmetric in the coordinates in type A, or symmetric in their **squares** in the skew families. Here is a proof useful for the transfer of the parameter. If $z\\in Z(U)$ has order $j$, its degree-$j$ evaluation symbol is the restriction of its PBW symbol to the Cartan dual, by the ordered-word calculation of Z1. A nonzero adjoint-invariant symbol has nonzero restriction. The conjugates of a Cartan contain a dense set. Indeed the differential of $(k,h)\\mapsto khk^{-1}$ at a diagonal with all roots nonzero is onto by the root decomposition in Z2. Restrict to complementary Cayley directions and use the invertible linear part to test polynomial identities as in G5. This proves injectivity.",
+      "text": "The polynomial on the shifted highest line has leading term the restriction of the highest PBW symbol. By I180 this is nonzero because the conjugation chart on root directions and the Cartan has invertible linear part at a regular diagonal. This proves injectivity, also with no roots. By I38 compare the two highest lines at every positive integral value of a simple coroot and use polynomial interpolation. For a word fixed by the full group use also the middle interchange in even orthogonal dimension. Thus the image on that center lies in the indicated invariant polynomials.",
       "uses": [
+        "UnitaryCartanRestriction",
+        "UnitaryCentralValues",
+        "UnitaryHighestLine",
         "ACZ1",
         "ACZ2",
-        "ACZ3",
-        "PBWFilteredBasis",
-        "ACG5a",
-        "ClassicalIdentityGroup"
+        "PBWFilteredBasis"
       ],
       "elementary": false
     },
     {
-      "text": "For any central $z$, Z3 is invariant under replacing $\\lambda$ by $w\\lambda$. The formal series of $\\tau_\\lambda$ on the whole Lie algebra has invariant polynomial homogeneous terms, by the trace property. Restriction determines them as just proved. Equality on the diagonal therefore implies equality on powers of arbitrary Lie elements. Polarization gives equality on all symmetrized words, which span $U$ by PBW. Applying it to $z$ proves $W$-invariance of $\\chi_\\lambda(z)$. In even orthogonal type interchange the last two dual basis vectors. This preserves the positive root set, negates the last coordinate and fixes $\\rho$. Transport of the Verma highest line gives invariance under this additional sign for $z\\in U^G$. Conversely the leading evaluations of symmetrized invariant traces of powers, with the appropriate scalar normalization of trace duality, give every power sum in the entries or their squares. The power sums generate the symmetric polynomials in characteristic zero. For example subtract multiples of monomials in the elementary symmetric functions to remove the largest decreasing exponent tuple in lexicographic order and use the logarithmic derivative of $\\prod(1+t x_i)$ to express those functions through power sums. Induction on degree now lifts every invariant polynomial. This proves the assertion with both the invariant center and the exact half-neutral normalization.",
+      "text": "By I181 the leading terms of the normalized symmetrized trace powers are the ordinary power sums in the entries or in their squares. In the skew case with ordinary trace identify the Cartan covector by opposite entries $\\pm u_i/2$, so the multiplier on the trace of degree $2k$ is $2^{2k-1}$. For the half trace in type M use $\\pm u_i$ and multiplier $1/2$. The power sums through the list length give the elementary symmetric polynomials by the coefficient recurrence in I181. Subtract a polynomial in these central words realizing the top degree, then descend in degree. This gives every such polynomial and separates the unordered lists of entries or squares including zeros. The empty list gives the scalars.",
       "uses": [
+        "UnitaryCartanRestriction",
+        "UnitaryCentralValues",
+        "UnitaryHighestLine",
         "ACZ1",
         "ACZ2",
-        "ACZ3",
-        "PBWFilteredBasis",
-        "ACG5a",
-        "ClassicalIdentityGroup"
+        "PBWFilteredBasis"
       ],
       "elementary": false
     }

@@ -57,7 +57,8 @@ Thus every commutator kills it. Moving $u$ through words gives
 $uM=0$. The filtered quotient by the annihilator in degree
 $\le n$ therefore embeds in
 $\operatorname{Hom}(F_{c+hbn}M,F_{c+hbn+n}M)$. By the graded
-growth calculation of [O7](../joseph/orbits.md) this has
+growth calculation of [I179](../lifts/finite-projection.md)
+on the two symbols this has
 dimension $O((n+1)^{2a})$, while the source has growth exponent
 $\dim X(M)$. The argument includes an empty spanning list.
 
