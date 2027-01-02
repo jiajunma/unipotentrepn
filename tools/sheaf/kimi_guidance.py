@@ -277,6 +277,30 @@ COLUMN_ZERO = (
      "space and use Module.finrank_eq_zero_of_subsingleton ℂ _. "
      "Module.finrank_pos_iff requires a finite module."),
 )
+COHERENT_BASES = (
+    ("coherent_bases", "For two bases on a submodule, determine their "
+     "common carrier before unifying the additive and module projections. "
+     "Supply (X := ↥(Coh (P.system c.χ lam))) to a generic coefficient "
+     "lemma in this coherent family when that is the displayed carrier."),
+)
+RESTRICTED_TYPE = (
+    ("restricted_type", "A restriction U.comp H.subtype can elaborate to "
+     "a MonoidHom. Use Representation.IntertwiningMap (U.comp H.subtype) "
+     "B with both representations explicit. For the contragredient use "
+     "change at a point to show evaluation on the inverse action before "
+     "simplifying compositions."),
+)
+DYADIC_SCALAR = (
+    ("dyadic_scalar", "When changing from real to complex scales, first "
+     "prove the equality of the cast of an inverse power with the inverse "
+     "power in ℂ using norm_cast. Rewrite only that scalar. For reindexed "
+     "Tendsto use the composition directly without simplifying filters."),
+)
+INDEXED_TAIL = (
+    ("indexed_tail", "Copy all quantifiers after N ≤ i, including the "
+     "vector binder. Keep i as the original tail index. Only replace an "
+     "index by n i where the statement explicitly does so."),
+)
 BASIS_PAIR = (
     ("basis_pair", "With two mapped basis vectors at distinct indices, use "
      "simp only [Module.Basis.map_apply, OrthonormalBasis.coe_toBasis] "
@@ -520,6 +544,9 @@ def guided(request, sensitive):
             and module.startswith("CombUnipotent.LeviExtension.InducedBasis")
             and "(κ : Type)" in text):
         rules = BASIS_INDEX + rules
+    if (request["role"] == "statement" and module.startswith("CombUnipotent.Unitary.UF")
+            and "N ≤ i" in text and "n i" in text):
+        rules = INDEXED_TAIL + rules
     if request["role"] == "proof":
         if (module.startswith("CombUnipotent.LeviExtension.Induced") and
                 any(k in text for k in ("MeasurableMul₂", "OrbitModel", "orbit_slice_decomposition",
@@ -691,6 +718,14 @@ def guided(request, sensitive):
         if (module.startswith("CombUnipotent.JInduction.JColumn")
                 and "Representation.Equiv.mk" in text):
             rules = DUAL_MAP + rules
+        if module.startswith("CombUnipotent.JInduction."):
+            if "Z.irreducible" in text and "Z.basis" in text:
+                rules = COHERENT_BASES + rules
+            if ".comp H.subtype" in text or ".dual.comp" in text:
+                rules = RESTRICTED_TYPE + rules
+        if (module.startswith("CombUnipotent.Unitary.UF") and "Complex.I •" in text
+                and ("dyadic_mesh" in text or "(2 : ℝ)" in text)):
+            rules = DYADIC_SCALAR + rules
     if (module.startswith("CombUnipotent.CountingProof.HOneF") and
             "Resolution " in text and "S.action" in text):
         rules = RIGHT_TYPES + rules

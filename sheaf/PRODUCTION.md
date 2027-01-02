@@ -729,6 +729,39 @@ first image alone left the second unchanged in two attempts. The
 updated guidance also covers the order of composed injections and
 explicit arguments for Cartan and dual maps.
 
+## Dual multiplicities, the radical basis and common selection
+
+K883A for [#887](https://github.com/jiajunma/unipotentrepn/issues/887),
+K883B for [#689](https://github.com/jiajunma/unipotentrepn/issues/689)
+and K883C for [#809](https://github.com/jiajunma/unipotentrepn/issues/809)
+add five definitions and 30 Kimi proofs. The reviewed export 4950336
+matches preview 4950309. Job 4950562 checked the original bodies,
+35 proof deliveries, 19 statement deliveries for 18 ordinary
+statements and 12 selected statements.
+
+The first equivalence candidate `JPowerDualIso` did not finish
+elaborating. Enlarged diagnostic limits and four local settings
+in 4950097 did not resolve the timeout. The single request remains
+parked. It has no accepted proof or recorded success. The argument
+now proves that any surjective equivariant linear map from the dual
+in finite dimension is an equivalence with its given values. In the
+polynomial application each invariant form gives such a realization
+with the pure power evaluation identity. The trace and multiplicity
+arguments use this explicit realization. The original trace statement
+had no earlier delivery.
+
+The two grades yield the real orthonormal frame used for every
+factored section. The sampling theorem selects one tail in the
+common invariant domain for the whole family, under the stated
+operator hypotheses. Neither result discharges the remaining
+geometric or analytic inputs of its application.
+
+Job 4950348 passed 55 guidance tests. The reviewed hints distinguish
+the carrier of two coherent bases, a restriction viewed as a
+representation, the real and complex dyadic scalars and the binders
+of the reindexed estimates. The carrier diagnostic alone does not
+establish the outstanding coefficient lemma for #888.
+
 ## K841A through K841D
 
 [Proof batch #841](https://github.com/jiajunma/unipotentrepn/issues/841)

@@ -2542,6 +2542,36 @@ the hypotheses of the individual declarations.
 | K881B | 3f1efa2cb5 | 6 | 6 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950091, record check 4950119. |
 | K882A | 1da537a172 | 12 | 15 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950326, record check 4950504. |
 | K882B | 1da537a172 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950322, record check 4950504. |
+| K883A | 301888c818 | 18 | 21 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950544, record check 4950617. |
+| K883B | 301888c818 | 8 | 8 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950543, record check 4950617. |
+| K883C | 301888c818 | 6 | 6 | Lean 4.38.0-rc2 and Mathlib b5d6a12f76. Fresh worker 4950542, record check 4950617. |
+
+K883A, K883B and K883C check [dual multiplicities](joseph/symmetric-dual.md)
+for [#887](https://github.com/jiajunma/unipotentrepn/issues/887),
+[the radical basis](parabolic/radical-orthonormal.md) for
+[#689](https://github.com/jiajunma/unipotentrepn/issues/689) and
+[finite selection](lifts/frequency-sampling.md) for
+[#809](https://github.com/jiajunma/unipotentrepn/issues/809).
+
+Job 4950374 checked the Lean sources of `301888c8188d6e0c98fafc3e104d3c4a37989e50`. Strict coverage,
+the library build, Audit on 166,426 declarations in 19,067 modules,
+Reader on 68,181 names in 840 chapters and the downstream test
+passed. All 35 declarations passed fresh kernel replay with only
+the allowed axioms. Job 4950616 compared the frozen and integrated
+sources. Job 4950617 checked the exact records. Export 4950336 and
+role audit 4950562 cover five definitions and 30 Kimi proofs from
+35 deliveries. Kimi supplied 18 ordinary statements in 19 deliveries.
+Codex supplied 12 selected statements. See the
+[controller review](../../../sheaf/PRODUCTION.md#dual-multiplicities-the-radical-basis-and-common-selection).
+
+The polynomial isomorphism is explicit for each invariant form,
+including degree zero. The right exclusion retains full integral
+subgroup and the rank, order, line and dual inequivalence conditions.
+The orthonormal frame follows from the two grades. The actual cover,
+factorization and jets and the weak cycle comparison remain open.
+Selection uses the given common domain and symmetric test operators
+with the stated estimates. Integration of the positive pair remains
+a separate input.
 
 K882A and K882B check [the actual right quotient](joseph/right-quotient.md)
 for [#886](https://github.com/jiajunma/unipotentrepn/issues/886)

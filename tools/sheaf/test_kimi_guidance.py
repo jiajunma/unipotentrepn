@@ -337,6 +337,29 @@ class GuidanceTests(unittest.TestCase):
                       dict(role="statement"), dict(module="CombUnipotent.Other")):
             self.assertNotIn("applied_function", guided(dict(req, **patch), self.filter)["guidance"])
 
+    def test_carrier_restriction_and_dyadic_hints(self):
+        for module, role, prompt, hint, text in (
+                ("JInduction.JColumnVerma", "proof", "Z.irreducible Z.basis",
+                 "coherent_bases", "Coh (P.system"),
+                ("JInduction.JRightFirstEmbed", "proof", "U.comp H.subtype",
+                 "restricted_type", "Representation.IntertwiningMap"),
+                ("JInduction.JRightFirstOriginal", "proof", "U.dual.comp",
+                 "restricted_type", "inverse action"),
+                ("Unitary.UFPolynomialExclude", "proof", "Complex.I • dyadic_mesh",
+                 "dyadic_scalar", "norm_cast"),
+                ("Unitary.UFPolynomialControl", "statement", "N ≤ i → ∀ y, A (n i)",
+                 "indexed_tail", "vector binder")):
+            req = request(module="CombUnipotent." + module, role=role, prompt=prompt)
+            got = guided(req, self.filter)
+            self.assertIn(hint, got["guidance"])
+            self.assertIn(text, got["prompt"])
+            for key in ("goal", "previous_attempt", "kimi_attempt", "role"):
+                self.assertEqual(got[key], req[key])
+            other = "statement" if role == "proof" else "proof"
+            for patch in (dict(module="CombUnipotent.Other"), dict(role=other),
+                          dict(prompt="Tendsto atTop cellRightQuotient")):
+                self.assertNotIn(hint, guided(dict(req, **patch), self.filter)["guidance"])
+
     def test_two_basis_images_and_dual_maps_are_role_specific(self):
         for module, role, prompt, hint, text in (
                 ("LeviExtension.InducedBasisPull", "proof", "OrthonormalBasis",
