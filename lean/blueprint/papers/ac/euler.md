@@ -46,7 +46,22 @@ Two weights will be needed.
   $\omega(Au,w)+\omega(u,Aw)=\omega(u,w)$.
   Taking traces in the corresponding adjoint identity gives the tangent trace $\dim\mathcal O/2$.
 
-Here is a local verification of the conormal identification in the first point. The power rank equations near $x$ have enough differentials to cut out exactly the orbit tangent. Work over the dual numbers with parameter $e$. For each power of a lift $\widetilde x=x+e v$, invert a minor of its rank at $x$. The larger minors set the Schur complement to zero, so the kernel is a summand and every kernel vector lifts. At length $l$ lift each chain generator to $\ker\widetilde x^l$ and apply successive powers of $\widetilde x$. These columns give an invertible intertwiner $F=1+eH$ from $x$ to $\widetilde x$. In the presence of a form both operators are skew. Hence $F^*F=1+e(H+H^*)$ commutes with $x$, and multiplying $F$ on the right by $1-e(H+H^*)/2$ gives an isometric intertwiner. Without a form just keep $F$. Its linear term $B$ lies in $\mathfrak g$, and $v=[B,x]$. Conversely $1+eB$ preserves all power rank equations by conjugation. This gives the tangent space also for a zero chain operator. Choose $c=m-\dim\mathcal O$ vanishing minors $f_1,\ldots,f_c$ with independent differentials. Complete them to coordinates by tangent projection. The linear part is invertible, hence these are formal coordinates by [G5](eigenflags.md#g5-elementary-local-algebra-for-the-projection). On their common zero set the tangent coordinates are also attained by formal group conjugation, since its tangent map from a complement of $\mathfrak g_x$ is an isomorphism. Every equation of the orbit therefore belongs to $(f_1,\ldots,f_c)$ in the completion. Exactness of completion on the finite quotient $J/(f_1,\ldots,f_c)$ and Nakayama give the same conclusion locally. Their independent differentials identify $J/\mathfrak mJ$ with the conormal space.
+For the local assertion use [I172–175](coordinate-derivations.md).
+Decompose $V=[\mathfrak g,x]\oplus Q$ with $Q$ invariant by $A$.
+Let $t$ be the centered coordinates of the first summand.
+Dualizing tangent fields preserving $J$ and cutting one
+$t_i$ at a time gives $J\cap(t)=(t)J$ by I173.
+The normal coefficients of $D$ in the frame of tangent
+fields and constant $Q$-vectors belong to $J$. On $t=0$
+they are exactly the invertible linear map $A|_Q$ on the
+normal coordinates. They generate $J$ by Nakayama and
+their differentials are a basis of the annihilator of
+$[\mathfrak g,x]$. This supplies the identification used
+in the first point without a smoothness assumption on
+the support. The argument applies to the reduced orbit
+inside the possibly nonreduced support of U1.
+
+**Alternative via rank equations.** The power rank equations near $x$ have enough differentials to cut out exactly the orbit tangent. Work over the dual numbers with parameter $e$. For each power of a lift $\widetilde x=x+e v$, invert a minor of its rank at $x$. The larger minors set the Schur complement to zero, so the kernel is a summand and every kernel vector lifts. At length $l$ lift each chain generator to $\ker\widetilde x^l$ and apply successive powers of $\widetilde x$. These columns give an invertible intertwiner $F=1+eH$ from $x$ to $\widetilde x$. In the presence of a form both operators are skew. Hence $F^*F=1+e(H+H^*)$ commutes with $x$, and multiplying $F$ on the right by $1-e(H+H^*)/2$ gives an isometric intertwiner. Without a form just keep $F$. Its linear term $B$ lies in $\mathfrak g$, and $v=[B,x]$. Conversely $1+eB$ preserves all power rank equations by conjugation. This gives the tangent space also for a zero chain operator. Choose $c=m-\dim\mathcal O$ vanishing minors $f_1,\ldots,f_c$ with independent differentials. Complete them to coordinates by tangent projection. The linear part is invertible, hence these are formal coordinates by [G5](eigenflags.md#g5-elementary-local-algebra-for-the-projection). On their common zero set the tangent coordinates are also attained by formal group conjugation, since its tangent map from a complement of $\mathfrak g_x$ is an isomorphism. Every equation of the orbit therefore belongs to $(f_1,\ldots,f_c)$ in the completion. Exactness of completion on the finite quotient $J/(f_1,\ldots,f_c)$ and Nakayama give the same conclusion locally. Their independent differentials identify $J/\mathfrak mJ$ with the conormal space.
 
 ## U3. Two actions on the last layer
 

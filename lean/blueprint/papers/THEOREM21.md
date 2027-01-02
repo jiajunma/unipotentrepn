@@ -64,6 +64,17 @@ Read [the statement, parameter and proof by families](../src/chapters/written_un
 
 [Chapter 41](../src/chapters/written_rankclosure.tex) proves the bridge between (2.2) and the rank tests on the symbols. [NC1–NC3](ac/rank-closure.md) construct the five skew specializations from an arbitrary rank inequality and prove strict dimension drop. Use (NR7) before inserting any bad pair. The lower bound in (NR8) uses the half-neutral list to control the pole. In (NR8t) apply the [two list formulas](../../CombUnipotent/Howe/WeylListTrace.lean) to the stable core. At a singular parameter extract precisely the order of the vanishing positive coroots before dividing. The [shift of the equations](ac/shift.md), [order calculation](ac/order.md) and [Euler estimate](ac/euler.md) are further steps. The opposite bound comes from the actual ideals. In (NR8a), apply [the prime growth drop](../../CombUnipotent/Theory/MixedBoundGrowthDrop.lean) to ordinary primes above the annihilator. A product of representatives over the finitely many conjugates proves that the sum with the specified stable ideal is proper. This allows [the power conclusion](../../CombUnipotent/Theory/MixedBoundPower.lean) even when the annihilator itself has several components. Thus (NR9) applies to every competitor in the packet. In the reverse direction it proves ideal annihilation for each constructed simple from the scalar action and the symbol bound. The two implications cover both orientations in a very even shape.
 
+For the local steps in the two bounds use
+[I172–177](ac/coordinate-derivations.md). In [U2](ac/euler.md)
+the normal coefficients of the adjusted Euler field generate
+the reduced orbit ideal. Its action on the last nonzero layer
+of the cyclic module still detects nilpotent thickness.
+In [SR2](ac/single-reduction.md) differentiate only in the
+matrix variables. First relations hold over the whole smaller
+symbol ring at the joint points. [SR5](ac/single-reduction.md)
+uses the second induction assertion only after proving the
+support equality, as in [GQ4](parabolic/reduction.md).
+
 The finite argument for **unitarity** is [I133](lifts/mixed-plane.md). Suppose the classes of positive, finite-length pair modules span the simple classes in the packet. In a linear combination giving one simple class, its coordinate is one. It occurs in some column. In each compact type orthogonal complements split submodules, and the skew adjointness of every real Lie letter preserves the perpendicular. The class therefore has a positive representative. This argument only needs spanning. In particular the proof can stop before the assertion in Theorem 2.3 that individual mixed columns are simple.
 
 | Family | Construct the positive columns | Bound all competitors and check the join |

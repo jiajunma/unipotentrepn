@@ -92,6 +92,31 @@ products and type A too. The orbit identity for the greatest
 ideal and the upper estimate on the constructed symbol have
 separate proofs. Neither follows from this ring calculation.
 
+### The two local calculations in the PBW bound
+
+Use [I172–177](ac/coordinate-derivations.md) at
+[U2](ac/euler.md) and [SR2, SR5](ac/single-reduction.md).
+With the determinant inverted take
+[dual_apply](../../CombUnipotent/AC/JacobianLift.lean) on the
+local ring as both algebras. In characteristic zero a
+Noetherian module with a Leibniz operator for $\partial t=1$
+has no $t$-torsion. The remaining operators descend one
+coordinate at a time. This proves both the intersection
+with a stable ideal used in U2 and the pair relations of SR2.
+
+For the actual source differential use
+[SourceMoment.line](../../CombUnipotent/AC/SmallExcess.lean)
+and [SourceMoment.lift](../../CombUnipotent/AC/DifferentialImage.lean)
+with the two kernels computed in I176. Take the derivative of
+$z-ff^*/2$ in $f$ only and reuse
+[AC38](VERIFICATION.md) on the filtered cokernel after
+checking the maps, action, degrees and filtration of SR2.
+For SR5 impose the smaller orbit equations after substitution
+and use I174 on the independent differentials. This leaves
+the local ring arguments and their actual instantiations to
+formalize in [#384](https://github.com/jiajunma/unipotentrepn/issues/384)
+and [#534](https://github.com/jiajunma/unipotentrepn/issues/534).
+
 ### A smaller target at (UT12)
 
 The [symbol estimate](../../../sheaf/dag/nodes/UnitaryLeadingRank.json)

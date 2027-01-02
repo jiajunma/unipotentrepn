@@ -1,0 +1,81 @@
+{
+  "id": "GoodMomentRelations",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/coordinate-derivations.md §I176",
+  "statement": "The source moment equations over the smaller PBW symbol ring have only pair relations at joint points above the outside top. The localized symbol comparison is an isomorphism even with nilpotents on the smaller side.",
+  "stmt_deps": [
+    "GoodReductionDatum"
+  ],
+  "proof_deps": [
+    "ACCoordinateInjective",
+    "ACCoordinateCut",
+    "ACSR1",
+    "ACK1",
+    "ACK3",
+    "ACO1",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 534,
+    "scope": "Local commutative algebra for the central support lower bound and one good deletion in the proof of JAMS 2.1. All full classical rows, products and zero ranks.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/coordinate-derivations.md",
+      "lean/blueprint/papers/ac/elementary-steps.md",
+      "lean/blueprint/papers/ac/euler.md",
+      "lean/blueprint/papers/ac/strictness.md",
+      "lean/blueprint/papers/ac/single-reduction.md",
+      "lean/blueprint/papers/ac/eigenflags.md",
+      "lean/blueprint/papers/parabolic/reduction.md",
+      "lean/CombUnipotent/AC/JacobianLift.lean",
+      "lean/CombUnipotent/AC/SmallExcess.lean",
+      "lean/CombUnipotent/AC/DifferentialImage.lean"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Local actions of coordinate derivations for the last orbit layer and the actual source moment equations in lean/blueprint/papers/ac/coordinate-derivations.md §I176.",
+  "proof": [
+    {
+      "text": "Use SR1, with the smaller PBW\n**support** equality. Work at a joint point $(f,z)$\nover a specified outside top point. Put\n$E=\\operatorname{Hom}(W,V)$, $y=ff^*$ and $x=f^*f$.\nUse all matrix variables, with $z$ on the smaller skew\nalgebra, and set\n$$\n R=\\mathbf C[E]\\otimes \\operatorname{gr}B',\n \\qquad b=z-y/2,\\qquad C=R/(b).\n$$\nThe list $b_i$ consists of the entries of $b$ paired by\ntrace with a basis of the smaller algebra. By SR1 the image\nof $f$ is nondegenerate with complement of dimension zero\nor a symmetric line. By K1 the derivative\nof $y$ is onto. In the notation of\nSourceMoment.line\nwe have $\\ker f=\\ker(f^*f)$ since an element of\n$\\operatorname{im} f$ in $\\ker f^*$ is zero. Also\n$\\dim\\ker f^*\\le1$. Apply this lemma and\nSourceMoment.lift\nto each skew matrix. The forms have opposite signs and\nthe required vanishing block is on $\\ker f^*$. No\npolarization is imposed here.\nThe nonzero factor $-1/2$ on the $f$-derivative of $b$\ndoes not affect surjectivity.\n\nIn the localization of $R$ at the point, choose ordinary\npartial derivatives in the $f$ variables giving a unit\nminor on the $b_i$. They kill the entire second factor\nand so respect **every** relation in $\\operatorname{gr}B'$.\nDualize by I172. Thus I173 gives exactness of the first\nsymbol relations in this local ring, without a smoothness\nor reducedness assumption on the smaller ring.",
+      "uses": [
+        "ACCoordinateInjective",
+        "ACCoordinateCut",
+        "ACSR1",
+        "ACK1",
+        "ACK3",
+        "ACO1",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For clarity, the filtered maps on the original free\nmodules are right multiplication by $j(Y)$ and\n$$\n a\\otimes(Y\\wedge Z)\\longmapsto\n a j(Y)\\otimes Z-a j(Z)\\otimes Y-a\\otimes[Y,Z].\n$$\nTheir composite vanishes by the Lie relation. With two\nunits of filtration per exterior letter the bracket\nterm disappears in the symbol. The two leading maps\nare the row of the $b_i$ and precisely the pair\nrelations of I173, since the source Weyl symbol is\n$-y/2$. The filtered modules carry their commuting\nleft action before taking symbols. Now apply the\nfiltered comparison K3, with the\nmultiplicative set in the **commutative** symbol ring.\nThis gives\n$$\n     C_{(f,z)}\\ \\simeq\\ (\\operatorname{gr}Q)_{(f,z)} .\n$$\nThe point evaluates $1$ to $1$, hence the class of the\nunit survives in $Q$. The comparison uses the image\nfiltration on $Q$. It requires no localization of the\nfiltered algebra. When the source Lie algebra is zero\nthe list and the first relation module are empty.",
+      "uses": [
+        "ACCoordinateInjective",
+        "ACCoordinateCut",
+        "ACSR1",
+        "ACK1",
+        "ACK3",
+        "ACO1",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

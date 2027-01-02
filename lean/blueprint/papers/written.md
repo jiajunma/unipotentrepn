@@ -35,6 +35,12 @@ Apply [I38–41](lifts/packet-growth.md) at [J2](counting/linear.md).
 [The power argument](../../../sheaf/dag/nodes/UnitaryIdealPower.json)
 handles a nonstable annihilator and the [rank test](../../../sheaf/dag/nodes/UnitaryRankLength.json)
 proves length once the symbol bound and central scalar hold.
+[I172–177](ac/coordinate-derivations.md) apply the same
+[injectivity argument](../../../sheaf/dag/nodes/ACCoordinateInjective.json)
+to the [reduced orbit equations](../../../sheaf/dag/nodes/ACOrbitEquations.json)
+and the [first symbol relations](../../../sheaf/dag/nodes/GoodMomentRelations.json).
+Only [the second assertion](../../../sheaf/dag/nodes/GoodJointReduced.json)
+of the deletion needs the smaller ideal reduced on its top.
 
 For the linear rows the [positive cyclic spans](lifts/linear-columns.md)
 give the lower bounds by word growth and marked moments.
