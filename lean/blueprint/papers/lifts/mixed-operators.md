@@ -252,8 +252,10 @@ Localization on $R$ also commutes with the finite
 graded kernel diagram. At a prime on the top the
 right side localizes to the local module on the
 unique flag, by the isomorphism in I111. Hence
-the left side is a submodule there. We will use
-only this direction, even for a relative flag.
+the left side is a submodule there. Both relative
+rank tests need just this direction. For a
+different use on a module with no sections
+see the Rees argument in [I126](mixed-plane.md).
 
 ## I114. A simple lifted quotient
 

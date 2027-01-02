@@ -1,0 +1,84 @@
+{
+  "id": "MixedPairedPlanes",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/plane-kernel.md §FK1",
+  "statement": "On B(E,F)≠0 the orbit dim(E∩F)=k−1 is closed and transitive for P, with regular normal charts and the two residual isometries (FK2).",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "ACG1",
+    "ACG2a",
+    "MixedOperatorFrames"
+  ],
+  "bmsz": {
+    "issue": 652,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames. Fix another plane F, P=P_F, h=(dim V−k−ε)/2. The extra differential is α(Y)−R_{b′(Y₀)}+h tr_F(Y). In FK4 take as data the two evaluations with (FK5) and the extension E in the direct image specified in FK3, with a nonzero coefficient bimodule finite on the left.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/ac/differential.md",
+      "lean/blueprint/papers/ac/trace.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The opposite plane and two evaluations for the line argument in lean/blueprint/papers/ac/plane-kernel.md §FK1.",
+  "proof": [
+    {
+      "text": "In the specified open take the closed locus\n$$\n          O_F=\\{E:\\dim H=k-1,\\quad H=E\\cap F\\}.\n$$\nHere $\\dim H\\ge k-1$ is closed and equality follows from the nonzero pairing. The induced pairing of $E/H$ and $F/H$ is perfect. Both residual spaces are canonically identified by the maps\n$$\n E^\\perp/E\\ \\longleftarrow\\ (E+F)^\\perp/H\\\n                              \\longrightarrow\\ F^\\perp/F .\n \\tag{FK2}\n$$\nThe kernels vanish by the line pairing and the dimensions agree. The maps preserve the form, commute with every common transporter and are regular on the orbit by pivots.\n\nThere is just one $P$-orbit here. Choose a decomposition $F=H+\\mathbf C f$ and a dual isotropic $e$ perpendicular to $H$ with $B(f,e)=1$. The plane is $H+\\mathbf C e$ for one such choice. After moving $H$ by the linear block, the other choices of $e$ modulo $H$ have the form $e+z+t f$ in the paired frame with $z\\in V'$. In symmetric type $t$ is determined by the norm equation and in alternating type it is free. The radical of $P$ makes exactly these changes. For instance take the skew map sending $e$ to $z$, sending the middle into $\\mathbf C f$ by the negative adjoint and zero on the other frame vectors. Its exponential has only the quadratic correction to the $f$-coefficient. In alternating type add the corner $e\\mapsto t f$. This gives regular transporters on the pivot charts for $H$.",
+      "uses": [
+        "ACG1",
+        "ACG2a",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "At a reference $E=H+\\mathbf C e$ take the dual $E^\\vee$ containing $f$ and perpendicular complement $V'$ of the paired frame. A graph over $E$ has a map $Z:E\\to V'$ and a corner $C:E\\to E^\\vee$. Its symmetric or alternating part prescribed by isotropy is minus half the Gram of $Z$, identifying the corner with the form $B(C-,-)$ on $E$. Write $C_{\\rm free}$ for the remaining part of symmetry $-\\epsilon$. On the graph chart the equations of $O_F$ are exactly\n$$\n                       Z|_H=0,\\qquad C_{\\rm free}|_{H\\times H}=0.\n$$\nIndeed a vector of the graph in $F$ must project to $H$, and the two equations say all of $H$ lifts there, with only an $f$-correction. The graph vector over $e$ still pairs with $f$. This supplies ordinary normal coordinates and includes $k=1$.",
+      "uses": [
+        "ACG1",
+        "ACG2a",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

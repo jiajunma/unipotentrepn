@@ -25,7 +25,10 @@ the precise objects shared between the three family arguments.
    the actual source action, central scalar and symbol suffice.
    Prove positivity by the family constructions below.
    For one bad pair use [I110–117](lifts/mixed-operators.md)
-   directly. For several bad pairs use [I25–29](lifts/paired-tests.md)
+   directly. For several bad pairs [I118–125](lifts/mixed-cuts.md)
+   and [I126–133](lifts/mixed-plane.md) suffice through the
+   finite-list bound, actual columns and the case of at most
+   one column. For the remaining cases use [I25–29](lifts/paired-tests.md)
    in U3. A test on one separated box suffices. In split $D$ with
    zero remainder fix the orientation before summing the flags.
    In $M$ use [J140–142](parabolic/mp-phase.md) and
@@ -226,6 +229,35 @@ sections in compact frames. The resulting injection is into
 the actual normalized induction with the common cover sign.
 Pull back its invariant inner product. Proving that the
 whole induction is simple would be a further assertion.
+
+### Several jumps on the full group
+
+For the [two cuts](lifts/mixed-cuts.md) always take
+the normal kernel before evaluating on the base orbit.
+The original generators yield nonzero sections on the
+**whole** relative flag. At a merged cut the two rank
+bounds control the common-plane slots. At a prefix use
+the [triangular dimension bound](ac/triangular-detection.md)
+to force the top, including with mixed rows still left.
+
+For the largest remaining plane [I126–129](lifts/mixed-plane.md)
+use the last nonzero ideal power on the primitive
+invariants and the Rees comparison of sections at the
+unique flag. In [the graph argument](../src/chapters/written_planes.tex)
+the variable second plane carries no derivatives.
+This excludes crossings of the form slots. I130
+encodes a run of length $m'$ by a single integer in
+$[0,m']$. Recover all the even entries before propagating
+any bits, since the comparison of bits fixes the table.
+
+The [upper bound](../../../sheaf/dag/nodes/UnitaryMixedBound.json)
+applies to any finite list. It implies finite length of
+[the positive columns](../../../sheaf/dag/nodes/UnitaryMixedColumns.json)
+by a finite set of compact projections. The [coverage
+criterion](../../../sheaf/dag/nodes/UnitaryMixedCriterion.json)
+does not identify a column label with the code of the
+simple which it contains. It needs linear independence
+of the multiplicity columns, automatic for $bh\le1$.
 
 ## The given representation and the pair
 

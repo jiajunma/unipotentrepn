@@ -1,0 +1,122 @@
+{
+  "id": "MixedCutBounds",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-cuts.md §I124",
+  "statement": "With x,y the preceding first and second counts in (P3), and v′ the second count in the tested block, y+v′≤x outside and on an alternating nondegenerate block. The one extra allowed at a symmetric nondegenerate block requires both slots and fixes the difference of their original bits at fixed table and residual simple.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedCutRank",
+    "MixedComponentTests",
+    "MixedFrameTests",
+    "MixedFrameBounds",
+    "MixedFlagFibre",
+    "MixedResidualFibre",
+    "ArrowCutLower",
+    "ArrowCutBounds",
+    "ArrowGramRanks",
+    "ArrowComponentRanks"
+  ],
+  "bmsz": {
+    "issue": 629,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/ac/coupled.md",
+      "lean/blueprint/papers/lifts/arrow-charts.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "The two relative projections and actual rank tests for A-2.1 in lean/blueprint/papers/lifts/mixed-cuts.md §I124.",
+  "proof": [
+    {
+      "text": "Use the injection-frame calculation\n(P3–5)\non the module of I123, **after** removing\nthe constant factor. In (P3) the merged index\n$I_0$ represents $i,i+1$. An outside block has\none index $v$ outside that pair. In the common\npart $U$ its first and second counts are\n$u_{iv},u_{i+1,v}$ in increasing order of $v$.\nIn the nondegenerate part $C$ they are\n$a_{iv},a_{i+1,v}$ in decreasing order of $v$.\nFor the central common block both counts are\n$u_{i,i+1}$. It is a graph for the two-eigenspace\nsplitting and we assert no derivative bound\non that block alone. For the central form block\nwe use the bound only when the refinement there\nis nondegenerate.\n\nHere are two checks on the frame argument.",
+      "uses": [
+        "MixedCutRank",
+        "MixedComponentTests",
+        "MixedFrameTests",
+        "MixedFrameBounds",
+        "MixedFlagFibre",
+        "MixedResidualFibre",
+        "ArrowCutLower",
+        "ArrowCutBounds",
+        "ArrowGramRanks",
+        "ArrowComponentRanks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "1. On a row group the exponent from the two slots\n   is\n   $h_i\\operatorname{tr}_T-(n/2)\\operatorname{tr}_{T/A}$\n   where $A$ is the first space, by FO2 and\n   $h_i-h_{i+1}=n/2$. On an outside factor\n   include also the action on its matched slot.\n   Thus after the quotient-frame twist the common\n   powers on the outside linear groups are\n   $h_i+h_v$ and $h_i-h_v$ respectively. They\n   are integral. The square root on the two\n   paired $U$ slots cancels by the dual blocks,\n   and the two determinants on a paired $C$\n   slot cancel. At the central symmetric block\n   in $M$ remove the same total root as in FO4.\n   The domain shift $n/2$ is integral even when\n   the two heights tie. Thus the strong domain\n   action in the rectangular test is ordinary,\n   and the only possible extra derivative on a\n   tested block comes from two different corrected\n   determinant bits on a symmetric block.\n2. On the injected frame the derivative rank\n   is $r$ on the symbol since the square-zero\n   matrix is, up to transpose and sign, $XY$\n   with $X$ injective and $YX=0$. The affine\n   extension of (P3–5) uses I122 on this open.\n   For its Bernstein length argument one can\n   also use lengths at the generic primes of\n   dimension equal to the matrix dimension.\n   With induced filtrations every nonzero\n   subquotient reaches that dimension by the\n   Weyl commutator bound there. Subquotient\n   supports can only use the finitely many such\n   components of the original support, and the\n   local lengths are finite and additive by\n   exactness. This gives the required ordinary\n   simple submodule. Its restriction is nonzero\n   because the extension is inside the direct\n   image. All maximal derivative minors cannot\n   act locally nilpotently there. Otherwise their\n   powers on a cyclic generator would kill the\n   corresponding symbols on the open. This\n   justifies the full reverse test required by\n   RC2.",
+      "uses": [
+        "MixedCutRank",
+        "MixedComponentTests",
+        "MixedFrameTests",
+        "MixedFrameBounds",
+        "MixedFlagFibre",
+        "MixedResidualFibre",
+        "ArrowCutLower",
+        "ArrowCutBounds",
+        "ArrowGramRanks",
+        "ArrowComponentRanks"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Consequently at an outside block, with $x,y$\nthe sums of the first and second counts **before**\nit in (P3), and $v'$ its second count, one has\n$y+v'\\le x$. This includes the empty cut by\nthe translation bound $d\\le r-y$ for the\nremaining derivative rank $d$ in (P4). At a\ncentral nondegenerate form block one has\n$y+v'\\le x+\\delta$, with $\\delta=0$ in the\nalternating case and $1$ in the symmetric case.\nIf the extra one is used, both blocks must be\npresent. For a fixed table and residual simple,\ntwo assignments must have the same difference\nof their two original bits. This uses the\nratio on each separate reflection in (P5).\nThe normal determinants in I119, the common\nroot and the frame shifts cancel in each ratio.",
+      "uses": [
+        "MixedCutRank",
+        "MixedComponentTests",
+        "MixedFrameTests",
+        "MixedFrameBounds",
+        "MixedFlagFibre",
+        "MixedResidualFibre",
+        "ArrowCutLower",
+        "ArrowCutBounds",
+        "ArrowGramRanks",
+        "ArrowComponentRanks"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

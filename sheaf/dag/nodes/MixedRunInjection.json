@@ -1,0 +1,94 @@
+{
+  "id": "MixedRunInjection",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-plane.md §I130",
+  "statement": "For fixed residual simple the two tables and all bits inject into the product of one interval [0,nₐ] per height on the ordinary rows and into a singleton on the starred rows, with the real component at a maximal D* plane.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedFormDiagonal",
+    "MixedNearestSlots",
+    "MixedCutBounds",
+    "MixedTableRecovery"
+  ],
+  "bmsz": {
+    "issue": 802,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/blocks.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Full mixed coverage prerequisites for A-2.1 without an exact orthogonal restriction in lean/blueprint/papers/lifts/mixed-plane.md §I130.",
+  "proof": [
+    {
+      "text": "Write $t_i=a_{ii}$, $l_i=u_{i,i+1}$,\n$l_0=l_s=0$. I125 gives $l_i=0$ at each even\n$i$. Now I129 permits the nondegenerate central\ntest of I124. In the order (P3) all earlier\nform slots in this test are zero. The preceding\nfirst and second counts from the common part\nare $l_{i-1}+l_i$ and $l_i+l_{i+1}$. Adding\n$t_{i+1}$ on the second side gives\n$$\n k_i=l_{i-1}+t_i+l_i,\\qquad\n k_{i+1}\\le l_{i-1}+l_i+\\delta\\qquad(i<s)\n$$\nwhere the equality holds also at $s$. Use zero\nextra allowance when a required central block\nis absent.\n\nIn the alternating case $\\delta=0$. For odd $i<s$\nthis forces $l_i=k_{i+1}$ and $t_{i+1}=0$.\nEvery entry is fixed and there are no bits.\nAt a maximal $D^*$ plane all these $l_i$ are\neven since the heights are even. Thus I115 puts\nthe plane in the component of a real plane.\n\nIn the symmetric case $\\delta\\le1$. Each even\n$t_j$ belongs to $\\{0,1\\}$, with\n$l_{j-1}=k_j-t_j$. An odd $t_i$ is\n$k_i-k_{i+1}+t_{i+1}$ if $i<s$ and $k_i$\notherwise. When $t_j=1$ at even $j$, equality\nwith the extra one at $j-1$ forces $t_{j-1}>0$,\nand determines either bit given the other at a\nfixed table and residual simple. If $j<s$ and\n$k_j=k_{j+1}$ the cut at $j$ uses the extra one\nas well. Hence $t_{j+1}>0$ and its bit is\ndetermined from that at $j$. Within a constant\nrun of heights each complete odd-even pair is\neither both zero or both positive. After a positive\npair every later complete pair in that run is\npositive.\n\nEncode each maximal run of length $m'$ by one\ninteger in $[0,m']$. Use the indices of the\noriginal list starting with $1$.",
+      "uses": [
+        "MixedFormDiagonal",
+        "MixedNearestSlots",
+        "MixedCutBounds",
+        "MixedTableRecovery"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "* For a run starting odd at $f$, if $f+2j$ is the\n  first positive odd slot in the run, record\n  $2j+\\sigma_{f+2j}$. If there is none, record\n  $m'$. In the latter case the length must be\n  even, since a final odd slot of the run is\n  positive by the drop or the end. In even length\n  the other codes are strictly less than $m'$.\n  In odd length the last odd slot and its bit\n  are allowed to use $m'-1,m'$.\n* For a run starting even record zero if its first\n  slot is positive. The preceding odd slot is\n  positive by the strict drop, and the first bit\n  is determined from it. Positivity propagates\n  through the run. If its first slot is zero,\n  use one plus the odd-start code of the remaining\n  $m'-1$ slots, with code zero on an empty remainder.\n\nFor two assignments with the same residual class\nand codes, first recover all the **even** entries\n$t_j$. An odd-start code fixes the first nonzero\ncomplete pair, if any, and the rest of the complete\npairs follow. The even-start rule fixes the first\neven entry and either forces all the following ones\nor reduces to that same decoding. The formulas above\nnow give all $l_i$ and odd $t_i$, including the\nlast odd position before a strict drop whose value\ncan depend on the next run. Only **now** compare\nbits. In each positive string the first bit agrees\nby the code or comes from the preceding odd slot.\nThe two separate reflection ratios in I124 propagate\nagreement. There is no need for a uniform offset\nacross tables. Hence I115 recovers the same simple.",
+      "uses": [
+        "MixedFormDiagonal",
+        "MixedNearestSlots",
+        "MixedCutBounds",
+        "MixedTableRecovery"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

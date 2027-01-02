@@ -245,6 +245,39 @@ induced representation. The flag lift, fibre comparison
 and realization of the induction data are written inputs
 still to be constructed in Lean.
 
+### The finite-list target for mixed parity
+
+The right interface for [I118–131](lifts/mixed-plane.md)
+is [ListBound](../../CombUnipotent/AC/PacketObjects.lean)
+at $bh$. Its inputs are exactly an arbitrary family on
+$\mathrm{Fin}\,m$ of members with the implication from
+pair isomorphism to equality of indices. To construct
+the required injection first apply [the two relative
+tests](lifts/mixed-cuts.md), then store the good label
+and the codes from I130. The target is a product of
+the residual index with one $\mathrm{Fin}(n_a+1)$ per
+height in the ordinary rows, just the residual index
+in the starred rows. Use the finite injection argument
+of [list_bound_of_label_injections](../../CombUnipotent/AC/PacketFiniteInjection.lean)
+with that product replacing its particular label type.
+No equivalence of parameter sets is needed.
+
+For the growth part in I120 use the independent
+coordinates of [projection_count](../../CombUnipotent/Theory/MixedBoundProjectedCount.lean)
+on the word quotient. Retain the extra commuting
+right module in I127 until after applying I39. The
+Rees comparison in I126 reduces the reverse inclusion
+to a bounded kernel of powers of the central parameter
+on a single finite module.
+
+The columns of I132 are positive finite sums. The
+[finite exhaustion lemma](../../CombUnipotent/AC/MixedIndexFiniteExhaustion.lean)
+expects a family already consisting of separated
+simple members. For I133 first use a matrix on the
+classes of the constituents. Adjoining one missing
+class contradicts the same finite-list bound.
+The geometric and operator arguments remain written.
+
 ### Which modules go into (DC3)
 
 In [chapter 32](../src/chapters/written_paintedcycle.tex) use

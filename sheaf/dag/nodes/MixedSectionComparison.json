@@ -1,0 +1,112 @@
+{
+  "id": "MixedSectionComparison",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-plane.md §I126",
+  "statement": "The symbol inclusion for sections in I113 is an isomorphism locally over the top. In particular an auxiliary extension with zero global sections misses the top.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedSectionBound",
+    "MixedOperatorTop",
+    "ACPS1",
+    "ACPS2",
+    "ACPS3",
+    "ACFA2"
+  ],
+  "bmsz": {
+    "issue": 627,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/blocks.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Full mixed coverage prerequisites for A-2.1 without an exact orthogonal restriction in lean/blueprint/papers/lifts/mixed-plane.md §I126.",
+  "proof": [
+    {
+      "text": "The filtration injection in I113\nsuffices for both relative rank tests in I121 and I123.\nFor the auxiliary extension in FK3\nwe also need to know that a module with zero sections\ncannot have symbols on the top. Here is a short proof\nof the reverse inclusion of FL4\nthere.\n\nUse the alternating complex of standard affine charts\nin I113. For each order include the whole finite chart\ncomplex of that level, and form their graded direct sum\n$C^\\bullet$ with parameter $t$ acting by inclusion to\nthe next level. This is a complex over the left word\nRees algebra\n$$\n                   A=\\bigoplus_j D_j t^j\n$$\nwith central $t$ and $A/tA=R=\\operatorname{gr}D$.\nIt is left Noetherian. Indeed filter the algebra by the\nword degree of the coefficients, giving degree zero\nto $t$. Its associated graded has bidegree $(i,j)$\nequal to $\\operatorname{gr}_iD$ for $0\\le i\\le j$\nand zero otherwise. This is $R[t]$ with the generators\nof $R$ on the diagonal. Lift generators of leading\nideals and reduce degree. The complexes are bounded\nbelow in order. Localization in the **flag functions**\nis exact on each level. Thus $t$ is injective on terms,\nand $\\overline C=C/tC$ is the graded chart complex of\nthe symbol.",
+      "uses": [
+        "MixedSectionBound",
+        "MixedOperatorTop",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Write $H=H^1(C)$. From multiplication by $t$, ignoring\nthe internal degree shift, we have\n$$\n  H/tH\\hookrightarrow H^1(\\overline C),\\qquad\n  0\\longrightarrow H^0(C)/tH^0(C)\n    \\longrightarrow H^0(\\overline C)\n    \\longrightarrow H[t]\\longrightarrow0,\n  \\qquad H[t]=\\ker(t:H\\to H).\n$$\nFor instance lift a compatible tuple and take its\ndifferences divided by $t$. This is a cocycle killed\nin cohomology by $t$. Changing the lifts adds a\ncoboundary. If its class is zero subtract a multiple\nof $t$ to make the lifts compatible. Conversely if\n$t$ times a cocycle is a coboundary, the witnessing\ntuple modulo $t$ gives it by this construction. A\ncocycle reducing to a coboundary can be corrected\nin the same way to be divisible by $t$. This gives\nboth assertions without any completion.\n\nThe first cohomology of $\\overline C$ is finite over\n$R$ by the same presentations as in I113 and\nPS2–3. It vanishes\nat each top prime. Indeed by I111 the localized\nincidence maps isomorphically to the local base,\nand one standard flag chart contains its closed\npoint, so contains the entire local spectrum.\nInserting this index first contracts the alternating\ncomplex in positive degrees. Terms localize by\nexactness and the finite intersections of charts.",
+      "uses": [
+        "MixedSectionBound",
+        "MixedOperatorTop",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "It follows that $H/tH$ is finite and zero locally\non the top. Lifts of a finite homogeneous generating\nlist generate $H$ over $A$ by induction on degree.\nHence the ascending chain of kernels of $t^j$ in\n$H$ stabilizes at some $q$. In particular\n$H[t]\\cap t^qH=0$, since $t^{q+1}v=0$ implies\n$t^q v=0$. Filter $H[t]$ by its intersections with\n$t^jH$. Each successive quotient embeds in\n$t^jH/t^{j+1}H$, a quotient of $H/tH$ up to shift.\nAll these are ordinary $R$-modules. Thus $H[t]$\nalso vanishes at every top prime. We have localized\nonly modules over the commutative symbol ring in\nthis step.\n\nFinally $H^0(C)$ is the Rees module of the section\nfiltration by definition. Its reduction modulo $t$\ntherefore equals $H^0(\\overline C)$ locally on\nthe top. The latter is the actual local symbol\nmodule by I113. In particular zero global sections\nforce the asserted absence of top symbols.",
+      "uses": [
+        "MixedSectionBound",
+        "MixedOperatorTop",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "ACFA2"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

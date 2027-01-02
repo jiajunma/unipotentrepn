@@ -1,0 +1,73 @@
+{
+  "id": "MixedCutSymmetry",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_planes.tex (P3, merged symmetry)",
+  "statement": "For the forgotten cut between p and r the merged matrix action is exactly the block group (P3), with every strict shear and both central factors.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedRelativeSections",
+    "MixedPositionTables",
+    "MixedResidualFibre",
+    "MixedFlagFibre",
+    "MixedTableRecovery",
+    "ArrowCoarseGroup"
+  ],
+  "bmsz": {
+    "issue": 629,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The moving-plane argument and the two rank tests in the existing proof of A-2.1 (P3, merged symmetry).",
+  "proof": [
+    {
+      "text": "Return to the full flag and the dense position data $(u,a)$\nof FO4. Write $t_i=a_{ii}$. We explain the two rank tests\nwhen the cut between $i$ and $i+1$ is removed. Put $p=k_i$,\n$r=k_{i+1}$, $n=p+r$, and let $T$ be the merged quotient.\nUse the Grassmannian of $p$-planes in $T$, equivalently\n$r$-planes in $T^*$ by annihilator. The fibre in FR4 is\nequivariantly simple with nonzero sections and dense orbit\nthe given refinement. The linear algebra acting there is\nthe normalized one in FR2. We give details about its symmetry\ngroup, its untouched coefficients and the full derivative rank.\n\nFor the merged index $I_0$ use the splitting of FO1. On\n$T$ the blocks, in upper triangular order, are\n$$\n U_{I_0,1},\\ldots,U_{I_0,I_0},\\ldots,U_{I_0,s},\n \\qquad\n C_{I_0,s},\\ldots,C_{I_0,I_0},\\ldots,C_{I_0,1}.              \\tag{P3}\n$$\nRead each merged index just once, omitting zero blocks.\nThe first central block has two eigenspaces of dimension\n$u_{i,i+1}$ each. Its diagonal group is the product of the\ntwo general linear groups. The second central block carries\nthe group of the nondegenerate form of symmetry $\\epsilon\\eta$\nof FO1. All other diagonal groups are general linear.\nThere are all strict upper shears. Indeed on $U$ a shear\ntowards a smaller second index goes with its involution\ntranslate towards a smaller first index. If one index is\ncentral the translated shear either starts outside the\nmerged quotient or ends outside it. Extend by inverse duality\non the opposite space. On $C$ use the shear towards a larger\nsecond index minus its adjoint, which goes towards a smaller\nfirst index, as in RO5 with the order reversed. Exponentiate\nthese nilpotent letters. A map $C\\to U$ extends by its\n$L$-translate on $LC$ and by the negative adjoint on\n$U^\\vee$ in the ambient skew algebra. Exponentiation\ninduces just the specified shear. Conversely $U$, its two\nflags and the perpendicular flag on $C$ force these\ntriangular conditions. The diagonal lifts were described in\nFO1 and FO4. In particular the orthogonal group on the\ncentral $C$-block is full even for the special ambient\ngroup. The determinant restriction concerns only $Z$.",
+      "uses": [
+        "MixedRelativeSections",
+        "MixedPositionTables",
+        "MixedResidualFibre",
+        "MixedFlagFibre",
+        "MixedTableRecovery",
+        "ArrowCoarseGroup"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "MixedPlaneExtension",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-plane.md §I128",
+  "statement": "For a fixed plane F there is a coherent P_F-equivariant extension with right B′ action, the prescribed open module of FK2 and a stable good filtration missing the top everywhere.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedSectionComparison",
+    "MixedLastPower",
+    "MixedPairedPlanes",
+    "MixedPlaneKernel",
+    "MixedTwoEvaluations",
+    "MixedRelativeSections",
+    "MixedSectionBound",
+    "MixedOperatorFrames",
+    "ArrowNormalKernel",
+    "OrdinarySymbolChange"
+  ],
+  "bmsz": {
+    "issue": 652,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/blocks.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Full mixed coverage prerequisites for A-2.1 without an exact orthogonal restriction in lean/blueprint/papers/lifts/mixed-plane.md §I128.",
+  "proof": [
+    {
+      "text": "Use I127 and the two middle spaces and their\nkernel of FK1–2. Write\n$X$ for the full variety of isotropic $k$-planes.\nOn $B(E,F)\\ne0$ the orbit where $\\dim(E\\cap F)=k-1$\nis closed. Use $\\mathcal C$ with normal kernel\n$B'\\otimes(\\det(E\\cap F))^{2h_F}\\otimes\\det\\mathcal N$\nthere. We need a coherent $P$-equivariant extension\nwith right $B'$-action **missing the top on the\nentire variety**, including at $F$.\n\nFirst take $\\mathcal E$ generated inside the direct\nimage from this open by an untwisted finite $P$-span\nof a nonzero twisted section, exactly as in I119.\nLocalizing commutes with the direct image by the\nfinite diagram of principal intersections. The\ndifferential $d(Y)=\\alpha(Y)-R_{b'(Y_0)}\n+h_F\\operatorname{tr}_F(Y)$ shows stability under\nright multiplication by every residual letter.\nHere $Y_0$ is the residual projection of\n$Y\\in\\mathfrak p_F$ and $R$ denotes right\nmultiplication. By the simplicity for all three\nactions proved in FK2, the restriction is all of\n$\\mathcal C$. No nonzero submodule disappears\nupon restriction, since a section of this direct\nimage is determined on the open. The order\nfiltration from those generators is $P$-stable.",
+      "uses": [
+        "MixedSectionComparison",
+        "MixedLastPower",
+        "MixedPairedPlanes",
+        "MixedPlaneKernel",
+        "MixedTwoEvaluations",
+        "MixedRelativeSections",
+        "MixedSectionBound",
+        "MixedOperatorFrames",
+        "ArrowNormalKernel",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "If the sections of $\\mathcal E$ are zero, I126\ngives the required conclusion with\n$\\mathcal H_F=\\mathcal E$. Otherwise I113 gives\nfiniteness of those sections over the image and\nthe displayed differential verifies (FW4).\nApply I127 to them and use its nonzero $T_0$\nand $M_0$ in FK3–4.\nAt the point $F$ take freely all normal derivatives\nof $T_0$, with the given two residual actions.\nOn $T_0$ the normal trace is the tangent trace\n$-2h_F\\operatorname{tr}_F$, giving the same\ncombined differential since the operator shift\nis $+h_F\\operatorname{tr}_F$. Thus the left\nparabolic action there is exactly the one used\nfor $M_0$. Every vector in this point module on\na chart through $F$ extends uniquely by zero.\nThe ordered opposite words have leading normal\nterms the corresponding monomials in a tangent\nbasis, with only lower normal orders left over.\nHence $M_0$ is isomorphic to the sections of\nthis point module, preserving all three actions.",
+      "uses": [
+        "MixedSectionComparison",
+        "MixedLastPower",
+        "MixedPairedPlanes",
+        "MixedPlaneKernel",
+        "MixedTwoEvaluations",
+        "MixedRelativeSections",
+        "MixedSectionBound",
+        "MixedOperatorFrames",
+        "ArrowNormalKernel",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Apply the two evaluations of FK4\nto $\\mathcal A\\otimes_D M_0$. The kernel of\nevaluation at the point module misses the top\nbecause the graded modules agree there with\nthe same $\\operatorname{gr}M_0$. Its image under\nthe second evaluation, into $\\mathcal E$, still\nmisses the top by the induced good filtrations.\nOver the indicated open the point module is\nzero, while the second evaluation has nonzero\nimage by $0\\ne M_0\\subseteq\\Gamma(X,\\mathcal E)$\nand the direct image property above. Its image\non that open is all of $\\mathcal C$ by FK2.\nTake that global image of the kernel as\n$\\mathcal H_F$. Give it the filtration induced\nfrom $\\mathcal E$. It is good by Noetherianity,\nwith the same support by OQ4, and remains\n$P$-stable. In particular the simplicity used\nin the argument belongs to the **open** module\nwith the three actions. The point coefficient\nneed only be the nonzero bimodule of I127.",
+      "uses": [
+        "MixedSectionComparison",
+        "MixedLastPower",
+        "MixedPairedPlanes",
+        "MixedPlaneKernel",
+        "MixedTwoEvaluations",
+        "MixedRelativeSections",
+        "MixedSectionBound",
+        "MixedOperatorFrames",
+        "ArrowNormalKernel",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

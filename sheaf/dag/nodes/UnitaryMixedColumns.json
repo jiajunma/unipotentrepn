@@ -1,0 +1,152 @@
+{
+  "id": "UnitaryMixedColumns",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/lifts/mixed-plane.md §I132",
+  "statement": "On a fixed ordered real flag the bh columns of (MS1) yield nonzero admissible finite-length pairs with positive forms, killed by the specified stable ideal with the required sector. Each is a finite sum of simple positive pairs.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "UnitaryMixedBound",
+    "MixedWordImage",
+    "MixedSingleOrbit",
+    "MixedOperatorFrames",
+    "MixedFlagFibre",
+    "UnitaryStarredCoverage",
+    "UnitaryOrdinaryCoverage",
+    "JAMSSectionPhaseLevi",
+    "JAMSSectionPhaseCover",
+    "ACC1",
+    "PositiveParabolicInduction",
+    "IntegratePositivePair",
+    "CompactSectionAction",
+    "CompactSectionStages",
+    "ACV1",
+    "ACCFM1"
+  ],
+  "bmsz": {
+    "issue": 322,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/papers/ac/mixed-pairs.md",
+      "lean/blueprint/papers/ac/projective-sections.md",
+      "lean/blueprint/papers/lifts/packet-growth.md",
+      "lean/blueprint/papers/lifts/good-records.md",
+      "lean/blueprint/papers/lifts/orthogonal-return.md",
+      "lean/blueprint/papers/ac/blocks.md",
+      "lean/blueprint/papers/parabolic/mp-levi.md",
+      "lean/blueprint/papers/counting/positive.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/CombUnipotent/Theory/InducedUnitaryPicture.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Full mixed coverage prerequisites for A-2.1 without an exact orthogonal restriction in lean/blueprint/papers/lifts/mixed-plane.md §I132.",
+  "proof": [
+    {
+      "text": "Use one good residual representative for each class\ncounted by $h$. In the ordinary rows choose as well\nan integer $r_a\\in[0,n_a]$ for each occurring height.\nThese are labels for **columns** as in (MS1), with no\nprior identification with the integers attached to\nsimples in I130. In the starred rows there is only\nthe residual choice. This gives $bh$ columns. If\n$h=0$ there are none. Use the good pairs themselves\nwhen there are no bad rows.\n\nTake one ordered real flag with jumps $k_i$. Indeed\nuse the orthogonal sum of the paired spaces of I116,\none for each jump, and the residual model. This\nconstructs a real flag on the required component\nin $D^*$. Adapted orthonormal frames in the largest\nplane extend by $L$ and the orthogonal complement,\nso the real compact is transitive on these flags,\nwith compact Levi the full stabilizer in it. On\nthe first $r_a$ blocks of height $a$ put determinant\nsign and on the others the trivial character. On\nquaternionic blocks use the trivial character.\nIn $M$ use also a root of the determinant sign on\n**every** linear block and the genuine residual\naction. By J144 on the\nwhole linear part, the product of the root coordinates\ngives the total linear root. The kernel on the\nproduct of all preimages consists of central signs\nwith product one. They act trivially on this tensor\nof genuine factors. This works also at residual rank\nzero. Inflate by the trivial action on the unipotent\nradical. Its triangular exponential coordinates give\nthe unique lift through the identity.",
+      "uses": [
+        "UnitaryMixedBound",
+        "MixedWordImage",
+        "MixedSingleOrbit",
+        "MixedOperatorFrames",
+        "MixedFlagFibre",
+        "UnitaryStarredCoverage",
+        "UnitaryOrdinaryCoverage",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseCover",
+        "ACC1",
+        "PositiveParabolicInduction",
+        "IntegratePositivePair",
+        "CompactSectionAction",
+        "CompactSectionStages",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "The good simple integrates by I92, I109 and UH1–4.\nThus we have the unitary inducing action $\\tau$\nof the real Levi. Use the compact integral\non normalized sections (MS2), with probability Haar\non the actual compact and\n$F(gp)=\\Delta_P(p)^{-1/2}\\tau(p)^{-1}F(g)$.\nThis is unitary and strongly continuous by D3.\nIts compact-finite module $Y$ is nonzero. A nonzero\ncontinuous section supported in a local chart exists\nby a scalar bump and a nonzero vector, then compact\nconvolution approximates it by V1. Evaluation on a\nfinite compact test space gives the Hom on the\ncompact Levi by the covariance formula in I117.\nThe inducing pair is admissible so this space is\nfinite dimensional. Every compact-finite vector of\nthe induction is smooth by D3. The same sections\ncan be taken in stages by\nevaluation, since half moduli multiply and the\ncompact integrals agree.\n\nDifferentiate in real opposite frames. As in I117\nthis gives the fields, residual operators and the\nhalf trace in FL1. The scalar characters have\nzero differential. Iterating uses the product rule\nin that same frame, whose real tangent variables\ncomplexify to the complex chart variables.\nThe coefficient action factors through the good\nquotient. I112 therefore kills $Y$ by the full\ngreatest ideal at this parameter. This proves\nmembership of the constituents before any count\nof their multiplicities. All covering signs are\npreserved.",
+      "uses": [
+        "UnitaryMixedBound",
+        "MixedWordImage",
+        "MixedSingleOrbit",
+        "MixedOperatorFrames",
+        "MixedFlagFibre",
+        "UnitaryStarredCoverage",
+        "UnitaryOrdinaryCoverage",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseCover",
+        "ACC1",
+        "PositiveParabolicInduction",
+        "IntegratePositivePair",
+        "CompactSectionAction",
+        "CompactSectionStages",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Finally any nonzero subquotient of $Y$ contains\na nonzero subpair generated by a finite compact\nspan, and that has a simple quotient by the\nascending chain condition on its Lie submodules.\nThis simple is admissible by exact compact projection.\nIt is in the indicated packet. By I131 only\nfinitely many classes are possible, since any\nlarger finite separated list is excluded. Choose\none nonzero compact type from each and let $e$\nbe the sum of the distinct isotypic projections.\nEvery strict inclusion of subpairs strictly\nincreases the dimension after applying $e$ by\nthe same argument on the quotient. Since $eY$ is\nfinite dimensional the lengths of all chains are\nbounded. A longest chain gives a composition series.\nEvery subpair splits by orthogonal complement on\nthe finite compact isotypes, since real Lie letters\nare skew. Thus $Y$ is a finite sum of positive\nsimples. Their Hilbert closures realize this sum\northogonally by the exponential argument of UH1–4.",
+      "uses": [
+        "UnitaryMixedBound",
+        "MixedWordImage",
+        "MixedSingleOrbit",
+        "MixedOperatorFrames",
+        "MixedFlagFibre",
+        "UnitaryStarredCoverage",
+        "UnitaryOrdinaryCoverage",
+        "JAMSSectionPhaseLevi",
+        "JAMSSectionPhaseCover",
+        "ACC1",
+        "PositiveParabolicInduction",
+        "IntegratePositivePair",
+        "CompactSectionAction",
+        "CompactSectionStages",
+        "ACV1",
+        "ACCFM1"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

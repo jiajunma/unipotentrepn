@@ -1,0 +1,113 @@
+{
+  "id": "MixedGraphProjection",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_planes.tex (P1, family and projection)",
+  "statement": "Over B(E,ℓ)≠0 the adjacent-plane incidence with F⊃ℓ is the graph of q, with line radical transitive on its fibres. Every projected line twist of the transported kernel is coherent and misses the full symbol top.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedPlaneExtension",
+    "MixedPairedPlanes",
+    "MixedOperatorTop",
+    "MixedSectionBound",
+    "ACG2a",
+    "MixedOperatorFrames",
+    "ACPS1",
+    "ACPS2",
+    "ACPS3",
+    "OrdinarySymbolChange"
+  ],
+  "bmsz": {
+    "issue": 653,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The moving-plane argument and the two rank tests in the existing proof of A-2.1 (P1, family and projection).",
+  "proof": [
+    {
+      "text": "Set $Y=\\{F\\in X:\\ell\\subset F\\}$ and\n$U_\\ell=\\{E\\in X:B(E,\\ell)\\ne0\\}$. If the latter is empty\nthere is nothing to prove. On it the locus of pairs with\n$\\dim(E\\cap F)=k-1$ is the graph of\n$$\n            q(E)=\\ell+(E\\cap\\ell^\\perp).\n$$\nIndeed $F\\subset\\ell^\\perp$, so the common hyperplane is\nforced, and the displayed sum is isotropic. The map is\nregular by constant rank. Choose an isotropic $e$ paired to\n$f$ by $B(f,e)=1$ and set $V_1=(\\mathbf C e+\\ell)^\\perp$.\nThen $Y$ is the space of isotropic $(k-1)$-planes $A$ in\n$V_1$, with $F=\\ell+A$. The section $E_0(A)=\\mathbf C e+A$\nof $q$ gives local product coordinates along the graph.\nIndeed every $E$ contains a normalized vector\n$e+z+tf$, $z\\in V_1$. Its other vectors in $\\ell^\\perp$\nare the lifts of $A$ by the unique $f$-corrections making\nthem perpendicular to this vector. The norm determines $t$\nin symmetric type and leaves it free in alternating type.\nChanging the normalized vector by a lifted member of $A$\ngives the same plane. Choose $z$ in a pivot complement of\n$A$. These coordinates and their inverses are regular.\nThe transformations in $N$ moving $e$ to $e+z+tf$ are\nthe skew exponentials of FK1, with the free central corner\nin alternating type. They fix $F$ and act trivially on\n$F^\\perp/F$. The stabilizer of the section in $N$ has\n$z\\in A$ and zero free corner, is connected and unipotent,\nand acts trivially on $E_0^\\perp/E_0$ by (FK2). This proves\ntransitivity on each fibre, including $k=1$.",
+      "uses": [
+        "MixedPlaneExtension",
+        "MixedPairedPlanes",
+        "MixedOperatorTop",
+        "MixedSectionBound",
+        "ACG2a",
+        "MixedOperatorFrames",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Transport the single extension $\\mathcal H_F$ of FK4 over\n$Y$. More explicitly fix one reference plane and choose\nisometric frames taking it to the variable $F$. Such frames\nexist on pivot charts by completing a paired frame as in\nFO1, using opposite graph charts and constant changes at\ntheir centres. Use the full isometry group for the possible\ntwo components. Frame changes are in the reference parabolic.\nUse its algebraic action on $\\mathcal H_F$ for the transition,\nso the cocycle is the group law. Write $\\mathcal H$ on\n$X\\times Y$ for the result. The left operators are those of\n$\\mathcal A$ in the $X$ direction. Functions on $Y$ commute\nwith them. The right residual algebra is the family for\n$F^\\perp/F$ with transitions by conjugation. Frame derivatives\nin $Y$ are never applied. On each trivialization the good\nfiltration is the transported parabolic-stable filtration in\nFK4. Coordinate changes in $X$ and the compensators of FL2\npreserve order. The associated graded support misses the\ninverse image of the mixed top, since this is true in every\ntransported copy and the full top is invariant.",
+      "uses": [
+        "MixedPlaneExtension",
+        "MixedPairedPlanes",
+        "MixedOperatorTop",
+        "MixedSectionBound",
+        "ACG2a",
+        "MixedOperatorFrames",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For any line twist $L$ from $Y$ put\n$$\n       \\mathcal P_L=\\operatorname{pr}_{X*}(\\mathcal H\\otimes L).\n$$\nOn an affine operator chart of $X$ filter its sections by\nthe sections of the levels. A finite cover of $Y$ makes\nthis exhaustive. Leading terms embed the resulting graded\nmodule in the sections of $\\operatorname{gr}\\mathcal H\\otimes L$\nover that chart times $Y$. The latter is finite over the\ngraded chart algebra by PS1--PS3 applied over that commutative\nNoetherian algebra, since $Y$ is projective. Localization\ncommutes with the finite kernel diagram also for these\nfiltered modules. Thus the filtration is good and\n$\\mathcal P_L$ is coherent. Its symbols miss the top. Indeed\nat a prime over the top, localization of the graded family\non each projective chart has zero support. Here one can first\nrestrict the symbol base to the complement of the closed\nboundary of the mixed closure, since all symbols map into\nthat closure by FL2. This proves the assertion also for all\nsubquotients and finite sums of such projections by the\ninduced filtrations and B6.",
+      "uses": [
+        "MixedPlaneExtension",
+        "MixedPairedPlanes",
+        "MixedOperatorTop",
+        "MixedSectionBound",
+        "ACG2a",
+        "MixedOperatorFrames",
+        "ACPS1",
+        "ACPS2",
+        "ACPS3",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

@@ -106,7 +106,12 @@ empty residual packets. When $s=1$, I117 embeds the
 simple in the normalized sections on the real open
 orbit. Its pulled-back form suffices.
 
-For $s\ge2$ in U1 use the direct
+For $s\ge2$ take the full-group bound of [I131](mixed-plane.md) and
+the positive columns of I132. By I133 it suffices
+to separate the multiplicity columns. At $bh\le1$
+this follows from nonvanishing or emptiness.
+For the cases left over use the following route.
+In U1 use the direct
 [finite test and coverage argument I25–29](paired-tests.md).
 At the entirely bad $D$ end it uses only membership of
 the constituents in the selected exact packet and

@@ -1,0 +1,124 @@
+{
+  "id": "MixedGraphMap",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_planes.tex (P2, construction)",
+  "statement": "If the target meets B(E,ℓ)≠0 then some projected line twist admits a nonzero operator map there to the target, using only normal derivatives in the first plane.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedGraphProjection",
+    "MixedPlaneKernel",
+    "MixedPairedPlanes",
+    "MixedPlaneExtension",
+    "ArrowNormalKernel",
+    "ArrowStabilizerFibre",
+    "MixedSectionBound",
+    "MixedRelativeSections",
+    "MixedOperatorFrames"
+  ],
+  "bmsz": {
+    "issue": 653,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The moving-plane argument and the two rank tests in the existing proof of A-2.1 (P2, construction).",
+  "proof": [
+    {
+      "text": "Suppose $\\mathcal S$ meets $U_\\ell$. We construct for some\n$L$ a nonzero $\\mathcal A$-map\n$$\n         \\mathcal P_L|_{U_\\ell}\\longrightarrow\n                                   \\mathcal S|_{U_\\ell}.     \\tag{P2}\n$$\nThis is a map on the open, without any assertion about\nextension across its complement. On $U_\\ell\\times Y$ the\nfamily is supported on the graph just described. Indeed each\n$\\mathcal H_F$ is a submodule of the direct image from\n$B(E,F)\\ne0$, and on this product that condition always holds.\nIts restriction is exactly FK2. In a product chart with\n$y=q(E)$ and fibre coordinates $v$, use $y'$ for the second\nvariable in $Y$. The normal equations are $y-y'=0$ locally\nat the graph. The coordinate description of FK1 gives the\nsame reduced orbit, and $q$ is smooth in the product charts.\nThe relative normal expansion of DL2 over the $y'$ variables\ntherefore gives free derivatives in $y$ at fixed $y'$, based\non the normal kernel $J$. As a module of functions on the\ngraph, $J$ is (FK3), free of rank one over the left residual\nalgebra in a frame. The two regular coefficient actions there\nare left and right multiplication under (FK2).",
+      "uses": [
+        "MixedGraphProjection",
+        "MixedPlaneKernel",
+        "MixedPairedPlanes",
+        "MixedPlaneExtension",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedSectionBound",
+        "MixedRelativeSections",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "After projection to $U_\\ell$ this description is still valid.\nTo check it, each finite normal order is supported on a finite\nthickening of the graph. Over an affine product chart in\n$U_\\ell$ with $q$ landing in a pivot chart it suffices to use\njust this second chart. Sections extend uniquely by zero off\nthe graph, by gluing on its open complement. In the coordinates\nabove every coefficient in $y'$ is evaluated by its finite\nTaylor expansion at $y$ on that order. Conversely the\nnormal derivative expansion is unique by commuting with\n$y-y'$ before projecting. In particular a presentation over\nthe left operators on $U_\\ell$ consists of the generators\n$J\\otimes q^*L$, their function and left coefficient relations\nand their tangent equations along the $v$ directions. There\nare no additional equations in the $y$ derivatives. To see\nthis, move these derivatives to the left in a proposed relation\nusing the product rule, and reduce all tangential derivatives\non the generators. In highest normal order the remaining\ncoefficients must vanish by freeness before projection,\nsince left functions on the generators evaluate on the graph.\nDescend in order. This argument works on restrictions and\nis independent of the adapted coordinates.",
+      "uses": [
+        "MixedGraphProjection",
+        "MixedPlaneKernel",
+        "MixedPairedPlanes",
+        "MixedPlaneExtension",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedSectionBound",
+        "MixedRelativeSections",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On $J$ the tangential equations say exactly that the $N$\naction differentiates to $\\alpha$. In fact $N$ fixes $F$,\nhas zero trace on it and acts trivially on its residual\nquotient, so both correction terms in (FK1) vanish.\nThe stabilizer in $N$ of the section acts trivially on\nthe normal-kernel generator. Its conjugation on $B'$ is\ntrivial and the determinant characters in (FK3) are one.\nHere $B'$ denotes the residual quotient at a chosen $F$.\nConsequently the generator line on the section transports\nalong the fibres. The target restricted as a module of\nfunctions to the section transports as well, by its\nequivariance. More explicitly pull the action isomorphism\nback along the regular maps $(v,y)\\mapsto(n(v,y),E_0(y))$\ngiven by the preceding exponentials. This identifies the\ntarget, as a module of functions, with the pullback of its\nrestriction to the section. This restriction can have\ntorsion over $Y$, which is harmless. The stabilizer acts\ntrivially on it. At the section its vertical fields vanish,\nthe compensator acts by zero on the residual space and has\ntrace zero on the plane. For a varying stabilizer letter\ntake a combination with functions of $y$ on the left.\nThus its derivative on the restriction is zero, and\nexponentiating the additive stabilizer coordinates proves\ntriviality also over the base ring. This verifies that\ntransport does not depend on a lift. In particular the\nrestriction is nonzero.",
+      "uses": [
+        "MixedGraphProjection",
+        "MixedPlaneKernel",
+        "MixedPairedPlanes",
+        "MixedPlaneExtension",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedSectionBound",
+        "MixedRelativeSections",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "On the section take the module of homomorphisms over the\nleft coefficient algebra from $J$ to that restriction.\nLocally it is the target tensored with the inverse generator\nline, since $J$ is regular on the left. It is a nonzero\nmodule of compatible fractions on $Y$. Pick a nonzero local\nelement and extend it after a sufficiently positive projective\ntwist by the denominator and overlap argument of FL4. No\nfiniteness is needed for this operation on one element.\nThis gives a nonzero coefficient map with the inverse twist\n$L$ on the source. Transport it by $N$ to the graph. The\nmap respects functions and the left coefficients, using\n(FK2) for transport. Differentiating equivariance gives\nprecisely the tangent equations, since the fields of $N$\nspan the fibre tangent bundle and on both modules its\ndifferential is $\\alpha$. The presentation now gives (P2).",
+      "uses": [
+        "MixedGraphProjection",
+        "MixedPlaneKernel",
+        "MixedPairedPlanes",
+        "MixedPlaneExtension",
+        "ArrowNormalKernel",
+        "ArrowStabilizerFibre",
+        "MixedSectionBound",
+        "MixedRelativeSections",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

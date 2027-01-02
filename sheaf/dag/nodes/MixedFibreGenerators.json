@@ -1,0 +1,125 @@
+{
+  "id": "MixedFibreGenerators",
+  "kind": "statement",
+  "source": "lean/blueprint/papers/ac/flag-refinement.md §FR4",
+  "statement": "After base normal kernel and evaluation at the projected dense flag, the whole relative flag carries a simple equivariant module with nonzero finite sections over the fibre image and untouched coefficients. The differential retains the outer traces.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedCoarseMap",
+    "MixedProjectedOrbit",
+    "ArrowStabilizerFibre",
+    "ArrowNormalKernel",
+    "MixedFlagFibre",
+    "MixedSectionBound",
+    "MixedRelativeDetection",
+    "MixedOperatorFrames"
+  ],
+  "bmsz": {
+    "issue": 650,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/CombUnipotent/Theory/MixedBoundFilteredSymbol.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedCount.lean",
+      "lean/CombUnipotent/Theory/MixedBoundProjectedSupport.lean",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean",
+      "lean/CombUnipotent/AC/MixedIndexFiniteExhaustion.lean",
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/blueprint/src/chapters/written_mixedspan.tex",
+      "lean/blueprint/papers/jams21-calls.tsv"
+    ],
+    "corrections": [
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ],
+    "hypotheses": []
+  },
+  "proof_origin": "Comparison at a projected flag in the proof of A-2.1 in lean/blueprint/papers/ac/flag-refinement.md §FR4.",
+  "proof": [
+    {
+      "text": "More generally let $p:X\\to Y$ be a projection to an earlier position flag with the product description (FR1), and let a simple equivariant $\\mathcal S$ on $X$ have nonzero global generators. Over a base open meeting the projected position support just on its dense orbit, take the base normal kernel and evaluate at a base point $y$ of that orbit. This gives an equivariantly simple module $\\mathcal T$ on $X_0$ for the stabilizer, with untouched coefficients $B_1$ in (FR1). Its position support is the fibre of the original support there. The dense orbit in it is the corresponding refined flag orbit under the stabilizer. Indeed the product transport of DL3 works chart by chart on the fibre. For changes of the base transporter use the stabilizer action on the **whole fibre**. The proof by transporting invariant submodules and taking all normal derivatives works on overlapping charts and contracts on the base as in FO2. The normal derivative expansion and faithful transport detect exactly where the module is nonzero. On the dense base orbit, the part of a full orbit over $y$ is a single stabilizer orbit. It is dense in the fibre of the support by the local product transport.",
+      "uses": [
+        "MixedCoarseMap",
+        "MixedProjectedOrbit",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "MixedFlagFibre",
+        "MixedSectionBound",
+        "MixedRelativeDetection",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "We need the stronger conclusion\n$$\n                       \\Gamma(X_0,\\mathcal T)\\ne0 .\n \\tag{FR3}\n$$\nTake a global section whose restriction to a base product chart is nonzero, using generation. In that chart take its largest base normal order, finite by the finite fibre cover and local nilpotence of the base normal equations. Multiply by a product of that many base normal variables giving a nonzero section in the base normal kernel. Such a product exists by DL2 and remains a section on the entire restricted product. Now work on a transitive base chart, making the transporter changes including on $X_0$. On the base normal kernel this gives ordinary sections with coefficients in $\\mathcal T$ by the transported isomorphism (DL5). Taking global sections in the fibre commutes with tensoring the base coordinate ring over the field, by the finite kernel diagram. The nonzero section remains nonzero on some such chart, using the faithful root extensions when needed. This proves (FR3). No ordinary fibre of a delta module before taking the normal kernel was used.\n\nThese sections form a finite module over $B_1\\otimes D_0$. For the filtration needed to apply FL4, use the following elementary construction without any strictness assumption on evaluation.",
+      "uses": [
+        "MixedCoarseMap",
+        "MixedProjectedOrbit",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "MixedFlagFibre",
+        "MixedSectionBound",
+        "MixedRelativeDetection",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Every finitely generated module with compatible localizations for the fibre algebras is generated by a coherent module of functions. On standard projective charts take finitely many local algebra generators. Extend each chosen generator with a projective twist by clearing denominators and overlap differences as in FL4. This uses only localization of the module of functions. The sum of the image modules of the corresponding finite number of line shifts generates and is coherent over chart functions. From it use the order filtration on the algebra. This gives finite levels, compatible on overlaps and good in each chart. Thus the finiteness argument of FL4 applies, since on the product with the untouched coefficient symbols the incidence is still projective over the affine symbol base. The action of the stabilizer on the sections is algebraic by the transport and the kernel diagram of FL4. This last argument can use the full section space before choosing a filtration.\n\nAfter dividing by the normal determinant of the base orbit the differential on the fibre is the residual operator in (FR1) plus the scalar half traces of the outer steps. For a prefix of scalar bad blocks use (FO2) on the prefix, with the entire remaining algebra acting on the sections. In particular PH3 detects their relative mixed top. At a merged linear cut the two inner scalar traces differ from the total ones by the **same** outer trace on the two subquotients. This distinction determines which determinant characters have to be removed before applying a rectangular rank test.",
+      "uses": [
+        "MixedCoarseMap",
+        "MixedProjectedOrbit",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "MixedFlagFibre",
+        "MixedSectionBound",
+        "MixedRelativeDetection",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "For #650 use `BMSZ.AC.FlagLift.coarse_lift`, `project_support` and `fibre_sections`. The projective argument in FR4 only needs finiteness of the graded sections, not the equality over the top in FL4.",
+      "uses": [
+        "MixedCoarseMap",
+        "MixedProjectedOrbit",
+        "ArrowStabilizerFibre",
+        "ArrowNormalKernel",
+        "MixedFlagFibre",
+        "MixedSectionBound",
+        "MixedRelativeDetection",
+        "MixedOperatorFrames"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}

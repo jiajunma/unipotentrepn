@@ -73,6 +73,16 @@ simple. For one jump I116–117 pull the induction norm back
 along an injection. Several jumps require an additional
 argument since the common plane can have paired slots.
 
+For several jumps use [I118–125](lifts/mixed-cuts.md) to
+test the prefix and the merged flag separately. The
+[graph argument](../src/chapters/written_planes.tex) uses
+[I126–128](lifts/mixed-plane.md) on the extension for a
+fixed plane. I129–131 then give the bound on finite lists
+by decoding the even entries before comparing bits.
+I132 gives positive columns and finite length at the
+actual ideal. I133 needs independence for more than
+one column.
+
 For the real upper bound [I77–80](lifts/real-cut.md)
 connect the ordered lift to [RO4–6](ac/real-flags.md).
 Use [the Schur calculation](ac/symmetric-derivative.md)

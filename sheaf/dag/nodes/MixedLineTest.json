@@ -1,0 +1,82 @@
+{
+  "id": "MixedLineTest",
+  "kind": "statement",
+  "source": "lean/blueprint/src/chapters/written_planes.tex (P1 from P2)",
+  "statement": "Under the indicated hypotheses every E in the position support satisfies B(E,ℓ)=0, including with disconnected stabilizer.",
+  "stmt_deps": [
+    "MixedCutData",
+    "MixedOperatorData"
+  ],
+  "proof_deps": [
+    "MixedGraphProjection",
+    "MixedGraphMap",
+    "MixedComponentTests",
+    "ArrowPositionSupport",
+    "OrdinarySymbolChange"
+  ],
+  "bmsz": {
+    "issue": 653,
+    "scope": "In I118 use the actual full-group lift with decreasing bad heights. In the relative line test let X be the full isotropic k-plane space in the current residual space, k the largest remaining bad height, B′ the quotient after this pair and ℓ an isotropic line. Use a coherent equivariantly simple module on X with top symbols, infinitesimal stabilizer action by the operators plus scalars and the line radical acting by the unshifted letters. At a merged cut T is the sum block of dimensions p≥r, with (P3) and the untwisted domain GLᵣ on injection frames.",
+    "mode": "split",
+    "sources": [
+      "lean/blueprint/src/chapters/written_planes.tex",
+      "lean/blueprint/papers/lifts/mixed-operators.md",
+      "lean/blueprint/papers/lifts/mixed-cuts.md",
+      "lean/blueprint/papers/lifts/mixed-plane.md",
+      "lean/blueprint/papers/ac/flag-lift.md",
+      "lean/blueprint/papers/ac/flag-orbits.md",
+      "lean/blueprint/papers/ac/flag-refinement.md",
+      "lean/blueprint/papers/ac/triangular-detection.md",
+      "lean/blueprint/papers/ac/largest-string.md",
+      "lean/blueprint/papers/ac/plane-kernel.md",
+      "lean/blueprint/papers/ac/derivative-columns.md",
+      "lean/blueprint/papers/ac/symmetric-derivative.md",
+      "lean/blueprint/papers/lifts/real-cut.md",
+      "lean/blueprint/papers/ac/mixed-bound.md",
+      "lean/blueprint/src/chapters/written_mixedbound.tex",
+      "lean/CombUnipotent/AC/PacketFiniteInjection.lean"
+    ],
+    "hypotheses": [],
+    "corrections": [
+      "papers/BMSZ_correction.tex",
+      "papers/BMSZ_JAMS_correction.tex",
+      "papers/BMSZ_JEMS_correction.tex"
+    ]
+  },
+  "proof_origin": "The moving-plane argument and the two rank tests in the existing proof of A-2.1 (P1 from P2).",
+  "proof": [
+    {
+      "text": "Let $j$ denote the open inclusion. Map $\\mathcal P_L$ to\n$j_*(\\mathcal S|_{U_\\ell})$ by (P2) and intersect its image\nwith the image of $\\mathcal S$ there. If the latter restriction\nmap has a kernel one must take care. On an arbitrary open\nit need not be injective for an equivariantly simple module.\nHere is a way to handle this point. A coherent differential\nmodule with the given algebraic equivariance is a finite\nsum of ordinary simples permuted up to isomorphism by\nthe components in the following sense. Take a maximal proper\nordinary submodule by the ascending chain condition. It is\nstable under the identity component since its local sections\nare stable under the infinitesimal operators. For detail,\non the projective variety generate it by sections after\ntwisting by a linearized ample bundle as in FR4. The subspace\nof global twisted sections belonging to it is Lie stable,\nby the product rule and the scalar term from the twist.\nGlobal twisted sections are locally finite under the group\nby the finite chart kernel diagram. On a finite span Lie\nstability implies stability under the connected group by\nthe exponential near the identity and generation by that\nneighbourhood. Untwist the generators. The finitely many\ntranslates of the maximal submodule have intersection zero\nby equivariant simplicity. Thus the module embeds into a\nfinite sum of ordinary simple quotients. A submodule of a\nfinite direct sum of simples is semisimple, by extending a\nmaximal independent collection of simple summands to a\ncomplement, or induction on the length. This argument\nalso applies to the finite covers and algebraic stabilizers\nof FO4.",
+      "uses": [
+        "MixedGraphProjection",
+        "MixedGraphMap",
+        "MixedComponentTests",
+        "ArrowPositionSupport",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    },
+    {
+      "text": "Project (P2) to a simple summand on which it is nonzero.\nThat summand embeds in the direct image of its restriction\nby simplicity. Its intersection with the image of\n$\\mathcal P_L$ is nonzero on the open, hence equals the\nsummand. It therefore misses the top by the projection\nargument. Its translates also miss the full top, yet their\nsum is $\\mathcal S$ by equivariant simplicity. A finite\nsubsum suffices by Noetherianity. This contradiction proves\n(P1). The reasoning permits a disconnected group and does\nnot require the open set to be invariant under that group.",
+      "uses": [
+        "MixedGraphProjection",
+        "MixedGraphMap",
+        "MixedComponentTests",
+        "ArrowPositionSupport",
+        "OrdinarySymbolChange"
+      ],
+      "elementary": false
+    }
+  ],
+  "mathlib_searches": {
+    "tool": "git grep -inE (Mathlib) and source inspection",
+    "date": "2027-01-01",
+    "revision": "b5d6a12f76ab981adb878bb0dd9067d254ee5ece",
+    "result": [
+      {
+        "query": "Casian|Harish.?Chandra|Borel subalgebra|Chevalley.?Eilenberg|Bernstein inequality|flag variety|Cartan involution|associated cycle|parabolic induction|Springer correspondence|Goldie rank|Joseph ideal|nilpotent orbit|coherent continuation|Lusztig|nilradical homology|Hecke algebra|Arthur packet|Schmid.Vilonen|Howe duality|ABV packet|Springer fiber|Springer fibre",
+        "result": "Nine lines. Root basis and low-degree cochain references, Lie–Rinehart terminology and unrelated Hecke references. No theorem for this step was identified by this search."
+      }
+    ]
+  }
+}
